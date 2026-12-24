@@ -4,24 +4,27 @@ Loll low-poly 3D mäng Eesti saunapeost, töötab otse brauseris, ka telefonis.
 
 **Mängi:** https://shitbox-eta.vercel.app
 
-## Kuidas arendada
+## Kuidas mängu muuta
 
-Midagi installima ega ehitama ei pea, see on tavaline HTML ja JavaScript.
+Kellegi luba ega kutset pole vaja. Teed mängust oma koopia ehk forki, muudad ja proovid seda seal ning saadad siis muudatuse siia.
 
-1. Ava see repo Claude Code'is (claude.ai/code) või lae alla: `git clone https://github.com/markusv1/shitbox`
-2. Tee oma haru: `git checkout -b minu-muudatus`
-3. Käivita kohalik server: `python3 -m http.server 8000` ja ava http://localhost:8000
-4. Muuda, proovi järele, siis `git commit`, `git push` ja tee GitHubis pull request
+**Üks kord:**
 
-Claude'ile võib lihtsalt öelda: "tee uus haru, muuda seda ja seda, proovi järele ja tee pull request".
+1. Tee GitHubi konto ja vajuta https://github.com/markusv1/shitbox/fork lehel **Create fork**.
+2. Ava oma koopias **Settings**, **Pages**. Vali Branch alt **main** ja vajuta **Save**. Paari minuti pärast on sinu testversioon aadressil `https://SINU-NIMI.github.io/shitbox/`.
+3. Ava https://claude.ai/code, ühenda GitHub ja vali repo `SINU-NIMI/shitbox`.
 
-## Mis pärast pull requesti juhtub
+**Iga kord:**
 
-1. Robot (`test/kontroll.js`) avab mõlemad levelid ja vaatab, kas mäng töötab.
-2. Kui töötab, läheb muudatus ise `main` harusse ja sealt mängu lingile.
-3. Kui on katki, jääb pull request lahti ja selle all on kirjas, mis viga on.
+1. Vajuta oma koopias **Sync fork**, siis on sul uusim mäng.
+2. Kirjuta Claude'ile, mida muuta, ja lõppu: "Proovi järele ja pane minu enda repo main harusse."
+3. Mängi oma testlingil. Level 2 on `https://SINU-NIMI.github.io/shitbox/level2.html`.
+4. Kui kõik on hea, vajuta oma koopias **Contribute**, **Open pull request**, **Create pull request**.
+5. Robot kontrollib, kas mäng töötab, ja omanik vajutab **Merge**. Siis läheb muudatus ise mängu lingile.
 
-Kui sa ei taha, et muudatus kohe sisse läheb, tee pull request mustandina (draft).
+Kes on selle repo kaastööline, võib teha haru otse siia. Tema pull requesti paneb robot ise sisse, kui mäng töötab. Mustandit (draft) robot sisse ei pane.
+
+Oma arvutis proovimiseks: `python3 -m http.server 8000` ja ava http://localhost:8000. Midagi ehitama ega installima ei pea.
 
 ## Failid
 
