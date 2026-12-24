@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="et"><head><meta charset="utf-8"><title>Shitbox level 2, TEST 1</title>
+<html lang="et"><head><meta charset="utf-8"><title>Shitbox level 2, TEST 2</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#33261b">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=PT+Sans:wght@400;700&display=swap">
@@ -48,6 +48,12 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:1
 @media(orientation:landscape) and (max-height:500px){#inv{grid-template-columns:1fr 1fr;width:min(74vw,560px);padding:12px}#inv>b,#inv p,#inv .kinni{grid-column:1/-1;margin:0}}
 @media(max-width:700px) and (orientation:portrait){.touch #toasts{max-width:44vw;font-size:14px}.touch #toasts div{white-space:normal}.touch #toasts .huge{font-size:16px}}
 #jatka{background:#2f7a3f!important;box-shadow:0 4px 0 #17401f!important}#jatka[hidden]{display:none}.row:has(>#jatka[hidden]){display:none}
+@media(orientation:portrait){.touch.driving #use{bottom:calc(172px + env(safe-area-inset-bottom,0px))}.touch.driving #use button{padding-top:7px;padding-bottom:7px;min-height:0}}
+.row.hop{gap:8px;margin-top:8px}.row.hop button,#menu .row.hop button{background:#1f5f86;box-shadow:0 3px 0 #123a54;min-height:42px;padding:0 14px}
+#raadio{position:fixed;left:16px;bottom:78px;display:none;background:#0005;color:#fff6df;border:0;border-radius:5px;padding:5px 10px;font-size:13px;opacity:.6;z-index:4}#raadio kbd{font-size:11px;padding:1px 5px;margin-right:6px}.playing.driving #raadio{display:block}.touch #raadio{left:12px;bottom:158px;font-size:12px;min-height:32px;padding:4px 10px}.touch #raadio kbd{display:none}
+#bDrift{position:fixed;right:160px;bottom:32px;width:72px;height:72px;border-radius:50%;border:2px solid #fff6df88;background:#2f6f9cd0;color:#fff6df;font-weight:700;font-size:15px;padding:0;display:none;touch-action:none;z-index:4}#bDrift.on{background:#c94b3a}.touch.playing.libe #bDrift{display:block}.kino #raadio{display:none!important}
+#nool{position:fixed;top:47%;width:26px;height:34px;background:#ffd23f;clip-path:polygon(0 0,100% 50%,0 100%,28% 50%);pointer-events:none;filter:drop-shadow(0 1px 3px #000);animation:nool 1s ease-in-out infinite alternate}#nool.par{right:12px}#nool.vas{left:76px;scale:-1 1}@keyframes nool{to{opacity:.55}}body:not(.playing) #nool,.kino #nool{display:none}
+.kino #todo,.kino #joy,.kino #todoB{display:none!important}.kino #toasts,.touch.kino #toasts{left:16px;top:14px}
 </style></head>
 <body>
 <script src="lae.js"></script><script>window.EDASI=new URLSearchParams(location.search);if(EDASI.has("edasi")){let t=+EDASI.get("edasi")||0;const n=Date.now();if(n-t>60000||t>n)t=n-9000;Lae(t,()=>{window.LAETUD?LAETUD():window.LAETUD=1})}</script>
@@ -56,7 +62,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:1
 <div id="tags"></div><div id="mark" hidden></div><div id="says"></div><div id="hurt"></div><div id="fade"></div>
 <div id="fx" class="hud" style="top:16px;font-size:20px"></div><div id="toasts" class="hud" style="top:64px" aria-live="polite"></div>
 <div id="jook" class="hud"><i id="promB"><i id="prom"></i></i><span id="promT"></span></div>
-<div id="gauge" class="hud" hidden><canvas width="380" height="380"></canvas></div>
+<div id="nool" hidden></div><button id="raadio"><kbd>G</kbd><span>raadio</span></button><button id="bDrift">DRIFT</button><div id="gauge" class="hud" hidden><canvas width="380" height="380"></canvas></div>
 <div id="stars" class="hud" hidden>★★★★★</div><div id="big" class="hud" hidden><b>JOOKSE MENDI EEST ÄRA</b><span></span></div>
 <div id="inv" class="hud" hidden></div>
 <div id="top" class="hud"><div id="score">0</div><div id="clock">0 €</div><div id="tools"><button id="mute">Tahan kurt olla</button><button id="pauseB">Paus</button></div></div>
@@ -66,10 +72,10 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:1
 <div id="pad" class="pad"><button id="bSwear">Kurat!</button><button id="bJump">Hüppa</button></div>
 <section id="menu" class="screen"><div class="panel"><h1>Shitbox</h1><p>Level 2: maantee</p>
 <p class="wl">Kes sa oled?</p><div id="who"></div>
-<div class="row"><button id="jatka" hidden></button></div><div class="row"><button id="go">Käivita Opel</button></div><p style="opacity:.7;font-size:14px">TEST 1</p>
-<dl class="kk"><dt>W / S</dt><dd>Gaas, pidur ja tagurpidi</dd><dt>A / D</dt><dd>Rool, jala kõnnid</dd><dt>Hiir</dt><dd>Vaata ringi, rullik suumib</dd><dt>Shift, Space</dt><dd>Jookse, hüppa</dd><dt>F, numbrid</dt><dd>Kõik nupud mis all ilmuvad</dd><dt>I</dt><dd>Poekorv</dd><dt>C</dt><dd>Pane asi käest maha</dd><dt>H / N</dt><dd>Signaal, ropenda</dd><dt>T / M / Esc</dt><dd>Ülesanded, heli, paus</dd></dl>
+<div class="row"><button id="jatka" hidden></button></div><div class="row"><button id="go">Käivita Opel</button></div><p style="opacity:.8;font-size:14px">Testimiseks alusta kohe siit:</p><div class="row hop"><button data-hop="statoil">Statoil</button><button data-hop="ment">Ment taga</button><button data-hop="greg">Greg</button><button data-hop="kalev">Kalevipoeg</button></div>
+<dl class="kk"><dt>W / S</dt><dd>Gaas, pidur ja tagurpidi</dd><dt>A / D</dt><dd>Rool, jala kõnnid</dd><dt>Hiir</dt><dd>Vaata ringi, rullik suumib</dd><dt>Shift, Space</dt><dd>Jookse, hüppa</dd><dt>Space autos</dt><dd>Käsipidur talvisel teel</dd><dt>F, numbrid</dt><dd>Kõik nupud mis all ilmuvad</dd><dt>I</dt><dd>Poekorv</dd><dt>C</dt><dd>Pane asi käest maha</dd><dt>H / N / G</dt><dd>Signaal, ropenda, raadio</dd><dt>T / M / Esc</dt><dd>Ülesanded, heli, paus</dd></dl>
 <dl class="kt"><dt>Vasak pulk</dt><dd>Gaas ja rool, jala kõnnid ja jooksed</dd><dt>Libista ekraani</dt><dd>Vaata ringi</dd><dt>Kastid all ääres</dt><dd>Tulevad ise kui midagi teha saab</dd></dl></div></section>
-<section id="paused" class="screen" hidden><div class="panel"><h2 id="pausH">paus</h2><p style="opacity:.7;font-size:14px">Shitbox level 2, TEST 1</p><div class="row"><button id="resume">Tagasi rooli</button><button id="quit">Menüü</button></div><p id="salvP" hidden>Mäng on salvestatud. Võid lehe kinni panna ja hiljem menüüst jätkata.</p><p style="font-size:14px;opacity:.8">Testimiseks: hüppab järgmise koha juurde.</p><div class="row"><button id="skip">Hüppa edasi</button></div></div></section>
+<section id="paused" class="screen" hidden><div class="panel"><h2 id="pausH">paus</h2><p style="opacity:.7;font-size:14px">Shitbox level 2, TEST 2</p><div class="row"><button id="resume">Tagasi rooli</button><button id="quit">Menüü</button></div><p id="salvP" hidden>Mäng on salvestatud. Võid lehe kinni panna ja hiljem menüüst jätkata.</p><p style="font-size:14px;opacity:.8">Testimiseks: hüppa järgmise koha juurde või vali koht.</p><div class="row"><button id="skip">Hüppa edasi</button></div><div class="row hop"><button data-hop="statoil">Statoil</button><button data-hop="ment">Ment taga</button><button data-hop="greg">Greg</button><button data-hop="kalev">Kalevipoeg</button></div></div></section>
 <section id="jail" class="screen" hidden><div><h2 id="jailH">vangis</h2><div class="row"><button id="uuesti" hidden>Proovi uuesti</button><button id="again">Alusta algusest</button><button id="card" hidden>Kasuta vanglast vabanemise kaarti</button></div></div></section>
 <script src="three.min.js"></script><script src="drinks.js"></script><script src="road.js"></script><script src="people.js"></script><script src="sound.js"></script><script src="salv.js"></script><script src="level2.js"></script>
 </body></html>

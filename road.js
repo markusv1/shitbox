@@ -36,18 +36,37 @@ const World = (() => {
   // ---------- the road: runs towards +z, right-hand side is -x. All distances are real metres.
   const CH = 80, HALF = 4, S = { zs: null }, chunks = new Map();
   const base = z => Math.sin(z * .0031) * 46 + Math.sin(z * .0083 + 1) * 11, near = z => S.zs === null ? 0 : 1 - smooth(110, 420, Math.abs(z - S.zs)), start = z => 1 - smooth(20, 260, z);
-  const cx = z => { let v = base(z) * (1 - start(z)); const k = near(z); return k ? v + (S.x - v) * k : v; };
+  const cx0 = z => { let v = base(z) * (1 - start(z)); const k = near(z); return k ? v + (S.x - v) * k : v; };
+  const cx = z => { const v = cx0(z); if (S.tz == null) return v; const k = 1 - smooth(110, 420, Math.abs(z - S.tz)); return k ? v + (S.tx - v) * k : v; };
+  // seasons further down the road: 0..1, how much autumn and how much winter there is at z
+  const aut = z => S.au == null ? 0 : smooth(S.au, S.au + 150, z), win = z => S.wi == null ? 0 : smooth(S.wi - 170, S.wi, z), fr = (x, z) => { const q = Math.sin(x * 12.9898 + z * 78.233) * 43758.5453; return q - Math.floor(q); };
+  // the forest road to the sauna: leaves the main road to the right at S.tz, d is the distance to the right from the main road
+  const SL = 960, sw = d => smooth(24, 110, d) * (Math.sin(d * .031) * 24 + Math.sin(d * .067 + 1) * 8), swk = d => (sw(d + 1) - sw(d - 1)) / 2;
+  const ARC = [0]; for (let d = 1; d <= SL; d++) ARC.push(ARC[d - 1] + Math.hypot(1, sw(d) - sw(d - 1))); const GOAL = ARC.findIndex(a => a >= 1000); // the sauna is 1 km along this road
+  const side = (x, z) => { if (S.tz == null) return 1e3; const d = S.tx - x; return d < 5 || d > SL ? 1e3 : Math.abs(z - S.tz - sw(d)) / Math.hypot(1, swk(d)); };
+  const sideD = (x, z) => side(x, z) < 34 ? S.tx - x : 0;
+  const open = (x, z) => S.tz != null && S.tx - x > 0 && S.tx - x < 25 && z < S.tz && z > S.tz - 34; // room by the signpost
+  // keeps somebody on the forest road inside its strip of forest; false when he is not there
+  function hold(p) { if (S.tz == null) return false; const d = S.tx - p.x, m = S.tz + sw(d), o = p.z - m; if (d < 40 || d > SL + 10 || Math.abs(o) > 34) return false; p.z = m + Math.max(-30, Math.min(30, o)); if (d > SL - 30) p.x = S.tx - SL + 30; return true; }
   const slope = z => (cx(z + 1) - cx(z - 1)) / 2;
   const hash = n => { let s = (Math.imul(n + 7919, 48271) >>> 0) % 2147483647 || 1; return () => (s = s * 16807 % 2147483647) / 2147483647; };
   // open fields and forest alternate, separately on both sides
-  const field = (z, sd) => Math.sin(z * .0046 + sd * 1.7) + Math.sin(z * .0113 + sd) * .5 > .35;
+  const field = (z, sd) => (S.tz == null || Math.abs(z - S.tz) > 190) && Math.sin(z * .0046 + sd * 1.7) + Math.sin(z * .0113 + sd) * .5 > .35;
   const inSt = (x, z, m = 0) => S.zs !== null && Math.abs(z - S.zs) < 44 + m && x < S.x - 3 && x > S.x - 62 - m;
-  function ground(x, z) { const d = Math.abs(x - cx(z)); if (d < 48) return 0; const k = smooth(48, 130, d); return k * (6 + 5 * Math.sin(z * .013 + (x > cx(z) ? 0 : 2)) + 3 * Math.sin(x * .05)); }
+  function ground(x, z) { const d = Math.abs(x - cx(z)); if (d < 48) return 0; const k = smooth(48, 130, d) * (S.tz != null && x < cx(z) ? smooth(150, 260, Math.abs(z - S.tz)) : 1); return k * (6 + 5 * Math.sin(z * .013 + (x > cx(z) ? 0 : 2)) + 3 * Math.sin(x * .05)); }
   // several coloured geometries glued into one, for instancing
   function glue(list) { const P = [], N = [], C = [], c = new T.Color(); for (const [g, col] of list) { const q = g.index ? g.toNonIndexed() : g; q.computeVertexNormals(); c.set(col); P.push(...q.attributes.position.array); N.push(...q.attributes.normal.array); for (let i = 0; i < q.attributes.position.count; i++) C.push(c.r, c.g, c.b); } const o = new T.BufferGeometry(); o.setAttribute('position', new T.Float32BufferAttribute(P, 3)); o.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); o.setAttribute('color', new T.Float32BufferAttribute(C, 3)); return o; }
   const vm = new T.MeshLambertMaterial({ vertexColors: true }), vf = new T.MeshLambertMaterial({ vertexColors: true, flatShading: true });
   const bark = []; for (let i = 0; i < 7; i++) bark.push([new T.BoxGeometry(.13, .07, .335).rotateY(i * 1.9).translate(Math.cos(i * 1.9) * .03, .5 + i * .72, 0), 0x2b2a28]);
+  const cone = (R, h, y, c) => [[new T.ConeGeometry(R, h, 7).translate(0, y, 0), c], [new T.ConeGeometry(R * .74, h * .74, 7).translate(0, y + h * .13 + .13, 0), 0xf4f8fb]];
+  const leafy = (a, b) => glue([[cyl(.1, .17, 5.6, 6).translate(0, 2.8, 0), 0xf2f0e8], ...bark, [new T.IcosahedronGeometry(1.7, 0).translate(0, 5.9, 0), a], [new T.IcosahedronGeometry(1.2, 0).translate(.6, 7.2, .3), b]]);
+  const twig = []; for (let i = 0; i < 9; i++) twig.push([new T.BoxGeometry(.05, 1.7, .05).translate(0, .8, 0).rotateZ(.75).rotateY(i * 2.4).translate(0, 3 + i * .42, 0), i % 3 ? 0xdfe6ea : 0x6a625c]);
   const G = {
+    birchA: leafy(0xe0a92e, 0xeec04a), birchO: leafy(0xc9622a, 0xdd8436),
+    spruceW: glue([[cyl(.16, .26, 1.8, 6).translate(0, .8, 0), 0x5a3f28], ...cone(2, 3.6, 3, 0x2c5a40), ...cone(1.55, 3.2, 5.1, 0x31634a), ...cone(1, 2.8, 7.1, 0x376b50)]),
+    pineW: glue([[cyl(.15, .24, 7.4, 6).translate(0, 3.6, 0), 0x94603f], [new T.IcosahedronGeometry(1.7, 0).scale(1, .6, 1).translate(0, 7.6, 0), 0x3a6a4a], [new T.IcosahedronGeometry(1.6, 0).scale(1, .5, 1).translate(0, 7.95, 0), 0xf2f6f9], [new T.IcosahedronGeometry(1.2, 0).scale(1, .6, 1).translate(.7, 6.6, .3), 0xe6edf2]]),
+    birchW: glue([[cyl(.05, .17, 7, 6).translate(0, 3.5, 0), 0xf2f0e8], ...bark, ...twig]),
+    bushW: glue([[new T.IcosahedronGeometry(.7, 0).scale(1, .55, 1).translate(0, .25, 0), 0xf0f5f8]]),
     spruce: glue([[cyl(.16, .26, 1.8, 6).translate(0, .8, 0), 0x6b4526], [new T.ConeGeometry(2, 3.6, 7).translate(0, 3, 0), 0x2f6b3f], [new T.ConeGeometry(1.55, 3.2, 7).translate(0, 5.1, 0), 0x377a48], [new T.ConeGeometry(1, 2.8, 7).translate(0, 7.1, 0), 0x3f8850]]),
     pine: glue([[cyl(.15, .24, 7.4, 6).translate(0, 3.6, 0), 0xa8643a], [new T.IcosahedronGeometry(1.7, 0).scale(1, .6, 1).translate(0, 7.6, 0), 0x3f7a45], [new T.IcosahedronGeometry(1.2, 0).scale(1, .6, 1).translate(.7, 6.6, .3), 0x356b3c]]),
     birch: glue([[cyl(.1, .17, 5.6, 6).translate(0, 2.8, 0), 0xf2f0e8], ...bark, [new T.IcosahedronGeometry(1.7, 0).translate(0, 5.9, 0), 0x86c04a], [new T.IcosahedronGeometry(1.2, 0).translate(.6, 7.2, .3), 0x97cf58]]),
@@ -59,27 +78,28 @@ const World = (() => {
   };
   const O = new T.Object3D(), inst = (g, l, par, sh = true, m = vf) => { if (!l.length) return; const k = new T.InstancedMesh(g, m, l.length); l.forEach(([x, y, z, s, r], i) => { O.position.set(x, y, z); O.scale.setScalar(s); O.rotation.set(0, r, 0); O.updateMatrix(); k.setMatrixAt(i, O.matrix); }); k.castShadow = sh; k.frustumCulled = false; par.add(k); return k; };
   const strip = (z0, z1, a, b, y, m, par, n = 10) => { const P = []; for (let i = 0; i < n; i++) { const p = z0 + (z1 - z0) * i / n, q = z0 + (z1 - z0) * (i + 1) / n, X = cx(p), Y = cx(q); P.push(X + a, y, p, X + a, y, q, X + b, y, p, X + b, y, p, X + a, y, q, Y + b, y, q); P.splice(-15, 1, Y + a); P.splice(-6, 1, Y + a); } const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.computeVertexNormals(); const k = new T.Mesh(g, m); k.receiveShadow = true; par.add(k); };
-  const asph = new T.MeshLambertMaterial({ color: 0x54565b }), grav = new T.MeshLambertMaterial({ color: 0xa3937a }), line = new T.MeshLambertMaterial({ color: 0xf2f2ea, emissive: 0x333330 });
+  const asph = new T.MeshLambertMaterial({ color: 0x54565b }), grav = new T.MeshLambertMaterial({ color: 0xa3937a }), line = new T.MeshLambertMaterial({ color: 0xf2f2ea, emissive: 0x333330 }), snow = new T.MeshLambertMaterial({ color: 0xe6edf3 }), ice = new T.MeshLambertMaterial({ color: 0x7d868f }), rut = new T.MeshLambertMaterial({ color: 0xb3aa9c });
 
+  const C2 = new T.Color(), kind = (t, x, z) => { const q = fr(x, z), a = aut(z), w = win(z); return q < w ? t + 'W' : t == 'birch' && q < a ? (q * 37 % 1 < .55 ? 'birchA' : 'birchO') : t; };
   function makeChunk(i) {
     const g = new T.Group(), z0 = i * CH, z1 = z0 + CH, r = hash(i), cs = [], c = new T.Color(); scene.add(g);
     // land: flat by the road, rolling further out
     const XS = [-190, -150, -115, -90, -70, -55, -44, -34, -25, -17, -10, -5.4, 5.4, 10, 17, 25, 34, 44, 55, 70, 90, 115, 150, 190], P = [], C = [], nz = 8;
-    for (let a = 0; a < nz; a++) for (let b = 0; b < XS.length - 1; b++) { const za = z0 + CH * a / nz, zb = z0 + CH * (a + 1) / nz, v = (x, z) => { const X = cx(z) + x; return [X, ground(X, z) - .03, z]; }, A = v(XS[b], za), B = v(XS[b], zb), D = v(XS[b + 1], za), E = v(XS[b + 1], zb); for (const t of [[A, B, D], [D, B, E]]) { const mx = (XS[b] + XS[b + 1]) / 2, sd = mx > 0 ? 1 : -1, f = Math.abs(mx) > 13 && Math.abs(mx) < 75 && field((za + zb) / 2, sd); c.set(f ? 0xbfa552 : Math.abs(mx) < 13 ? 0x7da548 : 0x5f8a3b); c.offsetHSL(0, 0, (r() - .5) * .035); for (const p of t) { P.push(...p); C.push(c.r, c.g, c.b); } } }
+    for (let a = 0; a < nz; a++) for (let b = 0; b < XS.length - 1; b++) { const za = z0 + CH * a / nz, zb = z0 + CH * (a + 1) / nz, v = (x, z) => { const X = cx(z) + x; return [X, ground(X, z) - .03, z]; }, A = v(XS[b], za), B = v(XS[b], zb), D = v(XS[b + 1], za), E = v(XS[b + 1], zb); for (const t of [[A, B, D], [D, B, E]]) { const mx = (XS[b] + XS[b + 1]) / 2, sd = mx > 0 ? 1 : -1, f = Math.abs(mx) > 13 && Math.abs(mx) < 75 && field((za + zb) / 2, sd); c.set(f ? 0xbfa552 : Math.abs(mx) < 13 ? 0x7da548 : 0x5f8a3b); { const zm = (za + zb) / 2, A = aut(zm), Q = win(zm); if (A) c.lerp(C2.set(f ? 0xa8864a : Math.abs(mx) < 13 ? 0xa8924a : 0x9a7a3c), A); if (Q) c.lerp(C2.set(0xe3ebf2), Q); } c.offsetHSL(0, 0, (r() - .5) * .035); for (const p of t) { P.push(...p); C.push(c.r, c.g, c.b); } } }
     const q = new T.BufferGeometry(); q.setAttribute('position', new T.Float32BufferAttribute(P, 3)); q.setAttribute('color', new T.Float32BufferAttribute(C, 3)); q.computeVertexNormals(); const land = new T.Mesh(q, vm); land.receiveShadow = true; g.add(land);
-    strip(z0, z1, -5.6, 5.6, .01, grav, g); strip(z0, z1, -HALF, HALF, .03, asph, g); strip(z0, z1, -3.72, -3.6, .045, line, g); strip(z0, z1, 3.6, 3.72, .045, line, g); for (let z = z0; z < z1; z += 10) strip(z, z + 4, -.07, .07, .045, line, g, 2);
-    const L = { spruce: [], pine: [], birch: [], crop: [], bush: [], bale: [], post: [], pole: [] };
+    const wz = win(z0 + CH / 2) > .5; strip(z0, z1, -5.6, 5.6, .01, wz ? snow : grav, g); strip(z0, z1, -HALF, HALF, .03, wz ? ice : asph, g); if (wz) { strip(z0, z1, -4.1, -3.1, .04, snow, g); strip(z0, z1, 3.1, 4.1, .04, snow, g); strip(z0, z1, -.45, .45, .042, snow, g); } strip(z0, z1, -3.72, -3.6, .045, line, g); strip(z0, z1, 3.6, 3.72, .045, line, g); for (let z = z0; z < z1; z += 10) strip(z, z + 4, -.07, .07, .045, line, g, 2);
+    const L = { spruce: [], pine: [], birch: [], birchA: [], birchO: [], spruceW: [], pineW: [], birchW: [], bushW: [], crop: [], bush: [], bale: [], post: [], pole: [] };
     for (const sd of [-1, 1]) {
-      for (let n = 0; n < 46; n++) { const z = z0 + r() * CH, d = 12 + Math.pow(r(), 1.25) * 105, x = cx(z) + sd * d, k = r(), s = .8 + r() * .55; if (field(z, sd) && d < 80 && r() > .02 || inSt(x, z, 4)) continue; const t = d < 24 ? k < .5 ? 'birch' : 'spruce' : k < .55 ? 'spruce' : k < .8 ? 'pine' : 'birch'; L[t].push([x, ground(x, z) - .1, z, s, r() * 6]); if (d < 60) cs.push({ x, z, r: .3 * s, tree: t, n: L[t].length - 1, g }); }
-      for (let n = 0; n < 130; n++) { const z = z0 + r() * CH, x = cx(z) + sd * (14 + r() * 58); if (field(z, sd) && !inSt(x, z, 3)) L.crop.push([x, ground(x, z), z, .8 + r() * .5, r() * 6]); }
+      for (let n = 0; n < 46; n++) { const z = z0 + r() * CH, d = 12 + Math.pow(r(), 1.25) * 105, x = cx(z) + sd * d, k = r(), s = .8 + r() * .55; if (field(z, sd) && d < 80 && r() > .02 || inSt(x, z, 4) || side(x, z) < 5.5 || open(x, z)) continue; const b = d < 24 ? k < .5 ? 'birch' : 'spruce' : k < .55 ? 'spruce' : k < .8 ? 'pine' : 'birch', t = kind(b, x, z); L[t].push([x, ground(x, z) - .1, z, s, r() * 6]); if (d < 60) cs.push({ x, z, r: .3 * s, tree: t, n: L[t].length - 1, g }); }
+      for (let n = 0; n < 130; n++) { const z = z0 + r() * CH, x = cx(z) + sd * (14 + r() * 58); if (field(z, sd) && !inSt(x, z, 3) && win(z) < .4) L.crop.push([x, ground(x, z), z, .8 + r() * .5, r() * 6]); }
       for (let n = 0; n < 2; n++) { const z = z0 + r() * CH, x = cx(z) + sd * (17 + r() * 34); if (field(z, sd) && !inSt(x, z, 5) && r() < .75) { L.bale.push([x, 0, z, 1, r() * 6]); cs.push({ x, z, r: .95 }); } }
-      for (let n = 0; n < 7; n++) { const z = z0 + r() * CH, x = cx(z) + sd * (9 + r() * 26); if (!inSt(x, z, 3)) L.bush.push([x, 0, z, .6 + r() * .8, r() * 6]); }
-      for (const o of [10, 50]) { const z = z0 + o, x = cx(z) + sd * 5; if (!inSt(x - 2, z)) L.post.push([x, 0, z, 1, 0]); }
+      for (let n = 0; n < 7; n++) { const z = z0 + r() * CH, x = cx(z) + sd * (9 + r() * 26); if (!inSt(x, z, 3) && side(x, z) > 4) L[fr(x, z) < win(z) ? 'bushW' : 'bush'].push([x, 0, z, .6 + r() * .8, r() * 6]); }
+      for (const o of [10, 50]) { const z = z0 + o, x = cx(z) + sd * 5; if (!inSt(x - 2, z) && !(sd < 0 && S.tz != null && Math.abs(z - S.tz) < 7)) L.post.push([x, 0, z, 1, 0]); }
     }
     const wires = []; for (const o of [0, 40]) { const z = z0 + o, x = cx(z) + 10.5; L.pole.push([x, 0, z, 1, 0]); cs.push({ x, z, r: .2 }); const zn = z + 40, xn = cx(zn) + 10.5; for (const w of [-.8, 0, .8]) for (let k = 0; k < 5; k++) for (const e of [k / 5, (k + 1) / 5]) wires.push(x + w + (xn - x) * e, 8.15 - Math.sin(e * Math.PI) * .7, z + 40 * e); }
     const wg = new T.BufferGeometry(); wg.setAttribute('position', new T.Float32BufferAttribute(wires, 3)); g.add(new T.LineSegments(wg, new T.LineBasicMaterial({ color: 0x2b2a2e })));
     g.userData.L = {}; for (const k in L) g.userData.L[k] = inst(G[k], L[k], g, k != 'crop' && k != 'post');
-    if (r() < .3 && i > 1) { const sd = r() < .5 ? -1 : 1, z = z0 + 40, x = cx(z) + sd * 34; if (!inSt(x, z, 14)) farm(g, cs, x, z, sd, r); }
+    if (r() < .3 && i > 1) { const sd = r() < .5 ? -1 : 1, z = z0 + 40, x = cx(z) + sd * 34; if (!inSt(x, z, 14) && !(S.tz != null && Math.abs(z - S.tz) < 230)) farm(g, cs, x, z, sd, r); }
     chunks.set(i, { g, cs });
   }
   function farm(g, cs, x, z, sd, r) { // a wooden house with a tin roof, seen from the road
@@ -88,9 +108,27 @@ const World = (() => {
   }
   function drop(i) { const c = chunks.get(i); scene.remove(c.g); c.g.traverse(o => { if (o.isInstancedMesh) o.dispose(); else if (o.isMesh || o.isLineSegments) o.geometry.dispose(); }); chunks.delete(i); }
   const list = []; // circles near the player
-  function update(z, all) { const a = Math.floor(z / CH); let made = 0; for (let i = a - 2; i <= a + 4; i++) if (!chunks.has(i) && (all || made++ < 1)) makeChunk(i); for (const i of [...chunks.keys()]) if (i < a - 2 || i > a + 4) drop(i); list.length = 0; for (let i = a - 1; i <= a + 1; i++) { const c = chunks.get(i); if (c) list.push(...c.cs); } list.push(...circles); if (st) st.visible = Math.abs(z - S.zs) < 420; }
+  function update(z, all) { const a = Math.floor(z / CH), lo = a - (win(z) > .5 ? 3 : 2); let made = 0; for (let i = lo; i <= a + 4; i++) if (!chunks.has(i) && (all || made++ < 1)) makeChunk(i); for (const i of [...chunks.keys()]) if (i < lo || i > a + 4) drop(i); list.length = 0; for (let i = a - 1; i <= a + 1; i++) { const c = chunks.get(i); if (c) list.push(...c.cs); } list.push(...circles); for (const q of segs) { const n = Math.abs(q.x - S.fx); q.g.visible = n < 270 && Math.abs(z - S.tz) < 330; if (n < 90 && q.g.visible) list.push(...q.cs); } if (st) st.visible = Math.abs(z - S.zs) < 420; }
   function fell(c) { const k = c.g.userData.L[c.tree]; O.position.set(0, -50, 0); O.scale.setScalar(.01); O.updateMatrix(); k.setMatrixAt(c.n, O.matrix); k.instanceMatrix.needsUpdate = true; c.r = 0; c.x = 1e6; } // take one tree away
-  function reset() { st = null; for (const i of [...chunks.keys()]) drop(i); S.zs = null; circles.length = boxes.length = surfaces.length = 0; for (const o of placed) scene.remove(o); placed.length = 0; }
+  function reset() { st = null; for (const i of [...chunks.keys()]) drop(i); S.zs = S.tz = S.au = S.wi = null; for (const q of segs) { scene.remove(q.g); q.g.traverse(o => { if (o.isInstancedMesh) o.dispose(); else if (o.isMesh) o.geometry.dispose(); }); } segs.length = 0; circles.length = boxes.length = surfaces.length = 0; for (const o of placed) scene.remove(o); placed.length = 0; }
+
+  // ---------- the forest road to Võru saun: one lane, winding, deep snow and a thick forest right beside it
+  const segs = [];
+  function turn(z, au, wi) {
+    S.au = au; S.wi = wi; S.tz = null; S.tx = cx0(z); S.tz = z; const X = S.tx, r = hash(4242), at = (d, o) => { const k = swk(d), n = Math.hypot(1, k); return [X - d + o * k / n, z + sw(d) + o / n]; };
+    for (let d0 = 4; d0 < SL + 60; d0 += 84) {
+      const g = new T.Group(), cs = [], L = { spruceW: [], pineW: [], birchW: [], bushW: [] }; scene.add(g);
+      const rib = (a, b, ya, yb, m) => { const P = []; for (let d = d0; d < Math.min(d0 + 84, SL); d += 3) { const e = d + 3, f = q => q < 16 ? 1 + (16 - q) * .09 : 1, [p, q, s, t] = [at(d, a * f(d)), at(d, b * f(d)), at(e, a * f(e)), at(e, b * f(e))]; P.push(p[0], ya, p[1], s[0], ya, s[1], q[0], yb, q[1], q[0], yb, q[1], s[0], ya, s[1], t[0], yb, t[1]); } const q = new T.BufferGeometry(); q.setAttribute('position', new T.Float32BufferAttribute(P, 3)); q.computeVertexNormals(); const k = new T.Mesh(q, m); k.receiveShadow = true; g.add(k); return k; };
+      if (d0 < SL) { rib(-1.95, 1.95, .02, .02, rut); rib(-.32, .32, .035, .035, snow); if (d0 > 5) for (const s of [-1, 1]) { const A = [[1.9, .02], [2.5, .34], [3.3, .3], [4.4, -.02]]; for (let i = 0; i < 3; i++) s > 0 ? rib(A[i][0], A[i + 1][0], A[i][1], A[i + 1][1], snow) : rib(-A[i + 1][0], -A[i][0], A[i + 1][1], A[i][1], snow); } }
+      for (let d = Math.max(d0, 13); d < d0 + 84; d += 2.5) for (const s of [-1, 1]) for (const [a, w] of [[4.4, 2.6], [7.5, 5], [14, 13], [28, 20]]) { if (a > 20 && r() < .35) { continue; } const [x, y] = d < SL ? at(d + r() * 2.5, s * (a + r() * w)) : [X - d - r() * 2.5, z + sw(SL) + s * r() * 48]; if (side(x, y) < 4 || X - x < 13 || open(x, y)) continue; const k = r(), t = k < .72 ? 'spruceW' : k < .85 ? 'pineW' : 'birchW', q = .75 + r() * .6; L[t].push([x, -.1, y, q, r() * 6]); if (a < 20) cs.push({ x, z: y, r: .3 * q, tree: t, n: L[t].length - 1, g }); }
+      for (let n = 0; n < 26; n++) { const [x, y] = at(d0 + r() * 84, (r() < .5 ? -1 : 1) * (4.4 + r() * 12)); if (side(x, y) > 4 && X - x > 13) L.bushW.push([x, 0, y, .5 + r() * .9, r() * 6]); }
+      g.userData.L = {}; for (const k in L) g.userData.L[k] = inst(G[k], L[k], g); segs.push({ g, cs, x: X - d0 - 42 });
+    }
+    const pl = mesh(new T.PlaneGeometry(1100, 620).rotateX(-Math.PI / 2), snow, X - 700, -.09, z); pl.castShadow = false; pl.receiveShadow = true; placed.push(pl);
+    { const [x, y] = at(SL - 22, 0), k = new T.Mesh(G.spruceW, vf); k.position.set(x - 1, .5, y - 5); k.rotation.set(1.5, .15, 0); k.scale.setScalar(1.25); k.castShadow = true; scene.add(k); placed.push(k); } // a fallen spruce closes the road for now
+    const o = new T.Group(), m = label(640, 200, g => { g.fillStyle = '#6b4526'; g.fillRect(0, 0, 640, 200); g.fillStyle = '#7d5432'; for (let i = 0; i < 4; i++) g.fillRect(0, i * 50 + 4, 640, 40); g.fillStyle = '#fff3d0'; g.font = '92px "Lilita One",sans-serif'; g.fillText('VÕRU SAUN', 265, 134, 450); g.beginPath(); g.moveTo(510, 82); g.lineTo(560, 82); g.lineTo(560, 50); g.lineTo(624, 100); g.lineTo(560, 150); g.lineTo(560, 118); g.lineTo(510, 118); g.fill(); });
+    mesh(new T.PlaneGeometry(4.2, 1.31).rotateY(Math.PI), m, 0, 2.3, -.07, o); mesh(new T.BoxGeometry(4.2, 1.31, .1), M.wood, 0, 2.3, 0, o); mesh(new T.BoxGeometry(4.4, .16, .34), snow, 0, 3.02, 0, o); for (const s of [-1, 1]) { mesh(cyl(.09, .1, 3, 7), M.wood, s * 1.6, 1.5, .1, o); circles.push({ x: X - 8.4 + s * 1.6, z: z - 9, r: .12 }); } o.position.set(X - 8.4, 0, z - 9); bake(o); scene.add(o); placed.push(o);
+  }
 
   // ---------- signs
   const placed = []; let st = null;
@@ -158,6 +196,14 @@ const World = (() => {
   const sky = new T.Mesh(new T.SphereGeometry(240, 20, 12), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, fog: false, uniforms: { a: { value: new T.Color() }, b: { value: new T.Color() } }, vertexShader: 'varying float h;void main(){h=normalize(position).y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'uniform vec3 a,b;varying float h;void main(){gl_FragColor=vec4(mix(b,a,smoothstep(-.02,.45,h)),1.);\n#include <colorspace_fragment>\n}' })); scene.add(sky);
   sky.material.uniforms.a.value.set(0x5fa0dd); sky.material.uniforms.b.value.set(0xffdcae); sky.scale.setScalar(1.15); sky.frustumCulled = false; scene.fog = new T.Fog(0xf3dcb8, 90, 290);
   const hemi = new T.HemisphereLight(0xe4efff, 0x7c8450, 1.7), sun = new T.DirectionalLight(0xffe6bd, 2.3); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -26, right: 26, top: 26, bottom: -26, near: 1, far: 120 }); sun.shadow.bias = -.0012; sun.shadow.normalBias = .04; scene.add(hemi, sun, sun.target);
-  function light(f) { sun.position.set(f.x + 26, f.y + 34, f.z - 18); sun.target.position.copy(f); sky.position.set(f.x, 0, f.z); }
-  return { bake, keep, scene, boxes, circles, near: list, surfaces, ground, mat, M, mesh, cyl, label, cx, slope, update, reset, fell, field, sign, station, politsei, light, HALF, get zs() { return S.zs; } };
+  const lc = (a, b, c, d, e) => a.set(b).lerp(C2.set(c), d).lerp(C2.set(e[0]), e[1]);
+  // leaves in autumn, snow in winter, always around the camera
+  const NF = 520, fall = new T.Points(new T.BufferGeometry(), new T.PointsMaterial({ color: 0xffffff, size: .1, transparent: true, opacity: .9, depthWrite: false })), FP = new Float32Array(NF * 3); for (let i = 0; i < NF * 3; i++) FP[i] = rnd() * 44; fall.geometry.setAttribute('position', new T.BufferAttribute(FP, 3)); fall.frustumCulled = false; fall.visible = false; scene.add(fall);
+  function weather(f, dt, t) {
+    const w = win(f.z), a = aut(f.z) * (1 - w), n = Math.max(w, a * .16); fall.visible = n > .02; if (!fall.visible) return; fall.geometry.setDrawRange(0, NF * n | 0); fall.material.color.set(w > .4 ? 0xffffff : 0xdf9130); fall.material.size = w > .4 ? .1 : .2; const x0 = f.x - 22, y0 = f.y - 5, z0 = f.z - 22, wr = (v, o, l) => ((v - o) % l + l) % l + o;
+    for (let i = 0; i < NF * n; i++) { const j = i * 3; FP[j] = wr(FP[j] + Math.sin(t + i) * dt * .8, x0, 44); FP[j + 1] = wr(FP[j + 1] - dt * (1.5 + i % 5 * .25), y0, 20); FP[j + 2] = wr(FP[j + 2] + Math.cos(t * .8 + i) * dt * .8, z0, 44); } fall.geometry.attributes.position.needsUpdate = true;
+  }
+  function light(f) { S.fx = f.x; const A = aut(f.z), Q = win(f.z), u = sky.material.uniforms; lc(u.a.value, 0x5fa0dd, 0x7f9dbb, A, [0x93a9be, Q]); lc(u.b.value, 0xffdcae, 0xf3cf9c, A, [0xe3eaf0, Q]); lc(scene.fog.color, 0xf3dcb8, 0xe9cda0, A, [0xdde6ed, Q]); scene.fog.near = 90 - 45 * Q; scene.fog.far = 290 - 70 * Q; lc(hemi.groundColor, 0x7c8450, 0x8a7848, A, [0xa9b4c0, Q]); hemi.intensity = 1.7 - .25 * Q; lc(sun.color, 0xffe6bd, 0xffd49a, A, [0xf2f4ff, Q]); sun.intensity = 2.3 - .9 * Q;
+    sun.position.set(f.x + 26, f.y + 34, f.z - 18); sun.target.position.copy(f); sky.position.set(f.x, 0, f.z); }
+  return { bake, keep, scene, boxes, circles, near: list, surfaces, ground, mat, M, mesh, cyl, label, cx, slope, side, sideD, hold, turn, win, weather, get tz() { return S.tz; }, get tx() { return S.tx; }, GOAL, get goal() { return [S.tx - GOAL, S.tz + sw(GOAL)]; }, toGoal: (x, z) => { const d = sideD(x, z); return d > 0 ? Math.max(0, ARC[GOAL] - ARC[Math.min(SL, Math.round(d))]) : 1000 + Math.hypot(S.tx - x, S.tz - z); }, sideAt: d => [S.tx - d, S.tz + sw(d), Math.atan2(-1, swk(d))], update, reset, fell, field, sign, station, politsei, light, HALF, get zs() { return S.zs; } };
 })();
