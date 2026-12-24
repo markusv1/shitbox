@@ -1,1 +1,3 @@
 # GitHubi kasutajanimed, üks real. Nende muudatused lähevad pärast roboti kontrolli ise mängu.
+rupert0409-lang
+retardi-o
