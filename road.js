@@ -39,7 +39,7 @@ const World = (() => {
   const cx0 = z => { let v = base(z) * (1 - start(z)); const k = near(z); return k ? v + (S.x - v) * k : v; };
   const cx = z => { const v = cx0(z); if (S.tz == null) return v; const k = 1 - smooth(110, 420, Math.abs(z - S.tz)); return k ? v + (S.tx - v) * k : v; };
   // seasons further down the road: 0..1, how much autumn and how much winter there is at z
-  const aut = z => S.au == null ? 0 : smooth(S.au, S.au + 300, z), win = z => S.wi == null ? 0 : smooth(S.wi - 300, S.wi, z), fr = (x, z) => { const q = Math.sin(x * 12.9898 + z * 78.233) * 43758.5453; return q - Math.floor(q); };
+  const aut = z => S.au == null ? 0 : smooth(S.au, S.au + 150, z), win = z => S.wi == null ? 0 : smooth(S.wi - 170, S.wi, z), fr = (x, z) => { const q = Math.sin(x * 12.9898 + z * 78.233) * 43758.5453; return q - Math.floor(q); };
   // the forest road to the sauna: leaves the main road to the right at S.tz, d is the distance to the right from the main road
   const SL = 760, sw = d => smooth(24, 110, d) * (Math.sin(d * .031) * 24 + Math.sin(d * .067 + 1) * 8), swk = d => (sw(d + 1) - sw(d - 1)) / 2;
   const side = (x, z) => { if (S.tz == null) return 1e3; const d = S.tx - x; return d < 5 || d > SL ? 1e3 : Math.abs(z - S.tz - sw(d)) / Math.hypot(1, swk(d)); };
