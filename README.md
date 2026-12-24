@@ -6,7 +6,7 @@ Loll low-poly 3D mäng Eesti saunapeost, töötab otse brauseris, ka telefonis.
 
 ## Kuidas mängu muuta
 
-Kellegi luba ega kutset pole vaja. Teed mängust oma koopia ehk forki, muudad ja proovid seda seal ning saadad siis muudatuse siia.
+Kutset pole vaja. Teed mängust oma koopia ehk forki, muudad ja proovid seda seal ning saadad siis muudatuse siia.
 
 **Üks kord:**
 
@@ -20,7 +20,7 @@ Kellegi luba ega kutset pole vaja. Teed mängust oma koopia ehk forki, muudad ja
 2. Kirjuta Claude'ile, mida muuta, ja lõppu: "Proovi järele ja pane minu enda repo main harusse."
 3. Mängi oma testlingil. Level 2 on `https://SINU-NIMI.github.io/shitbox/level2.html`.
 4. Kui kõik on hea, vajuta oma koopias **Contribute**, **Open pull request**, **Create pull request**.
-5. Robot kontrollib, kas mäng töötab, ja omanik vajutab **Merge**. Siis läheb muudatus ise mängu lingile.
+5. Robot kontrollib, kas mäng töötab, ja paneb muudatuse ise mängu. Selleks peab su kasutajanimi olema sõprade nimekirjas (`.github/sobrad.txt`), ütle see üks kord omanikule. Teiste muudatused ja roboti enda failide (`.github`) muudatused ootavad omanikku.
 
 Kes on selle repo kaastööline, võib teha haru otse siia. Tema pull requesti paneb robot ise sisse, kui mäng töötab. Mustandit (draft) robot sisse ei pane.
 
