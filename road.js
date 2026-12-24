@@ -41,7 +41,8 @@ const World = (() => {
   // seasons further down the road: 0..1, how much autumn and how much winter there is at z
   const aut = z => S.au == null ? 0 : smooth(S.au, S.au + 150, z), win = z => S.wi == null ? 0 : smooth(S.wi - 170, S.wi, z), fr = (x, z) => { const q = Math.sin(x * 12.9898 + z * 78.233) * 43758.5453; return q - Math.floor(q); };
   // the forest road to the sauna: leaves the main road to the right at S.tz, d is the distance to the right from the main road
-  const SL = 760, sw = d => smooth(24, 110, d) * (Math.sin(d * .031) * 24 + Math.sin(d * .067 + 1) * 8), swk = d => (sw(d + 1) - sw(d - 1)) / 2;
+  const SL = 960, sw = d => smooth(24, 110, d) * (Math.sin(d * .031) * 24 + Math.sin(d * .067 + 1) * 8), swk = d => (sw(d + 1) - sw(d - 1)) / 2;
+  const ARC = [0]; for (let d = 1; d <= SL; d++) ARC.push(ARC[d - 1] + Math.hypot(1, sw(d) - sw(d - 1))); const GOAL = ARC.findIndex(a => a >= 1000); // the sauna is 1 km along this road
   const side = (x, z) => { if (S.tz == null) return 1e3; const d = S.tx - x; return d < 5 || d > SL ? 1e3 : Math.abs(z - S.tz - sw(d)) / Math.hypot(1, swk(d)); };
   const sideD = (x, z) => side(x, z) < 34 ? S.tx - x : 0;
   const open = (x, z) => S.tz != null && S.tx - x > 0 && S.tx - x < 25 && z < S.tz && z > S.tz - 34; // room by the signpost
@@ -204,5 +205,5 @@ const World = (() => {
   }
   function light(f) { S.fx = f.x; const A = aut(f.z), Q = win(f.z), u = sky.material.uniforms; lc(u.a.value, 0x5fa0dd, 0x7f9dbb, A, [0x93a9be, Q]); lc(u.b.value, 0xffdcae, 0xf3cf9c, A, [0xe3eaf0, Q]); lc(scene.fog.color, 0xf3dcb8, 0xe9cda0, A, [0xdde6ed, Q]); scene.fog.near = 90 - 45 * Q; scene.fog.far = 290 - 70 * Q; lc(hemi.groundColor, 0x7c8450, 0x8a7848, A, [0xa9b4c0, Q]); hemi.intensity = 1.7 - .25 * Q; lc(sun.color, 0xffe6bd, 0xffd49a, A, [0xf2f4ff, Q]); sun.intensity = 2.3 - .9 * Q;
     sun.position.set(f.x + 26, f.y + 34, f.z - 18); sun.target.position.copy(f); sky.position.set(f.x, 0, f.z); }
-  return { bake, keep, scene, boxes, circles, near: list, surfaces, ground, mat, M, mesh, cyl, label, cx, slope, side, sideD, hold, turn, win, weather, get tz() { return S.tz; }, get tx() { return S.tx; }, get SL() { return SL; }, sideAt: d => [S.tx - d, S.tz + sw(d), Math.atan2(-1, swk(d))], update, reset, fell, field, sign, station, politsei, light, HALF, get zs() { return S.zs; } };
+  return { bake, keep, scene, boxes, circles, near: list, surfaces, ground, mat, M, mesh, cyl, label, cx, slope, side, sideD, hold, turn, win, weather, get tz() { return S.tz; }, get tx() { return S.tx; }, GOAL, get goal() { return [S.tx - GOAL, S.tz + sw(GOAL)]; }, toGoal: (x, z) => { const d = sideD(x, z); return d > 0 ? Math.max(0, ARC[GOAL] - ARC[Math.min(SL, Math.round(d))]) : 1000 + Math.hypot(S.tx - x, S.tz - z); }, sideAt: d => [S.tx - d, S.tz + sw(d), Math.atan2(-1, swk(d))], update, reset, fell, field, sign, station, politsei, light, HALF, get zs() { return S.zs; } };
 })();
