@@ -1,39 +1,43 @@
 # Pull requests from the forks of friends (.github/sobrad.txt): check the game, then merge without the owner.
-# pull_request_target takes this file and the list from main, so a pull request cannot change its own rules.
+# Runs from main, on a clock, so a pull request cannot change its own rules and nobody has to approve the run.
 name: sobrad
 on:
-  pull_request_target:
-    branches: [main]
-    types: [opened, synchronize, reopened, ready_for_review]
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_run:
+    workflows: [kontroll]
+    types: [completed]
+  workflow_dispatch:
+concurrency: sobrad
 permissions:
   contents: read
 jobs:
-  luba:
-    if: github.event.pull_request.head.repo.full_name != github.repository && !github.event.pull_request.draft
+  otsi:
+    if: github.repository == 'markusv1/shitbox'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       contents: read
       pull-requests: read
+      statuses: read
     outputs:
-      ok: ${{ steps.luba.outputs.ok }}
+      pr: ${{ steps.otsi.outputs.pr }}
+      sha: ${{ steps.otsi.outputs.sha }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
           persist-credentials: false
-      - id: luba
-        run: bash .github/luba.sh >> "$GITHUB_OUTPUT"
+      - id: otsi
+        run: bash .github/otsi.sh >> "$GITHUB_OUTPUT"
         env:
           GH_TOKEN: ${{ github.token }}
           LIST: .github/sobrad.txt
           REPO: ${{ github.repository }}
-          PR: ${{ github.event.pull_request.number }}
-          AUTHOR: ${{ github.event.pull_request.user.login }}
-          HEAD_OWNER: ${{ github.event.pull_request.head.repo.owner.login }}
   proov:
-    # runs the friend's code, so it gets no rights to change anything
-    needs: luba
-    if: needs.luba.outputs.ok == 'true'
+    # runs the friend's code, merged with the newest main, so it gets no rights to change anything
+    needs: otsi
+    if: needs.otsi.outputs.pr != ''
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -41,11 +45,12 @@ jobs:
     steps:
       - run: |
           git init -q .
-          git fetch -q --depth 1 "https://github.com/$REPO" "$SHA"
-          git checkout -q FETCH_HEAD
+          git config user.name robot && git config user.email robot@localhost
+          git fetch -q "https://github.com/$REPO" main && git checkout -q FETCH_HEAD
+          git fetch -q "https://github.com/$REPO" "$SHA" && git merge -q --no-edit FETCH_HEAD
         env:
           REPO: ${{ github.repository }}
-          SHA: ${{ github.event.pull_request.head.sha }}
+          SHA: ${{ needs.otsi.outputs.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -53,15 +58,26 @@ jobs:
       - run: npm i --no-save playwright && npx playwright install --with-deps chromium
       - run: node test/kontroll.js
   sisse:
-    needs: [luba, proov]
-    if: needs.luba.outputs.ok == 'true' && needs.proov.result == 'success'
+    needs: [otsi, proov]
+    if: always() && needs.otsi.outputs.pr != '' && (needs.proov.result == 'success' || needs.proov.result == 'failure')
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       contents: write
       pull-requests: write
+      statuses: write
     steps:
-      - run: gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --squash --match-head-commit "$SHA"
+      - run: |
+          state=failure; text="Mäng on katki või läheb teise muudatusega vastuollu. Vajuta Sync fork ja paranda."
+          if [ "$RESULT" = success ]; then
+            if gh pr merge "$PR" --repo "$REPO" --squash --match-head-commit "$SHA"; then state=success; text="Mängus"; else text="Ei saanud sisse panna. Vajuta Sync fork ja proovi uuesti."; fi
+          fi
+          gh api "repos/$REPO/statuses/$SHA" -f state="$state" -f context=sobrad -f description="$text" -f target_url="https://github.com/$REPO/actions/runs/$RUN" --silent
+          [ "$state" = success ]
         env:
           GH_TOKEN: ${{ github.token }}
-          PR: ${{ github.event.pull_request.number }}
-          SHA: ${{ github.event.pull_request.head.sha }}
+          REPO: ${{ github.repository }}
+          RUN: ${{ github.run_id }}
+          RESULT: ${{ needs.proov.result }}
+          PR: ${{ needs.otsi.outputs.pr }}
+          SHA: ${{ needs.otsi.outputs.sha }}

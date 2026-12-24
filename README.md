@@ -12,15 +12,15 @@ Kutset pole vaja. Teed mängust oma koopia ehk forki, muudad ja proovid seda sea
 
 1. Tee GitHubi konto ja vajuta https://github.com/markusv1/shitbox/fork lehel **Create fork**.
 2. Ava oma koopias **Settings**, **Pages**. Vali Branch alt **main** ja vajuta **Save**. Paari minuti pärast on sinu testversioon aadressil `https://SINU-NIMI.github.io/shitbox/`.
-3. Ava https://claude.ai/code, ühenda GitHub ja vali repo `SINU-NIMI/shitbox`.
+3. Ava Claude Code (https://claude.ai/code) või Codex (https://chatgpt.com/codex), ühenda GitHub ja vali repo `SINU-NIMI/shitbox`.
 
 **Iga kord:**
 
 1. Vajuta oma koopias **Sync fork**, siis on sul uusim mäng.
-2. Kirjuta Claude'ile, mida muuta, ja lõppu: "Proovi järele ja pane minu enda repo main harusse."
+2. Kirjuta Claude'ile või Codexile, mida muuta, ja lõppu: "Proovi järele ja pane minu enda repo main harusse." Kui Codex pakub nuppu **Create PR**, vajuta seda ja siis oma koopias **Merge**.
 3. Mängi oma testlingil. Level 2 on `https://SINU-NIMI.github.io/shitbox/level2.html`.
 4. Kui kõik on hea, vajuta oma koopias **Contribute**, **Open pull request**, **Create pull request**.
-5. Robot kontrollib, kas mäng töötab, ja paneb muudatuse ise mängu. Selleks peab su kasutajanimi olema sõprade nimekirjas (`.github/sobrad.txt`), ütle see üks kord omanikule. Teiste muudatused ja roboti enda failide (`.github`) muudatused ootavad omanikku.
+5. Robot vaatab umbes iga 10 minuti tagant, kas midagi uut on, kontrollib, kas mäng töötab, ja paneb muudatuse ise mängu. Selleks peab su kasutajanimi olema sõprade nimekirjas (`.github/sobrad.txt`), ütle see üks kord omanikule. Teiste muudatused ja roboti enda failide (`.github`) muudatused ootavad omanikku.
 
 Kes on selle repo kaastööline, võib teha haru otse siia. Tema pull requesti paneb robot ise sisse, kui mäng töötab. Mustandit (draft) robot sisse ei pane.
 
