@@ -8,3 +8,5 @@ const Salv = {
   // the "Jätka mängu" button of the menu
   menu(txt) { const b = document.getElementById('jatka'), s = Salv.get(); b.hidden = !s; if (s) b.textContent = `Jätka mängu (level ${s.lvl}${txt && s.lvl == 1 ? ', ' + s.pct + '%' : ''})`; }
 };
+// the version the players see in the menu and on pause: raise it by one with every change to the game
+const VERSIOON = 5; for (const e of document.querySelectorAll('.ver')) e.textContent = VERSIOON;
