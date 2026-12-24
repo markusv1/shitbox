@@ -1,0 +1,23 @@
+// The robot's check: opens both levels, starts them with every character, plays a little, saves and continues.
+// Run it yourself: npm i --no-save playwright && npx playwright install chromium && node test/kontroll.js
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), root = path.join(__dirname, '..');
+const TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.jpg': 'image/jpeg', '.png': 'image/png' };
+const srv = http.createServer((q, r) => { let f = path.normalize(decodeURIComponent(q.url.split('?')[0])); if (f == '/') f = '/index.html'; fs.readFile(path.join(root, f), (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': TYPE[path.extname(f)] || 'application/octet-stream' }); r.end(e ? '' : d); }); });
+const WHO = ['habe', 'kerb', 'euro', 'vargas', 'boge'], bad = [];
+(async () => {
+  await new Promise(r => srv.listen(0, r)); const U = `http://localhost:${srv.address().port}/`, b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
+  async function run(name, url, fn, touch = true) {
+    const c = await b.newContext(touch ? { viewport: { width: 734, height: 343 }, hasTouch: true, isMobile: true } : { viewport: { width: 1000, height: 600 } }), p = await c.newPage(), n = bad.length;
+    p.on('pageerror', e => bad.push(`${name}: ${e.message}`)); p.on('response', r => r.status() > 399 && !r.url().includes('favicon') && r.url().startsWith(U) && bad.push(`${name}: puudub fail ${r.url().slice(U.length)}`));
+    try { await p.goto(U + url); await p.waitForSelector('#load', { state: 'detached', timeout: 60000 }); await fn(p); } catch (e) { bad.push(`${name}: ${e.message.slice(0, 300)}`); } console.log(bad.length > n ? 'KATKI' : 'ok   ', name); await c.close();
+  }
+  const must = (v, txt) => { if (!v) throw Error(txt); };
+  // like a person on a phone: choose, start, pause, come back later
+  await run('level 1 telefonis', '', async p => { await p.tap('#who [data-w=kerb]'); await p.tap('#endless'); await p.waitForTimeout(2500); await p.tap('#pauseB'); await p.reload(); await p.waitForSelector('#load', { state: 'detached' }); await p.tap('#jatka'); await p.waitForFunction(() => document.body.classList.contains('playing')); });
+  await run('level 2 telefonis', 'level2.html', async p => { await p.tap('#who [data-w=euro]'); await p.tap('#go'); await p.waitForTimeout(2500); must(await p.evaluate(() => document.body.classList.contains('playing')), 'mäng ei alga'); });
+  // with the clock in our hands: everybody, and the main turns of the story
+  await run('level 1 tegelased', '#test', async p => { for (const w of WHO) must(await p.evaluate(w => { game.S.mode = 'menu'; game.setWho(w); game.start(true); game.step(4); game.save(); game.S.mode = 'menu'; game.cont(); game.step(1); return game.S.mode == 'play' && game.who == w; }, w), 'tegelane ' + w); }, false);
+  await run('level 1 Opel järve', '#test', async p => { must(await p.evaluate(() => { game.start(true); game.step(.3); game.opelTest(); game.step(.3); game.op('drive'); const c = game.car; c.p.set(9, .1, 18); c.face = 2.57; c.s = 8; game.key.KeyW = true; let n = 0; while (!game.rp.k && n++ < 80) game.step(.1); game.key.KeyW = false; game.step(3); return game.rp.k == 1; }), 'nööri missioon ei alga'); }, false);
+  await run('level 2 tegelased', 'level2.html#test', async p => { for (const w of WHO) must(await p.evaluate(w => { game.setWho(w); game.start(); game.step(2); game.skip(); game.step(1); game.skip(); game.step(1); game.save(); game.cont(); game.step(1); return game.S.mode == 'play' && game.S.k == 6; }, w), 'tegelane ' + w); }, false);
+  await b.close(); srv.close(); if (bad.length) { console.log('\nMäng on katki:\n' + [...new Set(bad)].join('\n')); process.exit(1); } console.log('\nMäng töötab');
+})();
