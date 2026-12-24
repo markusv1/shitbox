@@ -48,6 +48,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:1
 @media(orientation:landscape) and (max-height:500px){#inv{grid-template-columns:1fr 1fr;width:min(74vw,560px);padding:12px}#inv>b,#inv p,#inv .kinni{grid-column:1/-1;margin:0}}
 @media(max-width:700px) and (orientation:portrait){.touch #toasts{max-width:44vw;font-size:14px}.touch #toasts div{white-space:normal}.touch #toasts .huge{font-size:16px}}
 #jatka{background:#2f7a3f!important;box-shadow:0 4px 0 #17401f!important}#jatka[hidden]{display:none}.row:has(>#jatka[hidden]){display:none}
+.kino #todo,.kino #joy,.kino #todoB{display:none!important}.kino #toasts,.touch.kino #toasts{left:16px;top:14px}
 </style></head>
 <body>
 <script src="lae.js"></script><script>window.EDASI=new URLSearchParams(location.search);if(EDASI.has("edasi")){let t=+EDASI.get("edasi")||0;const n=Date.now();if(n-t>60000||t>n)t=n-9000;Lae(t,()=>{window.LAETUD?LAETUD():window.LAETUD=1})}</script>

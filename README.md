@@ -39,4 +39,4 @@ Kui sa ei taha, et muudatus kohe sisse läheb, tee pull request mustandina (draf
 ## Testimiseks
 
 - `/?opel`: Paus, siis "Hüppa Opeli juurde"
-- `/level2.html`: kohe level 2, 69 € taskus, pausi all "Hüppa edasi"
+- `/level2.html`: kohe level 2, 69 € taskus, pausi all "Hüppa edasi" viib loo järgmisse kohta
