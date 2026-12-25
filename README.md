@@ -53,7 +53,7 @@ Oma arvutis proovimiseks: `python3 -m http.server 8000` ja ava http://localhost:
 
 ## Tallinna kaart
 
-Majad, teed ja maapind on päris Tallinna avaandmetest:
+© OpenStreetMap contributors (ODbL), Maa- ja Ruumiamet, ETAK ja kõrgusandmed 2026. Majad, teed ja maapind on päris Tallinna avaandmetest:
 
 - Kaardiandmed © OpenStreetMap contributors (ODbL, https://www.openstreetmap.org/copyright), detsember 2026
 - Maa- ja Ruumiamet, Eesti topograafia andmekogu ja kõrgusmudel, detsember 2026 (avaandmete litsents); ehitisregister, detsember 2026
