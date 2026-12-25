@@ -35,8 +35,9 @@
    "height guessed": 296,
    "shed too high, lowered": 105,
    "floors cut to fit the height": 6,
-   "door from OSM": 244,
-   "no free wall, door on the least covered one": 1
+   "kind from the name": 15,
+   "filler year taken out": 333,
+   "door from OSM": 244
   },
   "Linna taga": {
    "light shaft filled": 2,
@@ -44,16 +45,18 @@
    "shed too high, lowered": 143,
    "height guessed": 420,
    "floors cut to fit the height": 2,
-   "door from OSM": 32,
-   "no free wall, door on the least covered one": 56
+   "filler year taken out": 12,
+   "kind from the name": 7,
+   "door from OSM": 32
   },
   "Lasnamäe": {
    "courtyard opened with a gateway": 11,
    "shed too high, lowered": 87,
    "height guessed": 205,
    "floors cut to fit the height": 11,
-   "door from OSM": 100,
-   "no free wall, door on the least covered one": 2
+   "filler year taken out": 49,
+   "kind from the name": 10,
+   "door from OSM": 100
   },
   "Kesklinn": {
    "courtyard opened with a gateway": 52,
@@ -61,8 +64,10 @@
    "shed too high, lowered": 209,
    "height guessed": 272,
    "floors cut to fit the height": 14,
-   "door from OSM": 278,
-   "no free wall, door on the least covered one": 1
+   "filler year taken out": 66,
+   "year from the city inventory": 72,
+   "kind from the name": 32,
+   "door from OSM": 278
   },
   "Nõmme": {
    "courtyard opened with a gateway": 1,
@@ -70,8 +75,10 @@
    "shed too high, lowered": 713,
    "height guessed": 1319,
    "floors cut to fit the height": 7,
-   "door from OSM": 121,
-   "no free wall, door on the least covered one": 21
+   "filler year taken out": 1390,
+   "kind from the name": 9,
+   "year from the city inventory": 2,
+   "door from OSM": 121
   },
   "Kristiine": {
    "courtyard opened with a gateway": 11,
@@ -79,16 +86,18 @@
    "shed too high, lowered": 255,
    "height guessed": 212,
    "floors cut to fit the height": 10,
-   "door from OSM": 142,
-   "no free wall, door on the least covered one": 5
+   "filler year taken out": 146,
+   "kind from the name": 7,
+   "door from OSM": 142
   },
   "Mustamäe": {
    "courtyard opened with a gateway": 9,
    "shed too high, lowered": 25,
    "height guessed": 87,
    "floors cut to fit the height": 11,
-   "door from OSM": 456,
-   "no free wall, door on the least covered one": 4
+   "kind from the name": 5,
+   "filler year taken out": 12,
+   "door from OSM": 456
   },
   "Pirita": {
    "courtyard opened with a gateway": 4,
@@ -96,21 +105,25 @@
    "shed too high, lowered": 181,
    "height guessed": 422,
    "floors cut to fit the height": 4,
-   "no free wall, door on the least covered one": 20,
-   "door from OSM": 16
+   "kind from the name": 7,
+   "filler year taken out": 1,
+   "door from OSM": 16,
+   "no free wall, door on the least covered one": 1
   },
   "Haabersti": {
    "courtyard opened with a gateway": 1,
    "height guessed": 448,
    "shed too high, lowered": 265,
    "floors cut to fit the height": 10,
-   "door from OSM": 318,
-   "no free wall, door on the least covered one": 37
+   "filler year taken out": 48,
+   "kind from the name": 8,
+   "door from OSM": 318
   }
  },
  "muu": {
-  "double trees left out": 1814,
-  "trees in a wall, road or water left out": 5007,
-  "quay points held up": 47
+  "crossings of water made bridges": 29,
+  "double trees left out": 1867,
+  "trees in a wall, road or water left out": 1494,
+  "quay points held up": 45
  }
 }
