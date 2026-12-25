@@ -13,7 +13,7 @@ Osa(G => {
   // ---------- the ticket inspector: c = { kas(), reisija(), pileti(), valja(), stop() }, state in ride.k
   function kontroll(o, ride, c) {
     const ok = (tekst, p, hea, halb) => { ride.k = 3; G.say(P, tekst, 2.2); G.hiljem(2.4, () => { if (!c.kas()) return; if (Math.random() < p) { G.say(c.reisija(), hea, 2.6); G.add(80, 'pilet jäi ostmata'); } else { G.say(c.reisija(), halb, 2.6); ride.visatakse = 1; G.toast('järgmises peatuses välja', 'bad'); } P.peidus = 0; }); };
-    o.push(opS('tramm_trahv', 'Maksa trahv 20 €', () => { ride.k = 3; if (G.maksa(20)) { G.say(c.reisija(), 'aitäh, mul on ka lapsed', 2.4); c.pileti(); } else { G.say(c.reisija(), 'sul pole ju midagi', 2.4); ride.visatakse = 1; } }),
+    o.push({ ...opS('tramm_trahv', 'Maksa trahv 20 €', () => { ride.k = 3; if (G.maksa(20)) { G.say(c.reisija(), 'aitäh, mul on ka lapsed', 2.4); c.pileti(); } else { G.say(c.reisija(), 'sul pole ju midagi', 2.4); ride.visatakse = 1; } }), lopp: true /* money only for a press meant for it */ },
       opS('tramm_turist', 'Ütle et oled turist', () => ok('ai em toorist', .5, 'oo, welkam', 'turist ütles KURAT')), opS('tramm_magab', 'Mängi magajat', () => ok('zzzz', .4, 'las ta magab, ilus vaadata', 'surnud ei norska')),
       opS('tramm_peitu', 'Peitu istme alla', () => { ok('pst, mind pole', .55, 'tühi iste, imelik hais', 'ma näen su kintsu'); }), opS('tramm_jookse', 'Jookse minema', () => { ride.k = 3; if (Math.random() < .7) { G.say(P, 'JOOKS, VENNAD', 2); G.add(60, 'jooksid kontrolli eest ära'); c.valja(); } else { G.say(c.reisija(), 'uks on kinni, geenius', 2.4); ride.visatakse = 1; } }));
   }
