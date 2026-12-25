@@ -2,6 +2,7 @@
 // 16 x 16 tiles, one gzipped file each (tools/l5/andmed/VORMING.md). Loaded before linn.js, which reads window.TASE.
 window.TASE = (() => {
   const AND = new URLSearchParams(location.search).get('andmed') || 'l5/andmed/', TLN = 'l4/andmed/', R = 16, PLOKKE = matchMedia('(pointer:coarse)').matches ? 6 : 16;
+  const varvid = 'e8e4da c4c4c0 808080 4a4a4c 2a2a2c a8392c 6e2a22 a65a44 cf7f6d d98a4e eecfaf dccfae e6d36a 6e4a30 8a6a4a 5c7a55 a9c49a 5a6e90 a9bfd0 d8b0b0 b9b6ae 8d959c 5f6468 9a9a94 3a3a3c a9503a cfc6a8 6c7c48 8fa9b8 b09a68'.split(' ').map(c => parseInt(c, 16)); // as VARVID of the converter
   const tln = new Set(), plokid = new Map(), laetud = new Map(), nimed = new Map(), tk = (i, j) => i * 4096 + j;
   let linn = null, meta = null, asum0 = 0;
   const bitt = (i, j) => { const bi = Math.floor(i / R), bj = Math.floor(j / R), q = plokid.get(bi + '_' + bj); if (!q) return false; const n = (i - bi * R) + (j - bj * R) * R; return !!(q[n >> 3] >> (n & 7) & 1); };
@@ -24,10 +25,10 @@ window.TASE = (() => {
     return L;
   }
   function plokk(b) { // the string table and where every tile begins
-    const L = lugeja(b, 3), s = [], t = new Map(), D = new TextDecoder(); if (b[0] != 69 || b[1] != 53 || b[2] != 1) throw Error('tundmatu kaardifail');
+    const L = lugeja(b, 3), s = [], t = new Map(), D = new TextDecoder(); if (b[0] != 69 || b[1] != 53 || b[2] != 1 && b[2] != 2) throw Error('tundmatu kaardifail');
     for (let n = L.uv(); n > 0; n--) { const l = L.uv(); s.push(D.decode(b.subarray(L.p, L.p + l))); L.p += l; }
     for (let n = L.uv(); n > 0; n--) { const i = L.u8(), l = L.uv(); t.set(i, L.p); L.p += l; }
-    return { b, s, t };
+    return { b, s, t, v: b[2] };
   }
   // the heights are coarser than the shores: land beside a lake or a river above the sea would lie under its water, so it is lifted over it (the level is found as meri.js does)
   const sees = (p, x, z) => { let s = false; for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) if (p[i + 1] > z != p[j + 1] > z && x < (p[j] - p[i]) * (z - p[i + 1]) / (p[j + 1] - p[i + 1]) + p[i]) s = !s; return s; };
@@ -42,14 +43,16 @@ window.TASE = (() => {
     const h = []; for (let z = 0; z < 17; z++) for (let x = 0; x < 17; x++) { const u = x * (n - 1) / 16, w = z * (n - 1) / 16, i = Math.min(n - 2, Math.floor(u)), j = Math.min(n - 2, Math.floor(w)), a = u - i, b = w - j, k = j * n + i; h.push(Math.round((H[k] * (1 - a) + H[k + 1] * a) * (1 - b) + (H[k + n] * (1 - a) + H[k + n + 1] * a) * b)); }
     const s = () => q.s[L.uv()], d = { h, b: [], r: [], a: [], t: null, o: [] }; let id = 0;
     for (let m = L.uv(); m > 0; m--) {
-      id += L.zz(); const k = L.u8(), st = L.u8(), f = L.u8(), ht = L.uv(), y = L.uv(), fl = L.u8(), tn = fl & 1 ? tanav(s()) : -1, nr = fl & 2 ? s() : 0, nimi = fl & 4 ? s() : 0, as = asum0 + L.uv(), pts = L.punktid(L.uv(), 2.5), N = pts.length / 2, uks = [];
+      id += L.zz(); const k = L.u8(), st = L.u8(), f = L.u8(), ht = L.uv(), y = L.uv(), fl = L.u8(), tn = fl & 1 ? tanav(s()) : -1, nr = fl & 2 ? s() : 0, nimi = fl & 4 ? s() : 0, sv = fl & 8 ? varvid[L.u8() - 1] : undefined, kv = fl & 8 ? varvid[L.u8() - 1] : undefined, as = asum0 + L.uv(), pts = L.punktid(L.uv(), 2.5), N = pts.length / 2, uks = [];
       for (let u = L.u8(); u > 0; u--) { const e = L.uv() % N, f_ = L.u8() / 255, x0 = pts[e * 2], z0 = pts[e * 2 + 1], x1 = pts[(e + 1) % N * 2], z1 = pts[(e + 1) % N * 2 + 1]; uks.push(Math.round(x0 + (x1 - x0) * f_), Math.round(z0 + (z1 - z0) * f_), (Math.round(Math.atan2(z1 - z0, x0 - x1) * 180 / Math.PI) + 360) % 360); }
-      d.b.push([id, k, st, f, ht, y, tn, nr, nimi, uks, pts, as]);
+      d.b.push([id, k, st, f, ht, y, tn, nr, nimi, uks, pts, as, sv, kv]);
     }
-    for (let m = L.uv(); m > 0; m--) { const c = L.u8(), w = L.uv(), lvl = L.zz(), nm = L.uv(), pts = L.punktid(L.uv(), 10); d.r.push([c, w, lvl, nm ? tanav(q.s[nm - 1]) : -1, pts]); }
+    for (let m = L.uv(); m > 0; m--) { const q_ = L.u8(), nr = q_ & 32 ? L.uv() : 0, w = L.uv(), lvl = L.zz(), nm = L.uv(), pts = L.punktid(L.uv(), 10); let ys; if (q_ & 64) { let y = 0; ys = []; for (let i = pts.length / 2; i > 0; i--) ys.push(y += L.zz()); } d.r.push([q_ & 7, w, lvl, nm ? tanav(q.s[nm - 1]) : -1, pts, ys, q_ >> 3 & 3, nr]); }
     for (let m = L.uv(); m > 0; m--) { const t = L.u8(), rings = []; for (let r = L.uv(); r > 0; r--) rings.push(L.punktid(L.uv(), 10)); d.a.push(rings.length > 1 ? [t, rings[0], rings.slice(1)] : [t, rings[0]]); }
     d.t = L.punktid(L.uv(), 10);
     for (let m = L.uv(); m > 0; m--) { const t = L.u8(), x = L.zz(), z = L.zz(), a = L.uv(), f = L.u8(); d.o.push([t, x, z, a, f == 1 ? s() : f == 2 ? L.uv() : 0]); }
+    d.l = []; if (q.v > 1) { for (let m = L.uv(); m > 0; m--) { const c = L.u8(); d.l.push([[35, 110, 330][c & 3], c >> 2, L.punktid(L.uv(), 10)]); } }
+    if (q.v > 1 && L.u8()) { d.mets = []; for (let i = 0; i < 4; i++) { const v = L.u8(); for (let k = 0; k < 4; k++) d.mets.push(v >> 2 * k & 3); } }
     kaldad(d); return d;
   }
   function too(bi, bj) {
@@ -72,7 +75,7 @@ window.TASE = (() => {
     return { piir: [x0, z0, x1 - x0, z1 - z0], meri: a.meri.concat(b.meri), vesi: a.vesi.concat(b.vesi), mets: a.mets.concat(b.mets), park: a.park, teed, linnaosad: a.linnaosad, asumid: a.asumid.concat(b.asumid) };
   }
   const tallinnas = (x, z) => tln.has(tk(Math.floor(x / 256), Math.floor(z / 256)));
-  const stiilid = 'rehi palk saun laut silo alevi mois moisa_abi kultuurimaja suvila_vana aiamaja peipsi tuletorn tuulik veetorn maakirik'.split(' ');
+  const stiilid = 'rehi palk saun laut silo alevi mois moisa_abi kultuurimaja suvila_vana aiamaja peipsi tuletorn tuulik veetorn maakirik vare'.split(' ');
   return { lvl: 5, nimi: 'Eesti', stiilid, kaugeR: 14000, olemas, tallinnas, linn: tabelid, ruut, kauge, kaart, nimekiri: 'l5/nimekiri.json', algus: [3660, 46798, 3.14], volvo: [3636, 46796, 1.57],
     sonad: { tere: ['nonii, rapla', 'kirik on alles, hea küll'], teine: ['kus siin alko on', 'sõidame kuhugi', 'eesti on suur, bensiin ka'], suur: 'RAPLA', kinni: 'kiriku juures pole keegi kinni jäänud. hea küll, on', serv: 'maa saab siin otsa', laen: 'Eestit' } };
 })();

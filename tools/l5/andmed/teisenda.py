@@ -1,29 +1,31 @@
 #!/usr/bin/env python3
 # Raw data of the whole country -> l5/andmed: blocks of 16 x 16 tiles, one gzipped binary file each (format in VORMING.md), indeks.json, kaart.json, kauge.json.
 # teisenda.py i0,j0,i1,j1 (tiles) or koik (the whole country); -o folder for a trial run. Tiles that Tallinn (l4/andmed) already has are left out.
-import base64, collections as C, gzip, json, math, os, re, shutil, sqlite3, sys, warnings
+import base64, collections as C, csv, gzip, json, math, os, re, shutil, sqlite3, sys, warnings
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np, pyogrio, rasterio, shapely
 from rasterio.windows import Window, from_bounds
 from shapely import STRtree, box, prepare
 from shapely.geometry import LineString, Point, Polygon
 from shapely.geometry.polygon import orient
-from shapely.ops import unary_union
+from shapely.ops import substring, unary_union
 from pyproj import Transformer
 SIIN = os.path.dirname(os.path.abspath(__file__)); JUUR = os.path.abspath(SIIN + '/../../..'); sys.path.append(JUUR + '/tools/l4/andmed')
 from reeglid import KIND, STIIL, K, ST, ELU, kind, stiil, nimest
+from lae import METS
 warnings.filterwarnings('ignore')
 T = os.environ.get('TOORED', SIIN + '/../../../../toored'); GPKG = T + '/etak/ETAK_EESTI_GPKG.gpkg'
 X0, Y0, S, R = 542000, 6588000, 256, 16                               # R: tiles in the side of a block
 KODU = {'korter', 'eramu', 'ridaelamu', 'kuur', 'garaaz'}              # homes and what belongs to them: no address, no name
 KEELATUD = re.compile(r'''www\.|https?:|@|\w\.(ee|com|org|net|eu|lv|fi|ru|app|io)\b|\d[\d ]{5,}\d|\bFIE\b|\b(dr|prof)\.? |notar|advokaa|vandetõlk|loomaarst|permanently closed|\bkodu$|\|''', re.I)
-# a name of a house is shown only when it is an institution or a shop chain: names of small firms often carry a person's name
-ASUTUS = re.compile(r'kirik|kabel|palvela|palvemaja|pastoraat|kool\b|gümnaasium|lasteaed|raamatukogu|muuseum|kultuurimaja|kultuurikeskus|rahvamaja|seltsimaja|vallamaja|riigimaja|valitsus|jaoskond|komando|haigla|tervisekeskus|polikliinik|jaam\b|jaama hoone|terminal|spordihoone|spordihall|spordikeskus|staadion|ujula|võimla|veetorn|tuletorn|mõisa |mõis$|loss$|keskus$|kaubamaja|turg$|postkontor', re.I)
+# a name of a house is shown only when it is a public institution or a shop chain (of the `keskus`es only the public kinds): names of small firms often carry a person's name
+ASUTUS = re.compile(r'kirik|kabel|palvela|palvemaja|pastoraat|kool\b|gümnaasium|lasteaed|raamatukogu|muuseum|kultuurimaja|kultuurikeskus|rahvamaja|seltsimaja|vallamaja|riigimaja|valitsus|jaoskond|komando|haigla|tervisekeskus|polikliinik|jaam\b|jaama hoone|reisiterminal|spordihoone|spordihall|spordikeskus|staadion|ujula|võimla|veetorn|tuletorn|mõisa |mõis$|loss$|turg$|postkontor|'
+                    r'(kultuuri|noorte|külastus|tervise|tervisespordi|spordi|huvi|huviala|päeva|vaba ?aja|kogukonna|küla|loodus|looduse|haridus|kutseõppe|perearsti|sotsiaal|teadus|info|vee|pitsi|käsitöö)[- ]?keskus$|(vald|valla|vallavalitsuse)\b.*(teenus|teenindus)keskus$|pärdi keskus$', re.I)
 KETID = re.compile(r'\b(selver|rimi|maxima|coop|konsum|prisma|lidl|grossi|olerex|alexela|neste|circle k|hepa|jetoil|terminal oil)\b', re.I)
-ERA = re.compile(r'autokool|hambaravi|salong|stuudio|büroo|töökoda|trahter|\bvilla\b|\b(OÜ|AS|MTÜ|FIE|UÜ)\b', re.I)
+ERA = re.compile(r'apteek|energia sk|konesko|\bforus\b|\bnet spordi|transmark|autokool|hambaravi|salong|stuudio|büroo|töökoda|trahter|\bvilla\b|\b(OÜ|AS|MTÜ|FIE|UÜ)\b', re.I)
 def nimi_ok(n, k): return n if n and k not in KODU and not KEELATUD.search(n) and not ERA.search(n) and (KETID.search(n) or ASUTUS.search(n)) else 0
 # styles level 4 does not have, after its own 31: the order is kept in l5/allikas.js
-UUED = 'rehi palk saun laut silo alevi mois moisa_abi kultuurimaja suvila_vana aiamaja peipsi tuletorn tuulik veetorn maakirik'.split()
+UUED = 'rehi palk saun laut silo alevi mois moisa_abi kultuurimaja suvila_vana aiamaja peipsi tuletorn tuulik veetorn maakirik vare'.split()
 ST = {**ST, **{n: len(STIIL) + i for i, n in enumerate(UUED)}}
 KUURORT = {'Pärnu linn', 'Haapsalu linn', 'Kuressaare linn', 'Narva-Jõesuu linn'}
 PEIPSI = {'Raja', 'Kükita', 'Tiheda', 'Kasepää', 'Omedu', 'Kallaste', 'Nina', 'Kolkja', 'Sofia', 'Logoza', 'Varnja', 'Voronja', 'Kikita', 'Suur-Kolkja', 'Väike-Kolkja', 'Piirissaare', 'Mustvee', 'Lohusuu', 'Tooni', 'Saburi', 'Alatskivi'}
@@ -32,7 +34,7 @@ def maastiil(b, kula, asumi, taisnimi):                                  # -> th
     nimed = nim + ' ' + str(b['n'] or '').lower()
     for w, st in (('tuletorn|majakas', 'tuletorn'), ('tuuleveski|tuulik\\b', 'tuulik'), ('veetorn', 'veetorn')):
         if re.search(w, nimed): return st
-    if b['ty'] == 'Vare': return None
+    if b['ty'] == 'Vare': return 'vare'                                  # low broken walls, whatever it once was
     if k == 'kirik': return None if re.search(r'pastoraat|kirikumõis|köstri', nimed) else 'maakirik'
     if b['o'].get('historic') == 'manor' or re.search(r'mõisa (peahoone|härrastemaja)|härrastemaja|mõisahoone', nimed): return 'mois'
     if re.search(r'rahvamaja|seltsimaja|kultuurimaja|klubihoone', nimed) and f <= 3: return 'kultuurimaja'
@@ -52,6 +54,38 @@ def maastiil(b, kula, asumi, taisnimi):                                  # -> th
         if vana and taisnimi in KUURORT and (f >= 2 or A > 140): return 'suvila_vana'
     if k == 'korter' and kula and 2 <= f <= 4 and 1945 <= b['Y'] < 1993: return 'alevi'
     return None
+
+# true colours of a house: an index into VARVID (the same list as `varvid` in l5/allikas.js), 0 = not known, the style chooses
+VARVID = [int(c, 16) for c in 'e8e4da c4c4c0 808080 4a4a4c 2a2a2c a8392c 6e2a22 a65a44 cf7f6d d98a4e eecfaf dccfae e6d36a 6e4a30 8a6a4a 5c7a55 a9c49a 5a6e90 a9bfd0 d8b0b0 b9b6ae 8d959c 5f6468 9a9a94 3a3a3c a9503a cfc6a8 6c7c48 8fa9b8 b09a68'.split()]
+NIMED = dict(white='e8e4da', lightgrey='c4c4c0', lightgray='c4c4c0', silver='c4c4c0', grey='808080', gray='808080', darkgrey='4a4a4c', darkgray='4a4a4c', black='2a2a2c', red='a8392c', darkred='6e2a22', maroon='6e2a22', orange='d98a4e',
+             beige='dccfae', yellow='e6d36a', brown='6e4a30', green='5c7a55', darkgreen='5c7a55', lightgreen='a9c49a', blue='5a6e90', lightblue='a9bfd0', pink='d8b0b0', tan='b09a68')
+def lahim_varv(h): c = int(h, 16); return 1 + min(range(len(VARVID)), key=lambda k: sum(((c >> q & 255) - (VARVID[k] >> q & 255)) ** 2 * w for q, w in ((16, 3), (8, 4), (0, 2))))
+def varv(t):                                                           # '#cf7f6d', 'gray' -> index, 0 when it says nothing
+    t = NIMED.get(str(t or '').strip().lower().replace(' ', ''), str(t or '').strip().lstrip('#').lower())
+    if len(t) == 3: t = ''.join(q + q for q in t)
+    return lahim_varv(t) if re.fullmatch('[0-9a-f]{6}', t) else 0
+SEIN = dict(brick='a65a44', concrete='b9b6ae', cement_block='b9b6ae', panel='b9b6ae', metal='8d959c', glass='8fa9b8', mirror='8fa9b8', stone='cfc6a8', limestone='cfc6a8')   # plaster says nothing of the colour
+PUIT = ('a8392c', 'e6d36a', '5c7a55', '8a6a4a', 'dccfae')              # wooden walls are painted in these, one by the id
+KATUS = dict(metal='5f6468', roof_tiles='a9503a', tile='a9503a', eternit='9a9a94', tar_paper='3a3a3c', grass='6c7c48', concrete='808080', slate='4a4a4c', thatch='b09a68', wood='6e4a30')
+def varvid(t, i):                                                      # OSM-like tags -> (wall, roof)
+    m = str(t.get('building:material', '')).lower(); k = str(t.get('roof:material', '')).lower()
+    w = varv(t.get('building:colour')) or (lahim_varv(PUIT[i % 5]) if m == 'wood' else lahim_varv(SEIN[m]) if m in SEIN else 0)
+    return w, varv(t.get('roof:colour')) or (lahim_varv(KATUS[k]) if k in KATUS else 0)
+# TOORED/materjal.csv, if somebody gets it from the building register: ehr_gid;sein;katus with the materials in Estonian
+EESTI_S = (('krohv', 'plaster'), ('klaas', 'glass'), ('telli', 'brick'), ('betoon|paneel|plokk', 'concrete'), ('metall|plekk|teras|profiil', 'metal'), ('puit|palk|laud', 'wood'), ('kivi|paas', 'limestone'))
+EESTI_K = (('eterniit', 'eternit'), ('rull|bituumen|papp|sbs|pvc', 'tar_paper'), ('plekk|metall|teras|profiil', 'metal'), ('õlg|roog', 'thatch'), ('puit|sindel|laast|laud', 'wood'), ('muru', 'grass'), ('kivi', 'roof_tiles'))
+def eesti(t, T_): return next((v for w, v in T_ if re.search(w, str(t or '').lower())), '')
+def materjalid():
+    f = T + '/materjal.csv'
+    if not os.path.exists(f): return {}
+    return {q['ehr_gid']: {'building:material': eesti(q['sein'], EESTI_S), 'roof:material': eesti(q['katus'], EESTI_K)} for q in csv.DictReader(open(f, encoding='utf-8-sig'), delimiter=';')}
+
+def yle(name):                                                         # the country-wide OSM lists of osm.py, sorted by block
+    out = C.defaultdict(list); f = f'{T}/osm_yle/{name}.json'
+    if not os.path.exists(f): raise SystemExit('missing ' + f + ': python osm.py yle')
+    for e in sorted(json.load(open(f)), key=lambda e: (e['type'], e['id'])):
+        c = e if 'lat' in e else e['center']; x, z = ll(c['lon'], c['lat']); out[math.floor(x / S / R), math.floor(z / S / R)].append((x, z, e['tags']))
+    return out
 
 tr = Transformer.from_crs(4326, 3301, always_xy=True)
 def ll(lon, lat): e, n = tr.transform(lon, lat); return e - X0, Y0 - n
@@ -120,14 +154,97 @@ def lyhike(p, x0, z0, q):                                              # without
     if len(o) > 1 and o[0] == o[-1]: o.pop()
     return o
 
+# ---------- the decks of bridges, once for the whole country (so that a long one is the same from every block)
+def tasemed(where, *cols):                                             # road pieces of the whole layer -> (id, line, its ends, values...), by id
+    m, _, geom, data = pyogrio.raw.read(GPKG, layer='E_501_tee_j', columns=['etak_id', *cols], where=where)
+    d = dict(zip(m['fields'], data)); P = []
+    for g, *q in zip(oma(shapely.force_2d(shapely.from_wkb(geom))), *[d[c] for c in ('etak_id', *cols)]):
+        for l in jooned(g)[:1]: c = l.coords; P.append((int(q[0]), l, tuple((round(x, 1), round(z, 1)) for x, z in (c[0], c[-1])), *q[1:]))
+    return sorted(P, key=lambda p: p[0])
+def pikkus(g): c = np.array(g.coords); return np.concatenate([[0], np.cumsum(np.hypot(*np.diff(c, axis=0).T))])
+def sillad():   # -> decks: etak_id of a road above the ground -> (line, metres along, height there); split: etak_id of a road raised only in places -> (line, metres, height, raised [from, to] parts)
+    P = [(i, shapely.segmentize(g, 15), ends, (n_(a) > 0, n_(l) > 0), ty) for i, g, ends, a, l, ty in tasemed('(a_tasand > 0 OR l_tasand > 0) AND a_tasand >= 0 AND l_tasand >= 0', 'a_tasand', 'l_tasand', 'tyyp_t')]
+    N = C.defaultdict(list); maas = set()                                # node -> pieces; maas: nodes on the ground
+    juur = {}
+    def leia(n):
+        while juur.setdefault(n, n) != n: juur[n] = juur[juur[n]]; n = juur[n]
+        return n
+    for i, g, ends, up, ty in P:
+        juur[leia(ends[0])] = leia(ends[1])
+        for k in (0, 1):
+            N[ends[k]].append((ends[1 - k], max(g.length, 1)))
+            if not up[k]: maas.add(ends[k])
+    maas |= {n for n, q in N.items() if len(q) < 2}                      # where the deck goes on with nothing, it comes down
+    def maa(x, z): return maapind(np.min(x), np.min(z), np.max(x), np.max(z))(x, z)
+    korgus = {n: float(maa(*n)) for n in sorted(N)}
+    ohus = sorted(n for n in N if n not in maas)                         # between the abutments the deck runs straight
+    for _ in range(300):
+        for n in ohus: korgus[n] = sum(korgus[q] / L for q, L in N[n]) / sum(1 / L for q, L in N[n])
+    D = []; tost = C.defaultdict(float); ristub = set()
+    for i, g, ends, up, ty in P:
+        c = np.array(g.coords); at = pikkus(g); x0, z0, x1, z1 = g.bounds; h = maa(c[:, 0], c[:, 1]); a, b = korgus[ends[0]], korgus[ends[1]]
+        if g.length > 200 and not (up[0] and up[1]):                     # long with one end up: on the ground, rising to the deck over the last 60 m
+            u = np.clip(1 - (at if up[0] else at[-1] - at) / 60, 0, 1); y = h + ((a if up[0] else b) - h) * u
+        else: y = a + (b - a) * at / (at[-1] or 1)
+        vees = np.zeros(len(c), bool)                                    # over water the deck stands clear of it
+        for kiht in ('E_201_meri_a', 'E_202_seisuveekogu_a', 'E_203_vooluveekogu_a'):
+            for w, in loe(kiht, (x0 - 1, z0 - 1, x1 + 1, z1 + 1)): vees |= shapely.intersects_xy(w, c[:, 0], c[:, 1])
+        if vees.any(): ristub.add(i)
+        # what passes under it: a railway or a road on the ground, met somewhere in the middle of both
+        all_ = [q for q, in loe('E_502_roobastee_j', g.bounds)] + [q for q, t, p, r in loe('E_501_tee_j', g.bounds, 'tyyp_t', 'a_tasand', 'l_tasand') if t not in ('Rada', 'Muu tee', 'Kergliiklustee') and not n_(p) and not n_(r)]
+        for q in all_:
+            x = shapely.intersection(g, q)
+            for pt in getattr(x, 'geoms', [x]):
+                if pt.is_empty or pt.geom_type != 'Point': continue
+                if min(pt.distance(Point(e)) for l in jooned(q) for e in (l.coords[0], l.coords[-1])) < 2 or min(pt.distance(Point(e)) for e in ends) < 2: continue
+                ristub.add(i); k = leia(ends[0]); tost[k] = max(tost[k], min(7., float(maa(pt.x, pt.y)) + 5.5 - float(np.interp(g.project(pt), at, y))))
+        D.append((i, g, ends, at, y, h, np.where(vees, 1.5, 0)))
+    out = {i: (g, at, np.maximum(y + tost.get(leia(ends[0]), 0), h + vesi)) for i, g, ends, at, y, h, vesi in D}
+    pinnal = {}                                                          # long ones that lie on the ground for a part: (line, metres, height, raised [from, to] parts)
+    for i, g, ends, at, y, h, vesi in D:
+        if g.length <= 200: continue
+        uhed = []
+        for k in np.flatnonzero(out[i][2] - h > .3):
+            a, b = float(at[max(0, k - 1)]), float(at[min(len(at) - 1, k + 1)])
+            if uhed and a <= uhed[-1][1] + 20: uhed[-1][1] = b
+            else: uhed.append([a, b])
+        if uhed != [[0, float(at[-1])]]: pinnal[i] = (g, at, out[i][2], uhed)
+    # ramps: a raised abutment takes the roads that leave it up with it, falling back to the ground over 90 m
+    T = tasemed("a_tasand = 0 AND l_tasand = 0 AND tyyp_t <> 'Rada'"); O = C.defaultdict(list); G_ = {}
+    for i, g, ends in T:
+        for k in (0, 1): O[ends[k]].append((i, k))
+        G_[i] = (g, ends)
+    R = C.defaultdict(list)
+    for n in sorted(maas & set(N)):
+        lift = tost.get(leia(n), 0)
+        if lift < .5: continue
+        jarg = [(0, n)]; kaidud = set()
+        while jarg:
+            d, m = jarg.pop(0)
+            for i, k in O.get(m, []):
+                if i in kaidud or d >= 90: continue
+                kaidud.add(i); g, ends = G_[i]; p = min(g.length, 90 - d); R[i].append((k, p, d, lift)); jarg.append((d + g.length, ends[1 - k]))
+    ramp = {}
+    for i in sorted(R):
+        g = shapely.segmentize(G_[i][0], 10); c = np.array(g.coords); at = pikkus(g); h = maa(c[:, 0], c[:, 1]); y = h.copy(); osad = []
+        for k, p, d, lift in R[i]:
+            u = at if k == 0 else at[-1] - at; y = np.maximum(y, np.where(u <= p, h + lift * np.clip(1 - (d + u) / 90, 0, 1), h)); osad.append((0, p) if k == 0 else (at[-1] - p, at[-1]))
+        uhed = []
+        for a, b in sorted(osad):
+            if uhed and a <= uhed[-1][1] + 1: uhed[-1][1] = max(uhed[-1][1], b)
+            else: uhed.append([a, b])
+        ramp[i] = (g, at, y, uhed)
+    return out, {**ramp, **pinnal}
+
 # ---------- one block
 G = {}
 def alusta():
     vallad, asumid, geo, linn, taisnimed = asustused()
     g = shapely.make_valid(oma(np.array([shapely.geometry.shape(q) for q in geo])))
     d = rasterio.open(T + '/dtm25.tif')
-    G.update(vallad=vallad, asumid=asumid, linn=linn, taisnimed=taisnimed, asumg=g, asumt=STRtree(g), osm=osmid(), dtm=d, db=sqlite3.connect(f'file:{T}/ehr.sqlite?mode=ro', uri=True),
+    G.update(vallad=vallad, asumid=asumid, linn=linn, taisnimed=taisnimed, asumg=g, asumt=STRtree(g), osm=osmid(), dtm=d, varvid=yle('varvid'), tuul=yle('tuul'), mets=np.load(T + '/mets.npy', mmap_mode='r'), materjal=materjalid(), db=sqlite3.connect(f'file:{T}/ehr.sqlite?mode=ro', uri=True),
              tallinn={(i, j) for i, j, n in json.load(open(JUUR + '/l4/andmed/linn.json'))['tiles']})
+    G['sild'], G['ramp'] = sillad()
 
 def maapind(x0, z0, x1, z1):                                           # the terrain model around a box -> a function of x, z
     d = G['dtm']; w = from_bounds(x0 + X0 - 60, Y0 - z1 - 60, x1 + X0 + 60, Y0 - z0 + 60, d.transform).round_offsets().round_lengths()
@@ -142,6 +259,14 @@ def maapind(x0, z0, x1, z1):                                           # the ter
                 k = (fu if A else 1 - fu) * (fv if B else 1 - fv); m = ~np.isnan(h); s += np.where(m, h * k, 0); w += np.where(m, k, 0)
         return np.where(w > .01, s / np.maximum(w, .01), 0)
     return maa
+
+def peenus(maa, tx, tz):                                              # how many heights in a row a tile needs: the coarsest that is nowhere more than 0.8 m off the 16 m one
+    H = maa(*np.meshgrid(tx + np.arange(17) * 16, tz + np.arange(17) * 16))
+    for n in (5, 9):
+        k = 16 // (n - 1); Q = H[::k, ::k]; u = np.arange(17) / k; i = np.minimum(u.astype(int), n - 2); f = u - i
+        A = Q[i] * (1 - f)[:, None] + Q[i + 1] * f[:, None]
+        if np.abs(A[:, i] * (1 - f) + A[:, i + 1] * f - H).max() <= .8: return n
+    return 17
 
 def asum(x, z):
     q = Point(x, z); g = G['asumg']
@@ -224,6 +349,30 @@ def liigid(B, osm, mt):                                                # kind, s
         m = re.match(r'^(.*?)\s+(\d+[a-zA-Z]?(?:/\d+[a-zA-Z]?)*)$', b['ad'].split('//')[0].strip())
         b['st'], b['nr'] = (re.sub(r'\btänav$', 'tn', m[1]), m[2]) if m and b['k'] not in KODU else ('', '')
 
+RIIGIKAITSE = re.compile(r'kaitsevä|kaitseliit|politsei|vangla|piirivalve|sõjaväe', re.I)
+def moisad(B, mt, osm):                                                # the main house of a manor OpenStreetMap knows, whatever it is used as now
+    M = sorted([(('building' not in t), x, z, t) for x, z, ty, t in osm if t.get('historic') == 'manor' and t.get('building') != 'ruins'], key=lambda q: q[:3])
+    tehtud = []
+    for _, x, z, t in M:
+        if any(math.dist((x, z), q) < 200 for q in tehtud): continue
+        q = Point(x, z); V = [B[k] for k in mt.query(q.buffer(60), predicate='intersects') if B[k]['ty'].startswith('Elu') and B[k]['A'] >= 150]
+        if not V: continue
+        b = max(V, key=lambda b: (b['g'].distance(q) < 1, b['A'], -b['id'])); tehtud.append((x, z))
+        if t.get('military') or t.get('amenity') in ('police', 'prison') or RIIGIKAITSE.search(b['nim'] + ' ' + str(t.get('operator', '')) + ' ' + ' '.join(n[1] for n in b['on'])): continue
+        b['s'] = 'mois'
+
+def tornid(B, mt, osm):                                                # lighthouses: the small house that holds the point, else a thing of its own -> [(x, z, height, thing or not)]
+    out = []
+    for x, z, t in sorted([(x, z, t) for x, z, ty, t in osm if t.get('man_made') == 'lighthouse'], key=lambda q: q[:2]):
+        if any(math.dist((x, z), q[:2]) < 10 for q in out): continue
+        suur = 'tuletorn' in str(t.get('name', '')).lower() or t.get('seamark:type') in ('light_major', 'landmark')
+        h = arv(str(t.get('height', '')).replace(',', '.').split(' ')[0]); h = round(min(90, max(5, h))) if h else 20 if suur else 8
+        V = [B[k] for k in mt.query(Point(x, z).buffer(3), predicate='intersects') if B[k]['A'] < 400 and B[k]['ty'] != 'Vare'] if mt else []
+        if V:
+            b = min(V, key=lambda b: (b['g'].distance(Point(x, z)), b['id'])); b['s'] = 'tuletorn'; b['H'] = max(b['H'], h)
+        out.append((x, z, h, not V))
+    return out
+
 def moisaabi(B):                                                        # old stone houses and barns near a manor house are its outbuildings
     M = [b for b in B if b['s'] == 'mois']
     if not M: return
@@ -231,6 +380,12 @@ def moisaabi(B):                                                        # old st
     for b in B:
         if b['s'] in ('mois', 'maakirik', 'tuulik', 'veetorn') or b['ty'] == 'Vare' or not len(t.query(Point(b['x'], b['z']), predicate='dwithin', distance=300)): continue
         if re.search(r'\btall\b|\bait\b|viinaköök|viinavabrik|karjakastell|valitseja|tõllakuur|jääkelder|sepikoda', b['nim']) or b['A'] > 140 and b['k'] in ('kuur', 'ladu', 'toostus', 'muu', 'eramu') and (b['y'] and b['y'] < 1919 or not b['y'] and b['k'] in ('ladu', 'muu')): b['s'] = 'moisa_abi'
+
+def varvi(B, mt, osm):
+    for b in B: b['v'] = varvid(G['materjal'][b['e'][0]], b['id']) if b['e'] and b['e'][0] in G['materjal'] else (0, 0)
+    for x, z, t in osm:
+        for k in mt.query(Point(x, z), predicate='intersects'):
+            w, k_ = varvid(t, B[k]['id']); a, c = B[k]['v']; B[k]['v'] = (w or a, k_ or c)
 
 def uksed(B, mt, TEED, teet, vesit, osm):                              # doors: (edge, place on the edge 0..255)
     sisse = C.defaultdict(list)
@@ -291,9 +446,11 @@ def uksed(B, mt, TEED, teet, vesit, osm):                              # doors: 
         b['u'] = [(e, round(u * 255)) for e, u, p in out]
 
 PEATEE = {'Põhimaantee', 'Tugimaantee', 'Kõrvalmaantee', 'Ramp või ühendustee'}
+KATE = {'Kruuskate': 1, 'Pinnas': 2, 'Kivikate': 3}                      # road surface; asphalt and the rest 0
 def teed(lai, majat):
     out = []
-    for g, ty, th, w, a, l, ads, nimi, kate in loe('E_501_tee_j', lai, 'tyyp_t', 'tahtsus_t', 'laius', 'a_tasand', 'l_tasand', 'ads_nimetus', 'nimetus', 'teekate_t'):
+    for g, ty, th, w, a, l, ads, nimi, kate, nr, sid in loe('E_501_tee_j', lai, 'tyyp_t', 'tahtsus_t', 'laius', 'a_tasand', 'l_tasand', 'ads_nimetus', 'nimetus', 'teekate_t', 'tee', 'etak_id'):
+        nr = int(n_(nr)) if ty in PEATEE and 0 < n_(nr) < 100000 else 0      # state roads only: 1..11 main, 12..95 support, five digits side
         w = arv(w); c = 0 if ty in PEATEE or th == 'Põhitänav' else 3 if th == 'Jalgtänav' or ty in ('Kergliiklustee', 'Rada') else 2 if th == 'Kvartalisisene tänav' or ty == 'Muu tee' else 1
         if ty == 'Kõrvalmaantee' and (w or 6) < 7: c = 1
         if not w: w = 1.6 if kate == 'Pinnas' else 2.4 if c == 3 else 4
@@ -303,9 +460,9 @@ def teed(lai, majat):
         q = (int(n_(a)), int(n_(l))); lvl = -1 if min(q) < 0 else max(q)
         name = s_(ads) or s_(nimi)
         if c == 3 and th != 'Jalgtänav' and not s_(nimi): name = ''
-        for q_ in jooned(g): out.append((c, w, lvl, re.sub(r'\btänav$', 'tn', name), q_))
+        for q_ in jooned(g): out.append((c, w, lvl, re.sub(r'\btänav$', 'tn', name), q_, KATE.get(kate, 0), nr, int(sid)))
     for g, ty in loe('E_502_roobastee_j', lai, 'tyyp_t'):
-        for q_ in jooned(g): out.append((6, 3.2, 0, '', q_))
+        for q_ in jooned(g): out.append((6, 3.2, 0, '', q_, 0, 0, 0))
     return out
 
 # area types: 0 sea, 1 lake or river, 2 forest, 3 park or bushes, 4 sand, 5 paved square, 6 car park, 7 sports ground, 8 cemetery, 9 bare or industrial, 10 yard, 11 field, 12 reeds or bog, 13 runway
@@ -341,25 +498,44 @@ def plokk(arg):
     B = majad(kast, lai, MERI); mt = STRtree([b['g'] for b in B]) if B else None
     TEED = teed(lai, mt); teet = STRtree([t[4] for t in TEED]) if TEED else None
     if B:
-        liigid(B, osm, mt); moisaabi(B); uksed(B, mt, TEED, teet, vesit, osm)
+        liigid(B, osm, mt); moisad(B, mt, osm); moisaabi(B); varvi(B, mt, [q for a in (-1, 0, 1) for b in (-1, 0, 1) for q in G['varvid'].get((bi + a, bj + b), [])]); uksed(B, mt, TEED, teet, vesit, osm)
+    TORNID = tornid(B, mt, osm)
     S_tabel = []; S_i = {}
     def sona(t):
         if t not in S_i: S_i[t] = len(S_tabel); S_tabel.append(t)
         return S_i[t]
-    W = {t: dict(b=[], r=[], a=[], t=[], o=[]) for t in tiles}; kt = list(W); kp = STRtree([box(i * S, j * S, i * S + S, j * S + S) for i, j in kt])
+    W = {t: dict(b=[], r=[], a=[], t=[], o=[], l=[]) for t in tiles}; kt = list(W); kp = STRtree([box(i * S, j * S, i * S + S, j * S + S) for i, j in kt])
     for b in B:
         if b['t'] in W: W[b['t']]['b'].append(b)
-    for c, w, lvl, name, g in TEED:
+    for c, w, lvl, name, g, kate, nr, sid in TEED:
         g = g.simplify(1.3 if c < 3 else 1)
         if g.length < .6: continue
+        if lvl >= 0 and sid in G['ramp']:                                 # on the ground in places, a deck or a ramp up to one in others
+            _, at, y, osad = G['ramp'][sid]; L = g.length; cuts = sorted({0, L, *[v for a, b in osad for v in (a, b)]})
+            for a, b in zip(cuts, cuts[1:]):
+                if b - a < .6: continue
+                q = substring(g, a, b); up = any(x - .1 <= (a + b) / 2 <= y_ + .1 for x, y_ in osad)
+                for k in kp.query(q, predicate='intersects'):
+                    t = kt[k]
+                    for q_ in jooned(q.intersection(box(t[0] * S, t[1] * S, t[0] * S + S, t[1] * S + S))):
+                        if q_.length > .6: W[t]['r'].append((c, w, int(up), name, list(shapely.segmentize(q_, 10).coords), kate, nr, (G['ramp'][sid][0], at, y) if up else None))
+            continue
         if lvl:
-            m = g.interpolate(.5, normalized=True); t = (math.floor(m.x / S), math.floor(m.y / S))
-            if t in W: W[t]['r'].append((c, w, lvl, name, list(g.coords)))
+            kaar = G['sild'].get(sid) if lvl > 0 else None
+            if g.length <= 200:
+                m = g.interpolate(.5, normalized=True); t = (math.floor(m.x / S), math.floor(m.y / S))
+                if t in W: W[t]['r'].append((c, w, lvl, name, list(g.coords), kate, nr, kaar))
+                continue
+            g = shapely.segmentize(g, 30)                               # a long one is cut like a road on the ground
+            for k in kp.query(g, predicate='intersects'):
+                t = kt[k]
+                for q in jooned(g.intersection(box(t[0] * S, t[1] * S, t[0] * S + S, t[1] * S + S))):
+                    if q.length > .6: W[t]['r'].append((c, w, lvl, name, list(q.coords), kate, nr, kaar))
             continue
         for k in kp.query(g, predicate='intersects'):
             t = kt[k]
             for q in jooned(g.intersection(box(t[0] * S, t[1] * S, t[0] * S + S, t[1] * S + S))):
-                if q.length > .6: W[t]['r'].append((c, w, 0, name, list(q.coords)))
+                if q.length > .6: W[t]['r'].append((c, w, 0, name, list(q.coords), kate, nr, None))
     ALAD = []
     def ala(t, g, tol, m):
         for q in polyd(g if g.is_valid else shapely.make_valid(g)):
@@ -413,7 +589,7 @@ def plokk(arg):
                 if v: c = shapely.shortest_line(q, min(v, key=q.distance)).coords[-1]; a = math.degrees(math.atan2(c[0] - x, c[1] - z))
         W[t_]['o'].append((t, x, z, round(a) % 360, n))
     for x, z, ty, t in osm:
-        h = t.get('highway'); am = t.get('amenity'); n = t.get('name', 0); n = 0 if n and KEELATUD.search(n) else n
+        h = t.get('highway'); am = t.get('amenity'); n = t.get('name', 0); n = 0 if n and (KEELATUD.search(n) or re.search(r'\b(OÜ|AS|MTÜ|FIE|UÜ)\b', n)) else n
         if h == 'street_lamp': asi(0, x, z)
         elif am == 'bench': asi(1, x, z)
         elif h == 'bus_stop': asi(2, x, z, None, n)
@@ -425,8 +601,17 @@ def plokk(arg):
         elif t.get('barrier') in ('gate', 'lift_gate'): asi(10, x, z)
         elif am == 'fuel': asi(12, x, z, None, n)
         elif am == 'fountain': asi(13, x, z, 0)
+    TUUL = []
+    for a in (-1, 0, 1):
+        for b in (-1, 0, 1):
+            for x, z, t in G['tuul'].get((bi + a, bj + b), []):
+                h = arv(str(t.get('height:hub', '')).split()[0] if t.get('height:hub') else 0) or arv(t.get('height')) * .65 or 90
+                TUUL.append((x, z)); asi(14, x, z, 225, max(20, min(200, round(h))))   # they look into the prevailing southwest wind
+    for x, z, h, ise in TORNID:
+        TUUL.append((x, z))
+        if ise: asi(15, x, z, 0, h)
     for g, ty, h, n in loe('E_402_korgrajatis_p', kast, 'tyyp_t', 'korgus', 'nimetus'):
-        asi(6 if ty == 'Korsten' else 7, g.x, g.y, 0, max(5, round(arv(h))))
+        if not any(math.dist((g.x, g.y), q) < 30 for q in TUUL): asi(6 if ty == 'Korsten' else 7, g.x, g.y, 0, max(5, round(arv(h))))
     for g, ty in loe('E_405_piire_j', kast, 'tyyp_t'):
         m = {'Müür': 0, 'Tehissein': 1, 'Kiviaed': 2}.get(ty)
         if m is None: continue
@@ -437,12 +622,23 @@ def plokk(arg):
                 for k in range(n):
                     u = (k + .5) / n
                     if d > 1.5: asi(11, a0 + (a1 - a0) * u, b0 + (b1 - b0) * u, math.degrees(math.atan2(a1 - a0, b1 - b0)), round(d / n * 10))
+    for g, kv in loe('E_601_elektriliin_j', kast, 'nimipinge'):          # high voltage only; every point is a pylon, a span belongs to the tile it starts in
+        if not n_(kv) >= 35: continue
+        for q_ in jooned(g):
+            c = list(q_.coords); run = None
+            for k in range(len(c) - 1):
+                t = (math.floor(c[k][0] / S), math.floor(c[k][1] / S))
+                if run and run[0] == t: run[1].append(c[k + 1])
+                else:
+                    run = [t, [c[k], c[k + 1]], (kv >= 110) + (kv >= 330), False]
+                    if t in W: W[t]['l'].append(run)
+                if k == len(c) - 2: run[3] = True
     maa = maapind(*lai); meri_p = prepare; jarvu = unary_union(VESI + oja) if VESI or oja else Polygon(); prepare(jarvu); prepare(MERI)
     plokk_o = bytearray(); n_t = 0; bitid = 0; kauge = []
     for t in tiles:
         i, j = t; w = W[t]; tx, tz = i * S, j * S; ruut = box(tx, tz, tx + S, tz + S)
         vett = vesit is not None and len(vesit.query(ruut, predicate='intersects')) > 0
-        n = 17 if vett and len(w['b']) > 2 else 9 if len(w['b']) > 2 or vett else 5
+        n = max(17 if vett and len(w['b']) > 2 else 9 if len(w['b']) > 2 or vett else 5, peenus(maa, tx, tz))
         xs, zs = np.meshgrid(tx + np.arange(n) * S / (n - 1), tz + np.arange(n) * S / (n - 1)); h = maa(xs, zs)
         if vett:
             sea = shapely.contains_xy(MERI, xs, zs) if not MERI.is_empty else np.zeros(xs.shape, bool)
@@ -452,18 +648,24 @@ def plokk(arg):
         BB = sorted(w['b'], key=lambda b: b['id']); uv(o, len(BB)); last = 0
         for b in BB:
             zz(o, b['id'] - last); last = b['id']; o += bytes([K[b['k']], ST[b['s']], min(255, b['f'])]); uv(o, min(4000, round(b['H'] * 10))); uv(o, b['y'])
-            fl = bool(b['st']) | bool(b['nr']) << 1 | bool(b['n']) << 2; o.append(fl)
+            fl = bool(b['st']) | bool(b['nr']) << 1 | bool(b['n']) << 2 | any(b['v']) << 3; o.append(fl)
             if b['st']: uv(o, sona(b['st']))
             if b['nr']: uv(o, sona(b['nr']))
             if b['n']: uv(o, sona(b['n']))
+            if fl & 8: o += bytes(b['v'])
             uv(o, b['a']); p = list(b['g'].exterior.coords)[:-1]; uv(o, len(p)); punktid(o, p, tx, tz, .25)
             o.append(len(b['u']))
             for e, u in b['u']: uv(o, e); o.append(u)
-            if b['H'] > 17: kauge.append((round(b['x']), round(b['z']), b))
+            if b['H'] > 17 or b['s'] == 'tuletorn': kauge.append((round(b['x']), round(b['z']), b))
         uv(o, len(w['r']))
-        for c, wd, lvl, name, p in w['r']:
+        for c, wd, lvl, name, p, kate, nr, kaar in w['r']:
             p = lyhike(p, tx, tz, 1)
-            o.append(c); uv(o, round(wd * 10)); zz(o, lvl); uv(o, sona(name) + 1 if name else 0); uv(o, len(p)); punktid(o, p, tx, tz, 1)
+            o.append(c | kate << 3 | bool(nr) << 5 | bool(kaar) << 6)
+            if nr: uv(o, nr)
+            uv(o, round(wd * 10)); zz(o, lvl); uv(o, sona(name) + 1 if name else 0); uv(o, len(p)); punktid(o, p, tx, tz, 1)
+            if kaar:
+                g, at, y = kaar; last = 0
+                for v in np.round(10 * np.interp([g.project(Point(q)) for q in p], at, y)).astype(int).tolist(): zz(o, v - last); last = v
         A = []
         for ty, g in w['a']:
             rings = [lyhike(r.coords, tx, tz, 1) for r in (g.exterior, *[r for r in g.interiors if Polygon(r).area > 60][:30])]
@@ -480,19 +682,28 @@ def plokk(arg):
             if isinstance(nm, str) and nm: o.append(1); uv(o, sona(nm))
             elif nm: o.append(2); uv(o, int(nm))
             else: o.append(0)
+        uv(o, len(w['l']))
+        for _, p, kv, ots in w['l']:
+            p = lyhike(p, tx, tz, 1); o.append(kv | ots << 2); uv(o, len(p)); punktid(o, p, tx, tz, 1)
+        if any(q[0] == 2 for q in w['a']):                                  # main species of the stands, 4 x 4 cells of 64 m, 2 bits each
+            ci, cj = (tx - METS[2]) // 64, (tz - METS[3]) // 64; M = G['mets'][cj:cj + 4, ci:ci + 4]; v = 0
+            if M.shape == (4, 4):
+                for k, q in enumerate(M.ravel()): v |= int(q) << 2 * k
+            o.append(1); o += v.to_bytes(4, 'little')
+        else: o.append(0)
         li, lj = i - bi * R, j - bj * R; plokk_o.append(li + lj * R); uv(plokk_o, len(o)); plokk_o += o; n_t += 1; bitid |= 1 << (li + lj * R)
-    head = bytearray(b'E5\x01'); uv(head, len(S_tabel))
+    head = bytearray(b'E5\x02'); uv(head, len(S_tabel))
     for s in S_tabel: q = s.encode(); uv(head, len(q)); head += q
     uv(head, n_t); data = gzip.compress(bytes(head + plokk_o), 9, mtime=0)
     d = f'{valja}/b/{bi}'; os.makedirs(d, exist_ok=True); open(f'{d}/{bj}.bin', 'wb').write(data)
     nb = sum(len(W[t]['b']) for t in tiles)
     far = [[x, z, round(b['L'] / 2), round(b['A'] / max(b['L'], 1) / 2), 0, round(b['H']), 3 if b['k'] == 'korter' else 1] for x, z, b in kauge]
-    far += [[round(x), round(z), 2, 2, 0, n, 4 if t == 6 else 6] for t_ in tiles for t, x, z, a, n in W[t_]['o'] if t in (6, 7) and n > 25]
+    far += [[round(x), round(z), 2, 2, 0, n, 4 if t in (6, 14, 15) else 6] for t_ in tiles for t, x, z, a, n in W[t_]['o'] if t in (6, 7, 14) and n > 25 or t == 15]
     tol, suur, klass = (150, 1500000, (0, 6)) if lai_kaart else (12, 40000, (0, 1, 6))     # the map of a large part of the country is much coarser
     kaart = dict(mets=[[[round(v) for p in q.exterior.coords for v in p]] for t, g in ALAD if t == 2 for q in polyd(shapely.clip_by_rect(g.simplify(tol), *kast)) if q.area > suur],
                  vesi=[[[round(v) for p in q.exterior.coords for v in p]] for t, g in ALAD if t == 1 for q in polyd(shapely.clip_by_rect(g.simplify(tol * .7), *kast)) if q.area > suur / 5],
                  meri=[[[round(v) for p in q.exterior.coords for v in p]] for t, g in ALAD if t == 0 for q in polyd(g.simplify(tol * 1.7)) if q.area > 8000],
-                 teed=[(c, name, [round(v) for p in q.coords for v in p]) for c, w, l, name, g in TEED if c in klass for q in jooned(shapely.clip_by_rect(g.simplify(tol * .8), *kast)) if q.length > 40])
+                 teed=[(c, name, [round(v) for p in q.coords for v in p]) for c, w, l, name, g, *_ in TEED if c in klass for q in jooned(shapely.clip_by_rect(g.simplify(tol * .8), *kast)) if q.length > 40])
     return dict(bi=bi, bj=bj, bits=bitid, baite=len(data), maju=nb, kauge=far, kaart=kaart, liigid=C.Counter(b['k'] for t in tiles for b in W[t]['b']), stiilid=C.Counter(b['s'] for t in tiles for b in W[t]['b']), ala=C.Counter(b['a'] for t in tiles for b in W[t]['b']))
 
 if __name__ == '__main__':
