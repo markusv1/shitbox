@@ -22,7 +22,7 @@
       K.pind(-10, -10, 10, 10, (x, z) => { const r = Math.hypot(x, z), a = nurk(x, z); if (a <= DA + .25) { const h = tase(a), lo = R(h) - 1.6, hi = R(h) + 1.5; if (r >= lo && r <= hi) return Math.max(Y, meri + h + .02); if (h >= H - .02 && r <= hi) return meri + H + .02; } return r <= R(H) + .1 && a > DA - .6 && a <= DA + .25 ? meri + H + .02 : -1e9; });
       K.pind(-5.7, -5.7, 5.7, 5.7, (x, z) => Math.hypot(x, z) <= 5.7 ? meri + H + .02 : -1e9);
       for (let i = 0; i < 40; i++) { const a = i / 39 * DA, h = tase(a), r = R(h) + .65, x = Math.sin(a + A0) * r, z = Math.cos(a + A0) * r, b = K.mesh(new T.BoxGeometry(1.8, .7, 1.4), M([0x8a7a72, 0x7e7069][i % 2]), x, meri + Math.max(h, .35) - .36, z); b.rotation.y = a + A0; // one slab of the ledge
-        if (i % 2 == 0 && i > 3 && i < 38) { const q = R(h) + 1.6, X = Math.sin(a + A0) * q, Z = Math.cos(a + A0) * q; K.mesh(new T.IcosahedronGeometry(.28, 0), M(0x6a5e58), X, meri + h + .15, Z); K.ring(X, Z, .22, meri + h, meri + h + 1); } }
+        if (i % 2 == 0 && i > 3 || i > 36) { const q = R(h) + 1.6, X = Math.sin(a + A0) * q, Z = Math.cos(a + A0) * q; K.mesh(new T.IcosahedronGeometry(.28, 0), M(0x6a5e58), X, meri + h + .15, Z); K.ring(X, Z, .22, meri + h, meri + h + 1); } }
       // stepping stones from the shore to the foot of the ledge
       const s = Math.sin(A0), c = Math.cos(A0); let L = 14; while (L < 110 && maa(s * L, c * L) < meri + .3) L += 2;
       for (let d = 8.2; d <= L + 2; d += 1.25) { const x = s * d + Math.sin(d * 2.1) * .2, z = c * d + Math.cos(d * 2.1) * .2; K.mesh(new T.CylinderGeometry(.55 + (d * 7 % 3) * .08, .85, .9, 6), M(d * 3 % 2 < 1 ? 0x7a7470 : 0x8a7c74), x, meri - .12, z); }
