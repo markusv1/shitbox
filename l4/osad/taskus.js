@@ -84,6 +84,9 @@ body:not(.touch) #bTask{left:auto;right:18px;bottom:106px;width:auto;height:40px
     function kulub(n) { const j = J(); j.pudel = max(0, (j.pudel ?? 10) - n); if (j.pudel > 0) return false; tyhjaks(); return true; }
     function tyhjaks() { const s = S(), j = J(); if (G.S.jook) j.pudel = 10; s.kaes = 0; s.enne = null; s.tyhi = rnd(28, 45); if (G.S.hand == 'laua') G.setHand(null); fx('clank'); }
 
+    // the whole bottle at once (teleport.js): what he held besides comes back into the hand
+    function kogu(sec) { const s = S(), e = s.enne && s.enne != 'laua' && (G.item[s.enne] || G.S.vara?.[s.enne]) ? s.enne : null; tyhjaks(); s.tyhi = sec; if (e && !G.S.hand) G.setHand(e); }
+
     // ---------- small bits seen in the air: hats, the flash of a phone, what came back up
     let myts = null; function lenda(o, p, sec = 9) { o.position.copy(p); G.scene.add(o); lisad.push({ o, v: V(rnd(-1.4, 1.4), 3.6, rnd(-1.4, 1.4)), t: sec, y: null }); } function kytib(p) { if (!myts) { myts = new T.Group(); const m = G.mat(0x1b2a4e), q = new T.Mesh(new T.CylinderGeometry(.15, .13, .1, 12), m), n = new T.Mesh(new T.BoxGeometry(.2, .02, .13), G.mat(0x0c0f16)); n.position.set(0, -.04, .16); myts.add(q, n); } lenda(myts.clone(), p); }
     const mytsita = q => { const m = mudel(q); if (!m?.on || q.tpM) return; q.tpM = 1; m.on('muts', false); m.on('nokk', false); kytib(V(q.p.x, q.p.y + 1.7, q.p.z)); };
@@ -171,7 +174,7 @@ body:not(.touch) #bTask{left:auto;right:18px;bottom:106px;width:auto;height:40px
       const s = S(), k = [G.S.hand == 'laua', s.tyhi > 0, Math.round(pudelis())].join(); if (k == nupK) return; nupK = k; bK.classList.toggle('on', G.S.hand == 'laua'); bK.classList.toggle('tyhi', s.tyhi > 0); bK.style.setProperty('--k', s.tyhi > 0 ? '0%' : 15 + pudelis() * 8.5 + '%');
     }
     function puhas() { st && lopeta(); for (const o of [...kamp]) { G.kaasa.eemalda(o.id); o.m.vaba(); } kamp.length = 0; for (const q of lisad) q.o.removeFromParent(); lisad.length = 0; for (const q of vargad) q.b.removeFromParent(); vargad.length = 0; ootab = null; eel = {}; jT = 6; taju = null; valjaT = 0; S0 = G.S; }
-    varu.taskus = { votta, tagasi, pakub, kutsu, saada, lisa, teeb, mytsita, laps, get kambas() { return kamp; }, get kaib() { return !!st; }, get siht() { return otsi(); }, laused: () => [VALJA, TAGASI, TYHI, KASVAS, PAKUN, MENDILE, ON, OMA, TULE, NOUS, EI_TULE, JUBA, KAMP, UNI, ARKAS, LEID, TYLI, TYLIV, VARAS, PERSSE, LAHEB, ISE, LUGU, MENT, NIMED] };
+    varu.taskus = { votta, tagasi, kogu, pakub, kutsu, saada, lisa, teeb, mytsita, laps, get kambas() { return kamp; }, get kaib() { return !!st; }, get siht() { return otsi(); }, laused: () => [VALJA, TAGASI, TYHI, KASVAS, PAKUN, MENDILE, ON, OMA, TULE, NOUS, EI_TULE, JUBA, KAMP, UNI, ARKAS, LEID, TYLI, TYLIV, VARAS, PERSSE, LAHEB, ISE, LUGU, MENT, NIMED] };
     return {
       id: 'taskus', seesKa: 1, ilmaKa: 1, fresh, start: puhas, klahv(c) { if (c == 'KeyU') votta(); }, sisse() { if (st) lopeta(); }, valja() { if (st) lopeta(); }, quiet: () => !!st,
       cont() { const s = S(), l = Array.isArray(s.kambas) ? s.kambas : []; puhas(); if (G.S.hand != 'laua') s.kaes = 0; if (!lugu() && !W.ilm) for (const r of l.slice(0, 2)) if (r?.L?.c0 && r.L.c1) try { lisa(r); } catch (e) { G.viga('taskus', e); } salvesta(); },
