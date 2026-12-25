@@ -75,13 +75,13 @@ The register also has wall and roof material per house (one request per house; t
 
 Rank 2 (about 225 more places) would take about as many builders again.
 
-## Accuracy (measured 25.12., `node tools/l5/tapsus.js`, 275 points from OpenStreetMap and Wikidata, before the heights and lighthouses were improved)
+## Accuracy (measured 25.12. on the final data, `node tools/l5/tapsus.js`, 275 points from OpenStreetMap and Wikidata)
 | Metres off, median / 95 % / worst | north | west and islands | south | east |
 | --- | --- | --- | --- | --- |
-| all positions (236) | 0.6 / 18 / 168 | 0.5 / 12 / 56 | 0.5 / 28 / 65 | 0.7 / 22 / 111 |
-| hill heights (39), size of error median / worst | 1.9 / 7.1 | 1.5 / 2.6 | 1.9 / 6.2 | 1.4 / 18 |
+| all positions (236) | 0.6 / 12 / 21 | 0.5 / 10 / 56 | 0.5 / 22 / 65 | 1.0 / 22 / 111 |
+| hill heights (39), size of error median / 95 % | 1.4 / 6.4 | 0.9 / 1.7 | 1.3 / 4.0 | 1.4 / 18 |
 
-Bridges and churches 0 to 2 m. Worst: lighthouses (no type for them in the topographic database), a few manor houses drawn as something else, hill tops cut by the coarse height grid.
+All of Estonia: positions 0.6 / 18 / 111 m, hills 1.3 / 6.1 m. Bridges and churches 0 to 2 m.
 
 ## Order
 0. **Pilot, done:** Rapla, Alu and the road to Hagudi, every house enterable, the church, station with the train to Tallinn, market and village shop.
@@ -101,14 +101,14 @@ Agents so far (measured): research 5 agents, about 1 million tokens; 3 builders,
 - The land between the towns counts as much as the towns: roads in their true course, width and surface with signs, water where it is and as it is, forests, fields and bogs in their borders, real heights, power lines, masts, wind farms, life on the long drives, and an accuracy check against about 50 known points per region (deviation in metres written here).
 - Wall and roof material per house from the register, for true colours.
 
-## Where each part stands (25.12. 18:05 UTC)
+## Where each part stands (25.12. 20:30 UTC)
 | Part | State |
 | --- | --- |
 | Pilot (Rapla, Alu, Hagudi) | done, checked |
-| Rural and small-town styles, rooms | done (farm, byres and silos, manors, culture houses, churches, resorts, Peipsi, lighthouses, windmills, water towers) |
-| Far from zero (people, cars, lamps, heights), trains and buses | done |
-| Whole-country conversion | works (about 3 000 blocks, 116 MB, about 825 000 houses outside Tallinn); not committed: materials, roads, water and forest are being added first |
-| Roads, ferries, signs | listed main routes and both ferries driven by script on the old-format data (`tools/l5/sõida.js`); ferries to Muhu and Hiiumaa, village signs and distance boards pushed. Left: a few spots that stop the car, bridges over roads and railways still flat |
-| Materials, water, forest, power lines, real heights | in progress (converter, water and terrain) |
-| Traffic and life between towns, accuracy | animals, field machines, roadside stops done; accuracy measured (below) |
-| Handmade places | 419 places merged and pushed: ranks 1 and 2 complete in every county. Now: an independent walk-through, then rank 3, at most 6 builders per area |
+| Rural and small-town styles, rooms | done (farm, byres and silos, manors, culture houses, churches, resorts, Peipsi, lighthouses, windmills, water towers, ruins) |
+| Far from zero (people, cars, lamps, heights), trains, buses, ferries, signs | done |
+| Whole-country conversion | final (3 012 blocks, 824 831 houses, 122 MB, in `l5/koik/`, not committed) |
+| Materials, water, forest, power lines, heights | done: swimming and level water, real hill heights, house colours where OSM knows them, forest type and power lines in the data but not drawn yet |
+| Data repo (retardi-o/shitbox-2) | `v2/` holds the Tallinn-Rapla stretch (48 blocks, 6.6 MB); GitHub Pages waits for the owner to switch it on |
+| Roads | driven by script: all main routes, ferries, Tallinn-Rapla on the final data clean. Left: a few spots that stop the car elsewhere (rerun `tools/l5/sõida.js` on the final data) |
+| Handmade places | ranks 1 and 2 done and walked through in every county; rank 3 done in Ida-Viru and Tartu, being built elsewhere (502+ places) |
