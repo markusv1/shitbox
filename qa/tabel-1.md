@@ -26,9 +26,9 @@ From the testers' notes; faults not yet checked a second time by the lead unless
 | kakikvartal | yes (2 runs) | Torja pc, #test; Kerb phone, plain page | taxi, office chair | yes, after each step |  | 06233e7, 0ae9b89, c8bff00 |
 | kakiohtu | yes (3 sizes) | Kerb phone; Torja pc; Boge 734x343; #test | taxi | yes, after each step on pc and 734x343 | neighbour countdown bar over Elu/Stress/Kusi at 734x343 | ceb8935, 06233e7, c8bff00 |
 | kaklasna | yes (2 runs) | Torja pc, #test; Kerb phone, plain page | taxis | yes, after each step | after a cups round "Mine alla" takes the "Vasak" spot (seen from positions only) | 0ae9b89, c8bff00 |
-| kerbimaja | yes (3 sizes) | phone, pc, 734x343 | see tester notes | yes, at every step | small faults to come in the final report | c8bff00 |
-| kerbisuits | yes (2 runs) | phone, plain page; pc | tram, train | see tester notes | tram: "Tukasta" (skips the ride) lands on F; "välju" names the boarding stop; arrow 11 m off the Kopli stop | c8bff00 |
+| kerbimaja | yes (3 sizes) | Torja phone; Kerb pc; Kak 734x343; #test | walked or taxi | yes, at every step | stacking green zone follows only the top piece (l4/kohad/kerbikontor.js:68); grey wall at "Seisa uhkelt sees" | c8bff00 |
+| kerbisuits | yes (2 runs) | Boge phone, plain page; Kerb pc, #test | taxi, tram, train, shop | yes, at every step | "Tukasta" lands on F on PC; banner "välju" names the boarding stop; TRAMM arrow 11 m off the stop at Kopli | c8bff00 |
 | kesjulgeb | yes (2 runs) | Kerb phone; Boge pc | dares: greeting, stone, pier; leg, pier | yes | phone: the dare meter is drawn over the Elu/Stress bars | ceb8935 |
 | kiirabi | yes (2 runs) | Torja pc, #test; Kerb phone, plain page | taxi, wheelchair race | yes | double tap on the start button quits the mission ("Astu maha" lands under it) | 0ae9b89, c8bff00 |
 | koolatops | yes (2 runs) | Kerb phone; Boge pc; #test | Mäkk, pouring | yes | arrow to the 2nd floor: fixed, checked on 0ae9b89; "Lõpeta" at once completes with 0 cl | ceb8935, 1c33eb0, 0ae9b89 |
-| kulleriots | yes (1 run; pc under way) | phone | 3 orders | see tester notes | to come in the final report | c8bff00 |
+| kulleriots | yes (2 runs) | Alx phone; Torja pc; #test | scooter, stolen car, 3 deliveries | yes, at order starts | PC: F is "Näksi kliendi toitu" at door and customer; arrow points back to the previous stairwell | c8bff00 |
