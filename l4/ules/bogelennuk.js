@@ -1,0 +1,1 @@
+Ules({ id: 'bogelennuk', nimi: 'Arvelennukid', koht: [1112.5, 0, -487.8], r: 1.7, toas: 'bogekodu:korter', ruumis: [-9, -9.2], nupp: 'Viska arvelennukeid', todo: 'viska Boge arved rõdult linna', korda: true });

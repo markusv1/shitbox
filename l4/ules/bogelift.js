@@ -1,0 +1,1 @@
+Ules({ id: 'bogelift', nimi: 'Lift on kinni', koht: [1112.5, 0, -487.8], r: 7, toas: 'bogekodu:fuajee', ruumis: [-1.2, 5.5], nupp: 'Kuula, kes liftis karjub', todo: 'Boge majas karjub keegi liftis', tasu: 40 });
