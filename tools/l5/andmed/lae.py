@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Downloads the raw data of the whole country into the folder TOORED (outside the repo). One request at a time, files already there are kept.
-import json, os, sys, time, zipfile, requests
+import glob, json, os, sqlite3, sys, time, zipfile, requests
 T = os.environ.get('TOORED', os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../../toored'))
 os.makedirs(T, exist_ok=True)
 S = requests.Session(); S.headers['User-Agent'] = 'Mozilla/5.0 (map data script)'
@@ -54,10 +54,19 @@ def wfs(layer, name, sort, props=None, page=5000):
         if n < page: break
     print(name, 'done', i, flush=True)
 
+def andmebaas():                                                       # the register by ETAK id, for teisenda.py
+    db = sqlite3.connect(f'{T}/ehr.sqlite'); db.execute('create table if not exists ehr(id integer primary key, gid text, kood text, nim text, aasta integer, korrus integer, korgus real, pind real, netto real, seisund text, aadress text)')
+    def num(v):
+        try: return float(v)
+        except (TypeError, ValueError): return None
+    for f in sorted(glob.glob(f'{T}/ehr/*.json')):
+        db.executemany('insert or replace into ehr values (?,?,?,?,?,?,?,?,?,?,?)', [(p['etak_id'], p.get('ehr_gid'), p.get('kaos_kood_peamine'), p.get('nimetus'), num(p.get('esmane_kasutus')), num(p.get('max_korruste_arv')), num(p.get('korgus')), num(p.get('ehitisalune_pind')), num(p.get('suletud_netopind')), p.get('seisund'), p.get('taisaadress')) for p in json.load(open(f))])
+    db.commit(); print('ehr.sqlite', db.execute('select count(*) from ehr').fetchone()[0])
+
 if __name__ == '__main__':
     for name in sys.argv[1:] or ['piirid', 'ehr', *FAILID]:
         if name in FAILID: tombama(name, FAILID[name])
-        elif name == 'ehr': wfs('etak_tuletis:etak_ehr_hooned', 'ehr', 'fid', EHR)
+        elif name == 'ehr': wfs('etak_tuletis:etak_ehr_hooned', 'ehr', 'fid', EHR); andmebaas()
         elif name == 'piirid': wfs('ehak:asustusyksuste_piirid', 'asustus', 'fid'); wfs('ehak:linnade_piirid', 'linnad', 'fid')
         if name == 'etak.zip' and not os.path.exists(f'{T}/etak'):
             zipfile.ZipFile(f'{T}/etak.zip').extractall(f'{T}/etak'); print(os.listdir(f'{T}/etak'))
