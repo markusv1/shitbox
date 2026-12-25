@@ -29,7 +29,7 @@
   // ---------- messages
   function toast(txt, cls = '') { const d = document.createElement('div'); d.className = cls; d.textContent = txt; $('toasts').prepend(d); while ($('toasts').children.length > 4) $('toasts').lastChild.remove(); setTimeout(() => d.remove(), 3200); }
   function add(n, why) { S.score = Math.max(0, S.score + n); if (why) toast(`${n > 0 ? '+' : ''}${n}  ${why}`, n < 0 ? 'bad' : ''); }
-  const says = []; function say(o, txt, t = 2.2, y = 2.05) { if (S.mode != 'play') return; txt = ema.said(o, txt); t = Math.max(t, 1.2 + txt.length * .05); const i = says.findIndex(s => s.o === o); if (i >= 0) { says[i].el.remove(); says.splice(i, 1); } const el = document.createElement('div'); el.textContent = txt; el.style.display = 'none'; $('says').append(el); says.push({ o, el, t, y }); }
+  const says = []; function say(o, txt, t = 2.2, y = 2.05) { if (S.mode != 'play' || !o) return; txt = ema.said(o, txt); t = Math.max(t, 1.2 + txt.length * .05); const i = says.findIndex(s => s.o === o); if (i >= 0) { says[i].el.remove(); says.splice(i, 1); } const el = document.createElement('div'); el.textContent = txt; el.style.display = 'none'; $('says').append(el); says.push({ o, el, t, y }); }
   const later = []; function hiljem(s, fn) { later.push({ t: s, fn }); } // the game's own clock, forgotten when the level starts anew
   const valmis = (id, n, why) => { if (S[id].ok) return; S[id].ok = 1; Sound.fx('big'); add(n, why); drawTodo(); save(); }, tehtud = () => OSAD.filter(q => !q.lopp && S[q.id].ok).length;
   let todoKey = ''; function drawTodo() { const a = OSAD.filter(q => !q.lopp), f = OSAD.find(q => q.lopp), l = f.on() ? [f] : a.filter(q => !S[q.id].ok), k = `<li class="hd">${f.on() ? 'Aeg koju minna' : 'Võru saun'}${f.on() ? '' : `<span>tehtud ${tehtud()}/${a.length}</span>`}</li>` + l.map(q => `<li class="now"><p>${q.todo()}</p></li>`).join(''); if (k === todoKey) return; todoKey = k; $('todoMain').innerHTML = k; }
@@ -65,6 +65,13 @@
   function drink(k) { if (P.drink) return; setHand(null); const m = Drinks.make(k, 1.5); m.position.set(0, -.12, .03); ALL[who].m.hand.add(m); P.drink = { k, m, t: 1.6 }; Sound.fx('open'); Sound.fx('gulp'); }
   function drank(k) { S.drunk = clamp(S.drunk + item[k].joob, 0, 70); S.joodud = (S.joodud || 0) + 1; add(75, `${item[k].n} läks alla`); if (Math.random() < .5) Sound.fx('kroox'); if (S.drunk > 55) say(P, pick(['oi oi oi...', 'jorrrr', 'lumi kõigub'])); }
 
+  // ---------- offering a drink to somebody. Torja never takes beer, only vodka, whether you offer it to him or they offer it to you as Torja
+  const KELE = { habe: 'Torjale', kerb: 'Kerbile', euro: 'Kakile', vargas: 'Alxile', boge: 'Bogele', geg: 'Gregile' }; let pakT = 25;
+  function eiOlut(g) { say(g, 'mis sa homo oled v', 2.4); hiljem(2.7, () => say(g, 'teeme parem shotte', 2.6)); }
+  function paku(g) { const k = S.hand; if (!item[k]?.joob || g.joob) return; if (k == 'beer' && g.id == 'habe') return eiOlut(g); if (k == 'beer') setHand(null); const m = Drinks.make(k, 1.5); m.position.set(0, -.12, .03); g.m.hand.add(m); g.joob = { m, t: 1.6 }; Sound.fx('open'); Sound.fx('gulp'); add(50, k == 'beer' ? `andsid ${KELE[g.id]} õlle` : `andsid ${KELE[g.id]} lonksu viina`); hiljem(1.8, () => say(g, k == 'beer' ? pick(['aitah', 'terviseks', 'külm nagu lumi']) : g.id == 'habe' ? pick(['SEE ON SHOT', 'klõmm, veel üks']) : pick(['klõmm', 'uhhhhh', 'soojaks läks']), 2.2)); }
+  function joobKa(g, dt) { const d = g.joob, k = clamp((1.6 - d.t) * 4, 0, 1), m = g.m; m.armR.rotation.set(-1.75 * k, 0, .5 * k); m.armR.userData.k.rotation.x = -1.35 * k; d.m.rotation.x = .1 - k * .3; m.head.rotation.x = -.42 * k; if ((d.t -= dt) <= 0) { d.m.removeFromParent(); g.joob = null; } }
+  function pakutakse(dt) { if (who != 'habe' || P.sc || cine || (pakT -= dt) > 0) return; pakT = 8; const g = vabad().find(g => g.at && g.p.distanceTo(P.p) < 6 && W.room(g.p.x, g.p.z) == W.room(P.p.x, P.p.z)); if (!g || says.length) return; pakT = rnd(55, 80); say(g, pick(['säh, võta õlut', 'Torja, õlut tahad v', 'võta õlu']), 2.2); hiljem(2.4, () => eiOlut(P)); }
+
   // ---------- poses
   function pose(m, t, sp) {
     const a = Math.sin(t * (6 + sp * .9)) * clamp(sp / 5, 0, 1); for (const l of [m.legL, m.legR, m.armL, m.armR]) { l.rotation.set(0, 0, 0); l.userData.k.rotation.set(0, 0, 0); } m.torso.rotation.set(0, 0, 0); m.head.rotation.set(0, 0, 0); m.body.position.y = 0; m.body.rotation.set(0, 0, 0); m.legL.visible = m.legR.visible = true;
@@ -85,13 +92,14 @@
   }
   let juttT = 6; const vabad = () => crew.filter(g => !g.own && (!g.job || g.job.by == 'niisama'));
   function tickCrew(dt, t) {
+    if (S.mode == 'play') pakutakse(dt);
     if (S.mode == 'play' && (juttT -= dt) < 0) { juttT = rnd(7, 12); const l = vabad().filter(g => g.at && g.p.distanceTo(P.p) < 14 && W.room(g.p.x, g.p.z) == W.room(P.p.x, P.p.z)); if (l.length && !says.length) { const g = pick(l), q = W.room(g.p.x, g.p.z); say(g, pick(NIIS[q == 'out' ? W.onIce(g.p.x, g.p.z) ? 'jaa' : 'out' : 'tuba']), 2.4); } }
     for (const g of crew) {
       const m = g.m; m.g.visible = true; m.g.scale.setScalar(1); g.tm = (g.tm || 0) - dt; if (g.lumiT > 0 && (g.lumiT -= dt) <= 0) g.lumi.visible = false; g.sy = 0; if (g.own) { g.own(dt, t, g); beard(m, t); continue; }
       if (!g.job || g.job.by == 'niisama') idle(g); const j = g.job; let sp = 0; const d = Math.hypot(j.x - g.p.x, j.z - g.p.z);
       if (!(g.at && (j.seat || d < .7)) && d > .22) { g.at = false; g.jt += dt; const [nx, nz] = W.next(g.p.x, g.p.z, j.x, j.z); sp = d < .6 ? 1 : j.sp; walk(g, nx, nz, sp, dt, t); if (g.jt > j.tt) { put(g, j.x, j.z, g.face); sp = 0; } }
       else { if (!g.at) { g.at = true; g.atT = t; j.on?.(g); if (g.job !== j) continue; } g.v.x = g.v.z = 0; if (!j.seat) move(g, dt); const near = P.p.distanceTo(g.p) < 2.6 && !j.seat && j.by == 'niisama', f = near ? Math.atan2(P.p.x - g.p.x, P.p.z - g.p.z) : j.face; if (f !== undefined) g.face += wrap(f - g.face) * Math.min(1, dt * 6); }
-      pose(m, t, sp); if (g.at) { j.pose?.(m, t, g); m.head.rotation.y += Math.sin(t * .5 + g.ph) * .25; } beard(m, t); if (g.at && j.seat) m.g.position.set(...j.seat); else m.g.position.copy(g.p); m.g.rotation.set(0, g.face, 0); g.sy = j.seat && g.at ? j.seat[1] - g.p.y - .7 : 0;
+      pose(m, t, sp); if (g.at) { j.pose?.(m, t, g); m.head.rotation.y += Math.sin(t * .5 + g.ph) * .25; } if (g.joob) joobKa(g, dt); beard(m, t); if (g.at && j.seat) m.g.position.set(...j.seat); else m.g.position.copy(g.p); m.g.rotation.set(0, g.face, 0); g.sy = j.seat && g.at ? j.seat[1] - g.p.y - .7 : 0;
     }
   }
   const gegN = () => cap1(pick(GN)); let gnT = 0; function gegName(dt) { if ((gnT -= dt) < 0) { gnT = 2.5; ALL.geg.name = gegN(); } }
@@ -118,7 +126,7 @@
   function collect() {
     if (S.mode != 'play' || cine) return []; const o = []; for (const q of OSAD) q.opts?.(o); if (P.sc) return o.filter(q => q.sc); if (o.some(q => q.sc)) return o.filter(q => q.sc);
     if (near(W.beer, 1.5) && S.hand != 'beer') o.push(op('olu', 'Võta õlu', () => take('beer'))); if (near(raadio, 1.6)) o.push(op('muss', Sound.playing ? 'Pane järgmine lugu' : 'Pane muss käima', () => { Sound.nextTrack(); toast(Sound.track ? 'Raadios: ' + Sound.track : 'Raadio kinni'); }));
-    if (S.hand && !P.drink) { if (item[S.hand].joob) o.push(op('joo', `Joo ${item[S.hand].n} ära`, () => drink(S.hand))); if (!item[S.hand].jaab) o.push(op('maha', `Pane ${item[S.hand].n} maha`, dropHand)); } return o.slice(0, 5);
+    if (S.hand && !P.drink) { if (item[S.hand].joob) o.push(op('joo', `Joo ${item[S.hand].n} ära`, () => who == 'habe' && S.hand == 'beer' ? say(P, 'teeme parem shotte', 2.4) : drink(S.hand))); if (item[S.hand].joob) { const g = vabad().filter(g => !g.joob && near(g.p, 2.2)).sort((a, b) => a.p.distanceTo(P.p) - b.p.distanceTo(P.p))[0]; if (g) o.push(op('paku', S.hand == 'beer' ? `Paku ${KELE[g.id]} õlut` : `Paku ${KELE[g.id]} viina`, () => paku(g))); } if (!item[S.hand].jaab) o.push(op('maha', `Pane ${item[S.hand].n} maha`, dropHand)); } return o.slice(0, 5);
   }
   let optKey = ''; function drawOpts() { const l = S.mode == 'play' ? opts : [], k = l.map(o => o.label).join('|'); if (k === optKey) return; optKey = k; $('use').replaceChildren(...l.map((o, i) => { const b = document.createElement('button'), q = document.createElement('kbd'); b.dataset.i = i; q.textContent = i ? i + 1 : 'F'; if (!touch) b.append(q); b.append(o.label); return b; })); }
 
@@ -145,7 +153,7 @@
     cv.free = drag ? 1.3 : Math.max(0, (cv.free || 0) - dt); const sc = P.sc?.cam; if (sc) { if (!cv.free) { cv.yaw += wrap(sc[0] - cv.yaw) * Math.min(1, dt * 3); cv.pitch += (sc[1] - cv.pitch) * Math.min(1, dt * 3); } } else if (touch && !cv.free && Math.hypot(P.v.x, P.v.z) < .4) cv.yaw += wrap(P.face - cv.yaw) * Math.min(1, dt * 4);
     const D = sc?.[2] || cv.dist; tgt.set(P.p.x, P.p.y + (P.sc?.eye ?? 1.5), P.p.z); const cp = Math.cos(cv.pitch), dx = -Math.sin(cv.yaw) * cp, dy = Math.sin(cv.pitch), dz = -Math.cos(cv.yaw) * cp, roof = surfaces[0]; let ok = D;
     for (let i = 1; i <= 26; i++) { const l = D * i / 26, x = tgt.x + dx * l, y = tgt.y + dy * l, z = tgt.z + dz * l; let bad = !!hits(x, y - .12, z, .14, .24) || y < ground(x, z) + .15; if (!bad && x > roof.x0 && x < roof.x1 && z > roof.z0 && z < roof.z1) { const q = roof.y(x, z); bad = tgt.y > q ? y < q + .2 : y > q - .45; } if (bad) { ok = Math.max(.5, l - D / 26 - .05); break; } }
-    cv.cur += (ok - cv.cur) * (ok < cv.cur ? 1 : Math.min(1, dt * 4)); cam.position.set(tgt.x + dx * cv.cur, tgt.y + dy * cv.cur, tgt.z + dz * cv.cur); cam.lookAt(tgt); const dr = S.drunk / 100; cam.rotateZ(Math.sin(t * .9) * dr * .2); cam.rotateY(Math.sin(t * .7) * dr * .06); const f = (cam.aspect < 1 ? 78 : 66) + Math.sin(t * 1.1) * dr * 9; if (Math.abs(f - cam.fov) > .1) { cam.fov += (f - cam.fov) * Math.min(1, dt * 4); cam.updateProjectionMatrix(); }
+    cv.cur += (ok - cv.cur) * (ok < cv.cur ? 1 : Math.min(1, dt * 4)); cam.position.set(tgt.x + dx * cv.cur, tgt.y + dy * cv.cur, tgt.z + dz * cv.cur); if (cam.aspect < 1 && !P.sc) tgt.y += .16 * cv.cur; cam.lookAt(tgt); const dr = S.drunk / 100; cam.rotateZ(Math.sin(t * .9) * dr * .2); cam.rotateY(Math.sin(t * .7) * dr * .06); const f = (cam.aspect < 1 ? 78 : 66) + Math.sin(t * 1.1) * dr * 9; if (Math.abs(f - cam.fov) > .1) { cam.fov += (f - cam.fov) * Math.min(1, dt * 4); cam.updateProjectionMatrix(); }
   }
 
   // ---------- HUD
@@ -174,7 +182,7 @@
   function setWho(id) { if (!BOYS.includes(id)) id = 'boge'; who = id; crew = Object.values(ALL).filter(g => g.id != id); hands(); try { localStorage.setItem('shitbox.who', id); } catch { } document.querySelectorAll('#who button').forEach(b => b.setAttribute('aria-pressed', b.dataset.w == id)); }
   function reset() {
     S = fresh(); cine = null; later.length = 0; if (P.drink) { P.drink.m.removeFromParent(); P.drink = null; } P.sc = null; says.forEach(s => s.el.remove()); says.length = 0; parts.length = 0; $('toasts').replaceChildren(); $('fade').style.opacity = $('uni').style.opacity = 0; $('kylm').hidden = true; if (!boxes.includes(carB)) boxes.push(carB);
-    for (const g of Object.values(ALL)) { dress(g, false); Object.assign(g, { job: null, own: null, spot: null, at: false, tm: 0, side: 0, lumiT: 0, uus: 1, sy: 0 }); if (g.lumi) g.lumi.visible = false; g.v.set(0, 0, 0); g.m.g.scale.setScalar(1); } dress(P, false); setHand(null); P.p.set(9.4, .05, 12.2); P.v.set(0, 0, 0); P.face = cv.yaw = -2.62; cv.pitch = .16; cv.cur = 4; car.p.set(W.car.x, 0, W.car.z); car.face = W.car.f; car.hop = 0; carAt(); OSAD.forEach(q => q.cont()); drawTodo();
+    for (const g of Object.values(ALL)) { dress(g, false); Object.assign(g, { job: null, own: null, spot: null, at: false, tm: 0, side: 0, lumiT: 0, uus: 1, sy: 0 }); if (g.joob) { g.joob.m.removeFromParent(); g.joob = null; } pakT = 25; if (g.lumi) g.lumi.visible = false; g.v.set(0, 0, 0); g.m.g.scale.setScalar(1); } dress(P, false); setHand(null); P.p.set(9.4, .05, 12.2); P.v.set(0, 0, 0); P.face = cv.yaw = -2.62; cv.pitch = .16; cv.cur = 4; car.p.set(W.car.x, 0, W.car.z); car.face = W.car.f; car.hop = 0; carAt(); OSAD.forEach(q => q.cont()); drawTodo();
   }
   let savT = 4; function save() { if (S.mode != 'play' && S.mode != 'pause' || S.kala.k >= 3) return; const { mode, kylm, ...q } = S; Salv.set({ lvl: 3, who, eur: eur(), S: q, p: P.sc?.out || [P.p.x, P.p.y, P.p.z, P.face] }); }
   const eur = () => +(window.EDASI?.get('eur') || Salv.get()?.eur || 0) || 0;

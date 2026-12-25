@@ -36,7 +36,7 @@ const Loke = G => {
       if (own()) {
         if (P.sc?.pose == crouch) { t1 += dt; if (t1 > 1.6 && t1 - dt <= 1.6) { G.fx('open'); G.puff(A.clone().setY(A.y + .4), 6, 0x77777c, { sp: .3, up: 1, g: -.4, life: 1.4 }); say(P, 'oot oot', 1.6); } if (t1 > 4) { light(); const q = P.sc.out; P.sc = null; P.p.set(q[0], q[1], q[2]); draw(); } }
         if (P.sc?.pose == doze) { t1 += dt; const at = v => t1 > v && t1 - dt <= v; if (at(2)) say(P, 'ma natuke puhkan silmi', 2.6, 1.3); if (at(5)) Sound.snore(.5); if (s.k == 2) { G.fade.style.opacity = G.clamp((t1 - 5) / 2, 0, 1) * G.clamp((11 - t1) / 1.4, 0, 1); G.uni.style.opacity = G.clamp((t1 - 6) / 1, 0, 1) * G.clamp((10.4 - t1) / 1, 0, 1); if (at(5.5)) G.uni.innerHTML = '<div>jäid magama<p>tule ääres on soe</p></div>'; if (at(8)) { boys2(); Sound.snore(.5); } if (at(9)) { onB.visible = true; G.ALL.boge.m.torso.add(onB); } }
-          if (at(11.2) && s.k == 2) { t1 = 11.3; G.fade.style.opacity = G.uni.style.opacity = 0; if (helpers[0]) say(helpers[0], 'sa norskasid jää katki', 2.8); G.hiljem(2.2, () => say(P, 'ma ei maganud', 2.4, 1.3)); if (helpers[1]) G.hiljem(4.4, () => say(helpers[1], 'panime sulle teki peale', 2.4)); s.k = 4; G.valmis('loke', 1500, 'magasid jääl, kõik elus'); G.toast('Ärkasid teki all', 'huge'); draw(); }
+          if (at(11.2) && s.k == 2) { t1 = 11.3; G.fade.style.opacity = G.uni.style.opacity = 0; if (helpers[0]) say(helpers[0], 'sa norskasid jää katki', 2.8); G.hiljem(2.2, () => say(P, 'ma ei maganud', 2.4, 1.3)); const h = helpers[1]; if (h) G.hiljem(4.4, () => say(h, 'panime sulle teki peale', 2.4)); s.k = 4; G.valmis('loke', 1500, 'magasid jääl, kõik elus'); G.toast('Ärkasid teki all', 'huge'); draw(); }
           if (at(17)) stand(); }
         return;
       }
