@@ -24,6 +24,8 @@ for (let q = 0; q < N; q++) {
   }
   kas(Mau.korras(g), 'lõpus kaardid', g); const kaotas = Mau.kaotaja(g), pt = Mau.punktid(g); kas(kaotas != g.voit && pt[g.voit] == 0 && pt[kaotas] == Math.max(...pt), 'kaotaja', g); (pikkus[n] ||= []).push(kaike); nimed.forEach((k, i) => { const e = koht[k] ||= [0, 0, 0]; e[0]++; if (i == g.voit) e[1]++; if (i == kaotas) e[2]++; });
 }
+// dealing to five may leave only sevens, eights and jacks on the table (once in some thousand times): then it is dealt again
+{ let eri = 0; for (let k = 0; k < 40000; k++) { let n = 0; const g = Mau.uus(5, () => { n++; return r(); }); if (n > 31) eri++; kas(Mau.korras(g) && ![0, 1, 4].includes(Mau.peal(g) % 8) && g.kaed.every(k => k.length == 5), 'jagamine viiele', g); } kas(eri, 'uuesti jagamist ei tulnud ette', eri); console.log(`40000 jagamist viiele, ${eri} korda uuesti`); }
 // a pile that is empty with every card in somebody's hand must not stop the game
 { const g = Mau.uus(2, r); g.kaed = [[...Array(16).keys()], [...Array(32).keys()].slice(16, 31)]; g.hunnik = [31]; g.pakk = []; g.kord = 0; kas(Mau.vota(g, 0, r) === null || g.votnud, 'tühi pakk', g); }
 for (const [n, l] of Object.entries(pikkus)) { l.sort((a, b) => a - b); console.log(`${n} mängijat: ${l.length} mängu, käike keskmine ${(l.reduce((a, b) => a + b) / l.length).toFixed(0)}, pooled alla ${l[l.length >> 1]}, pikim ${l.at(-1)}`); }
