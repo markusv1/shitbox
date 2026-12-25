@@ -43,8 +43,8 @@
     lipp(P, -2.6, [0x2f6fc0, 0x151515, 0xf4f4f4]); lipp(P, .6, [0xf4f4f4, 0xc0302a]);
     const k = P.sein(-10.1, -11.1, -10.1, 0); k.aken(6.6, 4.2, 1.3, 1.4, RL, KL); k.aken(3, 4.6, .4, .7, RL, KL); k.aken(10, 4.6, .4, .7, RL, KL); for (const u of [2, 5, 8.5]) k.plaat(0xcf9280, u, u + .18, .65, u == 5 ? 3.85 : 3.4, .04);
     for (const [a, b, c, d] of [[14, -4, 10.1, -3.9], [13.9, -20, 14, -4]]) { const q = P.sein(a, b, c, d); if (q.L > 8) for (const u of [3, 8, 13]) q.aken(u, 1.4, 1, 1.6, RL, KL); else q.aken(q.L / 2, 1.4, 1, 1.6, RL, KL); }
-    P.kast(VA, -11.35, 0, -.15, -10.65, 2.7, .55); P.kast(HA, -11.4, 0, -.2, -10.6, .5, .6); P.kast(HA, -11.45, 2.7, -.25, -10.55, 2.9, .65);
-    const v = P.sein(-13.4, .2, -11.35, .2); v.plaat(PL, 0, v.L, .05, 2.1); v.kaar(PL, v.L / 2, 2.1, v.L, .35, 0); for (let u = .3; u < v.L; u += .3) v.plaat(0x8a2e28, u, u + .03, .05, 2.2, .02);
+    P.kast(VA, -11.35, 0, -.15, -10.65, 2.7, .55); P.kast(HA, -11.4, -.4, -.2, -10.6, .5, .6); P.kast(HA, -11.45, 2.7, -.25, -10.55, 2.9, .65);
+    const v = P.sein(-13.4, .2, -11.35, .2); v.plaat(PL, 0, v.L, -.2, 2.1); v.kaar(PL, v.L / 2, 2.1, v.L, .35, 0); for (let u = .3; u < v.L; u += .3) v.plaat(0x8a2e28, u, u + .03, -.2, 2.2, .02);
   };
   Koht({
     id: 'tartu_uppsala_maja', nimi: 'Uppsala maja', x: 117004.65, z: 113381.9, a: -.979, r: 26, kaugus: 250, etak: [714457], takso: [116995, 113374, .59],

@@ -50,15 +50,15 @@
   Koht({
     id: 'tartu_sadamateater', nimi: 'Sadamateater', x: 117928.6, z: 113734.8, a: PI / 4, r: 34, kaugus: 400, etak: [5692760], takso: [117934.5, 113741, -2.36],
     valis(K) {
-      pildid(K); const P = Pliiats(K), G = () => K.G;
+      pildid(K); const P = Pliiats(K), G = () => K.G, ees = x => .12 - .035 * x;
       servad(L, (a, b) => { P.sein(PL, a, b, -2, 11.6, 2, 4); P.sein(0x8a8c92, a, b, 11.6, 12.1, 1, 1); });
       P.lagi(0x50525a, L, 11.9); tokked(K, L, 12);
-      for (let x = -7.5; x < 7.5; x += 2.5) P.pilt(AT, C.klaas, x + 1.25, 0, .42, 0, 2.5, 3.8);
-      P.kast(0xd8dade, -7.8, 3.8, -.1, 7.8, 4.15, 2.2); for (const x of [-7.6, 7.6]) { P.kast(0x8a8c92, x - .07, 0, 2, x + .07, 3.8, 2.14); K.ring(x, 2.07, .15, -1, 3.8); }
-      K.takista(-7.6, -2, 0, 7.6, 4, .45);
-      P.pilt(AT, C.nimi, 0, 5.3, .35, 0, 14, 1.97);
-      for (const x of [-13.6, -10.4]) P.pilt(AT, x < -12 ? C.p1 : C.p2, x, 1, .57, 0, 2.2, 3.15);
-      for (const x of [10.4, 13.6]) P.pilt(AT, x < 12 ? C.p2 : C.p1, x, 1, .1, 0, 2.2, 3.15);
+      for (let x = -7.5; x < 7.5; x += 2.5) P.pilt(AT, C.klaas, x + 1.25, 0, ees(x + 1.25), .035, 2.5, 3.8);
+      P.kast(0xd8dade, -7.8, 3.8, -.4, 7.8, 4.15, 2.2); for (const x of [-7.6, 7.6]) { P.kast(0x8a8c92, x - .07, 0, 2, x + .07, 3.8, 2.14); K.ring(x, 2.07, .15, -1, 3.8); }
+      K.kastR(0, -.05, .035, 7.6, .2, -2, 4, null, true);
+      P.pilt(AT, C.nimi, 0, 5.3, ees(0), .035, 14, 1.97);
+      for (const x of [-13.6, -10.4]) P.pilt(AT, x < -12 ? C.p1 : C.p2, x, 1, ees(x), .035, 2.2, 3.15);
+      for (const x of [10.4, 13.6]) P.pilt(AT, x < 12 ? C.p2 : C.p1, x, 1, ees(x), .035, 2.2, 3.15);
       for (const x of [-15, -12, 12, 15]) P.kast(0xb02024, x - .12, 6.4, -.3, x + .12, 11, .5);
       for (const x of [-5, 0, 5]) P.toru(K.mat(0xffe0a0, { emissive: 0xffc060 }), x, 3.72, 1.4, .18, .18, .08, 8);
       P.lopp();

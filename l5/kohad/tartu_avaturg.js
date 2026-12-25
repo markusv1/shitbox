@@ -38,7 +38,7 @@
         K.takista(x - .65, y - 1, z - 1.55, x + .65, y + .95, z + 1.55); K.takista(x + side * .65, y - 1, z - 1.15, x + side * 1.25, y + .3, z + 1.15);
       }
       { const y = maa(-19, 14); for (const x of [-21, -17]) { P.kast(0x2a5a3a, x - .1, y - .3, 13.9, x + .1, y + 3.4, 14.1); K.ring(x, 14, .14, -2, 4); } const sh = K.silt('TARTU AVATURG', 4.4, .7, { bg: '#2a5a3a', fg: '#f4ecd0' }); sh.position.set(-19, y + 3, 14.02); const sb = K.silt('TULE TAGASI', 4.4, .7, { bg: '#2a5a3a', fg: '#f4ecd0' }); sb.position.set(-19, y + 3, 13.98); sb.rotation.y = PI; }
-      { const x = 2, z = -30, y = maa(x, z) - .03; P.toru(0x4a4e54, x, y, z, .05, .05, 2.6, 6); const sh = K.silt('VÄRSKE KRAAM', 2.6, .5, { bg: '#f4ecd0', fg: '#a02028' }); sh.position.set(x, y + 2.8, z + .06); K.ring(x, z, .1, -2, 3); }
+      { const x = 2, z = -30, y = maa(x, z) - .03; P.toru(0x4a4e54, x, y, z, .05, .05, 2.6, 6); const sh = K.silt('VÄRSKE KRAAM', 2.6, .5, { bg: '#f4ecd0', fg: '#a02028' }); sh.position.set(x, y + 2.8, z + .06); const sb = K.silt('VÄRSKE KRAAM', 2.6, .5, { bg: '#f4ecd0', fg: '#a02028' }); sb.position.set(x, y + 2.8, z - .06); sb.rotation.y = PI; K.ring(x, z, .1, -2, 3); }
       P.lopp();
       const M = (x, z, a, nimi, look, jutt) => K.inimene({ x, z, a, y: maa(x, z), pose: 'tootab', nimi, look, jutt });
       const marja = M(-12.3, -24, H2, 'marjamüüja Õie', { top: 0xa03040, hair: 0xd0ccc0, female: 1, age: 68 }, ['oma aia maasikas, ausalt', 'eile veel kasvas', 'maitse, aga ära tühjaks söö']);
