@@ -20,6 +20,7 @@ const lihtsusta = (p, tol) => { // Douglas-Peucker over [x, z] pairs
     for (const [c, , , s, p] of d.r) {
       if (c > 1 && c != 6) continue;
       const q = []; for (let k = 0; k < p.length; k += 2) q.push([Math.round(i * 256 + p[k] / 10), Math.round(j * 256 + p[k + 1] / 10)]);
+      if (q.length < 2) continue;
       const nimi = s < 0 ? '' : linn.tanavad[s]; if (nimi && !nimed.has(nimi)) nimed.set(nimi, nimed.size);
       teed.push([c, nimi ? nimed.get(nimi) : -1, lihtsusta(q, 4).flat()]);
     }
