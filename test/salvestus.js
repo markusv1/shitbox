@@ -180,6 +180,9 @@ async function katkine(p, U, url, make) {
   }); must(!n.length, n.slice(0, 8).join(' | '));
 }
 
+// ---------- level 1, the floor one stands on
+OSAD['1 koht'] = { url: '#test', who: 'kerb', sammud: [['sillal', 13.6, .12, 7.4, .1], ['ülakorrusel', 1.8, 3.25, -1.4, 3.2], ['rõdul', 7, 3.25, 0, 3.2], ['trepil', -2.8, 2, -3.8, 1.95]].map(([n, x, y, z, k]) => [n, `(() => { at(${x}, ${z}, ${y}); G.step(.5); return Math.abs(G.P.p.y - ${k}) < .4 || 'y ' + G.P.p.y; })()`, `(() => Math.abs(G.P.p.y - ${k}) < .4 || 'kukkus, y ' + G.P.p.y)()`]) };
+
 // ---------- level 2
 const K = (n, k, pre, edasi, o) => [n, `(() => { const S = G.S, c = G.car, W = G.W, road = z => { c.p.set(W.cx(z) - 1.8, 0, z); c.face = G.cv.yaw = Math.atan(W.slope(z)); c.s = 0; G.P.p.copy(c.p); W.update(z, true); }; G.P.car = true; S.boys = ${k} > 4 ? 5 : 0; S.dt = 31; S.jt = 1; if (${k} >= 12) { S.az = 3300; G.step3(${k}); G.farther(); } else G.step3(${k}); road(${k} < 4 ? 500 : ${k} < 7 ? 3100 : ${k} < 14 ? 3340 : 4040); return (${pre})(S, c, W, road); })()`, `(() => { const S = G.S, c = G.car, W = G.W, road = z => { c.p.set(W.cx(z) - 1.8, 0, z); c.face = G.cv.yaw = Math.atan(W.slope(z)); c.s = 0; G.P.p.copy(c.p); W.update(z, true); }; return (${edasi})(S, c, W, road); })()`, o];
 const poodi = (S, c, W, road) => { road(2960); G.step(.2); return S.k == 4; };

@@ -82,6 +82,12 @@ const WHO = ['habe', 'kerb', 'euro', 'vargas', 'boge'], bad = [];
     vees('viru'); if (!korja('viru')) return 'Vägev jäi järve'; G.save(); var d = JSON.parse(localStorage.getItem('shitbox.save')); d.S.hand = null; d.loose = [['viru', 20, -3.4, 0]]; localStorage.setItem('shitbox.save', JSON.stringify(d)); G.S.mode = 'menu'; G.cont(); G.step(.3); if (!korja('viru')) return 'vanas salvestuses jäi Vägev järve';
     at(3.2, 8.2); G.op('viru'); at(4.6, -1.4, 3.25); G.op('take:znero'); vees('znero'); if (!korja('znero')) return 'pealekas jäi järve'; at(3.2, 8.2); G.op('znero'); return !!G.S.done.zlaud || 'pealekas ei jõua lauale';
   }); must(r === true, r); }, false);
+  // "Jätka mängu" leaves one on the floor one stood on: bridge, upstairs, balcony; an old save from under the bridge comes up onto it
+  await run('level 1 jätka samale põrandale', '#test', async p => { var r = await p.evaluate(() => {
+    var G = game, uuesti = () => { G.S.mode = 'menu'; G.cont(); G.step(.3); }; G.setWho('kerb'); G.start(true); G.step(.3);
+    for (var [nimi, x, y, z] of [['sillal', 13.6, .12, 7.4], ['ülakorrusel', 1.8, 3.25, -1.4], ['rõdul', 7, 3.25, 0], ['trepil', -2.8, 2, -3.8], ['õues', -1, .05, 13.5]]) { G.P.p.set(x, y, z); G.P.v.set(0, 0, 0); G.step(.5); var enne = G.P.p.y; G.save(); uuesti(); if (Math.abs(G.P.p.y - enne) > .3) return `${nimi}: enne ${enne.toFixed(2)}, pärast ${G.P.p.y.toFixed(2)}`; }
+    G.save(); var d = JSON.parse(localStorage.getItem('shitbox.save')); d.p = [13.6, -1.82, 7.4, 0]; localStorage.setItem('shitbox.save', JSON.stringify(d)); uuesti(); return G.P.p.y > 0 || 'jäi silla alla ' + G.P.p.y;
+  }); must(r === true, r); }, false);
   await run('level 2 Geg ja Kalevipoeg', 'level2.html#test', async p => { must(await p.evaluate(() => {
     const G = game, c = G.car, until = (f, n) => { while (!f() && n-- > 0) G.step(.1); return f(); }; G.start(); G.S.k = 11; G.S.fix = 7; c.live = 1; c.p.set(G.W.cx(3240) - 1.8, 0, 3240); G.P.car = false; G.P.p.copy(G.loc(1.9, .3)); G.step(.1); G.op('rooli'); G.skip(); c.p.set(G.W.cx(G.geg.p.z) - 2, 0, G.geg.p.z + 9); G.step(.2); if (G.S.k != 14) return false;
     c.p.z -= 13; c.s = 0; G.step(.1); G.op('geg'); if (!until(() => G.S.k == 16, 200)) return false; c.p.set(G.W.cx(G.W.tz + G.PAST + 2) - 1.8, 0, G.W.tz + G.PAST + 2); G.step(.1); if (G.S.k != 17 || !until(() => G.kal.st == 'jookseb' && G.kal.t > 2.2, 300)) return false; G.op('kiirem'); G.step(.3); G.op('kiirem'); if (!until(() => G.S.k == 16 && G.S.kal, 800)) return false;
