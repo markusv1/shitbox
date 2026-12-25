@@ -36,7 +36,7 @@ Lugu(G => {
     G.say(P, pick(['kellegi köök, vabandust', 'laenan natuke raskeid asju', 'kingi jalast ei võta, lõhn on niigi']), 2.4);
   }
   const relv = {
-    id: 'relv', todo: () => H.relv ? 'relv käes, tule õue tagasi' : P.f ? 'haara põrandalt midagi rasket' : 'mine trepikotta ja võta midagi rasket', mark: () => P.f ? null : [UKS[0], y1(...UKS) + 2.6, UKS[1], 'TREPIKODA'],
+    id: 'relv', todo: () => H.relv ? 'relv käes, tule õue tagasi' : P.f ? 'haara põrandalt midagi rasket' : 'mine trepikotta ja võta midagi rasket', mark: () => { if (P.f && !H.relv) { const l = [...K.E?.asjad || []].sort((a, b) => a.p.distanceTo(P.p) - b.p.distanceTo(P.p))[0]; return l ? [l.p.x, l.p.y + 1, l.p.z, 'VÕTA SEE'] : null; } return P.f ? [G.P.uks?.[0] ?? P.p.x, P.p.y + 1.5, G.P.uks?.[2] ?? P.p.z, 'ÕUE'] : [UKS[0], y1(...UKS) + 2.6, UKS[1], 'TREPIKODA']; },
     start() { const E = hoov('laagna'); K.puhka(); E.votta = 1; E.rida = null; asjus = null; o().relv = 0; G.hiljem(1, () => G.S.lugu && ytle(kak(), ['nad helistasid sõpradele. kõigile neljale trepikojale', 'hoov tuleb kokku, võta midagi kätte'], 2.8)); }, cont() { const r = o().relv; K.lopp(); this.start(); if (r) { o().relv = r; K.relv(...r); } },
     tick(dt, t) { K.tick(dt, t); if (W.tuba) tuppa(); else asjus = null; if (H.relv) o().relv = [H.relv.k, H.relv.n]; }, opts: l => K.opts(l), ok: () => !!H.relv && !P.f && !W.tuba && !G.siire, skip() { if (W.tuba) return void G.valja().then(() => { K.relv('pann'); }); K.relv('pann'); }
   };
