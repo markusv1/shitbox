@@ -31,12 +31,12 @@
 
 | rapiir | yes | Torja 390x664 and computer (Boge: not offered) | taxi, stairs, three vendors | yes, at every step (390x664) | F24 F26 | 06233e7, c8bff00 |
 
-| ylevaatus | **no** (stopped by B2) | Torja computer | drive there, horn, lights, brake test | after steps 0-2, then B2 | B2 | 06233e7 |
+| ylevaatus | **yes** (on version 21; sticker, +60 €) | Torja 390x664, Kerb computer, Vargas 734x343 | Volvo drives, 4 parts into the boot, return drive, inspector | yes, at every step and while in the Volvo | F30, F31 | 2e9e4dea |
 | taksojuht | **no** as a whole: the end screen is reached, but no shift with every customer delivered (the tester script crashed the car) | Boge, Euro, Torja | taxi shifts, two customers delivered and paid | yes, after every step | F28 | 5b62aa8 to 06233e7 |
 
 | uksemees | yes | Kerb 390x664, Boge computer | taxi, trail on foot, door bought and carried | yes, after every step | F29 | 06233e7 |
 
-Open: taksojuht ylevaatus. Second runs of changed missions: all done. Rides, shops and bars are with another tester (QA 5).
+Open: taksojuht (replay on 2e9e4dea), and replays of changed stories: puumaha x3, taararetk, talisuplus, lovi, savisaar, uksemees, ylemiste. Second runs of changed missions: all done. Rides, shops and bars are with another tester (QA 5).
 
 ## Faults (none blocks a mission)
 
@@ -84,3 +84,5 @@ No freeze or blocker after continue. No page errors, no `game.vead`, speed staye
 | scooter | ok, ~300 m out, 61 m | ok, 115 m (save made on the phone size) | ok |
 
 Not covered: scooter and stranger's car were not taken from scratch at 1200x700; the scooter was not saved farther than ~300 m.
+- F30: ylevaatus, a part held in the hand is lost on close and continue (hand empty, part back where it was; can be taken again). Likely level4.js setHand(S.hand) running before the story file defines the v1 items.
+- F31: taksojuht, computer: the meters can be drawn over the police badge under the top arrow (minor, one screenshot).
