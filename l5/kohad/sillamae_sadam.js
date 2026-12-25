@@ -12,6 +12,7 @@
     const t = p(-8, 0, 0); P.kast(TUME, t[0] - 2.5, y + 33, t[2] - 2.5, t[0] + 2.5, y + 36.5, t[2] + 2.5);
   };
   const kaugel = (P, y) => {
+    P.kast(0x8c8a84, -82, y - 6, 240, 58, y, 310);
     for (const [x, z, c, a] of KRAANAD) kraana(P, x, y, z, c, a);
     const lx = -105, lz = 300; P.kast(0x242830, lx - 9, y - 4, lz - 38, lx + 9, y + 5, lz + 38); P.kast(PU, lx - 9.2, y - 4, lz - 38.2, lx + 9.2, y - .5, lz + 38.2); P.kast(VA, lx - 7, y + 5, lz + 22, lx + 7, y + 17, lz + 34); P.kast(TUME, lx - 2, y + 17, lz + 28, lx + 2, y + 23, lz + 32);
     for (let i = 0; i < 26; i++) { const x = 0 + (i % 7) * 7, z = 298 + (i / 14 | 0) * 4, k = i % 14 >= 7 ? 2.9 : 0; P.kast([0x8a3a2a, 0x2a5a7a, 0x3a7a4a, 0xc08030][i % 4], x, y + k, z, x + 6.4, y + k + 2.8, z + 2.9); }

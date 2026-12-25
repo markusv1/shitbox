@@ -45,14 +45,13 @@
     id: 'iisaku_muuseum', nimi: 'Iisaku muuseum', x: 147771.2, z: 32414.8, a: -2.688, r: 35, kaugus: 450, etak: [464299], jata: true, takso: [147794, 32402, 0],
     valis(K) {
       const o = K.o, G = () => K.G, maa = (x, z) => K.G?.W?.ground ? K.G.W.ground(...K.linna(x, z)) - K.g.position.y : 0, box = (a, b, c, d, e, f, v, s = false) => K.box(a, b, c, d, e, f, K.mat(v), s);
-      box(-2.1, 2.75, .05, 2.1, 3.35, .2, TU); silt(K, 'IISAKU MUUSEUM', 4, .5, 0, 3.05, .22);
-      { const x = -24, z = 3, h = maa(x, z); for (const s of [-1, 1]) box(x - .07, h - .2, z + s - .07, x + .07, h + 2.1, z + s + .07, TU, true); box(x - .06, h + 1.1, z - 1.2, x + .06, h + 2.1, z + 1.2, TU); for (const s of [-1, 1]) silt(K, 'MUUSEUM', 2.2, .7, x + s * .08, h + 1.6, z, s * H2); }
+      { const x = -20.5, z = 3.5, h = maa(x, z); for (const s of [-1, 1]) box(x - .07, h - .2, z + s - .07, x + .07, h + 2.1, z + s + .07, TU, true); box(x - .06, h + 1.1, z - 1.2, x + .06, h + 2.1, z + 1.2, TU); for (const s of [-1, 1]) silt(K, 'MUUSEUM', 2.2, .7, x + s * .08, h + 1.6, z, s * H2); }
       const kellad = [];
-      for (let i = 0; i < 4; i++) { const x = -11 + i * 2.2, z = 6 + (i % 2) * 2, h = maa(x, z); box(x - .07, h - .2, z - .07, x + .07, h + 2.6, z + .07, PO, true); box(x - .07, h + 2.5, z - .07, x + .9, h + 2.62, z + .07, PO);
+      for (let i = 0; i < 4; i++) { const x = -11 + i * 2.2, z = 4.5 + (i % 2), h = maa(x, z); box(x - .07, h - .2, z - .07, x + .07, h + 2.6, z + .07, PO, true); box(x - .07, h + 2.5, z - .07, x + .9, h + 2.62, z + .07, PO);
         const gr = new T.Group(); gr.position.set(x + .55, h + 2.5, z); K.g.add(gr); for (let k = 0; k < 5; k++) { const a = k / 5 * PI * 2, q = K.mesh(K.cyl(.035, .035, .5 + ((k + i) % 5) * .14, 6), K.mat([0xc8ccd0, 0xb8883c, 0x6a8a9a, 0xb0604a][i]), Math.cos(a) * .17, -.55 - ((k + i) % 5) * .07, Math.sin(a) * .17); gr.add(q); } gr.add(K.mesh(K.cyl(.24, .24, .06, 10), K.mat(TU), 0, -.18, 0)); K.lahti(gr); kellad.push(gr); }
       let h = 0; K.tick((dt, t) => { h = Math.max(0, h - dt); kellad.forEach((g, i) => { g.rotation.z = Math.sin(t * (1.6 + i * .2) + i) * (h ? .22 : .04); g.rotation.x = Math.cos(t * 1.3 + i) * (h ? .14 : .02); }); });
-      silt(K, 'TUULEKELLAD', 2, .3, -14.2, 1.9, 6.1, 0);
-      K.tegu({ id: 'kellad', x: -7.5, z: 9.4, y: maa(-7.5, 9.4), r: 1.8, label: 'Helista tuulekellasid', fn: () => { const g = G(); h = 4; for (let i = 0; i < 4; i++) g.hiljem?.(i * .4, () => g.varu?.helid?.mangi('klirin', g.P.p.x, g.P.p.z, .8)); g.say(g.P, K.pick(['kling klong', 'naabrid rõõmustavad', 'tuul tegi ise ka']), 2.4); if (!o.kell) { o.kell = 1; g.add(60, 'tegid tuulekellade kontserdi'); } } });
+      { const h = maa(-14.2, 6.1); for (const s of [-.9, .9]) box(-14.24 + s, h - .2, 6.04, -14.16 + s, h + 1.55, 6.08, PO, true); silt(K, 'TUULEKELLAD', 2, .3, -14.2, h + 1.45, 6.1, 0); }
+      K.tegu({ id: 'kellad', x: -7.5, z: 7, y: maa(-7.5, 7), r: 1.8, label: 'Helista tuulekellasid', fn: () => { const g = G(); h = 4; for (let i = 0; i < 4; i++) g.hiljem?.(i * .4, () => g.varu?.helid?.mangi('klirin', g.P.p.x, g.P.p.z, .8)); g.say(g.P, K.pick(['kling klong', 'naabrid rõõmustavad', 'tuul tegi ise ka']), 2.4); if (!o.kell) { o.kell = 1; g.add(60, 'tegid tuulekellade kontserdi'); } } });
       { const x = -5, z = 3.5, h = maa(x, z); K.asi('pink', x, z, 0, { y: h }); K.iste(x, z, 0, { h: .45, y: h }); }
       K.uks(0, .15, 0, { to: 'saal', label: 'Mine muuseumi', w: 1.5 });
     },

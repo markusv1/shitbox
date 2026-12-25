@@ -7,6 +7,7 @@
     for (let z = -Z; z < Z; z += 2) {
       let low = 0; for (let x = X0; x <= X1; x += 4) low = Math.min(low, gy(x, z), gy(x, z + 2)); low -= 1; const a = Y(z), b = Y(z + 2), m = (z + Z) % 4 ? 0xaaa290 : 0xb6ae9a;
       P.nel(m, [X1, low, z + 2], [X1, low, z], [X1, a - .02, z], [X1, b - .02, z + 2]);
+      P.nel(0xd8d2c0, [X1 + .08, b - .3, z + 2], [X1 + .08, a - .3, z], [X1 + .08, a - .02, z], [X1 + .08, b - .02, z + 2]);
       for (const [q, h, s] of [[-Z, a, -1], [Z, b, 1]]) if (q == z || q == z + 2) P.sein(0xaaa290, s > 0 ? X0 : X1, q, s > 0 ? X1 : X0, q, low, h - .02);
       for (let x = X0; x < X1 - .1; x += 2) { const x1 = Math.min(X1, x + 2); P.nel((x + z) % 4 ? 0xc4bcaa : 0xb3ab98, [x, b, z + 2], [x1, b, z + 2], [x1, a, z], [x, a, z]); }
     }
@@ -23,7 +24,7 @@
       };
       rinn(X1 - .4, -Z + 2, X1 - .4, Z - 2); rinn(X0 + 4, -Z + .4, X1 - 2, -Z + .4); rinn(X0 + 4, Z - .4, X1 - 2, Z - .4);
       for (let z = -Z; z < Z; z += 2) K.takista(X1 - .8, -8, z, X1, Math.min(Y(z), Y(z + 2)) - .35, z + 2); for (const q of [-Z, Z]) K.takista(X0 + 2, -8, q - .4, X1, Y(q) - .35, q + .4);
-      for (const s of [-1, 1]) { const x = X1 - 1.1, z = s * (Z - 1.1), y = Y(z); P.plokk(0xc9c2ae, x - .8, y - .5, z - .8, x + .8, y + .95, z + .8); P.plokk(0xe4deca, x - .92, y + .95, z - .92, x + .92, y + 1.12, z + .92); K.asi('ida_lovi', x, z, H2, { y: y + 1.12 }); K.takista(x - .92, y - .5, z - .92, x + .92, y + 2.4, z + .92); }
+      for (const s of [-1, 1]) { const x = X1 - 1.1, z = s * (Z - 1.1), y = Y(z); P.plokk(0xc9c2ae, x - .8, y - .5, z - .8, x + .8, y + .95, z + .8); P.plokk(0xe4deca, x - .92, y + .95, z - .92, x + .92, y + 1.12, z + .92); K.asi('ida_n_lovi', x, z, H2, { y: y + 1.12 }); K.takista(x - .92, y - .5, z - .92, x + .92, y + 2.4, z + .92); }
       for (const z of [-3, 3]) { K.asi('pink', 1.5, z, H2, { y: Y(z) }); K.iste(1.5, z, H2, { h: .46, y: Y(z) }); }
       for (const z of [-7, 0, 7]) { const y = Y(z); P.toru(0x2e3430, X1 - 1.1, y, z, .09, .06, 3, 6); P.toru(0xfff0c0, X1 - 1.1, y + 3, z, .18, .26, .35, 6); P.toru(0x2e3430, X1 - 1.1, y + 3.35, z, .32, 0, .25, 6); K.ring(X1 - 1.1, z, .12, y, y + 3); }
       P.lopp();

@@ -30,7 +30,7 @@
     P.lagi(lagi, x0, z0, x1, z1, h); K.pind(x0, z0, x1, z1, 0);
     K.takista(x0 - .4, -1, z0 - .4, x1 + .4, h, z0); K.takista(x0 - .4, -1, z1, x1 + .4, h, z1 + .4); K.takista(x0 - .4, -1, z0, x0, h, z1); K.takista(x1, -1, z0, x1 + .4, h, z1);
   };
-  Asi({ ida_lovi: { w: 1.1, d: 1.9, h: 1.4, kova: false, teeb(g, A) {
+  Asi({ ida_n_lovi: { w: 1.1, d: 1.9, h: 1.4, kova: false, teeb(g, A) {
     const col = A.o?.col ?? 0xbdb6a6, m = A.mat(col), t = A.mat(0x8f897c), must = A.mat(0x3a3832), b = (w, h, d, X, Y, Z, q = m) => A.mesh(new A.T.BoxGeometry(w, h, d), q, X, Y, Z, g), s = (r, X, Y, Z, q = m, sy = 1, sz = 1) => A.mesh(new A.T.DodecahedronGeometry(r, 0), q, X, Y, Z, g).scale.set(1, sy, sz);
     b(.66, .55, 1.3, 0, .34, -.25); for (const i of [-1, 1]) { s(.36, i * .26, .33, -.7, m, 1, 1.15); b(.22, .2, .75, i * .25, .1, .55); b(.24, .55, .26, i * .24, .35, .28); s(.09, i * .2, 1.33, .38, t); b(.08, .06, .03, i * .12, 1.12, .735, must); }
     s(.42, 0, .66, .24, m, 1.05, .9); s(.46, 0, 1.02, .3, t, 1.05, .85); s(.3, 0, 1.06, .5); b(.25, .18, .2, 0, .93, .74); b(.12, .07, .05, 0, 1, .85, must); b(.14, .1, 1, .36, .1, -.55, t);

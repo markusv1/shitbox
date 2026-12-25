@@ -67,7 +67,9 @@ async function moot(p) {
     const sobib = { kirik: b => b.k == 'kirik' || b.s == 'maakirik' || b.s == 'kirik', tuletorn: b => b.s == 'tuletorn', 'mõis': b => b.s == 'mois' }[p.kind];
     let m = maja(T, x, z, sobib, p.kind == 'tuletorn' ? 250 : 400), muu = maja(T, x, z, () => true, 250);
     if (m && muu && muu.d < 3 && m.d > 60) out.note = `a ${muu.b.s} house stands here; `;
-    if (m) Object.assign(out, { d: m.d, c: m.c, note: out.note });
+    const torn = p.kind == 'tuletorn' ? T.flatMap(t => t.o).filter(o => o.t == 15).map(o => Math.hypot(o.x - x, o.z - z)).sort((a, b) => a - b)[0] : undefined; // a lighthouse with no house of its own
+    if (torn < (m?.d ?? 250)) Object.assign(out, { d: torn, c: torn, note: 'lighthouse thing' });
+    else if (m) Object.assign(out, { d: m.d, c: m.c, note: out.note });
     else {
       const mast = p.kind == 'tuletorn' ? T.flatMap(t => t.o).filter(o => o.t == 6 || o.t == 7).map(o => Math.hypot(o.x - x, o.z - z)).sort((a, b) => a - b)[0] : undefined;
       if (mast < 60) Object.assign(out, { d: mast, c: mast, note: 'only as a mast/chimney thing, not as a lighthouse', liik: 'thing' });
