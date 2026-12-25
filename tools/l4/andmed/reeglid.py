@@ -27,10 +27,32 @@ OSM_MAJA = {'apartments': 'korter', 'dormitory': 'korter', 'residential': 'korte
 OSM_KOHT = {'place_of_worship': 'kirik', 'school': 'kool', 'university': 'kool', 'college': 'kool', 'kindergarten': 'lasteaed', 'hospital': 'tervis', 'clinic': 'tervis', 'theatre': 'kultuur', 'cinema': 'kultuur', 'library': 'kultuur', 'arts_centre': 'kultuur', 'townhall': 'avalik', 'police': 'avalik', 'fire_station': 'avalik',
     'courthouse': 'avalik', 'embassy': 'avalik', 'post_office': 'avalik', 'bus_station': 'jaam', 'ferry_terminal': 'jaam', 'fuel': 'tankla', 'restaurant': 'toit', 'cafe': 'toit', 'bar': 'toit', 'pub': 'toit', 'fast_food': 'toit', 'nightclub': 'toit', 'bank': 'kontor'}
 # houses the register gets wrong, checked by hand: id -> kind
-KASITSI = {583090: 'sport', **dict.fromkeys((591371, 590528, 5334402, 6466435, 7771859, 478340, 453977), 'tankla')}
+KASITSI = {583090: 'sport', **dict.fromkeys((591371, 590528, 5334402, 6466435, 7771859, 478340, 453977), 'tankla'), 576959: 'kool', 478568: 'kultuur'}
+# named houses of the kinds kirik, kultuur and sport gone through one by one: the inside follows the name, the outside stays (only the grill kiosk stops being a church)
+LIIK_KASITSI = {5702457: 'toit', 590517: 'pood', 588933: 'pood', 579387: 'pood', 6850528: 'pood', 574436: 'toit', 579342: 'hotell', 576631: 'avalik', 451492: 'kultuur', 583522: 'kool'}
+# styles checked by hand: Uus-Volta 9/1 and 7, Kopli 68a (Krulli)
+STIIL_KASITSI = dict.fromkeys((8481320, 8481329, 3351), 'paekivi') | {5702457: 'pood_vaike'}
 NIMI = {571262: 'Kolm Lõvi', 583090: 'HC Gym', 574790: 0}
 
 TREPIKODA = {'paneel9': 22.5, 'paneel16': 22.5, 'hrustsovka': 15.5}      # metres from staircase to staircase, five-floor blocks 15.5, all others 14
+
+# the name of the house against its kind: (words, right kind, kinds it may replace, most floors, most m2). Flats keep their kind: there it is only the ground floor
+MITTE_ELU = {'muu', 'kontor', 'toostus', 'ladu', 'kool', 'pood', 'toit', 'kultuur', 'avalik', 'garaaz', 'kuur', 'tehno', 'hotell'}
+NIMEST = [
+    (r'fitness|\bgym\b|jõusaal|spordiklubi|crossfit|spordihoone|spordihall|maneež|võimla|purjespordikeskus', 'sport', MITTE_ELU, 9, 1e6),
+    (r'lasteaed(?!.*kool)', 'lasteaed', {'eramu', 'kool'}, 2, 1e6), (r'huvikool|muusikakool', 'kool', {'kultuur'}, 9, 1e6),
+    (r'kirik$|kogudus|palvemaja|adventistide', 'kirik', {'eramu', 'pood', 'kontor'}, 2, 1500), (r'hambakliinik|hambaravi|perearstikeskus', 'tervis', {'pood', 'toit', 'kontor', 'ladu'}, 3, 600),
+    (r'\bhotel|\bhostel(?! 4)|külalistemaja', 'hotell', (MITTE_ELU - {'garaaz', 'kuur', 'tehno'}) | {'sport', 'eramu'}, 7, 1e6), (r'hotel ilmarine', 'hotell', {'korter'}, 9, 1e6),
+    (r'kohvik|\bbar\b|pizza|kebab|burger', 'toit', {'pood', 'eramu', 'tehno', 'garaaz'}, 2, 500),
+    (r'^(maxima|rimi|selver|lidl|prisma)\b', 'pood', {'toit', 'kontor', 'toostus', 'muu', 'ladu'}, 2, 1e6), (r'kauplus$', 'pood', {'ladu', 'kuur'}, 2, 1e6), (r'kaubanduskeskus|^(ülemiste|kristiine|magistrali) keskus$', 'pood', {'toit', 'kultuur', 'kontor'}, 9, 1e6),
+    (r'saatkond|ministeerium$|ministeeriumide|^päästeamet', 'avalik', {'kontor'}, 99, 1e6), (r'raamatukogu|teater$|kunsti muuseum|panga muuseum|majamuuseum', 'kultuur', {'kontor', 'pood'}, 4, 1e6), (r'^adamson-ericu', 'kultuur', {'korter'}, 9, 1e6),
+    (r'circle k|olerex|alexela|neste\b|cng tankla', 'tankla', {'pood', 'garaaz', 'kuur', 'tehno', 'toit'}, 1, 400), (r'alajaam', 'tehno', {'ladu'}, 9, 1e6), (r'^a-terminal|kruiisiterminal', 'jaam', {'ladu'}, 9, 1e6),
+]
+def nimest(k, nimi, f, A):                                       # -> kind, and whether the outside follows it
+    import re
+    for w, uus, vana, fm, Am in NIMEST:
+        if k in vana and f <= fm and A <= Am and re.search(w, nimi.lower()): return uus, k in ('garaaz', 'kuur', 'ladu', 'tehno', 'toostus') or uus in ('tankla', 'jaam', 'tehno') or uus == 'pood' and A > 2200
+    return k, False
 
 ELU = {'korter', 'eramu', 'ridaelamu'}
 PUIDUALA = {'Kalamaja', 'Pelgulinn', 'Kopli', 'Karjamaa', 'Sitsi', 'Kassisaba', 'Kelmiküla', 'Uus Maailm', 'Kitseküla', 'Luite', 'Tatari', 'Veerenni', 'Juhkentali', 'Keldrimäe', 'Kadriorg', 'Raua', 'Torupilli', 'Kompassi', 'Sibulaküla', 'Tõnismäe', 'Lilleküla', 'Tondi', 'Sikupilli', 'Kurepõllu', 'Uuslinn', 'Paljassaare', 'Merimetsa', 'Pelguranna', 'Mõigu', 'Sadama', 'Nõmme', 'Hiiu', 'Kivimäe', 'Pääsküla', 'Rahumäe', 'Järve', 'Männiku', 'Liiva'}

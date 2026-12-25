@@ -16,6 +16,7 @@ Python 3 with `requests shapely pyproj numpy rasterio`. Raw downloads (about 600
     python pilt.py out.png -1100 -2000 -100 -1200 1400 s   # picture from above, coloured by style (needs pillow)
 
 `reeglid.py`: every guess about a house (kind, style, years by hand, names by hand). `aruanne.json`: what was dropped or repaired, counted per district by the last run.
+`kasitsi.json`: corrections of single places (ground of the KUMU yard, trees in the way, a pond that is paving).
 `node tools/l4/leia.js "Kopli 14"` finds a house by address, name, ETAK id or `x,z radius`.
 
 ## Notes on the format (LIIDES.md has the format itself)
