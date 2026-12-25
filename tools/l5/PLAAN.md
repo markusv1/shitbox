@@ -113,3 +113,12 @@ Agents so far (measured): research 5 agents, about 1 million tokens; 3 builders,
 | Release as version 21 | prepared on `eesti`: level 5 button and line in the menu, turned round at the edge of the open stretch. The release drops `vercel.json`. Draw calls: Tallinn view 144, Rapla church view up to 156 (limit 150) |
 | Roads | driven by script: all main routes, ferries, Tallinn-Rapla on the final data clean. Left: a few spots that stop the car elsewhere (rerun `tools/l5/sõida.js` on the final data) |
 | Handmade places | 787 places: the whole list (`kohad.json`) in every county, ranks 1 to 3, less a few dropped as gone or private. Independent walk-through done for ranks 1 and 2 and for rank 3 in Ida-Viru and Tartu; being done elsewhere |
+
+## Known faults (25.12., from the walk-throughs and QA)
+- Some river roads may still lack a bridge deck (the south builders built their own at Põltsamaa).
+- Water is drawn a little above dry land at some shores (about 1 m at Viljandi beach, 0.8 m at Rõuge).
+- Lvl 1 footpath decks lie across Lossi tn under Toomemägi's two bridges (worked around in their files).
+- Rapla church view: up to 161 draw calls (limit 150): level 4's car and loose street junk.
+- Village spots are very dark and bare at night.
+- Not tried on a real iPhone.
+
