@@ -15,6 +15,7 @@ if (!globalThis.Loomad && typeof XMLHttpRequest == 'function') { const x = new X
 
   function valis(K) {
     const Z = Loomad, B = Z.kogu(K), silt = Z.sildid(K, 'elevant', SILDID), G = K.G, o = Z.salv(K), maa = Z.maapind(X0, Z0, A, MAA), m2 = Z.mat.kaks(), R = Z.rng(9);
+    Z.maas(K, maa);
     // ---------- the house: outer walls in bays of raw concrete, a second level, pyramids of glass
     const sein = (P, y0, y1, c, serv = true) => P.forEach((a, i) => { const b = P[(i + 1) % P.length], l = hypot(b[0] - a[0], b[1] - a[1]); if (l < .3) return; B.sein(a[0], a[1], b[0], b[1], y0, y1, .3, i % 3 ? c : HALL2, { solid: false }); if (l > 3) for (let s = 1.6; s < l - .8; s += 2.4) { const q = s / l; B.kk(a[0] + (b[0] - a[0]) * q, (y0 + y1) / 2, a[1] + (b[1] - a[1]) * q, .1, y1 - y0, .4, 0x7b7a74, -Math.atan2(b[1] - a[1], b[0] - a[0])); } if (serv) B.sein(a[0], a[1], b[0], b[1], y1, y1 + .35, .5, HELE, { solid: false }); });
     MAJA.forEach((a, i) => { const b = MAJA[(i + 1) % MAJA.length]; B.tokke(a[0], a[1], b[0], b[1], -1, 8, .4); }); sein(MAJA, -1, 5.6, HALL); B.polu(MAJA, 5.6, KATUS);
@@ -80,6 +81,7 @@ if (!globalThis.Loomad && typeof XMLHttpRequest == 'function') { const x = new X
   // ---------- inside: the high concrete hall, steel bars, pool of the pygmy hippo, snakes, meerkats
   function maja(K) {
     const Z = Loomad, B = Z.kogu(K), silt = Z.sildid(K, 'elevant', SILDID), G = K.G, o = Z.salv(K), x0 = -17, x1 = 13, z0 = -29.5, zb = -14, h = 7, R = Z.rng(4), F = .12, T = Z.T;
+    Z.maas(K);
     K.pind(x0, z0, x1, -.2, F); B.kast(x0, 0, zb, x1, F, -.2, 0x8b8a83); B.kast(x0, 0, z0, x1, F, zb, 0x7d705a); for (let i = 0; i < 26; i++) B.kk(x0 + 1 + R() * 28, F + .02, z0 + 1 + R() * 13, 1 + R() * 1.4, .05, .6, i % 2 ? 0xc9b06a : 0xb79c58, R() * 3); for (let z = -13; z < -1; z += 3) B.kast(x0, F, z, x1, F + .006, z + .05, 0x74736d);
     const w = (a, b, c, d, col = 0x9a998f) => B.sein(a, b, c, d, 0, h, .3, col); w(x0, z0, x0, -.2, 0x8f8e85); w(x1, z0, x1, -.2, 0x8f8e85); w(x0, z0, x1, z0); w(x0, -.2, -1.4, -.2); w(.7, -.2, x1, -.2); B.kast(-1.4, 2.7, -.35, .7, h, -.05, 0x9a998f); K.takista(x0, 0, -.1, -1.4, 3, .6); K.takista(.7, 0, -.1, x1, 3, .6); K.takista(-1.5, 0, .15, .8, 3, .6); B.kast(-1.3, F, .05, .6, 2.7, .12, 0xb9d4e0, Z.mat.tuli()); for (const x of [-1.3, -.35, .6]) B.kast(x - .04, F, -.05, x + .04, 2.7, .06, 0x3a4246);
     for (let z = z0 + 2.4; z < -1; z += 2.4) for (const x of [x0 + .2, x1 - .2]) B.kast(x - .08, 0, z - .05, x + .08, h, z + .05, 0x7a7972); // the ceiling: beams and two pyramids of daylight
