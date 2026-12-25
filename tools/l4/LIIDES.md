@@ -304,7 +304,7 @@ Names stay as above: `maa` (not ground), `piir: { x0, z0, x1, z1 }`, `udu: [colo
 
 ## Other people's cars and scooters (C2)
 - `G.laena(o, id?)` makes a car from plain data (see the comment at `laena` in level4.js), saved by itself, `G.araLaen(car)` takes it away. `car.liik` is 'laen' (a taken car, `l4/osad/varas.js`) or 'touks' (`l4/osad/touks.js`); the Opel and the Volvo have none. `G.car` may be any of them: a story that needs the Opel calls `G.kutsu('opel', x, z)` and `G.autosse(false, G.autod[0])`.
-- A story that needs a real car says `auto: 1` beside its `id`: it begins with the Opel or the Volvo as `G.car`, and while it runs nobody can get on a scooter. In the bachelor party only the Opel can be entered.
+- A story that needs a real car says `auto: 1` beside its `id`: it begins with the Opel or the Volvo as `G.car`, and while it runs nobody can get on a scooter. The bachelor party begins in the Opel, later any car or scooter will do (`G.asemele(id)` puts an own car in the place of the one he came with).
 - At most five buttons are shown, on an upright phone in the free city three and "Veel". `taga: 1` on a button of `opts()` or `K.tegu`: while a story runs it comes after the story's own (drinks, answers to jokes). `taga: 2`: always last.
 - `G.votta.push(() => [{ d, id, label, fn }])`: things to take on the street, sorted in with the doors by d (metres). `G.autoLiik[liik] = { vette(car, riding), kukkus(car, speed) }`.
 - `G.varu.politsei.teade('vargus', x, z, true)`: only if they see it. `.helista(kind, seconds)`: somebody phones.
@@ -327,3 +327,11 @@ Names stay as above: `maa` (not ground), `piir: { x0, z0, x1, z1 }`, `udu: [colo
 - **Camera in rooms**: up to 4.1 m behind him, never nearer than 2.5 (upright) or 2.3; the wall, wardrobe or door frame in between is cut away along its own face (`cv.loik = [nx, nz, d]`, `loika` in level4.js, laid into the near plane by `W.loika` just before the near scene). Nothing to do for a room; a scene with its own `P.sc.vaade` has no cut.
 - **Friends in rooms** stand 1.5 to 2.6 m off, by the walls, never in a doorway or on stairs. In a small handmade room (bounding box under 26 m2) two come in, in a generated one a man for every 14 m2; the others wait at the door and now and then say a line from there. While a story runs all come into handmade rooms.
 - `node tools/l4/ruum.js --n=40 --kind=eramu` or `ruum.js kakikodu:kodu`: width of every room, and where furniture leaves less than about .85 m to walk.
+
+## Bars, hitting and peeing (N1)
+- `S.health`, `S.stress` (0..100), the bladder `varu.nupud.kusi`, `S.drunk`. Change them through `G.varu.elu?.viga(n, why)` (hurts), `.ravi(n)`, `.pinge(n)` (stress up), `.lahe(n)` (stress down), `.soo(hp, bad)` (food). `G.fx('gulp')` alone counts as a bite: +7 Elu, -5 Stress; so call it when something is eaten.
+- Empty Elu or full Stress = a blackout and waking up nearby. In a story or another world all of it works at half strength and nobody leaves his step.
+- `varu.rahu = true`: no police, no walking gags; `'pidu'`: the police come only for peeing, fights and thefts and let him go for a fine. Hitting and peeing always work, except when `P.sc` holds him, while `varu.vaikus` is on (hitting only) and at memorials. Whoever has `own`, `job` or was spoken to with `G.say` and has a model `m` is only knocked a bit and goes on.
+- `ilmaKa: 1` on an Osa: its tick runs in other worlds (`Maailm`) too.
+- `G.asemele('opel')`: our own car in the place of the last used one (a story that draws things on the Opel). `G.kiirsoit(x, z, a)`: the drive left out, all sit in the car there; a promise.
+- `G.varu.touks?.pane(K, [{ x, z, y, a, joonis, votab }])`: scooters in a handmade place that can be rented; joonis: the place draws it itself and takes it away in votab().
