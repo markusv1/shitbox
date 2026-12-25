@@ -9,9 +9,9 @@
 | puumaha_nomme | yes | Euro 390x664, Alx computer, Torja 734x343 | taxi | yes, progress kept | F1 F2 F4 | uks13 |
 | taararetk | yes (re-run on 436cd4a: yes, Torja computer) | Euro 390x664, Kerb computer (not at 734x343) | taxi, stairwell, bottle machine | yes (at the machine "Sööda automaati" must be pressed again) | F2 F3 F5 | 5b62aa8 |
 | lauatennis | yes | Kerb 390x664 (7:0), Torja computer (lost, revanche, 7:0) | taxi, door, lift | yes, score kept | none | uks13 |
-| maketitorn | yes | Boge 390x664, Alx computer | taxi, door | yes, tower kept | F6 | 5b62aa8 |
+| maketitorn | yes (replayed on 06233e7: yes, F6 gone) | Boge 390x664, Alx computer | taxi, door | yes, tower kept | F6 | 5b62aa8 |
 | leiliproov | yes | Boge 390x664, Torja computer | taxi, door | yes | F7 F8 | uks13 |
-| spaapaev | yes (re-run on 436cd4a: yes, Kerb computer) | Boge 390x664, Torja computer | on foot, all 8 steps | yes | F7 F8 F9 | uks13, 6e9fbcb |
+| spaapaev | yes (replayed on 06233e7: yes, Torja computer, closed at all 8 steps, F8 gone) | Boge 390x664, Torja computer | on foot, all 8 steps | yes | F7 F8 F9 | uks13, 6e9fbcb |
 | ylemiste | yes | Kerb 390x664, Boge computer (re-run on 6e9fbcb pending) | taxi | yes | F10 | uks13 |
 | peidus | yes | Kerb 390x664, Boge computer (re-run on 6e9fbcb pending) | walk to the pier | yes | F10 | 5b62aa8 |
 | pommihype | yes | Boge 390x664, Torja computer, Kerb 734x343 | on foot | yes, count kept | F8 | uks13 |
