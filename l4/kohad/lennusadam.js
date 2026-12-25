@@ -298,6 +298,11 @@
     K.tegu({ id: 'diis', x: X, z: -45, y, r: 1.5, label: () => diisel > 0 ? 'Anna gaasi' : 'Käivita diisel', fn: () => { diisel = 8; g.fx?.('crank'); g.fx?.('stomp'); g.add(50, kord(K, 'di', ['diisel köhis, kogu angaar ka', 'mootor käis, laev ei liikunud, inimesed liikusid', 'kütusehind tuli meelde, panid kinni', 'kõlas nagu Opel, ainult tervem'])); g.puff?.(suu(K, X, y + 1.8, -45).p, 14, 0x3a3a3c, { sp: 1.2, up: .8, g: -.4, s: .14 }); } });
   } } };
 
+  // far away: between the edge of this place and the end of the tiles the same shape stands in the tile (its plain stand-in goes, or it gets one), and the map's own grey block of this house is folded away
+  function kaugel(K, o, id, block) { const W = K.G?.W; if (!o || !W?.tiles || !W.kohtS) return; let tehtud = !block; o.onBeforeRender = () => {
+    for (const t of W.tiles.values()) { if (!t.vari || !t.g) continue; let v = t.vari.get(id); if (v?.userData.oma) continue; if (!v) { if (block || W.tile(KO.x, KO.z) !== t) continue; v = new T.Mesh(undefined, o.material); v.visible = W.kohtS.get(id)?.st != 2; t.g.add(v); t.vari.set(id, v); } o.updateMatrixWorld(); t.g.updateMatrixWorld(true); v.geometry.dispose(); v.geometry = o.geometry.clone().applyMatrix4(new T.Matrix4().copy(v.matrixWorld).invert().multiply(o.matrixWorld)); v.material = o.material; v.userData.oma = 1; }
+    if (!tehtud) for (const m of K.g.parent?.children || []) { const k = m.geometry?.attributes.kes, p = m.geometry?.attributes.position; if (!k || !p) continue; for (let i = 0; i < k.count; i++) if (Math.abs(k.getX(i) - block[0]) < 1 && Math.abs(k.getY(i) - block[1]) < 1) { p.setXYZ(i, block[0], -3, block[1]); p.needsUpdate = true; tehtud = true; } } }; }
+
   Koht({ id: 'lennusadam', nimi: 'Lennusadam', x: KO.x, z: KO.z, a: KO.a, r: 75, kaugus: 700, etak: [454002], jata: false, sees: T_NAG, takso: [-119, -2557.8, PI / 2],
     valis(K) {
       const g = G(K), Q = Sulg(K); valiskest(K, Q); terrass(K, Q); umbrus(K, Q); const O = Q.valmis(); lipud(K); if (O.O) { O.O.visible = oo(K) > .35; K.tick(() => { O.O.visible = oo(K) > .35; }); }
@@ -312,6 +317,6 @@
       K.tegu({ id: 'riim', x: -10.2, z: -3, y, r: 1.3, label: 'Kuula luuletust', fn: () => { utle(K, luu, kord(K, 'lu', ['oo Lembit, sa roostes konserv', 'meri kohab, põis on täis', 'kuplit on kolm, mina olen üks, purjus']), 3.2); g.hiljem(3.4, () => g.add(20, 'kannatasid kultuuri ära')); } });
       K.tegu({ id: 'toru', x: -16.6, z: -1.2, y, r: 1.3, label: 'Lase torust alla', fn: () => { const p = suu(K, -16.6, .1, 1.6).p; g.P.p.set(p.x, p.y, p.z); g.P.v?.set(0, 0, 0); g.fx?.('hit'); g.add(45, 'lasid vihmaveetorust alla, püksid jäid üles'); } });
     },
-    kauge(K) { const Q = Sulg(K); valiskest(K, Q, 1); Q.valmis(); }
+    kauge(K) { const Q = Sulg(K); valiskest(K, Q, 1); kaugel(K, Q.valmis().A, 'lennusadam', [-115, -2669]); }
   });
 }
