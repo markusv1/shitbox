@@ -40,7 +40,7 @@
         const e = G.S.peigEnne, labi = B.labi; if (!e || G.S.lugu) return; if (G.who == PEIG) { if (G.kus?.maailm || G.siire || P.sc || P.drink) return; B.keha(e); G.toast(`Oled jälle ${NIMI[e]}${labi ? ', pohmell jääb Torjale' : ''}`); G.hiljem(1.2, () => G.S.lugu || G.say(G.ALL[PEIG], labi ? 'miks mul kõik valutab ja üks sokk on puudu' : 'pidu jäi pooleli, abielu kahjuks mitte', 3)); } delete G.S.peigEnne; B.labi = 0; try { localStorage.setItem('shitbox.who', G.who); } catch { } G.save();
       },
       tick(dt) { if ((paus -= dt) > 0) return; paus = 0; while (rida.length && paus <= 0) { const q = rida.shift(); if (typeof q == 'function') q(); else if (typeof q == 'number') paus = q; else { const o = B.kes(q[0]); if (!o) continue; const s = q[2] || 1.4 + q[1].length * .055; G.say(o, q[1], s); paus = s + .25; } } },
-      rahu(on) { V.rahu = !!on; },
+      rahu(on) { V.rahu = on == 'pidu' ? on : !!on; },
       alasti(on) { // the naked model with the blur that every man has, or the clothes back
         const id = G.who, q = G.ALL[id]; if (!q || !LOOK[id]) return; if (G.S.lugu) B.s.paljas = on ? 1 : 0; if (on && !ihu[id]) { const m = ihu[id] = Models.man(LOOK[id]); m.blur.visible = true; m.g.rotation.order = 'YXZ'; m.g.visible = false; G.W?.bake?.(m.g); G.scene.add(m.g); }
         const m = on ? ihu[id] : riides[id], w = q.m; if (!m || w === m) return; if (on) riides[id] = w; const oma = new Set([w.head, w.armL, w.armR, w.legL, w.legR, w.hand, w.hairG, w.beardG, w.torso, w.blur]); for (const k of ['hand', 'torso']) [...w[k].children].forEach(c => { if (c.isGroup && !oma.has(c)) m[k].add(c); }); // what is held goes along
@@ -66,12 +66,13 @@
   const SOIT = [['P', 'täna on jalapäev'], ['P', 'kes trennis viriseb see ostab viina'], ['kerb', 'kas gümmis suitsetada tohib'], ['kerb', 'ma tegin eile kätekõverduse'], ['euro', 'päevapilet on 12 euri, ma lähen aknast'], ['euro', 'ma müüsin juba pileteid. sa kukud kaks korda'], ['vargas', 'mul on seal kapp. võti on kellegi teise'], ['vargas', 'kas pruut teab et ma tulen pulma'], ['boge', 'enne trenni kaks tabletti, pärast neli'], ['boge', 'arst keelas mul tõsta. ma olen ise arst'], ['geg', 'keegi peab kaine olema'], ['geg', 'miks alati mina'],
     [0, 'abielu on nagu Opel, käib aga keegi ei tea miks'], [1, 'kas ta ikka teab kellega ta abiellub'], [2, 'mul on kingitus. see on külm ja mul käes'], [3, 'kes homme ärkab see on võitja'], [0, 'viimane päev kui sa ise otsustad'], ['P', 'ma pean laupäevaks elus olema'], [1, 'laupäevaks jõuab'], ['P', 'miks pagasnikus sall on'], [2, 'külm on'], [3, 'ära sinna pagasnikku väga vaata'], ['P', 'miks te kõik naerate'], [0, 'me ei naera, me ootame'], [1, 'vaata ette, seal oli vist kirik'], [2, 'kiriku juures harjuta pidurdamist'], [0, 'peigmees sõidab, sest tema elu on niikuinii läbi']];
   const algus = (G, B) => {
-    let n = 0, jt = 0, jrk = []; const o = () => B.o('algus'), GYM = [2577, 264];
+    let n = 0, jt = 0, jrk = []; const o = () => B.o('algus'), GYM = [2577, 264], PARKLA = [2555.8, 248.6, .934]; // PARKLA: by the door, as the taxi does
+    const KOHE = [['KOLM PUNAST HILJEM', [[0, 'kas me sõitsime või kukkusime siia'], ['P', 'silmad olid kinni, läks kiiremini']]], ['JÕUDSITE KOHALE, KEEGI EI MÄLETA', [['geg', 'ma tahaks nüüd välja'], [1, 'me pole veel peatunud, Gergo']]], ['TÜHI TEE, TÄIS AUTO', [[2, 'seal oli üks sild'], ['P', 'oli'], [2, 'jah, oli']]]];
     const lines = () => [[0, 'sina abiellud, meie joome'], ['P', 'ma palusin vaikset õhtut'], [1, 'vaikne on haual'], [2, 'enne trenn, siis pood, siis viin'], ['P', 'miks trenn'], [3, 'paljalt peab hea välja nägema'], ['P', 'miks paljalt'], 1.6, [0, 'mitte midagi'], [4, 'ma ei öelnud ka midagi'], ['P', `aitäh Gregor`], ['geg', 'GREG'], () => { o().k = 1; G.toast('SÕIDA HC GYMI', 'huge'); }], raagi = (n = 0, lisa) => B.jutt(lines().flatMap((q, i) => [() => { o().rida = i; }, q]).slice(n * 2), lisa), kohal = () => Math.hypot(G.P.p.x - GYM[0], G.P.p.z - GYM[1]) < 40; // rida: the line reached, saved
     return {
       id: 'algus', todo: () => o().k ? 'sõida poistega HC Gymi' : 'kuula mis poistel plaanis on', mark: () => o().k ? [GYM[0], (G.W?.ground?.(...GYM) || 0) + 6, GYM[1], 'HC GYM'] : null, start() { G.toast('POISSMEESTEÕHTU', 'huge'); G.fx?.('big'); const e = B.uus && MIKS[G.S.peigEnne]; if (e) B.jutt([[G.S.peigEnne, e]]); raagi(0, !!e); }, cont() { if (!o().k && !kohal()) raagi(o().rida || 0); jt = 5; },
       tick(dt) { if (!o().k && kohal()) { B.vait(); o().k = 1; } if (!o().k || B.raagib || (jt -= dt) > 0) return; jt = 7 + Math.random() * 7; if (!jrk.length) jrk = SOIT.map((q, i) => i); if (n < SOIT.length * 2) { n++; const i = jrk.length > 15 ? jrk.splice(Math.random() * (jrk.length - 15) | 0, 1)[0] : jrk.shift(); B.jutt([SOIT[i]]); } },
-      opts(q) { if (!o().k && B.raagib) q.push(G.op('jaja', 'Jaja lähme juba', () => { B.vait(); o().k = 1; G.toast('SÕIDA HC GYMI', 'huge'); })); }, ok: () => !!o().k && Math.hypot(G.P.p.x - GYM[0], G.P.p.z - GYM[1]) < 26, skip() { o().k = 1; }
+      opts(q) { const P = G.P; if (o().k && !P.sc && !G.tuba && Math.hypot(P.p.x - GYM[0], P.p.z - GYM[1]) > 60) q.push(G.op('kohe', 'Sõida kohe kohale', () => { B.vait(); const k = G.pick(KOHE); G.kiirsoit?.(...PARKLA)?.then(r => r !== false && G.S.lugu?.id == 'poissmees' && G.hiljem(.4, () => { G.fx('skid'); G.toast(k[0], 'huge'); B.jutt(k[1]); })); })); if (!o().k && B.raagib) q.push(G.op('jaja', 'Jaja lähme juba', () => { B.vait(); o().k = 1; G.toast('SÕIDA HC GYMI', 'huge'); })); }, ok: () => !!o().k && Math.hypot(G.P.p.x - GYM[0], G.P.p.z - GYM[1]) < 32, skip() { o().k = 1; }
     };
   };
 
@@ -152,19 +153,20 @@
   };
 
   // ---------- strung together. Every entry looks for its own file when its turn comes and falls back to a plain button when there is none
+  const TAVA = { algus: 1, joud: 1, prisma: 1 }; // steps in the ordinary city: the police come for what they see, a fine and the story goes on
   const LAHEB = { algus: 0, joud: 'HC GYM', prisma: 'PRISMA', side: 'ÄRA KÜSI KUHU', mets: 'PALJAS JA HIRMUL', lopp: 'SHITBOX PAISTAB' };
   function samm(G, id) {
     const B = pidu(G); let q = null, viga = 0; const taga = () => id == 'algus' ? algus(G, B) : id == 'lopp' ? Samm.lopp(G) : tyhi(G, B, id);
     const r = () => { if (q) return q; try { q = id == 'algus' || viga || !Samm[id] ? taga() : Samm[id](G); } catch (e) { console.error('samm ' + id, e); G.viga?.('samm ' + id, e); viga = 1; q = taga(); } return q; }, kutsu = (n, a = [], muu) => { try { return r()[n]?.(...a) ?? muu; } catch (e) { console.error('samm ' + id + ' ' + n, e); if (G.viga) G.viga(`samm ${id} ${n}`, e); if (viga++ > 20 && !['algus', 'lopp'].includes(id)) q = tyhi(G, B, id); return muu; } };
     return { id, get osa() { return r(); }, todo: () => kutsu('todo', [], 'poissmeesteõhtu'), mark: () => kutsu('mark') || null,
-      start() { q = null; viga = 0; B.kaib = 1; B.labi = 0; B.vait(); B.uus = B.torjaks(); B.rahu(true); B.o(id); if (LAHEB[id]) G.toast(LAHEB[id], 'huge'); kutsu('start'); }, cont() { q = null; viga = 0; B.kaib = 1; B.labi = 0; B.vait(); B.torjaks(1); B.rahu(true); B.kontrolli(); kutsu('cont'); },
+      start() { q = null; viga = 0; B.kaib = 1; B.labi = 0; B.vait(); B.uus = B.torjaks(); B.rahu(TAVA[id] ? 'pidu' : true); B.o(id); if (LAHEB[id]) G.toast(LAHEB[id], 'huge'); kutsu('start'); }, cont() { q = null; viga = 0; B.kaib = 1; B.labi = 0; B.vait(); B.torjaks(1); B.rahu(TAVA[id] ? 'pidu' : true); B.kontrolli(); kutsu('cont'); },
       tick(dt, t) { B.tick(dt); B.kontrolli(); kutsu('tick', [dt, t]); }, opts(o) { kutsu('opts', [o]); }, skip() { B.vait(); kutsu('skip'); if (id != 'lopp') B.o(id).labi = 1; },
       ok() { const l = !!B.o(id).labi || !!kutsu('ok', [], false); if (l) { B.taida(id); B.o(id).labi = 1; if (id == 'lopp') { B.rahu(false); B.vait(); if (B.paljas) B.alasti(false); } } return l; } };
   }
   const NEED = ['algus', 'joud', 'prisma', 'side', 'mets', 'lopp'];
   Lugu(G => ({ id: 'poissmees', nimi: 'Poissmeesteõhtu', sammud: NEED.map(id => samm(G, id)),
     // no story on: the boys at the Opel in Kalamaja wait for the word
-    algus: G => { let jt = 14, n = 0; const B = pidu(G), siin = () => !G.kus?.sees && !G.kus?.maailm && G.car && !G.P.drink && Math.hypot(G.P.p.x - G.car.p.x, G.P.p.z - G.car.p.z) < 7 && !G.S.politsei?.taga;
+    algus: G => { let jt = 14, n = 0; const B = pidu(G), siin = () => !G.kus?.sees && !G.kus?.maailm && G.car && !G.P.drink && (G.P.car || G.autod.some(c => c.g.visible && Math.hypot(G.P.p.x - c.p.x, G.P.p.z - c.p.z) < 9)) && !G.S.politsei?.taga;
       const M = [[[0, 'kle Torja, sa abiellud laupäeval'], ['T', 'ma tean'], [1, 'ja mis enne pulmi on'], ['T', 'uni']], [[2, 'pagasnik on tühi ja see on märk'], ['T', 'mille märk'], [2, 'et viin on otsas']], [[1, 'kui keegi pidu ei alusta, alustab Greg'], ['geg', 'mina ei alusta midagi']], [[0, 'Torja, mul on sinu jaoks sall'], ['T', 'miks'], [0, 'niisama']], [[1, 'kõik on valmis, ainult peigmees on puudu'], ['T', 'ma olen siin'], [1, 'vaimselt puudu']]];
       return { opts(o) { if (siin() && !G.P.sc) o.push(G.op('pidu', G.S.pidu ? 'Tee uus poissmeesteõhtu' : G.who == 'habe' ? 'Alusta pidu' : 'Alusta Torja pidu', () => { B.vait(); G.lugu('poissmees'); })); }, tick(dt) { if (B.kaib) B.lahku(); B.tick(dt); B.kontrolli(); B.selga(0); B.tagasi(); if (!G.S.pidu && siin() && !B.raagib && (jt -= dt) < 0) { jt = 30 + Math.random() * 25; B.jutt(M[n++ % M.length]); } } }; } }));
 }
