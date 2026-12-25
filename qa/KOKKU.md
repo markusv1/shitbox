@@ -4,7 +4,7 @@ One list per tester next to this file. This page is written by the running sessi
 
 ## Open, blocks
 
-None known at 38fc9573.
+None known at fea2abde.
 
 ## Open, hurts, seen by the tester only unless it says otherwise
 
@@ -55,7 +55,7 @@ Not covered: pictures of how the change looks, a phone that loads slowly, textur
 
 The surroundings stand, the place is taken away, he is put inside its outline and the place is built around him. All 113 places with a radius from 60 m, 842 tries that really began inside an outline (26 places had none): on foot nobody was ever shut in. The Opel was at 9 places (kadriorg 5 of 8, muurivahe 3 of 4, jaamaturg 3, ylemiste 2, arsenal, estonia, mektory, toompea, nommeturg 1 each). Repeated with a minute of driving at eight spots at f5e25f1f: at six it gets no further than 5 to 8 m, at toompea and nommeturg it gets out. The player can get out of the car and walk away; the Opel is still there after going 700 m away and back.
 
-**Hurts, rare**: on a phone with a very slow net the file of a place can come when the Opel already stands where the building belongs; the car is then lost inside. Cure to try: when a place has been built and the Opel is inside its outline (`W.koheSees`), put it on the nearest road (`G.teeAar`).
+It takes a net so slow that the file of a place comes when the Opel already stands where the building belongs. **Cured in f72f91b6**: at fea2abde the same eight spots, the Opel stands outside every time and drives away (14 to 41 m in a minute of turning).
 
 ## Balti jaam (baltijaam, perroonid, jaamaturg), done by the running session at 7a60c60
 
