@@ -43,8 +43,8 @@
       { const e = P.sein(-6.2, .02, 6.2, .02); e.plaat(0x8ab0c8, 2.2, 10.2, 0, 3.2, .06); for (let u = 2.2; u <= 10.21; u += 1.6) e.plaat(TU, u - .05, u + .05, 0, 3.2, .09); e.plaat(TU, 2.2, 10.2, 2.5, 2.6, .09); for (const u of [5.95, 6.45]) e.plaat(TU, u - .03, u + .03, 1, 1.5, .12); }
       P.kast(VA2, -4.6, 3.35, .2, 4.6, 3.75, 3.4); for (const x of [-4.2, 4.2]) { P.toru(VA, x, 0, 3, .18, .18, 3.35, 8); K.ring(x, 3, .22); }
       P.porand(0xa8a49c, -6.2, .2, 6.2, 8, .03);
-      P.kast(VA2, -10.6, 0, 2, -7.6, .3, 4); lehm(P, -9.2, 3, .3); K.takista(-10.6, 0, 2, -7.6, 2, 4);
-      for (const x of [-9, -8]) for (const z of [8, 9]) { P.kast(MD, x - .4, 0, z - .4, x + .4, .35, z + .4); P.toru(MU, x, .35, z, .35, .05, .7, 6); }
+      P.kast(VA2, -10.6, 0, 2, -7.6, .55, 4); lehm(P, -9.2, 3, .55); K.takista(-10.6, 0, 2, -7.6, 2, 4);
+      for (const x of [-9, -8]) for (const z of [8, 9]) { P.kast(MD, x - .4, 0, z - .4, x + .4, .85, z + .4); P.toru(MU, x, .85, z, .35, .05, .7, 6); }
       P.lopp(); mass(K, POHI, 9);
       silt(K, 'EESTI MAAÜLIKOOL', 6.4, .8, 0, 4.2, 3.42, 0, { bg: '#e6e3da', fg: '#2a5a34', helk: .4 });
       K.uks(0, .3, 0, { to: 'fuajee', label: 'Astu ülikooli', w: 2.4 });

@@ -54,7 +54,7 @@
       kohvik: { h: 2.7, tee(K) {
         const A = abid(K), { kast, sil, pane, silt, maa, M } = A, G = () => K.G, o = K.o, x = 21, z = 26, y = 0, z0 = z - 2.6, z1 = z + 3.2, x0 = x - 3.4, x1 = x + 3.4;
         const utle = (t, k) => G().say(k || G().P, t, 2.6), punkt = (k, p, t) => { if (!o[k]) { o[k] = 1; G().add(p, t); } }, tegu = (id, px, pz, label, fn) => K.tegu({ id, x: px, z: pz, y, r: 1.3, label, fn });
-        for (let i = 0; i < 12; i++) kast(i % 2 ? PUU : 0x96744e, x0 + .284 + i * .567, y - .1, (z0 + z1) / 2, .55, .1, z1 - z0); K.pind(x0, z0, x1, z1, y);
+        for (let i = 0; i < 12; i++) kast(i % 2 ? PUU : 0x96744e, x0 + .284 + i * .567, y - .1, (z0 + z1) / 2, .575, .1, z1 - z0); K.pind(x0, z0, x1, z1, y);
         for (const [a, b, c, d] of [[x0, z0, x1, z0], [x1, z0, x1, z1], [x1, z1, x0, z1], [x0, z1, x0, z0]]) K.sein(a, b, c, d, { h: 2.7, t: .14, m: M(0xf0dca8) });
         kast(VA, x, y + 2.7, (z0 + z1) / 2, 6.9, .08, z1 - z0); kast(0x6a3424, x, y, z0 + .1, 1.05, 2.15, .06); kast(0xc8a030, x - .35, y + 1, z0 + .16, .08, .12, .05); K.uks(x, z0 + .1, 0, { to: null, label: 'Mine välja', y });
         for (const [px, pz, ry] of [[x0 + .09, z + .2, H2], [x1 - .09, z + .2, H2], [x + 2.2, z0 + .09, 0]]) { kast(VA, px, y + .85, pz, 1.2, 1.3, .04, ry); kast(0x9ac4d8, px, y + .93, pz, 1.05, 1.14, .06, ry); kast(VA, px, y + .93, pz, .05, 1.14, .08, ry); }

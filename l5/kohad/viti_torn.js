@@ -7,7 +7,7 @@
     const N = [[-1, -1], [1, -1], [1, 1], [-1, 1]], x = y => 3.6 - y * .065, z = y => 4.9 - y * .065;
     for (const [a, b] of N) tala(K, [a * x(-1), -1, b * z(-1)], [a * x(H + 2.6), H + 2.6, b * z(H + 2.6)], .3, POST);
     for (let i = 0; i < (taie ? 4 : 2); i++) { const h = H / (taie ? 4 : 2), y0 = i * h + 2.3, y1 = Math.min(H, y0 + h); for (let k = 0; k < 4; k++) { const [a, b] = N[k], [c, d] = N[(k + 1) % 4]; tala(K, [a * x(y0), y0, b * z(y0)], [c * x(y1), y1, d * z(y1)], .13, TUME); tala(K, [c * x(y0), y0, d * z(y0)], [a * x(y1), y1, b * z(y1)], .13, TUME); tala(K, [a * x(y1), y1, b * z(y1)], [c * x(y1), y1, d * z(y1)], .16, POST); } }
-    K.mesh(new T.ConeGeometry(4.6, 1.8, 4).rotateY(PI / 4), K.mat(0x54443a), 0, H + 3.5, 0);
+    K.mesh(new T.ConeGeometry(4.6, 1.8, 4).rotateY(PI / 4).scale(1, 1, 1.22), K.mat(0x54443a), 0, H + 3.5, 0);
   };
   Koht({
     id: 'viti_torn', nimi: 'Viti vaatetorn', x: X0, z: Z0, a: 0, r: 40, kaugus: 250, jata: true, takso: [100522.6, 138833.3, .4], tapp: [],
