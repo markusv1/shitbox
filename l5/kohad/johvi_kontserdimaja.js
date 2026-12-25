@@ -70,8 +70,8 @@
           for (let i = 0; i < 9; i++) K.mesh(K.cyl(.17, .17, 2 + Math.sin(i / 8 * PI) * 2.2, 8), K.mat(0xc8ccd2), -4 + i, 2.6 + Math.sin(i / 8 * PI) * 1.1, -34.7);
           const muusik = (x, z, col, nimi, jutt) => K.inimene({ x, z, y: .9, a: 0, pose: 'tootab', nimi, jutt, look: { age: 30 + (x * 7 & 15), woman: x > 0, hair: col, top: 0x14141a } });
           const juht = K.inimene({ x: 0, z: -30, y: .9, a: PI, pose: 'tootab', nimi: 'dirigent Mihhail', look: { age: 58, hair: 0xe0e0e0, top: 0x14141a }, jutt: ['raz, dva, ja läks', 'vaiksemalt, vaskpuhkpillid', 'kes köhis'] });
-          muusik(-4, -31.5, 0x3a2a1a, 'viiuldaja Juhan', ['keel läks katki']); muusik(4, -31.5, 0xd8b060, 'tšellist Vika', ['mul on raske pill']); muusik(-7, -32.5, 0x6a3a1a, 'trummar Gleb', ['oodake, mu koht']);
-          for (const x of [-4.6, 3.4]) { B(x, 1.6, -31.3, x + .25, 2.1, -31.1, 0x8a4a1a); B(x + .1, 2.1, -31.22, x + .14, 2.5, -31.18, 0x2a1a0a); } K.mesh(K.cyl(.55, .55, .6, 12), K.mat(0xc07040), -8.2, 1.3, -32.5); K.mesh(K.cyl(.56, .56, .04, 12), K.mat(VALGE), -8.2, 1.62, -32.5);
+          muusik(-4, -29.9, 0x3a2a1a, 'viiuldaja Juhan', ['keel läks katki']); muusik(4, -29.9, 0xd8b060, 'tšellist Vika', ['mul on raske pill']); muusik(-7, -30, 0x6a3a1a, 'trummar Gleb', ['oodake, mu koht']);
+          for (const x of [-4.6, 3.4]) { B(x, 1.6, -29.7, x + .25, 2.1, -29.5, 0x8a4a1a); B(x + .1, 2.1, -29.62, x + .14, 2.5, -29.58, 0x2a1a0a); } K.mesh(K.cyl(.55, .55, .6, 12), K.mat(0xc07040), -8.2, 1.3, -30); K.mesh(K.cyl(.56, .56, .04, 12), K.mat(VALGE), -8.2, 1.62, -30);
           B(5.8, 1.7, -34, 8.6, 2, -32, 0x0c0c10); for (const [x, z] of [[6, -33.8], [8.4, -33.8], [7.2, -32.2]]) B(x - .07, .9, z - .07, x + .07, 1.7, z + .07, 0x0c0c10);
           toolid(K, B, [-7.5, -6.5, -5.5, -4.5, -3.5, -2.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5], [-17, -19.4, -21.8, -24.2], PI, PUNANE);
           const naaber = K.inimene({ x: -2.5, z: -21.8, a: PI, pose: 'istub', nimi: 'proua Valentina', look: { age: 63, woman: true, hair: 0x8a2a2a, top: 0x1a4a5a }, jutt: ['pššš', 'tšaikovski, kuula', 'telefon hääletuks', 'plaksuta õigel ajal'] });
