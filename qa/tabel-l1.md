@@ -5,26 +5,26 @@ Tehtud käsitsi: klahvide või pulgaga, ainult ekraanil pakutud nupud, päris s�
 
 | ülesanne | tekst | kellel | enne | võimalik | mängitud | mis oli segane | parandatud |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| leia | mine hiiele | kõik |  | jah | Kerb: telefon, arvuti, külili | külili jäi nool aia ja peldiku taha | e6dd5974 |
-| ohver | too hiiele ohvriand | kõik | leia | jah | Kerb: telefon, arvuti, külili | "trepist" metsas | 8b306bec |
-| hiis | tee mis Taara tahab | kõik | ohver | jah | Kerb: telefon, arvuti | vihtlemise soovil pidi näoga mehe poole olema, nool ütles ainult "klõpsa" | e6dd5974 |
-| kutsu | summoni Kalevipoeg | kõik | hiis | jah | Kerb: telefon, arvuti | trükiviga "summmoni" | e6dd5974 |
-| kalev | otsi üles Kalevipoja asjad | kõik | kutsu | jah | Kerb: telefon, arvuti | nool läbi tugitooli, laua ja aia; sihtmärk vahetus edasi-tagasi; täis kätega ei saanud mõdu võtta | e6dd5974 |
-| planks | vii Kalevipojale lauad | kõik | kalev | jah | Kerb: telefon, arvuti | pärast Kalevi asju hüppas nool mujale; maha kukkunud laudadel vale tekst | e6dd5974 |
-| pickle | otsi metsast Viru Vägevat | kõik | | jah | Boge: telefon, arvuti | esimesed 40 s ainult vihje, siis nool viis kohale (nii mõeldud) | - |
-| vlaud | pane Vägev lauale | kõik | pickle | jah | Boge: telefon, arvuti | nool hüppas haige peale; "trepist" õues | 8b306bec |
-| znero | too magamistoast pealekas | kõik | vlaud | jah | Boge: telefon, arvuti | nool hüppas haige peale | 8b306bec |
-| zlaud | pane pealekas lauale | kõik | znero | jah | Boge: telefon, arvuti | trepist alla jäi kinni; nool hüppas haige peale | b363b108, 8b306bec |
-| kamp | kutsu poisid jooma | kõik | zlaud, Bogel ja Torjal pitsid | jah | Boge: telefon, arvuti | stress tappis poisse otsides | 35adb90c, 8b306bec |
-| laud | shot o clock | kõik | kamp | jah | Boge: telefon, arvuti | - | - |
+| leia | mine hiiele | kõik |  | jah | Kerb: telefon, arvuti, külili; Kak: telefon | külili jäi nool aia ja peldiku taha | e6dd5974 |
+| ohver | too hiiele ohvriand | kõik | leia | jah | Kerb: telefon, arvuti, külili; Kak: telefon | "trepist" metsas | 8b306bec |
+| hiis | tee mis Taara tahab | kõik | ohver | jah | Kerb: telefon, arvuti; Kak: telefon | vihtlemise soovil pidi näoga mehe poole olema, nool ütles ainult "klõpsa" | e6dd5974 |
+| kutsu | summoni Kalevipoeg | kõik | hiis | jah | Kerb: telefon, arvuti; Kak: telefon | trükiviga "summmoni" | e6dd5974 |
+| kalev | otsi üles Kalevipoja asjad | kõik | kutsu | jah | Kerb: telefon, arvuti; Kak: telefon | nool läbi tugitooli, laua ja aia; sihtmärk vahetus edasi-tagasi; täis kätega ei saanud mõdu võtta; järves ei öelnud nool mõõga juures "siin" | e6dd5974 |
+| planks | vii Kalevipojale lauad | kõik | kalev | jah | Kerb: telefon, arvuti; Kak: telefon | pärast Kalevi asju hüppas nool mujale; maha kukkunud laudadel vale tekst | e6dd5974 |
+| pickle | otsi metsast Viru Vägevat | kõik |  | jah | Boge: telefon, arvuti; Kak: telefon | esimesed 40 s ainult vihje, siis nool viis kohale (nii mõeldud) | - |
+| vlaud | pane Vägev lauale | kõik | pickle | jah | Boge: telefon, arvuti; Kak: telefon | nool hüppas haige peale; "trepist" õues | 8b306bec |
+| znero | too magamistoast pealekas | kõik | vlaud | jah | Boge: telefon, arvuti; Kak: telefon | nool hüppas haige peale; õlle võtmine stressi vastu viis noole teisele ülesandele | 8b306bec |
+| zlaud | pane pealekas lauale | kõik | znero | jah | Boge: telefon, arvuti; Kak: telefon | trepist alla jäi kinni; nool hüppas haige peale | b363b108, 8b306bec |
+| kamp | kutsu poisid jooma | kõik | zlaud, Bogel ja Torjal pitsid | jah | Boge: telefon, arvuti; Kak: telefon | stress tappis poisse otsides | 35adb90c, 8b306bec |
+| laud | shot o clock | kõik | kamp | jah | Boge: telefon, arvuti; Kak: telefon | - | - |
 | prapla | sõida Rapla poodi | Boge, Torja | | jah | Boge: telefon, arvuti | nool kordas "(enne: too pitsid)"; poes noolt pole, ainult nupud | 8b306bec |
 | pkoju | too pitsid lauale | Boge, Torja | prapla | jah | Boge: telefon, arvuti | sama korduv "enne" tekst | 8b306bec |
-| calm | vii Poinssile õllekast | peale Alxi |  | jah | Kerb: telefon, arvuti, külili | - | - |
-| sein | anna Poinssile 3 Laudurit | peale Alxi |  | jah | Kerb: telefon, arvuti | nool vahetas külmiku ja pudeli vahel | e6dd5974 |
-| habe | vii Farjale marju, piima ja liha | peale Torja |  | jah | Kerb: telefon, arvuti | - | - |
+| calm | vii Poinssile õllekast | peale Alxi |  | jah | Kerb: telefon, arvuti, külili; Kak: telefon | - | - |
+| sein | anna Poinssile 3 Laudurit | peale Alxi |  | jah | Kerb: telefon, arvuti; Kak: telefon | nool vahetas külmiku ja pudeli vahel | e6dd5974 |
+| habe | vii Farjale marju, piima ja liha | peale Torja |  | jah | Kerb: telefon, arvuti; Kak: telefon | - | - |
 | euro | vii Kakile 5 Laudurit | peale Kaki |  | jah | Kerb: telefon, arvuti | nool vahetas külmiku ja pudeli vahel | e6dd5974 |
-| laul | vii Kerbile õlu | peale Kerbi |  | jah | Torja: telefon, arvuti, külili | - | - |
-| bauto | pane Boge autokasti ja sõida tiiki | peale Boge |  | jah | Torja: telefon, arvuti | TIIK näitas kuivale maale | e6dd5974 |
+| laul | vii Kerbile õlu | peale Kerbi |  | jah | Torja: telefon, arvuti, külili; Kak: telefon | - | - |
+| bauto | pane Boge autokasti ja sõida tiiki | peale Boge |  | jah | Torja: telefon, arvuti; Kak: telefon | TIIK näitas kuivale maale | e6dd5974 |
 | anaine | viska naine tünni ja mine järele | Alx |  | jah | Alx: telefon, külili | arvuti tekst telefonis | e6dd5974 |
 | akatus | hüppa katuselt järve | Alx |  | jah | Alx: külili | "siin" redeli juures liiga vara | e6dd5974 |
 | bkeris | mine sauna ja vaata mis juhtub | Boge | | jah | Boge: telefon, arvuti, külili | - | - |
@@ -55,5 +55,5 @@ Tehtud käsitsi: klahvide või pulgaga, ainult ekraanil pakutud nupud, päris s�
 | lihaj | jaga liha rahvale | kõik |  | jah | Torja: telefon, arvuti | - | - |
 | grill | grilli šašlõkki | kõik |  | jah | Torja: telefon, arvuti, külili | - | - |
 | lihat | kustuta grill ära | kõik |  | jah | Torja: telefon, arvuti | - | - |
-| opel | sõida Opel järve, too välja, sõida level 2 | kõik | kõik põhiülesanded | | | | |
+| opel | sõida Opel järve, too välja, sõida level 2 | kõik | kõik põhiülesanded | jah | Kak: telefon (kogu mäng uuest mängust level 2-ni) | poolelt tõmbamiselt laadimine alustab tõmbamist uuesti (nii jäänud) | - |
 | Kiire öö | 10 minuti mäng, lõpuekraan kell 6 | kõik |  | jah | Alx: telefon | - | - |
