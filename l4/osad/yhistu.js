@@ -16,6 +16,7 @@ Osa(G => {
     o.push({ ...opS('tramm_trahv', 'Maksa trahv 20 €', () => { ride.k = 3; if (G.maksa(20)) { G.say(c.reisija(), 'aitäh, mul on ka lapsed', 2.4); c.pileti(); } else { G.say(c.reisija(), 'sul pole ju midagi', 2.4); ride.visatakse = 1; } }), lopp: true /* money only for a press meant for it */ },
       opS('tramm_turist', 'Ütle et oled turist', () => ok('ai em toorist', .5, 'oo, welkam', 'turist ütles KURAT')), opS('tramm_magab', 'Mängi magajat', () => ok('zzzz', .4, 'las ta magab, ilus vaadata', 'surnud ei norska')),
       opS('tramm_peitu', 'Peitu istme alla', () => { ok('pst, mind pole', .55, 'tühi iste, imelik hais', 'ma näen su kintsu'); }), opS('tramm_jookse', 'Jookse minema', () => { ride.k = 3; if (Math.random() < .7) { G.say(P, 'JOOKS, VENNAD', 2); G.add(60, 'jooksid kontrolli eest ära'); c.valja(); } else { G.say(c.reisija(), 'uks on kinni, geenius', 2.4); ride.visatakse = 1; } }));
+    for (const q of o) if (/^tramm_/.test(q.id)) q.eiF = 1; // whoever keeps tapping F has not answered
   }
   // ---------- black for a moment
   const must = document.createElement('div'); must.style.cssText = 'position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:3;transition:opacity .2s'; document.body.append(must); let fadeT = null;
