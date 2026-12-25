@@ -1,0 +1,11 @@
+// Counts what l4/osad/loodus.js puts on the lanes, tram tracks, railways and car parks of the whole city. Plain node, the real scripts.
+// node puud.js PART OF   0 4, 1 4, 2 4, 3 4 side by side
+const { ava } = require('./sim.js'), [osa = 0, neist = 1] = process.argv.slice(2).map(Number);
+(async () => {
+  const L = []; globalThis.PUUDELOEND = L; const { game, W } = await ava({ osad: ['loodus'], kohad: false, muuda: (f, s) => f.endsWith('osad/loodus.js') ? s.replace(/\b(L\.t|t)\.ring\(/g, (m, t) => `((...a) => { PUUDELOEND.push([${t}, ...a]); return ${t}.ring(...a); })(`) : s });
+  const T = JSON.parse(require('fs').readFileSync(require('path').join(require('./sim.js').R, 'l4/andmed/linn.json'))).tiles.map(q => [q[0], q[1]]).sort((a, b) => Math.floor(a[0] / 2) - Math.floor(b[0] / 2) || a[1] - b[1]), minu = T.slice(Math.floor(T.length * osa / neist), Math.floor(T.length * (osa + 1) / neist)), olnud = new Set(), kokku = {}, t0 = Date.now(); let n = 0, tk = 0;
+  for (const [i, j] of minu) { if (olnud.has(i + '_' + j)) continue; await W.oota({ x: i * 256 + 128, y: 0, z: j * 256 + 128 }); const kaua = new Set(minu.map(q => q.join('_')));
+    for (const t of W.tiles.values()) { const k = t.i + '_' + t.j; if (t.st != 2 || olnud.has(k) || !kaua.has(k) || Math.abs(t.i - i) > 1 || Math.abs(t.j - j) > 1) continue; olnud.add(k); tk++; for (const [q, x, z, r] of L) { if (q !== t) continue; n++; let halb = 0; for (const [a, b] of [[0, 0], [.5, 0], [-.5, 0], [0, .5], [0, -.5]]) { const m = W.mask(t.x + x + a, t.z + z + b); if (m == 7 || m >= 20 && m != 23 && m != 24) halb = m; } if (halb) { kokku[halb] = (kokku[halb] || 0) + 1; if (kokku[halb] < 9) console.log('mask', halb, 'at', (t.x + x).toFixed(1), (t.z + z).toFixed(1), 'r', r, 'edge', Math.min(x, z, 256 - x, 256 - z).toFixed(1)); } } }
+    for (let q = L.length; q--;) if (!W.tiles.has(L[q][0].i * 4096 + L[q][0].j) || olnud.has(L[q][0].i + '_' + L[q][0].j) && L.length > 60000) L.splice(q, 1); }
+  console.log('tiles', tk, 'of', minu.length, 'trunks and posts', n, 'on lanes, tracks, car parks', JSON.stringify(kokku), (Date.now() - t0) / 1000 + ' s', game.vead.slice(0, 3)); process.exit(Object.keys(kokku).length ? 1 : 0);
+})();
