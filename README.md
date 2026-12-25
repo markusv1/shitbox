@@ -33,6 +33,7 @@ Oma arvutis proovimiseks: `python3 -m http.server 8000` ja ava http://localhost:
 | `index.html`, `game.js`, `world.js` | level 1: menüü, mäng, maailm |
 | `level2.html`, `level2.js`, `road.js` | level 2: menüü, mäng, maantee ja Statoil |
 | `level3.html`, `level3.js`, `voru.js` | level 3: menüü, mäng ja seltskond, Võru saun |
+| `lumi.js` | level 3 väikesed ülesanded lumes: lumesõda, hang, nimi lumes, kelk |
 | `greg.js`, `toru.js`, `loke.js`, `inglid.js`, `naaber.js`, `koer.js`, `kala.js` | level 3 ülesanded, igaüks omas failis: Greg pagasnikus, viin torus, lõke jääl, lumeinglid, naaber, koer ja lõpp. Puust kala nimi on ainult `kala.js` alguses |
 | `jaa.js` | level 3 väikesed ülesanded: kalapüük jääaugust, jääaugus käimine ja keel lipuposti küljes |
 | `elukad.js` | level 3 väikesed ülesanded: koer sauna, naabri lumememme müts, koerale kepp |

@@ -75,6 +75,7 @@ const WHO = ['habe', 'kerb', 'euro', 'vargas', 'boge'], bad = [];
   // the end of level 3 goes on to Tallinn, by its button and later from the menu, with the same man and money
   await run('level 3 lõpust Tallinna', 'level3.html?eur=12&kes=kerb', async p => { const kohal = async n => { await p.waitForURL(/level4/); await p.waitForFunction(() => document.body.classList.contains('playing') && Salv.get()?.S, null, { timeout: 90000 }); const s = await p.evaluate(() => Salv.get()); must(s.lvl == 4 && s.who == 'kerb' && s.eur == 12, n + ' ' + JSON.stringify([s.lvl, s.who, s.eur])); };
     await p.evaluate(() => document.getElementById('edasi').click()); await kohal('nupp'); for (const f of ['index.html', 'level3.html']) { await p.evaluate(() => { onpagehide = null; }); await p.goto('about:blank'); await p.goto(U + 'level2.html'); await p.evaluate(() => Salv.set({ lvl: 4, who: 'kerb', eur: 12 })); await p.goto(U + f); await p.waitForSelector('#load', { state: 'detached' }); await p.tap('#jatka'); await kohal(f); } });
+  for (const w of ['boge', 'habe', 'vargas']) await run('level 3 lumi, ' + w, 'level3.html#test', p => require('./v-lumi')(p, w), false);
   for (const w of WHO) await run('level 3 lugu, ' + w, 'level3.html#test', p => require('./level3')(p, w), false);
   for (const w of ['euro', 'habe']) await run('level 3 jää ja post, ' + w, 'level3.html#test', p => require('./v-jaa')(p, w), false);
   for (const w of ['kerb', 'vargas']) await run('level 3 väikesed, elukad, ' + w, 'level3.html#test', p => require('./v-elukad')(p, w), false);
