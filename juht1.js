@@ -31,8 +31,8 @@ body:has(#suund:not([hidden])) #party{top:68px}#todoBox p[data-q]{pointer-events
     const katusel = () => G.onRoof() || P.p.y > 6.2 && Math.abs(P.p.x) < 6.8 && Math.abs(P.p.z) < 5.4;
     const veranda = () => P.p.y > 2.2 && P.p.y < 4.4 && P.p.z > 4.55 && P.p.z < 8.9 && P.p.x > -6.5 && P.p.x < 10.5, alla = q => (katusel() || veranda()) && q.y < 5.5;
     const katus = (t, p) => katusel() ? samm(p, 'KATUSE SERV', t) : samm(redel, 'REDEL', 'redelist katusele');
-    const kuse = () => S().urine < 8 ? [...Object.keys(G.INFO)].some(k => G.have(k)) ? siin('JOO', 'joo enne, kusi on otsas', { kaes: true }) : vota('beer', 'joo enne, kusi on otsas') : katus(`${nupuga('Kuse')}, sihi järve`, serv);
-    const autoga = t => P.car ? samm(jarv, 'TIIK', t) : car.gone > 0 || car.sink > 0 || car.npc ? oota('autot pole praegu') : samm(car.p, 'AUTO', 'istu autosse');
+    const kuse = () => S().urine < 8 ? [...Object.keys(G.INFO)].some(k => G.have(k)) ? siin('JOO', Object.keys(G.INFO).includes(G.S.hand) ? 'joo enne, kusi on otsas' : 'vajuta Vaata kotti ja võta juua', { kaes: true, nupp: 'kasi' }) : vota('beer', 'joo enne, kusi on otsas') : katus(`${nupuga('Kuse')}, sihi järve`, serv);
+    const autoga = t => P.car ? samm(jarv, 'TIIK', t, { auto: 1 }) : car.gone > 0 || car.sink > 0 || car.npc ? oota('autot pole praegu') : samm(car.p, 'AUTO', 'istu autosse');
     const sylle = (g, t) => P.carry ? siin('KÄED TÄIS', `pane ${P.carry.alias} maha`, { oota: true, jaa: true }) : taiskaed() || (G.canLift(g) ? samm(g.p, nameOf(g).toUpperCase(), t) : oota(`${nameOf(g)} on hõivatud`, g.p));
     function kutsu() {
       if (crew.some(g => g.pt == 'follow')) return samm(TB, 'LAUD', `mine laua juurde, poiss tuleb järele (${G.drinkers()}/4)`);
@@ -43,8 +43,8 @@ body:has(#suund:not([hidden])) #party{top:68px}#todoBox p[data-q]{pointer-events
     const SAMM = {
       leia: () => samm(HS, 'HIIS', 'rada läheb maja tagant metsa'),
       ohver: () => P.sheep || Object.keys(G.ITEM).some(k => !['noor', 'viht', 'viru', 'znero'].includes(k) && !G.relics.some(r => r.k == k) && G.have(k)) ? samm(HS, 'HIIEKIVI', 'pane midagi kivile', { kaes: true }) : lahim([vota('beer', 'võta hiiele ohvriand'), vota('berry', 'võta hiiele ohvriand')]),
-      hiis: () => { const q = S().quest; if (!q) return SAMM.ohver(); const k = q.k; return k == 'cars' ? autoga('sõida järve') : k == 'roof' ? kuse() : k == 'viht' ? SAMM.vihtS() : k == 'offBerry' ? G.have('berry') ? samm(HS, 'HIIEKIVI', 'pane mustikas kivile', { kaes: true }) : vota('berry') : k == 'offSheep' ? P.sheep ? samm(HS, 'HIIEKIVI', 'mine lambaga kivi juurde', { kaes: true }) : lammas() : k == 'blackout' ? SAMM.blackout() : k == 'grilled' ? G.have('good') ? siin('SÖÖ ÄRA', 'käsi vabaks ja grilli veel', { kaes: true }) : liha() : SAMM.seen(); },
-      kutsu: () => samm(HS, 'HIIEKIVI', 'vajuta Kutsu Kalevipoeg'),
+      hiis: () => { const q = S().quest; if (!q) return SAMM.ohver(); const k = q.k; return k == 'cars' ? autoga('sõida järve') : k == 'roof' ? kuse() : k == 'viht' ? SAMM.vihtS() : k == 'offBerry' ? G.have('berry') ? samm(HS, 'HIIEKIVI', 'pane mustikas kivile', { kaes: true }) : vota('berry') : k == 'offSheep' ? P.sheep ? samm(HS, 'HIIEKIVI', 'mine lambaga kivi juurde', { kaes: true }) : lammas() : k == 'blackout' ? SAMM.blackout() : k == 'grilled' ? G.have('good') ? siin('SÖÖ ÄRA', 'käsi vabaks ja grilli veel', { kaes: true, nupp: 'kasi' }) : liha() : SAMM.seen(); },
+      kutsu: () => samm(HS, 'HIIEKIVI', 'vajuta Kutsu Kalevipoeg', { nupp: 1 }),
       kalev: () => { if (!kal.on) return samm(HS, 'HIIEKIVI', 'kutsu Kalevipoeg'); const l = G.relics.filter(r => !kal.got[r.k]); if (!l.length) return { ...oota('Kalevipoeg kasvab', kal.p), jaa: true }; const h = l.find(r => G.have(r.k)); if (h) return samm(kal.p, 'KALEVIPOEG', `anna talle ${h.n}`, { kaes: true }); const m = l.flatMap(r => { const e = loom(r.k); return e ? [e] : []; }); return taiskaed() || lahim(m) || lahim(l.filter(r => !r.took).map(r => samm(r.o.position, r.n.toUpperCase(), r.w[0], { otsi: true }))); },
       planks: () => !kal.on ? samm(HS, 'HIIEKIVI', 'kutsu Kalevipoeg') : P.box == 'plank' ? samm(kal.p, 'KALEVIPOEG', 'anna lauad talle', { kaes: true }) : G.plank.kal ? oota('Kalevipoeg läheb', kal.p) : taiskaed() || samm(G.plank.p, 'LAUAD', G.plank.p.distanceTo(G.plank.home) < 1 ? 'võta lauad maja tagant' : 'võta lauad üles'),
       pickle: () => !G.have('viru') && taiskaed() || loom('viru') || (G.jar.visible ? samm(G.jarP, 'VIRU VÄGEV', 'pudel on metsas, vaata helendavat sammast', { otsi: true }) : G.have('viru') ? samm(TB, 'LAUD', 'pane Vägev lauale', { kaes: true }) : oota('metsa tuleb uus Vägev')),
@@ -67,12 +67,12 @@ body:has(#suund:not([hidden])) #party{top:68px}#todoBox p[data-q]{pointer-events
       anaine: () => { const w = guests.find(g => g.o.woman && g.tub); if (w) return P.tub ? oota('tünnipidu käib', TUB) : samm(TUB, 'TÜNN', 'mine ise ka tünni'); if (P.carry?.o.woman) return samm(TUB, 'TÜNN', 'viska naine tünni', { kaes: true }); if (P.carry) return sylle(P.carry); const q = lahim(guests.filter(g => g.o.woman && G.canLift(g)).map(g => samm(g.p, 'NAINE', 'võta sülle'))); return q || oota('naised on hõivatud'); },
       akatus: () => katus(`hoia hoogu ja hüppa järve`, serv),
       bkeris: () => samm(saun, 'SAUN', 'mine sauna ja vaata mis juhtub'),
-      b112: () => !G.wearing.legs ? S().bp ? siin('PÜKSID JALGA', 'vajuta Pane püksid jalga') : samm(G.HOOK, 'PÜKSID', 'telefon on taskus, pane jalga') : G.koneT() !== undefined ? oota('räägi ära') : siin('HELISTA', 'vajuta Kutsu kiirabi'),
-      bpalja: () => G.wearing.legs ? siin('PALAV ON', 'vajuta Võta püksid jalast') : oota('niigi paljas'),
-      barst: () => G.AMB.k != 'ootab' ? oota(G.AMB.k ? 'kiirabi on siin, vaata mis nad teevad' : 'kiirabi on teel') : !G.wearing.legs ? siin('PÜKSID JALGA', 'palja arstiga nad ei räägi') : samm(G.meds[0].p, 'KIIRABI', 'ütle et oled ise arst'),
-      prapla: () => G.pitsK() == 4 ? SAMM.pkoju() : P.car ? G.pits.carOpts().length ? siin('RAPLASSE', 'vajuta Sõida Raplasse') : samm(G.SIGN, 'RAPLA SILT', 'sõida sildi juurde ja vajuta Sõida Raplasse') : car.gone > 0 || car.sink > 0 || car.npc ? oota('autot pole praegu') : samm(car.p, 'AUTO', 'istu autosse, pitsid on Raplas'),
+      b112: () => !S().bp ? samm(G.HOOK, 'PÜKSID', 'telefon on taskus, pane jalga') : !G.wearing.legs ? siin('PÜKSID JALGA', 'vajuta Pane püksid jalga', { nupp: 1 }) : G.koneT() !== undefined ? oota('räägi ära') : siin('HELISTA', 'vajuta Kutsu kiirabi', { nupp: 1 }),
+      bpalja: () => G.wearing.legs ? siin('PALAV ON', 'vajuta Võta püksid jalast', { nupp: 1 }) : oota('niigi paljas'),
+      barst: () => G.AMB.k != 'ootab' ? oota(G.AMB.k ? 'kiirabi on siin, vaata mis nad teevad' : 'kiirabi on teel') : !G.wearing.legs ? siin('PÜKSID JALGA', 'vajuta Pane püksid jalga, palja arstiga nad ei räägi', { nupp: 1 }) : samm(G.meds[0].p, 'KIIRABI', 'ütle et oled ise arst'),
+      prapla: () => G.pitsK() == 4 ? SAMM.pkoju() : P.car ? G.pits.carOpts().length ? siin('RAPLASSE', 'vajuta Sõida Raplasse', { auto: 1 }) : samm(G.SIGN, 'RAPLA SILT', 'sõida sildi juurde ja vajuta Sõida Raplasse', { auto: 1 }) : car.gone > 0 || car.sink > 0 || car.npc ? oota('autot pole praegu') : samm(car.p, 'AUTO', 'istu autosse, pitsid on Raplas'),
       pkoju: () => G.pitsK() == 4 ? samm(TB, 'LAUD', 'pane pitsid lauale', { kaes: true }) : SAMM.prapla(),
-      jook: () => Object.keys(G.INFO).some(k => G.S.hand == k) ? siin('JOO ÄRA', 'vajuta Joo', { kaes: true }) : vota('beer'),
+      jook: () => Object.keys(G.INFO).some(k => G.S.hand == k) ? siin('JOO ÄRA', 'vajuta Joo', { kaes: true, nupp: 'kasi' }) : vota('beer'),
       music: () => lahim(G.W.speakers.map(s => samm(s.pos, 'KÕLAR', 'pane muss käima'))),
       kott: () => { const l = G.HIDE.filter(h => S().t >= h.done), uus = l.filter(h => !h.done), hein = uus.filter(h => h.n == 'heinapallist'); return lahim((hein.length ? hein : uus.length ? uus : l.sort((a, b) => a.done - b.done).slice(0, 1)).map(h => samm(h.p, KOHT[h.n], `otsi spordikotti ${h.n}`, { otsi: true }))) || oota('kohe saab jälle otsida'); },
       nokk: () => lahim(guests.filter(g => !g.o.woman && !g.off && !g.held && !g.fly && !g.tub && !g.burn && !(g.ko > 0)).map(g => samm(g.p, nameOf(g).toUpperCase(), `löö kolm korda, ${nupuga('Löö')}`))),
@@ -82,10 +82,10 @@ body:has(#suund:not([hidden])) #party{top:68px}#todoBox p[data-q]{pointer-events
       lend: () => S().big > 0 ? siin('LENDA', `${nupuga('Hüppa')} ja lenda üle maja`, { kaes: true }) : SAMM.laud(),
       roof: kuse,
       car: () => autoga('sõida järve'),
-      vihtS: () => { if (!G.vihtOn()) return G.have('viht') ? siin('VIHT', 'võta viht kotist kätte', { kaes: true }) : taiskaed() || loom('viht') || (G.vihtW.visible ? samm(G.vihtW.position, 'VIHT', 'võta viht ämbrist') : oota('viht on kadunud')); const g = guests.find(g => !g.o.woman && !g.npc && !g.burn && G.inSauna(g.p)); return g ? samm(g.p, 'SAUNAMEES', `vaata talle otsa ja ${nupuga('Löö')}`, { kaes: true }) : oota('saunas pole praegu kedagi', saun); },
+      vihtS: () => { if (!G.vihtOn()) return G.have('viht') ? siin('VIHT', 'vajuta Vaata kotti ja võta viht', { kaes: true, nupp: 'kasi' }) : taiskaed() || loom('viht') || (G.vihtW.visible ? samm(G.vihtW.position, 'VIHT', 'võta viht ämbrist') : oota('viht on kadunud')); const g = guests.find(g => !g.o.woman && !g.npc && !g.burn && G.inSauna(g.p)); return g ? samm(g.p, 'SAUNAMEES', `vaata talle otsa ja ${nupuga('Löö')}`, { kaes: true }) : oota('saunas pole praegu kedagi', saun); },
       sheep: () => P.sheep ? samm(saun, 'SAUN', 'vii lammas sauna', { kaes: true }) : lammas(),
-      blackout: () => G.have('laua') ? siin('JOO', `kolm Laudurit minuti jooksul (${S().laudur.length}/3)`, { kaes: true }) : vota('laua'),
-      seen: () => G.S.hand == 'seen' ? siin('SÖÖ ÄRA', 'vajuta Söö', { kaes: true }) : lahim(G.spin.filter(e => e.k == 'seen' && e.o.visible).map(e => samm(e.p, 'KÄRBSESEEN', 'seened kasvavad metsas', { otsi: true }))) || oota('seened kasvavad tagasi'),
+      blackout: () => G.have('laua') ? siin('JOO', G.S.hand == 'laua' ? `kolm Laudurit minuti jooksul (${S().laudur.length}/3)` : 'vajuta Vaata kotti ja võta Laudur', { kaes: true, nupp: 'kasi' }) : vota('laua'),
+      seen: () => G.S.hand == 'seen' ? siin('SÖÖ ÄRA', 'vajuta Söö', { kaes: true, nupp: 'kasi' }) : lahim(G.spin.filter(e => e.k == 'seen' && e.o.visible).map(e => samm(e.p, 'KÄRBSESEEN', 'seened kasvavad metsas', { otsi: true }))) || oota('seened kasvavad tagasi'),
       clothes: () => { const q = lahim(G.items.filter(e => !G.found.has(e.id) && e.holder.visible).map(e => samm(e.holder.position, 'RIIDED', 'riided ja soengud on majas ja õues laiali', { otsi: true }))); return q && q.p.y > 5.5 && !katusel() ? katus('', q.p) : q; },
       liha, lihaj: () => ['good', 'brown', 'burnt', 'wet'].some(G.have) ? lahim(guests.filter((g, i) => !g.off && !g.tub && !g.burn && !g.pt && !g.sh && !(g.ko > 0) && !S().li?.eat.includes(i)).map(g => samm(g.p, nameOf(g).toUpperCase(), `anna talle liha (${S().li?.eat.length || 0}/4)`, { kaes: true }))) : liha(),
       grill: liha,
@@ -97,14 +97,16 @@ body:has(#suund:not([hidden])) #party{top:68px}#todoBox p[data-q]{pointer-events
           if (k == 3) return samm(G.diver().p, nameOf(G.diver()).toUpperCase(), 'räägi temaga');
           if (k == 5) return samm(G.SITE, 'NÖÖR', 'kutsu poisid tõmbama');
           if (k < 8) return oota('vaata mis juhtub', G.SITE);
-          return P.car ? samm(G.GOAL, 'LEVEL 2', 'sõida LEVEL 2 poole') : samm(car.p, 'OPEL', 'istu rooli');
+          return P.car ? samm(G.GOAL, 'LEVEL 2', 'sõida LEVEL 2 poole', { auto: 1 }) : samm(car.p, 'OPEL', 'istu rooli');
         }
-        if (S().opel < 2) return oota('keegi tuleb', car.p); const l = crew.filter(g => !g.pt && !g.fly && !g.held); if (l.length) return lahim(l.map(g => samm(g.p, nameOf(g).toUpperCase(), 'kutsu Opelisse'))); if (crew.some(g => g.pt != 'sees')) return samm(car.p, 'OPEL', 'oota poisse auto juures'); return P.car ? samm(jarv, 'JÄRV', 'sõida auto järve') : samm(car.p, 'OPEL', 'istu rooli');
+        if (S().opel < 2) return oota('keegi tuleb', car.p); const l = crew.filter(g => !g.pt && !g.fly && !g.held); if (l.length) return lahim(l.map(g => samm(g.p, nameOf(g).toUpperCase(), 'kutsu Opelisse'))); if (crew.some(g => g.pt != 'sees')) return samm(car.p, 'OPEL', 'oota poisse auto juures'); return P.car ? samm(jarv, 'JÄRV', 'sõida auto järve', { auto: 1 }) : samm(car.p, 'OPEL', 'istu rooli');
       }
     };
     const ENNE = { ohver: 'leia', vlaud: 'pickle', znero: 'vlaud', zlaud: 'znero', kamp: 'zlaud', laud: 'kamp', hiis: 'ohver', kutsu: 'hiis', kalev: 'kutsu', planks: 'kalev', b112: 'bkeris', bpalja: 'b112', barst: 'bpalja', pkoju: 'prapla', lend: 'laud' };
     function enne(k) { if (D()[k]) return ''; if ((k == 'kamp' || k == 'laud') && G.noPits()) return 'too pitsid Raplast'; if (k == 'lend') return S().big > 0 || D().laud && S().prop ? '' : 'tee viis shotti'; const e = ENNE[k]; return e && !D()[e] && G.tekst(e) || ''; }
-    const sammOf = k => { const e = !D()[k] && ENNE[k] && !D()[ENNE[k]] && k != 'lend' && !['znero', 'zlaud', 'kamp', 'laud', 'vlaud', 'pkoju'].includes(k) ? ENNE[k] : k; return SAMM[e]?.() || null; };
+    const OMA = ['znero', 'zlaud', 'kamp', 'laud', 'vlaud', 'pkoju', 'lend'], sammOf = k => { let e = k; while (!D()[e] && ENNE[e] && !D()[ENNE[e]] && !OMA.includes(e)) e = ENNE[e]; return SAMM[e]?.() || null; };
+    // the buttons of things and of what is in the hand are not there in the car, with someone in the arms or in the tub: that is said first
+    const teha = q => { if (!q || q.oota || q.auto) return q; if (P.car) return q.nupp || d2(q) < 5 || tasa(q.p) ? siin('TULE VÄLJA', 'vajuta Tule autost välja', { kaes: true }) : q; if (!q.nupp) return q; if (P.tub) return q.nupp == 'kasi' ? q : siin('TÜNN', 'vajuta Tule tünnist välja', { kaes: true }); if (P.sheep) return siin('KÄED TÄIS', 'vajuta Pane lammas maha', { kaes: true }); if (P.carry) return siin('KÄED TÄIS', `pane ${P.carry.alias} maha`, { oota: true }); if (P.box && q.nupp == 'kasi') return siin('KÄED TÄIS', 'vajuta Pane see maha', { kaes: true }); return q; };
     const avatud = () => [...G.MAIN, ...G.SIDE].flatMap(([n, l]) => { const q = l.map(q => q[0]).filter(k => !D()[k]); return n == 'Hiis' || n == 'Viru Vägev' ? q.slice(0, 1) : q; });
     function kiire() {
       if (S().opel || G.rp.k) return 'opel';
@@ -114,12 +116,22 @@ body:has(#suund:not([hidden])) #party{top:68px}#todoBox p[data-q]{pointer-events
     }
     const patsient = () => G.who == 'boge' && D().barst && S().ars && !S().ars.ok && S().ars.g >= 0 && samm(guests[S().ars.g].p, 'HAIGE', 'mine ravi ära');
     SAMM.ravi = () => patsient() || null;
-    const joogile = () => { if (S().stress <= 85 || G.onRoof()) return null; if (P.sheep || P.carry) return siin('STRESS', 'pane sülest maha ja joo, muidu kärvad', { oota: true }); if (G.S.hand == 'beer' || G.S.hand == 'longero') return siin('STRESS', 'joo ära, muidu kärvad', { kaes: true }); const q = lahim([vota('beer'), vota('longero')].filter(q => q && !q.oota)); return q && { ...q, n: 'STRESS', t: 'võta juua, muidu kärvad' }; };
+    const joogile = () => {
+      if (S().stress <= 80) return null; const kuse = S().urine >= 12, muidu = 'muidu kärvad';
+      if (P.car) return siin('STRESS', `vajuta Tule autost välja${kuse ? ' ja kuse' : ''}, ${muidu}`, { kaes: true });
+      if (P.sheep || P.carry || P.box) return siin('STRESS', `pane sülest maha, ${muidu}`, { kaes: true });
+      if (kuse) return siin('STRESS', `${touch ? 'hoia Kuse' : 'hoia P'}, ${muidu}`, { kaes: true });
+      if (P.tub || G.inSauna(P.p)) return siin('STRESS', 'istu natuke, rahuned maha', { oota: true });
+      const joogid = ['beer', 'longero', 'laua'], h = G.S.hand; if (joogid.includes(h)) return siin('STRESS', `joo ära, ${muidu}`, { kaes: true }); if (joogid.some(k => G.have(k))) return siin('STRESS', `vajuta Vaata kotti ja joo, ${muidu}`, { kaes: true });
+      const l = [...joogid.map(k => vota(k)).filter(q => q && !q.oota).map(q => [d2(q), { ...q, n: 'STRESS', t: `võta juua, ${muidu}` }]), [d2({ p: saun }) + 8, samm(saun, 'STRESS', `mine sauna rahunema, ${muidu}`)]];
+      return l.sort((a, b) => a[0] - b[0])[0][1];
+    };
     let M = null, viim = '';
     const jaotis = k => G.MAIN.find(c => c[1].some(t => t[0] == k)), hind = (k, jatk) => { const q = sammOf(k), c = jaotis(k); return q && d2(q) + (q.otsi ? 45 : 0) + (q.oota ? 200 : 0) - (q.kaes ? 45 : 0) + (c ? 0 : 12) + (['hiis', 'sein', 'lend', 'clothes', 'blackout', 'bmons', 'nokk', 'suva'].includes(k) ? 30 : 0) - (c && c[0] === jatk ? 60 : 0); };
     const sules = () => { const h = G.S.hand; return h == 'viru' && !D().vlaud ? 'vlaud' : h == 'znero' && !D().zlaud ? 'zlaud' : P.box == 'beer' && !D().calm && G.who != 'vargas' ? 'calm' : P.box == 'plank' && !D().planks ? 'planks' : h && G.relics.some(r => r.k == h) && !D().kalev ? 'kalev' : G.who == 'vargas' && P.carry?.o.woman && !D().anaine ? 'anaine' : ''; };
+    let oliKiire = '';
     function vali() {
-      const k = kiire() || !S().kasi && sules(); if (k && (k == 'opel' || !S().kasi)) return k; const q = S().siht; if (q && q != 'opel' && !D()[q] && SAMM[q]) { const s = sammOf(q); if (s && (S().kasi || !s.oota || s.jaa)) return q; } S().kasi = 0; const jatk = q && D()[q] ? jaotis(q)?.[0] : null;
+      const u = kiire() || ''; if (u && u != oliKiire) S().kasi = 0; oliKiire = u; const k = u || !S().kasi && sules(); if (k && (k == 'opel' || !S().kasi)) return k; const q = S().siht; if (q && q != 'opel' && !D()[q] && SAMM[q]) { const s = sammOf(q); if (s && (S().kasi || !s.oota || s.jaa)) return q; } S().kasi = 0; const jatk = q && D()[q] ? jaotis(q)?.[0] : null;
       const l = avatud().map(k => [hind(k, jatk), k]).filter(a => a[0] !== null), h = patsient(); if (h) l.push([d2(h) - 40, 'ravi']); return l.sort((a, b) => a[0] - b[0])[0]?.[1] || '';
     }
     function votta(k) { if (!SAMM[k] || D()[k] && !(k == 'lihat' && G.li.fire > 0)) return; S().siht = k; S().kasi = 1; T = 0; G.fx('pick'); }
@@ -181,13 +193,13 @@ body:has(#suund:not([hidden])) #party{top:68px}#todoBox p[data-q]{pointer-events
     let nurk = 0, T = 0, otsiT = 0, vanaK = '', eelmine = null, vana = null;
     function tick(dt) {
       if (S().mode != 'play' || G.pits.on || S().inv) { nupp.hidden = true; return; }
-      if ((T -= dt) < 0) { T = .4; const k = vali(); if (k != S().siht) { S().siht = k; G.drawTodo(); } const q = k == 'opel' || k && !D()[k] || k == 'lihat' && G.li.fire > 0 ? sammOf(k) : null; M = G.li.fire > 0 && sammOf('lihat') || joogile() || G.mainDone() && patsient() || q; const v = k + (k == 'kalev' ? q?.n : ''); if (v != vanaK) { vanaK = v; otsiT = 0; G.drawTodo(); } }
+      if ((T -= dt) < 0) { T = .4; const k = vali(); if (k != S().siht) { S().siht = k; G.drawTodo(); } const q = k == 'opel' || k && !D()[k] || k == 'lihat' && G.li.fire > 0 ? sammOf(k) : null; M = G.li.fire > 0 && sammOf('lihat') || joogile() || teha(G.mainDone() && patsient() || q); const v = k + (k == 'kalev' ? q?.n : ''); if (v != vanaK) { vanaK = v; otsiT = 0; G.drawTodo(); } }
       const q = M; eelmine = q?.p; nupp.hidden = !q; if (!q) return;
       const otsib = q.otsi && (otsiT += dt) < 40; if (!vana || vana.p !== q.p || (vana.t -= dt) < 0 || Math.hypot(P.p.x - vana.x, P.p.z - vana.z) > .2) vana = { p: q.p, x: P.p.x, z: P.p.z, t: .2, r: tee(q.p) }; const [n, l] = vana.r, siin = q.p === P.p || !alla(q.p) && l < ulatus(q.p) && Math.abs(q.p.y - P.p.y) < 2.2;
       const a = otsib || q.oota ? 0 : siin ? Math.PI : wrap(cv.yaw - Math.atan2(n.x - P.p.x, n.z - P.p.z)); nurk += wrap(a - nurk) * Math.min(1, dt * 10); nool.style.transform = `rotate(${nurk.toFixed(2)}rad)`; nupp.classList.toggle('otsi', !!(otsib || q.oota));
       const u = tasa(q.p), a0 = tasa(P.p), trepp = siin || otsib || q.oota ? '' : alla(q.p) ? ' ↓ katuselt' : q.p.y > 5 && P.p.y < 5 ? ' ↑ redelist' : u == 2 && a0 != 2 ? ' ↑ trepist' : a0 == 2 && u != 2 ? ' ↓ trepist' : '';
       const h = `<b>${q.n}<em>${otsib ? 'otsi' : siin ? q.oota ? '' : 'siin' : `${Math.round(l)} m`}${trepp}</em>${touch ? '' : ' <kbd>V</kbd>'}</b><small>${q.t}</small>`; if (h !== viim) txt.innerHTML = viim = h;
     }
-    return { tick, votta, jargmine, enne, sammOf, tee };
+    return { tick, votta, jargmine, enne, sammOf, teha, tee };
   }
 };
