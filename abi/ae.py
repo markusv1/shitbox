@@ -3,7 +3,7 @@ from pyproj import Transformer
 from PIL import Image
 import io
 T=Transformer.from_crs(3301,4326,always_xy=True).transform
-g=lambda u:urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=60).read()
+g=lambda u:urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'generic research client'}),timeout=60).read()
 for ln in open(sys.argv[1]):
     a=ln.split()
     if len(a)<3: continue
