@@ -54,7 +54,7 @@ Osa(G => {
   function teeRuumi() {
     const B = [...document.querySelectorAll('#use button')].filter(b => b.offsetWidth && getComputedStyle(b).visibility != 'hidden').map(b => b.getBoundingClientRect()), all = a => B.find(b => b.left < a.right && b.right > a.left && b.top < a.bottom && b.bottom > a.top);
     tN.style.visibility = !tN.hidden && all(tN.getBoundingClientRect()) ? 'hidden' : '';
-    const nihe = parseFloat(e.style.marginTop) || 0, r = e.getBoundingClientRect(), a = { left: r.left, right: r.right, top: r.top - nihe, bottom: r.bottom - nihe }, b = !e.hidden && all(a), y = b ? Math.max(-24, b.top - a.bottom - 2) : 0; if (y != nihe) e.style.marginTop = y ? y + 'px' : '';
+    const nihe = parseFloat(e.style.marginTop) || 0, r = e.getBoundingClientRect(), a = { left: r.left, right: r.right, top: r.top - nihe, bottom: r.bottom - nihe }, b = !e.hidden && all(a), t = document.getElementById('todoB').getBoundingClientRect(), y = b ? Math.min(0, Math.max(-24, b.top - a.bottom - 2, t.left < a.right && t.right > a.left && t.bottom <= a.top ? t.bottom + 3 - a.top : -24)) /* never onto Ülesanded and Kaart */ : 0; if (y != nihe) e.style.marginTop = y ? y + 'px' : '';
   }
   e.onclick = () => {
     if (G.S.mode != 'play' || !siht) return; const q = siht, d = kmT(maa(algne)), l = []; if (q.liik == 'pakub') { const u = pakub; vali(u); G.fx('pick'); l.push({ label: 'Lähme ise, nool näitab', fn() { } }, ...takso(q)); if (l.length > 1) G.vali(`${u.nimi}, ${d}${u.todo ? ': ' + u.todo : ''}`, l); return; }
