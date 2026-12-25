@@ -166,7 +166,7 @@
   const NEED = ['algus', 'joud', 'prisma', 'side', 'mets', 'lopp'];
   Lugu(G => ({ id: 'poissmees', nimi: 'Poissmeesteõhtu', sammud: NEED.map(id => samm(G, id)),
     // no story on: the boys at the Opel in Kalamaja wait for the word
-    algus: G => { let jt = 14, n = 0; const B = pidu(G), siin = () => !G.kus?.sees && !G.kus?.maailm && G.car && !G.P.drink && (G.P.car || G.autod.some(c => c.g.visible && Math.hypot(G.P.p.x - c.p.x, G.P.p.z - c.p.z) < 9)) && !G.S.politsei?.taga;
+    algus: G => { let jt = 14, n = 0; const B = pidu(G), siin = () => !G.kus?.sees && !G.kus?.maailm && G.car && !G.P.drink && (G.P.car || G.autod.some(c => c.g.visible && Math.hypot(G.P.p.x - c.p.x, G.P.p.z - c.p.z) < 9)) && !G.S.politsei?.taga && window.TASE?.tallinnas(G.P.p.x, G.P.p.z) !== false;
       const M = [[[0, 'kle Torja, sa abiellud laupäeval'], ['T', 'ma tean'], [1, 'ja mis enne pulmi on'], ['T', 'uni']], [[2, 'pagasnik on tühi ja see on märk'], ['T', 'mille märk'], [2, 'et viin on otsas']], [[1, 'kui keegi pidu ei alusta, alustab Greg'], ['geg', 'mina ei alusta midagi']], [[0, 'Torja, mul on sinu jaoks sall'], ['T', 'miks'], [0, 'niisama']], [[1, 'kõik on valmis, ainult peigmees on puudu'], ['T', 'ma olen siin'], [1, 'vaimselt puudu']]];
       return { opts(o) { if (siin() && !G.P.sc) o.push(G.op('pidu', G.S.pidu ? 'Tee uus poissmeesteõhtu' : G.who == 'habe' ? 'Alusta pidu' : 'Alusta Torja pidu', () => { B.vait(); G.lugu('poissmees'); })); }, tick(dt) { if (B.kaib) B.lahku(); B.tick(dt); B.kontrolli(); B.selga(0); B.tagasi(); if (!G.S.pidu && siin() && !B.raagib && (jt -= dt) < 0) { jt = 30 + Math.random() * 25; B.jutt(M[n++ % M.length]); } } }; } }));
 }

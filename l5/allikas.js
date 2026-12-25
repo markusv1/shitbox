@@ -64,6 +64,7 @@ window.TASE = (() => {
     const x0 = Math.min(-11264, b.piir[0]), z0 = Math.min(-18688, b.piir[1]), x1 = Math.max(11008, b.piir[0] + b.piir[2]), z1 = Math.max(8960, b.piir[1] + b.piir[3]);
     return { piir: [x0, z0, x1 - x0, z1 - z0], meri: a.meri.concat(b.meri), vesi: a.vesi.concat(b.vesi), mets: a.mets.concat(b.mets), park: a.park, teed, linnaosad: a.linnaosad, asumid: a.asumid.concat(b.asumid) };
   }
-  return { lvl: 5, nimi: 'Eesti', olemas, linn: tabelid, ruut, kauge, kaart, nimekiri: 'l5/nimekiri.json', algus: [3660, 46798, 3.14], volvo: [3636, 46796, 1.57],
+  const tallinnas = (x, z) => tln.has(tk(Math.floor(x / 256), Math.floor(z / 256)));
+  return { lvl: 5, nimi: 'Eesti', olemas, tallinnas, linn: tabelid, ruut, kauge, kaart, nimekiri: 'l5/nimekiri.json', algus: [3660, 46798, 3.14], volvo: [3636, 46796, 1.57],
     sonad: { tere: ['nonii, rapla', 'kirik on alles, hea küll'], teine: ['kus siin alko on', 'sõidame kuhugi', 'eesti on suur, bensiin ka'], suur: 'RAPLA', kinni: 'kiriku juures pole keegi kinni jäänud. hea küll, on', serv: 'maa saab siin otsa', laen: 'Eestit' } };
 })();
