@@ -373,7 +373,7 @@
   // saving: every 4 s, right after each step or new points, and when the page is hidden or closed. In the middle of a scene the scene starts again:
   // 7 and 8 the police comes from behind, 9 and 10 the run, 15 Greg waits by the road, 17 Kalevipoeg stops the car, runs with it or talks. After "vangis" the run starts again too.
   let savT = 4, savN = 0; const { osa, nums, list } = Salv; function save() {
-    if (S.mode != 'play' && S.mode != 'pause') return; const { mode, w, ...q } = S; savT = 4; savN = S.score;
+    if (S.mode != 'play' && S.mode != 'pause' || tele.kaib) return; const { mode, w, ...q } = S; savT = 4; savN = S.score;
     Salv.set({ lvl: 2, who, eur: startEuro(), S: { ...q, inv: false, w: w?.id, cop: 0, hand: S.hand || P.drink && !S.cop && P.drink.k || null }, car: [car.p.x, car.p.z, car.face], inCar: P.car, p: [P.p.x, P.p.y, P.p.z, P.face], coins: coins.map(c => c.o.visible), kaart: card.visible, loose: loose.map(l => [l.k, l.p.x, l.p.y, l.p.z]), kal: S.k == 17 ? { st: kal.st, z: kal.p.z, kiire: kal.kiire } : null });
   }
   function cont() {
