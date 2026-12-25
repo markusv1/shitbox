@@ -129,7 +129,7 @@ Kali Vana Hea;energia;0;1.4;0;kaine;naer;#4a2a10;#d8b060;p;vanaema lubab;mul on 
     const viin = KAUP.filter(p => p.liik == 'viin' && p.nimi != 'Viru Vägev'), SEKT = [ // [products, from, to, the way they look]
       [viin, [X0 + .42, -2.3], [X0 + .42, -11.3], Math.PI / 2], [KAUP.filter(p => p.liik == 'olu' || p.liik == 'longero'), [-5.3, Z0 + .42], [2.9, Z0 + .42], 0],
       [KAUP.filter(p => p.liik == 'liker' || p.liik == 'vein'), [X1 - .42, -11.3], [X1 - .42, -5.7], -Math.PI / 2], [KAUP.filter(p => p.liik == 'siider'), [-2.45, -5.6], [-2.45, -10.1], Math.PI / 2], [KAUP.filter(p => p.liik == 'energia' && p.nimi != 'Znero'), [-2.95, -10.1], [-2.95, -5.6], -Math.PI / 2]];
-    const pakkumine = id => { const l = KAUP.filter(p => p.vol > 0 && p.nimi != 'Viru Vägev'); return l[W.sona(id + J().paev) % l.length]; };
+    const pakkumine = id => { const l = KAUP.filter(p => p.vol > 0 && p.nimi != 'Viru Vägev'); return l[(W.sona(id + J().paev) >>> 0) % l.length]; };
     function pood(K, pd) {
       J(); const M = pd.muuja, T2 = K.T || T, hele1 = K.mat(0xd8d4c8), tume = K.mat(0x8a8f94), sein = K.mat(pd.sein || 0xcfc8b6), roh = K.mat(pd.varv || 0x1f7a3c), kuld = K.mat(0xc9a63c, { emissive: 0x3a2c08 });
       K.pind(X0, Z0, X1, Z1, 0); K.box(X0, -.1, Z0, X1, 0, Z1, K.mat(0xa8a294), false); K.box(X0, H, Z0, X1, H + .05, Z1, K.mat(0xe8e8e4), false);
