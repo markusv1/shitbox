@@ -1,0 +1,165 @@
+# Level 4: Tallinn. The interface everybody builds against
+
+Frozen. Only the owner of the core (`linn.js`, `level4.js`) changes it, and says so in the commit message. Missing something? Use what is here, or keep it inside your own file; do not edit somebody else's.
+
+## Files
+
+| Path | What | Who |
+| --- | --- | --- |
+| `level4.html`, `level4.js` | page, player, Opel, camera, screen, saving | core |
+| `linn.js` | `World` for level 4: tiles, ground, collisions, the kits E and K, the registries `Fassaad`, `Sisu`, `Asi`, `Koht`, `Osa` | core |
+| `l4/andmed/` | the map: `linn.json`, `kauge.json`, `kaart.json`, `t/<i>_<j>.json` | data |
+| `l4/fassaad/<name>.js` | outsides by style | one each |
+| `l4/sees/<name>.js` | insides by kind | one each |
+| `l4/asjad/<name>.js` | props: furniture, taps, weights... | one each |
+| `l4/kohad/<id>.js` | handmade places | one each |
+| `l4/osad/<name>.js` | living parts of the city: trams, traffic, people, sea... | one each |
+| `l4/nimekiri.json` | list of the files above, made by `node tools/l4/nimekiri.js`, never by hand, committed only by the integrator | integrator |
+| `tools/l4/` | data scripts, picture tool, checks. Not loaded by the game | data, tools |
+
+`Asi`, `Osa` and `Fassaad` files load at the start, `Sisu` files when the player first comes near a door of that kind, `Koht` files when the player is within `kaugus` metres. A request for a missing file is an error: only `nimekiri.json` decides what is loaded.
+
+## Space
+
+- Metres. x = east - 542000, z = 6588000 - north (EPSG:3301). East is +x, north is -z, up is +y (metres above sea). Facing `a` looks at (sin a, cos a), so 0 is south, PI is north, PI/2 is east.
+- Tile (i, j) covers x from i*256 to i*256+256 and z from j*256 to j*256+256. A building belongs to the tile of its centre. Tile meshes have tile-local vertices and a position, never city coordinates in the vertices.
+- Known points: Raekoda x 295 z -1029, Kolm Lõvi x -339 z -1569, HC Gym x 2577 z 264, Prisma Sikupilli x 2505 z 123, Teletorn x 8312 z -4948.
+
+## Budgets (iPhone, measured with `R.info` and `game.mootmed()`)
+
+| What | At most |
+| --- | --- |
+| draw calls in one picture | 150 outside, 120 inside |
+| triangles in one picture | 300 000 |
+| one Koht outside / one floor inside | 25 000 triangles, 25 draw calls; Kolm Lõvi, HC Gym, Alxi juures, Prisma 60 000 and 50 |
+| one Asi | 600 triangles, 3 materials, one call after baking |
+| building one house of a tile | 1 ms on average on this computer |
+| canvas texture of a Koht / Sisu | 2 of 512x512 (the four main places 6) |
+| real lights | the core's sun and sky, and 3 point lights inside. The rest is `MeshBasicMaterial` or emissive |
+| everything under `l4/andmed` | 25 MB |
+
+## Map files (data -> core)
+
+All numbers are integers. Lengths in decimetres, coordinates relative to the corner of the tile (they may go below 0 and over 2560), angles in degrees with the facing rule above.
+
+`linn.json`: `{ v: 1, tanavad: [names], linnaosad: [names], asumid: [[name, linnaosa]], tiles: [[i, j, buildings]], kokku: { linnaosa: { allikas, tiles } } }`
+
+`t/<i>_<j>.json`:
+
+    { h: [289],          ground every 16 m: 17 rows (z), 17 in a row (x), decimetres. Sea bottom -20, lakes 15 under their surface
+      b: [[id, k, s, f, H, year, street, nr, name, door, pts, asum], ...],
+      r: [[c, w, lvl, street, pts], ...],
+      a: [[t, pts, holes?], ...],
+      t: [x, z, x, z, ...] single trees from the map,
+      o: [[t, x, z, a, name], ...] }
+
+- b: `id` ETAK id; `k` kind, `s` style (below); `f` floors above ground; `H` height to the ridge; `year` or 0; `street` index in `tanavad` or -1; `nr` house number as text or 0; `name` or 0; `door` [x, z, a, ...] in decimetres and degrees, main door first, a = looking out of the house; at least one always; `pts` [x, z, ...] outer ring without the repeated last point, the inside on the right hand when walking along it seen from above with north up; `asum` index.
+- r `c`: 0 main road, 1 street, 2 yard road, 3 foot or cycle path, 4 steps, 5 tram, 6 railway. `w` width, `lvl` -1 tunnel or cut, 0 ground, 1.. bridge.
+- a `t`: 0 sea, 1 lake or river, 2 forest, 3 park or grass, 4 sand, 5 paved square, 6 car park, 7 sports ground, 8 cemetery, 9 bare or industrial, 10 yard, 11 field, 12 reeds or bog, 13 runway.
+- o `t`: 0 lamp, 1 bench, 2 bus or tram stop, 3 crossing, 4 traffic light, 5 statue, 6 chimney, 7 mast, 8 playground, 9 post box or kiosk, 10 gate, 11 wall (a = direction, name = length), 12 fuel pump, 13 fountain.
+
+`kauge.json`: `[[x, z, half width, half depth, a, H, colour index], ...]` whole metres, city coordinates: everything over 25 m and blocks of houses melted together, at most 9000. `kaart.json`: coast, water, parks, main roads, districts for the map screen, whole metres.
+
+Kinds `k`: 0 korter, 1 eramu, 2 ridaelamu, 3 pood, 4 toit, 5 kontor, 6 hotell, 7 kool, 8 lasteaed, 9 kirik, 10 tervis, 11 kultuur, 12 sport, 13 avalik, 14 jaam, 15 toostus, 16 ladu, 17 garaaz, 18 kuur, 19 tankla, 20 parkla, 21 tehno, 22 muu, 23 ehitus.
+
+Styles `s`: 0 puit, 1 tallinnamaja, 2 vanalinn, 3 juugend, 4 funk, 5 stalin, 6 hrustsovka, 7 paneel9, 8 paneel16, 9 tellis, 10 eramu_vana, 11 eramu_nouk, 12 eramu_uus, 13 rida, 14 uuskorter, 15 klaas, 16 kontor_nouk, 17 kool_nouk, 18 avalik_vana, 19 kirik, 20 ostukeskus, 21 pood_vaike, 22 toostus, 23 ladu, 24 paekivi, 25 garaaz, 26 kuur, 27 tankla, 28 parkla, 29 tehno, 30 ehitus.
+
+`World.KIND[k]` and `World.STIIL[s]` give these names; the registries take the names.
+
+## Outsides: `l4/fassaad/<name>.js`
+
+    Fassaad({ s: ['puit'], kihid: { puit_laud: { w: 3, h: 3, joon(g, W, H, rnd) {} } }, maja(b, E) {} });
+
+- `kihid`: layers of one shared texture array, 256x256 canvas, repeat in both directions. w, h: how many metres one repeat covers. Names start with the name of the file. At most 5 layers a file (70 in the whole game). Draw them nearly white where the colour of the house should come through: vertex colour multiplies. Windows are part of the layer: one repeat is one window bay wide and one floor high. A layer may have `oo(g, W, H, rnd)`, the same picture as a lamp mask for the night: white is a lit window.
+- `b`: `{ id, k, s, f, h, year, y, pts: [[x, z]], edges: [{ x0, z0, x1, z1, len, nx, nz, street, shared }], obb: { x, z, a, w, d }, doors: [{ x, z, a, y }], street, nr, name, asum, linnaosa, rnd }`. Metres, tile-local, `y` floor level of the ground floor, `h` height above y. `street`: this edge looks at a street, `shared`: it touches the next house, leave it bare. `rnd()` is the house's own, the same every time.
+- `E` puts everything into the one mesh of the tile: `sein(edge, y0, y1, layer, { col, bays, floors, off })`, `seinad(b, y0, y1, layer, o)`, `katus(b, { t: 'lame' | 'viil' | 'kelp' | 'mansard' | 'pult' | 'telk', h, eave, layer, col, gable: layer })`, `kast(x, y, z, w, h, d, a, { layer, col })` centred on x and z, standing on y, `nelik(p0, p1, p2, p3, { layer, uv, col })`, `kolm(...)`, `toru(x, y, z, r0, r1, h, n, { col })`, `uks(door, { w, h, col, layer })`, `silt(edge or door, text, { y, w, h, bg, fg })` (at most 2 on a house). No layer: plain colour. The kit never makes collisions: walls get them from `pts`.
+- No `new THREE.Mesh` in a Fassaad. Under 250 triangles for a normal house, 700 for a big one.
+
+## Insides: `l4/sees/<name>.js`
+
+    Sisu({ k: ['korter'], s: null, korrus(b, n, K) {} });
+
+One floor is built when somebody goes there and thrown away after. `s`: only for these styles (more exact wins). The player comes in through a short fade; the outside stays where it is and is seen through the window holes, since the city's walls have no back side.
+
+- Frame: the origin is on the floor in the middle of the door the player came in by, +z goes into the house, and +x is on your LEFT when you look in (x east, z south, y up; the same everywhere). Use `K.x0`, `K.x1`, `K.z1`: the biggest free rectangle inside the walls is x from x0 to x1, z from 0 to z1. At least 2.4 x 2.4 (small sheds are bigger inside, then `K.kinni` is true and there are no real windows). `K.h` room height, `K.n` floor, `K.nmax` last floor.
+- The door out is made by the core. Keep the 1.4 m behind the door free on every floor 0, and 1 m around `K.trepp`.
+- Floors: `K.trepp(x, z, a)` puts stairs with the actions "Mine üles" and "Mine alla"; `K.lift(x, z, a)` a lift for houses over 5 floors. The place must be the same on all floors.
+- Every room has a way in at least 0.9 m wide, everything reachable from the door. `tools/l4/kinni.js` checks it.
+
+## The kit K, for Sisu and Koht
+
+Local metres in the frame of the place, `K.g` is the group.
+
+- `K.box(x0, y0, z0, x1, y1, z1, mat, solid = true)`, `K.mesh(geo, mat, x, y, z)`, `K.cyl(r0, r1, h, n)`, `K.mat(colour, options)`, `K.M` common materials, `K.tex(w, h, draw)` canvas material, `K.takista(x0, y0, z0, x1, y1, z1)` only a collision, `K.ring(x, z, r)` a round one.
+- `K.pind(x0, z0, x1, z1, y or (x, z) => y)` something to walk on: floors, ramps, stairs of your own.
+- `K.sein(x0, z0, x1, z1, { h, t: .12, m, uks: [[at, w]], aken: [[at, w, y0, y1]] })` inner wall with openings, `at` in metres from the first end to the middle of the hole. `K.valis({ m, aken: 'reas' })` lines the outer walls of the place, with windows in rows.
+- `K.asi(name, x, z, a, { y, col, ... })` a prop with its collision, returns `{ g, x, z, a, ...}`. `K.kobar(name, [[x, z, a], ...], o)` many of the same as one instanced mesh.
+- `K.silt(text, w, h, { bg, fg, font })` returns a flat mesh, front +z. `K.valgus(x, y, z, colour, power, range)`.
+- `K.tegu({ id, x, z, r: 1.4, on: () => true, label: 'Võta õlu', fn })` an action button; label may be a function. `K.iste(x, z, a, { h, low })` a seat ("Istu maha", "Tõuse püsti").
+- `K.inimene({ x, z, a, look: {}, pose: 'seisab' | 'istub' | 'tantsib' | 'joob' | 'tootab' | 'magab', nimi, jutt: [lines] })` an invented person. At most 8 inside.
+- `K.tick(fn(dt, t))`, `K.rnd()`, `K.pick(list)`, `K.b` the building, `K.o` a JSON-safe object of this place that is saved, `K.G` the game.
+- Bake: the kit glues still meshes together by material after the build. Something that moves goes through `K.lahti(object)` first.
+
+## Props: `l4/asjad/<name>.js`
+
+    Asi({ diivan: { w: 2, d: .9, h: .85, teeb(o, A) {} } });
+
+`teeb` puts meshes in the group `o`, standing on 0, centred, front to +z; `A` is `{ T, mat, M, mesh, cyl, tex, rnd }`. Same materials wherever possible. Names, one file each:
+
+- `kodu`: voodi, nari, diivan, tugitool, laud, laud_ymar, tool, taburet, riiul, kapp, kummut, telekas, vaip, lamp, laelamp, kook (w given), pliit, kylmik, kraanikauss, pott, vann, dussikabiin, peegel, pesumasin, radiaator, lill, pilt, ahi, kamin, nagi, jalanoud, akvaarium, kassiliiv, prygikast, kohver, jalgratas, kelk.
+- `baar`: baarilett (w), baaripukk, olletapp (n), pudeliriiul (w), klaasid, noolelaud, piljard, jukebox, mangumasin, lava, konks, kohvimasin, vitriin, kassa, pitsaahi, grill, laud_baar, pink, suitsulaud, tynn, neoon (text).
+- `pood`: riiul_pood (w), kylmlett (w), kylmkapp (n), letid, korv, kary, kassalint, isekassa, puuviljalett, leivariiul, lihalett (w), riidestange, mannekeen, kast, kastivirn, aliriiul, hinnasilt, turvavarav.
+- `joud`: pink_joud, kang, trapkang, hantliriiul, hantel, ketas (kg), kettariiul, puur (squat cage), loutsk (pull-up bar), roobas (parallel bars), jooksulint, soudeergo, velotrenazoor, trenazoor (n), kott, matt, kast_hype, peeglisein (w), kapid (n), kriit.
+- `amet`: koolipink, tahvel, oppetoolid, raamaturiiul, kirjutuslaud, arvuti, kontoritool, printer, koosolekulaud, vastuvott, ootetoolid, haiglavoodi, arstilaud, altar, kirikupink, orel, kroonlyhter, sammas, kohtupink, seif, automaat, valgustahvel, noukogu, trepipiire (w), rongipink.
+- `too`: tooriist, tooriistakapp, tookoda_pink, tostuk, kaubaalus, riiul_ladu (w), tynnid, masin (n), generaator, elektrikapp, katel, trepp_metall (h), auto_tostuk, rehvid, kompressor, lapid, saekaater, redel, puuriit, kasvukast.
+
+The core ships a grey box of the right size for every name, so nobody waits for the props.
+
+## Handmade places: `l4/kohad/<id>.js`
+
+    Koht({ id: 'kolmlovi', nimi: 'Kolm Lõvi', x: -339, z: -1569, a: 0, r: 40, kaugus: 700, etak: [571262], jata: false,
+      valis(K) {}, kauge(K) {}, sees: { saal: { valis: true, tee(K) {} } }, takso: [x, z, a], tapp: [] });
+
+- `a`: the +z of the frame looks this way (the facing rule), y = 0 is the ground at x, z. `etak`: these houses vanish from the tiles and `valis` builds them, collisions too. `jata: true`: the house stays as it is, `valis` only adds signs and so on. `kauge`: a cheap shape seen past `kaugus` for things known from far away (towers); under 300 triangles.
+- `K.uks(x, z, a, { to: 'saal', label, w, y })` in `valis` leads in, in `sees` leads to another room or `to: null` out. Rooms use the same frame as the outside, so windows line up. `valis: true`: the city stays visible from the room.
+- A name for the map and the taxi comes from `nimi`; `takso` is where the taxi stops, on a road.
+
+## Living parts: `l4/osad/<name>.js`
+
+    Osa(G => ({ id: 'tramm', fresh: () => ({}), start() {}, cont() {}, tile(t) {}, tileOff(t) {}, tick(dt, t) {}, opts(o) {}, mark() {}, quiet() {} }));
+
+Same shape as the tasks of level 3. `S[id]` is its saved state. `tile(t)`: a tile came, `t` is `{ i, j, x, z, g, b, r, a, trees, o }` decoded to metres, tile-local; put your meshes in `t.g`; what you return from it is thrown away with the tile. `tick` gets only parts that need it.
+
+## The game G
+
+As in level 3 where the names are the same: `T, W, V, M, mat, mesh, cyl, sph, scene, clamp, rnd, pick, wrap, ease, P, S, cv, ALL, who, crew, car, loc, say(o, text, sec), toast(text, 'bad' | 'huge'), add(points, text), puff, item, take, setHand, drink, op(id, label, fn), near(p, r), go(g, x, z, o), vaba, put, pose, sit, sitLow, up2, cheer, walk, fx, hiljem(sec, fn), kino`.
+
+- Money: `G.eur`, `G.maksa(n)` true when there was enough, never below 0. `G.item[k] = { n, make(), joob, two }`.
+- `P.sc = { x, y, z, face, pose(m, t), cam: [yaw, pitch, dist], out: [x, y, z, face] }` holds the player in a pose, in city coordinates; `G.koht(K, x, z, a)` turns a place of the kit into it.
+- `G.sisse(b or id, room or floor)`, `G.valja()`, `G.kus` = `{ sees: null | { id, room, n } }`, `G.tele(x, z, a)`, `G.autosse()`.
+
+## Connection points for stories (the core gives them, nobody uses them yet)
+
+- `Lugu({ id, nimi, sammud: [{ id, todo: () => text, mark: () => [x, y, z, name], start(), tick(dt, t), opts(o), cont(), ok: () => bool, skip() }] })`: steps one after another, `S.lugu = { id, i, ... }` saved, each step has a jump on pause ("Hüppa edasi") when the address has `?proov`. Files in `l4/lood/`, loaded when the story starts.
+- `G.joud = { register(name, { id, K, x, z, a, w }) }`: HC Gym registers its stations here (`louatomme`, `lamades`, `trap`, `planche`, `biitseps`), the contest takes them over.
+- `G.pood = { register(shop, [{ item, x, z, hind }]) }`: shelves of Prisma that really can be bought from. `G.korv`: the trolley, `G.pagas`: what is in the car, both lists of item names, saved.
+- `G.maailm(name)`: leaves the city for another world file `l4/maailmad/<name>.js` and comes back; the tiles, the parts and the places sleep meanwhile.
+- `G.varu.kolmlovi`, `G.varu.alxkodu`: empty objects the places fill with what a story may need (places to sit, the door, the tap, `kass`...).
+
+## Saving
+
+`Salv.set({ lvl: 4, who, eur, S, p: [x, y, z, face], a: [car x, z, face], kus })`. Works everywhere, inside too. `S` is plain JSON.
+
+## Testing
+
+`level4.html#test` stops the clock. `window.game` has `S, P, G, W, R, cam, cv, key, opts(), op(id), step(sec), save(), cont(), setWho(id), start()` and:
+
+- `await game.mine(x, z, a, { pitch, dist, kell })`: go there and wait until all tiles, places and layers are ready; `await game.sisse(id, { uks: 0, n: 0 })`, `await game.koht(id, room)`, `await game.valja()`, `game.autosse()`.
+- `game.mootmed()`: `{ calls, tris, tex, geo, tiles, ms }`. `game.vead`: list of things that went wrong in the plugins.
+- A plugin that throws is caught, noted in `game.vead` and replaced with a plain one. The check fails when the list is not empty.
+
+`tools/l4/pilt.js` makes pictures and `tools/l4/kontroll4.js` checks one file quickly; both say how when run without arguments. Every browser run on the common machine goes through the lock script given in your task.
+
+## Texts
+
+Estonian, casual and spoken: about 3 words, lower case, no full stop, "v" for a question mark ("tahad õlut v"), shouting in CAPITALS. Buttons start with a verb and a capital ("Võta õlu"). Points say dryly what you did ("jõid tapi tühjaks"). Real people are never named; homes, staff and guests are invented. No real logos or photos: signs are drawn with our own letters.
