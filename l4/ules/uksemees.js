@@ -1,0 +1,1 @@
+Ules({ id: 'uksemees', nimi: 'Kes ukse sisse lõi', lugu: 'uksemees', koht: [-652.6, 13, -1617.3], toas: 'alxkodu:maja', ruumis: [-5.2, -3.2], r: 3.4, nupp: 'Uuri, kes ukse sisse lõi', todo: 'Alxi uks on jälle maas', tasu: 40, korda: false });
