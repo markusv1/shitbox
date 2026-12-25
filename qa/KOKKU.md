@@ -4,9 +4,15 @@ One list per tester next to this file. This page is written by the running sessi
 
 ## Open, blocks
 
-- **The first tap on many doors fails** since 9e179ae3 (found by the other testing session): `peidaSees()` in linn.js reads arrays that are thrown away once a thing has been drawn. Reproduced by the running session at 01400cd1 with a stand-in that frees the arrays as the real renderer does: `sisse: Cannot read properties of null (reading '0')` on going into handmade places; 39 doors of ordinary houses gave no error. Being cured.
+None known at ba8a19be.
 
-All runs here "without a browser" up to 04:45 UTC did not draw, so they could not show this kind of fault. Repeated by the running session at 01400cd1 with a stand-in that draws every half second and frees the arrays, game.vead empty in all of them, same results as before: late buildings around the Opel (8 spots), the three bridges both ways, ten streets (only the slip road of Järvevana tee is closed), quays at three places (78 drives, none stuck), the walk from Toompea to Viru (29 builds, 0 gone and back), the platforms and the steam engine of Balti jaam, the friends after continuing in a room. Doors follow after the cure.
+All runs here "without a browser" up to 04:45 UTC did not draw, so they could not show this kind of fault. Repeated by the running session at 01400cd1 with a stand-in that draws every half second and frees the arrays, game.vead empty in all of them, same results as before: late buildings around the Opel (8 spots), the three bridges both ways, ten streets (only the slip road of Järvevana tee is closed), quays at three places (78 drives, none stuck), the walk from Toompea to Viru (29 builds, 0 gone and back), the platforms and the steam engine of Balti jaam, the friends after continuing in a room.
+
+After the cure, at ba8a19be and 2a95c8d4 (the same code), with drawing:
+- first press on 126 doors of handmade places and 53 of ordinary houses: all lead in, no error;
+- real browser, 390x664, taps: 10 places (the four main ones, zoo, church, station, market...) and 3 houses: 13 of 13 in at the first tap, 13 out;
+- continuing in 318 rooms, all six sixths of the places: 317 in the same room on the same spot, 1 of them 2.2 m off (glehniloss:yla);
+- 180 times from one room to another right after continuing: all arrived.
 
 ## Open, hurts, seen by the tester only unless it says otherwise
 
@@ -18,6 +24,8 @@ All runs here "without a browser" up to 04:45 UTC did not draw, so they could no
 - Q2-1 a thing in the hand from a room is gone after continuing. Q2-3 and Q2-4 after continuing in a tram the friends stay outside and the ticket is gone (read in the code by the running session too).
 
 ## Fixed on l4
+
+- The first tap on many doors failed since 9e179ae3 (found by the other testing session): `peidaSees()` read arrays that are thrown away after drawing. Reproduced at 01400cd1, cured in ba8a19be, numbers above.
 
 - Q5-1 Harju skating hut: same cause, blocked at f7ff8fe. The door has been turned, `kinni.js harju` is clean at 85c031d.
 - Houses hanging in the air: 130 at ecd2d90 (Gotthard Residents seen in a picture), 26 at 35c5093.
