@@ -58,6 +58,6 @@ if __name__ == '__main__':
     for name in sys.argv[1:] or ['piirid', 'ehr', *FAILID]:
         if name in FAILID: tombama(name, FAILID[name])
         elif name == 'ehr': wfs('etak_tuletis:etak_ehr_hooned', 'ehr', 'fid', EHR)
-        elif name == 'piirid': wfs('ehak:asustusyksuste_piirid', 'asustus', 'fid')
+        elif name == 'piirid': wfs('ehak:asustusyksuste_piirid', 'asustus', 'fid'); wfs('ehak:linnade_piirid', 'linnad', 'fid')
         if name == 'etak.zip' and not os.path.exists(f'{T}/etak'):
             zipfile.ZipFile(f'{T}/etak.zip').extractall(f'{T}/etak'); print(os.listdir(f'{T}/etak'))

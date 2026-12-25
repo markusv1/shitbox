@@ -48,6 +48,8 @@ def n_(v): return 0 if v is None or v != v else v
 # ---------- settlements of the whole country: the same table in every run
 def asustused():
     F = [f for n in sorted(os.listdir(T + '/asustus')) for f in json.load(open(f'{T}/asustus/{n}'))]
+    for n in sorted(os.listdir(T + '/linnad')):                        # the cities that are their own municipality are in no settlement: Narva, Viljandi, Rakvere...
+        F += [dict(geometry=f['geometry'], properties=dict(f['properties'], asustusyksus=f['properties']['nimi'])) for f in json.load(open(f'{T}/linnad/{n}')) if f['properties']['tyyp'] == 'linn' and f['properties']['nimi'] != 'Tallinn linn']
     F.sort(key=lambda f: str(f['properties']['ehak_kood']))
     vallad, asumid, geo, linn = [], [], [], []
     for f in F:
