@@ -124,7 +124,7 @@
     const lihaK = () => { const k = G.S.hand, n = k && (G.item[k]?.n || G.S.vara?.[k]?.n); return n && (LIHA.test(n) || G.item[k]?.liha) ? n : null; };
     function sooda(n = 'liha') { poosis('sööb', 1.8, () => { motle('sai'); poosis('naerab', 2, null, P); }, P); d.piss = Math.min(5, d.piss + 1); me().soi = (me().soi || 0) + 1; G.fx('nom'); G.add(40, `Virsik sõi ära: ${n}`); }
     // ---------- in the car: the head out of the window, ears in the wind
-    const ISTE = { opel: [-.7, .62, -.52, -1.05], volvo: [-.74, .66, -.5, -1.05] };
+    const ISTE = { opel: [-.66, .73, -.52, -1.05], volvo: [-.66, .85, -.62, -1.05] };
     function autos(dt) { const c = G.car, q = c.koer || ISTE[c.id] || ISTE.opel, p = c.g.localToWorld(V(q[0], q[1], q[2])); d.autos = true; d.f = null; d.retk = d.tegu = null; d.sp = 0; d.p.copy(p); d.face = c.face + q[3]; d.poos = Math.sin(tt * .13) > .93 ? 'naerab' : 'aken'; d.peaA = -q[3] * .75 + Math.sin(tt * .8) * .3; const v = Math.min(1, Math.abs(c.s) / 14); d.tuul = v; d.g.position.copy(p); d.g.rotation.set(c.g.rotation.x, d.face, c.g.rotation.z, 'YXZ'); if (v > .5 && (d.haukT = (d.haukT ?? 5) - dt) < 0) { d.haukT = rnd(9, 22); haal(.8); } if ((motT -= dt) < 0) { motle('auto', .8); motT = rnd(14, 26); } }
     // ---------- one frame
     function samm(dt) {
