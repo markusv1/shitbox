@@ -15,8 +15,8 @@
           const ax = x0 - t.x, az = z0 - t.z, bx = x1 - t.x, bz = z1 - t.z, l = Math.hypot(bx - ax, bz - az), nx = (bz - az) / l, nz = -(bx - ax) / l;
           t.tekk(ax, az, bx, bz, W2, Y, Y);
           const p = (x, z, o, y) => [x + nx * o, y, z + nz * o], y = Y + .025 + (i % 2) * .004;
-          nel(p(ax, az, W2, y), p(bx, bz, W2, y), p(bx, bz, -W2, y), p(ax, az, -W2, y), i % 2 ? 0x9b968d : 0x928d84);
-          for (const s of [1, -1]) { const a = p(ax, az, s * W2, y), b = p(bx, bz, s * W2, y), d = p(bx, bz, s * (W2 + 1.1), -.3), e = p(ax, az, s * (W2 + 1.1), -.3); s > 0 ? nel(a, e, d, b, 0x6f6c66) : nel(a, b, d, e, 0x6f6c66); }
+          nel(p(ax, az, -W2, y), p(bx, bz, -W2, y), p(bx, bz, W2, y), p(ax, az, W2, y), i % 2 ? 0x9b968d : 0x928d84);
+          for (const s of [1, -1]) { const a = p(ax, az, s * W2, y), b = p(bx, bz, s * W2, y), d = p(bx, bz, s * (W2 + 1.1), -.3), e = p(ax, az, s * (W2 + 1.1), -.3); s > 0 ? nel(a, b, d, e, 0x6f6c66) : nel(a, e, d, b, 0x6f6c66); }
           if (i % 9 == 4) { const s = i % 2 ? 1 : -1, x = mx + nx * s * 1.4, z = mz + nz * s * 1.4; for (const [o, w, h, k] of [[0, .14, .7, 0x3a3a3e], [.7, .17, .12, 0xc8362c]]) { const q = [[-w, -w], [w, -w], [w, w], [-w, w]]; for (let j = 0; j < 4; j++) { const [u, v] = q[j], [e, f] = q[(j + 1) % 4]; nel([x + u, Y + o, z + v], [x + u, Y + o + h, z + v], [x + e, Y + o + h, z + f], [x + e, Y + o, z + f], k); } } t.ring(x, z, .22, Y + 1); }
         });
         if (!pos.length) return;

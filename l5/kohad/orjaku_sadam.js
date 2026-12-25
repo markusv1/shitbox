@@ -5,9 +5,9 @@
     id: 'orjaku_sadam', nimi: 'Orjaku sadam ja linnutorn', x: -112934, z: 70800, a: 0, r: 40, kaugus: 1100, etak: [5731861], jata: false, takso: [-112915, 70797, 0], tapp: [],
     kauge(K) { K.box(3, -.5, -8, 7, 3, -4.5, K.mat(0x9a3a2c), false); },
     valis(K) {
-      const H = LaasHiiuv(K), { B, maa, latt, toru, silt, ytle, korra } = H, G = K.G;
+      const H = LaasHiiuv(K), { B, latt, toru, silt, ytle, korra } = H, G = K.G, maa = (x, z) => Math.max(H.maa(x, z), 1.1 - K.raam.y); // 1.1: the paved quay the engine lays over the lower ground
       // the pier over the water, rails so nobody falls in
-      const y = Math.max(maa(-1, 0) + .04, .45 - K.raam.y), X0 = -22, X1 = -1;
+      const y = maa(-1, 0), X0 = -22, X1 = -1;
       K.pind(X0, -1.2, X1, 1.2, y);
       for (let x = X0; x < X1; x += .5) B(x, y - .14, -1.2, x + .45, y, 1.2, (x * 2) % 2 ? PUIT : 0x8a6c46);
       for (let x = X0; x <= -5; x += 2.8) for (const z of [-1.25, 1.25]) { toru(x, y - 2.5, z, .13, .13, 3.45, TUME, 6); }

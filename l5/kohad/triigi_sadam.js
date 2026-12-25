@@ -4,7 +4,7 @@
   Koht({
     id: 'triigi_sadam', nimi: 'Triigi sadam', x: X, z: Z, a: 0, r: 40, kaugus: 600, takso: [-116652, 92680, H2],
     valis(K) {
-      const P = LAAS_K.pliiats(K), o = K.o, G = () => K.G, y0 = K.raam.y, maa = (x, z) => World.ground(X + x, Z + z) - y0;
+      const P = LAAS_K.pliiats(K), o = K.o, G = () => K.G, y0 = K.raam.y, pind = (x, z) => World.ground(X + x, Z + z), maa = (x, z) => Math.max(pind(x, z), 1.3) - y0; // 1.3: the paved quay the engine lays over the lower ground
       // the shelter, open to the sea in the north
       const y = maa(0, 3);
       P.kast(SI, -3, y, 4, 3, y + 2.4, 4.15); for (const x of [-3, 2.88]) { P.kast(SI, x, y, 2.4, x + .12, y + .9, 4); P.kast(SI, x, y, 2.4, x + .12, y + 2.4, 2.52); K.takista(x, y - 1, 2.4, x + .12, y + 2.4, 4.15); }
@@ -13,8 +13,8 @@
       { const s = K.silt('TRIIGI → SÕRU\npraam tuleb, kui tuleb', 2.6, .8, { bg: '#f1ebda', fg: '#1f3a5a' }); s.position.set(0, y + 1.75, 3.98); s.rotation.y = PI; K.g.add(s); }
       { const s = K.silt('TRIIGI SADAM', 3, .6, { bg: '#1f5c96', fg: '#ffffff' }); s.position.set(0, y + 2.9, 1.92); s.rotation.y = PI; K.g.add(s); }
       // bollards and a lifebuoy along the quay
-      for (const [x, z] of [[-8, -7], [-2, -8], [4, -8], [10, -4], [11.5, 2], [11.5, 8]]) { const g = maa(x, z); if (g + y0 < .2) continue; P.toru(TUME, x, g - .2, z, .22, .18, .65, 8); P.toru(TUME, x, g + .45, z, .3, .3, .12, 8); K.ring(x, z, .3, g - 1, g + .6); }
-      { const g = maa(6, -6); P.kast(TUME, 5.95, g - .2, -6.05, 6.05, g + 1.3, -5.95); K.mesh(new T.TorusGeometry(.33, .09, 6, 14), K.mat(0xe0502c), 6, g + 1.25, -6.08); }
+      for (const [x, z] of [[-8, -7], [10, -4], [11.5, 2], [11.5, 8]]) { const g = maa(x, z); P.toru(TUME, x, g - .2, z, .22, .18, .65, 8); P.toru(TUME, x, g + .45, z, .3, .3, .12, 8); K.ring(x, z, .3, g - 1, g + .6); }
+      { const g = maa(7, -3); P.kast(TUME, 6.95, g - .2, -3.05, 7.05, g + 1.3, -2.95); K.mesh(new T.TorusGeometry(.33, .09, 6, 14), K.mat(0xe0502c), 7, g + 1.25, -3.08); }
       // the coffee machine
       const ax = 4.4, az = 3.6, ay = maa(ax, az); P.kast(0x8a2a24, ax - .45, ay, az - .35, ax + .45, ay + 1.85, az + .35); P.kast(TUME, ax - .25, ay + .8, az - .37, ax + .25, ay + 1.2, az - .34); K.takista(ax - .45, ay - 1, az - .35, ax + .45, ay + 1.85, az + .35);
       { const s = K.silt('KOHV 1 €', .8, .25, { bg: '#f1ebda', fg: '#5a1a10' }); s.position.set(ax, ay + 1.55, az - .37); s.rotation.y = PI; K.g.add(s); }

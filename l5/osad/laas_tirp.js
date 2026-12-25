@@ -5,17 +5,8 @@
   { let s = 0; for (let i = 0; i + 1 < N.length; i++) { const a = N[i], b = N[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.ceil(l / 7); for (let k = 0; k < n; k++) { const q = t => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, 4.6 - 2.4 * (s + l * t) / kokku]; P.push([q(k / n), q((k + 1) / n)]); } s += l; } }
   Osa(G => {
     const T = G.T; let M = null, MS = null, MK = null;
-    // l4/osad/meri.js takes any land under 16 m wide for a mole and pours concrete over it: in the tiles of the spit it gets the sea polygons under another name, so this shore stays a shore
-    const vaigista = () => { const m = G.W.OSAD?.meri; if (!m?.tile || m.laasTirp) return; const vana = m.tile; m.laasTirp = 1; m.tile = t => { const meie = t.i >= -440 && t.i <= -436 && t.j >= 288 && t.j <= 292 ? t.a.filter(a => a.t == 0) : []; for (const a of meie) a.t = 9; try { return vana.call(m, t); } finally { for (const a of meie) a.t = 0; } }; };
-    vaigista();
     return {
-      id: 'laas_tirp', fresh: () => (vaigista(), {}), start: vaigista, cont: vaigista,
-      // whoever gets into the water beside the bank (or is put down under it) is straight away back up on the stones
-      tick() {
-        const q = G.P.p; if (G.P.f || G.P.car || G.P.sc || G.W.ilm || q.y > -.15 || q.x > -111500 || q.x < -112200 || q.z < 73850 || q.z > 74600) return;
-        let best = 14, u; for (const [A, B] of P) { const dx = B[0] - A[0], dz = B[1] - A[1], k = Math.max(0, Math.min(1, ((q.x - A[0]) * dx + (q.z - A[1]) * dz) / (dx * dx + dz * dz))), x = A[0] + dx * k, z = A[1] + dz * k, d = Math.hypot(q.x - x, q.z - z); if (d < best) { best = d; const w = Math.min(1, Math.max(0, A[3] - .6) / (d || 1)); u = [x + (q.x - x) * w, A[2] + (B[2] - A[2]) * k, z + (q.z - z) * w]; } }
-        if (u) { q.set(...u); G.P.v.set(0, 0, 0); }
-      },
+      id: 'laas_tirp', fresh: () => ({}),
       tile(t) {
         const pos = [], col = [], c = new T.Color(), top = [], uv = [];
         const nel = (a, b, d, e, h) => { c.setHex(h); for (const s of [a, b, d, a, d, e]) { pos.push(...s); col.push(c.r, c.g, c.b); } };
