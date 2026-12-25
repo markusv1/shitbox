@@ -78,9 +78,13 @@ print('tiles', len(VALIK), 'of', len(KOIK), 'asumid', len(ASUMID))
 def ruut(x, z): return math.floor(x / S), math.floor(z / S)
 def sees(g): return LAIEM.intersects(g)
 
+# corrections by hand: maa [grid x, grid z (16 m steps), old, new] in decimetres, puud boxes without map trees, sillutis points in ponds that are really paving
+KASI = json.load(open(SIIN + '/kasitsi.json'))
+
 # ---------- water
 print('water')
 meri = [g for g in map(kuju, lae('201_meri_a')) if sees(g)]; jarv = [g for g in map(kuju, lae('202_seisuveekogu_a')) if sees(g)]; jogi = [g for g in map(kuju, lae('203_vooluveekogu_a')) if sees(g)]
+kuiv = [g for g in jarv if any(g.contains(Point(q)) for q in KASI['sillutis'])]; jarv = [g for g in jarv if not any(g is q for q in kuiv)]
 MERI = unary_union([shapely.make_valid(g) for g in meri]).intersection(LAIEM) if meri else Polygon(); VESI = jarv + jogi
 LAIUS = {10: 1.5, 20: 3, 30: 5, 40: 7}; oja = []                       # width classes of the register; 50 has its own outline, 60 runs in a pipe
 for f in lae('203_vooluveekogu_j'):
@@ -215,10 +219,13 @@ for b in B:
     if y: b['y'] = b['Y'] = y; PAR[b['lo']]['year from the city inventory'] += 1
     y = aasta(b['Y'], b['k'], b['f'], b['A'], ASUMID[b['a']][0])
     if y != b['Y'] and b['y']: b['y'] = 0; PAR[b['lo']]['filler year taken out'] += 1
-    b['Y'] = y; b['s'] = stiil(b['k'], b['Y'], b['f'], b['A'], ASUMID[b['a']][0], b['H'], (b['e'].get('nimetus') or '').lower(), kivine(b), b['p']['tyyp_tekst'], b['L'], LINNAOSAD[b['lo']])
-    b['st'], b['nr'] = aadress(b['p']['ads_lahiaadress'] or (b['e'].get('taisaadress') or '').split(', ')[-1] if b['p']['ads_lahiaadress'] else '')
     nm = next((q[2] for q in b['on'] if not (q[4] == 'office' and b['k'] not in ('kontor', 'avalik'))), 0)
     if nm and len(set(q[2] for q in b['on'])) > 6 and b['on'][0][0] == 2: nm = 0
+    uus, valjast = nimest(b['k'], NIMI.get(b['id'], nm) or '', b['f'], b['A']) if b['id'] not in KASITSI else (b['k'], False); enne = b['k']
+    if uus != enne: PAR[b['lo']]['kind from the name'] += 1; b['k'] = uus
+    b['Y'] = y; S_ = lambda k: stiil(k, b['Y'], b['f'], b['A'], ASUMID[b['a']][0], b['H'], (b['e'].get('nimetus') or '').lower(), kivine(b), b['p']['tyyp_tekst'], b['L'], LINNAOSAD[b['lo']]); b['s'] = S_(enne)
+    if valjast and b['s'] != 'paekivi': b['s'] = S_(uus)
+    b['st'], b['nr'] = aadress(b['p']['ads_lahiaadress'] or (b['e'].get('taisaadress') or '').split(', ')[-1] if b['p']['ads_lahiaadress'] else '')
     b['n'] = NIMI.get(b['id'], nm); m = (b['p']['ads_lahiaadress'] or '').split('//')[1:]; b['muu'] = ', '.join(' '.join(map(str, aadress(q))) for q in m[:3])
 
 # ---------- roads
@@ -369,6 +376,7 @@ for tg, g in alad_osm(osm('alad', 'alad_n', 'alad_l', 'alad_u', 'alad_p')):
     if t == 4: g = g.difference(MERI)
     ala(t, g, .5, 20)
 for g in polyd(MERI): ala(0, g, .5, 5)
+for g in kuiv: ala(5, g, .3, 5)
 for g in jarv + jogi: ala(1, g, .4, 10)
 for g in oja:                                                    # streams go through pipes under roads
     v = [TEED[k][4].buffer(TEED[k][1] / 20 + 1, cap_style='flat') for k in teet.query(g, predicate='dwithin', distance=12)]
@@ -380,6 +388,7 @@ print('things')
 PUUD = []; ot = STRtree(MAJAD)
 def puu(x, z):
     q = Point(x, z)
+    if any(a <= x <= c and b <= z <= d for a, b, c, d in KASI['puud']): P2['trees taken out by hand'] += 1; return
     if ALA.contains(q): PUUD.append((x, z))
 rnd = np.random.default_rng(4)
 for e in osm('puud'): puu(*ll(e['lon'], e['lat']))
@@ -521,6 +530,13 @@ for t in VALIK:
             u = X[i] + np.array([-9, 0, 9, 0, -7, 7, 7, -7, -14, 14, 0, 0]); v = Z[i] + np.array([0, -9, 0, 9, -7, -7, 7, 7, 0, 0, 14, -14]); hv[i] = round(max(5, float(np.max(maa(u, v))) * 10)); P2['quay points held up'] += 1
         else: hv[i] = -20
     W[t]['h'] = [int(v) for v in hv]
+for u, v, vana, uus in KASI['maa']:                             # a point on the border of tiles is written into every tile that has it
+    for i in {u // 16, (u - 1) // 16}:
+        for j in {v // 16, (v - 1) // 16}:
+            if (i, j) in W:
+                h, k = W[i, j]['h'], (v - j * 16) * 17 + u - i * 16
+                if abs(h[k] - vana) > 3: print('kasitsi.json: the ground at', u * 16, v * 16, 'was', vana, 'now', h[k])
+                h[k] = uus; P2['ground points by hand'] += 1
 os.makedirs(VALJA + '/t', exist_ok=True)
 if VALIK == KOIK: shutil.rmtree(VALJA + '/t'); os.makedirs(VALJA + '/t')
 def kiri(f, d):
