@@ -43,7 +43,7 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 
 ## Asked for by the coordinator: insides of l4/sees/toostus.js, on 0bf6445
 
-- kontroll4.js without a browser: all good, 20 houses of each of the 8 kinds. Its own estimate puts some factories and garages over 25 000 triangles (up to 30 730); the count in the real game is still queued.
+- kontroll4.js without a browser: all good, 20 houses of each of the 8 kinds. Its own estimate puts some factories and garages over 25 000 triangles (up to 30 730). Counted in the real game (kontroll4.js --mang): all good, the heaviest room draws 16 051, at most 14 calls, saved and continued 4 times.
 - kinni.js: nobody gets stuck in 80 such houses (93 floors and rooms).
 - Real game at 390x664, 11 houses, every kind at least once, 4 garages: 66 of 68 buttons pressed with real taps, all work (two in the factory left out by a limit of the script); one save and continue inside each, back at the same spot every time; no error noted.
-- Dark strips in garage 481751: not seen in four directions from the middle, nor in garages 5711765, 494833 and 5714276. Evening light still to come.
+- Dark strips in garage 481751: not found. Looked at it by day and at 21:00, from the middle and from the door in all directions, and at garages 5711765, 494833, 5714276 and 590777. Whoever saw them: please give the picture command, it may have been an older version. Seen instead, tiny: thin vertical lines in the wall above the door, in 481751 and 5714276. Which file draws them is not looked up.
