@@ -1,7 +1,7 @@
 // Level 5: all of Estonia on the same metres as Tallinn. Tallinn's own tiles come from l4/andmed, the rest of the country from l5/andmed: blocks of
 // 16 x 16 tiles, one gzipped file each (tools/l5/andmed/VORMING.md). Loaded before linn.js, which reads window.TASE.
 window.TASE = (() => {
-  const AND = 'l5/andmed/', TLN = 'l4/andmed/', R = 16, PLOKKE = matchMedia('(pointer:coarse)').matches ? 6 : 16;
+  const AND = new URLSearchParams(location.search).get('andmed') || 'l5/andmed/', TLN = 'l4/andmed/', R = 16, PLOKKE = matchMedia('(pointer:coarse)').matches ? 6 : 16;
   const tln = new Set(), plokid = new Map(), laetud = new Map(), nimed = new Map(), tk = (i, j) => i * 4096 + j;
   let linn = null, meta = null, asum0 = 0;
   const bitt = (i, j) => { const bi = Math.floor(i / R), bj = Math.floor(j / R), q = plokid.get(bi + '_' + bj); if (!q) return false; const n = (i - bi * R) + (j - bj * R) * R; return !!(q[n >> 3] >> (n & 7) & 1); };
@@ -65,6 +65,7 @@ window.TASE = (() => {
     return { piir: [x0, z0, x1 - x0, z1 - z0], meri: a.meri.concat(b.meri), vesi: a.vesi.concat(b.vesi), mets: a.mets.concat(b.mets), park: a.park, teed, linnaosad: a.linnaosad, asumid: a.asumid.concat(b.asumid) };
   }
   const tallinnas = (x, z) => tln.has(tk(Math.floor(x / 256), Math.floor(z / 256)));
-  return { lvl: 5, nimi: 'Eesti', kaugeR: 14000, olemas, tallinnas, linn: tabelid, ruut, kauge, kaart, nimekiri: 'l5/nimekiri.json', algus: [3660, 46798, 3.14], volvo: [3636, 46796, 1.57],
+  const stiilid = 'rehi palk saun laut silo alevi mois moisa_abi kultuurimaja suvila_vana aiamaja peipsi tuletorn tuulik veetorn'.split(' ');
+  return { lvl: 5, nimi: 'Eesti', stiilid, kaugeR: 14000, olemas, tallinnas, linn: tabelid, ruut, kauge, kaart, nimekiri: 'l5/nimekiri.json', algus: [3660, 46798, 3.14], volvo: [3636, 46796, 1.57],
     sonad: { tere: ['nonii, rapla', 'kirik on alles, hea küll'], teine: ['kus siin alko on', 'sõidame kuhugi', 'eesti on suur, bensiin ka'], suur: 'RAPLA', kinni: 'kiriku juures pole keegi kinni jäänud. hea küll, on', serv: 'maa saab siin otsa', laen: 'Eestit' } };
 })();

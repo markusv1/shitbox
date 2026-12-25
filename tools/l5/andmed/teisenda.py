@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Raw data of the whole country -> l5/andmed: blocks of 16 x 16 tiles, one gzipped binary file each (format in VORMING.md), indeks.json, kaart.json, kauge.json.
-# teisenda.py i0,j0,i1,j1 (tiles); -o folder for a trial run. Tiles that Tallinn (l4/andmed) already has are left out.
+# teisenda.py i0,j0,i1,j1 (tiles) or koik (the whole country); -o folder for a trial run. Tiles that Tallinn (l4/andmed) already has are left out.
 import base64, collections as C, gzip, json, math, os, re, shutil, sqlite3, sys, warnings
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np, pyogrio, rasterio, shapely
@@ -22,6 +22,36 @@ ASUTUS = re.compile(r'kirik|kabel|palvela|palvemaja|pastoraat|kool\b|gümnaasium
 KETID = re.compile(r'\b(selver|rimi|maxima|coop|konsum|prisma|lidl|grossi|olerex|alexela|neste|circle k|hepa|jetoil|terminal oil)\b', re.I)
 ERA = re.compile(r'autokool|hambaravi|salong|stuudio|büroo|töökoda|trahter|\bvilla\b|\b(OÜ|AS|MTÜ|FIE|UÜ)\b', re.I)
 def nimi_ok(n, k): return n if n and k not in KODU and not KEELATUD.search(n) and not ERA.search(n) and (KETID.search(n) or ASUTUS.search(n)) else 0
+# styles level 4 does not have, after its own 31: the order is kept in l5/allikas.js
+UUED = 'rehi palk saun laut silo alevi mois moisa_abi kultuurimaja suvila_vana aiamaja peipsi tuletorn tuulik veetorn'.split()
+ST = {**ST, **{n: len(STIIL) + i for i, n in enumerate(UUED)}}
+KUURORT = {'Pärnu linn', 'Haapsalu linn', 'Kuressaare linn', 'Narva-Jõesuu linn'}
+PEIPSI = {'Raja', 'Kükita', 'Tiheda', 'Kasepää', 'Omedu', 'Kallaste', 'Nina', 'Kolkja', 'Sofia', 'Logoza', 'Varnja', 'Voronja', 'Kikita', 'Suur-Kolkja', 'Väike-Kolkja', 'Piirissaare', 'Mustvee', 'Lohusuu', 'Tooni', 'Saburi', 'Alatskivi'}
+def maastiil(b, kula, asumi, taisnimi):                                  # -> the style of the country and the small town, or None to keep what level 4's rules said
+    k, y, A, f, H, kood, nim = b['k'], b['y'], b['A'], b['f'], b['H'], b['kood'], b['nim']
+    nimed = nim + ' ' + str(b['n'] or '').lower()
+    for w, st in (('tuletorn|majakas', 'tuletorn'), ('tuuleveski|tuulik\\b', 'tuulik'), ('veetorn', 'veetorn')):
+        if re.search(w, nimed): return st
+    if b['ty'] == 'Vare': return None
+    if b['o'].get('historic') == 'manor' or re.search(r'mõisa (peahoone|härrastemaja)|härrastemaja|mõisahoone', nimed): return 'mois'
+    if re.search(r'rahvamaja|seltsimaja|kultuurimaja|klubihoone', nimed) and f <= 3: return 'kultuurimaja'
+    if re.search(r'suitsusaun|\bsaun', nim) and A < 120 and k in ('kuur', 'eramu', 'muu', 'sport'): return 'saun'
+    if re.search(r'\bait\b|^ait|aida|kelder|sepikoda|küün', nim) and A < 150: return 'palk'
+    if kood[:5] == '12714' and H > 10 or re.search(r'\bsilo\b|viljahoidla|elevaator', nim) and H > 10: return 'silo'
+    if kood[:5] in ('12711', '12715', '12716', '12718', '12719') or re.search(r'\blaut|sigala|karjafarm|kuivati|veisefarm', nim): return 'laut' if A > 120 else None
+    if not kood and b['ty'].startswith('Kõrval') and kula:
+        if A >= 400 and b['L'] > 3 * A / b['L']: return 'laut'
+        if 25 <= A < 90: return ('palk', 'saun', 'kuur', 'kuur', 'kuur')[(b['id'] * 2654435761 >> 7) % 5]
+        return None
+    if re.search(r'aiamaja|suvila', nim) and k in ('eramu', 'muu', 'kuur'): return 'suvila_vana' if y and y < 1945 else 'aiamaja' if A < 80 else None
+    if k == 'eramu':
+        vana = b['Y'] < 1945
+        if (re.search(r'\brehi|rehe|rehemaja', nim) or kula and vana and f <= 1 and A >= 150 and b['L'] ** 2 >= 2.4 * A) and f <= 2: return 'rehi'
+        if vana and asumi in PEIPSI: return 'peipsi'
+        if vana and taisnimi in KUURORT and (f >= 2 or A > 140): return 'suvila_vana'
+    if k == 'korter' and kula and 2 <= f <= 4 and 1945 <= b['Y'] < 1993: return 'alevi'
+    return None
+
 tr = Transformer.from_crs(4326, 3301, always_xy=True)
 def ll(lon, lat): e, n = tr.transform(lon, lat); return e - X0, Y0 - n
 def oma(g): return shapely.transform(g, lambda c: np.column_stack([c[:, 0] - X0, Y0 - c[:, 1]]))   # to x, z; mirrors, so rings turn round
@@ -51,13 +81,13 @@ def asustused():
     for n in sorted(os.listdir(T + '/linnad')):                        # the cities that are their own municipality are in no settlement: Narva, Viljandi, Rakvere...
         F += [dict(geometry=f['geometry'], properties=dict(f['properties'], asustusyksus=f['properties']['nimi'])) for f in json.load(open(f'{T}/linnad/{n}')) if f['properties']['tyyp'] == 'linn' and f['properties']['nimi'] != 'Tallinn linn']
     F.sort(key=lambda f: str(f['properties']['ehak_kood']))
-    vallad, asumid, geo, linn = [], [], [], []
+    vallad, asumid, geo, linn, taisnimed = [], [], [], [], []
     for f in F:
         p = f['properties']; v = re.sub(r' (vald|linn)$', '', s_(p['omavalitsus']))
         if v not in vallad: vallad.append(v)
         n = re.sub(r' (küla|alevik|alev|linnaosa|linn)$', '', s_(p['asustusyksus']))
-        asumid.append([n, vallad.index(v)]); geo.append(f['geometry']); linn.append(s_(p['tyyp']) in ('linn', 'alev', 'alevik', 'linnaosa', 'omavalitsuse sisene linn'))
-    return vallad, asumid, geo, linn
+        asumid.append([n, vallad.index(v)]); geo.append(f['geometry']); linn.append(s_(p['tyyp']) in ('linn', 'alev', 'alevik', 'linnaosa', 'omavalitsuse sisene linn')); taisnimed.append(s_(p['asustusyksus']))
+    return vallad, asumid, geo, linn, taisnimed
 
 # ---------- OpenStreetMap, sorted by block
 def osmid():
@@ -92,10 +122,10 @@ def lyhike(p, x0, z0, q):                                              # without
 # ---------- one block
 G = {}
 def alusta():
-    vallad, asumid, geo, linn = asustused()
+    vallad, asumid, geo, linn, taisnimed = asustused()
     g = shapely.make_valid(oma(np.array([shapely.geometry.shape(q) for q in geo])))
     d = rasterio.open(T + '/dtm25.tif')
-    G.update(vallad=vallad, asumid=asumid, linn=linn, asumg=g, asumt=STRtree(g), osm=osmid(), dtm=d, db=sqlite3.connect(f'file:{T}/ehr.sqlite?mode=ro', uri=True),
+    G.update(vallad=vallad, asumid=asumid, linn=linn, taisnimed=taisnimed, asumg=g, asumt=STRtree(g), osm=osmid(), dtm=d, db=sqlite3.connect(f'file:{T}/ehr.sqlite?mode=ro', uri=True),
              tallinn={(i, j) for i, j, n in json.load(open(JUUR + '/l4/andmed/linn.json'))['tiles']})
 
 def maapind(x0, z0, x1, z1):                                           # the terrain model around a box -> a function of x, z
@@ -189,6 +219,7 @@ def liigid(B, osm, mt):                                                # kind, s
         b['s'] = S_(uus if valjast else enne)
         if b['ty'] != 'Vare' and b['k'] == 'eramu' and b['Y'] < 1945 and G['linn'][b['a']] and b['A'] > 60: b['s'] = 'puit'
         b['n'] = nimi_ok(nm, b['k'])
+        u = maastiil(b, not G['linn'][b['a']], G['asumid'][b['a']][0], G['taisnimed'][b['a']]); b['s'] = u or b['s']
         m = re.match(r'^(.*?)\s+(\d+[a-zA-Z]?(?:/\d+[a-zA-Z]?)*)$', b['ad'].split('//')[0].strip())
         b['st'], b['nr'] = (re.sub(r'\btänav$', 'tn', m[1]), m[2]) if m and b['k'] not in KODU else ('', '')
 
@@ -274,8 +305,15 @@ KOLVIK = [('E_301_muu_kolvik_a', {'Haljasala': 3, 'Jäätmaa': 9}, 2), ('E_302_o
           ('E_301_muu_kolvik_ka', {'Kalmistu': 8, 'Karjäär': 9}, 2), ('E_501_tee_a', {'Parkla': 6, 'Muu': 5, 'Liiklusala': 5, 'Sport': 7, 'Jalakäijate ala': 5, 'Täitmata': 5, 'Lennurada': 13, 'Bussijaam': 5}, .8)]
 KIHT = {8: 0, 3: 1, 10: 2, 9: 3, 11: 4, 2: 5, 12: 6, 4: 7, 5: 8, 6: 9, 7: 10, 13: 11, 1: 12, 0: 13}
 
+def maismaa():                                                         # every tile that touches land
+    vallad, asumid, geo, linn, taisnimed = asustused(); out = set()
+    for g in shapely.make_valid(oma(np.array([shapely.geometry.shape(q) for q in geo]))):
+        prepare(g); a, b, c, d = g.bounds; I, J = np.meshgrid(np.arange(math.floor(a / S), math.floor(c / S) + 1), np.arange(math.floor(b / S), math.floor(d / S) + 1))
+        for i, j in zip(I.ravel()[m := shapely.intersects(g, shapely.box(I.ravel() * S, J.ravel() * S, I.ravel() * S + S, J.ravel() * S + S))].tolist(), J.ravel()[m].tolist()): out.add((i, j))
+    return out
+
 def plokk(arg):
-    bi, bj, valik, valja = arg; L = R * S; x0, z0 = bi * L, bj * L; kast = (x0, z0, x0 + L, z0 + L); lai = (x0 - 120, z0 - 120, x0 + L + 120, z0 + L + 120)
+    bi, bj, valik, lai_kaart, valja = arg; L = R * S; x0, z0 = bi * L, bj * L; kast = (x0, z0, x0 + L, z0 + L); lai = (x0 - 120, z0 - 120, x0 + L + 120, z0 + L + 120)
     tiles = [(i, j) for j in range(bj * R, bj * R + R) for i in range(bi * R, bi * R + R) if (i, j) in valik and (i, j) not in G['tallinn']]
     if not tiles: return None
     osm = [q for a in (-1, 0, 1) for b in (-1, 0, 1) for q in G['osm'].get((bi + a, bj + b), []) if lai[0] <= q[0] <= lai[2] and lai[1] <= q[1] <= lai[3]]
@@ -441,23 +479,24 @@ def plokk(arg):
     nb = sum(len(W[t]['b']) for t in tiles)
     far = [[x, z, round(b['L'] / 2), round(b['A'] / max(b['L'], 1) / 2), 0, round(b['H']), 3 if b['k'] == 'korter' else 1] for x, z, b in kauge]
     far += [[round(x), round(z), 2, 2, 0, n, 4 if t == 6 else 6] for t_ in tiles for t, x, z, a, n in W[t_]['o'] if t in (6, 7) and n > 25]
-    kaart = dict(mets=[[[round(v) for p in q.exterior.coords for v in p]] for t, g in ALAD if t == 2 for q in polyd(shapely.clip_by_rect(g.simplify(12), *kast)) if q.area > 40000],
-                 vesi=[[[round(v) for p in q.exterior.coords for v in p]] for t, g in ALAD if t == 1 for q in polyd(shapely.clip_by_rect(g.simplify(8), *kast)) if q.area > 8000],
-                 meri=[[[round(v) for p in q.exterior.coords for v in p]] for t, g in ALAD if t == 0 for q in polyd(g.simplify(20)) if q.area > 8000],
-                 teed=[(c, name, [round(v) for p in q.coords for v in p]) for c, w, l, name, g in TEED if c in (0, 1, 6) for q in jooned(shapely.clip_by_rect(g.simplify(10), *kast)) if q.length > 40])
+    tol, suur, klass = (60, 600000, (0, 6)) if lai_kaart else (12, 40000, (0, 1, 6))     # the map of a large part of the country is much coarser
+    kaart = dict(mets=[[[round(v) for p in q.exterior.coords for v in p]] for t, g in ALAD if t == 2 for q in polyd(shapely.clip_by_rect(g.simplify(tol), *kast)) if q.area > suur],
+                 vesi=[[[round(v) for p in q.exterior.coords for v in p]] for t, g in ALAD if t == 1 for q in polyd(shapely.clip_by_rect(g.simplify(tol * .7), *kast)) if q.area > suur / 5],
+                 meri=[[[round(v) for p in q.exterior.coords for v in p]] for t, g in ALAD if t == 0 for q in polyd(g.simplify(tol * 1.7)) if q.area > 8000],
+                 teed=[(c, name, [round(v) for p in q.coords for v in p]) for c, w, l, name, g in TEED if c in klass for q in jooned(shapely.clip_by_rect(g.simplify(tol * .8), *kast)) if q.length > 40])
     return dict(bi=bi, bj=bj, bits=bitid, baite=len(data), maju=nb, kauge=far, kaart=kaart, liigid=C.Counter(b['k'] for t in tiles for b in W[t]['b']), stiilid=C.Counter(b['s'] for t in tiles for b in W[t]['b']), ala=C.Counter(b['a'] for t in tiles for b in W[t]['b']))
 
 if __name__ == '__main__':
     a = [q for q in sys.argv[1:]]; valja = JUUR + '/l5/andmed'
     if '-o' in a: k = a.index('-o'); valja = a[k + 1]; del a[k:k + 2]
-    valik = set()
-    for q in a:
+    valik = maismaa() if a == ['koik'] else set()
+    for q in a if a != ['koik'] else []:
         i0, j0, i1, j1 = map(int, q.split(',')); valik |= {(i, j) for i in range(i0, i1 + 1) for j in range(j0, j1 + 1)}
     if not valik: raise SystemExit('teisenda.py i0,j0,i1,j1 [...] [-o folder]')
     plokid = sorted({(i // R, j // R) for i, j in valik})
     shutil.rmtree(valja + '/b', ignore_errors=True); os.makedirs(valja + '/b', exist_ok=True)
-    with ProcessPoolExecutor(min(3, os.cpu_count()), initializer=alusta) as ex: Q = [q for q in ex.map(plokk, [(bi, bj, valik, valja) for bi, bj in plokid]) if q]
-    vallad, asumid, geo, linn = asustused()
+    with ProcessPoolExecutor(min(3, os.cpu_count()), initializer=alusta) as ex: Q = [q for q in ex.map(plokk, [(bi, bj, {(i, j) for i in range(bi * R, bi * R + R) for j in range(bj * R, bj * R + R)} & valik, len(plokid) > 100, valja) for bi, bj in plokid], chunksize=4) if q]
+    vallad, asumid, geo, linn, taisnimed = asustused()
     ala = C.Counter(); [ala.update(q['ala']) for q in Q]
     kohad = []
     for i, n in ala.items():
@@ -467,6 +506,7 @@ if __name__ == '__main__':
     tn = {}; teed_ = []
     for q in Q:
         for c, n, p in q['kaart']['teed']: teed_.append([c, tn.setdefault(n, len(tn)) if n else -1, p])
+    print('tiles', len(valik), flush=True)
     x0 = min(q['bi'] for q in Q) * R * S; x1 = max(q['bi'] for q in Q) * R * S + R * S; z0 = min(q['bj'] for q in Q) * R * S; z1 = max(q['bj'] for q in Q) * R * S + R * S
     json.dump(dict(piir=[x0, z0, x1 - x0, z1 - z0], meri=[p for q in Q for p in q['kaart']['meri']], vesi=[p for q in Q for p in q['kaart']['vesi']], mets=[p for q in Q for p in q['kaart']['mets']], park=[],
                    tanavad=list(tn), teed=teed_, linnaosad=[], asumid=sorted(kohad, key=lambda q: -q[3])), open(valja + '/kaart.json', 'w'), ensure_ascii=False, separators=(',', ':'))
