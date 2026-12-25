@@ -16,7 +16,7 @@ const Elukad = G => {
     if (q == 'raputab') { b.rotation.z = Math.sin(t * 21) * .34; head.rotation.z = -Math.sin(t * 21 + .6) * .6; tail.rotation.z = Math.sin(t * 21 + 2) * 1.1; }
     g.position.copy(D.p); g.rotation.set(0, D.face, 0);
   }
-  const muu = () => G.osad.some(o => { if (!o.vaike || o.id == 'too' || o.id == 'koersauna' || !(G.S[o.id].k > 0)) return false; const k = o.mark?.(); return !!k && Math.hypot(k[0] - P.p.x, k[2] - P.p.z) < 3.6; }); // another small mission is going on here: its button comes first
+  const muu = () => G.osad.some(o => { if (!o.vaike || o.id == 'too' || o.id == 'koersauna' || G.S[o.id].ok || !(G.S[o.id].k > 0)) return false; const k = o.mark?.(); return !!k && Math.hypot(k[0] - P.p.x, k[2] - P.p.z) < 3.6; }); // another small mission is going on here: its button comes first
   const vabaKoer = () => G.S.koer.k && !muu() && !D.own && !D.kinni && D.p.y < 1 && !P.sc && !G.cine && !kala() && !leil(), kaed = () => !!G.item[G.S.hand]?.two;
 
   // ---------- 1. the dog goes to the sauna. S.koersauna.k: 0 not begun, 1 he follows the sausage, 2 on the bench (m: 1 has the hat on, 2 hears about life), 3 goes out and shakes himself

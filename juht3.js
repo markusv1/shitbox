@@ -75,7 +75,7 @@ const Juht3 = G => {
     const g = kes(), id = g === P ? G.who : g.id, k = voti(q), a = NURIN[k]; viimane = id; let t; if (!a) t = n > 2 ? q.todo().toUpperCase() : ['', 'kle, ', 'noh, '][n] + q.todo(); else t = !n ? g !== P && ESM[k]?.[id] || a[0] : a[Math.min(n, 3) - 1]; G.say(g, t, 3.2); if (n > 1 && g !== P) G.hiljem(3.4, () => { if (!g.own && !P.sc) G.say(g, pick(LISA[id]), 2.2); }); return t;
   }
   // on a phone the list is folded away during a scene, on an upright one also next to a small mission that has begun. A tap on its button brings it back
-  let lahti = 0, sees = null; const pooleli2 = q => { if (!q.vaike || !(s(q.id).k > 0)) return false; const k = q.mark?.(), d = k ? Math.hypot(k[0] - P.p.x, k[2] - P.p.z) : 0; return d < (sees === q ? 9 : 7) && (sees = q, true); };
+  let lahti = 0, sees = null; const pooleli2 = q => { if (!q.vaike || s(q.id).ok || !(s(q.id).k > 0)) return false; const k = q.mark?.(), d = k ? Math.hypot(k[0] - P.p.x, k[2] - P.p.z) : 0; return d < (sees === q ? 9 : 7) && (sees = q, true); };
   const stseen = () => { const on = G.S.mode == 'play' && (!!P.sc?.cam || G.osad.some(o => o.vaike && o.quiet?.()) || innerWidth < innerHeight && G.osad.some(pooleli2)); if (!on) { lahti = 0; sees = null; } return on && !lahti; };
   $('todoB').addEventListener('click', e => { if (G.touch && document.body.classList.contains('stseen')) { e.stopImmediatePropagation(); lahti = 1; $('todo').classList.add('open'); } }, true);
   function tick(dt) {
