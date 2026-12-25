@@ -102,7 +102,7 @@
         dt = min(dt, .1); const h = G.S.hand; if (W.ilm && h == 'laua' && eelK != 'laua' && ilmK !== W.ilm) { ilmK = W.ilm; G.hiljem(2.4, () => W.ilm && !G.cine && say(P, uus(G.S.ilm == 'mets' ? METS : ILM), 3)); } if (!W.ilm) ilmK = null; eelK = h;
         if (s && s.S !== G.S) puhas(); if (s) samm(dt); if (poosas && !s) { const d = kaugus(poosas.g.position); if ((poosas.t += dt) > 60 && d > 8 || d > 40 || P.f) { poosas.g.removeFromParent(); poosas = null; } }
       },
-      opts(o) { if (G.S.hand != 'laua' || s || W.ilm || P.car || P.drink || P.lend || P.sc && !P.sc.iste || varu.taskus?.kaib) return; o.push({ ...op('tp_teleport', 'LAUDUR TELEPORT', nimekiri), taga: 2, ...P.sc ? { sc: 1 } : {} }); }
+      opts(o) { if (G.S.hand != 'laua' || s || W.ilm || P.car || P.drink || P.lend || P.sc && !P.sc.iste || varu.taskus?.kaib) return; o.push({ ...op('tp_teleport', 'LAUDUR TELEPORT', nimekiri), jrk: G.S.lugu ? .05 : -.8, ...P.sc ? { sc: 1 } : {} }); }
     };
   });
 }
