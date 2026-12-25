@@ -116,7 +116,7 @@
       const k = liik(k0); if (!k) return; loe(k); G.hiljem(.5, () => { if (G.S.drunk <= 55 || !alko(k)) say(P, jarg('ise' + k, k == 'berry' && talv() ? KYLM : ISE[k]), 2.4); });
       if (k == 'monster') { J().mons = 180; toast('MONSTER, kolm minutit oled sa kiirem kui mõistus', 'huge'); } if (k == 'berry') G.S.drunk = Math.max(0, G.S.drunk - 6); if (k == 'laua') { const t = J().aeg; while (laudur.length && t - laudur[0] > 60) laudur.shift(); laudur.push(t); if (laudur.length == 2) { G.fx('heart'); toast('teine minuti sees, kolmas on ukse taga', 'bad'); } } palju(k, laudur.length >= 3);
     }
-    function palju(k, kolm) { if (!alko(k) || !(kolm || G.S.drunk > 68.5)) return; laudur.length = 0; if (J().mons > 0) { G.S.drunk = Math.min(G.S.drunk, 62); toast('Monster hoiab silmalaugusid kahe käega', 'huge'); return; } G.hiljem(.8, () => mall()); }
+    function palju(k, kolm) { if (!alko(k) || !(kolm || G.S.drunk > 68.5)) return; laudur.length = 0; if (J().mons > 0) { G.S.drunk = Math.min(G.S.drunk, 62); toast('Monster hoiab silmalaugusid kahe käega', 'huge'); return; } if (G.t < hilis) return; hilis = G.t + 9.5; toast('pilt väriseb, Keti veel aitab', 'bad'); G.hiljem(9, () => { if (G.S.drunk > 56) mall(); }); } let hilis = 0; // some seconds to press Keti before the night comes
 
     // ---------- too much: a short night, and one wakes up somewhere near
     let B = null; const lamab = m => { m.body.rotation.x = -PI / 2; m.body.position.set(0, .16, .85); m.armL.rotation.set(-.3, 0, 1.2); m.armR.rotation.set(-2.6, 0, -.4); m.legL.rotation.z = .3; }, uni = document.getElementById('uni');
