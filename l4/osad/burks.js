@@ -22,7 +22,7 @@
   kinni: R('see on koola | koola ei põle, see põleb | koolal ei ole pudelikaela taskus | miks koola laua all elab'),
   haige: R('see nuusk tegi mu ripsmed sirgeks | kas teie koola tuli Moldovast'),
   onKoola: R('SEE ON KOOLA | see on koola, valge koola, talvine | see on koola, aga väga väsinud | see on koola, ma vannun Gregi nimel | see on koola, retseptiga, arst istub siin'),
-  juhtOk: R('hea küll. koola. aga miks see laud laulab | ma uskusin mungi ka oma abielus | okei, aga kui koola oksendab, koristate ise | hästi, ma ei näinud. ma ei näe kunagi, sellepärast ma juht olengi'),
+  juhtOk: R('hea küll. koola. aga miks see laud laulab | ma uskusin mungi ka oma abielus | okei, aga kui koola ketib, koristate ise | hästi, ma ei näinud. ma ei näe kunagi, sellepärast ma juht olengi'),
   juhtJoi: R('HUUH. see on väga hea aasta koola | mm, kas teil seda veel on, mul on veel neli tundi | tõesti koola. võtan proovi igaks juhuks, teise ka | ma teen siis nüüd ringi. või kaks. kui ma ust näen'),
   geg: R('see olen ma. jah. ikka mina | GREG, palun, kirjutage õigesti | ma isegi ei joonud, ma sain just topsi pesta'),
   kolmas: R('ta viis su ukseni. automaatuks ei avanenud. ta tõi su tagasi | ta viskas su välja, aga vale ukse kaudu, oled nüüd köögis. ja tagasi | ta helistas turvamehele. turvamees istub kõrvallauas ja sööb'),

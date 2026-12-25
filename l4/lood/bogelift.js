@@ -34,7 +34,7 @@ Lugu(G => {
     if (q.voodis) { nah('korter'); g.p.set(...lin(-11.05, F + .7, -5.8)); m.g.position.copy(g.p); m.g.rotation.set(0, 0, 0); m.g.rotation.y = PI; m.body.rotation.x = -H2; m.body.position.set(0, .1, 0); m.armR.rotation.x = -2.2 + Math.sin(t * 2) * .2; g.p.set(...lin(-11.9, F + .1, -5.6)); g.sy = -.8; return; }
     const p = q.kp; if (!p) { m.g.visible = false; return; } nah(p[3]); g.p.set(...lin(p[0], p[1], p[2])); m.g.position.copy(g.p); m.g.rotation.set(0, 1, 0); lamab(m, t); g.sy = -1.3;
   };
-  const KUKUB = TO ? ['su süli on kitsas, treeni', 'ma libisesin, õli on naturaalne', 'maas on ka hea, kõva'] : ['jäta mind siia, tooge talvel tekk', 'AI, see oli mu parem külg', 'põrand on jahe, mulle meeldib', 'kas me oleme juba haiglas'], TEEL = TO ? ['KIIREMINI, põlved kõrgemale', 'see on sulle hea koormus', 'ma loen kordusi, üks', 'hinga välja kui astud'] : ['su süli on pehmem kui mu voodi', 'vasakult mööda, seal on kass', 'ma nägin unes lifti', 'kui ma oksendan, siis ainult alla'];
+  const KUKUB = TO ? ['su süli on kitsas, treeni', 'ma libisesin, õli on naturaalne', 'maas on ka hea, kõva'] : ['jäta mind siia, tooge talvel tekk', 'AI, see oli mu parem külg', 'põrand on jahe, mulle meeldib', 'kas me oleme juba haiglas'], TEEL = TO ? ['KIIREMINI, põlved kõrgemale', 'see on sulle hea koormus', 'ma loen kordusi, üks', 'hinga välja kui astud'] : ['su süli on pehmem kui mu voodi', 'vasakult mööda, seal on kass', 'ma nägin unes lifti', 'kui ma ketin, siis ainult alla'];
   const maha = () => { const q = o(), [x, z] = minu(); q.seljas = 0; q.kp = [x, W.support(P.p.x, P.p.z, P.p.y + .4, P.f) - P.f.y, z, tuba()]; q.haare = 1; fx('hit'); G.say(kes(), pick(KUKUB), 2.4); };
 
   const algus = (id, todo, x) => ({ id, todo, ...x });
