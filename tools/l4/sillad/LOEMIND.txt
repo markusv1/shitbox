@@ -6,3 +6,7 @@ Checks, always with playwright in NODE_PATH, on the common machine through lukk.
   oonsus.js FROM TO        solid ramps and walls: 0 52 and 52 130
   lahti.js FROM TO         loose ends, can one get out from every place around: 0 24
   p.js OUT-PREFIX HOOK VIEW "name:x,z,a,pitch,dist,kell[,car[,y]]"   pictures with and without the part
+In plain node, no browser (sim.js opens the real level4.html scripts, drawing stubbed; good for other checks too):
+  soida.js FROM TO [x,z]       drives the Opel over every road bridge both ways, right lane and middle, with the streets before and after. 0 36, 36 72, 72 108, 108 144 side by side
+  soida.js alt:FROM TO [x,z]   the same for every street that goes under or past a bridge, stairs or rails: alt:0 86, alt:86 172, alt:172 258, alt:258 344
+  Exit code 1 and a line for every place where it stops. What is left on purpose: the tunnel mouths by Tallinna ringtee and Staapli tn, the edge of the map, house 6961745, the box of the place roosasild.
