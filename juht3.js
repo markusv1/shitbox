@@ -91,5 +91,11 @@ const Juht3 = G => {
   // ---------- signs in the world: all main tasks as before, small ones only when near, two at most, and never on top of anything
   let ees = [], eT = 0; const lipud = () => [...main(), lopp(), ...vaikesed().filter(q => !s(q.id).ok && !lopp().on()).map(q => [q, q.mark?.()]).filter(a => a[1]).map(([q, k]) => [Math.hypot(k[0] - P.p.x, k[2] - P.p.z), q]).filter(a => a[0] < 18 && a[0] > 3).sort((a, b) => a[0] - b[0]).map(a => a[1])];
   const mahub = (x, y, used) => { const n = performance.now(); if (n > eT || !ees.length) { eT = n + 400; ees = ['suund', 'todoB', 'todoMain', 'top', 'use', 'joy', 'pad'].map(i => $(i).getBoundingClientRect()).filter(r => r.width); } if (x > 60 && x < innerWidth - 60 && used.filter(u => u[2]).length < 2) for (const v of [y, y + 40, y + 80]) if (!used.some(u => Math.abs(u[0] - x) < 120 && Math.abs(u[1] - v) < 38) && !ees.some(r => x + 55 > r.left && x - 55 < r.right && v > r.top && v - 36 < r.bottom)) return v; return 0; }; // how high it can stand, 0: no room
-  return { tick, nimekiri, lipud, mahub, votta, jargmine, koht, tee, vali, get siht() { return G.S.siht; }, get nurk() { return nurk; }, get M() { return M; } };
+  // where a speech bubble goes: below the arrow, the buttons, the score and the points when it reaches under them, above the buttons below, and an older line moves out of the way of a newer one
+  let ule = [], uT = 0; function jutt(s, x, y, kast) {
+    const n = performance.now(), sv = Salv.serv, tall = innerWidth < innerHeight; if (!kast.length && n > uT) { uT = n + 90; ule = [nupp, $('todoB'), $('top'), ...$('toasts').children].map(e => e.getBoundingClientRect()).filter(r => r.width); }
+    const w = s.el.offsetWidth / 2 + 5, h = s.el.offsetHeight + 2; x = clamp(x, w + sv.v, innerWidth - w - sv.p); const top = h + Math.max(8, ...ule.filter(r => r.left < x + w && r.right > x - w).map(r => r.bottom + 3)), hit = () => kast.find(k => Math.abs(k.x - x) < k.w + w && y > k.y - k.h && y - h < k.y);
+    y = Math.max(top, Math.min(y, innerHeight - (tall ? 240 : 62) - sv.a)); let k = hit(); if (k && k.y - k.h >= top) y = k.y - k.h; for (let i = 0; i < 6 && (k = hit()); i++) y = k.y + h; kast.push({ x, y, w, h }); return [x, y];
+  }
+  return { tick, jutt, nimekiri, lipud, mahub, votta, jargmine, koht, tee, vali, get siht() { return G.S.siht; }, get nurk() { return nurk; }, get M() { return M; } };
 };
