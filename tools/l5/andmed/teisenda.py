@@ -17,6 +17,11 @@ T = os.environ.get('TOORED', SIIN + '/../../../../toored'); GPKG = T + '/etak/ET
 X0, Y0, S, R = 542000, 6588000, 256, 16                               # R: tiles in the side of a block
 KODU = {'korter', 'eramu', 'ridaelamu', 'kuur', 'garaaz'}              # homes and what belongs to them: no address, no name
 KEELATUD = re.compile(r'''www\.|https?:|@|\w\.(ee|com|org|net|eu|lv|fi|ru|app|io)\b|\d[\d ]{5,}\d|\bFIE\b|\b(dr|prof)\.? |notar|advokaa|vandetõlk|loomaarst|permanently closed|\bkodu$|\|''', re.I)
+# a name of a house is shown only when it is an institution or a shop chain: names of small firms often carry a person's name
+ASUTUS = re.compile(r'kirik|kabel|palvela|palvemaja|pastoraat|kool\b|gümnaasium|lasteaed|raamatukogu|muuseum|kultuurimaja|kultuurikeskus|rahvamaja|seltsimaja|vallamaja|riigimaja|valitsus|jaoskond|komando|haigla|tervisekeskus|polikliinik|jaam\b|jaama hoone|terminal|spordihoone|spordihall|spordikeskus|staadion|ujula|võimla|veetorn|tuletorn|mõisa |mõis$|loss$|keskus$|kaubamaja|turg$|postkontor', re.I)
+KETID = re.compile(r'\b(selver|rimi|maxima|coop|konsum|prisma|lidl|grossi|olerex|alexela|neste|circle k|hepa|jetoil|terminal oil)\b', re.I)
+ERA = re.compile(r'autokool|hambaravi|salong|stuudio|büroo|töökoda|trahter|\bvilla\b|\b(OÜ|AS|MTÜ|FIE|UÜ)\b', re.I)
+def nimi_ok(n, k): return n if n and k not in KODU and not KEELATUD.search(n) and not ERA.search(n) and (KETID.search(n) or ASUTUS.search(n)) else 0
 tr = Transformer.from_crs(4326, 3301, always_xy=True)
 def ll(lon, lat): e, n = tr.transform(lon, lat); return e - X0, Y0 - n
 def oma(g): return shapely.transform(g, lambda c: np.column_stack([c[:, 0] - X0, Y0 - c[:, 1]]))   # to x, z; mirrors, so rings turn round
@@ -181,7 +186,7 @@ def liigid(B, osm, mt):                                                # kind, s
         S_ = lambda k: stiil(k, b['Y'], b['f'], b['A'], '', b['H'], b['nim'], re.search(r'brick|stone|plaster', b['o'].get('building:material', '')) is not None, b['ty'], b['L'])
         b['s'] = S_(uus if valjast else enne)
         if b['ty'] != 'Vare' and b['k'] == 'eramu' and b['Y'] < 1945 and G['linn'][b['a']] and b['A'] > 60: b['s'] = 'puit'
-        b['n'] = 0 if b['k'] in KODU or not nm or KEELATUD.search(nm) else nm
+        b['n'] = nimi_ok(nm, b['k'])
         m = re.match(r'^(.*?)\s+(\d+[a-zA-Z]?(?:/\d+[a-zA-Z]?)*)$', b['ad'].split('//')[0].strip())
         b['st'], b['nr'] = (re.sub(r'\btänav$', 'tn', m[1]), m[2]) if m and b['k'] not in KODU else ('', '')
 
