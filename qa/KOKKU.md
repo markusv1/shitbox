@@ -29,8 +29,10 @@ One list per tester next to this file. This page is written by the running sessi
 
 ## Balti jaam (baltijaam, perroonid, jaamaturg), done by the running session at 7a60c60
 
-Nothing blocking. kontroll4 --mang passes; market upstairs 19 332 triangles; 8 outer doors in and out by button; ride inside, on the roof, jumping off, coin, whistle, boiler, steps to the engine; 7 platforms from end to end and across the tracks; saving and continuing in the browser by touch in the hall, pavilion, on the platforms and three market floors (at most 0.5 m moved, room back after 2 s). Not done yet: continuing in the train by touch.
+Nothing blocking. kontroll4 --mang passes; market upstairs 19 332 triangles; 8 outer doors in and out by button; ride inside, on the roof, jumping off, coin, whistle, boiler, steps to the engine; 7 platforms from end to end and across the tracks; saving and continuing in the browser by touch in the hall, pavilion, on the platforms and three market floors (at most 0.5 m moved, room back after 2 s). Continuing in the train (browser, by touch) puts one back on the platform with the friends, on the roof the same (without a browser, 3c13b1d).
 - small: whoever stands against the train at the edge of platform 3/2 or 4/3 keeps it from leaving for as long as he stands there (`ees` in perroonid.js counts 1.8 m, the platform edge is inside that).
+- small: going to the menu in the middle of the ride and continuing without reloading the page notes one error, `tick perroonid: Cannot read properties of null (reading 'kus')`; the train runs on afterwards. Patch `patch/bj-rong-menu.patch` against 3c13b1d, tried in a copy: no error.
+- small: the 3 euros for the ticket are gone when one continues in the middle of the ride.
 - small: "Hüppa maha" 78 m away lands one on the platform at the station.
 - not a fault: `kinni.js` says "perroonid: cannot be reached"; one can walk there.
 
