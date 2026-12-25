@@ -20,6 +20,9 @@ A handmade place that replaces a real house lists its id in `etak` and builds it
 
 A house of your style: `node tools/l5/leia.js "x,z,3000" | grep " rehi "`. The pilot area is Rapla (about x 3660, z 46800), Alu (2100, 44900), Hagudi (4570, 40300). The whole country is converted for trying out into `l5/koik/` (not in git): add `ANDMED=l5/koik/` before `leia.js` and `--andmed=l5/koik/` to `pilt.js`. Tartu 117210,113699; Narva 196047,-1572; Pärnu -12923,116232; Kuressaare -129863,130663; Võru 135797,172158; Setomaa 169002,175956; Mustvee 128358,61289.
 
+## Walk it like a player
+A place is tested by walking with the keys (`game.key.KeyW`, `game.cv.yaw`, `game.step`) from the street to the door, in, through every room and out again, not only with `game.sisse`, `game.koht` or buttons. A door drawn open is walked through; a closed one has its button.
+
 ## Test on the screen
     node tools/l4/nimekiri.js l5                 after adding a file: remakes l5/nimekiri.json
     tools/l5/lukk.sh node tools/l4/pilt.js --leht=eesti OUT "koht:rapla_kirik" "koht:rapla_kirik:0,30,180d,0.2,8" "koht:rapla_kirik:saal" --view=734x343,390x664
@@ -35,7 +38,7 @@ Every browser run goes through `tools/l5/lukk.sh`. Look at your pictures; a plac
 - Real people are never named. No surnames, no private homes, no private people's names anywhere. Private companies get twisted names, chains are plain words without logos.
 - No slurs, nobody mocked for origin, race or religion. Nothing sexual shown; nudity is only a joke under a pixel mosaic. Cartoon violence only, children are never hit or given alcohol. Flashes slower than 3 Hz.
 - Memorials, graves, places of deportation and disaster: quiet, no jokes. In churches the humour stays gentle and about your own crew.
-- No military sites, prisons or guarded border installations beyond what the public map shows.
+- No military sites, prisons or guarded border installations beyond what the public map shows. No handmade outside or inside for anything that today belongs to the defence forces, the Defence League, the police or a prison, old manor or not: leave it generated.
 
 ## Code
 Style as in the repo: dense, no comments beyond the one line at the top that says what the place is. `List`/arrays as the others do. No build step, no npm, no new libraries.

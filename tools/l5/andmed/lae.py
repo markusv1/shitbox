@@ -9,7 +9,6 @@ M = 'https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&dl=1&an
 FAILID = {
     'etak.zip': M % ('ETAK', 'ETAK_EESTI_GPKG.zip', 609),
     'dtm25.tif': M % ('mp_korgusmudelid', 'DTM_25m_eesti.tif', 614),
-    'osm.pbf': 'https://download.geofabrik.de/europe/estonia-latest.osm.pbf',
 }
 EHR = 'etak_id ehr_gid kaos_kood_peamine nimetus esmane_kasutus max_korruste_arv korgus ehitisalune_pind suletud_netopind seisund taisaadress'.split()
 

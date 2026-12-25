@@ -22,10 +22,9 @@ State of 25.12.2026. Numbers marked "measured" come from the data or from a run 
 Buildings per county (all / dwellings and public): Harju 195 933 / 92 094 (with Tallinn), Tartu 93 367 / 35 784, Pärnu 78 029 / 27 904, Ida-Viru 66 953 / 26 404, Lääne-Viru 60 976 / 20 140, Võru 53 654 / 14 444, Saare 51 711 / 15 098, Viljandi 50 972 / 15 665, Rapla 45 014 / 15 157, Jõgeva 38 388 / 11 200, Põlva 38 327 / 9 800, Valga 34 025 / 10 194, Järva 31 377 / 10 318, Lääne 25 470 / 8 574, Hiiu 17 276 / 5 032.
 
 ## Where the data lives
-- Limits: GitHub asks for repos under 1 GB (10 GB at most) and files under 100 MB; GitHub Pages 1 GB and about 100 GB of traffic a month; Vercel Hobby 100 GB a month, 100 deploys a day.
-- 113 MB fits the game repo, but history keeps every version of binary files: each new conversion adds its whole size for good, and every friend's fork copies it.
-- **Proposal: a second public repo `shitbox-eesti` with only the data, served by GitHub Pages** (free, readable from the game's address and from forks). The owner creates it or says that it may be created. Until then only the pilot's data is in the game repo (under 1 MB).
-- Later addresses change in one place: `l5/allikas.js`.
+- **Decided by the owner:** the national data goes into a repo of its own, `retardi-o/shitbox-2` (public), served by its GitHub Pages (`https://retardi-o.github.io/shitbox-2/`, one constant in `l5/allikas.js`). Code stays here on `eesti`.
+- Commit there once, after the format is final and the road, water and accuracy checks pass; later only the blocks that really changed (the converter gives the same bytes for the same input). Before Pages is switched on, the lead of level 4 is told. Check that the files can be read from the game's address, and what the game says when that server does not answer (Tallinn stays playable).
+- Until then only the pilot's data is in the game repo; the whole country is converted into `l5/koik/`, which git ignores.
 
 ## How it works
 - A page of its own, `eesti.html`, made from `level4.html` by `node tools/l5/leht.js`. Same engine, same metres as Tallinn, so Tallinn is already on the map: its tiles, places and missions are used as they are (missions are offered only in Tallinn). No floating origin is needed.
@@ -88,7 +87,18 @@ At most 10 to 12 builders and 3 test browsers at once (`tools/l5/lukk.sh`). Each
 ## Cost
 Agents so far (measured): research 5 agents, about 1 million tokens; 3 builders, 0.75 million for 5 places, about 250 000 each. 46 builders with 3 to 6 places each is about 12 to 20 million tokens, wave 1 and the checks on top. This comes out of the same weekly limit as level 4's work, so waves can be stopped after any one of them.
 
-## Open for the owner
-1. May the data repo `shitbox-eesti` be created (or does the owner create it)?
-2. Alu manor is today a school of the Defence League, so it was left as a generated house. A handmade outside and invented old-manor rooms were built and set aside. Use them?
-3. How far to go: stop after rank 1, or rank 2 too.
+## Decisions (25.12., from the owner through the lead of level 4)
+- Swarm it: rank 1 everywhere first, then rank 2; Sonnet only; the weekly limit is no reason to hold back, go on after a reset.
+- Nothing handmade, outside or in, for what belongs today to the defence forces, the Defence League, police or prisons (Alu manor stays generated).
+- The land between the towns counts as much as the towns: roads in their true course, width and surface with signs, water where it is and as it is, forests, fields and bogs in their borders, real heights, power lines, masts, wind farms, life on the long drives, and an accuracy check against about 50 known points per region (deviation in metres written here).
+- Wall and roof material per house from the register, for true colours.
+
+## Where each part stands (25.12. 16:30 UTC)
+| Part | State |
+| --- | --- |
+| Pilot (Rapla, Alu, Hagudi) | done, checked |
+| Rural and small-town styles, rooms | done (farm, byres and silos, manors, culture houses, churches, resorts, Peipsi, lighthouses, windmills, water towers) |
+| Far from zero (people, cars, lamps, heights), trains and buses | done |
+| Whole-country conversion | runs (about 3 000 blocks, 116 MB, about 825 000 houses outside Tallinn); not committed |
+| Materials, roads, water, forest, signs and power lines, traffic, accuracy | not started |
+| Handmade places | sessions per area (`SESSIOON.md`): `eesti-tartu`, `eesti-ida`, `eesti-laas` (Pärnu, Lääne, Saare, Hiiu), `eesti-pohi` (Harju, Rapla, Järva, Lääne-Viru), `eesti-louna` (Võru, Põlva, Valga, Viljandi, Jõgeva) |
