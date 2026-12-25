@@ -177,7 +177,7 @@ What the core really does where the text above leaves room. Nothing above is tak
 - `E.nelik`: uv is kept exactly as given, one unit is one window cell. Without uv it is laid out in metres. `E.katus` uses the `h`, `pts` and `obb` of the `b` it is given, so a copy with another h works; more options: `y` (height of the eaves), `gcol`, `r`, `pts`, `obb`. `E.kast(..., { all: 1 })` also has a bottom. `E.uks(door, { w, h, col, layer, raam, off, aste })` stands out at most 9 cm; a door the file forgets is drawn plain. `E.kork(x, z)`: ground there above the floor. `E.hulk(pts, metres)`: outline made wider.
 - While `maja()` runs `b.y` is 0 (and `e.shared.y` counts from this floor too), so it does not matter whether a file adds it. The height above the sea is `b.meri`. `nihe` in E.sein: where the pattern starts, in repeats; `off` is always metres.
 - From far away every wall is one panel, the biggest part of it stretched over the whole edge.
-- Check a facade without a browser: `node tools/l4/majad.js --stiil=puit`.
+- Check a facade without a browser: `node tools/l4/ohus.js --style=puit` (hanging walls, parts away from the house, height, triangles, time).
 - Night: a cell (whole number of uv) is lit when a hash of floor(uv) says so, about a third in the evening, where the mask `oo` is white. A layer with `tuled: 'mask'` (and all called uus_...) is lit exactly as its mask is.
 - Far away the same `maja()` runs with `E.kaugel` true: only sein, seinad, katus and big boxes and pipes are drawn then. Full houses stand within about 115 m (85 on a phone).
 - Back faces are never drawn.
@@ -196,12 +196,18 @@ What the core really does where the text above leaves room. Nothing above is tak
 - `G.teeAar(x, z, 1)`: nearest road, `{ x, z, a, d, w, street }`, by the kerb.
 
 ## K
-- `a` of `K.uks` is the way out of the door, towards the one who uses it: that is where he stands before and after, in valis and in sees alike.
+- **The angle of `K.uks(x, z, a)`: `a` looks from the door towards the person who uses it, on the side where this door is built.** He stands at x + sin a, z + cos a, before he goes through and after he comes back through it. So for one doorway the two calls differ by PI:
+  - in `valis` the user is outside: `a` looks away from the house. A door in the front wall (the wall at z = 7 of a house from z -7 to 7, street at +z): `K.uks(0, 7, 0, { to: 'saal' })`.
+  - in `sees` the user is in the room: `a` looks into the room. The same doorway: `K.uks(0, 7, Math.PI, { to: null })`, so he comes in standing at z = 6.
+  - a door between two rooms at x = 4, with room `saal` on the smaller x: in saal `K.uks(4, 0, -Math.PI / 2, { to: 'baar' })`, in baar `K.uks(4, 0, Math.PI / 2, { to: 'saal' })`.
+  - The core tests the spot: when it is in a wall or has no floor it takes the other side, then the nearest place where one can walk, and notes the place, room and door in `game.vead`. The check fails then: turn the angle.
+  - Every room needs `K.pind` under everything one can walk on. Who is more than 1.5 m under the lowest floor, or a second without one, is put back.
 - `K.trepp(x, z, a)`: x, z is the foot, the stairs rise towards a, 1.2 x 2.4 m; one stands before the foot. `K.lift(x, z, a)`: the doors look towards a.
 - `K.valis({ m, aken, porand, lagi, h, samm, aw, ay, ah })` draws walls, floor and ceiling; without a call the core does it plain.
 - Props: the core calls `teeb(o, A, opts)`, opts is what was given to K.asi / K.kobar, also in `A.o`; `A.w, A.d, A.h`. In the definition: `kova: false` no collision, `iste: [[x, z, a, h]]` places to sit. `w, d, h` in opts win over the declared size; `{ w, d, h, kastid: [[x0, z0, x1, z1, h]] }` returned by teeb wins over both.
 - Boxes up to 0.5 m high are stepped onto, higher ones block. `K.pind(...)` may give -1e9 for no floor here. `K.ring(x, z, r, y0, y1)`. `y` in tegu, uks, asi, inimene is height in the frame; reach needs it within 2 m.
 - `K.tegu({ sc: 1 })`: offered only while the player is held by `P.sc`, wherever he is. If nothing is offered for 8 s a plain way out appears.
+- `K.iste(x, z, a, { h, y })`: `h` is the seat above its floor, `y` that floor in the frame. Older files give `h` with the floor in it and `y` too; the kit sees that.
 - `K.valgus(x, y, z, colour, power, range)`: power about 3 to 12. `K.kastR(x, z, a, half w, half d, y0, y1, material, solid)` a turned box. `K.sph`, `K.linna(x, z)`.
 - Plain `K.mat` colours are all melted into one mesh; `K.lahti` keeps a thing apart. Never change the colour of a shared material.
 - Rooms of a Koht may have `valgus: { taevas, maa, jou }` for their light.
