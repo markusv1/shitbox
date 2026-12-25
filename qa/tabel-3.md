@@ -154,3 +154,13 @@ N.3 continuing restarts the current sub-step.
 | Retest: map sheet, menu line, arrow wrap, corridor taps | fixed |
 | Retest: "Maksa (0 €)" | fixed by code reading only |
 | Retest: failed map file | partly: still an empty world after ~45 s |
+
+## Level 5 on 3659353d
+
+| part | result |
+|---|---|
+| Tallinn to Rapla by the arrow (sideways) | yes, arrived; no damage, fines or police |
+| Failed map file at start and continue | fixed, never an empty world |
+| Map cut 4 min while driving | car stops safely and recovers |
+| Luige line, free cameras, faster lorries, slower bladder, no police for window pees | fixed (some spots reached by placing the car) |
+| Live map address, 16.5 km from Rapla | no late or missing ground; slow connection start about 44 s |
