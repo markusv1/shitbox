@@ -66,3 +66,10 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 ## Katariina käik, on 230d2ab
 
 Measured at 54 spots within 50 m, 8 directions, both phone sizes, 864 views, at the hour the game starts with (16.4, the clock was not set): the heaviest draws 210 886 triangles with 93 calls (734x343, from 519, -1136 at 315 degrees), the most calls in one view are 100, the middle one 170 967 and 88. Nothing over the limits. The picture with 307 043 did not come back.
+
+## KUMU after the new ground (7d05d53), on 594beb5
+
+- Taxi ordered on the map with real taps: set down on Valge tänav at 42.7 m, on the ground. Opel: put at the stop by the test, got out there.
+- From the stop there is a way on foot to every door, found by search and walked with the game's own move(): stairwell 40 m, main door 261 m, café 287 m, lower stairwell door 304 m. Down the stairwell and over the yard to the main door 90 m.
+- Always on the yard floor at 26.6 m, never on the lowered ground (22.9 to 24.1 m) under it. All four doors: in and out, good.
+- Saving in the yard and going on: being tested.
