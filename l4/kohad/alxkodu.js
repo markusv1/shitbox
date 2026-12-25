@@ -187,6 +187,7 @@
     lamp(-4.3, -7.3, 0xc65a3a, .26); lamp(-4.3, -12.2, 0x555b66); lamp(1.4, -11.3, 0xf0d9b0, .3); lamp(1.4, -6.6, 0xe0c25a, .24); for (const [x, z] of [[-4.5, -3.3], [-.2, -3.3], [2.8, -3.3]]) V.c(x, LAGI - .3, z, .012, .3, .012, 0x222222), K.mesh(new T.SphereGeometry(.05, 8, 6), hele(0xffe6ae), x, LAGI - .33, z); K.mesh(new T.SphereGeometry(.09, 8, 6), hele(0xffe6ae), -2, TT - .15, .6);
     K.valgus(-4.3, LAGI - .8, -8.9, 0xffcf96, 9, 13); K.valgus(1.5, LAGI - .8, -8.7, 0xffdba0, 10, 13); K.valgus(-1.6, LAGI - .75, -2.4, 0xffd9a4, 9, 12);
 
+    for (const [x0, z0, x1, z1] of [[xw - .3, zn - .3, xw - .02, zb + .3], [xw - .3, zn - .3, xe + .3, zn - .02], [xe + .02, zn - .3, xe + .3, -1.9], [xb + .02, -2, xb + .3, zb + .3], [xa - .3, zb + .02, xb + .3, zb + .3], [xb, -2.1, xe + .3, -1.9]]) K.takista(x0, -.5, z0, x1, TT, z1); // solid all round: out only by the two doors, never through a window
     K.takista(xw, LAGI, zn, xe, LAGI + .3, -2.1); K.takista(xa, TT, -2.1, xb, TT + .3, zb); K.takista(xw, F - .3, zn, xe, F - .02, -2.1); K.takista(xa, F - .14, za, X1, F - .02, 0); // floors and ceilings, for the camera
 
     // ----- things
