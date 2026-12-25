@@ -345,5 +345,5 @@
     } }; return api;
   }
 
-  Koht({ id: 'alxkodu', nimi: 'Alxi juures, Graniidi tänav', x: -645, z: -1615, a: -.4126, r: 30, kaugus: 400, etak: [574790, 490954], jata: false, valis, sees: { maja: { valis: true, tee: maja } }, takso: [-655.9, -1617.6, 2.729], tapp: [] });
+  Koht({ id: 'alxkodu', nimi: 'Alxi juures, Graniidi 33', x: -645, z: -1615, a: -.4126, r: 30, kaugus: 400, etak: [574790, 490954], jata: false, valis, sees: { maja: { valis: true, tee: maja } }, takso: [-655.9, -1617.6, 2.729], tapp: [] });
 }
