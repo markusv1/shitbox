@@ -9,7 +9,7 @@
     id: 'haapsalu_villa_kuulus', nimi: 'Galerii ja kohvik', x: -68718.4, z: 53744.7, a: .175, r: 14, kaugus: 250, etak: [6125441], jata: true, takso: [-68716, 53751, .175], tapp: [],
     valis(K) {
       const B = (x0, y0, z0, x1, y1, z1, col, s = false) => K.box(x0, y0, z0, x1, y1, z1, K.mat(col), s);
-      silt(K, 'GALERII ja KOHVIK', 0, 3.3, .16, 0, 3.6, .5, { bg: '#2e4a46', fg: '#f3ecda' });
+      silt(K, 'GALERII ja KOHVIK', 0, 3.66, .16, 0, 3.6, .5, { bg: '#2e4a46', fg: '#f3ecda' });
       // a board with a painting and the menu beside the door
       B(1.5, 0, .25, 2.4, 1.15, .32, 0x5a3a26, true); silt(K, 'kohv 2 €\nkook 3 €\nkunst vaata', 1.95, .7, .33, 0, .8, .8, { bg: '#22302c', fg: '#f3ecda' });
       B(-1.9, .05, .2, -1.3, .45, .7, 0x9a5a3a, true); for (let i = 0; i < 5; i++) K.mesh(new T.SphereGeometry(.13, 6, 5), K.mat(i % 2 ? 0xc8486a : 0x4e7a3a), -1.85 + i * .12, .55 + (i % 2) * .08, .4 + (i % 3) * .08);
