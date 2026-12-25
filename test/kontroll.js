@@ -22,6 +22,7 @@ const WHO = ['habe', 'kerb', 'euro', 'vargas', 'boge'], bad = [];
   // Alx's own missions
   await run('level 2 tegelased', 'level2.html#test', async p => { for (const w of WHO) must(await p.evaluate(w => { game.setWho(w); game.start(); game.step(2); game.skip(); game.step(1); game.skip(); game.step(1); game.save(); game.cont(); game.step(1); return game.S.mode == 'play' && game.S.k == 6; }, w), 'tegelane ' + w); }, false);
   // Boge the doctor
+  // the meat at the grill
   await run('level 2 Geg ja Kalevipoeg', 'level2.html#test', async p => { must(await p.evaluate(() => {
     const G = game, c = G.car, until = (f, n) => { while (!f() && n-- > 0) G.step(.1); return f(); }; G.start(); G.S.k = 11; G.S.fix = 7; c.live = 1; c.p.set(G.W.cx(3240) - 1.8, 0, 3240); G.P.car = false; G.P.p.copy(G.loc(1.9, .3)); G.step(.1); G.op('rooli'); G.skip(); c.p.set(G.W.cx(G.geg.p.z) - 2, 0, G.geg.p.z + 9); G.step(.2); if (G.S.k != 14) return false;
     c.p.z -= 13; c.s = 0; G.step(.1); G.op('geg'); if (!until(() => G.S.k == 16, 200)) return false; c.p.set(G.W.cx(G.W.tz + G.PAST + 2) - 1.8, 0, G.W.tz + G.PAST + 2); G.step(.1); if (G.S.k != 17 || !until(() => G.kal.st == 'jookseb' && G.kal.t > 2.2, 300)) return false; G.op('kiirem'); G.step(.3); G.op('kiirem'); if (!until(() => G.S.k == 16 && G.S.kal, 800)) return false;
