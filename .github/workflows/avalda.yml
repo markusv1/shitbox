@@ -1,9 +1,9 @@
-# main -> the real game, at most twice an hour, so many small changes cost one Vercel deployment (.github/avalda.sh).
-# 06.01, 06.31 ... 00.31 in GMT+2; GitHub's clock may run late.
+# main -> the real game, at most four times an hour, so many small changes cost one Vercel deployment (.github/avalda.sh).
+# 06.01, 06.16 ... 00.46 in GMT+2; GitHub's clock may run late.
 name: avalda
 on:
   schedule:
-    - cron: '1,31 4-22 * * *'
+    - cron: '1,16,31,46 4-22 * * *'
   workflow_dispatch:
 concurrency: avalda
 permissions:
