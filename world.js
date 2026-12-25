@@ -207,10 +207,11 @@ const World = (() => {
     mix(1, sky.material.uniforms.a.value); mix(2, sky.material.uniforms.b.value); scene.fog.color.copy(sky.material.uniforms.b.value); mix(3, sun.color); sun.intensity = A[4] + (B[4] - A[4]) * k; hemi.intensity = A[5] + (B[5] - A[5]) * k; hemi.color.copy(sky.material.uniforms.a.value).lerp(c1.set(0xffffff), .65);
     const a = -.6 + t * 2.6; sun.position.set(focus.x + Math.cos(a) * 34, focus.y + 26, focus.z + 24 + Math.sin(a) * 14); sun.target.position.copy(focus); sky.position.set(focus.x, 0, focus.z);
   }
+  let wet = 0; function quench(k) { wet = k; }
   function tick(t, beat) {
     const p = water.geometry.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, Math.sin(t * 1.3 + p.getX(i) * .9) * .035 + Math.cos(t * 1.1 + p.getZ(i) * .7) * .035); p.needsUpdate = true;
-    flames.forEach((f, i) => { f.scale.y = 1 + Math.sin(t * 9 + i * 2) * .18; f.rotation.y = t * 2 + i; }); lamps.fire.intensity = 22 + Math.sin(t * 13) * 4; fire.material.color.setHSL(.06 + Math.sin(t * 8) * .015, 1, .55); flag.rotation.y = Math.sin(t * .8) * .25 - .4;
+    const q = 1 - wet * .7; flames.forEach((f, i) => { f.visible = wet < 1; f.scale.set(q, (1 + Math.sin(t * 9 + i * 2) * .18) * q, q); f.rotation.y = t * 2 + i; }); lamps.fire.intensity = wet < 1 ? (22 + Math.sin(t * 13) * 4) * q : 0; fire.material.color.setHSL(.06 + Math.sin(t * 8) * .015, 1, .55); flag.rotation.y = Math.sin(t * .8) * .25 - .4;
     lamps.disco.intensity = beat ? 16 : 0; if (beat) { lamps.disco.color.setHSL(t * .25 % 1, 1, .6); disco.rotation.y = t * 1.5; }
   }
-  return { bake, keep, scene, boxes, circles, surfaces, ground, lakeD, mat, M, mesh, cyl, box, LAKE, LADDER, PEN, roofY, speakers, fridge, grill, bonfire, bucket, tiles, sun, sky, HIIS, setTime, tick, rnd, water };
+  return { quench, bake, keep, scene, boxes, circles, surfaces, ground, lakeD, mat, M, mesh, cyl, box, LAKE, LADDER, PEN, roofY, speakers, fridge, grill, bonfire, bucket, tiles, sun, sky, HIIS, setTime, tick, rnd, water };
 })();
