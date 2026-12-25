@@ -74,7 +74,7 @@
   const toas = (K, Q, { x0, x1, z0, z1, y = 0, h = 3, sein = 0xf0ebdd, porand = 0xa87a4c, lagi = 0xf4f1e8, paneel, pband, aken = {}, pind = true }) => {
     if (pband) Q.riba([x0, y, z1], [x1, y, z1], [x1, y, z0], [x0, y, z0], pband, porand); else Q.nelik([x0, y, z1], [x1, y, z1], [x1, y, z0], [x0, y, z0], porand); if (lagi != null) Q.nelik([x0, y + h, z0], [x1, y + h, z0], [x1, y + h, z1], [x0, y + h, z1], lagi); if (pind) K.pind(x0 - .3, z0 - .3, x1 + .3, z1 + .3, y);
     for (const [k, p, q] of [['z0', [x1, z0], [x0, z0]], ['z1', [x0, z1], [x1, z1]], ['x0', [x0, z0], [x0, z1]], ['x1', [x1, z1], [x1, z0]]]) { const f = [q, p], w = aken[k] || []; Q.auk(q, p, y, y + h, w, sein); if (paneel) { const l = Math.hypot(p[0] - q[0], p[1] - q[1]); { const n = { z0: [0, .02], z1: [0, -.02], x0: [.02, 0], x1: [-.02, 0] }[k], a = f[0], b = f[1]; let s = 0; for (const [u, v, c] of [...w].filter(v => v[2] < y + .9).sort((i, j) => i[0] - j[0]).concat([[l, l, 0]])) { const at = (u, y) => [lerp(a[0], b[0], u / l) + n[0], y, lerp(a[1], b[1], u / l) + n[1]]; if (u - s > .05) Q.nelik(at(s, y), at(u, y), at(u, y + 1), at(s, y + 1), paneel); s = v; } } } }
-    K.takista(x0 - .5, y, z0 - .4, x1 + .5, y + h, z0); K.takista(x0 - .5, y, z1, x1 + .5, y + h, z1 + .4); K.takista(x0 - .4, y, z0, x0, y + h, z1); K.takista(x1, y, z0, x1 + .4, y + h, z1);
+    K.takista(x0 - 60, y - 9, z0 - 60, x1 + 60, y + h, z0); K.takista(x0 - 60, y - 9, z1, x1 + 60, y + h, z1 + 60); K.takista(x0 - 60, y - 9, z0, x0, y + h, z1); K.takista(x1, y - 9, z0, x1 + 60, y + h, z1); if (y > 1) K.takista(x0 - 60, -6, z0 - 60, x1 + 60, y - .02, z1 + 60);
   };
   function valis(K) {
     ootaMaa(K); elu(K); const Q = Pliiats(K), y = maa, TA = -.68; // the tracks run slanted through the frame
