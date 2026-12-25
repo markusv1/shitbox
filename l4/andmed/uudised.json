@@ -1,6 +1,6 @@
 {
  "nimi": "Alxi kodu, telefon ja Kerbi Lada",
- "sissejuhatus": "See on testversioon, mitte päris mäng. Kaarte on kaks: 1 km ringis ümber Alxi kodu ja Kerbi kant Mustamäel. Mängid Kakina.",
+ "sissejuhatus": "See on testversioon, mitte päris mäng. Kaarte on kaks: 1 km ringis ümber Alxi kodu ja Kerbi kant Mustamäel.",
  "uus": [
   [
    "Telefon",
@@ -52,7 +52,11 @@
   ],
   [
    "Kerb mängijana",
-   "Kerbil tõusevad kusi ja stress 3 korda aeglasemalt. Ropendamise asemel on nupp „tee suizo“ (arvutis N), see võtab stressi maha. Tegelast vahetad: Paus, Kes mängib."
+   "Kerbil tõusevad kusi ja stress 3 korda aeglasemalt. Ropendamise asemel on nupp „tee suizo“ (arvutis N), see võtab stressi maha. Vali siin lehel ülal Kerb."
+  ],
+  [
+   "Ülemine serv",
+   "Punktid, kell, raha ja nupud on väiksed ja poolläbipaistvad. „Välju autost“ on rohelise äärega."
   ]
  ],
  "tagasiside": "Mis on katki, imelik või igav, ütle sellele, kes sulle selle lingi andis."

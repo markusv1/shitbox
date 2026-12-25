@@ -8,6 +8,7 @@ Osa(G => {
   G.varu.suizo = { tee, poos, get teeb() { return !!s; } };
   return {
     id: 'suizo', seesKa: 1, ilmaKa: 1, start() { s = null; }, cont() { s = null; },
+    opts(o) { if (kerb() && !G.touch && !s && !P.drink && !P.sc && !G.lugu1 && G.S.stress > 8) o.push({ ...G.op('suizo', 'tee suizo', tee), jrk: 8 }); },
     tick(dt) {
       if (kes != G.who) { kes = G.who; for (const id of ['bKurat', 'bSwear']) { const b = $(id); if (!b) continue; n0[id] ??= b.textContent; b.textContent = kerb() ? 'tee suizo' : n0[id]; } const v = $('suizoB'); if (v) v.hidden = !kerb(); }
       if (!s) return; if (!kerb()) { s = null; return; } const v = s.t, u = s.t += dt, sg = G.ALL.kerb.m.sigar;
