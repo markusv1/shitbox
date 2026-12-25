@@ -69,8 +69,8 @@
       },
       opts(o) {
         if (G.S.mode != 'play' || vaikne() || W.ilm) return; const sc = P.sc?.iste ? { sc: 1 } : {};
-        if (V) { const l = [op('saimet_kes', 'Kes on Saimet', () => lange('kes on Saimet'))], i = (J().sain + J().n) % TEAN.length; for (let k = 0; k < (o.length > 1 ? 2 : 3); k++) { const t = TEAN[(i + k) % TEAN.length]; l.push(op('saimet_tean' + k, t[0], () => tead(t))); } o.unshift(...l.map(q => ({ ...q, ...sc }))); return; }
-        if (P.sc || P.car || P.drink || aeg < oma || o.length > 3 || G.varu.rahu) return; const s = sihtmark(); if (s) o.push(op('saimet', 'Küsi Saimetit', () => kysin(s)));
+        if (V) { const l = [op('saimet_kes', 'Kes on Saimet', () => lange('kes on Saimet'))], i = (J().sain + J().n) % TEAN.length; for (let k = 0; k < (o.length > 1 ? 2 : 3); k++) { const t = TEAN[(i + k) % TEAN.length]; l.push(op('saimet_tean' + k, t[0], () => tead(t))); } o.unshift(...l.map(q => ({ ...q, ...sc, taga: 1 }))); return; }
+        if (P.sc || P.car || P.drink || aeg < oma || o.length > 3 || G.varu.rahu) return; const s = sihtmark(); if (s) o.push({ ...op('saimet', 'Küsi Saimetit', () => kysin(s)), taga: 2 });
       }
     };
   });
