@@ -1,0 +1,6 @@
+// node kadunud.js REV [extra commits...] : text lines the review added (last act on them = added) that REV's file does not have
+const {execFileSync:x}=require('child_process');const g=(...a)=>x('git',a,{maxBuffer:1e9}).toString();const rev=process.argv[2],extra=process.argv.slice(3);
+const re=/'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"|`(?:\\.|[^`\\])*`/g,cnt=s=>{const m=new Map;for(const t of s.match(re)||[])m.set(t,(m.get(t)||0)+1);return m};
+const cs=g('log','--reverse','--no-merges','--format=%H','--grep=session_011Kj7ptFzNKSBrZ5YmuguPZ',rev,'origin/l4-q9').trim().split('\n').concat(extra);
+const want={};for(const c of cs)for(const f of g('diff-tree','--no-commit-id','--name-only','-r',c).trim().split('\n')){if(!f.endsWith('.js')||!/^l4\/|^level4/.test(f))continue;let a='',b='';try{a=g('show',c+'^:'+f)}catch{}try{b=g('show',c+':'+f)}catch{continue}const A=cnt(a),B=cnt(b),w=want[f]??=new Map;for(const t of B.keys())if(!A.has(t))w.set(t,c.slice(0,7));for(const t of A.keys())if(!B.has(t))w.delete(t)}
+let n=0;for(const f in want){let s='';try{s=g('show',rev+':'+f)}catch{console.log('GONE',f);continue}const H=cnt(s),m=[...want[f]].filter(([t])=>t.length>4&&!H.has(t));n+=m.length;if(m.length)console.log('## '+f+' '+m.length+'\n'+m.map(([t,c])=>c+' '+t).join('\n'))}console.log('wanted',Object.values(want).reduce((a,w)=>a+w.size,0),'missing',n);
