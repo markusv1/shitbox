@@ -9,7 +9,7 @@ Osa(G => {
   // ---------- where to
   let pakub = null, pakT = 0, siht = null, sihtK = '';
   function kuhu() { // the step of the running mission first, then what was chosen
-    if (W.ilm) return null; const s = G.S.kaart?.siht, l = G.looMark?.(), u = s && String(s.id).startsWith('ules:') ? W.ules[String(s.id).slice(5)] : null;
+    if (W.ilm || G.jatkub) return null; /* his own mission is still on its way: no other one is offered */ const s = G.S.kaart?.siht, l = G.looMark?.(), u = s && String(s.id).startsWith('ules:') ? W.ules[String(s.id).slice(5)] : null;
     if (l && Number.isFinite(l[0]) && Number.isFinite(l[2])) return { id: 'lugu', nimi: String(l[3] || 'siia'), x: l[0], y: l[1], z: l[2], liik: 'lugu', ...(Number.isFinite(l[4]?.kork) ? { kork: l[4].kork } : {}) }; if (s && !(u && G.lugu1)) return { id: s.id, nimi: s.nimi, x: s.x, z: s.z, liik: 'siht', u }; if (W.tuba || G.lugu1) return null;
     return pakub && { id: 'ules:' + pakub.id, nimi: '★ ' + pakub.nimi, x: pakub.x, z: pakub.z, liik: 'pakub', u: W.ules[pakub.id] };
   }
