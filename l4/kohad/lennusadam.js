@@ -103,7 +103,6 @@
 
   // ---------- the park, the terrace, the ground
   function laud(Q, K, x, y, z, n = 2, a0 = 0) { Q.kast(x, y + .72, z, 1.1, .05, .8, 0, 0xc48f56); Q.kast(x, y, z, .1, .72, .1, 0, TUM); K.takista(x - .5, y, z - .35, x + .5, y + .75, z + .35); for (let i = 0; i < n; i++) { const s = i ? -1 : 1, X = x + s * .95; Q.kast(X, y + .42, z, .44, .06, .44, 0, 0xb07a44); Q.kast(X + s * .2, y + .48, z, .05, .42, .44, 0, 0xb07a44); Q.kast(X, y, z, .06, .42, .06, 0, 0x8a8d90); } }
-  const TUMM = K => Object.assign(Object.create(K), { takista() { }, ring() { }, pind() { }, uks() { }, iste() { }, tegu() { } }); // the same drawing without doors and collisions
   function terrass(K, Q) {
     for (const [i, x] of [-14, -7.5, -1.2, 6.5, 13].entries()) { laud(Q, K, x, 4.3, -2.2); K.iste(x + .95, -2.2, -PI / 2, { h: 4.75 }); Q.kast(x + 2.6, 4.3, -5.9, .6, .55, .6, 0, 0x2b2c30); Q.poore(x + 2.6, -5.9, [[.5, 5.1], [.75, 5.7], [.35, 6.6], [0, 7]], 6, [0x4f7a3a, 0x5f8a44][i % 2]); }
     Q.kast(0, 4.3, -6.6, 1.5, 2.3, .1, 0, 0x2a2018);
@@ -192,7 +191,7 @@
     // edge over the hall: glass rail, open where the bridge begins
     for (const [a, b] of [[-24.5, 7.6], [12, 24.5]]) { K.takista(a, SY - .1, Z - .2, b, SY + 1.1, Z + .1); Q.klaas([a, SY, Z - .05], [b, SY, Z - .05], [b, SY + 1.05, Z - .05], [a, SY + 1.05, Z - .05]); Q.varras([a, SY + 1.07, Z - .05], [b, SY + 1.07, Z - .05], .04, 0x5a3f2e, 4); }
     // back wall of the cafe with the door to the terrace, kitchen box, bar, tables with little lamps
-    for (let i = 0; i < 7; i++) { const a = lerp(-X, X, i / 7), b = lerp(-X, X, (i + 1) / 7); Q.lapp([a, SY, -6.9], [b, SY, -6.9], [b, 6.9, -6.9], [a, 6.9, -6.9], 'klaas', i == 3 ? 0x6a7a8a : 0xffffff, 1, 'O'); } K.takista(-24.6, SY - .1, -6.95, 24.6, 14, -6); K.uks(0, -7.5, PI, { to: 'terrass', label: 'Mine terrassile', w: 1.2, y: SY });
+    for (let i = 0; i < 7; i++) { const a = lerp(-X, X, i / 7), b = lerp(-X, X, (i + 1) / 7); Q.lapp([a, SY, -6.9], [b, SY, -6.9], [b, 6.9, -6.9], [a, 6.9, -6.9], 'klaas', i == 3 ? 0x6a7a8a : 0xffffff, 1, 'O'); } K.takista(-24.6, SY - .1, -6.95, 24.6, 14, -6); K.uks(0, -7.5, PI, { to: null, label: 'Mine terrassile', w: 1.2, y: SY });
     kast(K, Q, 0, SY, -9.9, 9, 2.7, 1.8, 0, 0x2f3438); Q.silt(0, SY + 2.1, -10.83, 5, PI, 6, 0xffd890); Q.nelik('L', [-4.3, SY + 1.05, -10.82], [4.3, SY + 1.05, -10.82], [4.3, SY + 2, -10.82], [-4.3, SY + 2, -10.82], 0, 0xffc880); for (let i = 0; i < 26; i++) Q.kast(-4 + i * .32, SY + 1.1, -10.95, .1, .24 + i % 4 * .09, .1, 0, [0x3f7a4a, 0x8a3a2a, 0xe8c23a, 0x5a8ab8][i % 4]); kast(K, Q, 0, SY, -12.2, 7, 1.05, .6, 0, 0x6a4a2c); Q.kast(0, SY + 1.05, -12.2, 7.2, .06, .8, 0, 0xc48f56); Q.kast(-2.4, SY + 1.1, -12.2, .7, .5, .5, 0, 0x9aa0a4); Q.poore(2.2, -12.2, [[.26, SY + 1.1], [.3, SY + 1.4], [.26, SY + 1.45], [0, SY + 1.4]], 8, 0x6a7074);
     for (const [x, z] of [[-9, -15.2], [-13.5, -15.2], [-18, -15.2], [-22, -15.2], [-9, -11.6], [-13.5, -11.6], [-18, -11.6], [-22, -8.4], [-13.5, -8.4], [3.4, -15.3]]) { laud(Q, K, x, SY, z); Q.kast(x, SY + .77, z, .12, .14, .12, 0, 0x2b2c30); Q.kast(x, SY + .9, z, .26, .26, .26, 0, 0xffe2a0, 'L'); for (const s of [-1, 1]) K.iste(x + s * .95, z, -s * PI / 2, { h: SY + .45 }); }
   }
@@ -262,14 +261,6 @@
     if (!K.o.pilet && !K.o.hiilis) K.tick(() => { if (K.o.hiilis || K.o.pilet || !g.P?.p) return; const v = K.g.worldToLocal(g.P.p.clone()); if (v.z < -18.5) { K.o.hiilis = 1; g.add(50, 'hiilisid piletita merre'); utle(K, kass, 'MA NÄGIN'); } });
   } },
 
-  terrass: { valis: true, tee(K) { // the cafe's terrace over the park
-    const g = G(K), Q = Sulg(K), y = 4.3, X = 17.9; valiskest(TUMM(K), Q); umbrus(TUMM(K), Q); terrass(K, Q); const O = Q.valmis(); lipud(K); if (O.O) { O.O.visible = oo(K) > .35; K.tick(() => { O.O.visible = oo(K) > .35; }); } K.pind(-X, -6.7, X, 0, y); for (const [a, b, c, d] of [[-X, -.3, X, 0], [-X, -7.2, X, -6.6], [-X - .5, -7, -X + .05, 0], [X - .05, -7, X + .5, 0]]) K.takista(a, y - .1, b, c, y + 2.5, d); K.uks(0, -5.9, 0, { to: 'saal', label: 'Mine kohvikusse', w: 1.2, y }); K.uks(-16.6, -1.2, PI, { to: null, label: 'Lase torust alla', w: 1, y });
-    inim(K, { x: -11.4, z: -3.6, y, a: .4, pose: 'joob', nimi: 'luuletaja', jutt: ['meri on nagu õlu, ainult suurem ja soolane', 'ma kirjutasin poeemi kajakast, ta sõi selle ära', 'laena viis eurot, saad pühenduse'], look: { top: 0x3a3a44 } }); const val = suu(K, 5.6, 1.7, 2), kai = suu(K, 10, 8, 4), luu = suu(K, -11.4, y + 1.7, -3.6);
-    K.tegu({ id: 'karju', x: 3.4, z: -1.2, y, r: 1.6, label: 'Karju parki', fn: () => { mina(K, kord(K, 'te', ['MEES ÜLE PARDA', 'KES TAHAB SUPPI', 'MAA PAISTAB']), 1.8); g.hiljem(2, () => { utle(K, val, kord(K, 'tv', ['tule alla', 'viska siia', 'see on park, loll'])); g.add(20, 'teatasid pargile oma seisukoha'); }); } });
-    K.tegu({ id: 'kajakas', x: 10, z: -1.2, y, r: 1.6, label: 'Anna kajakale kartulit', fn: () => { utle(K, kai, pick(['KRÄÄ', 'VEEL', 'ANNA RAHAKOTT KA']), 1.8); g.hiljem(1.8, () => g.add(25, kord(K, 'kj', ['kajakas võttis kartuli ja käekella', 'kajakas helistas sõpradele', 'kajakas sülitas välja, kaste puudus']))); } });
-    K.tegu({ id: 'riim', x: -10.2, z: -3, y, r: 1.3, label: 'Kuula luuletust', fn: () => { utle(K, luu, kord(K, 'lu', ['oo Lembit, sa roostes konserv', 'meri kohab, põis on täis', 'kuplit on kolm, mina olen üks, purjus']), 3.2); g.hiljem(3.4, () => g.add(20, 'kannatasid kultuuri ära')); } });
-  } },
-
   // ---------- inside the submarine: a tube full of pipes, from the torpedoes at the north end to the diesels
   lembit: { tee(K) {
     const g = G(K), y = SY, X = LX, W = 1.75, Z0 = -89, Z1 = -41, VAL = [-86, -80, -74, -68, -62, -56, -50, -44].map((z, i) => [X, y + 1.9, z, i == 3 || i == 4 ? 0xff5a48 : i > 5 ? 0xffc070 : 0xffe2b0, 1.5, 7.5]), Q = Sulg(K, VAL, 0x3a3c40);
@@ -309,10 +300,17 @@
 
   Koht({ id: 'lennusadam', nimi: 'Lennusadam', x: KO.x, z: KO.z, a: KO.a, r: 75, kaugus: 700, etak: [454002], jata: false, sees: T_NAG, takso: [-119, -2557.8, PI / 2],
     valis(K) {
-      const g = G(K), Q = Sulg(K); valiskest(K, Q); terrass(TUMM(K), Q); umbrus(K, Q); const O = Q.valmis(); lipud(K); if (O.O) { O.O.visible = oo(K) > .35; K.tick(() => { O.O.visible = oo(K) > .35; }); }
+      const g = G(K), Q = Sulg(K); valiskest(K, Q); terrass(K, Q); umbrus(K, Q); const O = Q.valmis(); lipud(K); if (O.O) { O.O.visible = oo(K) > .35; K.tick(() => { O.O.visible = oo(K) > .35; }); }
       const val = inim(K, { x: 5.6, z: 2, a: .3, pose: 'seisab', nimi: 'turvamees', jutt: ['joogid välja või alla, valik on sinu', 'angaaris on kaja, ära röhitse', 'eile viis keegi ankru koju, bussiga', 'koputa betooni, kaheksa senti, mu kõht on paksem'], look: { top: 0x23262c } }); inim(K, { x: 12.4, z: 13, a: -1.6, pose: 'joob', nimi: 'pargipeer', jutt: ['ma ootan vesilennukit, sada aastat hilineb', 'sees on kakskümmend eurot, siin on tasuta tuul', 'see tamm teab kõiki minu saladusi'], look: { top: 0x6a5a3a } }); inim(K, { x: -14.2, z: 5, a: .6, pose: 'seisab', nimi: 'fototurist', jutt: ['is this submarine still swimming', 'I take picture of you, so natural', 'very nice garage'], look: { top: 0xe4e0d0 } });
       K.tegu({ id: 'betoon', x: 21.5, z: 1.1, r: 2.2, label: 'Koputa betooni', fn: () => { g.fx?.('hit'); g.add(20, kord(K, 'be', ['betoon koputas vastu', 'kaheksa senti, sada aastat, null remonti', 'tükk tuli lahti, pane tagasi ja vilista'])); if (K.o.be == 2) utle(K, val, 'MA NÄGIN SEDA'); } });
       K.tegu({ id: 'kaja', x: -34, z: -62, r: 3, label: 'Karju ukse alla', fn: () => { const k = pick(['OPEL', 'EMA', 'LAUDUR', 'LEMBIT']); mina(K, k, 1.4); [1.4, 2.4, 3.3].forEach((s, i) => g.hiljem(s, () => utle(K, suu(K, -25, 5.5, -62 - i * 14), k.slice(i), 1))); g.hiljem(4.4, () => g.add(25, 'angaar vastas viisakamalt kui sina')); } });
+      // the cafe's terrace over the park, one comes to it through the cafe
+      const y = 4.3, X = 17.9; K.pind(-X, -6.7, X, 0, y); K.takista(-X, y - .1, -.3, X, y + 1.05, 0); K.uks(0, -5.9, 0, { to: 'saal', label: 'Mine kohvikusse', w: 1.2, y });
+      inim(K, { x: -11.4, z: -3.6, y, a: .4, pose: 'joob', nimi: 'luuletaja', jutt: ['meri on nagu õlu, ainult suurem ja soolane', 'ma kirjutasin poeemi kajakast, ta sõi selle ära', 'laena viis eurot, saad pühenduse'], look: { top: 0x3a3a44 } }); const kai = suu(K, 10, 8, 4), luu = suu(K, -11.4, y + 1.7, -3.6);
+      K.tegu({ id: 'karju', x: 3.4, z: -1.2, y, r: 1.6, label: 'Karju parki', fn: () => { mina(K, kord(K, 'te', ['MEES ÜLE PARDA', 'KES TAHAB SUPPI', 'MAA PAISTAB']), 1.8); g.hiljem(2, () => { utle(K, val, kord(K, 'tv', ['tule alla', 'viska siia', 'see on park, loll'])); g.add(20, 'teatasid pargile oma seisukoha'); }); } });
+      K.tegu({ id: 'kajakas', x: 10, z: -1.2, y, r: 1.6, label: 'Anna kajakale kartulit', fn: () => { utle(K, kai, pick(['KRÄÄ', 'VEEL', 'ANNA RAHAKOTT KA']), 1.8); g.hiljem(1.8, () => g.add(25, kord(K, 'kj', ['kajakas võttis kartuli ja käekella', 'kajakas helistas sõpradele', 'kajakas sülitas välja, kaste puudus']))); } });
+      K.tegu({ id: 'riim', x: -10.2, z: -3, y, r: 1.3, label: 'Kuula luuletust', fn: () => { utle(K, luu, kord(K, 'lu', ['oo Lembit, sa roostes konserv', 'meri kohab, põis on täis', 'kuplit on kolm, mina olen üks, purjus']), 3.2); g.hiljem(3.4, () => g.add(20, 'kannatasid kultuuri ära')); } });
+      K.tegu({ id: 'toru', x: -16.6, z: -1.2, y, r: 1.3, label: 'Lase torust alla', fn: () => { const p = suu(K, -16.6, .1, 1.6).p; g.P.p.set(p.x, p.y, p.z); g.P.v?.set(0, 0, 0); g.fx?.('hit'); g.add(45, 'lasid vihmaveetorust alla, püksid jäid üles'); } });
     },
     kauge(K) { const Q = Sulg(K); valiskest(K, Q, 1); Q.valmis(); }
   });
