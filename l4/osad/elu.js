@@ -16,7 +16,7 @@
 
   Osa(G => {
     const { P, W, pick, rnd, clamp, say } = G, $ = i => document.getElementById(i), varu = G.varu, kott = {}, uus = k => { const v = kott[k] ||= []; if (!v.length) v.push(...T1[k].slice().sort(() => Math.random() - .5)); return v.pop(); }, lugu = () => !!(G.S.lugu || W.ilm), k05 = () => lugu() ? .5 : 1, naeb = g => g.f === P.f && g.m.g.visible && g.p.distanceTo(P.p) < 9;
-    let S0 = null, el = null, vk = {}, kaineT = 20, naerT = 25, haalT = 12, kukT = 0, pakT = 14, pakk = null, lang = {}, saadud = 0, viimS = 0, viimK = 0, viimD = 0, halbT = 0, miks = '', hudT = 0, kylmT = 0, soit = 0;
+    let S0 = null, el = null, vk = {}, kaineT = 20, naerT = 25, haalT = 12, kukT = 0, pakT = 14, pakk = null, lang = {}, saadud = 0, viimS = 0, viimK = 0, viimD = 0, halbT = 0, miks = '', hudT = 0, kylmT = 0, soit = 0, joodud = 0, loodud = 0, karjeT = -9, jututT = -9, vihje = {};
     const lisaS = n => { const s = G.S; s.stress = clamp(s.stress + n * (n > 0 ? k05() : 1), 0, n > 0 && lugu() ? Math.max(92, s.stress) : 100); };
     function ravi(n) { const s = G.S; s.health = clamp(s.health + n, 0, 100); }
     function viga(n, why) { // hurts; in a story only half
@@ -27,12 +27,16 @@
     }
     function soo(hp = 8, halb) { const s = G.S; if (halb) return viga(hp, 'sõid midagi, mis vaatas vastu'); const madal = s.health < 60; ravi(hp); lisaS(-5); if (madal && Math.random() < .4) G.hiljem(1.6, () => say(P, uus('ravi'), 2.2)); }
     // talk with a thick tongue, as in level 1
-    const slur = x => { const d = G.S.drunk * k05(); if (d < 35 || typeof x != 'string' || Math.random() < .3) return x; return x.replace(/s(?=[aeiouõäöü])/g, 'sh').replace(/r/, 'rrr') + (Math.random() < d / 160 ? pick([' jorrr', ' hik', '... eksole', ' krt']) : ''); };
+    const slur = x => { if (G.S.stress > 40 && G.t - jututT > 4) { jututT = G.t; lisaS(-.6); } /* somebody of us talks */ const d = G.S.drunk * k05(); if (d < 35 || typeof x != 'string' || Math.random() < .3) return x; return x.replace(/s(?=[aeiouõäöü])/g, 'sh').replace(/r/, 'rrr') + (Math.random() < d / 160 ? pick([' jorrr', ' hik', '... eksole', ' krt']) : ''); };
 
     function pildid() {
       if (!el) { const st = document.createElement('style'); st.textContent = CSS; document.head.append(st); const q = document.createElement('div'); q.id = 'elud'; q.className = 'hud'; q.innerHTML = [['elu', 'Elu'], ['stress', 'Stress'], ['kusi', 'Kusi'], ['joove', '0,0 ‰']].map(([k, n]) => `<div id="e_${k}"><span>${n}</span><i><b></b></i></div>`).join('') + '<small></small>'; $('says').before(q); /* what people say goes over the bars */ const e = k => q.querySelector('#e_' + k); el = { elu: e('elu'), stress: e('stress'), kusi: e('kusi'), joove: e('joove'), t: q.querySelector('small') }; vk = {}; }
-      const s = G.S, v = { elu: s.health, stress: s.stress, kusi: varu.nupud?.kusi ?? 0, joove: Math.min(100, s.drunk / .775) }; for (const k in v) { const w = Math.round(v[k]); if (vk[k] === w) continue; vk[k] = w; el[k].querySelector('b').style.width = w + '%'; el[k].classList.toggle('warn', k == 'elu' ? w < 30 : k != 'joove' && w > 80); } const pm = (Math.round(s.drunk * .4) / 10).toFixed(1).replace('.', ',') + ' ‰'; if (vk.pm != pm) { vk.pm = pm; el.joove.firstChild.textContent = pm; } const t = $('promT')?.textContent.split('‰')[1]?.trim() || ''; if (vk.t != t) el.t.textContent = vk.t = t;
+      const s = G.S, v = { elu: s.health, stress: s.stress, kusi: varu.nupud?.kusi ?? 0, joove: Math.min(100, s.drunk / .775) }; for (const k in v) { const w = Math.round(v[k]); if (vk[k] === w) continue; vk[k] = w; el[k].querySelector('b').style.width = w + '%'; el[k].classList.toggle('warn', k == 'elu' ? w < 35 : k != 'joove' && w >= 75); } const pm = (Math.round(s.drunk * .4) / 10).toFixed(1).replace('.', ',') + ' ‰'; if (vk.pm != pm) { vk.pm = pm; el.joove.firstChild.textContent = pm; } const t = $('promT')?.textContent.split('‰')[1]?.trim() || ''; if (vk.t != t) el.t.textContent = vk.t = t;
     }
+
+    // what helps, said once when a bar gets bad and not again for some minutes
+    let algas = 0; const VIHJE = { kusi: ['Kusi keeb üle. Vajuta "Kuse", suund on su enda asi', 'Põis helistab. "Kuse" nupp, enne kui püksid vastavad'], stress: ['Närv on püsti. Joo, ropenda või mine sauna', 'Pea keeb. Aitab õlu, "Kurat!" või istumine'], elu: ['Elu hakkab otsa saama. Söö midagi, saia kasvõi', 'Oled pooleldi surnud. Söök parandab, saun ka'] };
+    function vihjed(kusi, dt) { const s = G.S; for (const [k, on] of [['elu', s.health < 35], ['kusi', kusi >= 75], ['stress', s.stress >= 75]]) if (on && !((vihje[k] || 0) > G.t) && G.t > algas && !G.cine && !G.siire && s.mode == 'play') { vihje[k] = G.t + 240; algas = G.t + 6; const l = VIHJE[k]; vihje[k + 'n'] = (vihje[k + 'n'] || 0) + 1; G.toast(k == 'kusi' && !G.touch ? l[vihje.kusin % 2].replace('"Kuse"', 'P ehk "Kuse"') : l[vihje[k + 'n'] % 2], 'bad'); } }
 
     // ---------- what the friends put into his hand
     function pakkumine(dt) {
@@ -50,14 +54,15 @@
     }
 
     varu.elu = { viga, ravi, pinge: n => lisaS(n), lahe: n => lisaS(-n), soo, slur, heli(n) { if (n == 'gulp' && G.S.mode == 'play' && G.t - viimS > .8) { viimS = G.t; soo(7); } } };
-    const algab = () => { const s = S0 = G.S; for (const [k, v] of [['health', 100], ['stress', 20]]) if (!Number.isFinite(s[k])) s[k] = v; (s.elu ||= {}).surmi ||= 0; saadud = s.kaklus?.saadud || 0; lang = {}; pakk = null; viimK = s.kell; viimD = viimS = 0; pakT = 14; naerT = 20; halbT = soit = 0; };
+    const algab = () => { const s = S0 = G.S; for (const [k, v] of [['health', 100], ['stress', 20]]) if (!Number.isFinite(s[k])) s[k] = v; (s.elu ||= {}).surmi ||= 0; saadud = s.kaklus?.saadud || 0; joodud = s.joodud || 0; loodud = s.kaklus?.n || 0; vihje = {}; algas = 0; karjeT = jututT = -9; lang = {}; pakk = null; viimK = s.kell; viimD = viimS = 0; pakT = 14; naerT = 20; halbT = soit = 0; };
     return {
-      id: 'elu', seesKa: 1, ilmaKa: 1, fresh: () => ({ surmi: 0 }), start: algab, cont: algab, karje() { lisaS(-3); },
+      id: 'elu', seesKa: 1, ilmaKa: 1, fresh: () => ({ surmi: 0 }), start: algab, cont: algab, karje() { if (G.t - karjeT > 1) { karjeT = G.t; lisaS(-6); } },
       tick(dt) {
         dt = Math.min(dt, .1); const s = G.S; if (S0 !== s) algab(); const d = s.drunk, vees = !W.ilm && !P.f && !P.car && !P.sc && !!W.vees(P.p.x, P.p.y, P.p.z), taga = !!s.politsei?.taga, kusi = varu.nupud?.kusi ?? 0, r = P.f?.r, saun = !!r && SAUN.test(`${r.id} ${r.room || ''}`);
-        // stress: boredom, sobriety, the bladder and the police push, music, warmth and relief pull. Boredom alone never makes the head boil
-        let st = d < 12 ? .2 : .07; const kihab = kusi > 90 || taga; if (kusi > 90) st += .5; if (taga) st += .8; if (Sound.playing) st -= .22; if (varu.nupud?.kuseb) st -= 5; if (saun) { st -= 2.5; ravi(dt * .8); } if (P.sc?.iste) st -= .12; if (vees) st -= .5; if (st < 0 || kihab || s.stress < 85) lisaS(st * dt);
-        if (d < 5) { if ((kaineT -= dt) < 0) { kaineT = rnd(70, 130); if (!lugu() && !P.sc && !varu.seltskond?.vaikne) say(P, uus(s.stress > 70 ? 'igav' : 'kaine'), 3); } } else kaineT = 45;
+        // stress: being sober or bored pushes only up to the middle, by itself it sinks back there; above that it is the bladder, the police and blows
+        let st = 0; const piir = d < 3 ? 50 : 30; if (kusi > 90) st += .4; if (taga) st += .8; if (!st) st = s.stress < piir ? d < 3 ? .06 : .02 : s.stress > piir + 1 ? -.06 : 0; if (Sound.playing) st -= .22; if (varu.nupud?.kuseb) st -= 5; if (saun) { st -= 2.5; ravi(dt * .8); } if (P.sc?.iste) st -= .7; if (vees) st -= .5; lisaS(st * dt);
+        const jn = s.joodud || 0, ln = s.kaklus?.n || 0; if (jn > joodud) lisaS(-14 * (jn - joodud)); if (ln > loodud) lisaS(-6); joodud = jn; loodud = ln; vihjed(kusi, dt);
+        if (d < 5) { if ((kaineT -= dt) < 0) { kaineT = rnd(70, 130); if (!lugu() && !P.sc && !varu.seltskond?.vaikne) say(P, uus(s.stress > 45 && Math.random() < .5 ? 'igav' : 'kaine'), 3); } } else kaineT = 45;
         // health: slow healing, falls, blows, crashes, cold water
         if (s.health > 0) ravi(dt * .06); const sd = s.kaklus?.saadud || 0; if (sd > saadud) { viga(9, 'said molli'); lisaS(4); } saadud = sd;
         if (P.sc || P.car || G.siire || G.cine || vees || P.f !== lang.f || lang.p && lang.p.distanceTo(P.p) > 5) lang = { f: P.f, y: P.p.y, p: P.p.clone() }; else { if (!P.ground) lang.y = Math.max(lang.y, P.p.y); else { const h = lang.y - P.p.y; if (h > 3.4) kukub('alla', Math.min(70, (h - 2.6) * 7)); lang.y = P.p.y; } lang.p.copy(P.p); }
@@ -65,7 +70,7 @@
         if (vees || s.alasti && !lugu() && !P.f && !P.car) { viga(dt * (vees ? .9 : .25), 'külmusid ära'); if (vees && (kylmT -= dt) < 0) { kylmT = 9; say(P, uus('kylm'), 2.2); } } else kylmT = 0;
         if (d >= 90) viga(dt * 1.5, 'liiga palju viina'); { let dk = s.kell - viimK; if (dk < -12) dk += 24; if (dk > 1.4 && dk < 14 && !W.ilm) { ravi(45); lisaS(-35); if (Math.random() < .5) say(P, uus('maga'), 2.4); } viimK = s.kell; }
         if (halbT > 0 && (halbT -= dt) <= 0) { const h = $('hurt'); if (h) h.style.opacity = 0; }
-        if (s.health <= 0) ots('viga'); else if (s.stress >= 100) ots('stress');
+        if (s.health <= 0) ots('viga'); else if (s.stress >= 99) ots('stress');
         purjus(dt); pakkumine(dt); if ((hudT -= dt) < 0) { hudT = .2; pildid(); }
       },
       opts(o) { if (pakk && !P.car && !P.sc && !P.drink && !G.S.hand && pakk.g.p.distanceTo(P.p) < 4.5) o.push({ ...G.op('pakub', `Võta ${ALT[pakk.g.id]} ${NIM[pakk.k]}`, vota), taga: 1 }); }
