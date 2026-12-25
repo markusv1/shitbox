@@ -10,8 +10,8 @@ function maailm(root = ROOT) {
 }
 module.exports = { maailm }; if (require.main !== module) return;
 
-const A = lugemine(process.argv.slice(2)); if (A.help || A.h) { console.log('node tools/l4/ohus.js [house ids] [--piir=0.1 metres] [--style=puit] [--osa=Pirita] [--n=20 worst shown] [--kaugel] [--out=list.json] [--root=folder]\n--kaugel  the cheap houses seen from far away, not the near ones. No browser, no lock. Exit code 1 when a house hangs in the air.'); process.exit(0); }
-const root = path.resolve(A.root || ROOT), { W, S } = maailm(root), piir = +A.piir || .1, D = path.join(root, 'l4/andmed'), linn = JSON.parse(fs.readFileSync(path.join(D, 'linn.json'))), H = new Map(), t0 = Date.now(), ids = A._.length && new Set(A._.map(Number));
+const A = lugemine(process.argv.slice(2)); if (A.help || A.h) { console.log('node tools/l4/ohus.js [house ids] [--piir=0.15 metres] [--style=puit] [--osa=Pirita] [--n=20 worst shown] [--kaugel] [--out=list.json] [--root=folder]\n--kaugel  the cheap houses seen from far away, not the near ones. No browser, no lock. Exit code 1 when a house hangs in the air.'); process.exit(0); }
+const root = path.resolve(A.root || ROOT), { W, S } = maailm(root), piir = +A.piir || .15, D = path.join(root, 'l4/andmed'), linn = JSON.parse(fs.readFileSync(path.join(D, 'linn.json'))), H = new Map(), t0 = Date.now(), ids = A._.length && new Set(A._.map(Number));
 const h = (i, j) => { const k = i + '_' + j; if (!H.has(k)) { const f = path.join(D, 't', k + '.json'); H.set(k, fs.existsSync(f) ? { h: Float32Array.from(JSON.parse(fs.readFileSync(f)).h || [], v => v / 10) } : null); } return H.get(k); }, maa = (X, Z) => { const i = Math.floor(X / 256), j = Math.floor(Z / 256), t = h(i, j); return t?.h.length ? S.kork(t, X - i * 256, Z - j * 256) : null; };
 let n = 0, tris = 0, punkte = 0; const halb = [], tuhi = [], eemal = [];
 for (const [i, j] of linn.tiles) {
