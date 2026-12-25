@@ -29,7 +29,7 @@
   const abi = K => { const G = K.G || {}, A = { G, say: (o, t, s = 2.6) => G.say?.(o || G.P, t, s), fx: n => G.fx?.(n), add: (n, t) => G.add?.(n, t), hiljem: (s, f) => G.hiljem?.(s, f), vaba: () => !G.P?.sc,
       nali(id, n, txt, l, { kes, fx = 'pick', s = 2.8 } = {}) { const k = K.o['n_' + id] = (K.o['n_' + id] || 0) + 1; A.fx(fx); if (k == 1 && n) A.add(n, txt); A.say(kes?.(), l[(k - 1) % l.length], s); return k; },
       tegu: (id, x, z, label, fn, o = {}) => K.tegu({ id, x, z, r: 1.5, on: A.vaba, label, fn, ...o }),
-      osta(h, fn) { if (G.maksa?.(h)) { A.fx('cash'); fn(); } else { A.fx('swear'); A.say(0, ['rahakotis on ainult tšekid', 'kaart keeldus, kaart on targem kui mina', 'raha on otsas, uhkus läks enne'][Math.random() * 3 | 0]); } },
+      osta(h, fn) { if (G.maksa?.(h)) { A.fx('cash'); fn(); } else { A.fx('swear'); A.say(0, ['rahakotis on üks leht, kask', 'kaart deserteerus', 'palk langes esimesel päeval'][Math.random() * 3 | 0]); } },
       jook(n) { if (G.S) G.S.drunk = clamp((G.S.drunk || 0) + n, 0, 90); A.fx('gulp'); },
       poos(x, y, z, a, cam, pose, sek, siis) { const w = K.g.localToWorld(new T.Vector3(x, y, z)), P = G.P; if (!P || P.sc) return; const f = a + (A.suund ??= new T.Euler().setFromQuaternion(K.g.getWorldQuaternion(new T.Quaternion()), 'YXZ').y), k = { x: w.x, y: w.y, z: w.z, face: f, pose, cam: [f + cam[0], cam[1], cam[2]], out: P.p ? [P.p.x, P.p.y, P.p.z, f] : [w.x, w.y, w.z, f] }; P.sc = k; if (sek) A.hiljem(sek, () => { if (P.sc === k) { P.sc = null; if (P.p) P.p.set(k.out[0], k.out[1], k.out[2]); } siis?.(); }); return k; } }; return A; };
   const inimesed = (K, L, R) => L.map(([id, x, z, a, y = 0, pose]) => { const r = R[id]; return R[id].o = K.inimene({ x, y, z, a, pose: pose || r.pose || 'seisab', look: r.look, nimi: r.nimi, jutt: r.jutt }); });
@@ -78,7 +78,7 @@
     pruut: { nimi: 'Pruut Kärt', look: { age: 31, naine: 1, top: 0xf4f0ea, hair: 0xa86a3a }, jutt: ['fotograaf ütles et varemed on armastus', 'mu kleit sõi tellise ära', 'ema nutab, aga ta nutab ka poes'] },
     omar: { nimi: 'Peigmees Omar', look: { age: 34, top: 0x22262e, hair: 0x17161a, skin: 0x9a6a48 }, jutt: ['ma ütlesin jah juba, miks me ikka siin oleme', 'kas pulmapeole jõuab tramm', 'kui katus kukub, oleme koos'] },
     uudo: { nimi: 'Vanemveebel Uudo', look: { age: 58, top: 0x4a5a34, hair: 0x6a6a68 }, jutt: ['MIKS SA SEISAD NAGU SEISAD', 'SELG SIRGU, HING SISSE, SUU KINNI', 'ma karjun, sest ma hoolin', 'erus olen kaheksa aastat, voodid ei tea'] },
-    dima: { nimi: 'Kokk Dima', look: { age: 47, top: 0xf0f0ec, hair: 0x2a2018 }, jutt: ['täna on tatar. eile oli tatar. homme on üllatus, tatar', 'liha on konservis, konserv on 1986', 'kes nõudepesu ei tee, see saab juurde'] },
+    dima: { nimi: 'Kokk Dima', look: { age: 47, top: 0xf0f0ec, hair: 0x2a2018 }, jutt: ['täna on tatar. eile oli tatar. homme on üllatus, tatar', 'liha on konservis, konserv on 1986', 'üks leidis tatrast naela, ütles et lõpuks liha', 'kes nõudepesu ei tee, see saab juurde'] },
     aino: { nimi: 'Õpetaja Aino', look: { age: 55, naine: 1, top: 0x8a3a4a, hair: 0x8a7a6a }, jutt: ['jooksmine on lubatud ainult koridoris', 'meil on kaks kahte tüüpi, kiired ja andekad', 'su trennikott haiseb, see on kiitus'] },
     priit: { nimi: 'Priit, kaheksas klass', look: { age: 14, top: 0x2a6ab0, hair: 0xd0b070 }, jutt: ['ma jooksin eest ära ja sain medali', 'anna viis eurot, ma ütlen et sa oled treener', 'pall läks katusele aastal 2019'] }
   };
