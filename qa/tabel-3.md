@@ -1,3 +1,44 @@
 # QA part 3: levels 1–3 and the ways between them (main 724116e)
 
-Testing in progress.
+How: headless Chromium on `#test` pages, clock run with `step()`, walking and driving with keys or the touch stick, only offered buttons pressed (on computer with their keys, the mouse is locked there). The view was turned by setting the camera angle. No game state set, nothing teleported. Saves were handed between runs as the game wrote them.
+Screens: phone 390x664 touch, pc 1280x720, side 734x343 touch. Level 1 was handed to another session part way through, so its rows are as far as they got.
+
+## Level 1 (stopped early)
+
+| step | played to the end by hand | as whom, screen | drives, shops, rides | closed and continued | faults |
+|---|---|---|---|---|---|
+| All main missions, Opel into the lake, rescue, drive to level 2 | yes | Kak phone, Kerb pc | Opel driven into the lake and to level 2 | yes | rope buttons (L1.3) |
+| Same up to the Opel in the lake (rescue not finished) | no | Kak pc | | yes | |
+| Hiis, Kalevipoeg, Viru Vägev, own tasks, Poinss, Kerb | yes | Boge pc | stairs | yes | L1.1, L1.2 |
+| Pitsid (Rapla shot glasses) | yes | Boge pc | both drives, shop | yes | |
+| Alx's own two, Viru Vägev, Kak, Kerb | yes | Alx phone | | yes | |
+| Farja, Boge, Hiis, ending as Alx | no | Alx phone | | | |
+| Anything as Torja | no | | | | |
+| 24 side tasks (Lollused, Boge soovid, Grill) | yes | Kak phone only | car into the lake | mostly | L1.1, L1.2 |
+| "Kiire öö, 10 minutit" | no | | | | |
+
+## Level 2
+
+| step | played to the end by hand | as whom, screen | drives, shops, rides | closed and continued | faults |
+|---|---|---|---|---|---|
+| Menu, character, start | yes | all five; phone, pc, side | | | |
+| Drive to Statoil | yes | all five; all three | drive | yes | |
+| Shop: buy, carry 5 drinks to the car, Monster | yes | all five; all three | shop door in and out | yes | L2.2 |
+| Side task: 13 coins and the card | yes | Torja phone, Alx pc, Boge side | on foot | yes | |
+| Drive on, drink | yes | all five | drive | yes | |
+| Police: chase, ram, spin | yes | all five | ride | yes | |
+| Run from police, jail screen | yes | all five (jail: phone) | on foot | yes | L2.3 |
+| Repair the car | yes | all five | on foot | yes | L2.3 |
+| Back to the road, pick up Greg | yes | all five | drive | yes | |
+| Autumn, winter, Kalevipoeg | yes | all five | drive, ride | yes | L2.1, L2.4 |
+| Forest road, Võru sauna | yes | all five | drive 1 km | yes | |
+| Change to level 3 | yes | all five; also without `#test` on pc and phone | | yes | |
+
+## Faults
+L1.1 serious: "Jätka mängu" puts the player under the floor they stood on (bridge: under the deck, can wedge; upstairs: ground floor). game.js:1043 `support()` ignores `boxes`.
+L1.2 medium: buttons with the same id are shown only once: only 2 of the haircuts upstairs seem to exist.
+L1.3 minor: two identical "Pane nöör maha" buttons; dropping and taking the rope gives +100 without limit (game.js:1120).
+L2.1 medium: turning at "VÕRU SAUN" before Kalevipoeg appears skips his whole scene (level2.js:156 does not require `S.kal`).
+L2.2 low: sideways phone, "raadio" button and the task box overlap.
+L2.3 low: camera goes inside spruces on foot (level2.js:331).
+L2.4 low: missing the sauna turn replays Kalevipoeg's scene, +1500 each time (level2.js:157).
