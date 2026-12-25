@@ -10,6 +10,7 @@ Level 5 (`eesti.html`) is level 4 with the whole country around Tallinn: the sam
 ## Files
 - A handmade place: `l5/kohad/<id>.js`, one `Koht({...})`. The whole file inside `{ }`. Ids start with the town (`rapla_kirik`) so they never collide with Tallinn's.
 - Styles of houses: facades `l5/fassaad/<name>.js`, insides `l5/sees/<name>.js`, props `l5/asjad/<name>.js`, living parts `l5/osad/<name>.js`, all as in LIIDES.md. The styles level 4 does not have are listed in `l5/allikas.js` (`stiilid`); the converter already gives them to houses, and until somebody draws them they are plain boxes. Texture layers: at most 5 a file, their names begin with the file's name.
+- In a `Sisu` write kinds and styles out as lists (`k: ['kuur', 'eramu']`): `World.KIND` comes out empty in `nimekiri.json` and the room never loads.
 - Only your own new files. Never edit `linn.js`, `level4.js`, `l4/`, somebody else's file or a list made by a script. Something missing in the engine: work around it in your file and say so in your report.
 - **No git commands at all.** The lead commits.
 
