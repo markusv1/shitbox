@@ -23,7 +23,7 @@
       let kx = -16; while (kx > -40 && maa(kx, 2) + y0 > .2) kx -= .5;
       const luts = new THREE.Mesh(new THREE.SphereGeometry(.09, 8, 4), K.mat(0x55524c)); luts.scale.y = .4; luts.visible = false; K.g.add(luts); K.lahti(luts); let lend = -1, pikk = 0;
       K.tick(dt => { if (lend < 0) return; lend += dt; const k = lend / 2.2, d = pikk * (1 - (1 - k) * (1 - k)); luts.position.set(kx - d, -y0 + .05 + Math.abs(Math.sin(k * PI * pikk / 2)) * (1 - k) * .8, 2); if (k >= 1) { lend = -1; luts.visible = false; G.say(G.P, pikk > 7 ? `${pikk} hüpet. KÕVA` : pikk > 3 ? `${pikk} hüpet` : 'plumps. üks', 2.4); } });
-      K.tegu({ id: 'luts', x: kx + 1, z: 2, y: maa(kx + 1, 2), r: 1.8, label: 'Viska lutsu', on: () => lend < 0, fn: () => { G.fx('swing'); pikk = 1 + Math.floor(K.rnd() * 10); lend = 0; luts.visible = true; G.hiljem(.5, () => G.fx('splash')); } });
+      K.tegu({ id: 'luts', x: kx + 1, z: 2, y: maa(kx + 1, 2), r: 1.8, label: 'Viska lutsu kividelt', on: () => lend < 0, fn: () => { G.fx('swing'); pikk = 1 + Math.floor(K.rnd() * 10); lend = 0; luts.visible = true; G.hiljem(.5, () => G.fx('splash')); } });
       K.inimene({ x: -2, z: 8, a: -PI / 2, y: maa(-2, 8), nimi: 'kivimees Ülo', pose: 'seisab', jutt: ['vaata jalge ette, kivid räägivad', 'siit leiti maailma vanimaid vetikaid', 'loojang on tasuta, parkimine ka', 'igaüks viib ühe kivi. ära vii', 'lutsu viskamiseks võta lapik'], look: { top: 0x4a5a3a, hair: 0xd0d0d0, age: 70 } });
     }
   });
