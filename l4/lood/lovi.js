@@ -12,7 +12,7 @@ Lugu(G => {
   ];
 
   // ---------- step 1: from door to door. p: where one stands at the door, f: he stands there, a: he looks
-  const KODU = { habe: { p: [-498, 5.6], a: 1.77 }, boge: { p: [1113.6, -501.1], a: 1.52 }, euro: { p: [-45.4, -924.6], a: .384 }, vargas: { p: [-653.4, -1617.6], a: -1.98 }, kerb: { p: [-1060.2, -708.1], a: 2.13 } };
+  const KODU = { habe: { p: [-495.2, 22.1], a: 1.77 }, boge: { p: [1113.6, -501.1], a: 1.52 }, euro: { p: [-42.5, -926.1], a: .384 }, vargas: { p: [-653.4, -1617.6], a: -1.98 }, kerb: { p: [-1060.2, -708.1], a: 2.13 } };
   const EI = { // why he can not come, and what gets him out
     habe: ['TORJA', [['habe', 'ei saa. Onnofi server on maas'], ['habe', 'ma lükkasin ta ise pikali'], ['habe', 'teen kätekõverdusi kuni ta tõuseb. loe']], 'Loe kordusi', 'loe Torja kordusi, vajuta kui nina on maas'],
     kerb: ['KERB', [['kerb', 'KES SEAL ON. mind ei ole'], ['kerb', 'ma jätsin suitsu ja viina maha. kell kuus'], ['kerb', 'ukse võti läks ka maha']], 'Viska akent', 'viska kivikesed Kerbi aknasse'],
