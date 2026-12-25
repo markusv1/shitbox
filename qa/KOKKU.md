@@ -18,15 +18,18 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 - Q3-4 hurts: a two-line speech bubble covers its neighbour. Checked: two-line bubbles measure 44 px, level4.js stacks every bubble 28 px apart.
 - Q6-2 hurts: new blocks of flats stand as one-storey sheds, 43 houses at least 2 floors too low, 15 with one floor. Repeated on 8c822b9: Tõnismägi 11a (7513958) has one floor, the map data gives 3 m for Jalami 1 and Tammsaare tee 92 too. The cause in teisenda.py is the tester's reading.
 - Q8-2 small: four houses hang above the ground, 1.3 m at most (Pärnu mnt 62/1). Repeated with tools/l4/ohus.js on b1e2fa2, not looked at in a picture.
-- Q6-6 hurts, high up in the list because it is Raekoja plats: a big house by Saiakang has a bare wall towards the square, no windows, no door, a gap under the roof. l4/kohad/raekoja.js. Seen in the tester's picture from 3c13b1d.
+- Q6-6 hurts, high up in the list because it is Raekoja plats: a big house by Saiakang has a bare wall towards the square, no windows, no door, a gap under the roof. l4/kohad/raekoja.js. Repeated on 3c13b1d, and there are two such walls: the cream one from (300, -1112) looking east and a pink one from (340.7, -1088.7) looking north.
 - Q6-3 hurts: the Estonia ferry memorial (Katkenud liin, 600, -1638) is an ordinary bronze man on a pedestal. Checked in the code: osad/tanav.js line 159 gives every statue it does not know one of three figures. The friends are already quiet there (seltskond.js). Paks Margareeta and Kolm Õde are right.
 - Q3-8 small: the taxi list has about 185 places and no search. Checked in the code: kaart.js has no search field. The map itself can be tapped.
 - Q4-8 small: the arrow label goes under Paus. Seen in the tester's picture q4-prisma-9-k12; not repeated.
 - Q4-9 small: under the scarf the stick and Hüppa show but do nothing. Seen in the tester's picture q4-side-3-k3; not repeated.
+- Q6-7 small: some streets end at a house that stands over them on the map. Repeated on 3c13b1d for Tatari tn (215, 340); Pagari is not clear in my picture. Whether they are open in reality is not checked.
+- Q8-3 small: bright green summer trees among bare winter trees. Repeated on 3c13b1d at Kalma saun, the tester names Pirita, Patkuli, the library and Glehn castle.
+- Q6-8 small: the camera can stand in that tree at the taxi stop of Kalma saun. Not repeated: from my angle the tree is only in the line of sight.
 
 ## Reported, not checked yet
 
-- Q4-11 (results board at Shitbox hard to read), Q4-12 (police lamps on long street names), Q6-7 (streets that end at a house), Q6-8 (camera in a tree at Kalma saun), Q6-9 (three taxi stops inside a parked car), Q8-3
+- Q4-11 (results board at Shitbox hard to read), Q4-12 (police lamps on long street names), Q6-9 (three taxi stops inside a parked car)
 
 ## Already fixed on l4
 
