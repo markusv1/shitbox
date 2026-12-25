@@ -63,7 +63,7 @@
       K.tegu({ id: 'rong', x: X4 - 24, z: 18.9, y: .5, r: 2.6, on: () => kodus() && !!G().S.rongipilet, label: 'Istu rongi', fn() { G().S.rongipilet = 0; istu('sees'); } }); K.tegu({ id: 'janes', x: X4 - 24, z: 18.9, y: .5, r: 2.6, on: () => kodus() && !G().S.rongipilet, label: 'Osta pilet rongist 3 €', fn() { const q = G(); if (!q.maksa(3)) return q.toast('rahata saad ainult katusele', 'bad'); istu('sees'); } });
       K.tegu({ id: 'katus', x: X4 - 9, z: 18.9, y: .5, r: 2.4, on: kodus, label: 'Roni rongi katusele', fn: () => istu('katus') });
       K.tick((dt, t) => {
-        const q = G(); if (!q?.P) return; const [px, pz] = lokk(q.P.p), ees = !sj && Math.abs(pz - Z4) < 2.1 && px < X4 + 3 && px > X4 - LR - KAUGEL - 4;
+        const q = G(); if (!q?.P) return; const [px, pz] = lokk(q.P.p), ees = !sj && Math.abs(pz - Z4) < 1.8 && px < X4 + 2.6 && px > X4 - LR - KAUGEL - 4;
         if (s.t < 0) { s.viivis -= dt; if (s.viivis < 0 && !ees) { s.t = 0; if (Math.hypot(px, pz) < 90) q.fx?.('horn'); } return; }
         if (kb) { const ara = s.kus > .4; kb.y0 = ara ? 90 : -.5; kb.y1 = ara ? 91 : 4.2; }
         if (ees) { if ((s.tuut -= dt) < 0) { s.tuut = 3.2; q.fx?.('horn'); q.say({ p: new T.Vector3(...linna(X4 - s.kus > px ? X4 - s.kus - LR : X4 - s.kus, 2.6, Z4)) }, ['KAO RÖÖBASTELT', 'MUL ON GRAAFIK', 'TUUT KURAT'][n++ % 3], 2.2); } return; }
@@ -83,7 +83,7 @@
       const valter = K.inimene({ x: VX + 2.4, z: VZ + 3.6, y: maa(VX + 2.4, VZ + 3.6), a: .4, pose: 'seisab', ...RAHVAS.valter }); K.tegu({ id: 'katel', x: VX + 9.4, z: VZ + 1.6, y: vy, r: 1.5, label: 'Pane pea ahju', fn() { const q = G(); q.fx?.('clank'); q.say(q.P, K.pick(['siin on kellegi võileib', 'külm nagu Alxi kodus', 'HALLOO, AURU ON V', 'nõgi läks suhu']), 2.6); } });
       // rails, coins, people
       K.tegu({ id: 'roobas', x: 55, z: 25.8, y: .3, r: 1.8, label: 'Kuula rööbast', fn() { const q = G(); q.say(q.P, K.pick(['keegi tuleb, või on see mu süda', 'Narva on vait', 'rööbas on külm, kõrv jäi kinni', 'kuulen Rapla poole kiruvat']), 2.8); } });
-      K.tegu({ id: 'munt', x: 64.8, z: 15, y: .4, r: 1.7, on: () => (K.o.munt || 0) != 1, label: () => K.o.munt == 2 ? 'Võta lapik münt' : 'Pane münt rööpale', fn() { const q = G(), o = K.o; if (o.munt == 2) { o.munt = 0; o.lapik = (o.lapik || 0) + 1; q.fx?.('pick'); return q.add(o.lapik == 1 ? 90 : 10, 'münt on nüüd lapik nagu sina'); } if (!q.maksa(.1)) return q.toast('münti ka pole', 'bad'); o.munt = 1; s.viivis = Math.min(s.viivis, 6); q.fx?.('clank'); q.say(q.P, 'nüüd ootame rongi', 2.4); } });
+      K.tegu({ id: 'munt', x: 64.6, z: 13.3, y: .4, r: 1.7, on: () => (K.o.munt || 0) != 1, label: () => K.o.munt == 2 ? 'Võta lapik münt' : 'Pane münt rööpale', fn() { const q = G(), o = K.o; if (o.munt == 2) { o.munt = 0; o.lapik = (o.lapik || 0) + 1; q.fx?.('pick'); return q.add(o.lapik == 1 ? 90 : 10, 'münt on nüüd lapik nagu sina'); } if (!q.maksa(.1)) return q.toast('münti ka pole', 'bad'); o.munt = 1; s.viivis = Math.min(s.viivis, 6); q.fx?.('clank'); q.say(q.P, 'nüüd ootame rongi', 2.4); } });
       for (const [k, x, z, y, a, pose] of [['ene', 44, 9.6, .42, .4, 'seisab'], ['rasmus', 24, 21.6, .5, 0, 'joob'], ['vedur', 40.6, 19.4, .5, 2.8, 'seisab'], ['samuel', 30, 2.2, .42, -.5, 'seisab']]) K.inimene({ x, z, y, a, pose, ...RAHVAS[k] }); K.asi('kohver', 24.8, 21.2, .6, { y: .5 });
       for (const x of [57, -14, -50]) { const z = x > 0 ? -36 : 27.2; lapp(g, A.hoiatus, x, 2, z - .22, 1.5, .47, PI); lapp(g, A.hoiatus, x, 2, z + .22, 1.5, .47); }
       // fence to Reisijate street
