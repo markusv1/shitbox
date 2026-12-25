@@ -19,7 +19,7 @@ Lugu(G => {
   }
   const pilt = (g, t, f) => { const m = g.m; G.pose(m, t + g.ph, 0); f?.(m); G.beard(m, t); m.g.scale.setScalar(1); m.g.visible = true; m.g.position.copy(g.p); m.g.rotation.set(0, g.face, 0); };
   // every step begins here, also after the page was closed
-  function lava(k) { aeg = .3; const Vr = G.varu; Vr.rahu = Vr.vait = Vr.vaikus = Vr.kellSeis = true; if (G.kell > 3.5 && G.kell < 21.7) { G.kell = 22.4; W.paev(22.4); G.hiljem(.5, () => G.toast('kell sai pool üksteist, keegi ei vaidle')); } if (!mang()) { Vr.ylemiste?.keha('vargas'); L.riie(o().riie || 0); } rivi(k); uinu(); sammas(); }
+  function lava(k) { aeg = .3; const Vr = G.varu; Vr.rahu = Vr.vait = Vr.vaikus = Vr.kellSeis = true; if (G.kell > 3.5 && G.kell < 21.7) { G.kell = 22.4; W.paev(22.4); G.hiljem(.5, () => G.toast('kell sai pool üksteist, keegi ei vaidle')); } if (!mang()) { Vr.ylemiste?.keha('vargas'); L.riie(o().riie || 0); } rivi(k); uinu(); sammas(); if (!document.getElementById('ylS')) { const e = document.createElement('style'); e.id = 'ylS'; e.textContent = '#bHit{visibility:hidden}'; document.head.append(e); } /* nobody hits a policeman here */ }
 
   // ---------- the bet
   const kihl = { id: 'kihlvedu', todo: () => ({ pudel: 'võta auto juurest viimane Laudur', joo: 'joo aia ääres viimane lonks', panus: 'pane midagi mängu' })[o().k] || 'tule aia äärde', mark: () => { const [x, z] = R(...o().k == 'pudel' ? AUTO : [KIVIS, aed(KIVIS) - 1]); return [x, maa(x, z) + 2.4, z, o().k == 'pudel' ? 'LAUDUR' : 'AED']; },
@@ -93,7 +93,7 @@ Lugu(G => {
   // ---------- the shouting match
   let voor = null, ph = 0; const RING = 8, hing = () => .5 + sin(ph) * .5;
   function kaldal(k = 14) { // all of them on the shore, he in the middle
-    L.mees('A'); L.mees('B'); L.mees('M'); L.mees('R'); const c = L.koerM(); L.autoM(); L.varavM(); c.rong.visible = false; c.oma = 1; const pane = (id, s, v, a) => { const q = L.mehed[id], p = koht(s, v); q.oma = 1; q.p.copy(p); q.v = 0; q.sy = 0; q.face = a ?? L.nurk(k - s, -5 - v); q.m.g.visible = true; }; pane('A', k + 1.7, -5.7); pane('B', k + 1.6, -4.2); pane('M', k + 3.1, -6.1); pane('R', k + 3.2, -4.5); c.p.copy(koht(k + .9, -3.2)); c.face = L.nurk(-.9, -1.8); c.v = 0; c.vv = -9; L.pime(); }
+    L.mees('A'); L.mees('B'); L.mees('M'); L.mees('R'); const c = L.koerM(); L.autoM(); L.varavM(); c.rong.visible = false; c.oma = 1; const pane = (id, s, v, a) => { const q = L.mehed[id], p = koht(s, v); q.oma = 1; q.p.copy(p); q.v = 0; q.sy = 0; q.poos = 'kuulab'; q.face = a ?? L.nurk(k - s, -5 - v); q.m.g.visible = true; }; pane('A', k + 1.7, -5.7); pane('B', k + 1.6, -4.2); pane('M', k + 3.1, -6.1); pane('R', k + 3.2, -4.5); c.p.copy(koht(k + .9, -3.2)); c.face = L.nurk(-.9, -1.8); c.v = 0; c.vv = -9; L.pime(); }
   const seisab = (mm, t) => { const v = voor?.valjus || 0; mm.torso.rotation.x = v ? .22 : .06; mm.head.rotation.x = v ? -.3 : .1; mm.body.rotation.z = sin(t * 1.7) * .05; if (v) { mm.armR.rotation.set(-1.7 + sin(t * 13) * .25, 0, -.1); mm.armL.rotation.set(-.6, 0, .5); } else for (const [q, s] of [[mm.armL, 1], [mm.armR, -1]]) { q.rotation.set(-.7, 0, -s * .55); q.userData.k.rotation.x = -1.6 + sin(t * 21) * .05; } };
   const karjub = { id: 'karjumine', todo: () => o().r >= RING ? 'oota' : `karju nende peale, kui hinge on täis (${min(RING, (o().r || 0) + 1)}/${RING})`,
     start() { const s = o(); s.r = 0; s.au = 0; s.k = 'karju'; s.riie = 2; this.cont(); }, cont() { lava('auto'); kaldal(); const p = koht(14, -5); hoia(p.x, p.y, p.z, L.PIKI, seisab, kaamera(() => R(14.7, -.3), () => R(15.2, -5), .7)); P.p.copy(p); voor = null; aeg = 2.4; ph = 0; if (!o().r) say(L.mehed.A, uus('ALGAB'), 2.6); },
@@ -124,7 +124,7 @@ Lugu(G => {
   return {
     id: 'ylemiste', get nimi() { return mang() ? 'Peidus' : 'Ülemiste'; }, get sammud() { return mang() ? LYHI : PIKK; },
     lopp() { // everything back: props, clothes, the man he was, and nobody is left in the lake
-      const [s, v] = L.SV(P.p.x, P.p.z); P.sc = null; if (Math.hypot(s, v) < 400 && (v > -1.5 && !(abs(s) < 1.3 && v < 8.5 && P.p.y > 37.6) || W.hits(P.p.x, P.p.y + .1, P.p.z, .3, 1.5))) lahti(-38, -17.5, L.JARVE); sam?.removeFromParent(); sam = lamp = null; L.koristus(); P.peidus = 0; const q = vana(); if (q) { q.siht = 0; q.puhkab = 8; } const Vr = G.varu; for (const k of ['rahu', 'vait', 'vaikus', 'kellSeis']) Vr[k] = false; if (G.S.hand == 'laua') G.setHand(null); Vr.ylemiste?.tagasi();
+      const [s, v] = L.SV(P.p.x, P.p.z); P.sc = null; if (Math.hypot(s, v) < 400 && (v > -1.5 && !(abs(s) < 1.3 && v < 8.5 && P.p.y > 37.6) || W.hits(P.p.x, P.p.y + .1, P.p.z, .3, 1.5))) lahti(-38, -17.5, L.JARVE); sam?.removeFromParent(); sam = lamp = null; L.koristus(); document.getElementById('ylS')?.remove(); P.peidus = 0; const q = vana(); if (q) { q.siht = 0; q.puhkab = 8; } const Vr = G.varu; for (const k of ['rahu', 'vait', 'vaikus', 'kellSeis']) Vr[k] = false; if (G.S.hand == 'laua') G.setHand(null); Vr.ylemiste?.tagasi();
     }
   };
 });
