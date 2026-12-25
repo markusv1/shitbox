@@ -185,7 +185,7 @@
     // ---- the swing of the player
     function lyyes(L, face, fn) { const sc = P.sc = { kk: 1, x: P.p.x, y: P.p.y, z: P.p.z, face, eye: 1.5, out: [P.p.x, P.p.y, P.p.z, face], pose: (m, t) => { const q = loomas; if (!q) return; const dy = q.L.p(q.j, q.t / q.L.T) || 0; kehasta(m, q.j, dy); if (q.pilk) { m.body.rotation.x = q.pilk; } } }; loomas = { sc, L, t: 0, fn, j: J() }; }
     function loo(kes, o = {}) {
-      kes = leia(kes); if (!kes?.p || elus.has(kes) || P.car || P.drink || G.siire || G.cine || loomas || maas || !liigiks(kes)) return false; if (P.sc?.iste) G.pysti(); const w = G.who, L = LOOK[w] || LOOK.boge, face = atan2(kes.p.x - P.p.x, kes.p.z - P.p.z); if (liigiks(kes) == 'rahvas' && kes.st != 'maas') { kes.pea = 2; if (kes.juht) kes.juht.pea = 2; }
+      kes = leia(kes); if (!kes?.p || elus.has(kes) || P.car || P.drink || G.siire || G.cine || loomas || maas || !liigiks(kes)) return false; if (P.sc?.iste) G.pysti(); const w = G.who, K = G.varu.ivitt?.joud() || 1, L0 = LOOK[w] || LOOK.boge, L = K > 1 ? { ...L0, v: L0.v * K, vy: L0.vy * 1.25 } : L0, face = atan2(kes.p.x - P.p.x, kes.p.z - P.p.z); if (liigiks(kes) == 'rahvas' && kes.st != 'maas') { kes.pea = 2; if (kes.juht) kes.juht.pea = 2; }
       const lyik = () => tabab(kes, o, L); if (P.sc || o.kohe) { lyik(); return true; } if (juh() < .5) G.say(P, uus(HYYE[w] || HYYE.boge), 1.6); fx('swing'); lyyes(L, face, lyik); return true;
     }
     function tabab(kes, o, L) {
