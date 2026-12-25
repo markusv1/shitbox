@@ -28,13 +28,16 @@ OSM_KOHT = {'place_of_worship': 'kirik', 'school': 'kool', 'university': 'kool',
     'courthouse': 'avalik', 'embassy': 'avalik', 'post_office': 'avalik', 'bus_station': 'jaam', 'ferry_terminal': 'jaam', 'fuel': 'tankla', 'restaurant': 'toit', 'cafe': 'toit', 'bar': 'toit', 'pub': 'toit', 'fast_food': 'toit', 'nightclub': 'toit', 'bank': 'kontor'}
 # houses the register gets wrong, checked by hand: id -> kind
 KASITSI = {583090: 'sport'}
+NIMI = {571262: 'Kolm Lõvi', 583090: 'HC Gym', 574790: 0}
 
 ELU = {'korter', 'eramu', 'ridaelamu'}
 PUIDUALA = {'Kalamaja', 'Pelgulinn', 'Kopli', 'Karjamaa', 'Sitsi', 'Kassisaba', 'Kelmiküla', 'Uus Maailm', 'Kitseküla', 'Luite', 'Tatari', 'Veerenni', 'Juhkentali', 'Keldrimäe', 'Kadriorg', 'Raua', 'Torupilli', 'Kompassi', 'Sibulaküla', 'Tõnismäe', 'Lilleküla', 'Tondi', 'Sikupilli', 'Kurepõllu', 'Uuslinn', 'Paljassaare', 'Merimetsa', 'Pelguranna', 'Mõigu', 'Sadama', 'Nõmme', 'Hiiu', 'Kivimäe', 'Pääsküla', 'Rahumäe', 'Järve', 'Männiku', 'Liiva'}
 VANAD_KESKLINNAD = {'Vanalinn', 'Südalinn', 'Tõnismäe', 'Kompassi', 'Raua', 'Kadriorg', 'Tatari', 'Sibulaküla', 'Maakri', 'Sadama', 'Keldrimäe', 'Torupilli', 'Uus Maailm', 'Kassisaba', 'Kelmiküla', 'Kalamaja'}
+# the register writes 1946 for 'old, nobody knows': in these quarters such small houses are pre-war
+TEADMATA = PUIDUALA - {'Pelguranna', 'Sitsi', 'Karjamaa', 'Kopli', 'Merimetsa', 'Lilleküla', 'Männiku', 'Tondi'}
 AEDLINN = {'Nõmme', 'Hiiu', 'Kivimäe', 'Pääsküla', 'Rahumäe', 'Järve', 'Männiku', 'Liiva', 'Lilleküla', 'Merivälja', 'Pelguranna'}
 
-def kind(kood, nim, tyyp, A, f, H, osm, koht):
+def kind(kood, nim, tyyp, A, f, H, osm, koht, asum):
     import re
     if tyyp == 'Ehitatav hoone': return 'ehitus'
     k = next((KOOD[kood[:n]] for n in range(5, 2, -1) if kood and kood[:n] in KOOD), None)
@@ -50,10 +53,13 @@ def kind(kood, nim, tyyp, A, f, H, osm, koht):
         if tyyp.startswith('Kõrval'): return 'kuur' if A < 75 else 'garaaz' if A < 130 else 'ladu' if A < 900 else 'toostus'
         k = 'eramu' if A < 260 and f <= 2 else 'korter' if f >= 3 else 'muu' if A < 700 else 'kontor'
     if k == 'eramu' and (f >= 4 or A > 700): k = 'korter'
+    if k in ('kuur', 'garaaz') and asum == 'Vanalinn' and H > 7: k = 'muu'
+    if k in ('toostus', 'ladu') and asum == 'Vanalinn' and H > 7: k = 'kontor'
     return k
 
 # y: year of first use, or the guess from the neighbours when the register has none
 def stiil(k, y, f, A, asum, H, nim, kivi, tyyp, L):
+    if y == 1946 and asum in TEADMATA and f <= 3 and A < 500: y = 1925 if A > 130 and f == 2 and not kivi else 1910
     vana = y < 1945
     if tyyp == 'Vare': return 'paekivi'
     if k in ('ehitus', 'tehno', 'tankla', 'parkla', 'garaaz', 'kuur', 'ladu', 'ridaelamu', 'kirik'):
@@ -63,7 +69,7 @@ def stiil(k, y, f, A, asum, H, nim, kivi, tyyp, L):
         if k == 'tehno' and vana and A > 150: return 'paekivi'
         if k == 'garaaz' and A > 900: return 'toostus'
         return k
-    if asum == 'Vanalinn' and y < 1946: return 'vanalinn'
+    if asum == 'Vanalinn' and (y < 1946 or A < 650 and f < 5): return 'vanalinn'
     if k == 'toostus': return 'paekivi' if vana and A > 120 else 'toostus'
     if k == 'eramu':
         if vana: return 'puit' if asum in PUIDUALA and asum not in AEDLINN else 'eramu_vana'
