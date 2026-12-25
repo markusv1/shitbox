@@ -14,7 +14,13 @@ const Salv = {
   // a button that starts over asks once more when there is a saved game to lose
   guard(b, fn) { let t = 0, old = ''; b.onclick = () => { if (!Salv.get() || t) { if (t) { clearTimeout(t); t = 0; b.textContent = old; } Salv.del(); return fn(); } old = b.textContent; b.textContent = 'Kindel? Vana mäng kustub'; t = setTimeout(() => { t = 0; b.textContent = old; }, 4000); }; },
   // the "Jätka mängu" button of the menu
-  menu(txt) { const b = document.getElementById('jatka'), s = Salv.get(); b.hidden = !s; if (!b.mujal) { b.mujal = 1; b.addEventListener('click', e => { if (Salv.mujale(+(/level(\d)/.exec(location.pathname)?.[1] || 1))) e.stopImmediatePropagation(); }, true); } if (s) b.textContent = `Jätka mängu (level ${s.lvl}${txt && s.lvl == 1 && s.pct >= 0 ? ', ' + s.pct + '%' : ''})`; }
+  menu(txt) { const b = document.getElementById('jatka'), s = Salv.get(); b.hidden = !s; if (!b.mujal) { b.mujal = 1; b.addEventListener('click', e => { if (Salv.mujale(+(/level(\d)/.exec(location.pathname)?.[1] || 1))) e.stopImmediatePropagation(); }, true); } if (s) b.textContent = `Jätka mängu (level ${s.lvl}${txt && s.lvl == 1 && s.pct >= 0 ? ', ' + s.pct + '%' : ''}${Salv.NIMI[s.who] ? ', ' + Salv.NIMI[s.who] : ''})`; Salv.kes(); },
+  // the one picked in the menu is not the one in the saved game: it says so under the button
+  NIMI: { habe: 'Torja', kerb: 'Kerb', euro: 'Kak', vargas: 'Alx', boge: 'Boge' },
+  kes() { const b = document.getElementById('jatka'), l = document.getElementById('who'); if (!b?.parentNode || !l) return; if (!Salv.rida) { Salv.rida = document.createElement('small'); Salv.rida.id = 'jatkaK'; Salv.rida.style.cssText = 'align-self:center;max-width:100%;font-size:14px;line-height:1.25;color:#ffe39a'; b.after(Salv.rida); l.addEventListener('click', () => setTimeout(Salv.kes)); } const s = Salv.get(), v = l.querySelector('[aria-pressed=true]')?.dataset.w, a = Salv.NIMI[s?.who], u = Salv.NIMI[v]; Salv.rida.hidden = !a || !u || a == u; Salv.rida.textContent = `pooleli mängus oled ikka ${a}, ${u} peab uue mängu tegema`; },
+  // how much the notch and the home bar take on each side, read from the padding of #says: v left, p right, y top, a bottom
+  serv: { v: 0, p: 0, y: 0, a: 0 }, moot() { const e = document.getElementById('says'); if (!e) return; const c = getComputedStyle(e), n = k => parseFloat(c[k]) || 0; Object.assign(Salv.serv, { v: n('paddingLeft'), p: n('paddingRight'), y: n('paddingTop'), a: n('paddingBottom') }); }
 };
+Salv.moot(); addEventListener('resize', () => { Salv.moot(); setTimeout(Salv.moot, 500); });
 // the version the players see in the menu and on pause: raise it by one with every change to the game
 const VERSIOON = 7; for (const e of document.querySelectorAll('.ver')) e.textContent = VERSIOON;
