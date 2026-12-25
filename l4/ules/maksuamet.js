@@ -1,0 +1,1 @@
+Ules({ id: 'maksuamet', nimi: 'Maksuamet', koht: [-165.3, 0, -878.6], toas: 'toompea:vestibyyl', ruumis: [18.9, -56], r: 2, nupp: 'Vii deklaratsioonid ära', todo: 'kanna kõikuv paberivirn läbi lossi', tasu: 5, korda: true });
