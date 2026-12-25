@@ -52,6 +52,7 @@
 "kalma":{"saun":[null,"tunni"],"tunni":["saun"]},
 "kalmatuulik":{"all":[null,"kesk"],"kesk":["all","yla"],"yla":["kesk"],"t592096":[null],"t592099":[null],"t592100":[null],"t567910":[null],"t591609":[null],"t6941308":[null],"t6941309":[null],"t6941310":[null],"t6941311":[null],"t592095":[null],"t7199422":[null],"t5716144":[null]},
 "kaubamaja":{"saal":[null,"mood"],"mood":["saal"]},
+"kerbikodu":{"trepp":[null],"yla":["trepp"]},
 "kiek":{"saal":[null,"kahur","kaik"],"kahur":["tipp","saal"],"tipp":["kahur"],"kaik":["saal",null]},
 "kolhoosimaja":{"trepp":[null,"k60","k90"],"k60":["trepp"],"k90":["trepp"],"t8847994":[null]},
 "kollanekeskus":{"kaik":[null,"moobel"],"kraan":[null],"moobel":["kaik"]},
