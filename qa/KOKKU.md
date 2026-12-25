@@ -4,7 +4,7 @@ One list per tester next to this file. This page is written by the running sessi
 
 ## Open, blocks
 
-- **Q7-0 the graphics context is taken away and given back (iPhone Safari does it to pages in the background): the city is gone and the game stands still.** Seen by Q7 on 3c13b1d in the real page. Read in the code by the running session at 038b8cd: nothing listens for `webglcontextrestored`, and the arrays are thrown away after sending. Own run in the browser is waiting for a slot.
+None known at 9d3ed14c.
 
 ## Open, hurts, seen by the tester only unless it says otherwise
 
@@ -26,6 +26,7 @@ One list per tester next to this file. This page is written by the running sessi
 
 - Q5-N2 the room net threw one out when walking past a door: rule changed in 016c2e7, Q5 repeated rooms from A to K, none thrown out; the rest is running.
 
+- Q7-0 the graphics context taken away and given back. Checked in the browser by the running session, real page, 390x664 with touch: at 9e85b81 only sky and skyline stay and no frame is drawn any more; at 9d3ed14c the page opens again by itself in the same place, twice in a row, and the third time within a minute there is a button "Jätka". Picture `kokku/kontekst.jpg` (after, after, after, before). The button itself, the forest, the gym contest, rooms and vehicles are being tested by Q7.
 - Q5-K1 the Opel stuck at the harbour quays: patch taken into l4 (2c46f50). Checked at 038b8cd without a browser: 126 drives at the five places, none stuck; Q5 at e023b89: 300 drives, none stuck.
 - Balti jaam, the error after the menu in the train: patch taken into l4 (71393d8).
 - Q5-T1 jumping out of a tunnel: Q5 repeated it at e023b89, 72 jumps in 6 tunnels, nobody comes out.
