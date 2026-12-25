@@ -116,3 +116,19 @@ N.3 continuing restarts the current sub-step.
 | Level 3: beer at 1.9 m, sauna with all | yes | phone, pc | no offer button for friends on the benches or in the snow |
 | botaanikaaed, glehniloss | yes | phone | |
 | 49 more eating and drinking places | yes | mostly phone | 25 tried but not verified, 8 not run; many are not on the map or taxi list |
+
+## Version 20 and after (l4-test ccee051 to 3a69ee2)
+
+| part | works | screen | faults |
+|---|---|---|---|
+| Four Selver/Coop doors (player placed 15 m out by script) | yes | phone, pc | Selver entrances have no sign |
+| Arrow to Torupilli Selver on foot | yes | phone | |
+| Eating different foods | partly, only raw meat | phone | |
+| Kiosks and petrol stations (58) | 44 yes, 14 not confirmed or no counter | phone | |
+| Pier, rowing boat, walk-open doors, friends after car, puu maha | yes | phone, some pc | leaving the boat counts as falling in; closing loses the fare |
+| Tram ticket while standing | no, when Mau Mau is offered | phone, pc | |
+| Opel out of Prisma Sikupilli lot | yes (pole fixed) | phone | |
+| Volvo out of that lot | not tested | | |
+| Bachelor step at Prisma and the ride | yes (start reached by skip) | phone | |
+| Full screen button, four levels | yes | phone, sideways, pc | not tried on a real iPhone |
+| Level 1 one night by the arrow only | yes | phone | arrow can ask for a button that isn't there |
