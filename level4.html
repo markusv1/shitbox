@@ -59,6 +59,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:1
 #ootel{position:fixed;inset:0;display:grid;place-items:center;background:#33261be8;z-index:9;text-align:center;font-size:18px}#ootel b{font:400 40px "Lilita One","Arial Black",sans-serif;color:#ffd23f}#ootel i{display:block;width:min(70vw,420px);height:14px;margin:14px auto;background:#0007;border:2px solid #ffe9b8aa}#ootel u{display:block;height:100%;width:0;background:#c94b3a}
 #allikad{opacity:.6;font-size:12px}#skip[hidden]{display:none}#inv:not([hidden]){grid-auto-rows:max-content}#use button .pilt{pointer-events:none}
 @media(orientation:landscape) and (max-height:500px){#menu #allikad{display:block;font-size:10px}.touch #todoBox{max-height:calc(100dvh - 200px)}}
+#piltra{position:fixed;inset:0;display:grid;place-items:center;background:#33261bf2;z-index:12;text-align:center;font-size:18px}#piltra b{font:400 40px "Lilita One","Arial Black",sans-serif;color:#ffd23f}#piltra p{margin:10px auto 18px}#piltra button{min-height:56px;padding:0 30px;border:0;border-radius:5px;background:#2f7a3f;color:#fff;font-size:20px;box-shadow:0 4px 0 #17401f}
 #toasts{top:64px}.touch #toasts div{white-space:normal;line-height:1.2}#inv button.kinni{box-shadow:0 20px 0 #2b2018}
 #bTuut{display:none;position:fixed;left:163px;bottom:44px;width:64px;height:64px;border-radius:50%;border:2px solid #fff6df88;background:#2b2018b8;color:#fff6df;font-weight:700;font-size:15px;padding:0;touch-action:none;z-index:4}.touch.playing.driving #bTuut{display:block}.kino #bTuut{display:none!important}
 @media(max-width:700px) and (orientation:portrait){.touch #toasts{top:92px;max-width:172px}}
@@ -69,6 +70,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:1
 <div id="load">Laen Tallinna...</div>
 <canvas id="c" tabindex="0" aria-label="Shitbox level 4"></canvas>
 <div id="tags"></div><div id="lipud"></div><div id="says"></div><div id="hurt"></div><div id="fade"></div><div id="uni"></div>
+<div id="piltra" hidden><div><b>pilt läks ära</b><p id="piltP">panen uue, oota natuke</p><button id="piltN" hidden>Jätka</button></div></div>
 <div id="ootel" hidden><div><b>laen linna</b><i><u></u></i><span></span></div></div>
 <div id="fx" class="hud" style="top:16px;font-size:20px"></div><div id="toasts" class="hud" aria-live="polite"></div>
 <div id="jook" class="hud"><i id="promB"><i id="prom"></i></i><span id="promT"></span></div>
