@@ -141,7 +141,8 @@
     function saa(k) { if (G.item[G.S.hand]?.jaab) return false; if (!G.S.hand) { sea(k); return true; } if (J().kott.length >= 8) return false; J().kott.push(k); return true; }
     function votaUks(k) { if (G.S.hand == k) { sea(null); return true; } const i = J().kott.indexOf(k); if (i >= 0) { J().kott.splice(i, 1); return true; } return false; }
     function kotist(i) { const l = J().kott, k = l[i]; if (!k || G.item[G.S.hand]?.jaab) return; l.splice(i, 1); const h = G.S.hand; if (h) { if (K5(h)) l.push(h); else toast(`${G.item[h]?.n || 'asi'} maas`); } sea(k); G.fx('pick'); }
-    const kotiLeht = () => G.vali(`Kilekott, ${J().kott.length} asja`, J().kott.map((k, i) => ({ label: G.item[k]?.n || k, fn: () => kotist(i) })));
+    const seljasNupud = () => Object.entries(J().seljas[G.who] || {}).map(([slot, k]) => ({ label: `Võta ${G.item[k].n} maha`, fn: () => seljast(G.who, slot) }));
+    const kotiLeht = () => G.vali(`Kilekott, ${J().kott.length} asja`, [...J().kott.map((k, i) => ({ label: G.item[k]?.n || k, fn: () => kotist(i) })), ...seljasNupud()]);
 
     // ---------- things lying around and flying
     const asjad = []; let lend = null, koristaja = '';
@@ -171,7 +172,7 @@
 
     // ---------- eating and using by oneself
     function kaine(q) { G.S.drunk = Math.max(0, G.S.drunk - q.sob); }
-    function pudi(g) { G.puff?.({ x: g.p.x, y: g.p.y + 1.5, z: g.p.z }, 8, { c: 0xc9933f, s: .04, vy: 1, sp: .7, life: .8, g: 5 }); }
+    function pudi(g) { G.puff?.(new T.Vector3(g.p.x, g.p.y + 1.5, g.p.z), 8, { c: 0xc9933f, s: .04, vy: 1, sp: .7, life: .8, g: 5 }); }
     function loeMeek() {
       const n = ++J().meekooke; for (const [m, t] of VERST) if (n == m) G.hiljem(5, () => { add(50 + m * 10, t); G.fx('big'); });
       G.hiljem(11, () => { if (!kaasas(MEEK) && !J().maas.some(q => q.k == MEEK) && !G.S.lugu) tyli(); });
@@ -207,7 +208,7 @@
       l.push({ label: 'Viska minema', fn: () => viska(k) }, { label: 'Pane siia maha', fn: () => pane(k) });
       if (J().kott.length < 8) l.push({ label: 'Pane kilekotti', fn: () => { J().kott.push(k); sea(null); G.fx('pick'); } });
       if (J().kott.length) l.push({ label: `Vaata kilekotti (${J().kott.length})`, fn: kotiLeht });
-      const s = J().seljas[G.who]; for (const slot in s) l.push({ label: `Võta ${G.item[s[slot]].n} maha`, fn: () => seljast(G.who, slot) });
+      l.push(...seljasNupud());
       G.vali(q.nimi, l);
     }
 
@@ -268,7 +269,7 @@
       },
       opts(o) {
         if (P.sc || P.car || P.drink) return; const k = G.S.hand, q = K5(k), l = J().kott, n0 = o.length;
-        const a = G.ALL.vargas; if (G.who != 'vargas' && taskus(MEEK) && G.crew.includes(a) && !a.own && a.f === P.f && a.p.distanceTo(P.p) < 3) { o.push(op('meek', 'Anna Alxile meekook', () => anna(a, MEEK))); const h = PAKUB[J().myydud]; if (h) o.push(op('meekraha', `Müü Alxile, ${h} €`, () => { if (!votaUks(MEEK)) return; J().myydud++; G.eur = G.S.eur + h; G.fx('cash'); say(a, pick(['võta kõik, mul pole nagunii elu', 'see oli rendiraha. vahet pole', 'kelle raha see on. enam mitte minu']), 2.8); G.hiljem(1.2, () => alxSoob(a)); })); }
+        const a = G.ALL.vargas; if (G.who != 'vargas' && !G.S.lugu && taskus(MEEK) && G.crew.includes(a) && !a.own && a.f === P.f && a.p.distanceTo(P.p) < 3) { o.push(op('meek', 'Anna Alxile meekook', () => anna(a, MEEK))); const h = PAKUB[J().myydud]; if (h) o.push(op('meekraha', `Müü Alxile, ${h} €`, () => { if (!votaUks(MEEK)) return; J().myydud++; G.eur = G.S.eur + h; G.fx('cash'); say(a, pick(['võta kõik, mul pole nagunii elu', 'see oli rendiraha. vahet pole', 'kelle raha see on. enam mitte minu']), 2.8); G.hiljem(1.2, () => alxSoob(a)); })); }
         if (q) { const f = sobrad(2.4)[0], M = f && MEELDIB[f.id]; if (M && M[0] == q.id && k != MEEK) o.push(op('kraam_anna', `Anna ${KELE[f.id]} ${q.osa}`, () => anna(f, k))); else o.push(op('kraam_ise', q.nupp, () => kasutaIse(k))); o.push(op('kraam_muu', 'Asjaga veel', () => muud(k))); }
         else if (l.length) o.push(op('kraam_kott', `Kilekott (${l.length})`, kotiLeht));
         const s = J().seljas[G.who]; if (!q && s && Object.keys(s).length && !l.length) o.push(op('kraam_seljast', `Võta ${G.item[Object.values(s)[0]].n} maha`, () => seljast(G.who, Object.keys(s)[0])));
