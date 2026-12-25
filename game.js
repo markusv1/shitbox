@@ -219,12 +219,13 @@
   const wants = () => habe.want.map(k => NEED[k]).join(', ');
   const give = (k, fn) => op('give:' + k, L('give', ITEM[k]), () => { if (use1(k)) fn(k); });
   function habePunch(why) { habe.st = 'punch'; habe.tm = .55; habe.why = why; say(habe, 'MIS SEE ON, SEE ON JU TOORES'); }
+  function noBeer() { say(habe, 'mis sa homo oled v', 2.4); later(2.5, () => say(habe, 'teeme parem shotte', 3)); } // Torja only takes shots, never beer
   function habeOpts() {
     if (habe.st || habe.pt) return []; const o = [], got = (w, pts, txt) => k => { habe.want = habe.want.filter(a => a != w); drawTodo(); add(pts, `${ITEM[k]} läks Farjale`); if (w == 'meat') { S.ketchup = false; lihaSai(habe, k); } Sound.fx('gulp'); if (!habe.want.length) { add(800, 'Farjal on kõht täis'); did('habe'); say(habe, 'Nonii, nüüd lähen trenni', 4); habe.want = ['berry', 'milk', 'meat']; habe.flex = 4; } else say(habe, `${txt} Too veel ${wants()}`, 4); };
     for (const k in ITEM) if (have(k)) {
       if (k == 'berry' || k == 'milk') { if (habe.want.includes(k)) o.push(give(k, got(k, 200, 'Hea kraam.'))); } else if (k == 'good' || k == 'brown') { if (habe.want.includes('meat')) o.push(give(k, got('meat', 300, 'NO SEE ON LIHA!'))); }
       else if (k == 'pink' || k == 'raw' || k == 'wet') o.push(give(k, () => habePunch('Farja ei söö toorest liha'))); else if (k == 'laua' || k == 'monster') o.push(give(k, () => { add(k == 'laua' ? 150 : 90, `Farja jõi ära: ${ITEM[k]}`); say(habe, k == 'laua' ? 'Terviseks' : zrr()); habe.flex = 3; Sound.fx('gulp'); }));
-      else if (k == 'burnt' && S.ketchup) { if (habe.want.includes('meat')) o.push(give(k, got('meat', 150, 'Ketšupiga on kõik valk.'))); } else if (k == 'beer' || k == 'longero' || k == 'burnt') o.push(op('offer:' + k, L('offer', PART[k]), () => say(habe, k == 'burnt' ? 'See on süsi, mitte liha' : pick(['See on mingi vesi', 'Ei joo, suhkur on sees'])))); 
+      else if (k == 'burnt' && S.ketchup) { if (habe.want.includes('meat')) o.push(give(k, got('meat', 150, 'Ketšupiga on kõik valk.'))); } else if (k == 'beer' || k == 'longero' || k == 'burnt') o.push(op('offer:' + k, L('offer', PART[k]), () => k == 'beer' ? noBeer() : say(habe, k == 'burnt' ? 'See on süsi, mitte liha' : pick(['See on mingi vesi', 'Ei joo, suhkur on sees'])))); 
     }
     o.push(op('talk', L('talk'), () => say(habe, pick([`Too mulle ${wants()}, siis räägime`, `Kle ma vajan toitu. Too ${wants()}`, 'Benchi PR?']), 4))); return o;
   }
