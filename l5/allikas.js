@@ -61,10 +61,10 @@ window.TASE = (() => {
   // a block that does not come through is asked again, each time after a longer wait, never in a tight loop
   async function tirin(bi, bj) {
     for (let n = 0; ; n++) try {
-      const r = await fetch(`${AND}b/${bi}/${bj}.bin`, { signal: AbortSignal.timeout(20000) }); if (!r.ok) throw Object.assign(Error(r.status + ' ' + bi + '_' + bj), { ei: r.status == 404 });
+      const r = await fetch(`${AND}b/${bi}/${bj}.bin`, window.document && { signal: AbortSignal.timeout(20000) }); if (!r.ok) throw Object.assign(Error(r.status + ' ' + bi + '_' + bj), { ei: r.status == 404 });
       const q = plokk(await paki(await r.arrayBuffer())); if (n) hadas--; return q;
     } catch (e) {
-      if (e.ei) { if (n) hadas--; throw e; } if (!n) hadas++; const l = document.getElementById('load'); if (l) l.textContent = 'Kaart ei tule läbi, proovin uuesti...';
+      if (e.ei || !window.document) { if (n) hadas--; throw e; } /* the tools in node ask once */ if (!n) hadas++; const l = document.getElementById('load'); if (l) l.textContent = 'Kaart ei tule läbi, proovin uuesti...';
       await new Promise(ok => setTimeout(ok, Math.min(15000, 1000 * 2 ** n)));
     }
   }
