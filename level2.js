@@ -9,7 +9,7 @@
 
   // ---------- state. S.k is the step of the story:
   // 0 drive, 1 one wants a drink, 2 mission, 4 at the station, 5 own monster, 6 drive on, 7 police behind, 8 out of control, 9 police arrives, 10 run, 11 repair, 12 back to the road, 13 drive on, 14 pick up Greg, 15 talking to him, 16 towards Võru,
-  // 17 Kalevipoeg carries the car back, 18 forest road to Võru saun, 19 end of the test
+  // 17 Kalevipoeg carries the car back, 18 forest road to Võru saun, 19 there: level 3 is loaded
   const fresh = () => ({ mode: 'menu', t: 0, k: 0, kt: 0, dt: 0, score: 0, euro: startEuro(), drunk: 0, monster: 0, hand: null, kott: false, inv: false, bag: {}, boys: 0, coins: 0, card: false, fix: 0, run: 0, whine: 0, dist: 0 });
   function startEuro() { const q = window.EDASI; if (q?.has('eur')) return Math.max(0, Math.min(9999, +q.get('eur') || 0)); if (TEST) return START_EUR; try { return +localStorage.getItem('shitbox.euro') || 0; } catch { return 0; } }
   let S = fresh(); const P = { p: V(), v: V(), r: .3, h: 1.72, face: 0, ground: true, car: true, drink: null }, cv = { yaw: 0, pitch: .2, dist: 4.6, cur: 7 };
@@ -49,7 +49,7 @@
     11: () => ['Tee auto korda', [[`anna ${fx4()[1]} viina, viin on pagasnikus`, S.fix > 0], [`juhenda ${fx4()[2]}`, S.fix > 2], [`aita ${fx4()[3]} kapott avada`, S.fix > 4], ['vajuta mootori nuppu', S.fix > 5], ['istu rooli', S.fix > 7]].slice(0, S.fix < 1 ? 1 : S.fix < 3 ? 2 : S.fix < 5 ? 3 : S.fix < 6 ? 4 : 5)],
     12: () => ['Sõida edasi', [['sõida tagasi maanteele ja edasi']]], 13: () => ['Sõida edasi', [['sõida mööda maanteed edasi']]],
     14: () => ['Võta Geg peale', [[gegD() < 11 ? 'jää tema kõrval seisma ja karju ta peale' : car.p.z > geg.p.z ? `keera ringi, Geg jäi ${Math.round(gegD() / 10) * 10} m taha` : `sõida Gregi juurde, veel ${Math.round(gegD() / 10) * 10} m`]]], 15: () => ['Võta Geg peale', [['kuula mis Gergor räägib']]],
-    16: () => ['Sõida edasi VÕRU poole', [[S.kal ? 'keera paremale, VÕRU SAUN' : 'sõida mööda maanteed edasi']]], 17: () => ['Sõida edasi VÕRU poole', [['oota, mis toimub']]], 18: () => ['Sõida edasi VÕRU poole', [[`sõida mööda metsateed, veel ${Math.round(W.toGoal(car.p.x, car.p.z) / 10) * 10} m`]]], 19: () => ['TEST 2 on läbi', [['edasi tuleb järgmine osa, sõida niisama']]]
+    16: () => ['Sõida edasi VÕRU poole', [[S.kal ? 'keera paremale, VÕRU SAUN' : 'sõida mööda maanteed edasi']]], 17: () => ['Sõida edasi VÕRU poole', [['oota, mis toimub']]], 18: () => ['Sõida edasi VÕRU poole', [[`sõida mööda metsateed, veel ${Math.round(W.toGoal(car.p.x, car.p.z) / 10) * 10} m`]]], 19: () => ['VÕRU SAUN', [['kohal']]]
   }; TASK[3] = TASK[2]; let todoKey = '';
   const far = () => { const d = STATION - P.p.z; return d < -90 ? `see jäi ${Math.round(-d / 10) * 10} m taha, keera ringi` : d > 950 ? `veel ${(d / 1000).toFixed(1).replace('.', ',')} km` : `veel ${Math.max(0, Math.round(d / 10) * 10)} m`; };
   function drawTodo() { const [h, l] = TASK[S.k](), k = `<li class="hd">${h}</li>` + l.map(([x, ok]) => `<li class="${ok ? 'ok' : 'now'}"><p>${x}</p></li>`).join(''), s = S.k >= 4 && S.k < 7 ? `<li class="hd">Lisaülesanne</li><li><p>otsi Statoili ümbert viiekaid, leitud ${S.coins}/${coins.length}</p></li>` : ''; if (k + s === todoKey) return; todoKey = k + s; $('todoMain').innerHTML = k; $('todoSide').innerHTML = s; $('todoSide').hidden = !s; }
@@ -155,9 +155,12 @@
     if (S.k == 15) { while (S.ti < TALK.length && S.kt >= TALK[S.ti][0]) TALK[S.ti++][1](); }
     if (S.k == 16 && W.sideD(car.p.x, z) > 16) { step(18); add(1000, 'leidsid õige tee'); toast('VÕRU SAUN', 'huge'); Sound.fx('big'); }
     if ((S.k == 16 || S.k == 18) && z > W.tz + PAST) kalStart();
-    if (S.k == 18 && W.sideD(car.p.x, z) > W.GOAL - 5) { step(19); add(2000, 'TEST 2 on läbi'); toast('TEST 2 SAAB SIIN LÄBI', 'huge'); toast('Järgmine osa tuleb varsti', 'huge'); Sound.fx('tuut'); }
+    if (S.k == 18 && W.sideD(car.p.x, z) > W.GOAL - 5) { step(19); add(2000, 'jõudsid Võru sauna'); toast('KOHAL', 'huge'); Sound.fx('tuut'); }
+    if (S.k == 19 && S.kt > 1.6 && !S.laeb) nextLevel();
     if (kal.st == 'magab' && (kal.zt = (kal.zt || 0) - dt) < 0 && Math.abs(P.p.z - kal.p.z) < 40) { kal.zt = 3.5; say(kal, pick(['zzzz', 'zzz krooks', 'zzzzzz']), 2.5, '', 1.6); }
   }
+
+  function nextLevel() { S.laeb = 1; S.mode = 'laen'; Salv.set({ lvl: 3, who, eur: S.euro }); Sound.fx('trip'); Sound.stop(); document.exitPointerLock?.(); document.body.classList.remove('playing'); if (location.hash == '#test') return; const t0 = Date.now(); Lae(t0, null, 8000, 3); for (const f of ['voru.js', 'level3.js']) fetch(f).catch(() => {}); setTimeout(() => { gone = true; R.dispose(); R.forceContextLoss(); location.href = `level3.html?edasi=${t0}&eur=${S.euro}&kes=${who}`; }, 2500); }
 
   // ---------- Kalevipoeg: jumps out of the forest, takes the car on his shoulder, runs back to the forest road and falls asleep
   const stars = []; function unstar() { for (const c of stars) W.circles.splice(W.circles.indexOf(c), 1); stars.length = 0; }
@@ -368,7 +371,7 @@
     Salv.set({ lvl: 2, who, eur: startEuro(), S: { ...q, inv: false, w: w?.id, cop: 0, hand: S.hand || P.drink && !S.cop && P.drink.k || null }, car: [car.p.x, car.p.z, car.face], inCar: P.car, p: [P.p.x, P.p.y, P.p.z, P.face], coins: coins.map(c => c.o.visible), kaart: card.visible, loose: loose.map(l => [l.k, l.p.x, l.p.y, l.p.z]), kal: S.k == 17 ? { st: kal.st, z: kal.p.z, kiire: kal.kiire } : null });
   }
   function cont() {
-    const d = Salv.get(); if (d?.lvl != 2) return; setWho(d.who); window.EDASI?.set('eur', d.eur ?? START_EUR); start(); $('toasts').replaceChildren(); if (!Salv.obj(d.S)) { S.euro = startEuro(); return drawTodo(); }
+    const d = Salv.get(); if (!d || Salv.mujale(2)) return; setWho(d.who); window.EDASI?.set('eur', d.eur ?? START_EUR); start(); $('toasts').replaceChildren(); if (!Salv.obj(d.S)) { S.euro = startEuro(); return drawTodo(); }
     Object.assign(S, Salv.mix(fresh(), d.S), { mode: 'play', w: ALL[d.S.w] || null }); if (!INFO[S.hand]) S.hand = null; for (const i in S.bag) if (!INFO[i] || !(S.bag[i] > 0)) delete S.bag[i]; if (!TASK[S.k]) S.k = 0; const nums = (l, n) => Array.isArray(l) && l.length >= n && l.every(Number.isFinite);
     osa('auto', () => { if (nums(d.car, 3)) { car.p.set(d.car[0], 0, d.car[1]); car.face = d.car[2]; } else onRoad(S.k < 4 ? 0 : S.k < 7 ? STATION - 40 : Math.max(STATION + 240, S.az || 0)); if (S.k >= 12) { if (!S.az) { S.az = car.p.z; S.k = 13; } farther(); } if (S.k == 8) onRoad(car.p.z); });
     car.s = 0; P.car = d.inCar !== false || !nums(d.p, 4) || S.k == 7 || S.k == 8 || S.k > 11; if (P.car) P.p.copy(car.p); else P.p.set(d.p[0], d.p[1] + .02, d.p[2]); P.face = cv.yaw = P.car ? car.face : d.p[3]; osa('asjad', () => { coins.forEach((c, i) => c.o.visible = d.coins?.[i] !== false); card.visible = !!d.kaart; W.update(car.p.z, true); setHand(S.hand); for (const [k, x, y, z] of list(d.loose)) if (INFO[k] && nums([x, y, z], 3)) addLoose(k, x, y, z); drawB(); });
@@ -408,7 +411,7 @@
   document.addEventListener('gesturestart', e => e.preventDefault()); for (const n of ['pointerup', 'touchend', 'click']) addEventListener(n, () => { if (S.mode != 'menu' && S.mode != 'pause' && S.mode != 'laen') { Sound.init(); Sound.resume(); } }, { passive: true }); addEventListener('orientationchange', () => { for (const q of [120, 400, 900]) setTimeout(size, q); }); visualViewport?.addEventListener('resize', size); addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
 
   // ---------- main loop
-  let T0 = 0, last = performance.now(), smT = 0; function frame(dt) {
+  let T0 = 0, last = performance.now(), smT = 0, gone = false; function frame(dt) {
     if (S.mode != 'pause' && S.mode != 'jail') {
       T0 += dt; const t = T0; if (S.mode == 'play') { tickPlayer(dt, t); tickCar(dt, t); if (S.mode == 'play') { story(dt); if ((savT -= dt) < (S.score == savN ? 0 : 3.6)) save(); tickPol(dt, t); tickFix(dt, t); ema.tick(dt); } tickTraffic(dt); } else pose3(dt, t, 0); if (S.mode == 'play' || S.mode == 'menu') { tickCrew(dt, t); if (S.k >= 12) tickGeg(dt, t); if (kal.st == 'magab') lie(1, t); animPlayer(dt, t); } tickParts(dt); W.update(P.p.z);
       for (const c of coins) c.o.rotation.y += dt * 1.2; if (st) { const n = Math.abs(P.p.z - STATION) < 5 && P.p.x > st.x - 32 && P.p.x < st.x - 24; st.doors.forEach((d, i) => { const s = i ? 1 : -1; d.position.z += (s * (n ? 2.02 : .7) - d.position.z) * Math.min(1, dt * 6); }); }
@@ -416,7 +419,7 @@
       W.light(P.p); camera(dt, t); W.weather(cam.position, dt, t); Sound.update(P.car ? .7 : clamp(.7 - P.p.distanceTo(car.p) / 40, 0, .7), P.car); Sound.loops(false, S.mode == 'play' && !car.dead && !(S.k == 17 && kal.st != 'peatub') && (P.car || P.p.distanceTo(car.p) < 9) ? car.s * .55 : null, 0); hud(dt);
     } R.render(scene, cam);
   }
-  function loop(n) { const dt = Math.min(.05, (n - last) / 1000); last = n; frame(dt); requestAnimationFrame(loop); }
+  function loop(n) { if (gone) return; const dt = Math.min(.05, (n - last) / 1000); last = n; frame(dt); requestAnimationFrame(loop); }
   let w0; try { w0 = localStorage.getItem('shitbox.who'); } catch { } w0 = window.EDASI?.get('kes') || w0; faces(); setWho(w0 || 'boge'); reset(); show('menu'); $('load').remove(); if (window.EDASI?.has('edasi')) { const go = () => { history.replaceState(null, '', location.pathname + `?eur=${startEuro()}&kes=${who}`); start(); if (!touch) toast('Klõpsa ekraanile, siis saad hiirega ringi vaadata'); }; window.LAETUD ? go() : window.LAETUD = go; } else if (window.EDASI?.has('jatka')) { history.replaceState(null, '', location.pathname + location.hash); cont(); }
   if (location.hash != '#test') requestAnimationFrame(loop); else window.game = { ema, PAST, jump, setHand, geg, kal, mega, farther, gegD, save, cont, caught, get S() { return S; }, P, car, pol, key, cv, cam, coins, card, cops, clerk, says, W, R, scene, traffic, joy, lid, get crew() { return crew; }, get fixer() { return fixer; }, get st() { return st; }, opts: () => opts, start, skip, setWho, reset, frame, loc, polStart, freed, step3: step, act, op(id) { opts = collect(); const o = opts.find(o => o.id.startsWith(id)); if (!o) throw Error('no ' + id + ' in ' + opts.map(o => o.id)); o.fn(); return o.label; }, step(s, f) { const r = R.render; R.render = () => {}; for (let i = 0; i < s * 30; i++) { f?.(); frame(1 / 30); } R.render = r; }, render: () => R.render(scene, cam) };
 }
