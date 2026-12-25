@@ -848,7 +848,7 @@
   ]), MAITSE = { burnt: ['krõbe', 'see on kest', 'hambad läksid mustaks', 'mu ema teeb samasugust', 'okei ju'], good: ['oot, see on ju hea', 'see pole üldse must, imelik', 'kust sa selle ostsid'], wet: ['mõnus marinaad', 'natuke soolane', 'sidrunit panid v'], ket: ['ketšupiga täitsa liha', 'ketšup on hea, liha ka vist'] };
   const li = { j: [], q: [] }, sl = () => S.li ||= { n: 0, ok: 0, eat: [] }, lihaD = () => Math.hypot(P.p.x - G.pos.x, P.p.z - G.pos.z), TULI = new T.Group();
   [[-.4, .8, 0xff6a1a], [.05, 1.15, 0xffa31a], [.42, .7, 0xffd84a]].forEach(([x, h, c]) => { W.mesh(new T.ConeGeometry(.26, h, 6).translate(0, h / 2, 0), new T.MeshBasicMaterial({ color: c }), x, .9, 0, TULI).castShadow = false; }); TULI.visible = false; G.o.add(TULI);
-  function lihaPane(i, t = 0, wet = false) { const m = Models.meat(); m.g.position.set(-.45 + i * .45, .99, 0); m.g.rotation.y = Math.PI / 2; G.o.add(m.g); G.slots[i] = { ...m, t, wet, b: t >= 40 }; }
+  function lihaPane(i, t = 0, wet = false) { const m = Models.meat(); m.g.position.set(-.45 + i * .45, .99, 0); m.g.rotation.y = Math.PI / 2; G.o.add(m.g); G.slots[i] = { ...m, t, wet, v: t >= 14, h: t >= 26, b: t >= 40 }; }
   // free to come to the grill: at home, awake and not in the middle of something else
   const vaba = g => !g.off && !g.held && !g.fly && !g.tub && !(g.ko > 0) && !g.burn && !g.pt && !g.sh && !(g.pk > 0) && !(g.sing > 0) && !g.last && (g.st == '' || g.st == 'calm') && !(g === boge && petS) && !(g === kerb && g.p.z < -5 && (g.seen || P.p.distanceTo(g.p) < 9)), tuleb = g => li.j.find(j => j.g === g);
   const lahim = (n, not) => crew.concat(boge).filter((g, i, a) => a.indexOf(g) == i && vaba(g) && !tuleb(g) && g !== li.a?.g && g !== not).map(g => [g, g === kerb && g.p.z < -5 ? 12 : Math.hypot(g.p.x - G.pos.x, g.p.z - G.pos.z)]).filter(q => q[1] < 24).sort((a, b) => a[1] - b[1]).slice(0, n).map(q => q[0]);
@@ -909,7 +909,7 @@
   }
   Object.assign(more, { li, G, stock });
   function lihaReset() { Object.assign(li, { j: [], q: [], a: null, b: null, cd: 0, bt: 0, sm: 0, st: 0, fire: 0, ps: 0 }); TULI.visible = false; } lihaReset();
-  const lihaSave = () => ({ s: G.slots.map(s => s && [s.t, !!s.wet]), fire: li.fire }); function lihaCont(d) { if (!d) return; d.s.forEach((s, i) => s && lihaPane(i, ...s)); li.fire = d.fire || 0; }
+  const lihaSave = () => ({ s: G.slots.map(s => s && [s.t, !!s.wet]), fire: li.fire, valve: li.j.find(j => j.k == 'valve')?.g.npc }); function lihaCont(d) { if (!d) return; Salv.list(d.s).slice(0, 3).forEach((s, i) => s && lihaPane(i, ...s)); li.fire = li.sm = d.fire || 0; const g = crew.find(g => g.npc == d.valve); if (g && !S.opel) kutsuG(g, 'valve', 99); }
 
   // ---------- input
   const key = {}, inp = { x: 0, y: 0, jump: false, run: false, piss: false }; let locked = false, opts = [], menuT = 0;
@@ -1041,7 +1041,7 @@
   }
   function cont() {
     const d = Salv.get(); if (!d) return; if (d.lvl == 2) { location.href = 'level2.html?jatka=1'; return; }
-    setWho(d.who); start(!!d.S.endless); $('toasts').replaceChildren(); Object.assign(S, Salv.mix(fresh(), d.S), { mode: 'play' }); if (!ITEM[S.hand]) S.hand = null; for (const i in S.bag) if (!ITEM[i] || !(S.bag[i] > 0)) delete S.bag[i]; if (S.quest && !(S.quest.k in S.stats)) S.quest = null; P.limp = d.lk || 0;
+    setWho(d.who); start(!!d.S.endless); $('toasts').replaceChildren(); Object.assign(S, Salv.mix(fresh(), d.S), { mode: 'play' }); for (const k of ['li', 'ars', 'pits']) if (!Salv.obj(S[k])) S[k] = null; if (S.li) S.li = Salv.mix({ n: 0, ok: 0, eat: [] }, S.li); if (!ITEM[S.hand]) S.hand = null; for (const i in S.bag) if (!ITEM[i] || !(S.bag[i] > 0)) delete S.bag[i]; if (S.quest && !(S.quest.k in S.stats)) S.quest = null; P.limp = d.lk || 0;
     const at = () => { if (!Salv.nums(d.p, 4)) return; const [x, y, z, a] = d.p; P.p.set(x, Math.min(y, support(x, z, y)[0] + .05), z); if (lakeD(x, z) > 0 && y < .05) P.p.y = Math.max(y, WY - 1); P.face = cv.yaw = a; }; osa('koht', at);
     osa('poisid', () => { const n = Salv.mix({ want: habe.want, hits: 0, n: 0, free: true, ld: 0, soft: 0, hard: 0 }, d.npc); Object.assign(habe, { want: n.want.length ? n.want : habe.want, hits: n.hits }); Object.assign(euro, { n: n.n >= 5 ? 0 : n.n, free: n.free }); Object.assign(thief, { ld: n.ld >= 3 ? 0 : n.ld, soft: n.soft, hard: n.hard }); if (S.kast && !S.opel && !thief.off) { box.owner = thief; thief.st = 'calm'; thief.wt = 0; } });
     osa('asjad', () => { HIDE.forEach((h, i) => { if (Array.isArray(d.hide?.[i])) [h.done, h.loot] = d.hide[i]; }); list(d.found).forEach(i => found.add(i)); items.filter(e => list(d.wear).includes(e.id)).forEach(e => wear(e, true)); if (S.prop) S.big = 1e9; blurV(); gear.visible = gear.userData.strap.visible = !!S.kott; setHand(S.hand); vihtW.visible = S.hand != 'viht'; Object.assign(stock, Salv.mix(stock, d.stock)); F2(); znE.o.visible = !!d.zn; jar.visible = d.jar !== false; jarT = d.jarT || 0; for (const [k, ...q] of list(d.loose)) if (ITEM[k] && Salv.nums(q, 3)) addLoose(k, ...q); });
@@ -1063,7 +1063,7 @@
   function olekCont(o, d, at) {
     const some = (l, i) => i >= 0 && l[i] && !l[i].off && !(S.opel && l[i].npc) ? l[i] : null; kerb.no = o.no;
     for (const [i, s] of list(o.tynn)) { const g = some(guests, i); if (g) { g.tub = s; g.st = g.st == 'calm' ? g.st : ''; g.p.copy(seatP(s)[0]); } } P.tub = o.tb && !(rp.k > 5) ? o.tb : 0;
-    if (o.auto && Salv.nums(d.car, 4)) { car.gone = car.sink = 0; car.s = 0; car.v.set(0, 0, 0); car.p.set(d.car[0], d.car[1], d.car[2]); car.face = d.car[3]; car.g.visible = true; car.g.scale.setScalar(1); if (o.roolis) P.car = true; else at(); const g = !S.opel && some(guests, o.kast); if (g) { g.held = 2; g.st = ''; } }
+    if (o.auto && !pits.on && Salv.nums(d.car, 4)) { car.gone = car.sink = 0; car.s = 0; car.v.set(0, 0, 0); car.p.set(d.car[0], d.car[1], d.car[2]); car.face = d.car[3]; car.g.visible = true; car.g.scale.setScalar(1); if (o.roolis) P.car = true; else at(); const g = !S.opel && some(guests, o.kast); if (g) { g.held = 2; g.st = ''; } }
     const [b, m, s] = list(o.kaes), g = some(guests, m); if (!P.car && !P.tub) { if (b == 'beer' && !box.owner || b == 'plank') P.box = b; else if (g && !g.tub && !g.held) { P.carry = g; g.held = 1; g.st = ''; } else if (s >= 0 && flock[s]) P.sheep = flock[s]; }
     crew.forEach(g => { if (list(o.jarel).includes(g.npc) && !g.pt && !g.tub && !rp.k) { g.pt = S.opel ? 'opel' : 'follow'; g.stk = 0; if (box.owner === g) { box.owner = null; box.p.copy(box.home); } g.st = ''; g.p.set(P.p.x - Math.sin(P.face) * 2, P.p.y + .3, P.p.z - Math.cos(P.face) * 2); if (hits(g.p.x, g.p.y, g.p.z, g.r, g.h)) g.p.copy(P.p); } });
     if (!S.opel) { if (o.katus && !thief.off && !thief.pt) { thief.ld = 3; katus(); } if (o.boge && !boge.off && !boge.pt && !boge.tub) { const [x, z] = HALL[3]; boge.p.set(x, support(x, z, .6)[0] + .05, z); boge.st = o.boge; boge.wp = 3; boge.zz = 1; boge.tm = 45; boge.face = .8; if (o.boge == 'mag') dress(false); else bBottle.visible = true; } }
