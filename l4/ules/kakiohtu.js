@@ -1,0 +1,1 @@
+Ules({ id: 'kakiohtu', nimi: 'Õhtu Kaki juures', koht: [-45.1, 0, -949.6], toas: 'kakikodu:kodu', ruumis: [2.2, -3], r: 3, nupp: 'Teeme õhtu', todo: 'joo, suitseta, räägi, oksenda ja korista ära', tasu: 6, korda: true, kui: G => { const k = G.varu.kakikodu; return !k?.tuba() || k.siin()[2] > 3.4; } });

@@ -1,0 +1,1 @@
+Ules({ id: 'savisaar', nimi: 'Savisaare kabinet', koht: [-165.3, 0, -878.6], toas: 'toompea:kabinet', r: 4, nupp: 'Mida linnapea tahab', todo: 'Toompeal elab linna vaim ja tal on asja', tasu: 40, korda: false });
