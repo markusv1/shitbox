@@ -4,12 +4,11 @@ One list per tester next to this file. This page is written by the running sessi
 
 ## Open, blocks
 
-None known at 9d3ed14c.
+None known at 38fc9573.
 
 ## Open, hurts, seen by the tester only unless it says otherwise
 
-- **Q5-S0 the Opel stops dead at the foot of three bridges on main roads**: Kadaka pst southwards (-5673 4892), Endla tn eastwards (-832 -42), checked at 038b8cd, and Narva mnt northwards (9120 -3505), checked at 9e85b81, all without a browser. `l4/osad/sillad.js`. Q5 drove all 103 bridge pieces both ways at e023b89: all others are good.
-- **Q5-S1 streets that end for the Opel**, complete list in q5.md: 12 places made by `osad/sillad.js`, 25 where a house of the map stands over the street, 5 things of handmade places. Q5 measured all streets and drove 300 at e023b89. Sample of ten of all three kinds driven by the running session at 9d3ed14c, without a browser: all ten stop the Opel from at least one side.
+- Q5-S1 streets that end for the Opel: mostly cured in 53b569e5, c87c08ee and 4748a2c2. My sample of ten at 38fc9573, without a browser: nine get through, only the slip road of Järvevana tee at 1567 866 still ends at the railing of the cut. Q5 repeats the whole list.
 - Q2-5 on foot on a bridge over water, continuing puts one on the bank, 1 to 9 m away (Q2, 016c2e7). Changed in f8ab186c by its message, being repeated.
 - **Q7 textures of visited places stay for good**: all 218 places leave 319 MB on the graphics card and 217 MB of canvases in the page (Q7, 3c13b1d); a normal 5 minute drive ends at 135 MB. With the core builder. The biggest open one for an iPhone.
 - Q2-2 slow net: continuing in a room, an autosave before the room is there puts one outside for good (Q2, 016c2e7, 4 of 4). With the core builder.
@@ -27,6 +26,8 @@ None known at 9d3ed14c.
 - Q5-N2 the room net threw one out when walking past a door: rule changed in 016c2e7, Q5 repeated rooms from A to K, none thrown out; the rest is running.
 
 - Q7-0 the graphics context taken away and given back. Checked in the browser by the running session, real page, 390x664 with touch: at 9e85b81 only sky and skyline stay and no frame is drawn any more; at 9d3ed14c the page opens again by itself in the same place, twice in a row, and the third time within a minute there is a button "Jätka". Picture `kokku/kontekst.jpg` (after, after, after, before). The button itself, the forest, the gym contest, rooms and vehicles are being tested by Q7.
+- Police error `p is not iterable`: 8fbbabe3, the empty way is now taken as no way. Read in the code, not repeated.
+- Q5-S0 the three bridges that stopped the Opel (Kadaka pst, Endla tn, Narva mnt): 53b569e5, driven both ways by the running session at 38fc9573 without a browser, all get over.
 - Q5-K1 the Opel stuck at the harbour quays: patch taken into l4 (2c46f50). Checked at 038b8cd without a browser: 126 drives at the five places, none stuck; Q5 at e023b89: 300 drives, none stuck.
 - Balti jaam, the error after the menu in the train: patch taken into l4 (71393d8).
 - Q5-T1 jumping out of a tunnel: Q5 repeated it at e023b89, 72 jumps in 6 tunnels, nobody comes out.
@@ -50,18 +51,21 @@ Cured in f8ab186c (sorted by the edge, range by the centre, a margin before a pl
 
 Not covered: pictures of how the change looks, a phone that loads slowly, texture memory.
 
+## Big places that load late (running session, 19d50df8, without a browser)
+
+The surroundings stand, the place is taken away, he is put inside its outline and the place is built around him. KUMU, T1, Linnahall: 73 tries, 54 in the Opel and 19 on foot, nobody shut in. All 113 places with a radius from 60 m: running.
+
 ## Balti jaam (baltijaam, perroonid, jaamaturg), done by the running session at 7a60c60
 
 Nothing blocking. kontroll4 --mang passes; market upstairs 19 332 triangles; 8 outer doors in and out by button; ride inside, on the roof, jumping off, coin, whistle, boiler, steps to the engine; 7 platforms from end to end and across the tracks; saving and continuing in the browser by touch in the hall, pavilion, on the platforms and three market floors (at most 0.5 m moved, room back after 2 s). Continuing in the train (browser, by touch) puts one back on the platform with the friends, on the roof the same (without a browser, 3c13b1d).
 - small: whoever stands against the train at the edge of platform 3/2 or 4/3 keeps it from leaving for as long as he stands there (`ees` in perroonid.js counts 1.8 m, the platform edge is inside that).
-- small: going to the menu in the middle of the ride and continuing without reloading the page notes one error, `tick perroonid: Cannot read properties of null (reading 'kus')`; the train runs on afterwards. Patch `patch/bj-rong-menu.patch` against 3c13b1d, tried in a copy: no error.
+- small: going to the menu in the middle of the ride and continuing without reloading the page notes one error, `tick perroonid: Cannot read properties of null (reading 'kus')`; the train runs on afterwards. Mended in l4 (71393d8).
 - small: the 3 euros for the ticket are gone when one continues in the middle of the ride.
 - small: "Hüppa maha" 78 m away lands one on the platform at the station.
 - not a fault: `kinni.js` says "perroonid: cannot be reached"; one can walk there.
 
 ## Open, small
 
-- Police: `osad politsei: p is not iterable` in game.vead when the traffic finds no way between two points (`tihe` in l4/osad/politsei.js gets an empty list). Checked at 038b8cd: drives at aterminal, dterminal, kruiis one after the other. Patch `patch/politsei-tyhi-tee.patch` against 038b8cd, tried in a copy: no error.
 
 - 26 of 56 140 houses hang more than 15 cm above the ground, 5 of them over 2 m, all five in the "Linna taga" district: 6128379, 5700383, 6130797, 6128378, 5700381. Numbers from `node tools/l4/ohus.js` at 35c5093, not looked at in pictures.
 - Shader errors never reach `game.vead` (found by the other group, l4-qa2): `kontroll4.js` cannot see them.
