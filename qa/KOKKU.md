@@ -32,6 +32,21 @@ One list per tester next to this file. This page is written by the running sessi
 - Q7-3 the map request that hangs, Q2-2 to Q2-4 (slow net, tram friends and ticket) and the textures: changed in 1933e38 and b23467c by their messages, being repeated.
 - Q7-1 graphics buffers and shader programs leaking while driving: cured in 229d538, raw numbers read by the running session (buffers 843, 834, 811 over 3 rounds, 76 programs after each).
 
+## At most 8 places on a phone, Old Town (running session, 9e85b81, touch mode, without a browser)
+
+1302 m from Toompea by Kohtuotsa, Lühike jalg, Niguliste, Harju and Raekoja plats to Viru, looked at every metre. No place is ever missing while one stands in it or within 25 m of its edge.
+
+| | nearest 8 by centre, as it is | nearest 8 by edge (`patch/kohad-serva-jargi.patch`) |
+| --- | --- | --- |
+| nearest place not built, from its edge | 68 m (toompea) | 93 m (kiek) |
+| builds on the way / places | 36 / 27 | 31 / 28 |
+| gone and back within 80 m of walking | 8 (niguliste built 4 times, kohtuotsa 3) | 1 |
+| built at a time | 8.0 | 8.0 |
+| the same with the strongest load cut (`saast` 4): nearest not built | 34 m (harju) | 80 m (harju) |
+| builds, gone and back | 19, 0 | 34, 6 |
+
+Not covered: pictures of how the change looks, a phone that loads slowly, texture memory.
+
 ## Balti jaam (baltijaam, perroonid, jaamaturg), done by the running session at 7a60c60
 
 Nothing blocking. kontroll4 --mang passes; market upstairs 19 332 triangles; 8 outer doors in and out by button; ride inside, on the roof, jumping off, coin, whistle, boiler, steps to the engine; 7 platforms from end to end and across the tracks; saving and continuing in the browser by touch in the hall, pavilion, on the platforms and three market floors (at most 0.5 m moved, room back after 2 s). Continuing in the train (browser, by touch) puts one back on the platform with the friends, on the roof the same (without a browser, 3c13b1d).
