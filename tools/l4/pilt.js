@@ -1,6 +1,6 @@
 // Pictures of level 4 without a screen, many in one run of one browser. Also the shared floor of kontroll4.js, kinni.js and linnaosad.js: server, browser, map files, choosing houses.
 const fs = require('fs'), http = require('http'), path = require('path'), { spawnSync } = require('child_process'), ROOT = path.join(__dirname, '..', '..');
-const KASUTUS = `node tools/l4/pilt.js OUT-PREFIX SHOT [SHOT...] [--view=734x343,390x664,1000x600] [--who=boge] [--touch] [--kell=15] [--ise[=150]] [--ekraan] [--op=id,id] [--step=1] [--root=folder]
+const KASUTUS = `node tools/l4/pilt.js OUT-PREFIX SHOT [SHOT...] [--view=734x343,390x664,1000x600] [--who=boge] [--touch] [--kell=15] [--ise[=150]] [--ekraan] [--op=id,id] [--step=1] [--poisid] [--tyhi] [--root=folder]
 SHOT, empty places are allowed ("295,-1029,,,8"):
   "x,z,a,pitch,dist,kell"            stand there in the city. a in radians as in the interface (0 south, 1.57 east), or degrees with a d: 90d. dist: camera behind the player. kell: hour 0-24
   "maja:571262[:a,pitch,dist,kell]"  in front of the main door of a house, looking at it; dist also moves the player away
@@ -9,6 +9,7 @@ SHOT, empty places are allowed ("295,-1029,,,8"):
   "sees:571262:0:1[:x,z,a,...]"      inside a house: id, number of the door, floor
   "asi:diivan+laud+tool"             props alone on a grey floor, side by side
 --ise      bird's eye from so many metres above, north up, without fog      --ekraan   the whole page with buttons, not only the canvas
+--poisid   the company is in the picture too      --tyhi     without the player as well
 --op       press these actions before the picture      --step     seconds of game before the picture
 Files: OUT-PREFIX-1.png ... (with several views OUT-PREFIX-1-390x664.png). Exit code 1 when something went wrong. On the common machine always: $L/lukk.sh node tools/l4/pilt.js ...`;
 const KIND = 'korter eramu ridaelamu pood toit kontor hotell kool lasteaed kirik tervis kultuur sport avalik jaam toostus ladu garaaz kuur tankla parkla tehno muu ehitus'.split(' ');
@@ -16,7 +17,7 @@ const STIIL = 'puit tallinnamaja vanalinn juugend funk stalin hrustsovka paneel9
 const TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png' };
 
 // "--n=30 a b" -> { n: '30', _: ['a', 'b'] }
-const lugemine = argv => { const o = { _: [] }; for (const a of argv) { const m = /^--([\w]+)(?:=(.*))?$/s.exec(a); m ? o[m[1]] = m[2] ?? true : o._.push(a); } return o; };
+const lugemine = argv => { const o = { _: [] }; for (const a of argv) { const m = /^--([\w-]+)(?:=(.*))?$/s.exec(a); m ? o[m[1]] = m[2] ?? true : o._.push(a); } return o; };
 const vaated = s => String(s || '734x343').split(',').map(v => { const [w, h] = v.split('x').map(Number); if (!(w > 0 && h > 0)) throw Error('bad --view ' + v); return { width: w, height: h }; });
 const nurk = s => s === '' || s == null ? undefined : /d$/.test(s) ? parseFloat(s) * Math.PI / 180 : +s;
 const arvud = s => { const l = (s || '').split(',').map(q => q.trim()); if (l.some(q => q && !isFinite(parseFloat(q)))) throw Error('not numbers: ' + s); const n = i => l[i] ? +l[i] : undefined; return { x: n(0), z: n(1), a: nurk(l[2]), pitch: nurk(l[3]), dist: n(4), kell: n(5) }; };
@@ -47,6 +48,19 @@ const PROOV = `Maailm({ id: 'a3_proov', maa: () => 0, tee(K) { if (window.PROOVK
   for (const [n, X, Z] of read) { const d = World.asjad[n], t = d?.teeb; if (t) d.teeb = function (g, ...q) { const r = t.call(this, g, ...q), m = new Set(); let tris = 0, y1 = -9, y0 = 9; g.updateMatrixWorld(true); g.traverse(c => { if (!c.isMesh) return; const e = c.geometry; tris += (e.index ? e.index.count : e.attributes.position.count) / 3 * (c.isInstancedMesh ? c.count : 1); for (const k of [].concat(c.material)) m.add(k.uuid); }); const B = new THREE.Box3().setFromObject(g); M[n] = { tris: Math.round(tris), mats: m.size, b: [B.min.x, B.min.y, B.min.z, B.max.x, B.max.y, B.max.z] }; return r; }; try { K.asi(n, X - L / 2, Z, 0, {}); } finally { if (t) d.teeb = t; } }
   K.box(-60, -.1, -60, 60, 0, 60, K.mat(0x9a9a96), false); window.PROOVKAST = [L, -z + sy]; return { piir: { x0: -60, x1: 60, z0: -60, z1: 60 }, kell: 13 }; } });`;
 
+// what all tools need in the page: into a house wherever it stands, outside a handmade place, a spot in the metres of a room
+const ABI = () => {
+  // a shader that does not compile draws nothing and says so only to the console: into the list of faults, with the key of its material
+  const R = game.R; if (R && !R.debug.onShaderError) R.debug.onShaderError = (gl, p, v, f) => { const q = R.info.programs.find(q => q.program === p), s = [v, f].map(s => (gl.getShaderInfoLog(s) || '').trim()).filter(Boolean).join(' ') || gl.getProgramInfoLog(p), t = `shader ${q ? `${q.name || q.type || ''} "${String(q.cacheKey).slice(-40)}"` : ''} does not compile: ${String(s).replace(/\s+/g, ' ').slice(0, 300)}`; if (!game.vead.includes(t)) game.vead.push(t); };
+  const W = World, P = game.P, A3 = window.A3 = {}; A3.vaata = v => { if (v.pitch !== undefined) game.cv.pitch = v.pitch; if (v.dist !== undefined) game.cv.dist = game.cv.cur = v.dist; if (v.kell !== undefined) { game.S.kell = v.kell; W.paev(v.kell); } };
+  A3.sisse = async (id, x, z, uks = 0, n = 0) => { let b = W.leiaMaja(id); if (!b) { await game.mine(x, z, 0, { near: true }); b = W.leiaMaja(id); } if (!b) throw Error('the house is not in its tile'); if (b.koht?.sees) { const e = Error('this house is the handmade place ' + b.koht.id); e.koht = b.koht.id; throw e; } await game.sisse(id, { uks, n }); };
+  A3.paika = (x, z, a) => { const f = P.f; if (!f) return; const [X, Z] = W.linna(f, x, z); P.p.set(X, W.support(X, Z, P.p.y + .5, f), Z); P.v.set(0, 0, 0); P.face = game.cv.yaw = f.a + a; };
+  // on a road at the wheel of the Opel
+  A3.auto = async (x, z, a) => { if (W.tuba) await game.valja(); await game.mine(x, z, a, {}); const c = game.car; c.p.set(x, W.support(x, z, W.ground(x, z) + 1), z); c.face = a; c.s = 0; c.hop = 0; c.kuiv = null; game.autosse(); game.step(.1); };
+  // outside: at its door if nothing else is said, dist metres away and looking at it
+  A3.kohta = async (id, v = {}) => { const m = W.meta.kohad.find(k => k.id == id); if (!m) throw Error(`no handmade place "${id}", there are: ${W.meta.kohad.map(k => k.id).join(' ')}`); await game.mine(m.x, m.z, 0, {}); const s = W.kohtS.get(id); if (s?.st != 2) throw Error('the place was not built'); let x = v.x, z = v.z ?? 0, a = v.a ?? 0; if (x === undefined) { const u = s.f.uksed[0] || { x: 0, z: 0, a: 0 }, d = v.kaugel ?? Math.min(16, (m.r || 20) * .5 + 4); x = u.x + Math.sin(u.a) * d; z = u.z + Math.cos(u.a) * d; a = u.a + Math.PI; } const [X, Z] = W.linna(s.f, x, z); await game.mine(X, Z, s.f.a + a, {}); return s; };
+};
+
 async function ava({ root = ROOT, view = '734x343', touch = false, who = 'boge', start = true, url = 'level4.html#test', muuda } = {}) {
   root = path.resolve(root); if (!fs.existsSync(path.join(root, 'level4.html'))) throw Error(`no level4.html in ${root}: merge the branch with the core first (origin/l4 or origin/l4-a2), or give --root=folder`);
   let playwright; try { playwright = require('playwright'); } catch { throw Error('playwright not found: run it through lukk.sh, or set NODE_PATH=$(npm root -g)'); }
@@ -59,7 +73,7 @@ async function ava({ root = ROOT, view = '734x343', touch = false, who = 'boge',
     // a house in a tile that is not loaded: travel there first
     let K0 = null; await p.exposeFunction('majaKoht', id => { const b = (K0 ??= kaart(root))?.id(+id); return b ? [b.x, b.z] : null; });
     await p.evaluate(() => { const f = game.sisse; game.sisse = async function (id, o) { if (typeof id == 'number' && !World.leiaMaja(id)) { const q = await majaKoht(id); if (q) await this.mine(q[0], q[1], 0); } return f.call(this, id, o); }; });
-    if (start) await p.evaluate(async w => { game.setWho(w); await game.start(); game.step(.2); }, who);
+    if (start) await p.evaluate(async w => { game.setWho(w); game.reset(); game.S.mode = 'play'; }, who); await p.evaluate(ABI);
     return { p, U, bad, sulge, root, vead: async () => [...new Set([...bad, ...await p.evaluate(() => (game.vead || []).map(v => 'plugin: ' + (typeof v == 'string' ? v : v.message || JSON.stringify(v)))).catch(e => ['game.vead cannot be read: ' + e.message.split('\n')[0]])])] };
   } catch (e) { await sulge(); throw e; }
 }
@@ -72,28 +86,29 @@ if (require.main !== module) return;
 const A = lugemine(process.argv.slice(2)), [valja, ...shotid] = A._; if (!valja || !shotid.length) { console.log(KASUTUS); process.exit(valja ? 1 : 0); }
 // one shot in the page: goes there, draws, returns the picture
 const TEE = async ({ s, o }) => {
-  const t0 = performance.now(), S = { pitch: s.v.pitch, dist: s.v.dist, kell: s.v.kell ?? o.kell }, seisa = (K, v) => { if (v.x == null) return; const c = game.G.koht(K, v.x, v.z ?? 0, v.a ?? 0); return game.mineSees ? game.mineSees(c, S) : Object.assign(game.P.p, { x: c.x, y: c.y, z: c.z }) && (game.P.face = c.face); };
-  if (s.t == 'asi') { const g = window.asjaPilt(s.nimed); return { url: g.url, m: g.m, ms: performance.now() - t0 }; }
-  if (s.t == 'linn') await game.mine(s.v.x, s.v.z, s.v.a ?? 0, S);
-  if (s.t == 'koht') { await game.koht(s.id, s.room || undefined, s.v.x == null ? S : { ...S, x: s.v.x, z: s.v.z ?? 0, a: s.v.a ?? 0 }); }
-  if (s.t == 'sees') { await game.sisse(s.id, { uks: s.uks, n: s.n, ...S, ...(s.v.x == null ? {} : { x: s.v.x, z: s.v.z ?? 0, a: s.v.a ?? 0 }) }); }
+  const t0 = performance.now(), v = s.v, S = { pitch: v.pitch, dist: v.dist, kell: v.kell ?? o.kell }; 
+  if (s.t == 'asi') { window.PROOVASJAD = s.nimed; if (World.tuba) await game.valja(); await World.avaIlm('a3_proov'); World.sulgeIlm(); await game.G.maailm('a3_proov', { p: [0, 3, Math.PI] }); const [w, d] = window.PROOVKAST; game.render(); const c = game.cam, k = Math.max(w * .62 / Math.min(1.6, c.aspect), d * .8, 1.2) + 1; c.position.set(k * .35, k * .75, k * 1.05 - d / 2); c.lookAt(0, .5, -d / 2); c.updateMatrixWorld(); for (const g of [game.P, ...game.crew]) (g.m || game.ALL[game.who].m).g.visible = false; World.joonista(game.R, c); const url = game.R.domElement.toDataURL('image/png'), i = game.R.info.render, r = { url, m: { calls: i.calls, tris: i.triangles, ms: 0 }, ms: performance.now() - t0, asjad: window.PROOVM }; await game.G.maailm(null); return r; }
+  if (s.t == 'linn') { await game.mine(v.x, v.z, v.a ?? 0, {}); }
+  if (s.t == 'koht') { if (s.room) { await game.koht(s.id, s.room); if (World.tuba?.r.room != s.room) throw Error(`no room "${s.room}" in ${s.id}`); if (v.x !== undefined) A3.paika(v.x, v.z ?? 0, v.a ?? 0); } else await A3.kohta(s.id, v); }
+  if (s.t == 'sees') { await A3.sisse(s.id, s.mx, s.mz, s.uks, s.n); if (v.x !== undefined) A3.paika(v.x, v.z ?? 0, v.a ?? 0); }
+  A3.vaata(S); for (const g of game.crew) g.peidus = !o.poisid; game.step(.1); A3.vaata(S); game.step(.034);
   for (const id of o.op) { game.opts(); game.op(id); game.step(.3); } if (o.step) game.step(o.step); const ms = performance.now() - t0; let f, up;
-  if (o.ise) { const c = game.cam, sc = game.W.scene; f = sc.fog; sc.fog = null; up = [c.up.clone(), c.far, c.position.clone(), c.quaternion.clone()]; c.up.set(0, 0, -1); c.position.set(game.P.p.x, game.P.p.y + o.ise, game.P.p.z); c.lookAt(game.P.p.x, game.P.p.y, game.P.p.z); c.far = o.ise + 400; c.updateProjectionMatrix(); c.updateMatrixWorld(); }
-  game.render(); const url = o.ekraan ? '' : game.R.domElement.toDataURL('image/png'), m = game.mootmed(); if (o.ise) { const c = game.cam; game.W.scene.fog = f; c.up.copy(up[0]); c.far = up[1]; c.position.copy(up[2]); c.quaternion.copy(up[3]); c.updateProjectionMatrix(); }
+  if (o.ise) { const c = game.cam, N = game.W.NAGU; f = [N.lahi, N.kaugus]; N.lahi = 1e5; N.kaugus = 2e5; up = [c.up.clone(), c.far, c.position.clone(), c.quaternion.clone()]; c.up.set(0, 0, -1); c.position.set(game.P.p.x, game.P.p.y + o.ise, game.P.p.z); c.lookAt(game.P.p.x, game.P.p.y, game.P.p.z); c.far = o.ise + 400; c.updateProjectionMatrix(); c.updateMatrixWorld(); }
+  if (o.tyhi) game.ALL[game.who].m.g.visible = false; game.render(); const url = o.ekraan ? '' : game.R.domElement.toDataURL('image/png'), m = game.mootmed(); if (o.ise) { const c = game.cam; [game.W.NAGU.lahi, game.W.NAGU.kaugus] = f; c.up.copy(up[0]); c.far = up[1]; c.position.copy(up[2]); c.quaternion.copy(up[3]); c.updateProjectionMatrix(); }
   return { url, m, ms, p: [game.P.p.x, game.P.p.y, game.P.p.z, game.P.face] };
 };
 const lahti = (q, K) => { const l = q.split(':'), v = s => arvud(s || ''); switch (l[0]) {
   case 'maja': { const h = K?.id(l[1]); if (!h) throw Error('no house ' + l[1] + ' in the map files'); const e = (l[2] || '').split(','), d = +e[2] || Math.min(45, Math.max(9, h.h * 1.4)), [x, z, a] = h.uks, c = a + (nurk(e[0]) || 0); return { t: 'linn', nimi: `${h.nimi} ${h.s} ${h.year}`, v: { x: x + Math.sin(c) * d, z: z + Math.cos(c) * d, a: c + Math.PI, pitch: nurk(e[1]), dist: 3, kell: e[3] ? +e[3] : undefined } }; }
   case 'koht': { const room = l[2] && !/^-?[\d.,]/.test(l[2]) ? l[2] : null; return { t: 'koht', id: l[1], room, v: v(room ? l[3] : l[2] || l[3]) }; }
-  case 'sees': return { t: 'sees', id: +l[1], uks: +l[2] || 0, n: +l[3] || 0, v: v(l[4]) };
+  case 'sees': { const h = K?.id(l[1]); if (!h) throw Error('no house ' + l[1] + ' in the map files'); return { t: 'sees', nimi: `${h.nimi} ${h.k} ${h.s}`, mx: h.uks[0] + Math.sin(h.uks[2]) * 2, mz: h.uks[1] + Math.cos(h.uks[2]) * 2, id: +l[1], uks: +l[2] || 0, n: +l[3] || 0, v: v(l[4]) }; }
   case 'asi': return { t: 'asi', nimed: l[1].split('+'), v: {} };
   default: { const o = v(q); if (o.x == null || o.z == null) throw Error('cannot read the shot "' + q + '"'); return { t: 'linn', v: o }; } } };
 (async () => {
   let M, viga = 0; const views = vaated(A.view); fs.mkdirSync(path.dirname(path.resolve(valja)), { recursive: true });
   try {
-    const K = kaart(A.root || ROOT), l = shotid.map(q => [q, lahti(q, K)]), o = { kell: A.kell ? +A.kell : 15, ise: A.ise ? +A.ise === 1 || A.ise === true ? 150 : +A.ise : 0, ekraan: !!A.ekraan, op: typeof A.op == 'string' ? A.op.split(',') : [], step: +A.step || 0 }; M = await ava({ root: A.root, view: A.view, touch: !!A.touch, who: A.who || 'boge' });
+    const K = kaart(A.root || ROOT), l = shotid.map(q => [q, lahti(q, K)]), o = { kell: A.kell ? +A.kell : 15, ise: A.ise ? +A.ise === 1 || A.ise === true ? 150 : +A.ise : 0, ekraan: !!A.ekraan, op: typeof A.op == 'string' ? A.op.split(',') : [], step: +A.step || 0, poisid: !!A.poisid, tyhi: !!A.tyhi }; M = await ava({ root: A.root, view: A.view, touch: !!A.touch, who: A.who || 'boge' });
     for (const [vi, v] of views.entries()) { if (vi) { await M.p.setViewportSize(v); await M.p.waitForTimeout(150); }
       for (const [n, [q, s]] of l.entries()) { const f = `${path.resolve(valja)}-${n + 1}${views.length > 1 ? `-${v.width}x${v.height}` : ''}.png`; let r; try { r = await M.p.evaluate(TEE, { s, o }); } catch (e) { viga = 1; console.log(`FAILED  ${q}\n        ${e.message.split('\n').slice(0, 3).join(' ')}`); continue; }
-        if (r.url) fs.writeFileSync(f, Buffer.from(r.url.split(',')[1], 'base64')); else await M.p.screenshot({ path: f }); const e = await M.vead(); if (e.length) viga = 1; console.log(`${f}\n        ${q}${s.nimi ? '  ' + s.nimi : ''}  ${v.width}x${v.height}  calls ${nr(r.m.calls)}  triangles ${nr(r.m.tris)}  build ${nr(r.m.ms)} ms, whole ${nr(r.ms)} ms${r.p ? `  at ${r.p.map(n => n.toFixed(1)).join(', ')}` : ''}\n        game.vead: ${e.length ? '\n          ' + e.join('\n          ') : 'empty'}`); } }
+        if (r.url) fs.writeFileSync(f, Buffer.from(r.url.split(',')[1], 'base64')); else await M.p.screenshot({ path: f }); const e = await M.vead(); if (e.length) viga = 1; console.log(`${f}\n        ${q}${s.nimi ? '  ' + s.nimi : ''}  ${v.width}x${v.height}  calls ${nr(r.m.calls)}  triangles ${nr(r.m.tris)}  drawing ${nr(r.m.ms)} ms, loading ${nr(r.ms)} ms${r.p ? `  at ${r.p.map(n => n.toFixed(1)).join(', ')}` : ''}\n        ${r.asjad ? Object.entries(r.asjad).map(([n, a]) => `${n} ${a.tris} triangles ${a.mats} materials`).join(', ') + '\n        ' : ''}game.vead: ${e.length ? '\n          ' + e.join('\n          ') : 'empty'}`); } }
   } catch (e) { viga = 1; console.log('FAILED  ' + e.message); } await M?.sulge(); process.exit(viga);
 })();

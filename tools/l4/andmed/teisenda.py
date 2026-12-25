@@ -215,10 +215,13 @@ for b in B:
     if y: b['y'] = b['Y'] = y; PAR[b['lo']]['year from the city inventory'] += 1
     y = aasta(b['Y'], b['k'], b['f'], b['A'], ASUMID[b['a']][0])
     if y != b['Y'] and b['y']: b['y'] = 0; PAR[b['lo']]['filler year taken out'] += 1
-    b['Y'] = y; b['s'] = stiil(b['k'], b['Y'], b['f'], b['A'], ASUMID[b['a']][0], b['H'], (b['e'].get('nimetus') or '').lower(), kivine(b), b['p']['tyyp_tekst'], b['L'], LINNAOSAD[b['lo']])
-    b['st'], b['nr'] = aadress(b['p']['ads_lahiaadress'] or (b['e'].get('taisaadress') or '').split(', ')[-1] if b['p']['ads_lahiaadress'] else '')
     nm = next((q[2] for q in b['on'] if not (q[4] == 'office' and b['k'] not in ('kontor', 'avalik'))), 0)
     if nm and len(set(q[2] for q in b['on'])) > 6 and b['on'][0][0] == 2: nm = 0
+    uus, valjast = nimest(b['k'], NIMI.get(b['id'], nm) or '', b['f'], b['A']) if b['id'] not in KASITSI else (b['k'], False); enne = b['k']
+    if uus != enne: PAR[b['lo']]['kind from the name'] += 1; b['k'] = uus
+    b['Y'] = y; S_ = lambda k: stiil(k, b['Y'], b['f'], b['A'], ASUMID[b['a']][0], b['H'], (b['e'].get('nimetus') or '').lower(), kivine(b), b['p']['tyyp_tekst'], b['L'], LINNAOSAD[b['lo']]); b['s'] = S_(enne)
+    if valjast and b['s'] != 'paekivi': b['s'] = S_(uus)
+    b['st'], b['nr'] = aadress(b['p']['ads_lahiaadress'] or (b['e'].get('taisaadress') or '').split(', ')[-1] if b['p']['ads_lahiaadress'] else '')
     b['n'] = NIMI.get(b['id'], nm); m = (b['p']['ads_lahiaadress'] or '').split('//')[1:]; b['muu'] = ', '.join(' '.join(map(str, aadress(q))) for q in m[:3])
 
 # ---------- roads
