@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Downloads the raw data of the whole country into the folder TOORED (outside the repo). One request at a time, files already there are kept.
+# Downloads the raw data of the whole country (and the forest register) into the folder TOORED (outside the repo). One request at a time, files already there are kept.
 import glob, json, os, sqlite3, sys, time, zipfile, requests
 T = os.environ.get('TOORED', os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../../toored'))
 os.makedirs(T, exist_ok=True)
@@ -10,6 +10,7 @@ FAILID = {
     'etak.zip': M % ('ETAK', 'ETAK_EESTI_GPKG.zip', 609),
     'dtm25.tif': M % ('mp_korgusmudelid', 'DTM_25m_eesti.tif', 614),
 }
+METS = (5944, 4148, -180224, -52224)                                    # the forest grid: cells across and down, x and z of its corner
 EHR = 'etak_id ehr_gid kaos_kood_peamine nimetus esmane_kasutus max_korruste_arv korgus ehitisalune_pind suletud_netopind seisund taisaadress'.split()
 
 def tombama(name, url, n=8):
@@ -53,6 +54,23 @@ def wfs(layer, name, sort, props=None, page=5000):
         if n < page: break
     print(name, 'done', i, flush=True)
 
+def mets():                                                             # the forest register: main species of every stand, burnt into a grid of 64 m cells (mets.npy)
+    import numpy as np; from rasterio.features import rasterize; from rasterio.transform import from_origin
+    out, pool = f'{T}/mets.npy', f'{T}/mets.osa.npz'
+    if os.path.exists(out): return
+    W, H, x0, z0 = METS; tf = from_origin(542000 + x0, 6588000 - z0, 64, 64); i, a = 0, np.zeros((H, W), 'uint8')
+    if os.path.exists(pool): q = np.load(pool); i, a = int(q['i']), q['a']
+    while True:
+        p = dict(service='WFS', version='2.0.0', request='GetFeature', typeNames='metsaregister:eraldis', outputFormat='application/json', srsName='EPSG:3301', count=10000, startIndex=i, sortBy='sys_id', propertyName='shape,peapuuliik_kood')
+        F = paring(G % 'metsaregister', p)['features']
+        q = [(f['geometry'], {'MA': 1, 'KU': 2}.get(f['properties']['peapuuliik_kood'], 3)) for f in F if f['geometry'] and f['properties']['peapuuliik_kood']]
+        if q: rasterize(q, out=a, transform=tf)
+        i += len(F); print('mets', i, flush=True)
+        if len(F) < 10000: break
+        if i % 100000 == 0: np.savez(pool, i=i, a=a)
+        time.sleep(1)
+    np.save(out, a); os.path.exists(pool) and os.remove(pool)
+
 def andmebaas():                                                       # the register by ETAK id, for teisenda.py
     db = sqlite3.connect(f'{T}/ehr.sqlite'); db.execute('create table if not exists ehr(id integer primary key, gid text, kood text, nim text, aasta integer, korrus integer, korgus real, pind real, netto real, seisund text, aadress text)')
     def num(v):
@@ -63,9 +81,10 @@ def andmebaas():                                                       # the reg
     db.commit(); print('ehr.sqlite', db.execute('select count(*) from ehr').fetchone()[0])
 
 if __name__ == '__main__':
-    for name in sys.argv[1:] or ['piirid', 'ehr', *FAILID]:
+    for name in sys.argv[1:] or ['piirid', 'ehr', 'mets', *FAILID]:
         if name in FAILID: tombama(name, FAILID[name])
         elif name == 'ehr': wfs('etak_tuletis:etak_ehr_hooned', 'ehr', 'fid', EHR); andmebaas()
+        elif name == 'mets': mets()
         elif name == 'piirid': wfs('ehak:asustusyksuste_piirid', 'asustus', 'fid'); wfs('ehak:linnade_piirid', 'linnad', 'fid')
         if name == 'etak.zip' and not os.path.exists(f'{T}/etak'):
             zipfile.ZipFile(f'{T}/etak.zip').extractall(f'{T}/etak'); print(os.listdir(f'{T}/etak'))

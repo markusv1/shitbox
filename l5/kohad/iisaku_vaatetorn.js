@@ -30,7 +30,6 @@
   Koht({
     id: 'iisaku_vaatetorn', nimi: 'Iisaku vaatetorn', x: OX, z: OZ, a: A, r: 26, kaugus: 900, takso: [147300, 31290, -.9],
     valis(K) {
-      K.tick(() => { const f = World.kohtS.get('iisaku_vaatetorn')?.f; if (f?.pinnad) f.pinnad = null; });
       const P = Pliiats(K), o = () => K.o, G = () => K.G, gy = (x, z) => World.ground(...K.linna(x, z)) - K.g.position.y, b = Math.min(gy(-2.3, -2.9), gy(2.3, -2.9), gy(2.3, 2.9), gy(-2.3, 2.9), 0) - .4;
       kere(P, b, 1);
       for (const [x, z] of [[-2.3, -2.9], [2.3, -2.9], [2.3, 2.9], [-2.3, 2.9]]) { P.kast(0xb0aaa0, x - .3, b, z - .3, x + .3, gy(x, z) + .3, z + .3); }

@@ -170,7 +170,7 @@ Osa(G => {
   }, used = {};
   function lause(n) { // each one once before any comes again, seldom
     if (juttT > 0 || !JUTT[n] || G.varu?.rahu || P.sc || G.S?.mode != 'play' || Math.random() > .55) return; const u = used[n] ||= []; if (u.length >= JUTT[n].length) u.length = 0; const l = JUTT[n].filter((s, i) => !u.includes(i) && s != lastJutt); if (!l.length) return; const s = pick(l), i = JUTT[n].indexOf(s); juttT = rnd(100, 190);
-    G.hiljem?.(n == 'kell' ? 6 : 1.8, () => { if (G.free && !G.free(P)) return; const g = (G.crew || []).filter(g => g.p && g.at && g.p.distanceTo(P.p) < 8); G.say(g.length && Math.random() < .6 ? pick(g) : P, s, 2.6); u.push(i); lastJutt = s; });
+    G.hiljem?.(n == 'kell' ? 6 : 1.8, () => { if (G.free && !G.free(P) || !(G.varu.jutupaus?.vaba() ?? true)) return; const g = (G.crew || []).filter(g => g.p && g.at && g.p.distanceTo(P.p) < 8); G.say(g.length && Math.random() < .6 ? pick(g) : P, s, 2.6); u.push(i); lastJutt = s; });
   }
   const BEL = [196, 220, 247, 262, 294, 175]; // each church its own bell
   function lyo(h) { const n = h % 12 || 12, l = (env.kellad || []).slice(0, 3), now = ac.currentTime; l.forEach(([, k], j) => { const f = BEL[k.id % 6] * (k.h > 60 ? .8 : 1), s = now + .6 + j * 1.1 + rnd(0, .5); for (let i = 0; i < n; i++) loogid.push([s + i * (2.2 + j * .17), k, f, 4.2, .27]); if (k.vene) for (let i = 0; i < 26; i++) loogid.push([s + i * .23, k, [784, 988, 1175, 880][i * 3 % 4], 1, .06]); }); loogid.sort((a, b) => a[0] - b[0]); if (l.length) lause('kell'); }

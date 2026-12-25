@@ -7,7 +7,6 @@
   Koht({
     id: 'saka_mois', nimi: 'Saka mõis', x: OX, z: OZ, a: 0, r: 160, kaugus: 700, takso: [138420, -5025, -2.2], etak: [304720], jata: true,
     valis(K) {
-      K.tick(() => { const f = World.kohtS.get('saka_mois')?.f; if (f?.pinnad) f.pinnad = null; });
       const P = KLINT.pliiats(K), G = () => K.G, o = K.o, mk = KLINT.kihid(K), maa = (x, z) => World.ground(OX + x, OZ + z) - K.raam.y;
       const utle = (s, a, t = 2.4) => G().say(s, K.pick(a), t), hiljem = (s, f) => G().hiljem?.(s, f);
       const silt = (t, w, h, x, y, z, a, s) => { const m = K.silt(t, w, h, s); m.position.set(x, y, z); m.rotation.y = a; return m; };

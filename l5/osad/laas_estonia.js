@@ -1,0 +1,2 @@
+// The hush round the Estonia memorial at Tahkuna: no small talk, no gags.
+Osa(G => { let oma = false; const lase = () => { if (oma) { G.varu.vait = G.varu.rahu = false; oma = false; } }; return { id: 'laas_estonia', start() { oma = false; }, cont() { lase(); }, tick() { const d = G.P.f || G.W.ilm ? 1e9 : Math.hypot(G.P.p.x + 123148, G.P.p.z - 36796); if (d < 40 && !G.varu.vait && !G.varu.rahu) { G.varu.vait = 'laas_estonia'; G.varu.rahu = true; oma = true; } else if (d > 45) lase(); } }; });

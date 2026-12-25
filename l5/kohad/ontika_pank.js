@@ -6,7 +6,6 @@
   Koht({
     id: 'ontika_pank', nimi: 'Ontika pank', x: OX, z: OZ, a: 0, r: 80, kaugus: 600, takso: [145601, -6041, 0],
     valis(K) {
-      K.tick(() => { const f = World.kohtS.get('ontika_pank')?.f; if (f?.pinnad) f.pinnad = null; });
       const P = KLINT.pliiats(K), G = () => K.G, o = K.o, mk = KLINT.kihid(K);
       const C = KLINT.kalju(K, P, { ox: OX, oz: OZ, XS, ZF, mk, reeling: x => (x >= -22 && x < -6) || (x >= 12 && x < 34) });
       const y = (x, z) => C.Y(x, z), serv = (x, d = .55) => C.at(x) + d, ytle = (s, a, b, t = 2.4) => G().say(s, K.pick(a), t);

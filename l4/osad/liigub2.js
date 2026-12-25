@@ -186,7 +186,6 @@
     return {
       id: 'liigub2', seesKa: 1, fresh: () => ({}), spec: T2,
       start() { lase(); }, cont() { lase(); },
-      opts(o) { const k = G.S.hand?.slice(3); if (!P.drink && !P.car && G.S.hand?.startsWith('t2_') && SOOK.includes(k)) o.push(G.op('t2soo', `Söö ${G.item[G.S.hand].n} ära`, () => G.drink(G.S.hand))); },
       tick(dt) {
         const fs = P.f ? [P.f] : W.lahedal;
         if (fs) for (const f of fs) if (f.koht && T2[f.koht]) for (const q of f.tegud) if (q.t2 === undefined) { q.t2 = null; paki(f, q); }
