@@ -12,8 +12,8 @@
 | maketitorn | yes (replayed on 06233e7: yes, F6 gone) | Boge 390x664, Alx computer | taxi, door | yes, tower kept | F6 | 5b62aa8 |
 | leiliproov | yes | Boge 390x664, Torja computer | taxi, door | yes | F7 F8 | uks13 |
 | spaapaev | yes (replayed on 06233e7: yes, Torja computer, closed at all 8 steps, F8 gone) | Boge 390x664, Torja computer | on foot, all 8 steps | yes | F7 F8 F9 | uks13, 6e9fbcb |
-| ylemiste | yes | Kerb 390x664, Boge computer (re-run on 6e9fbcb pending) | taxi | yes | F10 | uks13 |
-| peidus | yes | Kerb 390x664, Boge computer (re-run on 6e9fbcb pending) | walk to the pier | yes | F10 | 5b62aa8 |
+| ylemiste | yes | Kerb 390x664, Boge computer; re-run on version 18, closed after all 7 steps: yes | taxi | yes | F10 (gone) | uks13 |
+| peidus | yes | Kerb 390x664, Boge computer; re-run on c8bff00: yes | walk to the pier | yes | F10 (gone) | 5b62aa8 |
 | pommihype | yes | Boge 390x664, Torja computer, Kerb 734x343 | on foot | yes, count kept | F8 | uks13 |
 | leiljaja | yes | Boge 390x664, Torja computer | taxi, box paid, Opel drive home | yes | F11 | 5b62aa8, 6e9fbcb |
 | talisuplus | yes (re-run on 436cd4a: yes) | Boge 390x664, Torja computer | taxi | yes, the round restarts | F11 | 5b62aa8, 6e9fbcb |
@@ -26,9 +26,9 @@
 | voidusoit | yes | Torja 390x664, Kerb computer | taxi, race round 3 km | yes, during the countdown | none | 436cd4a |
 | ivitt | yes | Alx 390x664, Euro computer | taxi, iVitt shop, HC Gym | yes, after every step (390x664) | none | 436cd4a |
 | savisaar | yes | Torja 390x664, Euro computer | bus driven with the Opel, taxi | yes | F20 | 6e9fbcb to 06233e7 |
-| pyyaalx | yes (computer run pending) | Torja 390x664 and 734x343 | harku first, drive to Harku | yes | F19 | 6e9fbcb |
+| pyyaalx | yes | Torja 390x664 and 734x343, Alx computer (also drunk) | harku first, drive to Harku | yes | F19 | 6e9fbcb |
 
-Open: uksemees rapiir lovi taksojuht ylevaatus; pyyaalx on computer. Second runs of changed missions on c8bff00 under way. Rides, shops and bars are with another tester (QA 5).
+Open: uksemees rapiir lovi taksojuht ylevaatus. Second runs of changed missions on c8bff00 under way. Rides, shops and bars are with another tester (QA 5).
 
 ## Faults (none blocks a mission)
 
@@ -53,3 +53,4 @@ Open: uksemees rapiir lovi taksojuht ylevaatus; pyyaalx on computer. Second runs
 - F18 (minor, seen twice): on computer the first click on "Ülesanded" after a new game shows no list button, the second does.
 - F19 (not rechecked): harku boat tilt, "PAAT VAJUB VASAKULE" needs "Kalluta vasakule"; the counter-lean fills the boat. l4/lood/harku.js `kaldu()`.
 - F20: savisaar, after "volikiri" a whistled Opel lands in the castle yard and the arrow leads at the yard wall; the gate must be found by oneself. level4.js:63 `kutsu`, l4/osad/juht.js.
+- F21 (not one of my missions): from Harku, the task list offers "Telli takso, 6 €" for "Üks õlu" which cannot start; pressing does nothing, no message. level4.js `ulesUks()`, l4/osad/kaart.js `telli()`.
