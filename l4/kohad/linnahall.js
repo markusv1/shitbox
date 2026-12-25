@@ -320,9 +320,15 @@
     K.valgus(0, 5.4, 26, 0xe6f0ff, 60, 36); K.valgus(0, 5.4, 52, 0xe6f0ff, 60, 36); K.valgus(4, 4, 6, 0xffe0b0, 14, 16); Q.valmis(K.g, { helk });
   }
 
+  // far away: the haze of the far city, the map's own grey block folded away, and the tile's stand-in for the distances between gets this shape too
+  function kaugeks(K, o, id, bx, bz) {
+    const W0 = K.G?.W; if (!o || !W0?.vmat || !W0.TAE) return; o.material = W0.vmat({ vertexColors: true, fog: false }, { u: { uUdu: W0.TAE.uAlla }, fp: 'uniform vec3 uUdu;', f: 'float kd = distance(cameraPosition.xz, vWp.xz); diffuseColor.rgb = mix(diffuseColor.rgb * vL, uUdu, clamp(.14 + kd / 6000. + (1. - smoothstep(0., 42., vWp.y)) * .36, 0., .93));', key: 'kauge_' + id }); let tehtud = 0;
+    o.onBeforeRender = () => { for (const t of W0.tiles?.values() || []) { const v = t.vari?.get(id); if (!v || v.userData.oma) continue; const g = v.geometry; o.updateMatrixWorld(); t.g.updateMatrixWorld(); v.geometry = o.geometry.clone().applyMatrix4(new T.Matrix4().copy(v.matrixWorld).invert().multiply(o.matrixWorld)); v.material = o.material; v.userData.oma = 1; g.dispose(); } if (tehtud) return; for (const m of K.g.parent?.children || []) { const k = m.geometry?.attributes.kes, p = m.geometry?.attributes.position; if (!k) continue; for (let i = 0; i < k.count; i++) if (Math.abs(k.getX(i) - bx) < 1 && Math.abs(k.getY(i) - bz) < 1) { p.setXYZ(i, bx, -3, bz); p.needsUpdate = true; tehtud = 1; } } };
+  }
+
   Koht({ id: 'linnahall', nimi: 'Linnahall', x: KO.x, z: KO.z, a: KO.a, r: 200, kaugus: 700, etak: [28944], jata: false, takso: [708, -1930.5, 1.65],
     valis(K) { ootaMaa(K); const Q = Pliiats(K), helk = valgusHelk(); kaigutee(K, Q); plokk(K, Q); keskmine(K, Q); tiivad(K, Q); valjak(K, Q); const O = Q.valmis(K.g, { helk }); ohtu(K, O, helk); hoidja(K); for (const r of RAHVAS) K.inimene({ ...r }); tegevused(K); },
     sees: { fuajee: { tee: fuajee }, saal: { tee: saal }, jaahall: { tee: jaahall } },
-    kauge(K) { const Q = Pliiats(K), C = 0xd6d0c0, D = 0x77736c, B = (...a) => Q.k('varv', ...a); B(-28, BASE, 14, 28, P, 159, C); B(-79.5, BASE, -113, 79.5, P, 14.3, C); B(-69.5, P, -98, 69.5, TR, -1, C); B(-61.7, TR, -91.8, 61.7, R2, -6, C, { t: 'varv', tc: D }); B(-55.5, R2, -86, 55.5, R1, -12, C, { t: 'varv', tc: D }); pool(s => { B(s * 12, BASE, -96, s * 22, TOP + .8, 1, C); B(s * 12, BASE, -120, s * 22, N2, -96, C); B(s * 12, BASE, 1, s * 22, L1, 14, C); B(s * 12, BASE, -227, s * 28, W, -113, C); }); B(-12, 14, -43, 12, 17.4, -17, 0x929ba1); B(-12, BASE, -235, 12, 3.5, -190, 0x4a5a62); B(-28, BASE, 159, 28, 2, 168, C); Q.valmis(K.g); }
+    kauge(K) { const Q = Pliiats(K), C = 0xd6d0c0, D = 0x77736c, B = (...a) => Q.k('varv', ...a); B(-28, BASE, 14, 28, P, 159, C); B(-79.5, BASE, -113, 79.5, P, 14.3, C); B(-69.5, P, -98, 69.5, TR, -1, C); B(-61.7, TR, -91.8, 61.7, R2, -6, C, { t: 'varv', tc: D }); B(-55.5, R2, -86, 55.5, R1, -12, C, { t: 'varv', tc: D }); pool(s => { B(s * 12, BASE, -96, s * 22, TOP + .8, 1, C); B(s * 12, BASE, -120, s * 22, N2, -96, C); B(s * 12, BASE, 1, s * 22, L1, 14, C); B(s * 12, BASE, -227, s * 28, W, -113, C); }); B(-12, 14, -43, 12, 17.4, -17, 0x929ba1); B(-12, BASE, -235, 12, 3.5, -190, 0x4a5a62); B(-28, BASE, 159, 28, 2, 168, C); kaugeks(K, Q.valmis(K.g).varv, 'linnahall', 749, -2082); }
   });
 }

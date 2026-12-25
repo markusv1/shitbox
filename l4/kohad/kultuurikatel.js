@@ -253,9 +253,15 @@
     K.valgus(0, 3.4, 0, 0xffc080, 12, 13); K.valgus(0, 3, -9, 0xffb070, 7, 9); K.valgus(0, 14, 0, 0xb8d4f0, 8, 20); Q.valmis(K.g, { helk, ohtu: ohtuks(K) });
   }
 
+  // far away: the haze of the far city, the map's own grey block folded away, and the tile's stand-in for the distances between gets this shape too
+  function kaugeks(K, o, id, bx, bz) {
+    const W0 = K.G?.W; if (!o || !W0?.vmat || !W0.TAE) return; o.material = W0.vmat({ vertexColors: true, fog: false }, { u: { uUdu: W0.TAE.uAlla }, fp: 'uniform vec3 uUdu;', f: 'float kd = distance(cameraPosition.xz, vWp.xz); diffuseColor.rgb = mix(diffuseColor.rgb * vL, uUdu, clamp(.14 + kd / 6000. + (1. - smoothstep(0., 42., vWp.y)) * .36, 0., .93));', key: 'kauge_' + id }); let tehtud = 0;
+    o.onBeforeRender = () => { for (const t of W0.tiles?.values() || []) { const v = t.vari?.get(id); if (!v || v.userData.oma) continue; const g = v.geometry; o.updateMatrixWorld(); t.g.updateMatrixWorld(); v.geometry = o.geometry.clone().applyMatrix4(new T.Matrix4().copy(v.matrixWorld).invert().multiply(o.matrixWorld)); v.material = o.material; v.userData.oma = 1; g.dispose(); } if (tehtud) return; for (const m of K.g.parent?.children || []) { const k = m.geometry?.attributes.kes, p = m.geometry?.attributes.position; if (!k) continue; for (let i = 0; i < k.count; i++) if (Math.abs(k.getX(i) - bx) < 1 && Math.abs(k.getY(i) - bz) < 1) { p.setXYZ(i, bx, -3, bz); p.needsUpdate = true; tehtud = 1; } } };
+  }
+
   Koht({ id: 'kultuurikatel', nimi: 'Kultuurikatel', x: KO.x, z: KO.z, a: KO.a, r: 110, kaugus: 700, etak: [478565, 7031218], jata: false, takso: [649.3, -1845, 3.2],
     valis(K) { ootaMaa(K); const Q = Pliiats(K); ees(K, Q); katelhall(K, Q); kaik(K, Q); korsten(K, Q); gaasitorn(K, Q); const O = Q.valmis(K.g, { helk: valgusHelk(), ohtu: ohtuks(K) }); ohtu(K, O); hoidja(K); valisteod(K); },
     sees: { aatrium: { tee: aatrium, h: 11 }, katlasaal: { tee: katlasaal, h: 14 }, mustkast: { tee: mustkast, h: 8 }, korsten: { tee: korstnas, h: 40 } },
-    kauge(K) { const Q = Pliiats(K); Q.toru('varv', KX, KZ, [[5.1, BASE], [4.6, 7], [KR(86), 86], [3.5, 87], [KR(88), 88], [2.75, KH], [0, KH]], 8, 0x8a5644); const C = 0xa8a294; Q.k('varv', -23.7, BASE, -24, -8.2, 14.5, 0, C, { t: 'varv', tc: RG }); Q.k('varv', -8.2, BASE, -24, 23.7, 18.6, 0, C, { t: 'varv', tc: RG }); Q.k('varv', -15.5, BASE, -69, 20, 15, -24, C, { t: 'varv', tc: RS }); Q.k('varv', -13.7, BASE, -77.6, 17, 18.2, -69, 0x5a5f64); Q.k('varv', -10.4, 15, -31, -1.2, 25, -21.6, 0x555b62); Q.toru('varv', 32.6, -80.6, [[9.9, BASE], [9.9, 12.6], [0, 19]], 8, 0xb8b0a0); Q.valmis(K.g); }
+    kauge(K) { const Q = Pliiats(K); Q.toru('varv', KX, KZ, [[5.1, BASE], [4.6, 7], [KR(86), 86], [3.5, 87], [KR(88), 88], [2.75, KH], [0, KH]], 8, 0x8a5644); const C = 0xa8a294; Q.k('varv', -23.7, BASE, -24, -8.2, 14.5, 0, C, { t: 'varv', tc: RG }); Q.k('varv', -8.2, BASE, -24, 23.7, 18.6, 0, C, { t: 'varv', tc: RG }); Q.k('varv', -15.5, BASE, -69, 20, 15, -24, C, { t: 'varv', tc: RS }); Q.k('varv', -13.7, BASE, -77.6, 17, 18.2, -69, 0x5a5f64); Q.k('varv', -10.4, 15, -31, -1.2, 25, -21.6, 0x555b62); Q.toru('varv', 32.6, -80.6, [[9.9, BASE], [9.9, 12.6], [0, 19]], 8, 0xb8b0a0); kaugeks(K, Q.valmis(K.g).varv, 'kultuurikatel', 590, -1852); }
   });
 }
