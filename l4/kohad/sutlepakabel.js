@@ -140,7 +140,7 @@ globalThis.Evm ??= (() => {
     return Q;
   }
   // the inside of a plain farm house: walls, a fire or beasts, one thing to do with its own joke
-  const tuba = (t, KO, MAA) => ({ valis: true, tee(K) { const q = Evm(K, KO, MAA); q.taluraam(t, (L, W) => { const liik = t[8], X = Math.max(1.7, Math.min(L / 2 - .3, 5)), Z1 = W / 2 - .25, Z0 = Math.min(Z1 - 3.2, Math.max(-W / 2 + .3, W / 2 - 7)), kivi = liik == 'kelder' || liik == 'sepikoda'; q.tuba(-X, Z0, X, Z1, 2.5, { sein: kivi ? 'kivi' : liik == 'silikaat' ? 'tell' : liik == 'villa' ? 'laud' : 'palk', col: kivi ? 0xb8b0a0 : liik == 'silikaat' ? 0xffffff : liik == 'villa' ? 0xd8d2b4 : 0x9a7f60 }); q.uksees(0, Z1, 0); q.elu[liik](X, Z0, Z1, t[10], t[0], Z1 - Z0); }); q.valmis(); } });
+  const tuba = (t, KO, MAA) => ({ tee(K) { const q = Evm(K, KO, MAA); q.taluraam(t, (L, W) => { const liik = t[8], X = Math.max(1.7, Math.min(L / 2 - .3, 5)), Z1 = W / 2 - .25, Z0 = Math.min(Z1 - 3.2, Math.max(-W / 2 + .3, W / 2 - 7)), kivi = liik == 'kelder' || liik == 'sepikoda'; q.tuba(-X, Z0, X, Z1, 2.5, { sein: kivi ? 'kivi' : liik == 'silikaat' ? 'tell' : liik == 'villa' ? 'laud' : 'palk', col: kivi ? 0xb8b0a0 : liik == 'silikaat' ? 0xffffff : liik == 'villa' ? 0xd8d2b4 : 0x9a7f60 }); q.uksees(0, Z1, 0); q.elu[liik](X, Z0, Z1, t[10], t[0], Z1 - Z0); }); q.valmis(); } });
   return Object.assign(Evm, { tuba, toad: (l, KO, MAA) => Object.fromEntries(l.map(t => ['t' + t[0], tuba(t, KO, MAA)])) });
 })();
 (() => {
@@ -193,5 +193,5 @@ globalThis.Evm ??= (() => {
       Q.soit('tants', 1.6, .6, 'Tantsi pulmavalssi', 8, t => [.4 + Math.sin(t * 1.6) * 1.2, 0, 1.5 + Math.cos(t * 1.6) * 1.1, t * 3], { pose: (m, t) => { G().cheer?.(m, t); m.legL?.rotation.set(Math.sin(t * 6) * .4, 0, .1); m.legR?.rotation.set(-Math.sin(t * 6) * .4, 0, -.1); }, cam: [0, .3, 4.5], algul: () => { Q.utle(pi, 'NÜÜD LÄHEB'); G().hiljem?.(3.5, () => Q.utle(am, 'minuga ka')); }, lopp: () => G().add?.(60, Q.kord('ta', ['tantsisid kolm ringi ja ühe laudlina', 'sinu jalad, tema varbad', 'said pruutpärja, homme abiellud'])) });
     }); Q.valmis();
   }
-  Koht({ id: 'sutlepakabel', nimi: 'Sutlepa kabel', x: KO.x, z: KO.z, a: KO.a, r: 24, kaugus: 700, etak: [455755, 565180, ...TALUD.map(t => t[0])], jata: false, valis, sees: { kabel: { valis: true, h: 3.4, tee: kabel }, pulm: { valis: true, h: 3, tee: pulm }, ...Evm.toad(TALUD, KO, MAA) }, takso: [-5657, -798, 1], tapp: ['kabel', 'pulm', 'villa'] });
+  Koht({ id: 'sutlepakabel', nimi: 'Sutlepa kabel', x: KO.x, z: KO.z, a: KO.a, r: 24, kaugus: 700, etak: [455755, 565180, ...TALUD.map(t => t[0])], jata: false, valis, sees: { kabel: { h: 3.4, tee: kabel }, pulm: { h: 3, tee: pulm }, ...Evm.toad(TALUD, KO, MAA) }, takso: [-5657, -798, 1], tapp: ['kabel', 'pulm', 'villa'] });
 })();

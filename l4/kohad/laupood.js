@@ -140,7 +140,7 @@ globalThis.Evm ??= (() => {
     return Q;
   }
   // the inside of a plain farm house: walls, a fire or beasts, one thing to do with its own joke
-  const tuba = (t, KO, MAA) => ({ valis: true, tee(K) { const q = Evm(K, KO, MAA); q.taluraam(t, (L, W) => { const liik = t[8], X = Math.max(1.7, Math.min(L / 2 - .3, 5)), Z1 = W / 2 - .25, Z0 = Math.min(Z1 - 3.2, Math.max(-W / 2 + .3, W / 2 - 7)), kivi = liik == 'kelder' || liik == 'sepikoda'; q.tuba(-X, Z0, X, Z1, 2.5, { sein: kivi ? 'kivi' : liik == 'silikaat' ? 'tell' : liik == 'villa' ? 'laud' : 'palk', col: kivi ? 0xb8b0a0 : liik == 'silikaat' ? 0xffffff : liik == 'villa' ? 0xd8d2b4 : 0x9a7f60 }); q.uksees(0, Z1, 0); q.elu[liik](X, Z0, Z1, t[10], t[0], Z1 - Z0); }); q.valmis(); } });
+  const tuba = (t, KO, MAA) => ({ tee(K) { const q = Evm(K, KO, MAA); q.taluraam(t, (L, W) => { const liik = t[8], X = Math.max(1.7, Math.min(L / 2 - .3, 5)), Z1 = W / 2 - .25, Z0 = Math.min(Z1 - 3.2, Math.max(-W / 2 + .3, W / 2 - 7)), kivi = liik == 'kelder' || liik == 'sepikoda'; q.tuba(-X, Z0, X, Z1, 2.5, { sein: kivi ? 'kivi' : liik == 'silikaat' ? 'tell' : liik == 'villa' ? 'laud' : 'palk', col: kivi ? 0xb8b0a0 : liik == 'silikaat' ? 0xffffff : liik == 'villa' ? 0xd8d2b4 : 0x9a7f60 }); q.uksees(0, Z1, 0); q.elu[liik](X, Z0, Z1, t[10], t[0], Z1 - Z0); }); q.valmis(); } });
   return Object.assign(Evm, { tuba, toad: (l, KO, MAA) => Object.fromEntries(l.map(t => ['t' + t[0], tuba(t, KO, MAA)])) });
 })();
 (() => {
@@ -185,5 +185,5 @@ globalThis.Evm ??= (() => {
       Q.tegu('pump', -1, .3, 'Pumpa pritsi', () => { pu = 3; G().fx?.('crank'); Q.mina(Q.kord('pm', ['ÜKS KAKS ÜKS KAKS', 'mu selg', 'kes seda voolikut hoiab'])); G().hiljem?.(1.2, () => { G().fx?.('splash'); Q.puff(Q.punkt(2.6, 1.5, .4), 40, 0xbfe0ea, { sp: 2.6, up: 2.6, g: 7, s: .06, life: 1.2 }); Q.utle(pe, Q.kord('pv', ['MINA EI PÕLE', 'täpselt nägu, tubli', 'PÜKSID'])); }); G().add?.(35, Q.kord('pp', ['kustutasid Voldemari', 'vesi tuli voolikust, voolik tuli seinast', 'põrand on kustutatud, tuld polnud'])); }, 1.7);
       Q.tegu('kiiver', -X + 1, 1.5, 'Pane kiiver pähe', () => { G().fx?.('pick'); G().add?.(20, Q.kord('ki', ['kiiver on väike, pea on tühi, sobis', 'kiivris elas hiir, nüüd elab juustes', 'peegel ütles: kapten'])); }, 1.3); }); Q.valmis();
   }
-  Koht({ id: 'laupood', nimi: 'Lau külapood', x: KO.x, z: KO.z, a: KO.a, r: 22, kaugus: 700, etak: [449972, 483730, ...TALUD.map(t => t[0])], jata: false, valis, sees: { pood: { valis: true, h: 2.9, tee: pood }, kuur: { valis: true, h: 2.9, tee: kuur }, ...Evm.toad(TALUD, KO, MAA) }, takso: [-5790, -677, 5.4], tapp: ['külapood', 'pritsimaja', 'vahukomm'] });
+  Koht({ id: 'laupood', nimi: 'Lau külapood', x: KO.x, z: KO.z, a: KO.a, r: 22, kaugus: 700, etak: [449972, 483730, ...TALUD.map(t => t[0])], jata: false, valis, sees: { pood: { h: 2.9, tee: pood }, kuur: { h: 2.9, tee: kuur }, ...Evm.toad(TALUD, KO, MAA) }, takso: [-5790, -677, 5.4], tapp: ['külapood', 'pritsimaja', 'vahukomm'] });
 })();

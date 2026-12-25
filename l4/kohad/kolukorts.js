@@ -140,7 +140,7 @@ globalThis.Evm ??= (() => {
     return Q;
   }
   // the inside of a plain farm house: walls, a fire or beasts, one thing to do with its own joke
-  const tuba = (t, KO, MAA) => ({ valis: true, tee(K) { const q = Evm(K, KO, MAA); q.taluraam(t, (L, W) => { const liik = t[8], X = Math.max(1.7, Math.min(L / 2 - .3, 5)), Z1 = W / 2 - .25, Z0 = Math.min(Z1 - 3.2, Math.max(-W / 2 + .3, W / 2 - 7)), kivi = liik == 'kelder' || liik == 'sepikoda'; q.tuba(-X, Z0, X, Z1, 2.5, { sein: kivi ? 'kivi' : liik == 'silikaat' ? 'tell' : liik == 'villa' ? 'laud' : 'palk', col: kivi ? 0xb8b0a0 : liik == 'silikaat' ? 0xffffff : liik == 'villa' ? 0xd8d2b4 : 0x9a7f60 }); q.uksees(0, Z1, 0); q.elu[liik](X, Z0, Z1, t[10], t[0], Z1 - Z0); }); q.valmis(); } });
+  const tuba = (t, KO, MAA) => ({ tee(K) { const q = Evm(K, KO, MAA); q.taluraam(t, (L, W) => { const liik = t[8], X = Math.max(1.7, Math.min(L / 2 - .3, 5)), Z1 = W / 2 - .25, Z0 = Math.min(Z1 - 3.2, Math.max(-W / 2 + .3, W / 2 - 7)), kivi = liik == 'kelder' || liik == 'sepikoda'; q.tuba(-X, Z0, X, Z1, 2.5, { sein: kivi ? 'kivi' : liik == 'silikaat' ? 'tell' : liik == 'villa' ? 'laud' : 'palk', col: kivi ? 0xb8b0a0 : liik == 'silikaat' ? 0xffffff : liik == 'villa' ? 0xd8d2b4 : 0x9a7f60 }); q.uksees(0, Z1, 0); q.elu[liik](X, Z0, Z1, t[10], t[0], Z1 - Z0); }); q.valmis(); } });
   return Object.assign(Evm, { tuba, toad: (l, KO, MAA) => Object.fromEntries(l.map(t => ['t' + t[0], tuba(t, KO, MAA)])) });
 })();
 (() => {
@@ -213,5 +213,5 @@ globalThis.Evm ??= (() => {
       Q.tegu('pada', X1 - 2.5, -3.4, 'Piilu patta', () => { Q.puff(Q.punkt(X1 - 1.75, .6, -3.4), 10, 0xd8d8d0, { sp: .4, up: 1, g: -.3, s: .12, life: 1.6, grow: 2 }); G().add?.(15, Q.kord('pa', ['pajast vaatas keegi vastu', 'pada on tühi, haisu jagub', 'seal keeb kellegi kinnas'])); }, 1.3);
     }); Q.valmis();
   }
-  Koht({ id: 'kolukorts', nimi: 'Kolu kõrts', x: KO.x, z: KO.z, a: KO.a, r: 32, kaugus: 700, etak: [569753, ...TALUD.map(t => t[0])], jata: false, valis, sees: { saal: { valis: true, h: 3.1, tee: saal }, ...Evm.toad(TALUD, KO, MAA) }, takso: [-5636, -577, 2.5], tapp: ['kõrts', 'hernesupp', 'kiik'] });
+  Koht({ id: 'kolukorts', nimi: 'Kolu kõrts', x: KO.x, z: KO.z, a: KO.a, r: 32, kaugus: 700, etak: [569753, ...TALUD.map(t => t[0])], jata: false, valis, sees: { saal: { h: 3.1, tee: saal }, ...Evm.toad(TALUD, KO, MAA) }, takso: [-5636, -577, 2.5], tapp: ['kõrts', 'hernesupp', 'kiik'] });
 })();

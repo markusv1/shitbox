@@ -140,7 +140,7 @@ globalThis.Evm ??= (() => {
     return Q;
   }
   // the inside of a plain farm house: walls, a fire or beasts, one thing to do with its own joke
-  const tuba = (t, KO, MAA) => ({ valis: true, tee(K) { const q = Evm(K, KO, MAA); q.taluraam(t, (L, W) => { const liik = t[8], X = Math.max(1.7, Math.min(L / 2 - .3, 5)), Z1 = W / 2 - .25, Z0 = Math.min(Z1 - 3.2, Math.max(-W / 2 + .3, W / 2 - 7)), kivi = liik == 'kelder' || liik == 'sepikoda'; q.tuba(-X, Z0, X, Z1, 2.5, { sein: kivi ? 'kivi' : liik == 'silikaat' ? 'tell' : liik == 'villa' ? 'laud' : 'palk', col: kivi ? 0xb8b0a0 : liik == 'silikaat' ? 0xffffff : liik == 'villa' ? 0xd8d2b4 : 0x9a7f60 }); q.uksees(0, Z1, 0); q.elu[liik](X, Z0, Z1, t[10], t[0], Z1 - Z0); }); q.valmis(); } });
+  const tuba = (t, KO, MAA) => ({ tee(K) { const q = Evm(K, KO, MAA); q.taluraam(t, (L, W) => { const liik = t[8], X = Math.max(1.7, Math.min(L / 2 - .3, 5)), Z1 = W / 2 - .25, Z0 = Math.min(Z1 - 3.2, Math.max(-W / 2 + .3, W / 2 - 7)), kivi = liik == 'kelder' || liik == 'sepikoda'; q.tuba(-X, Z0, X, Z1, 2.5, { sein: kivi ? 'kivi' : liik == 'silikaat' ? 'tell' : liik == 'villa' ? 'laud' : 'palk', col: kivi ? 0xb8b0a0 : liik == 'silikaat' ? 0xffffff : liik == 'villa' ? 0xd8d2b4 : 0x9a7f60 }); q.uksees(0, Z1, 0); q.elu[liik](X, Z0, Z1, t[10], t[0], Z1 - Z0); }); q.valmis(); } });
   return Object.assign(Evm, { tuba, toad: (l, KO, MAA) => Object.fromEntries(l.map(t => ['t' + t[0], tuba(t, KO, MAA)])) });
 })();
 (() => {
@@ -181,5 +181,5 @@ globalThis.Evm ??= (() => {
       Q.tegu('kaart', 1.6, -Z + 1.1, 'Uuri kaarti', () => { Q.mina(Q.kord('kr', ['me oleme siin, kus see siin on', 'kõrts on suure punase ringi sees', 'see on Läti kaart'])); G().add?.(10, Q.kord('ks', ['õppisid pähe tee kõrtsi', 'näitasid näpuga merele', 'kaart oli tagurpidi, sina ka'])); }, 1.4);
     }); Q.valmis();
   }
-  Koht({ id: 'vabaohu', nimi: 'Vabaõhumuuseum', x: KO.x, z: KO.z, a: KO.a, r: 28, kaugus: 700, etak: [565362, ...TALUD.map(t => t[0])], jata: false, valis, sees: { pood: { valis: true, h: 2.9, tee: pood }, ...Evm.toad(TALUD, KO, MAA) }, takso: [-5792, -352, .9], tapp: ['vabaõhumuuseum', 'evm', 'rocca al mare muuseum'] });
+  Koht({ id: 'vabaohu', nimi: 'Vabaõhumuuseum', x: KO.x, z: KO.z, a: KO.a, r: 28, kaugus: 700, etak: [565362, ...TALUD.map(t => t[0])], jata: false, valis, sees: { pood: { h: 2.9, tee: pood }, ...Evm.toad(TALUD, KO, MAA) }, takso: [-5792, -352, .9], tapp: ['vabaõhumuuseum', 'evm', 'rocca al mare muuseum'] });
 })();
