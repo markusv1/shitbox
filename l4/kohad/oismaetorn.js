@@ -36,10 +36,10 @@
     }; return Q;
   }
   const G = K => K.G, suu = (K, x, y, z) => ({ p: K.g.localToWorld(new T.Vector3(x, y, z)) }), mina = (K, t, s = 2.4) => G(K).say(G(K).P, t, s), utle = (K, o, t, s = 2.4) => G(K).say(o, t, s), kord = (K, k, l) => { const n = K.o[k] = (K.o[k] || 0) + 1; return l[(n - 1) % l.length]; };
-  const inimene = (K, q) => { const p = K.inimene(q); return p?.p ? p : suu(K, q.x, (q.y || 0) + 1, q.z); }, osta = (K, n, kes, fn) => G(K).maksa(n) ? (fn(), true) : (kes ? utle(K, kes, pick(['raha enne, jutt pärast', 'võlgu ei anna, isegi mitte emale', 'tule tagasi kui pension laekub'])) : G(K).toast('Raha on puudu', 'bad'), false);
+  const inimene = (K, q) => { q = { ...q, look: { ...q.look, woman: q.look?.sugu == 'n' }, y: (q.y || 0) + (q.pose == 'istub' ? .42 : 0) }; const p = K.inimene(q); return p?.p ? p : suu(K, q.x, (q.y || 0) + 1, q.z); }, osta = (K, n, kes, fn) => G(K).maksa(n) ? (fn(), true) : (kes ? utle(K, kes, pick(['raha enne, jutt pärast', 'võlgu ei anna, isegi mitte emale', 'tule tagasi kui pension laekub'])) : G(K).toast('Raha on puudu', 'bad'), false);
   const joo = (K, n) => { const S = G(K).S; if (typeof S.drunk == 'number') S.drunk = Math.max(0, Math.min(90, S.drunk + n)); G(K).fx?.('gulp'); }, torja = K => { const g = G(K), w = g.who?.id ?? g.who; return w == 'torja' && (mina(K, 'teeme parem shotte'), true); };
-  // the evening: lit windows come, signs glow; call once in valis
-  const ohtu = (K, o) => K.tick(() => { const n = World.U?.uOo?.value ?? 0; if (o.O) o.O.visible = n > .35; PL.color.setScalar(.72 + .28 * n); });
+  // the evening: lit windows come, signs glow. Hangs on the drawing too, because the ticks of a place rest while somebody is far away or inside
+  const ohtu = (K, o) => { const f = () => { const n = World.U?.uOo?.value ?? 0; if (o.O) o.O.visible = n > .35; PL.color.setScalar(.72 + .28 * n); }; f(); K.tick(f); if (o.A) o.A.onBeforeRender = f; };
   // a small scene: the player is held by P.sc while tick(t, sc, put) moves him; put(x, y, z, a) in the metres of the place
   function lava(K) { let s = null; K.tick(dt => { if (!s) return; const p = G(K).P; s.t += dt; if (p.sc !== s.sc) { s = null; return; } if (s.t >= s.sek) { const q = s; s = null; p.sc = null; const e = q.sc.out; p.p.set(e[0], e[1] + .02, e[2]); p.face = e[3]; q.lopp?.(); } else s.tick?.(s.t, s.sc, s.pane); }); return (sek, [x, y, z, a], o) => { const p = G(K).P; if (s || p.sc) return false; const v = K.g.localToWorld(new T.Vector3(x, y, z)), n = new T.Vector3(0, 0, 1).transformDirection(K.g.matrixWorld), r = Math.atan2(n.x, n.z), sc = { x: v.x, y: v.y, z: v.z, face: a + r, cam: o.cam || [a + r + 2.6, .25, 4], out: [p.p.x, p.p.y, p.p.z, p.face], pose: (m, t) => o.pose?.(m, t, s ? s.t : 0) }; s = { t: 0, sek, tick: o.tick, lopp: o.lopp, sc, pane: (X, Y, Z, b) => { const w = K.g.localToWorld(new T.Vector3(X, Y, Z)); sc.x = w.x; sc.y = w.y; sc.z = w.z; if (b != null) sc.face = b + r; } }; p.sc = sc; return true; }; }
 
@@ -88,6 +88,7 @@
     K.tegu({ id: 'lift', x: -1.7, z: -8, y, r: 1.2, label: 'Hüppa liftis', fn: () => { G(K).fx?.('smash'); const t = kord(K, 'hype', ['lift jäi kinni, sina ka', 'lift läks solvunult keldrisse', 'keegi tuli peale, vaatas ja läks trepist', 'lift hüppas vastu']); G(K).add(35, t); G(K).hiljem(1.6, () => utle(K, teet, pick(['VEEL', 'nii jäigi mu eelmine naine siia', 'kahjutasu on üks õlu']), 2.4)); } });
   }
   function korter(K) {
+    valgeks(); K.tick(valgeks);
     const Q = Pliiats(K), y = YK; keha(Q, K, 15);
     Q.tuba(-6.4, -8.6, 8.3, -.14, y, 2.5, { sein: 0xe3d3b4, porand: 0xa9713f, lagi: 0xf6f3ea, uksed: [[[9.4, 1]], [], null, []] });
     // front wall with two wide windows looking at the pond
@@ -107,7 +108,10 @@
     K.tegu({ id: 'kass', x: 6.6, z: -6.6, y, r: 1.4, label: 'Vaata külmkappi', fn: () => { G(K).fx?.('open'); G(K).add(20, kord(K, 'kapp', ['ainult sült ja kassi rohud', 'sült liigutas, panid ukse kinni', 'leidsid õlle, see oli Arno proov', 'sees põleb tuli, keegi loeb'])); G(K).hiljem(1.3, () => utle(K, naaber, pick(['KÄED ÄRA', 'see on minu riiul', 'alumine sahtel on ühine'])), 2); } });
     K.tegu({ id: 'aken', x: -1.1, z: -1.1, y, r: 1.4, label: 'Kasta lilli', fn: () => { G(K).fx?.('splash'); G(K).add(25, 'kastsid lilli ja viisteist rõdu'); G(K).hiljem(1.5, () => utle(K, suu(K, -1.1, y - 1, 2), pick(['MAIE KURAT', 'JÄLLE VIHM', 'MUL ON PESU VÄLJAS']), 2.4)); } });
   }
+  // the light of the two open rooms follows the evening outside
+  const VAL = { taevas: 0xffffff, maa: 0x8a7a60, jou: 2 }, VAL2 = { taevas: 0xfff2de, maa: 0x9a8a74, jou: 1.6 }, valgeks = () => { const n = World.U?.uOo?.value ?? 0; VAL.jou = 2 - 1.55 * n; VAL.taevas = n > .5 ? 0x8a96c0 : 0xffffff; VAL2.jou = 1.6 - .7 * n; };
   function katus(K) {
+    valgeks();
     const Q = Pliiats(K), y = KAT, V = K.G?.V; keha(Q, K, 12); K.pind(-7.9, -19.5, 8.4, 0, y); K.pind(8.4, -19.5, 10, -2.8, y); K.pind(-9.6, -7.7, -7.9, -1.5, y); K.pind(-6.5, -21.2, -1.8, -19.5, y); K.pind(10, -18.2, 11.7, -13.7, y); Q.piire(P, y - 1, y + 3, .5); Q.lagi(-9, -20, 10, -1, y - 9, 0x4d4c4e);
     // way up, warning signs, chairs, forbidden grill, television aerial
     Q.pilt(-3.6, y, -7.98, 1, 2.05, 0, UKS); Q.pilt(-3.6, y + 2.3, -7.97, 2.4, .38, 0, TX(2)); Q.pilt(4.6, y + 1.5, -5.98, 2.2, .35, 0, TX(8)); const tool = (x, z, a, c) => { Q.kast(x, y + .3, z, .62, .06, 1.1, c, a); Q.kast(x - Math.sin(a) * .62, y + .32, z - Math.cos(a) * .62, .62, .7, .06, c, a); for (const s of [-.3, .3]) Q.kast(x + Math.cos(a) * s, y, z - Math.sin(a) * s, .05, .32, .9, 0x8a8d90, a); K.takista(x - .5, y, z - .5, x + .5, y + .4, z + .5); K.iste(x, z, a, { h: y + .36, y }); }; tool(.8, -2.6, .1, 0xd9772c); tool(2.4, -2.7, -.1, 0x2f7f9a); Q.kova(6.6, y, -4.1, .9, .7, .55, 0x2a2a2c); Q.maas(6.2, -4.35, 7, -3.85, y + .72, 0xff7a2a, undefined, Q.L); for (let i = 0; i < 5; i++) Q.kast(6.25 + i * .17, y + .74, -4.1, .07, .06, .42, 0x8a3a24); Q.kova(8.6, y, -7, .5, .35, .7, 0x3f5fa8); for (let i = 0; i < 6; i++) Q.toru(8.45 + i % 2 * .25, y + .35, -7.22 + (i >> 1) * .22, .05, .04, .2, 6, 0x8a5a1c);
@@ -123,9 +127,9 @@
     K.tegu({ id: 'antenn', x: AX + .9, z: AZ + 1.4, y, r: 1.4, label: 'Keera antenni', fn: () => { o.ant = ((o.ant || 0) + 1) % 6; const t = ['ainult lumi', 'KOLM ON', 'nüüd räägib Vene onu', 'TAGASI TAGASI', 'Soome sauna otseülekanne, ära liiguta', 'KNIGHT RIDER, KÕIK VAIT'][o.ant]; utle(K, heiki, t, 2.6); G(K).add(o.ant == 5 ? 100 : 10, o.ant == 5 ? 'leidsid Soome teleka üles' : 'keerasid antenni, maja karjus'); } });
     K.tegu({ id: 'liha', x: 6.6, z: -3.1, y, r: 1.4, label: 'Söö katusešašlõkki, 9 €', fn: () => osta(K, 9, grillija, () => { joo(K, -8); G(K).add(40, kord(K, 'liha', ['liha maitses nagu tõrvapapp', 'see oli tuvi, aga hea tuvi', 'kastsid liha antennikastmesse', 'liha põles, maja õnneks mitte'])); }) });
     K.tegu({ id: 'pyksid', x: -4.6, z: -15.6, y, r: 1.4, label: 'Proovi võõraid pükse', fn: () => { G(K).add(35, kord(K, 'pyks', ['püksid on suured, taskus on kass', 'püksid istuvad, tuul ei istu', 'taskust tuli 1987. aasta bussipilet', 'proua võttis püksid tagasi, sina olid sees'])); utle(K, pesu, pick(['RAIVO, SINA V', 'pane tagasi, need on pühapäevased', 'seljast ära']), 2.4); } });
-    K.tick((dt, t) => { ant.rotation.y = (o.ant || 0) * PI / 3 + Math.sin(t * .8) * .05; });
+    K.tick((dt, t) => { valgeks(); ant.rotation.y = (o.ant || 0) * PI / 3 + Math.sin(t * .8) * .05; });
   }
   function kauge(K) { const m = [K.mat(HELE), K.mat(SIN), K.mat(0x5a5a5e)]; const kast = (a, b, c, d, e, f, q) => K.mesh(new T.BoxGeometry(d - a, e - b, f - c), q, (a + d) / 2, (b + e) / 2, (c + f) / 2); kast(-7.9, -1, -19.5, 10, KAT + .5, 0, m[0]); for (const [a, c, d, f] of [[-9.7, -7.7, -7.8, -1.5], [9.9, -18.2, 11.8, -13.6], [-6.5, -21.3, -1.8, -19.4]]) kast(a, -1, c, d, KAT + .4, f, m[1]); kast(-7, KAT, -16, 0, KAT + 3.4, -8, m[0]); kast(1.8, KAT, -13, 7.4, KAT + 2.6, -6, m[2]); }
 
-  Koht({ id: 'oismaetorn', nimi: 'Õismäe tee 48, torn', x: -5248.6, z: 1773.6, a: 3.242, r: 26, kaugus: 600, etak: [569286], jata: false, valis, kauge, sees: { fuajee: { h: 2.7, tee: fuajee }, korter: { valis: true, h: 2.5, tee: korter }, katus: { valis: true, h: 30, tee: katus } }, takso: [-5265.3, 1761.9, 1.52], tapp: [] });
+  Koht({ id: 'oismaetorn', nimi: 'Õismäe tee 48, torn', x: -5248.6, z: 1773.6, a: 3.242, r: 26, kaugus: 600, etak: [569286], jata: false, valis, kauge, sees: { fuajee: { h: 2.7, tee: fuajee }, korter: { valis: true, h: 2.5, tee: korter, valgus: VAL2 }, katus: { valis: true, h: 30, tee: katus, valgus: VAL } }, takso: [-5265.3, 1761.9, 1.52], tapp: [] });
 }
