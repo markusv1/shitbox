@@ -9,7 +9,7 @@
       // the two outlines of stones where the ships lay
       for (const [cx, cz, L, w] of [[-7, -6, 5.6, 1.1], [3, -8, 8, 1.7]]) for (let i = 0; i <= 20; i++) for (const s of i % 20 ? [-1, 1] : [1]) { const u = i / 10 - 1, x = cx + u * L, z = cz + s * laius(u) * w, m = K.mesh(new T.DodecahedronGeometry(.17), c(0xb4b0a2), x, maa(x, z) + .06, z); m.scale.y = .6; }
       // the board with the story
-      { const x = 7, z = 1, h = maa(x, z); for (const u of [-1, 1]) B(x + u - .06, h - .4, z - .06, x + u + .06, h + 1.9, z + .06, TU, true); const s = K.silt('SALME LAEVAD\nkaks laeva ja mehed üle mere\numbes aastal 750', 2.3, 1.1, { bg: '#e8dcc0', fg: '#3a2414' }); s.position.set(x, h + 1.35, z + .09); K.g.add(s); }
+      { const x = 7, z = 1, h = maa(x, z); for (const u of [-1, 1]) B(x + u - .06, h - .4, z - .06, x + u + .06, h + 1.9, z + .06, TU, true); const s = K.silt('SALME LAEVAD\nkaks laeva ja mehed üle mere\numbes aastal 750', 2.3, 1.1, { bg: '#e8dcc0', fg: '#3a2414' }); s.position.set(x, h + 1.35, z + .09); K.g.add(s); B(x - 1.15, h + .8, z + .03, x + 1.15, h + 1.9, z + .08, TU); }
       // the play ship: planks in three strakes, high stems, a striped sail and shields
       const lx = -2, lz = 4, L = 4.6, w = 1.35, h = maa(lx, lz), P = LAAS_K.pliiats(K), N = 10;
       const ring = (i, k) => { const u = i / N * 2 - 1, r = [.35, .75, 1][k], tõus = u * u * u * u * .7; return [u * L, [.05, .4, .75][k] + tõus, laius(u) * w * r + .03]; };

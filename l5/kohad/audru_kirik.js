@@ -17,7 +17,7 @@
       P.toru(KU, -17.5, 35.4, 0, .15, .55, .45, 8); P.toru(KU, -17.5, 35.85, 0, .55, .08, .45, 8); M.rist(P, -17.5, 36.2, 0, 1.9, KU);
       M.aknad(P, 0, 7.5, [-11, -5, 1], 2, 1.4, 3.6); M.aknad(P, PI, -7.5, [-11, -5, 1], 2, 1.4, 3.6); M.aknad(P, 0, 5.4, [12], 2, 1.2, 3); M.aknad(P, H2, 17, [-2.5, 2], 2, 1, 3.2);
       M.uks(P, -20, 0, -H2, 1.8, 3.2);
-      P.nel(0xa89c88, [-27, .05, -1], [-20, .05, -1], [-20, .05, 1], [-27, .05, 1], [0, 1, 0]);
+      P.nel(0xa89c88, [-27, .23, -1], [-20, .23, -1], [-20, .23, 1], [-27, .23, 1], [0, 1, 0]);
       M.ristid(K, [[-10, 13], [-2, 14, 1.2], [6, 12.5, .9], [-6, -13], [3, -14, 1.1], [22, -2]]); P.lopp();
       K.uks(-20.15, 0, -H2, { to: 'kirik', label: 'Astu kirikusse', w: 2 });
       const G = () => K.G, o = K.o;
@@ -29,7 +29,7 @@
       kirik: { h: 10, valgus: { taevas: 0xfff6e4, maa: 0x8a7a66 }, tee(K) {
         const s = LAAS_M.saal(K, { L: 13.5, W: 6.4, h: 5.4, v: 2.8, lagi: 0xb8a684 }), G = () => K.G;
         const opet = K.inimene({ x: 11.3, z: 2.8, y: .34, a: -H2 - .4, nimi: 'õpetaja Toomas', pose: 'seisab', jutt: ['altaripilt kingiti 1872', 'võlv kannab hästi häält', 'orel on seal taga üleval', 'pingid on 19. sajandist, ära kraabi'], look: { top: 0x121214, hair: 0x6a5a48, age: 49 } });
-        s.tegu('pilt', 9.6, -1.4, 'Vaata altaripilti', () => { G().say(opet, K.pick(['Kristus ristil. Biermanni maal', 'proua kinkis kirikule', 'vaata rahulikult, kiiret pole']), 2.8); if (!K.o.pilt) { K.o.pilt = 1; G().add(40, 'vaatasid altaripilti'); } }, 1.8);
+        s.tegu('pilt', 9.6, -1.4, 'Vaata altaripilti', () => { G().say(opet, K.pick(['Kristus ristil. vana maal', 'proua kinkis kirikule', 'vaata rahulikult, kiiret pole']), 2.8); if (!K.o.pilt) { K.o.pilt = 1; G().add(40, 'vaatasid altaripilti'); } }, 1.8);
         s.tegu('laul', -6, 0, 'Laula kaasa', () => { const g = G(); g.fx('choir'); g.say(g.P, 'LAA LAA LAAAA', 2.2); g.hiljem(2.2, () => g.say(opet, K.pick(['valesti, aga südamest', 'võlv andis andeks', 'jätka kodus']), 2.4)); }, 1.6);
       } }
     }, tapp: []

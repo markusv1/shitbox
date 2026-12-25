@@ -23,7 +23,7 @@
       const TX = 0, TZ = 59, ty = maa(TX, TZ);
       for (const x of [-1, 1]) for (const z of [-1, 1]) { P.kast(0x6a5438, TX + x - .1, ty - .5, TZ + z - .1, TX + x + .1, ty + 4, TZ + z + .1); K.takista(TX + x - .1, ty - 1, TZ + z - .1, TX + x + .1, ty + 4, TZ + z + .1); }
       P.kast(0x8a7452, TX - 1.2, ty + 2.6, TZ - 1.2, TX + 1.2, ty + 2.75, TZ + 1.2); for (const z of [-1.15, 1.15]) P.kast(0x8a7452, TX - 1.2, ty + 3.6, TZ + z - .05, TX + 1.2, ty + 3.72, TZ + z + .05); for (let i = 0; i < 8; i++) P.kast(0x6a5438, TX + 1.2, ty + .25 + i * .33, TZ - .35, TX + 1.3, ty + .32 + i * .33, TZ + .35);
-      for (const x of [1.3, 2.9]) P.kast(0x6a5438, x - .07, maa(2.1, 3) - .5, 2.93, x + .07, maa(2.1, 3) + 1.9, 3.07); K.takista(1.2, maa(2.1, 3) - 1, 2.85, 3, maa(2.1, 3) + 2, 3.15);
+      for (const x of [1.3, 2.9]) P.kast(0x6a5438, x - .07, maa(2.1, 3) - .5, 2.93, x + .07, maa(2.1, 3) + 1.9, 3.07); K.takista(1.2, maa(2.1, 3) - 1, 2.85, 3, maa(2.1, 3) + 2, 3.15); P.kast(0x6a5438, 1.1, maa(2.1, 3) + 1.13, 2.91, 3.1, maa(2.1, 3) + 1.87, 2.96);
       P.lopp();
       const silt = K.silt('RIISA RABA · 4,8 km', 2, .7, { bg: '#2e5a34', fg: '#f4f0dc' }); silt.position.set(2.1, maa(2.1, 3) + 1.5, 2.9); silt.rotation.y = PI; K.g.add(silt);
       K.tegu({ id: 'silt', x: 2.1, z: 2, y: maa(2.1, 2), r: 1.6, label: 'Loe infotahvlit', fn: () => G().say(G().P, K.pick(['püsi laudteel, ütleb tahvel', 'laugas on sügavam kui paistab', 'rästik magab. ära ärata']), 2.8) });

@@ -8,9 +8,9 @@
   }); m.map.wrapS = m.map.wrapT = T.RepeatWrapping; return m; };
   // a brick block: one window bay every 3 m, one floor every 2.7 m
   const plokk = (K, P, m, x0, z0, x1, z1, h) => {
-    const sein = (a, b, n) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), u = Math.max(1, Math.round(L / 3)), v = h / 2.7; P.nel(m, [a[0], 0, a[1]], [b[0], 0, b[1]], [b[0], h, b[1]], [a[0], h, a[1]], n, [[0, 0], [u, 0], [u, v], [0, v]]); P.nel(0x6a6258, [a[0], -.8, a[1]], [b[0], -.8, b[1]], [b[0], 0, b[1]], [a[0], 0, a[1]], n); };
+    const sein = (a, b, n) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), u = Math.max(1, Math.round(L / 3)), v = h / 2.7; P.nel(m, [a[0], 0, a[1]], [b[0], 0, b[1]], [b[0], h, b[1]], [a[0], h, a[1]], n, [[0, 0], [u, 0], [u, v], [0, v]]); P.nel(0x6a6258, [a[0], -3.5, a[1]], [b[0], -3.5, b[1]], [b[0], 0, b[1]], [a[0], 0, a[1]], n); };
     sein([x0, z1], [x1, z1], [0, 0, 1]); sein([x1, z0], [x0, z0], [0, 0, -1]); sein([x1, z1], [x1, z0], [1, 0, 0]); sein([x0, z0], [x0, z1], [-1, 0, 0]);
-    P.kast(KIVI, x0 - .15, h, z0 - .15, x1 + .15, h + .3, z1 + .15); K.takista(x0, -2, z0, x1, h, z1);
+    P.kast(KIVI, x0 - .15, h, z0 - .15, x1 + .15, h + .3, z1 + .15); K.takista(x0, -3.5, z0, x1, h, z1);
   };
   Koht({
     id: 'sindi_vabrik', nimi: 'Sindi kalevivabrik', x: -3774.1, z: 113583.9, a: -.903, r: 50, kaugus: 500, etak: [95328], takso: [-3688, 113639, .72],

@@ -26,7 +26,7 @@
       kirik: { h: 10, valgus: { taevas: 0xfff6e4, maa: 0x8a7a66 }, tee(K) {
         const s = LAAS_M.saal(K, { L: 14, W: 6.8, h: 6, v: 2.6 }), G = () => K.G, P = LAAS_K.pliiats(K);
         P.kast(0x6a4a2a, -14, 3.5, -2.6, -13.2, 3.75, 2.6); for (let i = 0; i < 11; i++) P.toru(0xb8bcc4, -13.75, 3.75, -1.75 + i * .35, .09, .09, 2.3 - Math.abs(i - 5) * .22, 6); P.kast(0x6a4a2a, -13.95, 6.1, -2.1, -13.6, 6.3, 2.1); P.lopp();
-        const opet = K.inimene({ x: 11.6, z: 2.6, y: .34, a: -H2 - .4, nimi: 'õpetaja Toomas', pose: 'seisab', jutt: ['kantslil on neli evangelisti, puust', 'altarimaali maalis Laikmaa', 'orel on Riiast, aastast 1895', 'istu natuke, maantee ootab', 'su sõbrad olid vaiksed. imestan'], look: { top: 0x121214, hair: 0x6a5a4a, age: 52 } });
+        const opet = K.inimene({ x: 11.6, z: 2.6, y: .34, a: -H2 - .4, nimi: 'õpetaja Toomas', pose: 'seisab', jutt: ['kantslil on neli evangelisti, puust', 'altarimaali maalis kuulus kunstnik', 'orel on Riiast, aastast 1895', 'istu natuke, maantee ootab', 'su sõbrad olid vaiksed. imestan'], look: { top: 0x121214, hair: 0x6a5a4a, age: 52 } });
         s.tegu('orel', -11.8, 0, 'Mängi orelit', () => { const g = G(); s.heli('orel'); g.say(g.P, 'PÕÕÕM', 2); g.hiljem(2.2, () => g.say(opet, 'see oli üks noot. ilus noot', 2.6)); if (!K.o.orel) { K.o.orel = 1; g.add(80, 'vajutasid kirikuorelit'); } }, 1.6);
         s.tegu('maal', 9.4, -1.8, 'Uuri altarimaali', () => { const g = G(); g.say(g.P, K.pick(['Kristus ristil. tõsine pilt', 'raam on uhkem kui minu korter', 'keegi on kaua vaeva näinud']), 2.6); if (!K.o.maal) { K.o.maal = 1; g.add(40, 'vaatasid altarimaali'); } }, 1.8);
       } }

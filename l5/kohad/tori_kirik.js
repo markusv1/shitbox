@@ -32,12 +32,12 @@
         const tegu = K.tegu; K.tegu = d => d.id == 'kuunal' || d.id == 'korjandus' ? null : tegu(d);
         const s = LAAS_M.saal(K, { L: 15, W: 6.6, h: 7, v: 2.4, lagi: 0xb8a888 }); K.tegu = tegu;
         const G = () => K.G, P = LAAS_K.pliiats(K), sx = -13.1, sz = 5.8;
-        for (const z of [-6.55, 6.55]) for (const x of [-7, -1, 5]) { P.kast(0x4a4c50, x - .8, 1, z - .03, x + .8, 2, z + .03); for (let i = 0; i < 5; i++) P.kast(0xb8a060, x - .6, 1.14 + i * .16, z - (z > 0 ? .05 : -.03), x + .6, 1.17 + i * .16, z + (z > 0 ? -.03 : .05)); }
+        for (const z of [-6.55, 6.55]) for (const x of [-6, -2, 6]) { P.kast(0x4a4c50, x - .8, 1, z - .03, x + .8, 2, z + .03); for (let i = 0; i < 5; i++) P.kast(0xb8a060, x - .6, 1.14 + i * .16, z - (z > 0 ? .05 : -.03), x + .6, 1.17 + i * .16, z + (z > 0 ? -.03 : .05)); }
         P.lopp();
         const leek = new THREE.Mesh(new THREE.ConeGeometry(.045, .15, 5), new THREE.MeshBasicMaterial({ color: 0xffd060 })); leek.position.set(sx - .4, 1.3, sz); leek.visible = !!K.o.kuunal; K.g.add(leek); K.lahti(leek);
         const opet = K.inimene({ x: 12.4, z: 2.6, y: .34, a: -H2 - .4, nimi: 'õpetaja Rein', pose: 'seisab', jutt: ['siin palvetatakse kõigi langenute eest', 'istu, kui tahad vaikust', 'seintel on mälestustahvlid', 'kirik ehitati varemetest üles'], look: { top: 0x121214, hair: 0x9a9288, age: 60 } });
         s.tegu('kyynal', sx, sz - 1, 'Süüta mälestusküünal', () => { const g = G(); leek.visible = true; s.heli('sammud'); g.say(g.P, 'neile, kes koju ei jõudnud', 2.6); if (!K.o.kuunal) { K.o.kuunal = 1; g.add(50, 'süütasid mälestusküünla'); } });
-        s.tegu('seina', -1, -4.6, 'Vaata tahvleid', () => G().say(G().P, 'vaikne hetk', 2.4), 1.8);
+        s.tegu('seina', -2, -5.2, 'Vaata tahvleid', () => G().say(G().P, 'vaikne hetk', 2.4), 1.8);
       } }
     }, tapp: []
   });

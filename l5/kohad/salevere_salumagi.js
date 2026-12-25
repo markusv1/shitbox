@@ -36,7 +36,7 @@
       const sy = maa(8, 2.6); { const q = K.mesh(new T.ConeGeometry(.28, 1.5, 6), K.mat(0x4a4238), 8, sy + .45, 2.6); q.rotation.z = .9; } K.ring(8, 2.6, .4, -3, sy + .8);
       // snakes asleep in a crack
       for (const [x, y] of [[13.2, 1.9], [13.5, 2.05]]) { const q = K.mesh(new T.TorusGeometry(.18, .05, 5, 10, 4.6), K.mat(0x3e3a22), x, maa(13, .5) + y - 1, .55); q.rotation.y = .2; }
-      const silt = K.silt('SALEVERE SALUMÄGI', 2.2, .45, { bg: '#5a4128', fg: '#f0e4c0' }), px = 4.8, pz = 4, py = maa(px, pz); silt.position.set(px, py + 1.5, pz); K.g.add(silt); kast(px, py + .7, pz - .08, .14, 1.5, .1, 0x4a3420); K.ring(px, pz, .15, -3, py + 1.6);
+      const silt = K.silt('SALEVERE SALUMÄGI', 2.2, .45, { bg: '#5a4128', fg: '#f0e4c0' }), px = 4.8, pz = 4, py = maa(px, pz); silt.position.set(px, py + 1.5, pz); K.g.add(silt); kast(px, py + .7, pz - .08, .14, 1.5, .1, 0x4a3420); kast(px, py + 1.5, pz - .03, 2.2, .45, .04, 0x4a3420); K.ring(px, pz, .15, -3, py + 1.6);
       const G = () => K.G, o = K.o, tegu = (id, x, z, label, fn, rr = 1.6, y = maa(x, z)) => K.tegu({ id, x, z, y, r: rr, label, fn });
       tegu('allikas', ax, az + 1.2, 'Pese silmi allikas', () => { const g = G(); g.say(g.P, K.pick(['jube külm!', 'nüüd näen kaks korda selgemalt', 'vanarahvas ütleb, aitab silmade vastu', 'näen isegi Torja mõtet']), 2.6); if (!o.allikas) { o.allikas = 1; g.add(60, 'pesid silmi ohvriallikas'); } });
       tegu('sarv', 8, 3.8, 'Uuri sarve', () => { const g = G(), n = o.sarv = (o.sarv || 0) + 1; g.say(g.P, ['vanapagana sarv', 'Suur Tõll lõi, sarv lendas siia', 'teine pidavat Saaremaal olema', 'tagasi ei pane, liim on otsas'][(n - 1) % 4], 2.8); if (n == 3) g.add(50, 'kuulasid sarve loo'); });

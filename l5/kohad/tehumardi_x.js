@@ -11,7 +11,7 @@
       for (let z = 1.4; z < 13; z += 1.3) K.box(-1.1, maa(0, z) - .1, z, 1.1, maa(0, z) + .05, z + 1.15, K.mat(DO), false);
       for (let i = -3; i <= 3; i++) for (const z of [-5, -8]) if (i) { const x = i * 2.1, y = maa(x, z); K.box(x - .5, y - .2, z - .35, x + .5, y + .14, z + .35, K.mat(0xa8a498), false); }
       const y = maa(4, 4); for (const x of [3.3, 4.7]) K.box(x - .06, y - .4, 3.95, x + .06, y + .9, 4.05, K.mat(0x55524a));
-      const s = K.silt('TEHUMARDI 1944\nsiinsamas lahingus langenute mälestuseks', 1.8, .7, { bg: '#d8d4c8', fg: '#24221e' }); s.position.set(4, y + 1.15, 4.06); K.g.add(s);
+      const s = K.silt('TEHUMARDI 1944\nsiinsamas lahingus langenute mälestuseks', 1.8, .7, { bg: '#d8d4c8', fg: '#24221e' }); s.position.set(4, y + 1.15, 4.06); K.g.add(s); K.box(3.1, y + .8, 4, 4.9, y + 1.5, 4.05, K.mat(0x55524a), false);
       const lill = K.lahti(new T.Group()); K.g.add(lill); for (const [dx, c] of [[-.12, 0xf4f2ea], [0, 0xc03028], [.12, 0xf4f2ea]]) { const v = new T.Mesh(new T.CylinderGeometry(.012, .012, .34, 4), K.mat(0x3a6a30)), h = new T.Mesh(new T.SphereGeometry(.055, 7, 5), K.mat(c)); v.position.set(dx, .06, 0); v.rotation.x = 1.45; h.position.set(dx, .08, -.18); lill.add(v, h); } lill.position.set(0, .3, .72); lill.visible = !!K.o.lill;
       K.tegu({ id: 'vaikus', x: -2.2, z: 3, y: maa(-2.2, 3), r: 1.6, label: 'Seisa vaikselt', fn: () => G().say(G().P, '...', 3) });
       K.tegu({ id: 'lill', x: 0, z: 2, y: maa(0, 2), r: 1.2, label: 'Pane lill', on: () => !lill.visible, fn: () => { lill.visible = true; K.o.lill = 1; G().say(G().P, 'puhaku rahus', 2.6); } });
