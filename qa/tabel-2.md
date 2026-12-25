@@ -14,8 +14,15 @@
 | spaapaev | yes | Boge 390x664, Torja computer | on foot, all 8 steps | yes | F7 F8 F9 | uks13, 6e9fbcb |
 | ylemiste | yes | Kerb 390x664, Boge computer (re-run on 6e9fbcb pending) | taxi | yes | F10 | uks13 |
 | peidus | yes | Kerb 390x664, Boge computer (re-run on 6e9fbcb pending) | walk to the pier | yes | F10 | 5b62aa8 |
+| pommihype | yes | Boge 390x664, Torja computer, Kerb 734x343 | on foot | yes, count kept | F8 | uks13 |
+| leiljaja | yes | Boge 390x664, Torja computer | taxi, box paid, Opel drive home | yes | F11 | 5b62aa8, 6e9fbcb |
+| talisuplus | yes (re-run on 436cd4a pending) | Boge 390x664, Torja computer | taxi | yes, the round restarts | F11 | 5b62aa8, 6e9fbcb |
+| maksuamet | yes | Boge 390x664, Torja computer, Kerb 734x343 | taxi, castle doors and stairs | yes | F12 | uks13 |
+| lasnaohtu | yes | Boge 390x664, Euro computer | taxi, stairwell, bridge run | yes, at every step | F13 F14 | 6e9fbcb |
+| yksolu | yes (re-run on 436cd4a pending) | Kerb 390x664, Kak computer | bar door, walk home | yes | none | uks13, 6e9fbcb |
+| meekook | yes | Kerb 390x664, Boge computer, Alx 734x343 | taxi, three booths, swap, race, begging paths | yes (not on 734x343) | F15 | 6e9fbcb |
 
-Being played: lasnaohtu savisaar maksuamet uksemees tooliralli rapiir leiljaja pommihype talisuplus lovi yksolu meekook trenn pyyaalx taksojuht voidusoit ylevaatus ivitt, and the rides outside missions. Shops, bars and food places: not started.
+Being played: savisaar uksemees tooliralli rapiir lovi trenn pyyaalx taksojuht voidusoit ylevaatus ivitt. Rides, shops and bars are with another tester (QA 5).
 
 ## Faults (none blocks a mission)
 
@@ -29,3 +36,8 @@ Being played: lasnaohtu savisaar maksuamet uksemees tooliralli rapiir leiljaja p
 - F8: in Reval-Sport, after finishing or after continuing, no arrow to an outdoor goal from the pool or changing room. l4/osad/juht.js `toas()`.
 - F9 (fairly sure): spaapaev, after catching the trunks the arrow to the sauna leads across the pool edge; minutes of swimming along the wall, out only by "Roni välja" at some spots.
 - F10: ylemiste and peidus on phones, the mission bars cover Elu/Stress/Kusi. l4/lood/ylemiste_vesi.js:12.
+- F11: talisuplus meters over the HUD on phones (l4/osad/otsad.js:22); page error "osad sulps ... 'lava'" on arriving at Lennusulps by taxi (l4/osad/lennusulps.js `KA()`).
+- F12: maksuamet, on a phone the "käes: maksudeklaratsioonid" line wraps over the HUD; a fast double tap on the start button also picks a pile.
+- F13: lasnaohtu, on a phone the fight header covers Elu/Stress/Kusi. l4/lood/lasna_kaklus.js:50.
+- F14: lasnaohtu, peace step: buttons only within 3.4 m of the box, the arrow is hidden within 7 m of Suur Triip, so one can stand with neither. l4/lood/lasna.js step 'rahu'.
+- F15: meekook, at the bench two identical "Söö meekook ära" buttons; one finishes, the other just eats the cake (10 € for a new one). l4/lood/meekook.js.
