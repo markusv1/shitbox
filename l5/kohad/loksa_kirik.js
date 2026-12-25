@@ -76,7 +76,7 @@
       const leek = K.lahti(new T.Group()); K.g.add(leek); for (const x of [-1.5, .5]) K.mesh(K.sph(.04, 6, 4), K.mat(0xffc84a, { emissive: 0xffa020 }), x, 1.9, -12.2, leek); leek.visible = false;
       teg(K, 'kyynal', -.5, -10.4, 'Süüta küünlad', () => { leek.visible = true; fx(K, 'pick'); mina(K, 'vaikne hetk'); punkt(K, 'kyynal', 30, 'süütasid küünlad'); });
       // the six-sided pulpit with a lily on its roof
-      sil(K, 4, 0, -9, .3, .5, 1.3, PU, 6); sil(K, 4, 1.3, -9, .95, .75, 1.1, VA, 6); sil(K, 4, 2.4, -9, 1.02, 1.02, .1, KU, 6); sil(K, 4, 4.1, -9, .9, 1.05, .2, PU, 6); K.mesh(new T.ConeGeometry(.2, .5, 6), M(K, KU), 4, 4.55, -9); K.ring(4, -9, 1, 0, 2.5);
+      sil(K, 4, 0, -9, .3, .5, 1.3, PU, 6); sil(K, 4, 1.3, -9, .95, .75, 1.1, VA, 6); sil(K, 4, 2.4, -9, 1.02, 1.02, .1, KU, 6); sil(K, 4, 4.1, -9, .9, 1.05, .2, PU, 6); K.mesh(new T.ConeGeometry(.2, .5, 6), M(K, KU), 4, 4.55, -9); sil(K, 4, 4.3, -9, .03, .03, 1.3, TU, 5); K.ring(4, -9, 1, 0, 2.5);
       nali(K, 'kantsel', 3.2, -7.8, 'Vaata kantslit', ['liilia katuse peal', 'kuus nurka. lugesin üle', 'siit näeb, kes magab'], 15, 'uurisid kantslit');
       for (const z of [-7, -5.2, -3.4, -1.6, .2, 2, 3.8, 5.6]) for (const x of [-4.1, 2.9]) { kast(K, x, .42, z, 3.8, .06, .4, PU); kast(K, x, .48, z + .2, 3.8, .45, .06, PU); for (const i of [-1.85, 1.85]) kast(K, x + i, 0, z, .07, 1, .5, TU); K.takista(x - 1.9, 0, z - .2, x + 1.9, .5, z + .25); if (z == -3.4 || z == 2) for (const i of [-1, 1]) K.iste(x + i, z, PI, { h: .48 }); }
       // the organ on its gallery and the old harmonium

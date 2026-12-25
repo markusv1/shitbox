@@ -32,8 +32,8 @@
       const H = abs(12);
       P.walls(PAE, -14.3, -4.7, 14.3, 4.7, P0, H); P.walls(TUME, -14.45, -4.85, 14.45, 4.85, P0, V + 1); P.gx(KATUS, PAE, -14.3, -4.7, 14.3, 4.7, H, H + 3.4);
       for (let i = 0; i < 6; i++) { const x = -11.2 + i * 4.48; P.win(x, H - 5.4, -4.7, PI, 1.9, 4.2, 1); P.face(0x1c2428, x, V + .3, -4.85, PI, 2.4, 1.6, .03, 1); }
-      for (const s of [-1, 1]) P.win(s * 14.3, H - 5.2, 0, s * H2, 2.2, 4, 1);
-      P.face(0x5a3a28, 14.3, H - 8.2, -2.4, H2, 1.2, 2.3, .05);
+      for (const s of [-1, 1]) { const y = Math.max(H - 5.2, maa(s * 14.6, 0) + .5); P.win(s * 14.3, y, 0, s * H2, 2.2, H - 1.2 - y, 1); }
+      const uy = maa(14.6, -2.4); P.face(0x5a3a28, 14.3, uy, -2.4, H2, 1.2, 2.3, .05);
       K.takista(-14.45, P0, -4.85, 14.45, H, 4.85);
       // dam: a concrete wall behind the house, spillways to the west of it
       P.box(BET, -44, P0, 5, 26, D - .25, 8); K.takista(-44, P0, 5, 26, D - .3, 8);
@@ -52,7 +52,7 @@
       P.box(0x2a3a4a, 19.9, D, 7.6, 20, D + 1.6, 7.7); P.box(0x2a3a4a, 22, D, 7.6, 22.1, D + 1.6, 7.7);
       P.end();
       const s = K.silt('LINNAMÄE JÕUJAAM\n1924  ·  ainult väljast', 2.6, 1, { bg: '#22405a' }); s.position.set(21, D + 1.45, 7.58); s.rotation.y = PI;
-      const s2 = K.silt('MUUSEUM\nehk kunagi', 1.8, .8, { bg: '#f0e8d0', fg: '#3a2a1a' }); s2.position.set(14.36, H - 5.6, -2.4); s2.rotation.y = H2;
+      const s2 = K.silt('MUUSEUM\nehk kunagi', 1.8, .8, { bg: '#f0e8d0', fg: '#3a2a1a' }); s2.position.set(14.36, uy + 2.85, -2.4); s2.rotation.y = H2;
       K.tick((dt, t) => { vm.map.offset.y = (t * .55) % 1; });
       const kohin = () => G().fx?.('splash');
       const tegu = (id, x, z, y, label, fn) => K.tegu({ id, x, z, y, r: 1.5, label, fn });
