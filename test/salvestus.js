@@ -8,6 +8,8 @@ const must = (v, txt) => { if (!v) throw Error(txt); };
 const inPage = () => { window.G = window.game; window.til = (f, n = 60) => { n *= 10; while (!f() && n-- > 0) G.step(.1); return !!f(); }; window.nupp = t => { const l = [...document.querySelectorAll('#use button')], i = l.findIndex(b => b.textContent.includes(t)); if (i < 0) throw Error(`nuppu ${t} pole: ${l.map(b => b.textContent)}`); G.act(i); }; window.at = (x, z, y) => { G.P.v.set(0, 0, 0); G.P.p.set(x, y ?? .05, z); G.step(.15); }; window.drive = (x, z, f) => { G.car.p.set(x, 0, z); G.car.s = 0; if (f !== undefined) G.car.face = f; if (G.P.car) G.P.p.copy(G.car.p); G.step(.1); }; };
 // what must be the same after coming back
 const pilt = () => { const S = G.S; return JSON.stringify({ score: S.score, done: Object.keys(S.done || {}).sort(), euro: S.euro + (G.coins?.length && !S.dist && S.done ? G.coins.length * 5 : 0), who: G.who || localStorage.getItem('shitbox.who'), n: S.stats || S.boys }); };
+// #test stops the clock and draws nothing by itself, a phone draws all the time: from here on level 4 draws while it steps, so faults that need a drawn picture are seen too
+const joonista = () => { let g; Object.defineProperty(window, 'game', { configurable: true, get: () => g, set(v) { g = v; if (!v?.W?.tiles || !v.render) return; let viim = 0; const pilt = () => { v.render(); viim = performance.now(); }, s = v.step; v.step = function (...a) { if (performance.now() - viim > 300) pilt(); const r = s.apply(v, a); if (performance.now() - viim > 300) pilt(); return r; }; for (const n of ['mine', 'koht', 'sisse', 'valja', 'cont', 'start']) { const f = v[n]; if (f) v[n] = async function (...a) { const r = await f.apply(v, a); pilt(); return r; }; } } }); };
 const ava = async (p, url) => { await p.goto('about:blank'); await p.goto(url); await p.waitForSelector('#load', { state: 'detached', timeout: 60000 }); await p.evaluate(inPage); };
 async function samm(p, U, osa, [name, enne, edasi, o = {}]) {
   if (o.uus !== false) { await ava(p, U + osa.url); await p.evaluate(w => { localStorage.removeItem('shitbox.save'); G.setWho(w); G.start(true); G.step(.2); }, o.who || osa.who || 'boge'); }
@@ -20,7 +22,7 @@ async function samm(p, U, osa, [name, enne, edasi, o = {}]) {
   await p.evaluate(() => { document.getElementById('jatka').onclick(); }); const b = await p.evaluate(`(${pilt})()`); must(a == b, `${name}: enne ${a} pärast ${b}`);
   const v = await p.evaluate(() => Salv.vead); must(!v.length, name + ': ' + v); await p.evaluate(() => G.step(.15)); const r = edasi ? await p.evaluate(edasi) : await p.evaluate(() => { G.step(2); return G.S.mode == 'play'; }); must(r === true, `${name}: pärast jätkamist ei lähe edasi (${r}) ` + await p.evaluate(() => JSON.stringify({ mode: G.S.mode, k: G.S.k ?? G.rp?.k, fix: G.S.fix, opel: G.S.opel, opts: G.opts().map(o => o.id) })));
 }
-const OSAD = {}; module.exports = { OSAD, samm, ava, inPage, must };
+const OSAD = {}; module.exports = { OSAD, samm, ava, inPage, must, joonista };
 
 // ---------- level 1
 OSAD['1 viru'] = { url: '#test', who: 'kerb', sammud: [
@@ -97,7 +99,7 @@ OSAD['1 tõmba'] = { url: '#test', who: 'euro', sammud: [
 OSAD['1 level2'] = { url: '#test', who: 'vargas', sammud: [
   O('LEVEL 2 poole', () => { kutsu(4); til(() => G.rp.k == 3, 30); lopp0 = 1; const g = G.habe; at(g.p.x + .8, g.p.z); G.op('torja'); til(() => G.rp.k == 5, 50); at(G.SITE.x, G.SITE.z + 1); G.op('poisid'); if (!til(() => G.rp.k == 8 && G.crew.every(g => g.pt == 'sees'), 50)) return false; at(G.car.p.x, G.car.p.z - 2.2); G.op('drive'); drive(-40, 27, -1.5); }, () => { if (!G.P.car || Math.abs(G.car.p.x + 40) > 3) return 'auto on mujal'; G.car.p.set(G.GOAL.x + 9, 0, G.GOAL.z); G.car.face = -Math.PI / 2; G.car.s = 8; return til(() => G.rp.k == 9, 8) && JSON.parse(localStorage.getItem('shitbox.save')).lvl == 2; })
 ], lisa: async (p, U) => { // the page is closed while level 2 is loading, then the menu of level 1 leads to level 2
-  await ava(p, U + '#test'); await p.evaluate(() => { G.setWho('euro'); G.start(true); G.S.euro = 35; G.step(.2); G.nextLevel(); }); await ava(p, U + '#test'); must(await p.textContent('#jatka') == 'Jätka mängu (level 2)', 'menüüs pole level 2'); await p.evaluate(() => document.getElementById('jatka').click());
+  await ava(p, U + '#test'); await p.evaluate(() => { G.setWho('euro'); G.start(true); G.S.euro = 35; G.step(.2); G.nextLevel(); }); await ava(p, U + '#test'); must(await p.textContent('#jatka') == 'Jätka mängu (level 2, Kak)', 'menüüs pole level 2'); await p.evaluate(() => document.getElementById('jatka').click());
   await p.waitForURL(/level2/, { timeout: 60000 }); await p.waitForFunction(() => document.body.classList.contains('playing'), null, { timeout: 60000 }); await p.waitForFunction(() => document.getElementById('clock').textContent == '35 €', null, { timeout: 20000 }); must(await p.evaluate(() => localStorage.getItem('shitbox.who')) == 'euro', 'vale tegelane level 2 alguses');
 } };
 // ---------- level 1, the parts of version 6. Every step is played to the very end of its story after coming back
@@ -229,7 +231,7 @@ async function samm4(p, U, who, [name, enne, edasi]) {
 const kond = async () => { const a = G.P.p.clone(); for (let i = 0; i < 4 && G.P.p.distanceTo(a) < 1; i++) { G.cv.yaw = i * Math.PI / 2; G.key.KeyW = true; G.step(1.2); G.key.KeyW = false; } return G.P.p.distanceTo(a) > 1 || 'ei saa liikuda'; };
 const LINN = [
   ['tänaval', () => { G.key.KeyW = true; G.step(2); G.key.KeyW = false; }, kond],
-  ['Opelis', async () => { await G.autosse(); G.key.KeyW = true; G.step(5); G.key.KeyW = false; return G.P.car && G.car.s > 3; }, () => { const a = G.car.p.clone(); G.key.KeyW = true; G.step(4); G.key.KeyW = false; return G.car.p.distanceTo(a) > 4 || 'Opel ei sõida'; }],
+  ['Opelis', async () => { await G.autosse(); G.key.KeyW = true; G.step(2.5); /* later somebody may drive in front of him */ G.key.KeyW = false; return G.P.car && G.car.s > 3; }, () => { const a = G.car.p.clone(); G.key.KeyW = true; G.step(4); G.key.KeyW = false; return G.car.p.distanceTo(a) > 4 || 'Opel ei sõida'; }],
   ['majas teisel korrusel', async () => { const b = G.tiles.flatMap(t => t.b).find(b => b.k == 'korter' && b.f > 2); await G.sisse(b.id, { n: 1 }); G.step(.3); }, async () => { await G.valja(); G.step(.3); return !G.G.kus.sees; }]
 ];
 OSAD['4 linn'] = { url: 'level4.html#test', sammud: [], osa: (p, U, w, nimi) => samm4(p, U, w, LINN.find(s => s[0] == nimi)), lisa: async (p, U) => { for (const w of WHO) for (const s of LINN) await samm4(p, U, w, s); } };
@@ -240,7 +242,7 @@ if (require.main === module) (async () => {
   const args = process.argv.slice(2), names = Object.keys(OSAD).filter(n => !args.length || args.some(a => n.includes(a))); if (args[0] == 'nimekiri') return console.log(Object.keys(OSAD).join('\n')); const bad = [];
   const srv = http.createServer((q, r) => { let f = path.normalize(decodeURIComponent(q.url.split('?')[0])); if (f == '/') f = '/index.html'; fs.readFile(path.join(root, f), (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': TYPE[path.extname(f)] || 'application/octet-stream' }); r.end(e ? '' : d); }); });
   await new Promise(r => srv.listen(0, r)); const U = `http://localhost:${srv.address().port}/`, b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] }), only = process.env.SAMM;
-  for (const n of names) { const osa = OSAD[n], c = await b.newContext({ viewport: { width: 480, height: 300 } }), p = await c.newPage(); p.setDefaultNavigationTimeout(90000); let err = []; p.on('pageerror', e => err.push(e.message)); const t0 = Date.now();
+  for (const n of names) { const osa = OSAD[n], c = await b.newContext({ viewport: { width: 480, height: 300 } }), p = await c.newPage(); await p.addInitScript(joonista); p.setDefaultNavigationTimeout(90000); let err = []; p.on('pageerror', e => err.push(e.message)); const t0 = Date.now();
     const go = async (nm, f) => { if (only && !nm.includes(only)) return; err = []; const t = Date.now(); let m = ''; try { await f(); if (err.length) m = err[0]; } catch (e) { m = e.message.split('\n')[0].slice(0, 600); } if (m) bad.push(`${n}: ${m}`); console.log(m ? 'KATKI' : 'ok   ', n + ', ' + nm, ((Date.now() - t) / 1000).toFixed(1) + ' s', m); };
     for (const s of osa.sammud) await go(s[0], () => samm(p, U, osa, s)); if (osa.lisa) await go('kõik', () => osa.lisa(p, U)); await c.close(); console.log(`      ${n}: ${((Date.now() - t0) / 1000).toFixed(0)} s`); }
   await b.close(); srv.close(); if (bad.length) { console.log('\nSalvestamine on katki:\n' + bad.join('\n')); process.exit(1); } console.log('\nSalvestamine töötab');

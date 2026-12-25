@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="et"><head><meta charset="utf-8"><title>Shitbox level 2</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#33261b">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=PT+Sans:wght@400;700&display=swap">
 <style>
@@ -48,7 +48,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:1
 @media(orientation:landscape) and (max-height:500px){#inv{grid-template-columns:1fr 1fr;width:min(74vw,560px);padding:12px}#inv>b,#inv p,#inv .kinni{grid-column:1/-1;margin:0}}
 @media(max-width:700px) and (orientation:portrait){.touch #toasts{max-width:44vw;font-size:14px}.touch #toasts div{white-space:normal}.touch #toasts .huge{font-size:16px}}
 #jatka{background:#2f7a3f!important;box-shadow:0 4px 0 #17401f!important}#jatka[hidden]{display:none}.row:has(>#jatka[hidden]){display:none}
-@media(orientation:portrait){.touch.driving #use{bottom:calc(172px + env(safe-area-inset-bottom,0px))}.touch.driving #use button{padding-top:7px;padding-bottom:7px;min-height:0}}
+@media(orientation:portrait){.touch.driving #use{bottom:172px}.touch.driving #use button{padding-top:7px;padding-bottom:7px;min-height:0}}
 .row.hop{gap:8px;margin-top:8px}.row.hop button,#menu .row.hop button{background:#1f5f86;box-shadow:0 3px 0 #123a54;min-height:42px;padding:0 14px}
 #raadio{position:fixed;left:16px;bottom:78px;display:none;background:#0005;color:#fff6df;border:0;border-radius:5px;padding:5px 10px;font-size:13px;opacity:.6;z-index:4}#raadio kbd{font-size:11px;padding:1px 5px;margin-right:6px}.playing.driving #raadio{display:block}.touch #raadio{left:12px;bottom:158px;font-size:12px;min-height:32px;padding:4px 10px}.touch #raadio kbd{display:none}
 #bDrift{position:fixed;right:160px;bottom:32px;width:72px;height:72px;border-radius:50%;border:2px solid #fff6df88;background:#2f6f9cd0;color:#fff6df;font-weight:700;font-size:15px;padding:0;display:none;touch-action:none;z-index:4}#bDrift.on{background:#c94b3a}.touch.playing.libe #bDrift{display:block}.kino #raadio{display:none!important}
@@ -58,6 +58,10 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:1
 .touch #fx{font-size:13px!important;line-height:1.2}.touch.playing #says{z-index:4}.touch #use:has(button:nth-child(7)){gap:5px}.touch #use:has(button:nth-child(7)) button{min-height:38px;padding:3px 9px;font-size:14px}.touch #toasts div:nth-child(n+4){display:none}
 @media(max-width:700px) and (orientation:portrait){.touch #fx{max-width:47vw}.touch #toasts .huge{line-height:1.2}}
 @media(orientation:landscape) and (max-height:500px){.touch #fx{max-width:290px}.touch #toasts{max-width:calc(100vw - 490px)}.touch #toasts .huge{line-height:1.15}.touch #nool{top:141px}}
+/* the notch and the home bar: --nv left, --np right, --ny top, --na bottom, what the usual margins do not cover yet. All of it is 0 on a screen without them */
+:root{--nv:max(0px,calc(env(safe-area-inset-left,0px) - 10px));--np:max(0px,calc(env(safe-area-inset-right,0px) - 10px));--ny:max(0px,calc(env(safe-area-inset-top,0px) - 6px));--na:max(0px,calc(env(safe-area-inset-bottom,0px) - 8px))}#says{padding:var(--ny) var(--np) var(--na) var(--nv)}.panel{border:0 solid #0000;border-width:var(--ny) var(--np) var(--na) var(--nv)}#top{right:calc(16px + var(--np));top:calc(10px + var(--ny))}#todo{translate:0 var(--ny)}#inv{max-height:calc(100dvh - 24px - 2*max(var(--ny),var(--na)))}
+#use{translate:0 calc(-1*var(--na))}#joy{translate:var(--nv) calc(-1*var(--na))}#pad{translate:calc(-1*var(--np)) calc(-1*var(--na))}@media(max-width:1000px){.touch #todo{left:calc(12px + var(--nv));right:calc(12px + var(--np))}}@media(orientation:landscape) and (max-height:500px){.touch #use{width:calc(100vw - 350px - var(--nv) - var(--np))}}
+#fx,#toasts{translate:var(--nv) var(--ny)}#stars{translate:calc(-1*var(--np)) var(--ny)}#raadio,#jook{translate:var(--nv) calc(-1*var(--na))}#bDrift,#gauge{translate:calc(-1*var(--np)) calc(-1*var(--na))}#nool.par{translate:calc(-1*var(--np))}#nool.vas{translate:var(--nv)}@media(orientation:landscape) and (max-height:500px){.touch #toasts{max-width:calc(100vw - 490px - var(--nv) - var(--np))}}
 </style></head>
 <body>
 <script src="lae.js"></script><script>window.EDASI=new URLSearchParams(location.search);if(EDASI.has("edasi")){let t=+EDASI.get("edasi")||0;const n=Date.now();if(n-t>60000||t>n)t=n-9000;Lae(t,()=>{window.LAETUD?LAETUD():window.LAETUD=1})}</script>
