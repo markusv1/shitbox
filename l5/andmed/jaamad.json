@@ -124,7 +124,7 @@
 {"id":"b_kohtla_jarve","n":"Kohtla-Järve","x":144642,"z":-917,"k":"buss"},
 {"id":"b_kuressaare","n":"Kuressaare","x":-130384,"z":129875,"k":"buss","suur":1},
 {"id":"b_kardla","n":"Kärdla","x":-114009,"z":47033,"k":"buss","suur":1},
-{"id":"b_narva","n":"Narva","x":196630,"z":-636,"k":"buss","suur":1},
+{"id":"b_narva","n":"Narva","x":196700,"z":-660,"k":"buss","suur":1},
 {"id":"b_paide","n":"Paide","x":47681,"z":59657,"k":"buss","suur":1},
 {"id":"b_parnu","n":"Pärnu","x":-12464,"z":116164,"k":"buss","suur":1},
 {"id":"b_polva","n":"Põlva","x":137644,"z":149403,"k":"buss","suur":1},

@@ -4,12 +4,13 @@ Osa(G => {
   // station frames; ala: where the button is, maha: where one gets off (both in the metres of the station)
   const J = {
     rapla: { koht: 'rapla_jaam', x: 5854.2, z: 48318.95, a: 2.128, ala: [[-30, 13.8, 46, 19.9]], maha: [8, 17.6], suund: Math.PI, sinna: 'tln', nupp: 'Sõida Tallinna', nimi: 'Rapla' },
-    tln: { koht: 'perroonid', x: -215.99, z: -1382.6, a: .5751, ala: [[20, 17.6, 66, 24]], maha: [52, 21], suund: Math.PI / 2, sinna: 'rapla', nupp: 'Sõida Raplasse', nimi: 'Balti jaam' }
+    tln: { koht: 'perroonid', x: -215.99, z: -1382.6, a: .5751, ala: [[20, 17.6, 66, 24]], maha: [52, 21], suund: Math.PI / 2, sinna: 'rapla', nupp: 'Sõida Raplasse', nimi: 'Balti jaam' },
+    narva: { koht: 'narva_jaam', x: 196637.2, z: -660.7, a: -.365, ala: [[-30, 9.5, 40, 18.4]], maha: [12, 14], suund: Math.PI, sinna: 'tln', nupp: 'Sõida Tallinna', nimi: 'Narva', hind: 16 }
   };
   const maailma = (j, [x, z]) => [j.x + x * Math.cos(j.a) + z * Math.sin(j.a), j.z - x * Math.sin(j.a) + z * Math.cos(j.a)];
   const kohal = (j, p) => { const dx = p.x - j.x, dz = p.z - j.z, x = dx * Math.cos(j.a) - dz * Math.sin(j.a), z = dx * Math.sin(j.a) + dz * Math.cos(j.a); return j.ala.some(([x0, z0, x1, z1]) => x > x0 && x < x1 && z > z0 && z < z1); };
   // the whole network; the two handmade stations keep their own frames
-  const KASITSI = { r_rapla: 'rapla', r_tallinn: 'tln' }; let jaam = new Map(), liinid = {};
+  const KASITSI = { r_rapla: 'rapla', r_tallinn: 'tln', r_narva: 'narva' }; let jaam = new Map(), liinid = {};
   fetch('l5/andmed/jaamad.json').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(d => { for (const j of d.jaamad) jaam.set(j.id, KASITSI[j.id] ? Object.assign(J[KASITSI[j.id]], { id: j.id, k: j.k }) : { ...j, nimi: j.n }); liinid = d.liinid; }).catch(e => G.viga('jaamad.json', e));
   const olemas = j => G.W.olemas.has(Math.floor(j.x / 256) * 4096 + Math.floor(j.z / 256)); // nowhere to go where the map has nothing
   const km = (a, b) => Math.hypot(a.x - b.x, a.z - b.z) / 1000;
@@ -55,7 +56,7 @@ Osa(G => {
   // the stations in reach of his feet
   const siin = () => {
     const tuba = G.kus.sees; if (tuba) return tuba.id == 'rapla_jaam' && tuba.room == 'vagun' ? { otse: 'rapla', l: [jaam.get('r_rapla')] } : { l: [] };
-    const otse = Object.keys(J).find(k => kohal(J[k], G.P.p)) || null, l = otse ? [jaam.get(J[otse].id || (otse == 'tln' ? 'r_tallinn' : 'r_rapla'))] : [];
+    const otse = Object.keys(J).find(k => kohal(J[k], G.P.p)) || null, l = otse ? [jaam.get(J[otse].id || 'r_' + (otse == 'tln' ? 'tallinn' : otse))] : [];
     for (const j of jaam.values()) if (!j.ala && !l.some(q => q?.k == j.k) && Math.hypot(G.P.p.x - j.x, G.P.p.z - j.z) < JAAMA[j.k]) l.push(j);
     return { otse, l };
   };
@@ -64,7 +65,7 @@ Osa(G => {
   function alusta(a, b, hind) {
     if (!voib()) return; const ots = G.kus.sees ? null : [G.P.p.x, G.P.p.y, G.P.p.z, G.P.face];
     if (!ots) { const [x, z, f] = maha(a); G.tele(x, z, f); } const out = ots || [G.P.p.x, G.P.p.y, G.P.p.z, G.P.face];
-    const jutud = a.ala && b.ala ? JUTUD[b == J.tln ? 'tln' : 'rapla'] : MUJAL[a.k || 'rong']; let n = Math.random() * jutud.length | 0; if (n == eelmine) n = (n + 1) % jutud.length; eelmine = n;
+    const jutud = a == J.rapla && b == J.tln ? JUTUD.tln : a == J.tln && b == J.rapla ? JUTUD.rapla : MUJAL[a.k || 'rong']; let n = Math.random() * jutud.length | 0; if (n == eelmine) n = (n + 1) % jutud.length; eelmine = n;
     soit = { S: G.S, a, b, out, hind, buss: a.k == 'buss', t: 0, osa: 0, i: 0, read: jutud[n] };
     hoia(out[0], out[2], out[3], out); kast.replaceChildren(rida('b', `${a.nimi} - ${b.nimi}`), rida('i', ''), rida('p', ''), rida('p', ''), rida('small', 'puuduta, et kiiremini')); kast.hidden = false; G.fx('horn');
   }
@@ -86,7 +87,7 @@ Osa(G => {
   return {
     id: 'rong', fresh: () => ({ soite: 0 }), start: lopp, cont: lopp, quiet: () => !!soit, tick,
     opts(o) {
-      if (!voib()) return; const { otse, l } = siin(); if (otse) { const a = J[otse]; o.push(G.op('rong_' + otse, `${a.nupp} ${HIND} €`, () => alusta(a, J[a.sinna], HIND))); }
+      if (!voib()) return; const { otse, l } = siin(); if (otse) { const a = J[otse]; o.push(G.op('rong_' + otse, `${a.nupp} ${a.hind || HIND} €`, () => alusta(a, J[a.sinna], a.hind || HIND))); }
       for (const j of l) if (j && sihid(j).length > (otse && j.ala ? 1 : 0)) o.push(G.op('soit_' + j.k, `Sõida ${otse && j.ala ? 'mujale ' : ''}${j.k == 'buss' ? 'bussiga' : 'rongiga'}`, () => valik(j)));
     }
   };
