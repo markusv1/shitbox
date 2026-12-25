@@ -27,7 +27,7 @@
     const sihid = () => [...NELI.filter(id => !(o().kaasas || []).includes(id) && (id == viimane() || viia().includes(id))).map(id => ({ k: 'a:' + id, n: ASI[id].n, x: ASI[id].x, z: ASI[id].z })), ...(viia().length ? viia() : [viimane()]).map(id => ({ k: 't:' + id, n: TOO[id].n, x: TOO[id].x, z: TOO[id].z }))], siht = () => { const l = sihid(), q = l.find(q => q.k == o().siht); return q || l.sort((a, b) => Math.hypot(a.x - P.p.x, a.z - P.p.z) - Math.hypot(b.x - P.p.x, b.z - P.p.z)).sort((a, b) => (a.k[0] == 'a' ? 0 : 400) - (b.k[0] == 'a' ? 0 : 400) + (Math.hypot(a.x - P.p.x, a.z - P.p.z) - Math.hypot(b.x - P.p.x, b.z - P.p.z)))[0]; };
 
     // ---------- 1: wake them
-    const lahimA = () => [...G.autod].sort((a, b) => Math.hypot(a.p.x - P.p.x, a.p.z - P.p.z) - Math.hypot(b.p.x - P.p.x, b.p.z - P.p.z))[0];
+    const lahimA = () => G.autod.filter(c => !c.liik || c === G.car && c.liik != 'touks').sort((a, b) => Math.hypot(a.p.x - P.p.x, a.p.z - P.p.z) - Math.hypot(b.p.x - P.p.x, b.p.z - P.p.z))[0];
     const magajad = () => G.crew.filter(g => g.id != 'geg').map((g, i) => ({ g, k: KOHAD[i % 4] })), lamama = () => { for (const { g, k } of magajad()) if (!(o().arkas || []).includes(g.id)) { const [x, z] = W.vaba(k[0], k[1]); if (!g.job || g.job.by != 'ep') { G.put(g, x, z, k[2], W.ground(x, z) + 1); G.go(g, x, z, { by: 'ep', face: k[2], tt: .3, pose: magab }); } } };
     const arata = {
       id: 'arata', todo: () => { const n = magajad().filter(q => !(o().arkas || []).includes(q.g.id)).length; return n ? `Kell on ${kellT()}, esmaspäev. ärata poisid (veel ${n})` : 'Kõik autosse'; }, mark() { const q = magajad().find(q => !(o().arkas || []).includes(q.g.id)); return q ? [q.g.p.x, q.g.p.y + 1.6, q.g.p.z, 'norin'] : (c => [c.p.x, c.p.y + 2.4, c.p.z, 'auto'])(lahimA()); },
@@ -75,6 +75,6 @@
       ok: () => !!o().labi, skip() { o().labi = 1; }
     };
     if (location.hash.startsWith('#test')) window.PMARK = () => [arata, vedu, kohalS][G.S.lugu.i].mark();
-    return { id: 'esmaspaev', nimi: 'Esmaspäev', sammud: [arata, vedu, kohalS], lopp() { ara(); sark.forEach(g => g.removeFromParent()); sark = []; ukse?.vaba(); ukse = null; for (const id of [...NELI, 'kerb']) { const g = G.ALL[id]; g.peidus = 0; g.own = null; g.togi = 0; } G.alasti(false, kes('habe')); G.varu.kellSeis = false; G.varu.kaart?.siht(null); for (const g of G.crew) { g.uus = 1; if (g.st != 'sees') g.st = ''; } } };
+    return { id: 'esmaspaev', auto: 1, nimi: 'Esmaspäev', sammud: [arata, vedu, kohalS], lopp() { ara(); sark.forEach(g => g.removeFromParent()); sark = []; ukse?.vaba(); ukse = null; for (const id of [...NELI, 'kerb']) { const g = G.ALL[id]; g.peidus = 0; g.own = null; g.togi = 0; } G.alasti(false, kes('habe')); G.varu.kellSeis = false; G.varu.kaart?.siht(null); for (const g of G.crew) { g.uus = 1; if (g.st != 'sees') g.st = ''; } } };
   });
 }
