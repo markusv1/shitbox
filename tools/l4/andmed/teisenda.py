@@ -185,27 +185,39 @@ print('kinds')
 def arv(v):
     try: return float(v)
     except (TypeError, ValueError): return 0
+osad = C.Counter()
+for b in B: osad[(b['e'].get('ehr_gid') or str(b['id'])).split('-')[0]] += b['A']
 for b in B:
     p, e, A = b['p'], b['e'], b['A']; H = arv(p['korgus_m']); H2 = arv(e.get('korgus')); f = int(arv(e.get('max_korruste_arv'))); o = b.get('osm', {}); of = int(arv(o.get('building:levels')))
     kood = (e.get('kaos_kood_peamine') or '')[:5]; nim = (e.get('nimetus') or '').lower(); ty = p['tyyp_tekst']
     if not H and 2 < H2 < 130: H = H2
     if not H and arv(o.get('height')): H = arv(o['height'])
     if abs(H2 - H) < 1.2 and H2: H = H2
+    gid = (e.get('ehr_gid') or '').split('-')[0]; yy = arv(e.get('esmane_kasutus')); net = arv(e.get('suletud_netopind')); b['reg'] = (f, H2, net)
+    if H and liiga_madal(yy, not yy and (gid >= '1208' or e.get('seisund') == 'Püstitamisel'), f, H, H2, net, A, osad[gid]): PAR[b['lo']]['measured while being built, height from the register'] += 1; H = H2; b['fix'] = 'madal'; b.update({'Y': 2022} if not yy and b['id'] > 7000000 else {})
     b['a'] = asum(b['x'], b['z']); small = ty.startswith('Kõrval') or ty == 'Vare'
     if not f: f = of
     if H and f and f > 1 and f * 2.2 > H + 1.5: PAR[b['lo']]['floors cut to fit the height'] += 1; f = max(1, int(H / 2.7))
     if not f: f = 1 if small or H < 6 else max(1, round((H - 2) / 3.1)) if H else (1 if A < 60 else 2)
+    if b['id'] in KORGUS_KASITSI: f, H = KORGUS_KASITSI[b['id']]; b['fix'] = 'kasitsi'
     if not H: PAR[b['lo']]['height guessed'] += 1; H = 2.6 if small and A < 60 else 4 if small else f * 3 + (2.5 if A < 400 else 1)
     if ty == 'Vare': f = max(1, round(H / 5)); H = min(H, 25)
     H = max(H, 2.2); b['on'].sort(); a = next((q[3] for q in b['on'] if q[3] and (q[0] < 2 or len(b['on']) < 4)), None)
     b['k'] = KASITSI.get(b['id']) or kind(kood, nim, ty, A, f, H, o.get('building'), a if a else o.get('amenity'), ASUMID[b['a']][0])
-    if b['k'] in ELU and H / f > 6: f = max(1, round((H - 2) / 3))
+    if b['k'] in ELU and H / f > 6: f = max(1, min(round((H - 2) / 3), b['reg'][0] + 1 if b['reg'][0] else 99))      # high roofs and half cellars: never more than one floor over the register
     if b['k'] == 'garaaz' and A < 60 or b['k'] == 'kuur': f = min(f, 2)
     if b['k'] == 'kuur' and H > (6.5 if A > 40 else 4.5): H = 4.5 if A > 40 else 3.2; PAR[b['lo']]['shed too high, lowered'] += 1
     if b['k'] == 'garaaz' and A < 130 and H > 6.5: H = 5
     if ASUMID[b['a']][0] == 'Vanalinn' and b['k'] == 'muu' and f == 1: f = max(1, round((H - 2) / 3.4))
     b.update(f=min(f, 60), H=H, y=int(arv(e.get('esmane_kasutus'))))
     if not 1200 < b['y'] < 2028: b['y'] = 0
+vl = [b for b in B if ASUMID[b['a']][0] == 'Vanalinn' and b['A'] > 60]; vt = STRtree([Point(b['x'], b['z']) for b in vl]); korg = [b['H'] for b in vl]
+for b in B:
+    v = ASUMID[b['a']][0] == 'Vanalinn'; n = [korg[i] for i in vt.query(Point(b['x'], b['z']).buffer(45)) if vl[i] is not b] if v else []; n = float(np.median(n)) if len(n) > 2 else 0; (f, H2, net) = b['reg']
+    if b['p']['tyyp_tekst'] == 'Vare' or 'fix' in b: continue
+    h = liiga_korge(b['k'], f, b['H'], H2, net, b['A'], v, n)
+    if not f and v and b['k'] not in KORGE_OK and b['A'] < 120 and n and b['H'] > max(20, n * 1.7): f = min(b['f'], 2); h = f * 3.2 + 2
+    if h and h < b['H'] - 1: b['H'] = h; b['f'] = f; b['fix'] = 'korge'; PAR[b['lo']]['laser hit a tower, trees or the next house, lowered'] += 1
 for grp in ({'korter'}, {'eramu', 'ridaelamu'}, None):
     q = [b for b in B if grp is None or b['k'] in grp]; w = [b for b in q if b['y']]
     if not w: continue
