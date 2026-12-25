@@ -40,7 +40,7 @@
       P.kast(SI, 3.5, 0, 9.4, 6.5, 1.05, 10.4); P.kast(PUU, 3.4, 1.05, 9.3, 6.6, 1.12, 10.5); for (const x of [3.55, 6.35]) P.kast(PUU, x, 1.1, 10.2, x + .1, 2.5, 10.3); for (let i = 0; i < 6; i++) { P.nel(i % 2 ? KO : PU, [3.3 + i * .57, 2.3, 9], [3.87 + i * .57, 2.3, 9], [3.87 + i * .57, 2.75, 10.6], [3.3 + i * .57, 2.75, 10.6]); } for (let i = 0; i < 4; i++) P.toru([HA, PU, KO, SI][i], 3.9 + i * .7, 1.12, 9.8, .08, .05, .32, 6); K.takista(3.4, -1, 9.3, 6.6, 1.2, 10.5);
       for (const [x, z] of [[1.2, 3], [1.9, 3.2], [8.8, 10.8]]) { P.toru(PUU, x, 0, z, .3, .36, .45, 8); P.toru(PUU, x, .45, z, .36, .3, .45, 8); P.toru(AL, x, .42, z, .37, .37, .06, 8); K.ring(x, z, .4, -1, 1); }
       for (const x of [-11, 0, 10, 19]) { P.kast(0x2a2a2e, x - .05, 0, 11.3, x + .05, 3.4, 11.4); K.ring(x, 11.35, .1, 0, 3.4); }
-      for (let k = 0; k < 3; k++) { const x0 = [-11, 0, 10][k], x1 = [0, 10, 19][k]; for (let i = 0; i < 12; i++) { const u = (i + .5) / 12, x = x0 + (x1 - x0) * u, y = 3.4 - Math.sin(u * PI) * .6; P.toru([0xffd860, 0xff8a70, 0x8ae0e8][i % 3], x, y - .12, 11.35, .03, .08, .1, 5); P.kast(0x202020, x - .45, y, 11.34, x + .45, y + .02, 11.36); } }
+      for (let k = 0; k < 3; k++) { const x0 = [-11, 0, 10][k], x1 = [0, 10, 19][k]; for (let i = 0; i < 12; i++) { const u = (i + .5) / 12, x = x0 + (x1 - x0) * u, y = 3.4 - Math.sin(u * PI) * .6; P.toru([0xffd860, 0xff8a70, 0x8ae0e8][i % 3], x, y - .12, 11.35, .03, .08, .1, 5); const [xa, ya, xb, yb] = [i, i + 1].flatMap(j => [x0 + (x1 - x0) * j / 12, 3.4 - Math.sin(j / 12 * PI) * .6]); P.nel(0x202020, [xa, ya - .012, 11.36], [xb, yb - .012, 11.36], [xb, yb + .012, 11.36], [xa, ya + .012, 11.36]); P.nel(0x202020, [xb, yb - .012, 11.34], [xa, ya - .012, 11.34], [xa, ya + .012, 11.34], [xb, yb + .012, 11.34]); } }
       P.lopp();
       for (const [a, b, c, d] of [[-12.7, -17.3, -1.7, 1.7], [-1.7, -13.4, 12.9, -1.9], [-1.7, -17.3, 2.3, -13.4]]) K.takista(a, -2, b, c, 9, d);
       silt(K, 'GEENIUSTE KLUBI', 5.6, .75, -7.2, 3.6, 1.8, 0, { bg: '#1a1a1e', fg: '#f0c830' });
@@ -66,7 +66,7 @@
         K.valgus(-10, 2.8, -7, 0xffc880, 9, 12); K.valgus(-4, 2.8, -3, 0xffb0a0, 7, 10);
         K.uks(-7.2, 1.4, PI, { to: null, label: 'Mine õue', w: 1.4 }); K.uks(-2, -7, -H2, { to: 'saal', label: 'Mine saali', w: 1.3 });
         uks(P, -2.02, -7, -H2, 1.3, 2.4); P.lopp();
-        const baar = K.inimene({ x: -10.3, z: -9.1, a: 0, nimi: 'baarmen Rasmus', pose: 'tootab', jutt: ['mida valame, geenius', 'arveldame sularahas ja lubadustes', 'eile mängis bänd kahele, üks olin mina', 'kass magab kõlari peal'], look: { top: 0x2a2a30, hair: 0x8a5a2a, glasses: 1, age: 34 } });
+        const baar = K.inimene({ x: -10.3, z: -8.95, a: 0, nimi: 'baarmen Rasmus', pose: 'tootab', jutt: ['mida valame, geenius', 'arveldame sularahas ja lubadustes', 'eile mängis bänd kahele, üks olin mina', 'kass magab kõlari peal'], look: { top: 0x2a2a30, hair: 0x8a5a2a, glasses: 1, age: 34 } });
         K.inimene({ x: -4.9, z: -3.4, a: H2, nimi: 'filosoof Peep', pose: 'seisab', jutt: ['kas õlu on täis või tühi', 'ma olen kirjutanud pool luuletust', 'geenius on see, kes maksab hiljem', 'su opel on tegelikult metafoor'], look: { top: 0x6a5a7a, hair: 0x9a9288, age: 45 } });
         K.tegu({ id: 'olu', x: -10.3, z: -7, r: 1.4, label: () => G().who == 'habe' ? 'Telli pits (2 €)' : 'Telli õlu (2 €)', fn: () => jook(K, 2, baar) });
         K.tegu({ id: 'mote', x: -5, z: -2.4, r: 1.3, label: 'Mõtle sügavalt', fn: () => { const g = G(); g.say(g.P, K.pick(['miks sokid kaovad', 'kui kurk on köögivili, siis mis mina olen', 'ideaalne äri: õlu, mis ise ära joob']), 2.8); if (!o.mote) { o.mote = 1; g.add(30, 'said geeniuseks'); } } });
@@ -78,6 +78,7 @@
         P.kast(0x4a3a30, 1, 0, -12.9, 10, .5, -10); K.takista(1, 0, -13, 10, .5, -10); P.kast(0x8a2a4a, 1, .5, -12.98, 10, 3.8, -12.92);
         for (const x of [1.6, 9.4]) { P.kast(0x141416, x - .45, .5, -11.6, x + .45, 2, -10.9); for (const y of [.9, 1.55]) P.kast(0x5a5a62, x - .25, y, -10.9, x + .25, y + .35, -10.87); }
         for (let i = 0; i < 3; i++) P.toru([PU, SI, KO][i], 6.3 + i * .55, .9 + (i % 2) * .2, -12, .28, .28, .32, 10); P.kast(0x909098, 5.9, 1.6, -12.1, 6.3, 1.64, -11.7);
+        for (const x of [2.5, 5.5, 8.5]) P.kast(0x202020, x - .02, 4.1, -10.22, x + .02, 4.4, -10.18);
         P.lopp(); silt(K, 'ÖÖKULLID\nesimene kontsert, jälle', 3.4, 1, 5.5, 3.15, -12.9, 0, { bg: '#1a1a1e', fg: '#8ae0e8' });
         const bandi = [[3.4, 'laulja Kadri', 0xd85a8a, 1, ['UUU JEE', 'see lugu on meie ainus', 'tantsige või ma nutan']], [8, 'bassimees Ott', 0x3a6aa8, 0, ['dum dum dum', 'üks keel läks katki', 'mina hoian rütmi, vist']]].map(([x, nimi, top, f, jutt]) => K.inimene({ x, z: -11, y: .5, a: 0, nimi, jutt, pose: 'seisab', look: { top, hair: 0x2a1a10, age: 26, female: f } }));
         for (const [x, z] of [[2.6, -8.4], [7.2, -7.8]]) K.inimene({ x, z, a: PI, nimi: 'tantsija', pose: 'tantsib', jutt: ['lava ette', 'see on hea lugu vist'], look: { top: 0x6a8a3a, hair: 0x6a4a2a, age: 23, female: x < 5 ? 1 : 0 } });

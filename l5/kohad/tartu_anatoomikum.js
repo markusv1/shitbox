@@ -89,7 +89,8 @@
       } },
       teater: { h: 7, valgus: { taevas: 0xffffff, maa: 0xd0c0a8, jou: 1.3 }, tee(K) {
         const P = Pliiats(K), o = K.o, G = () => K.G, tk = (x0, z0, x1, z1, h = 3) => K.takista(x0, 0, z0, x1, h, z1), tegu = (id, x, z, label, fn, r = 1.5, y = 0) => K.tegu({ id, x, z, y, r, label, fn }), CZ = 23.8, R = 8.2;
-        K.pind(-8.2, 20.4, 8.2, 26.2, 0); K.pind(-8.2, 26.2, -.9, 32, 0); K.pind(.9, 26.2, 8.2, 32, 0); K.pind(-.9, 26.2, .9, 32, (x, z) => Math.min(1.5, Math.max(0, (z - 26.2) * .36)));
+        K.pind(-8.2, 20.4, 8.2, 32, 0); K.pind(-.9, 26.2, .9, 32, (x, z) => Math.min(1.5, Math.max(0, (z - 26.2) * .36)));
+        for (let i = 0; i < 9; i++) { const z0 = 26.2 + i * .52, z1 = i < 8 ? z0 + .52 : 31.9, h = Math.min(1.5, (i + 1) * .1875); P.kast(0x8a5c36, -.9, 0, z0, .9, h, z1); if (i > 1) for (const s of [-1, 1]) { P.kast(PU, s * .94 - .04, 0, z0, s * .94 + .04, h + .5, z1); tk(s * .94 - .04, z0, s * .94 + .04, z1, h + .5); } }
         const nurk = (i, r) => { const a = -H2 + i / 12 * PI; return [Math.sin(a) * r, CZ + Math.cos(a) * r]; }, piir = [[-R, 20.4], ...Array.from({ length: 13 }, (_, i) => nurk(i, R)), [R, 20.4]];
         for (let i = 0; i < piir.length - 1; i++) { const [ax, az] = piir[i], [bx, bz] = piir[i + 1]; P.nel(0xe4dcc4, [bx, 0, bz], [ax, 0, az], [ax, 6, az], [bx, 6, bz]); P.nel(0x6a4a30, [bx * .995, 0, bz - .02], [ax * .995, 0, az - .02], [ax * .995, 1.1, az - .02], [bx * .995, 1.1, bz - .02]); P.kolm(i % 2 ? 0x8d6b46 : 0x977450, [0, 0, CZ], [ax, 0, az], [bx, 0, bz]); P.kolm(0xf0ece0, [0, 7, CZ], [bx, 6, bz], [ax, 6, az]); K.kastR((ax + bx) / 2 * 1.025, CZ + ((az + bz) / 2 - CZ) * 1.025, Math.atan2(-(bz - az), bx - ax), Math.hypot(bx - ax, bz - az) / 2, .2, 0, 6, null); }
         P.nel(0xe4dcc4, [-R, 0, 20.4], [R, 0, 20.4], [R, 6, 20.4], [-R, 6, 20.4]); P.kolm(0x8d6b46, [0, 0, CZ], [R, 0, 20.4], [-R, 0, 20.4]); P.kolm(0xf0ece0, [0, 7, CZ], [-R, 6, 20.4], [R, 6, 20.4]);
