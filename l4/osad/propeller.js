@@ -64,7 +64,7 @@
       const s = S(); if (!s.on || L || keelatud() || P.drink) return false; if (s.oli <= 0) { tyhjaT = 14; G.fx('crank'); G.say(P, jarg(TYHI), 2.2); G.toast('propeller on kuiv', 'bad'); return false; }
       if (W.hits(P.p.x, P.p.y + 2, P.p.z, .5, 2.6)) { G.toast('lagi on ees', 'bad'); return false; }
       L = { sp: 0, vy: 9, a: P.face, w: 0, kald: 0, f: 0, t: 0, y0: P.p.y + 16, taius: 0, spinn: 0, keer: 0, rada: 0, d0: G.cv.dist, out: [P.p.x, P.p.y, P.p.z, P.face], o: {}, maandu: 0, katus: null, ootel: 0 };
-      G.cv.yaw = P.face; P.lend = L; Object.assign(L, { liigu, asend, sein, mootor: 0 }); P.v.set(0, 0, 0); P.ground = P.wasG = false; G.fx('crank'); G.fx('swing'); s.lende++; if (!vaikus()) G.say(P, jarg(TOUS), 1.8); if (s.lende == 1) G.toast(touch ? 'pulgast sõidad, ÜLES ja ALLA paremal' : 'WASD sõidad, Space üles, X alla, V maandub', 'huge');
+      G.cv.yaw = P.face; P.lend = L; Object.assign(L, { liigu, asend, sein, mootor: 0 }); P.jooks = false; P.v.set(0, 0, 0); P.ground = P.wasG = false; G.fx('crank'); G.fx('swing'); s.lende++; if (!vaikus()) G.say(P, jarg(TOUS), 1.8); if (s.lende == 1) G.toast(touch ? 'pulgast sõidad, ÜLES ja ALLA paremal' : 'WASD sõidad, Space üles, X alla, V maandub', 'huge');
       kaim = []; G.crew.forEach((g, i) => { if (!g.own && !g.job && !g.peidus && !g.f && g.st != 'ootab' && g.p.distanceTo(P.p) < 70) kaimuks(g, .3 + i * .35); }); for (const o of G.kaasa?.koik || []) if (!o.ise && !o.siht && o.p.distanceTo(P.p) < 40) { o.ise = true; o.propK = 1; } kohtubT = rnd(9, 16); return true;
     }
     function kaimuks(g, viivis) { const k = { g, t: -viivis, f: 0, o: { a: rnd(0, 6) }, v: V(), y: 0, tilk: 0 }; k.fn = (dt, t) => kaimLiigub(k, dt, t); g.own = k.fn; g.st = ''; g.job = null; kaim.push(k); }

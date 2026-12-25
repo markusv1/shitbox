@@ -70,7 +70,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:1
 #use{translate:0 calc(-1*var(--na))}#joy{translate:var(--nv) calc(-1*var(--na))}#pad{translate:calc(-1*var(--np)) calc(-1*var(--na))}@media(max-width:1000px){.touch #todo{left:calc(12px + var(--nv));right:calc(12px + var(--np))}}@media(orientation:landscape) and (max-height:500px){.touch #use{width:calc(100vw - 350px - var(--nv) - var(--np))}}
 #fx,#toasts{translate:var(--nv) var(--ny)}#raadio,#bKurat,#jook{translate:var(--nv) calc(-1*var(--na))}#bTuut,#bPidur{translate:0 calc(-1*var(--na))}#gauge{translate:calc(-1*var(--np)) calc(-1*var(--na))}@media(orientation:landscape) and (max-height:500px){.touch :is(#bTuut,#bPidur){translate:calc(-1*var(--np)) calc(-1*var(--na))}}
 @media(max-width:1000px){body:not(.touch) #use{bottom:54px}}#toasts,#kohas,#fx{text-shadow:0 1px 3px #000,0 0 2px #000,0 0 5px #000a}#todoBox.vaike .hd{display:none}#todoBox.vaike ul{font-size:13px;padding:2px 9px;line-height:1.15}#todoBox.peidus{visibility:hidden}
-@media(orientation:landscape) and (max-height:500px){#todo.open~#suund{display:none}.touch.driving:has(#todo.open) #toasts div:nth-child(n+2){display:none}.touch.driving:not(:has(#suund:not([hidden]))) #toasts{top:58px}.touch.driving:has(#suund:not([hidden])) #toasts div:nth-child(n+2){display:none}}
+@media(orientation:landscape) and (max-height:500px){#todo.open~#suund{display:none}.touch.driving:has(#todo.open) #toasts div:nth-child(n+2){display:none}.touch.driving:not(:has(#suund:not([hidden]))) #toasts{top:58px}.touch.driving:has(#suund:not([hidden])) #toasts div:nth-child(n+2){display:none}.touch:not(.kino):has(#suund:not([hidden])):not(:has(#todo.open)) #toasts{top:110px}.touch:has(#otsM) .hud#suund{left:290px}}
 </style></head>
 <body>
 <script src="lae.js"></script><script>window.EDASI=new URLSearchParams(location.search)</script>
@@ -87,12 +87,12 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:1
 <div id="todo" class="hud"><button id="todoB">Ülesanded</button><div id="todoBox"><ul id="todoMain"></ul></div></div>
 <div id="use" class="hud"></div>
 <div id="joy" class="pad"><i></i></div>
-<div id="pad" class="pad"><button id="bSwear">Kurat!</button><button id="bJump">Hüppa</button></div>
+<button id="suund" class="hud" hidden><i></i><span></span></button><div id="pad" class="pad"><button id="bSwear">Kurat!</button><button id="bJump">Hüppa</button></div>
 <section id="menu" class="screen"><div class="panel"><h1>Shitbox</h1><p>Level 4: Tallinn</p>
 <p class="wl">Kes sa oled?</p><div id="who"></div>
 <div class="row"><button id="jatka" hidden></button></div><div class="row"><button id="go">Mine linna</button></div>
 <dl class="kk"><dt>W A S D</dt><dd>Kõnni, autos gaas ja rool</dd><dt>Hiir</dt><dd>Vaata ringi, rullik suumib</dd><dt>Shift, Space</dt><dd>Jookse, hüppa</dd><dt>F, numbrid</dt><dd>Kõik nupud mis all ilmuvad</dd><dt>C</dt><dd>Pane asi käest maha</dd><dt>H / N / G</dt><dd>Signaal, ropenda, raadio</dd><dt>T / M / Esc</dt><dd>Ülesanded, heli, paus</dd></dl>
-<dl class="kt"><dt>Vasak pulk</dt><dd>Kõnni, lõpuni lükates jooksed, autos gaas ja rool</dd><dt>Libista ekraani</dt><dd>Vaata ringi</dd><dt>Kastid all ääres</dt><dd>Tulevad ise kui midagi teha saab</dd></dl><p style="opacity:.7;font-size:14px">Shitbox versioon <span class="ver"></span></p><p id="allikad">Kaart: © OpenStreetMap contributors (ODbL), Maa- ja Ruumiamet, ETAK, ehitisregister ja kõrgusandmed 2026</p></div></section>
+<dl class="kt"><dt>Vasak pulk</dt><dd>Kõnni, kaks sekundit ühes suunas ja jooksed. Autos gaas ja rool</dd><dt>Libista ekraani</dt><dd>Vaata ringi</dd><dt>Kastid all ääres</dt><dd>Tulevad ise kui midagi teha saab</dd></dl><p style="opacity:.7;font-size:14px">Shitbox versioon <span class="ver"></span></p><p id="allikad">Kaart: © OpenStreetMap contributors (ODbL), Maa- ja Ruumiamet, ETAK, ehitisregister ja kõrgusandmed 2026</p></div></section>
 <section id="paused" class="screen" hidden><div class="panel"><h2 id="pausH">paus</h2><p style="opacity:.7;font-size:14px">Shitbox versioon <span class="ver"></span>, level 4</p><div class="row"><button id="resume">Tagasi linna</button><button id="quit">Menüü</button></div><p id="salvP" hidden>Mäng on salvestatud. Võid lehe kinni panna ja hiljem menüüst jätkata.</p><div class="row"><button id="jata" hidden>Jäta pooleli</button><button id="skip" hidden>Hüppa edasi</button></div></div></section>
 <script src="three.min.js"></script><script src="drinks.js"></script><script src="linn.js"></script><script src="people.js"></script><script src="sound.js"></script><script src="salv.js"></script><script src="ema.js"></script><script src="level4.js"></script>
 </body></html>
