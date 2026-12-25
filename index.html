@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="et"><head><meta charset="utf-8"><title>Shitbox</title>
 <meta name="claude:search" content="Shitbox on totter 3D brauserimäng Eesti saunapeost. Mängija jookseb ümber palksauna ja järve, otsib metsast Viru Vägevat, kogub sõbrad Poinssi, Farja, Kaki ja Kerbi laua taha, grillib, lüpsab lammast, sõidab autoga järve ja kogub hommikuni punkte. Silly low-poly Estonian sauna party game, in Estonian, for keyboard and mouse.">
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#33261b">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=PT+Sans:wght@400;700&display=swap">
 <style>
@@ -47,6 +47,10 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:1
 .touch #fx{line-height:1.2}.touch #use:has(button:nth-child(7)){gap:5px}.touch #use:has(button:nth-child(7)) button{min-height:38px;padding:3px 9px;font-size:14px}.touch #lend .kk,#lend .kt{display:none}.touch #lend .kt{display:block}
 @media(max-width:700px) and (orientation:portrait){.touch #fx{font-size:12px;height:44px;max-width:47vw}.touch #toasts{top:125px}.touch #toasts .huge{line-height:1.2}.touch #party{left:auto;right:14px;top:190px;transform:none;width:184px;text-align:right;font-size:14px;line-height:1.2}.touch #partyN{font-size:22px}.touch #partyB{font-size:26px}.touch #partyX{font-size:13px}.touch #kainus{left:auto;right:14px;top:190px;transform:none;font-size:20px;white-space:nowrap}.touch #party:not([hidden])~#kainus{top:272px}.touch #bAsc{position:fixed;right:14px;top:300px}.touch #lend{top:222px}}
 @media(orientation:landscape) and (max-height:500px){.touch #fx{font-size:12px;height:44px;max-width:236px}.touch #toasts{top:132px}.touch #toasts .huge{font-size:17px;line-height:1.15}.touch #party{left:428px;top:8px;transform:none;width:142px;font-size:13px;line-height:1.2}.touch #partyN{font-size:19px}.touch #partyB{font-size:21px}.touch #partyX{font-size:12px}.touch #kainus{top:55px}.touch #party:not([hidden])~#kainus{top:67px}.touch #todoBox{max-height:calc(100dvh - 62px)}.touch #lend{right:196px;top:128px;font-size:13px;padding:7px 11px}.touch #lend div{margin-top:3px}}
+/* the notch and the home bar: --nv left, --np right, --ny top, --na bottom, what the usual margins do not cover yet. All of it is 0 on a screen without them */
+:root{--nv:max(0px,calc(env(safe-area-inset-left,0px) - 10px));--np:max(0px,calc(env(safe-area-inset-right,0px) - 10px));--ny:max(0px,calc(env(safe-area-inset-top,0px) - 6px));--na:max(0px,calc(env(safe-area-inset-bottom,0px) - 8px))}#says{padding:var(--ny) var(--np) var(--na) var(--nv)}.panel{border:0 solid #0000;border-width:var(--ny) var(--np) var(--na) var(--nv)}#top{right:calc(16px + var(--np));top:calc(10px + var(--ny))}#todo{translate:0 var(--ny)}#inv{max-height:calc(100dvh - 24px - 2*max(var(--ny),var(--na)))}
+#use{translate:0 calc(-1*var(--na))}#joy{translate:var(--nv) calc(-1*var(--na))}#pad{translate:calc(-1*var(--np)) calc(-1*var(--na))}@media(max-width:1000px){.touch #todo{left:calc(12px + var(--nv));right:calc(12px + var(--np))}}@media(orientation:landscape) and (max-height:500px){.touch #use{width:calc(100vw - 350px - var(--nv) - var(--np))}}
+#bars,#fx,#toasts,#jook{translate:var(--nv) var(--ny)}#party,#kainus{translate:0 var(--ny)}#lend{translate:calc(-1*var(--np)) var(--ny)}@media(orientation:landscape) and (max-height:500px){.touch #party{left:calc(50vw + 61px)}}@media(max-width:700px) and (orientation:portrait){.touch #bAsc{top:calc(300px + var(--ny))}}
 </style></head>
 <body>
 <div id="load">Kütan sauna...</div>
