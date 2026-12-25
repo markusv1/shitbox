@@ -6,15 +6,13 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 
 - Q1-5, what is left, small: coming out of Kalda tn 7c/1 Kerb still stands in front of the camera, at P. Pinna 12 a corner of the house covers half the view. One and one of 16 pictures on 5d2f6ec.
 - Q8-2 small: four houses hang above the ground, 1.3 m at most (Pärnu mnt 62/1). Repeated with tools/l4/ohus.js on b1e2fa2, not looked at in a picture.
-- Q1-6, what is left, small: Taltech "Tee ühine külmkapp lahti": Torja drinks somebody's beer (drunk +4.7 before, still counted on bd4ff43). Loomelinnaku hoov "Võta suvaline õlu 6 €": he is not drunk, but the message says "jõid Konna Kõrvits ära".
-- Q3-11 hurts: upright, some lists close by themselves when the finger is lifted: the list opens on finger down (#use, pointerdown), "Kinni" lies under the finger and gets the click. Repeated on 38fc957 with a real tap at Rocca "Osta süüa", Kitsemägi "Pane suurele kitsele nimi" and Lindakivi "Riputa oma pilt": 3 of 3 closed at 390x664, 0 of 3 at 734x343. The tester has it at the tram timetable and the kiosk too; with a longer list another line could be pressed. level4.js. A cure that worked in the page is in q3.md. Not tried on a real iPhone.
-- Q3-14 hurts: after getting off a tram the screen shows only the side of the tram. Seen in the tester's pictures from 19d50df, 4 of 4 stops. osad/tramm.js maha() and camera() in level4.js, which does not count trams.
-- Q1-9, what is left, small: on a phone there is no handbrake and no swearing at the wheel. The horn has its button now ("Tuut", seen on 5d2f6ec).
-- Q1-10 small: another character picked in the menu and "Jätka mängu": you go on as the old one without a word. Fits the code (cont() sets who from the save).
 - Q10-5 hurts, old, main has it too: level 2's menu does not show a saved game of level 1, but "Käivita Opel" asks about it. Checked in the code: level2.js show() lets only 2 and 4 through.
-- Q10-8 small: the credit line in level 4's menu leaves out the building register, which README names.
-- Q3-8 small: the taxi list has about 185 places and no search. Checked in the code: kaart.js has no search field. The map itself can be tapped.
 - Q4-11 hurts: the board with the results at Shitbox can hardly be read (Q4 saw it again on 0a6948a).
+- Q13-2 hurts: Kolm Lõvi, every visit starts with the same talk in the same order, the slot machine draws the same numbers too. Checked in the code: jutt = kott(POISID) with K.rnd, seeded by the room's name at every entry.
+- Q13-3 hurts: Kolm Lõvi, at the slot machine your own back covers the machine, both sizes. Seen in the tester's pictures.
+- Q13-1 hurts: Kolm Lõvi, what people say about what you just did is mostly not on the screen (songs, jukebox, darts, kitchen, toilet). The tester's count, not repeated.
+- Q13-7 small: every second stolen fish says "0  varastasid ühe kala". Checked in the code.
+- Q13-4, Q13-5, Q13-6, Q13-8 small: Kolm Lõvi, see q13.md. Not repeated.
 - Q4-13 hurts on an iPhone, read from the code only: level4.html, level2.html and index.html have no viewport-fit=cover, so every env(safe-area-inset-*) in them is 0. Safari then leaves a stripe beside the notch sideways, and the home bar may lie over the lower edge of the buttons. Adding cover needs the insets for the stick, street name and score at the same time. To be looked at on the owner's phone.
 - Q4-9 small: under the scarf the stick and Hüppa show but do nothing. Seen in the tester's picture q4-side-3-k3; not repeated.
 - Q6-7 small: some streets end at a house that stands over them on the map. Repeated on 3c13b1d for Tatari tn (215, 340); Pagari is not clear in my picture. Whether they are open in reality is not checked.
@@ -38,6 +36,12 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 - Q6-3: the Estonia ferry memorial has its own black arc (kohad/katkenudliin.js). Seen on bd4ff43.
 - Q8-3, Q6-8: at Kalma saun the green tree before the door is gone, the others are bare. Seen on bd4ff43 there only; Pirita, Patkuli, the library and Glehn castle not looked at again.
 - Q8-4: trees in the lanes. 840a3c3. Repeated on 38fc957: nothing solid on the road part of Pronksi (x 1396 to 1408) and Mere pst (752 to 764), in the pictures the trees stand on the pavement and at the edge. The same search on the old 5d2f6ec finds 10 and 8 trees there, so it does find them.
+- Q3-11: lists that closed when the finger was lifted. 113d122. Repeated on 42809fb: 3 of 3 stay open upright, and sideways.
+- Q3-14: the view after a tram. d471fa2. Repeated on 42809fb at three stops, looked at in pictures: the player, the friends and the stop are seen, the tram beside them.
+- Q3-8: the taxi list has a search field, "teletorn" finds one. a3b8175. Repeated on 42809fb, both sizes.
+- Q1-9: Tuut, Käsikas and Kurat! have buttons at the wheel. b940294. Seen on 42809fb, both sizes; the handbrake not driven with.
+- Q1-10, Q10-8: the menu says who goes on, the credit names the building register. 846e0b2. Seen on 42809fb, both sizes.
+- Torja's last two beers (Taltech, Loomelinnak). Repeated on 42809fb.
 - Q3-7: dbc2ee4. Repeated on d3adcbf: one pair of buttons.
 - Q6-3, first half: kohad/margareeta.js and kolmode.js are in l4 since 86d4eaf. Picture on 8c822b9: round tower, seen from its door side.
 - Q6-1: black walls in Telliskivi. Not there on 8c822b9: loomehoov and fhoone looked at by day, walls are brick and dark grey. Which change cured it is not known; Q6 repeats it.
