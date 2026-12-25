@@ -74,7 +74,7 @@ const Pits = {
     function roll(dt) { // no brakes: straight into the shop
       const c = car, x = c.p.x - R.X; c.s = Math.max(c.s, 7); c.face = clamp((1.2 - x) * .25, -.6, .6); c.p.x += (R.X + 1.2 - c.p.x) * Math.min(1, dt * 3); c.p.z += c.s * dt; c.p.y = R.Y + .05; c.tilt *= 1 - Math.min(1, dt * 5); if (c.p.z > b.zc - 3.9) { fx('smash'); bang(V(R.X, R.Y + .8, b.zc - 1.6), 30); for (let i = 0; i < 24; i++) puff(V(R.X + rnd(-4, 4), R.Y + rnd(1, 3), b.zc + 3.6), 1, pick([0xd6342c, 0xf3c22b, 0x1f6fc4]), { sp: 1.4, up: 2, s: .09 }); toast('RAPLA POOD', 'huge'); add(200, 'parkisid poodi sisse'); enter(2); fade = 0; shake = .5; }
     }
-    function step(n) { const s = st(); s.n = n; sT = 0; li = 0; if (n <= 3) { gr.o.visible = true; gr.v = 0; gr.p.set(R.X + 1.9, R.Y, b.zc - 1.3); } else gr.o.visible = false; b.lone.visible = n >= 5; flask.visible = n >= 5 && n <= 7; if (n == 3) add(20, 'mummo sai kommi'); }
+    function step(n) { const s = st(); s.n = n; sT = 0; li = 0; if (n <= 3) { gr.o.visible = true; gr.v = 0; gr.p.set(R.X + 2.5, R.Y, b.zc - 1.3); } else gr.o.visible = false; b.lone.visible = n >= 5; flask.visible = n >= 5 && n <= 7; if (n == 3) add(20, 'mummo sai kommi'); }
     function shop(dt, t) { const s = st(), l = SHOP[s.n][0]; sT += dt; while (li < l.length && sT >= l[li][0]) { const [, w, x] = l[li++]; say(who(w), x, 2.2); if (s.n == 4 && li == 3) { b.lone.visible = true; fx('clank'); } if (/klõmm|teine|viies/.test(x)) { fx('gulp'); ev.sip = 1.3; } } if (s.n == 3 && sT > 1.6) { gr.p.z -= 7 * dt; gr.v = 1; if (!ev.bell) { ev.bell = 1; fx('ring'); } } ev.sip = Math.max(0, (ev.sip || 0) - dt); }
     const wait = () => { const [l] = SHOP[st().n]; return sT > l[l.length - 1][0] + 1; };
     function opts() {
@@ -84,7 +84,7 @@ const Pits = {
     }
     function pose(t) { // bodies, car and the rest of the scenery
       const s = st(), g = pal(), m = g.m, inS = s.k == 2 && !ev.roll; car.g.position.copy(car.p); car.g.rotation.set(car.tilt, car.face, 0, 'YXZ'); car.wheels.forEach(w => w.rotation.x += car.s * .066); car.sw.rotation.z = -G.stick()[0]; P.p.copy(car.p); P.face = car.face; m.g.visible = G.me.g.visible = true;
-      if (inS) { const M = b.seller.m; P.p.set(R.X - 1.05, R.Y + .11, b.zc - 1.35); P.face = .1; g.p.set(R.X + .35, R.Y + .11, b.zc - 1.55); g.v.set(0, 0, 0); g.face = s.n < 3 ? .7 : .05; G.pose(m, t, 0); m.g.rotation.order = 'YXZ'; m.body.rotation.z = 0; m.g.rotation.set(0, g.face, 0);
+      if (inS) { const M = b.seller.m; P.p.set(R.X - .35, R.Y + .11, b.zc - 1.35); P.face = .1; g.p.set(R.X + .95, R.Y + .11, b.zc - 1.55); g.v.set(0, 0, 0); g.face = s.n < 3 ? .7 : .05; G.pose(m, t, 0); m.g.rotation.order = 'YXZ'; m.body.rotation.z = 0; m.g.rotation.set(0, g.face, 0);
         m.g.position.copy(g.p);
         const tp = s.n > 5 ? .13 : .03, sip = ev.sip > 0; M.armR.rotation.set(sip ? -1.75 : li && sT % 3 < 1 ? -.9 : -.15, 0, sip ? .5 : 0); M.armR.userData.k.rotation.x = sip ? -1.35 : 0; M.head.rotation.set(sip ? -.42 : 0, Math.sin(t * .8) * .2, 0); M.body.rotation.z = Math.sin(t * 1.6) * tp; } else { G.rideAt(g, 0, .5, -1.15, Math.PI); if (s.k == 3) for (const a of [m.armL, m.armR]) { a.rotation.set(-1.15, 0, 0); a.userData.k.rotation.x = -.2; } }
       if (g === habe) G.beard(m, t); const r = inS ? 0 : s.k == 1 ? 0 : Math.PI; gr.o.position.set(gr.p.x - R.X, 0, gr.p.z); gr.o.rotation.y = inS ? s.n == 3 && sT > 1.6 ? Math.PI : -.25 : r; if (gr.v) { b.wh.forEach(w => w.rotation.x = t * 22); b.legs.forEach((l, i) => l.rotation.x = -.8 + Math.sin(t * 16 + i * Math.PI) * .45); }
@@ -98,7 +98,7 @@ const Pits = {
     return {
       get on() { return on; }, need, opts, off, SIGN, begin, get ev() { return ev; },
       frame(dt, t) { fader(dt); const s = st(), k = s.k; if (k == 2) ev.roll ? roll(dt) : shop(dt, t); else drive(dt, t); if (!on) return; G.anim(dt, t, !(st().k == 2 && !ev.roll), () => pose(t)); if (st().k == 1 || st().k == 3) G.mark(V(R.X, R.Y, st().k == 1 ? R.Z1 : R.Z0 + 14), 4.5, st().k == 1 ? 'RAPLA POOD' : 'KODU'); else $('hiisM').hidden = true; }, camera,
-      carOpts() { if (!need() || on || (st()?.k || 0) >= 4 || Math.hypot(car.p.x - SIGN.x, car.p.z - SIGN.z) > 9 || car.sink > 0 || G.S.opelT > 0) return []; return [op('rapla', 'Sõida Raplasse', () => { if (pal().burn) return say(P, `${G.who == 'boge' ? 'Torja' : 'Boge'} põleb veel, oota`, 3); begin(); })]; },
+      carOpts() { if (!need() || on || (st()?.k || 0) >= 4 || Math.hypot(car.p.x - SIGN.x, car.p.z - SIGN.z) > 9 || car.sink > 0 || G.S.opelT > 0) return []; return [op('rapla', 'Sõida Raplasse', () => { if (pal().burn) { toast(G.who == 'boge' ? 'Ravi Torja enne terveks' : 'Oota kuni Boge jahtub', 'huge'); return say(P, `${G.who == 'boge' ? 'Torja' : 'Boge'} põleb veel, üksi ma ei lähe`, 3); } begin(); })]; },
       tick(dt, t) { // at the party
         fader(dt); inHand(); const S = G.S, go = need() && (S.pits?.k || 0) < 4; if (go && !sgn) sgn = R.yard(SIGN.x, SIGN.z); if (sgn) sgn.visible = go;
         if (!reg) { reg = true; G.thing(SIGN, 3, () => sgn?.visible && !P.car ? [op('silt', 'Loe silti', () => { say(P, 'jala ma sinna ei lähe', 3); toast('Tule siia autoga', 'huge'); })] : []);
