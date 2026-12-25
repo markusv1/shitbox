@@ -47,6 +47,7 @@ def main():
     jaamad = []
     for n in sorted({n for l in liinid.values() for n in l}):
         x, z = koht(rjaam[n])
+        x, z = {'Elva': (100275, 131712)}.get(n, (x, z))                 # the button at the station house
         jaamad.append({'id': 'r_' + lyhike(n), 'n': 'Balti jaam' if n == 'Tallinn' else n, 'x': x, 'z': z, 'k': 'rong', 'l': sorted(r for r, l in liinid.items() if n in l)})
     linnad = {T(e)['name']: (koht(e), int(T(e).get('population', 0) or 0)) for e in P if T(e).get('place') in ('city', 'town') and 'name' in T(e)}
     bussid = [(koht(e), T(e).get('name', ''), 0) for e in P if T(e).get('amenity') == 'bus_station'] + [(koht(e), T(e).get('name', ''), 1) for e in B]
