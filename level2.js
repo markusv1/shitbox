@@ -331,11 +331,11 @@
 
   // ---------- camera
   const KV = () => ({ peatub: car.face, hyppab: car.face + .35, juurde: car.face - .5, tostab: car.face - 2.5, poorab: Math.PI + .5, jookseb: kal.f + .5, tagasi: .6, paneb: .7, raagib: .95, joob: 1, kukub: .5 })[kal.st] ?? car.face; // where the camera looks while the giant is busy
-  const tgt = V(); function camera(dt, t) {
+  const tgt = V(); function camera(dt, t) { Vaade.lahti();
     if (S.mode == 'menu') { const a = t * .12 + 2.6; cam.position.set(car.p.x + Math.sin(a) * 8.5, 2.6, car.p.z + Math.cos(a) * 8.5); cam.lookAt(car.p.x, 1, car.p.z); return; }
-    cv.free = drag ? 1.3 : Math.max(0, (cv.free || 0) - dt); if (P.car) { if (!cv.free) { const q = S.k == 17 ? KV() : car.free ? Math.atan2(car.v.x, car.v.z) : car.face - car.sl * .7; cv.yaw += wrap(q - cv.yaw) * Math.min(1, dt * (car.free ? 1.5 : 3.6)); cv.pitch += ((S.k == 7 ? .3 : .2) - cv.pitch) * Math.min(1, dt * 2); } } else if (touch && !cv.free && Math.hypot(P.v.x, P.v.z) < .4) cv.yaw += wrap(P.face - cv.yaw) * Math.min(1, dt * 4);
+    cv.free = drag ? 1.3 : Math.max(0, (cv.free || 0) - dt); if (P.car) { if (!cv.free) { const q = S.k == 17 ? KV() : car.free ? Math.atan2(car.v.x, car.v.z) : car.face - car.sl * .7; cv.yaw += wrap(q - cv.yaw) * Math.min(1, dt * (car.free ? 1.5 : 3.6)); cv.pitch += ((S.k == 7 ? .3 : Vaade.esi ? .08 : .2) - cv.pitch) * Math.min(1, dt * 2); } } else if (touch && !cv.free && Math.hypot(P.v.x, P.v.z) < .4) cv.yaw += wrap(P.face - cv.yaw) * Math.min(1, dt * 4);
     const D = P.car ? S.k == 17 && kal.st != 'peatub' ? ['raagib', 'joob', 'kukub'].includes(kal.st) ? 9.5 : 12.5 : S.k == 7 || S.k == 8 ? 12 : 7.6 : cv.dist; cv.up = (cv.up || 0) + ((S.k == 17 && ['raagib', 'joob', 'kukub'].includes(kal.st) ? 1.5 : 0) - (cv.up || 0)) * Math.min(1, dt * 2); tgt.set(P.p.x, P.p.y + 1.5 + cv.up, P.p.z); const cp = Math.cos(cv.pitch), dx = -Math.sin(cv.yaw) * cp, dy = Math.sin(cv.pitch), dz = -Math.cos(cv.yaw) * cp; let ok = D; for (let i = 1; i <= 24; i++) { const l = D * i / 24, x = tgt.x + dx * l, y = tgt.y + dy * l, z = tgt.z + dz * l; if (!P.car && y < 4 && W.near.some(c => c.tree && Math.hypot(x - c.x, z - c.z) < c.r * 4 && Math.hypot(tgt.x - c.x, tgt.z - c.z) > c.r * 4) || hits(x, y - .12, z, .14, .24) || y < support(x, z) + .15) { ok = Math.max(.5, l - D / 24 - .05); break; } }
-    cv.cur += (ok - cv.cur) * (ok < cv.cur ? P.car ? Math.min(1, dt * 12) : 1 : Math.min(1, dt * 3)); cam.position.set(tgt.x + dx * cv.cur, tgt.y + dy * cv.cur, tgt.z + dz * cv.cur); cam.lookAt(tgt); const dr = S.drunk / 100; cam.rotateZ(Math.sin(t * .9) * dr * .2); cam.rotateY(Math.sin(t * .7) * dr * .06); const f = (cam.aspect < 1 ? 78 : 66) + Math.sin(t * 1.1) * dr * 9 + (P.car ? kmh() * .1 : 0); if (Math.abs(f - cam.fov) > .1) { cam.fov += (f - cam.fov) * Math.min(1, dt * 4); cam.updateProjectionMatrix(); }
+    cv.cur += (ok - cv.cur) * (ok < cv.cur ? P.car ? Math.min(1, dt * 12) : 1 : Math.min(1, dt * 3)); cam.position.set(tgt.x + dx * cv.cur, tgt.y + dy * cv.cur, tgt.z + dz * cv.cur); cam.lookAt(tgt); const dr = S.drunk / 100; cam.rotateZ(Math.sin(t * .9) * dr * .2); cam.rotateY(Math.sin(t * .7) * dr * .06); const f = (cam.aspect < 1 ? 78 : 66) + Math.sin(t * 1.1) * dr * 9 + (P.car ? kmh() * .1 : 0); if (Math.abs(f - cam.fov) > .1) { cam.fov += (f - cam.fov) * Math.min(1, dt * 4); cam.updateProjectionMatrix(); } if (S.k != 17 || kal.st == 'peatub') Vaade.kaamera(cam, me, P, cv, t, { jalgsi: !P.car, auto: P.car && car, dr });
   }
 
   // ---------- HUD
@@ -373,7 +373,7 @@
   // saving: every 4 s, right after each step or new points, and when the page is hidden or closed. In the middle of a scene the scene starts again:
   // 7 and 8 the police comes from behind, 9 and 10 the run, 15 Greg waits by the road, 17 Kalevipoeg stops the car, runs with it or talks. After "vangis" the run starts again too.
   let savT = 4, savN = 0; const { osa, nums, list } = Salv; function save() {
-    if (S.mode != 'play' && S.mode != 'pause') return; const { mode, w, ...q } = S; savT = 4; savN = S.score;
+    if (S.mode != 'play' && S.mode != 'pause' || tele.kaib) return; const { mode, w, ...q } = S; savT = 4; savN = S.score;
     Salv.set({ lvl: 2, who, eur: startEuro(), S: { ...q, inv: false, w: w?.id, cop: 0, hand: S.hand || P.drink && !S.cop && P.drink.k || null }, car: [car.p.x, car.p.z, car.face], inCar: P.car, p: [P.p.x, P.p.y, P.p.z, P.face], coins: coins.map(c => c.o.visible), kaart: card.visible, loose: loose.map(l => [l.k, l.p.x, l.p.y, l.p.z]), kal: S.k == 17 ? { st: kal.st, z: kal.p.z, kiire: kal.kiire } : null });
   }
   function cont() {
