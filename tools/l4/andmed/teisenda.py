@@ -195,11 +195,11 @@ for b in B:
     if abs(H2 - H) < 1.2 and H2: H = H2
     gid = (e.get('ehr_gid') or '').split('-')[0]; yy = arv(e.get('esmane_kasutus')); net = arv(e.get('suletud_netopind')); b['reg'] = (f, H2, net)
     if H and liiga_madal(yy, not yy and (gid >= '1208' or e.get('seisund') == 'Püstitamisel'), f, H, H2, net, A, osad[gid]): PAR[b['lo']]['measured while being built, height from the register'] += 1; H = H2; b['fix'] = 'madal'; b.update({'Y': 2022} if not yy and b['id'] > 7000000 else {})
-    elif H and not f and of >= 3 and A > 100 and H < of * 2.2 - 1.5: PAR[b['lo']]['measured while being built, height from OSM floors'] += 1; H = of * 3 + 1; b['fix'] = 'osm'
     b['a'] = asum(b['x'], b['z']); small = ty.startswith('Kõrval') or ty == 'Vare'
     if not f: f = of
     if H and f and f > 1 and f * 2.2 > H + 1.5: PAR[b['lo']]['floors cut to fit the height'] += 1; f = max(1, int(H / 2.7))
     if not f: f = 1 if small or H < 6 else max(1, round((H - 2) / 3.1)) if H else (1 if A < 60 else 2)
+    if b['id'] in KORGUS_KASITSI: f, H = KORGUS_KASITSI[b['id']]; b['fix'] = 'kasitsi'
     if not H: PAR[b['lo']]['height guessed'] += 1; H = 2.6 if small and A < 60 else 4 if small else f * 3 + (2.5 if A < 400 else 1)
     if ty == 'Vare': f = max(1, round(H / 5)); H = min(H, 25)
     H = max(H, 2.2); b['on'].sort(); a = next((q[3] for q in b['on'] if q[3] and (q[0] < 2 or len(b['on']) < 4)), None)
