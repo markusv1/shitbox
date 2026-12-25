@@ -5,7 +5,7 @@ const Toru = G => {
   const rest = () => { autos.copy(G.loc(0, 0)); return G.S.hand == 'laua'; }, boys = () => G.crew.filter(g => !g.own && g.p.distanceTo(P.p) < 16);
   function hide() {
     P.sc = { ...pipe.up, face: Math.atan2(pipe.top.x - pipe.up.x, pipe.top.z - pipe.up.z), pose: G.up2, cam: [-2.3, .12, 4.4], out: [pipe.stand.x, .05, pipe.stand.z, 3] }; G.setHand(null); pudel.visible = true; fall = 1.5; G.fx('swing');
-    if (G.who == 'vargas') say(P, 'ma pean selle kohe ära unustama', 3); else say(P, 'keegi ei leia', 2.2);
+    if (G.who == 'vargas') say(P, 'ma juba unustasin kuhu', 3); else say(P, 'keegi ei leia', 2.2);
   }
   function shakeIt() {
     const s = st(); s.n++; shake = .6; G.fx('clank'); G.puff(pipe.top, 14, 0xf4f8fb, { sp: 1, up: 1, s: .06 });
