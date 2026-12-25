@@ -54,5 +54,5 @@
       if ((lonks -= dt) < 0) { lonks = 2.6; G.puff(G.V(w.x, K.raam.y + VESI + .1, w.z), 8, 0xbfe4f2, { sp: 1, up: 1.4, g: 9, s: .06, life: .5 }); }
     });
   }
-  Koht({ id: 'voru_vohandu', nimi: 'Võhandu kanuusild', x: 135049, z: 170118, a: 146 * PI / 180, r: 34, kaugus: 420, etak: [], takso: [135061, 170103, .99], valis });
+  Koht({ id: 'voru_vohandu', nimi: 'Võhandu kanuusild', x: 135049, z: 170118, a: 146 * PI / 180, r: 34, kaugus: 420, etak: [], takso: [135061, 170103, 0.99], valis });
 }

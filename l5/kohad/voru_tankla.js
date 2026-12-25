@@ -98,5 +98,5 @@
       if (pesu > 0) { pesu -= dt; harjad.forEach((h, i) => { h.rotation.y += dt * (i ? -5 : 5); h.position.z = (i ? 23.75 : 19.25) + (i ? -1 : 1) * Math.max(0, Math.sin(t * .9)) * 1.1; }); if ((piisk -= dt) < 0) { piisk = .12; const [X, Z] = K.linna(-33 + (G.rnd(-3, 3)), 21.5 + G.rnd(-2, 2)); G.puff(G.V(X, K.raam.y + 3.4, Z), 4, 0xbfe4f2, { sp: 1.4, up: .4, g: 9, s: .08, life: .7 }); } }
     });
   }
-  Koht({ id: 'voru_tankla', nimi: 'Statoil Võru maanteel', x: 131222.4, z: 169747.2, a: 1.314, r: 56, kaugus: 420, etak: [], takso: [131222.4, 169747.2, 1.314], valis });
+  Koht({ id: 'voru_tankla', nimi: 'Statoil Võru maanteel', x: 131222.4, z: 169747.2, a: 1.314, r: 56, kaugus: 420, etak: [], takso: [131222.4, 169747.2, 1.31], valis });
 }

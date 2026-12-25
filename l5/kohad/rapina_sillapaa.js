@@ -14,7 +14,7 @@
   const tahvel = (K, x, y, z, a, w) => { const m = K.mesh(new T.PlaneGeometry(w, w / 4), silt(K), x, y, z); m.rotation.y = a; };
 
   Koht({
-    id: 'rapina_sillapaa', nimi: 'Sillapää mõis', x: 161406, z: 143197, a: 1.828, r: 48, kaugus: 450, etak: [694092], takso: [161385, 143179, 0],
+    id: 'rapina_sillapaa', nimi: 'Sillapää mõis', x: 161406, z: 143197, a: 1.828, r: 48, kaugus: 450, etak: [694092], takso: [161385, 143179, 0.0],
     valis(K) {
       const o = K.o, G = () => K.G, M = c => K.mat(c), box = (x0, y0, z0, x1, y1, z1, c, s = false) => K.box(x0, y0, z0, x1, y1, z1, M(c), s);
       const maa = (x, z) => G()?.W?.ground ? G().W.ground(...K.linna(x, z)) - K.g.position.y : 0;

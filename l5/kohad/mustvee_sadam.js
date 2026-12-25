@@ -40,7 +40,7 @@
   };
 
   Koht({
-    id: 'mustvee_sadam', nimi: 'Mustvee sadam', x: X, z: Z, a: 0, r: 110, kaugus: 420, etak: [7339626], takso: [128179, 61132, 0],
+    id: 'mustvee_sadam', nimi: 'Mustvee sadam', x: X, z: Z, a: 0, r: 110, kaugus: 420, etak: [7339626], takso: [128179, 61132, 0.0],
     valis(K) {
       const V = vahend(K), { G, box, pane, toru, maa, veetase, kala, toll, ost } = V, o = K.o, h0 = maa(TX, TZ);
       maja(K, V, h0); K.ring(TX, TZ, R + .15, h0 - 2, h0 + 12);

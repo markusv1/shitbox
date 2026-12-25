@@ -33,7 +33,7 @@
   };
 
   Koht({
-    id: 'helme_linnus', nimi: 'Helme ordulinnus', x: 69085, z: 155808, a: 0, r: 165, kaugus: 700, etak: [507050, 503087, 540779], takso: [-70, 60, H2],
+    id: 'helme_linnus', nimi: 'Helme ordulinnus', x: 69085, z: 155808, a: 0, r: 165, kaugus: 700, etak: [507050, 503087, 540779], takso: [69015.0, 155868.0, 1.57],
     valis(K) {
       pildid(K); const P = Pliiats(K), maa = linnaM(K), o = K.o, G = () => K.G;
       for (let i = 0; i < MYYR.length - 1; i++) mur(K, P, maa, MYYR[i], MYYR[i + 1], KORG[i], 1.6, 11 + i * 7);

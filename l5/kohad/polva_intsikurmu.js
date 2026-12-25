@@ -7,7 +7,7 @@
     g.fillStyle = '#4a3020'; g.fillRect(0, 96, 512, 96); g.fillStyle = '#f0e0b0'; g.font = '30px Georgia,serif'; g.fillText('siin lauldi juba 1855. aastal', 256, 126, 490); g.fillText('sina ära alusta liiga kõrgelt', 256, 166, 490);
   });
   Koht({
-    id: 'polva_intsikurmu', nimi: 'Intsikurmu', x: 138374, z: 150250, a: -PI / 2, r: 40, kaugus: 250, etak: [], takso: [-6, 42, 0],
+    id: 'polva_intsikurmu', nimi: 'Intsikurmu', x: 138374, z: 150250, a: -PI / 2, r: 40, kaugus: 250, etak: [], takso: [138274.2, 150188.0, -1.57],
     valis(K) {
       const G = () => K.G, o = K.o, W = K.G?.W, maa = (x, z) => W?.ground ? W.ground(...K.linna(x, z)) - K.g.position.y : 0, M = c => K.mat(c);
       const nael = (geo, c, x, y, z, rx = 0, ry = 0, rz = 0) => { const m = K.mesh(geo, typeof c == 'number' ? M(c) : c, x, y, z); m.rotation.set(rx, ry, rz, 'YXZ'); return m; };

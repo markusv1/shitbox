@@ -9,7 +9,7 @@
   const vahe = (K, a, b, col) => { for (let i = 0; i < a.length; i++) { const j = (i + 1) % a.length; K.mesh(tyk([valja([a[i], a[j], b[j], b[i]], [0, a[i][1] - 6, 2])]), K.mat(col(i))); } };
   const orel = K => { const g = K.G, o = K.o; o.orel = (o.orel || 0) + 1; g.fx('horn'); g.say(g.P, K.pick(['see bass käis neerudest läbi', 'ilus, isegi Torja vaikis', 'poisid, kuulame lõpuni']), 3); if (o.orel == 1) g.add(30, 'kuulasid Valga orelit'); };
   Koht({
-    id: 'valga_kirik', nimi: 'Valga Jaani kirik', x: 78826, z: 182284, a: .1634, r: 55, kaugus: 600, etak: [497473], jata: false, takso: [78858, 182300, -H2], tapp: [],
+    id: 'valga_kirik', nimi: 'Valga Jaani kirik', x: 78826, z: 182284, a: .1634, r: 55, kaugus: 600, etak: [497473], jata: false, takso: [78858, 182300, -1.57], tapp: [],
     kauge(K) { K.mesh(new T.BoxGeometry(9, 25, 7), K.mat(SEIN), 0, 12.5, -12.5); K.mesh(new T.ConeGeometry(3.6, 15, 8), K.mat(VASK), 0, 32.5, -12.5); K.mesh(new T.BoxGeometry(36, 9, 19), K.mat(SEIN), 0, 4.5, 2); K.mesh(new T.ConeGeometry(14, 6, 8), K.mat(KATUS), 0, 12, 2).scale.set(1.5, 1, .8); },
     valis(K) {
       const c = K.mat, B = (x0, y0, z0, x1, y1, z1, m, s = false) => K.box(x0, y0, z0, x1, y1, z1, c(m), s);

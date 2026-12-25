@@ -30,7 +30,7 @@
   };
   const silt = (K, text, w, h, x, y, z, ry = 0) => { const s = K.silt(text, w, h, { bg: '#f3f1ea', fg: '#26343c' }); s.position.set(x, y, z); s.rotation.y = ry; };
   Koht({
-    id: 'haanja_munamagi', nimi: 'Suure Munamäe vaatetorn', x: 140345.75, z: 186961.75, a: 4.946, r: 40, kaugus: 700, etak: [6081676], takso: [6, 30, 0],
+    id: 'haanja_munamagi', nimi: 'Suure Munamäe vaatetorn', x: 140345.75, z: 186961.75, a: 4.946, r: 40, kaugus: 700, etak: [6081676], takso: [140316.5, 186968.5, -1.34],
     kauge(K) { const m = K.mat(VALGE); K.box(CX - 3.5, -2, -3.6, CX + 3.5, 22, 3.6, m, false); K.box(CX - 4.1, 21.3, -4.2, CX + 4.1, 25.6, 4.2, m, false); K.box(CX - 3.9, 22, -4.25, CX + 3.9, 24.6, 4.25, K.mat(KL), false); K.box(CX - 1.3, 25, -1.3, CX + 1.3, 28.3, 1.3, m, false); K.box(CX - 3.7, 28.3, -3.8, CX + 3.7, 28.7, 3.8, m, false); },
     valis(K) {
       const M = c => K.mat(c), box = (a, b, c, d, e, f, m, s = true) => K.box(a, b, c, d, e, f, M(m), s);

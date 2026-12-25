@@ -10,7 +10,7 @@
   const tyk = (list, uvs) => { const p = [], u = []; list.forEach((q, i) => { const w = uvs?.[i] || [[0, 0], [1, 0], [1, 1], [0, 1]]; for (const k of [0, 1, 2, 0, 2, 3]) { p.push(...q[k]); u.push(...w[k]); } }); const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(u, 2)); g.computeVertexNormals(); return g; };
   const auv = n => { const [x, y, w, h] = A[n], a = x / 512, b = (x + w) / 512, c = 1 - (y + h) / 256, d = 1 - y / 256; return [[a, c], [b, c], [b, d], [a, d]]; };
   Koht({
-    id: 'valga_keskvaljak', nimi: 'Valga-Valka keskväljak', x: 78645, z: 182489.6, a: 2.326, r: 45, kaugus: 300, etak: [], jata: true, takso: [78681, 182456, -.816], tapp: [],
+    id: 'valga_keskvaljak', nimi: 'Valga-Valka keskväljak', x: 78645, z: 182489.6, a: 2.326, r: 45, kaugus: 300, etak: [], jata: true, takso: [78681, 182456, -0.82], tapp: [],
     valis(K) {
       const c = K.mat, at = atlas(K), y0 = K.raam?.y ?? K.G.W.ground(78645, 182489.6);
       const h = (x, z) => { const [X, Z] = K.linna(x, z); return K.G.W.ground(X, Z) - y0; };

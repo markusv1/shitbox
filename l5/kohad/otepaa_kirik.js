@@ -68,7 +68,7 @@
   const laul = K => K.G?.fx?.('choir'), heli = (K, n) => K.G?.varu?.helid?.mangi(n, K.G.P?.p?.x, K.G.P?.p?.z, .7);
 
   Koht({
-    id: 'otepaa_kirik', nimi: 'Otepää kirik', x: X0, z: Z0, a: A, r: 55, kaugus: 420, etak: [647618], takso: [105690, 149866, 1.8],
+    id: 'otepaa_kirik', nimi: 'Otepää kirik', x: X0, z: Z0, a: A, r: 55, kaugus: 420, etak: [647618], takso: [105674.2, 149857.8, 1.8],
     valis(K) {
       pildid(K); const P = Pliiats(K), b = (x0, y0, z0, x1, y1, z1, c, s = true) => K.box(x0, y0, z0, x1, y1, z1, K.mat(c), s);
       ulemine(K, P, 1);

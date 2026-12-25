@@ -50,7 +50,7 @@
     for (let i = -2; i <= 2; i++) K.box(x - 3.05, top + 1, z + i * 1.3 - .5, x - 3, top + 2.3, z + i * 1.3 + .5, K.mat(KL), false);
   };
   Koht({
-    id: 'otepaa_tehvandi', nimi: 'Tehvandi hüppetorn', x: X0, z: Z0, a: A, r: 130, kaugus: 420, etak: [6322037], takso: [106499, 151012, .6],
+    id: 'otepaa_tehvandi', nimi: 'Tehvandi hüppetorn', x: X0, z: Z0, a: A, r: 130, kaugus: 420, etak: [6322037], takso: [106499, 151012, 0.6],
     valis(K) {
       const P = Pliiats(K); torn(K, P, 1); hype(K, P, 1); kohtunik(K, P);
       K.box(-1, 0, -6.28, 1, 2.6, -6.2, K.mat(SI), false);

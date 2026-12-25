@@ -5,7 +5,7 @@
     const g = K.G, o = K.o, n = o[id] = (o[id] || 0) + 1; if (fx) g.fx?.(fx); if (heli) g.varu?.helid?.mangi(heli, g.P?.p?.x, g.P?.p?.z, .8);
     g.say(kes || g.P, read[(n - 1) % read.length], 2.4); if (add && n == 1) g.add(p, add); } });
   Koht({
-    id: 'urvaste_tamm', nimi: 'Tamme-Lauri tamm', x: 110685.2, z: 165547.7, a: 0, r: 30, kaugus: 350, etak: [], takso: [22, 12, 0],
+    id: 'urvaste_tamm', nimi: 'Tamme-Lauri tamm', x: 110685.2, z: 165547.7, a: 0, r: 30, kaugus: 350, etak: [], takso: [110707.2, 165559.7, 0.0],
     valis(K) {
       const M = c => K.mat(c), W = K.G?.W;
       const maa = (x, z) => W?.ground ? W.ground(...K.linna(x, z)) - K.g.position.y : 0;

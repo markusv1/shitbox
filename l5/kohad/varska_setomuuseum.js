@@ -38,7 +38,7 @@
   const maha = () => { for (const q of soled) q.removeFromParent(); soled = []; };
 
   Koht({
-    id: 'varska_setomuuseum', nimi: 'Seto talumuuseum', x: 174172, z: 159808, a: 0, r: 140, kaugus: 450, etak: [639935, 637120, 639771, 639772, 5243330, 5243325, 5241890, 5241892, 5241891], takso: [-75, -80, PI / 2],
+    id: 'varska_setomuuseum', nimi: 'Seto talumuuseum', x: 174172, z: 159808, a: 0, r: 140, kaugus: 450, etak: [639935, 637120, 639771, 639772, 5243330, 5243325, 5241890, 5241892, 5241891], takso: [174089.9, 159707.6, 1.57],
     valis(K) {
       pildid(K); const P = Pliiats(K), o = K.o, G = () => K.G, W = K.G?.W;
       const maa = (x, z) => W?.ground ? W.ground(...K.linna(x, z)) - K.g.position.y : 0, hs = [];

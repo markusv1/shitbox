@@ -4,7 +4,7 @@
   const PU = 0x9a7650, TU = 0x54381f, VA = 0xf4f2ea, PN = 0xc0392b, SI = 0x2a6fb0, KO = 0xe8c030;
   const maa = (x, z) => World.ground(X0 + x, Z0 + z) - World.ground(X0, Z0);
   Koht({
-    id: 'otepaa_puhajarv', nimi: 'Pühajärve rand', x: X0, z: Z0, a: 0, r: 60, kaugus: 350, jata: true, takso: [103440, 151544, H2],
+    id: 'otepaa_puhajarv', nimi: 'Pühajärve rand', x: X0, z: Z0, a: 0, r: 60, kaugus: 350, jata: true, takso: [103439.4, 151553.3, 1.57],
     valis(K) {
       const g = () => K.G, o = K.o, vy = VESI - World.ground(X0, Z0), b = (x0, y0, z0, x1, y1, z1, c, s = false) => K.box(x0, y0, z0, x1, y1, z1, K.mat(c), s);
       const q = [];

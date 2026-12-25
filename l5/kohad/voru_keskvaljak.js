@@ -5,7 +5,7 @@
   const LILL = [0xd8485a, 0xe8c030, 0x9a5ab0, 0xf0f0e8];
 
   Koht({
-    id: 'voru_keskvaljak', nimi: 'Võru keskväljak', x: 135844.4, z: 172213.6, a: -.714, r: 30, kaugus: 350, takso: [-6, 39, 0],
+    id: 'voru_keskvaljak', nimi: 'Võru keskväljak', x: 135844.4, z: 172213.6, a: -.714, r: 30, kaugus: 350, takso: [135814.3, 172239.1, -0.71],
     valis(K) {
       const G = () => K.G, o = K.o, W = K.G?.W, maa = (x, z) => W?.ground ? W.ground(...K.linna(x, z)) - K.g.position.y : 0, M = c => K.mat(c);
       const pane = (geo, c, x, y, z, rx = 0, ry = 0, rz = 0) => { const m = K.mesh(geo, typeof c == 'number' ? M(c) : c, x, y, z); m.rotation.set(rx, ry, rz, 'YXZ'); return m; };

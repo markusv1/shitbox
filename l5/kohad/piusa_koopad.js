@@ -28,7 +28,7 @@
   };
 
   Koht({
-    id: 'piusa_koopad', nimi: 'Piusa koopad', x: 163792, z: 171631, a: 0, r: 55, kaugus: 400, etak: [82951], takso: [-23, -22, PI / 2],
+    id: 'piusa_koopad', nimi: 'Piusa koopad', x: 163792, z: 171631, a: 0, r: 55, kaugus: 400, etak: [82951], takso: [163769.0, 171609.0, 1.57],
     valis(K) {
       pildid(K); const P = Pliiats(K), o = K.o, G = () => K.G, W = K.G?.W;
       const maa = (x, z) => W?.ground ? W.ground(...K.linna(x, z)) - K.g.position.y : 0, h = maa(-15.1, -15.2);

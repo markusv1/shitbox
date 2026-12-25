@@ -70,7 +70,7 @@
   const heli = (K, n) => K.G?.varu?.helid?.mangi(n, K.G.P?.p?.x, K.G.P?.p?.z, .8), hiljem = (K, s, f) => K.G?.hiljem?.(s, f);
 
   Koht({
-    id: 'polva_kirik', nimi: 'Põlva kirik', x: 138446.6, z: 149034.8, a: -1.287, r: 40, kaugus: 600, etak: [678641], takso: [138424, 149062, 0],
+    id: 'polva_kirik', nimi: 'Põlva kirik', x: 138446.6, z: 149034.8, a: -1.287, r: 40, kaugus: 600, etak: [678641], takso: [138424, 149062, 0.0],
     valis(K) {
       pildid(K); const P = Pliiats(K); kere(P, 1); P.nel(0xa8a090, [-1.3, .05, 9], [1.3, .05, 9], [1.3, .05, 1.2], [-1.3, .05, 1.2]); P.lopp();
       K.takista(-14.3, -2, -27.4, 14.3, 9, -10.8); K.takista(-7.8, -2, -11, 7.8, 8, -.6); K.takista(-4.6, -2, -30.7, 5, 6.4, -27.4); K.takista(-4.1, -2, -.7, 4.1, 12, 0);

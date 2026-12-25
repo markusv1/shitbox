@@ -24,7 +24,7 @@
   };
 
   Koht({
-    id: 'mehikoorma_tuletorn', nimi: 'Mehikoorma tuletorn', x: 162143.4, z: 127971.9, a: -1.571, r: 26, kaugus: 450, takso: [162109, 127962, 0],
+    id: 'mehikoorma_tuletorn', nimi: 'Mehikoorma tuletorn', x: 162143.4, z: 127971.9, a: -1.571, r: 26, kaugus: 450, takso: [162109, 127962, 0.0],
     valis(K) {
       const { M, box, nurk, toru } = meistrid(K), o = K.o, G = () => K.G;
       torn(K); K.ring(0, 0, 2.4, -2, 17);

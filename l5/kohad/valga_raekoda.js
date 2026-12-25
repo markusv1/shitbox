@@ -17,7 +17,7 @@
   const pilt = (K, m, n, x, y, z, w, h, a = 0) => { const k = K.mesh(tyk([[[-w / 2, -h / 2, 0], [w / 2, -h / 2, 0], [w / 2, h / 2, 0], [-w / 2, h / 2, 0]]], [auv(n)]), m, x, y, z); k.rotation.y = a; return k; };
   const SEIN = 0xd8b470, VOODI = 0xc9a460, VALGE = 0xf6f3ea, KLAAS = 0x32424e, KATUS = 0x4a5650, TUME = 0x302a24, PUIT = 0x7a5030;
   Koht({
-    id: 'valga_raekoda', nimi: 'Valga raekoda', x: 78842.2, z: 182329.7, a: -2.4433, r: 40, kaugus: 450, etak: [382792], jata: false, takso: [78818, 182323, 2.27], tapp: [],
+    id: 'valga_raekoda', nimi: 'Valga raekoda', x: 78842.2, z: 182329.7, a: -2.4433, r: 40, kaugus: 450, etak: [382792], jata: false, takso: [78822.2, 182318.2, 2.27], tapp: [],
     kauge(K) { K.mesh(new T.BoxGeometry(30, 7, 13), K.mat(SEIN), 0, 3.5, 0); K.mesh(new T.CylinderGeometry(1.7, 1.9, 6, 8), K.mat(SEIN), 0, 11, 3.5); K.mesh(new T.ConeGeometry(2.1, 5, 8), K.mat(KATUS), 0, 16.5, 3.5); },
     valis(K) {
       const c = K.mat, B = (x0, y0, z0, x1, y1, z1, m, s = false) => K.box(x0, y0, z0, x1, y1, z1, typeof m == 'number' ? c(m) : m, s), at = atlas(K), X = 15.15, Z0 = -6.9, Z1 = 6.7;

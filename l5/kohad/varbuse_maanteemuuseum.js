@@ -52,7 +52,7 @@
   const nali = (K, id, x, y, z, label, read, p, tegi, fn, r = 1.6) => K.tegu({ id, x, z, y, r, label, fn: () => { const g = K.G, o = K.o, n = o[id] = (o[id] || 0) + 1; g.say(g.P, read[(n - 1) % read.length], 2.6); fn?.(g, n); if (n == 1 && p) g.add(p, tegi); } });
 
   Koht({
-    id: 'varbuse_maanteemuuseum', nimi: 'Maanteemuuseum', x: 130140, z: 153728, a: -1.071, r: 115, kaugus: 450, etak: [674692, 674694, 674682, 674687, 674690], takso: [2, 39, 0],
+    id: 'varbuse_maanteemuuseum', nimi: 'Maanteemuuseum', x: 130140, z: 153728, a: -1.071, r: 115, kaugus: 450, etak: [674692, 674694, 674682, 674687, 674690], takso: [130106.7, 153748.4, -1.07],
     valis(K) {
       pildid(K); const P = Pliiats(K), o = K.o, G = () => K.G, W = K.G?.W, maa = (x, z) => W?.ground ? W.ground(...K.linna(x, z)) - K.g.position.y : 0, tk = (x0, z0, x1, z1, y0 = -2, y1 = 4) => K.takista(x0, y0, z0, x1, y1, z1);
       const lame = (m, x0, z0, x1, z1, dy, nx = 2, nz = 2) => { for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { const a = x0 + (x1 - x0) * i / nx, b = x0 + (x1 - x0) * (i + 1) / nx, c = z0 + (z1 - z0) * j / nz, d = z0 + (z1 - z0) * (j + 1) / nz, p = (x, z) => [x, maa(x, z) + dy, z]; P.nel(m, p(a, d), p(b, d), p(b, c), p(a, c)); } };

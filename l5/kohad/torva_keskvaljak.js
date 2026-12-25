@@ -5,7 +5,7 @@
   const linnaM = K => { const W = K.G?.W; return (x, z) => W?.ground ? W.ground(...K.linna(x, z)) - K.g.position.y : 0; };
 
   Koht({
-    id: 'torva_keskvaljak', nimi: 'Tõrva keskväljak', x: 71785, z: 157335, a: -.757, r: 30, kaugus: 450, etak: [], takso: [0, 50, H2],
+    id: 'torva_keskvaljak', nimi: 'Tõrva keskväljak', x: 71785, z: 157335, a: -.757, r: 30, kaugus: 450, etak: [], takso: [71738.6, 157384.2, 0.81],
     valis(K) {
       const maa = linnaM(K), o = K.o, G = () => K.G, MU = K.mat(0x1c1b1e), TER = K.mat(0x7a8288), PU = K.mat(0x8a6038);
       const muster = K.tex(256, 256, g => { let s = 3; const r = () => (s = s * 16807 % 2147483647) / 2147483647; g.fillStyle = '#4a4644'; g.fillRect(0, 0, 256, 256); for (let j = 0; j < 16; j++) for (let i = -1; i < 8; i++) { g.fillStyle = r() < .72 ? ['#a4503a', '#97442f', '#ab5a40'][r() * 3 | 0] : ['#4e4c50', '#434146'][r() * 2 | 0]; g.fillRect(i * 32 + (j % 2) * 16 + 1, j * 16 + 1, 30, 14); } });
@@ -61,7 +61,7 @@
   const PIIR = [[-3, -15.7], [5, -15.1], [4.8, -10.9], [7.6, -10.7], [7.5, -7.5], [8.2, -7.5], [7.3, 7.3], [5.4, 7.2], [4.9, 13.6], [2, 13.4], [1.9, 16.2], [-4.2, 15.8], [-4, 13], [-6.8, 12.9], [-6.4, 6.4], [-8.1, 6.2], [-7.1, -9], [-5.9, -8.9], [-5.6, -11.8], [-3.2, -11.8]];
 
   Koht({
-    id: 'torva_kirik', nimi: 'Tõrva kirik-kammersaal', x: 72105, z: 157623.6, a: -.45, r: 24, kaugus: 500, etak: [506199], takso: [0, 28, H2],
+    id: 'torva_kirik', nimi: 'Tõrva kirik-kammersaal', x: 72105, z: 157623.6, a: -.45, r: 24, kaugus: 500, etak: [506199], takso: [72089.0, 157654.3, 1.12],
     valis(K) {
       pildid(K); const P = Pliiats(K), maa = linnaM(K), o = K.o, G = () => K.G, H = 6.4;
       PIIR.forEach((a, i) => {

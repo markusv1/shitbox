@@ -4,7 +4,7 @@
   const TE = [0xa4573c, 0x93503a, 0xb0664a], KI = [0x8c877c, 0x9a958a, 0x7c776e], PU = 0x8a6a44, TU = 0x54381f, VA = 0xf1ead8;
   const maa = (x, z) => World.ground(X0 + x, Z0 + z) - World.ground(X0, Z0);
   Koht({
-    id: 'otepaa_linnamagi', nimi: 'Otepää linnamägi', x: X0, z: Z0, a: 0, r: 85, kaugus: 420, jata: true, takso: [105745, 150053, .9],
+    id: 'otepaa_linnamagi', nimi: 'Otepää linnamägi', x: X0, z: Z0, a: 0, r: 85, kaugus: 420, jata: true, takso: [105745, 150053, 0.9],
     valis(K) {
       const g = () => K.G, o = K.o, b = (x0, y0, z0, x1, y1, z1, c, s = false) => K.box(x0, y0, z0, x1, y1, z1, K.mat(c), s);
       const poolt = (x, z, a, w, d, h, c, s) => { const y = maa(x, z); K.kastR(x, z, a, w / 2, d / 2, y - .8, y + h, K.mat(c), s); };

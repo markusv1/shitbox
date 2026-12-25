@@ -181,7 +181,7 @@
     }
   }
   Koht({
-    id: 'voru_saun', nimi: 'Võru saun', x: 134602, z: 169712, a: -PI / 2, r: 45, kaugus: 300, etak: [], jata: false, takso: [134638.5, 169722, .24], tapp: [],
+    id: 'voru_saun', nimi: 'Võru saun', x: 134602, z: 169712, a: -PI / 2, r: 45, kaugus: 300, etak: [], jata: false, takso: [134638.5, 169722, 0.24], tapp: [],
     sees: { tuba: { tee: K => tuba(K, 'tuba'), valis: true, h: VAR }, ees: { tee: K => tuba(K, 'ees'), valis: true, h: VAR }, saun: { tee: K => tuba(K, 'saun'), valis: true, h: VAR } }, valis
   });
 }

@@ -16,7 +16,7 @@
   const katus = (K, x0, z0, x1, z1, y, h, col) => { const zm = (z0 + z1) / 2, d = Math.min((z1 - z0) / 2, (x1 - x0) / 2), a = [x0 - .5, y, z1 + .5], b = [x1 + .5, y, z1 + .5], c = [x1 + .5, y, z0 - .5], e = [x0 - .5, y, z0 - .5], p = [x0 + d, y + h, zm], q = [x1 - d, y + h, zm]; K.mesh(tyk([[a, b, q, p], [c, e, p, q], [b, c, q], [e, a, p]]), K.mat(col)); };
   const KOLL = 0xe6c88a, VALGE = 0xf4f0e4, KLAAS = 0x34465a, KATUS = 0x6a3e36, TUME = 0x2b2622, KIVI = 0x8d8a82;
   Koht({
-    id: 'valga_jaam', nimi: 'Valga jaam', x: 80139, z: 182487, a: .2, r: 75, kaugus: 700, etak: [394875], jata: false, takso: [80131, 182462, .2], tapp: [],
+    id: 'valga_jaam', nimi: 'Valga jaam', x: 80139, z: 182487, a: .2, r: 75, kaugus: 700, etak: [394875], jata: false, takso: [80131, 182462, 0.2], tapp: [],
     kauge(K) { K.mesh(new T.BoxGeometry(8, 29, 8), K.mat(KOLL), -12, 14.5, -10.7); K.mesh(new T.ConeGeometry(4, 6, 4), K.mat(KATUS), -12, 32, -10.7).rotation.y = PI / 4; K.mesh(new T.BoxGeometry(76, 8, 15), K.mat(KOLL), 0, 4, -2); },
     valis(K) {
       const c = K.mat, B = (x0, y0, z0, x1, y1, z1, m, s = false) => K.box(x0, y0, z0, x1, y1, z1, typeof m == 'number' ? c(m) : m, s), at = atlas(K);

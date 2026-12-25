@@ -38,7 +38,7 @@
   const heli = (K, n) => K.G?.varu?.helid?.mangi(n, K.G.P?.p?.x, K.G.P?.p?.z, .8);
 
   Koht({
-    id: 'voru_kreutzwald', nimi: 'Kreutzwaldi muuseum', x: 135963.65, z: 172688.55, a: -.715, r: 45, kaugus: 350, etak: [73057], takso: [0, 7, 0],
+    id: 'voru_kreutzwald', nimi: 'Kreutzwaldi muuseum', x: 135963.65, z: 172688.55, a: -.715, r: 45, kaugus: 350, etak: [73057], takso: [135959.1, 172693.8, -0.71],
     valis(K) {
       pildid(K); const P = pliiats(K), G = () => K.G, o = K.o, W = K.G?.W, maa = (x, z) => W?.ground ? W.ground(...K.linna(x, z)) - K.g.position.y : 0;
       kere(P); K.takista(-9.55, -2, -12.05, 9.55, 5, 0); K.pind(-1.2, -.1, 1.2, .8, .1);

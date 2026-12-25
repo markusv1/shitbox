@@ -72,7 +72,7 @@
   const kaaraken = (K, x, y, z, ry, w = 1.2, h = 2.6) => { const m = K.mesh(new T.PlaneGeometry(w, h), AKN, x, y, z); m.rotation.y = ry; };
 
   Koht({
-    id: 'sangaste_loss', nimi: 'Sangaste loss', x: 93180.6, z: 167907.9, a: 2.286, r: 45, kaugus: 900, etak: [373561], takso: [0, 40, PI],
+    id: 'sangaste_loss', nimi: 'Sangaste loss', x: 93180.6, z: 167907.9, a: 2.286, r: 45, kaugus: 900, etak: [373561], takso: [93200.6, 167890.4, -0.86],
     valis: valised,
     kauge(K) { const b = (x0, z0, x1, z1, h, c = 0x96402c) => K.box(x0, -3, z0, x1, h, z1, K.mat(c), false); b(-8, -13.4, 12.6, 16, 13); b(12.6, -7.7, 33.7, 8.3, 10); b(-30, -8.8, -8, 10, 9); b(-3.5, 16.3, 3.1, 22.5, TY + 1); for (const [x, z, y, r, h] of [[-32, -5.8, 16, 4, 7], [-4.6, 16.4, 27, 1.8, 6]]) { K.mesh(K.cyl(r, r, y + 3, 8), K.mat(0x96402c), x, (y - 3) / 2, z); K.mesh(new T.ConeGeometry(r + .2, h, 8), K.mat(KV), x, y + h / 2, z); } K.mesh(new T.ConeGeometry(9, 5, 4), K.mat(KV), 2, 15.5, 0).rotation.y = PI / 4; },
     sees: {

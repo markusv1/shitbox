@@ -22,7 +22,7 @@
   const maha = () => { for (const q of selgas) q.removeFromParent(); selgas = []; };
 
   Koht({
-    id: 'vastseliina_linnus', nimi: 'Vastseliina linnus', x: 158218, z: 184305, a: 0, r: 100, kaugus: 700, etak: [437069, 522931, 7439650], takso: [-22, 110, PI],
+    id: 'vastseliina_linnus', nimi: 'Vastseliina linnus', x: 158218, z: 184305, a: 0, r: 100, kaugus: 700, etak: [437069, 522931, 7439650], takso: [158202.4, 184428.9, 3.14],
     valis(K) {
       pildid(K); const P = Pliiats(K), o = K.o, G = () => K.G, W = K.G?.W;
       const maa = (x, z) => W?.ground ? W.ground(...K.linna(x, z)) - K.g.position.y : 0;

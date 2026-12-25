@@ -58,7 +58,7 @@
   const heli = (K, n) => K.G?.varu?.helid?.mangi(n, K.G.P?.p?.x, K.G.P?.p?.z, .8);
 
   Koht({
-    id: 'voru_kirik', nimi: 'Võru Katariina kirik', x: 135790.3, z: 172179.25, a: -.714, r: 42, kaugus: 700, etak: [524367], takso: [-12, 9, 0],
+    id: 'voru_kirik', nimi: 'Võru Katariina kirik', x: 135790.3, z: 172179.25, a: -.714, r: 42, kaugus: 700, etak: [524367], takso: [135759.9, 172165.4, -0.71],
     valis(K) {
       pildid(K); MA.emissive = new T.Color(0xffffff); MA.emissiveMap = MA.map; MA.emissiveIntensity = .08; const P = pliiats(K); kere(P, 1); P.lopp();
       K.takista(-7.3, -2, -37.7, 7.3, 9, 0);

@@ -4,7 +4,7 @@
   const LAUD = 0xa9865a, LAUD2 = 0x94744c, TU = 0x54402c, VA = 0xf0ece0, LIIV = 0xd8c48e, SI = 0x3a7ab0, PN = 0xc0463a, KO = 0xe0b030, RO = 0x4f9a3a;
 
   Koht({
-    id: 'voru_tamula', nimi: 'Tamula rand', x: 135605, z: 172720, a: -.906, r: 42, kaugus: 350, takso: [0, -36, 0],
+    id: 'voru_tamula', nimi: 'Tamula rand', x: 135605, z: 172720, a: -.906, r: 42, kaugus: 350, takso: [135633.3, 172697.8, -0.91],
     valis(K) {
       const G = () => K.G, o = K.o, W = K.G?.W, maa = (x, z) => W?.ground ? W.ground(...K.linna(x, z)) - K.g.position.y : 0, M = c => K.mat(c);
       const pane = (geo, c, x, y, z, rx = 0, ry = 0, rz = 0) => { const m = K.mesh(geo, typeof c == 'number' ? M(c) : c, x, y, z); m.rotation.set(rx, ry, rz, 'YXZ'); return m; };

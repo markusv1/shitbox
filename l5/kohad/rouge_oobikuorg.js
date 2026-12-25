@@ -22,7 +22,7 @@
   };
   const silt = (K, text, w, h, x, y, z, ry = 0) => { const s = K.silt(text, w, h, { bg: '#e8dcc0', fg: '#3a2a14' }); s.position.set(x, y, z); s.rotation.y = ry; };
   Koht({
-    id: 'rouge_oobikuorg', nimi: 'Rõuge Ööbikuorg', x: 132968.4, z: 185770.9, a: 0, r: 140, kaugus: 600, etak: [], takso: [52, -30, 0],
+    id: 'rouge_oobikuorg', nimi: 'Rõuge Ööbikuorg', x: 132968.4, z: 185770.9, a: 0, r: 140, kaugus: 600, etak: [], takso: [133007.8, 185713.3, 0.0],
     kauge(K) { const m = K.mat(TERAS); K.box(-.4, -2, -.4, .4, 28, .4, m, false); K.box(-3.4, Y1 - .8, -3.4, 3.4, Y1 + 1, 3.4, K.mat(OKS), false); K.box(-2.8, Y2 - .8, -2.8, 2.8, Y2 + 1, 2.8, K.mat(OKS), false); K.box(-.6, 28, -.6, .6, 29.4, .6, K.mat(KULD), false); },
     valis(K) {
       const M = c => K.mat(c), G = () => K.G, W = K.G?.W;

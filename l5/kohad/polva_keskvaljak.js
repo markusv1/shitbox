@@ -8,7 +8,7 @@
     g.fillStyle = '#f0e6cc'; g.fillRect(0, 192, 512, 64); g.fillStyle = '#3a2010'; g.font = '26px Georgia,serif'; g.fillText('järv sinnapoole, kirik ka. ära eksi', 256, 225, 490);
   });
   Koht({
-    id: 'polva_keskvaljak', nimi: 'Põlva keskväljak', x: 138529.5, z: 149164.2, a: 0, r: 26, kaugus: 250, etak: [], takso: [-26, -6, 0],
+    id: 'polva_keskvaljak', nimi: 'Põlva keskväljak', x: 138529.5, z: 149164.2, a: 0, r: 26, kaugus: 250, etak: [], takso: [138496.5, 149138.9, 0.0],
     valis(K) {
       const G = () => K.G, o = K.o, W = K.G?.W, maa = (x, z) => W?.ground ? W.ground(...K.linna(x, z)) - K.g.position.y : 0, M = c => K.mat(c);
       const nael = (geo, c, x, y, z, rx = 0, ry = 0, rz = 0) => { const m = K.mesh(geo, typeof c == 'number' ? M(c) : c, x, y, z); m.rotation.set(rx, ry, rz, 'YXZ'); return m; };
