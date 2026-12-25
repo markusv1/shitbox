@@ -49,6 +49,7 @@ Ules({ id: 'spaapaev', nimi: 'Spaapäev', koht: [585, 0, -1435.9], r: 7, nupp: '
 Ules({ id: 'taararetk', nimi: 'Taararetk', koht: [-3562, 0, 2650], r: 4, nupp: 'Korja taarat', todo: 'korja taara kokku enne Taara-Tiiut', tasu: 0, korda: true });
 Ules({ id: 'taksojuht', nimi: 'Taksojuht', koht: [1956, 0, -10], r: 6, nupp: 'Hakka taksojuhiks', todo: 'vii neli imelikku inimest kohale', tasu: 0, korda: true });
 Ules({ id: 'talisuplus', nimi: 'Pühajõe asemel Stroomi', koht: [-3185, 0, -1622], r: 7, nupp: 'Mine talisuplema', todo: 'pea külmas vees vastu, hoia riideid Kerbi eest', tasu: 0, korda: true });
+Ules({ id: 'toktik', nimi: 'Alxi TokTik', koht: [-652.6, 9.7, -1617.3], toas: 'alxkodu:maja', ruumis: [-4.6, -7.9], r: 2.6, nupp: 'Alxi TokTik', todo: 'Alx pikutab diivanil, mobokas näo kohal', tasu: 15, korda: false });
 Ules({ id: 'tooliralli', nimi: 'Tooliralli', koht: [861.8, 0, -1397], toas: 'kakikontor:kontor', ruumis: [0, -9.6], r: 4.5, nupp: 'Sõida tooliralli', todo: 'KPMÕGG, kontori korrus: kolm ringi ümber liftide', tasu: 15, korda: true });
 Ules({ id: 'trenn', nimi: 'Trenn HC Gymis', koht: [2577, 0, 264], toas: 'hcgym:saal', nupp: 'Alusta trenni', todo: 'Torja ajab poisid higistama, poisid ajavad vastu', tasu: 50, korda: true });
 Ules({ id: 'uksemees', nimi: 'Kes ukse sisse lõi', lugu: 'uksemees', koht: [-652.6, 9.7, -1617.3], toas: 'alxkodu:maja', ruumis: [-5.2, -3.2], r: 3.4, nupp: 'Uuri, kes ukse sisse lõi', todo: 'Alxi uks on jälle maas', tasu: 40, korda: false });
