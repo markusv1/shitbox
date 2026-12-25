@@ -17,13 +17,14 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 - Q4-4 small: the end of a long message runs under "Tahan kurt olla". Steps corrected: it needs one or two newer messages, not three (line 4 passes below the button, y 137 against 136). Follows from the measured boxes.
 - Q4-6 small: rows of a long list show under "Kinni". Seen in the tester's picture q4-lift; not repeated.
 - Q3-4 hurts: a two-line speech bubble covers its neighbour. Checked: two-line bubbles measure 44 px, level4.js stacks every bubble 28 px apart.
+- Q6-2 hurts: new blocks of flats stand as one-storey sheds, 43 houses at least 2 floors too low, 15 with one floor. Repeated on 8c822b9: Tõnismägi 11a (7513958) has one floor, the map data gives 3 m for Jalami 1 and Tammsaare tee 92 too. The cause in teisenda.py is the tester's reading.
 - Q3-8 small: the taxi list has about 185 places and no search. Checked in the code: kaart.js has no search field. The map itself can be tapped.
 - Q4-8 small: the arrow label goes under Paus. Seen in the tester's picture q4-prisma-9-k12; not repeated.
 - Q4-9 small: under the scarf the stick and Hüppa show but do nothing. Seen in the tester's picture q4-side-3-k3; not repeated.
 
 ## Reported, not checked yet
 
-- Q6-1, Q6-2, Q6-5, Q8-1 = Q6-4, Q8-2, Q8-3
+- Q6-5, Q8-1 = Q6-4, Q8-2, Q8-3
 
 ## Already fixed on l4
 
@@ -31,4 +32,5 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 - Q10-1: v6 is merged, no commit of it is missing on 8c822b9.
 - Q10-2, Q10-3, Q10-4: 9e8f77c. Seen in the code only on 8c822b9, Q10 repeats them with real taps.
 - Q3-7: dbc2ee4. Repeated on d3adcbf: one pair of buttons.
-- Q6-3: kohad/margareeta.js and kolmode.js are in l4 since 86d4eaf. Picture still to come.
+- Q6-3: kohad/margareeta.js and kolmode.js are in l4 since 86d4eaf. Picture on 8c822b9: round tower, seen from its door side.
+- Q6-1: black walls in Telliskivi. Not there on 8c822b9: loomehoov and fhoone looked at by day, walls are brick and dark grey. Which change cured it is not known; Q6 repeats it.
