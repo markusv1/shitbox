@@ -23,7 +23,7 @@ async function samm(p, U, osa, [name, enne, edasi, o = {}]) {
 const OSAD = {}; module.exports = { OSAD, samm, ava, inPage, must };
 
 // ---------- level 1
-OSAD['1 viru'] = { url: '#test', who: 'habe', sammud: [
+OSAD['1 viru'] = { url: '#test', who: 'kerb', sammud: [
   ['viru käes', () => { at(G.jarP.x + 1, G.jarP.z, G.jarP.y); G.op('take:viru'); }, () => { at(3.2, 8.2); G.op('viru'); return !!G.S.done.vlaud && G.znE.o.visible; }],
   ['viru laual', () => { G.get('viru'); at(3.2, 8.2); G.op('viru'); }, () => { at(4.6, -1.4, 3.25); G.op('take:znero'); at(3.2, 8.2); G.op('znero'); return !!G.S.done.zlaud; }],
   ['poisid tulevad', () => { G.S.laud = { viru: 1, znero: 1 }; for (const g of G.crew) { G.invite(g); if (g.pt != 'follow') G.invite(g); } }, () => { at(3.2, 8.2); return til(() => G.crew.every(g => g.pt == 'seat'), 40) && !!G.S.done.kamp; }],
@@ -33,6 +33,15 @@ OSAD['1 viru'] = { url: '#test', who: 'habe', sammud: [
   ['jäi magama', () => { G.S.drunk = 76; G.drank('beer'); return G.S.mode == 'blackout' && G.S.asleep; }, () => til(() => G.S.mode == 'play', 20) && !G.S.asleep && !G.S.done.blackout],
   ['kärvas', () => { G.S.score = 1000; G.S.stress = 100; G.step(3); return G.S.mode == 'faint' && G.S.score == 900; }, () => til(() => G.S.mode == 'play', 20) && G.S.score == 900]
 ] };
+// the trip for the shot glasses: the friend is always there, also after coming back
+{ const algus = pre => `(() => { drive(18, 26); at(18, 24.4); G.step(.3); G.op('car'); G.act(1); G.step(.5); const w = G.S.pits, k = (n, q = {}) => { Object.assign(w, { k: n }, q); G.save(); G.S.mode = 'menu'; G.cont(); G.step(.2); }; ${pre} })()`, koos = post => `(() => { const g = G.who == 'boge' ? G.habe : G.boge; G.step(.2); if (!G.pits.on || !g.m.g.visible || g.p.distanceTo(G.P.p) > 3) return \`üksi \${G.pits.on} \${g.m.g.visible} \${g.p.toArray()} \${G.P.p.toArray()} \${JSON.stringify(G.S.pits)}\`; ${post} })()`;
+  const pood = n => [`pood ${n + 1}`, algus(`k(2, { n: ${n}, z: 180 }); G.step(1); return G.S.pits.n == ${n};`), koos(`for (let i = ${n}; i < 10; i++) { if (!til(() => G.opts().length, 15)) return 'nuppu pole ' + i; if (i == 8) nupp('situ pihku'); else G.act(0); G.step(.2); } return G.S.pits.k == 3 && G.S.pits.left == 6 && !!G.S.done.prapla;`)];
+  OSAD['1 pitsid'] = { url: '#test', who: 'habe', sammud: [
+    ['sõidab poodi', algus(`G.key.KeyW = true; G.step(4); G.key.KeyW = false; return G.S.pits.k == 1;`), koos(`return G.S.pits.z > -175 && G.S.pits.k == 1;`)], ...Array.from({ length: 10 }, (_, n) => pood(n)),
+    ['sõidab koju', algus(`G.S.done.prapla = 1; G.car.p.z = 0; k(3, { z: 0, left: 2 }); return true;`), koos(`G.car.p.z = -170; G.key.KeyW = true; const ok = til(() => !G.pits.on, 20); G.key.KeyW = false; G.step(.3); return ok && G.S.pits.k == 4 && !G.boge.st && !G.boge.pt && Math.hypot(G.boge.p.x, G.boge.p.z) < 60;`), { who: 'habe' }],
+    ['pitsid käes', () => { G.S.done.prapla = 1; G.S.pits = { k: 4, n: 9, z: 0, left: 3, car: [18, 0, 26] }; }, () => { at(3.2, 8.2); G.op('topsid'); return !!G.S.done.pkoju && !G.pits.need(); }],
+    ['katkine pitside salvestus', () => { G.S.pits = { k: 2, n: 'x', z: null, left: 99, car: 'x' }; }, () => til(() => G.opts().length, 15) && G.S.pits.left == 6]
+  ] }; }
 OSAD['1 hiis'] = { url: '#test', who: 'kerb', sammud: [
   ['Taara ülesanne', () => { at(G.HS.x + 2, G.HS.z, G.HS.y); G.step(.3); G.get('sokk'); G.step(.1); G.op('offer:sokk'); return !!G.S.done.ohver && !!G.S.quest; }, () => { G.S.stats[G.S.quest.k] += G.S.quest.n; G.step(.3); at(G.HS.x + 2, G.HS.z, G.HS.y); G.op('kalev'); return !!G.S.done.hiis && !!G.S.done.kutsu && G.kal.on; }],
   ['Kalevipoja asjad', () => { G.S.stats.taara = 1; at(G.HS.x + 2, G.HS.z, G.HS.y); G.op('kalev'); for (const k of ['murumuts', 'modu']) { const r = G.relics.find(r => r.k == k); at(r.o.position.x + 1, r.o.position.z, r.o.position.y); G.op('take:' + k); at(G.kal.p.x + 1.5, G.kal.p.z, G.kal.p.y); G.op('give:' + k); } const r = G.relics.find(r => r.k == 'kannel'); at(r.o.position.x + 1, r.o.position.z, r.o.position.y); G.op('take:kannel'); }, () => { const s = G.relics.find(r => r.k == 'sword'); if (!s.o.visible || G.relics.filter(r => r.o.visible).length != 1 || G.S.hand != 'kannel') return 'asjad'; at(G.kal.p.x + 1.5, G.kal.p.z, G.kal.p.y); G.op('give:kannel'); s.took = true; s.o.visible = false; G.get('sword'); G.step(.2); G.op('give:sword'); return til(() => G.S.done.kalev, 10); }],
