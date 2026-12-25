@@ -4,7 +4,7 @@ One list per tester next to this file. This page is written by the running sessi
 
 ## Open, blocks
 
-None known at 016c2e7.
+- **Q5-K1 the Opel sticks for good at the edge of the harbour quays** (A and D terminal, cruise terminal, the ship, the ship bridge). Checked at 3c13b1d without a browser, steps in q5.md: gas for 6 s towards the water, then gas, reverse, steering and jumping do nothing (0.00 m). The player can get out and walk. `abi()` in `l4/kohad/aterminal.js` and the same code in dterminal, kruiis, laev, sadamasild sets the car back every frame. Patch `patch/q5-k1-quay-opel.patch` against 3c13b1d takes the car out of it: tried in a copy at the A terminal, the Opel then drives away in all directions; the other four places not tried.
 
 ## Open, hurts, seen by the tester only unless it says otherwise
 
