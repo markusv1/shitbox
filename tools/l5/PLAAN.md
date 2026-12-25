@@ -75,6 +75,14 @@ The register also has wall and roof material per house (one request per house; t
 
 Rank 2 (about 225 more places) would take about as many builders again.
 
+## Accuracy (measured 25.12., `node tools/l5/tapsus.js`, 275 points from OpenStreetMap and Wikidata, before the heights and lighthouses were improved)
+| Metres off, median / 95 % / worst | north | west and islands | south | east |
+| --- | --- | --- | --- | --- |
+| all positions (236) | 0.6 / 18 / 168 | 0.5 / 12 / 56 | 0.5 / 28 / 65 | 0.7 / 22 / 111 |
+| hill heights (39), size of error median / worst | 1.9 / 7.1 | 1.5 / 2.6 | 1.9 / 6.2 | 1.4 / 18 |
+
+Bridges and churches 0 to 2 m. Worst: lighthouses (no type for them in the topographic database), a few manor houses drawn as something else, hill tops cut by the coarse height grid.
+
 ## Order
 0. **Pilot, done:** Rapla, Alu and the road to Hagudi, every house enterable, the church, station with the train to Tallinn, market and village shop.
 1. **The whole country, generated** (mostly scripts, about 6 agents): data for all counties, the data repo, far view and map per region, travel between towns, the rural and small-town styles above. After this one can drive anywhere and go into any house. This should go live first.
@@ -93,12 +101,13 @@ Agents so far (measured): research 5 agents, about 1 million tokens; 3 builders,
 - The land between the towns counts as much as the towns: roads in their true course, width and surface with signs, water where it is and as it is, forests, fields and bogs in their borders, real heights, power lines, masts, wind farms, life on the long drives, and an accuracy check against about 50 known points per region (deviation in metres written here).
 - Wall and roof material per house from the register, for true colours.
 
-## Where each part stands (25.12. 16:30 UTC)
+## Where each part stands (25.12. 17:15 UTC)
 | Part | State |
 | --- | --- |
 | Pilot (Rapla, Alu, Hagudi) | done, checked |
 | Rural and small-town styles, rooms | done (farm, byres and silos, manors, culture houses, churches, resorts, Peipsi, lighthouses, windmills, water towers) |
 | Far from zero (people, cars, lamps, heights), trains and buses | done |
-| Whole-country conversion | runs (about 3 000 blocks, 116 MB, about 825 000 houses outside Tallinn); not committed |
-| Materials, roads, water, forest, signs and power lines, traffic, accuracy | not started |
-| Handmade places | sessions per area (`SESSIOON.md`): `eesti-tartu`, `eesti-ida`, `eesti-laas` (Pärnu, Lääne, Saare, Hiiu), `eesti-pohi` (Harju, Rapla, Järva, Lääne-Viru), `eesti-louna` (Võru, Põlva, Valga, Viljandi, Jõgeva) |
+| Whole-country conversion | works (about 3 000 blocks, 116 MB, about 825 000 houses outside Tallinn); not committed: materials, roads, water and forest are being added first |
+| Materials, roads, water, forest, signs and power lines | in progress (converter, road drive test, water and terrain) |
+| Traffic and life between towns, accuracy | animals, field machines, roadside stops done; accuracy measured (below) |
+| Handmade places | sessions per area (`SESSIOON.md`). Merged: Ida-Viru rank 1 and 2 (49), Tartu rank 1 and part of rank 2. Still on their branches: the rest of `eesti-tartu`, `eesti-laas` (Pärnu, Lääne, Saare, Hiiu), `eesti-pohi` (Harju, Rapla, Järva, Lääne-Viru), `eesti-louna` (Võru, Põlva, Valga, Viljandi, Jõgeva) |

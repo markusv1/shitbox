@@ -1,7 +1,7 @@
 // Climbing and jumping: every house and handmade place can be climbed hand over hand, one stands on its real roof, and on cars, kiosks, benches and bins. The core asks W.roni (linn.js: support, seinast, hits, move; level4.js: outOf, the buttons).
 // The surface is the triangles the house is really drawn with. A mark (S.tipud) for each of twenty high places. Memorials and graves are left alone.
 (() => {
-const PI = Math.PI, EI_SIIA = new Set(['maarjamem', 'maarjamae', 'kalma', 'kalmistupark', 'metsakalmistu', 'lindakivi', 'hirvepark', 'russalka', 'vabaduse', 'pagari', 'katkenudliin']), hyp = Math.hypot, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
+const PI = Math.PI, EI_SIIA = new Set(['maarjamem', 'maarjamae', 'kalma', 'kalmistupark', 'metsakalmistu', 'lindakivi', 'hirvepark', 'russalka', 'vabaduse', 'pagari', 'katkenudliin', 'kuremae_klooster']), hyp = Math.hypot, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
 
 // ---------- the triangles of one house or place, in cells of 3 m. All questions are asked in its own metres
 class Pind {
