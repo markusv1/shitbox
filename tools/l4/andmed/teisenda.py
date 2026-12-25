@@ -79,7 +79,10 @@ def ruut(x, z): return math.floor(x / S), math.floor(z / S)
 def sees(g): return LAIEM.intersects(g)
 
 # corrections by hand: maa [grid x, grid z (16 m steps), old, new] in decimetres, puud boxes without map trees, sillutis points in ponds that are really paving
-KASI = json.load(open(SIIN + '/kasitsi.json'))
+# nimetud: houses, nimetud_kohad: places [x, z] whose name is or holds a private person's name or an event. Only ids here, never the names. New OSM data brings new names: read them all again
+KASI = json.load(open(SIIN + '/kasitsi.json')); NIMETUD = set(KASI['nimetud'])
+KEELATUD = re.compile(r'''www\.|https?:|@|\w\.(ee|com|org|net|eu|lv|fi|ru|app|io)\b|\d[\d ]{5,}\d|\bFIE\b|\b(dr|prof)\.? |notar|advokaa|vandetõlk|loomaarst|permanently closed|\|''', re.I)
+def avalik(n): return 0 if not n or KEELATUD.search(n) else n
 
 # ---------- water
 print('water')
@@ -227,7 +230,7 @@ for b in B:
     if valjast and b['s'] != 'paekivi': b['s'] = S_(uus)
     b['s0'] = b['s']; b['s'] = STIIL_KASITSI.get(b['id'], b['s'])        # s0: the doors stay where they were
     b['st'], b['nr'] = aadress(b['p']['ads_lahiaadress'] or (b['e'].get('taisaadress') or '').split(', ')[-1] if b['p']['ads_lahiaadress'] else '')
-    b['n'] = NIMI.get(b['id'], nm); m = (b['p']['ads_lahiaadress'] or '').split('//')[1:]; b['muu'] = ', '.join(' '.join(map(str, aadress(q))) for q in m[:3])
+    b['n'] = NIMI.get(b['id'], 0 if b['id'] in NIMETUD else avalik(nm)); m = (b['p']['ads_lahiaadress'] or '').split('//')[1:]; b['muu'] = ', '.join(' '.join(map(str, a)) for a in map(aadress, m[:3]) if a[1])
 
 # ---------- roads
 print('roads')
@@ -417,6 +420,7 @@ if PUUD:                                                         # not in walls,
     PUUD = ok
 ASJAD = []
 def asi(t, x, z, a=None, n=0, *m):
+    if isinstance(n, str): n = 0 if any(math.hypot(x - u, z - v) < .3 for u, v in KASI['nimetud_kohad']) else avalik(n)
     if not ALA.contains(Point(x, z)): return
     if a is None:                                                # turned to the nearest road
         q = Point(x, z); g, te = lahim(q, '', 40); a = 0
@@ -464,11 +468,16 @@ TANAVAD = {}
 def tan(n):
     if not n: return -1
     return TANAVAD.setdefault(n, len(TANAVAD))
+TALUD = set(); teenimed = {t[3] for t in TEED}
+def majatan(b):                                                  # an address without a number that is no road is the name of a farm or plot: not shown, its place in the list stays empty
+    i = tan(b['st'])
+    if i >= 0 and not b['nr'] and b['st'] not in teenimed: TALUD.add(b['st']); return -1
+    return i
 KAST = {t: box(t[0] * S, t[1] * S, t[0] * S + S, t[1] * S + S) for t in VALIK}; kt = list(KAST); kp = STRtree([KAST[t] for t in kt])
 W = {t: dict(h=[], b=[], r=[], a=[], t=[], o=[], p=[]) for t in VALIK}
 def rel(t, q): return [round((v - t[k % 2] * S) * 10) for p in q for k, v in enumerate(p)]
 for b in B:
-    t = b['t']; W[t]['b'].append([b['id'], K[b['k']], ST[b['s']], b['f'], round(b['H'] * 10), b['y'], tan(b['st']), b['nr'], b['n'], [v for x, z, nx, nz in b['u'] for v in (*rel(t, [(x, z)]), round(math.degrees(math.atan2(nx, nz))) % 360)], rel(t, list(b['g'].exterior.coords)[:-1]), b['a'], *([b['muu']] if b['muu'] else [])])
+    t = b['t']; W[t]['b'].append([b['id'], K[b['k']], ST[b['s']], b['f'], round(b['H'] * 10), b['y'], majatan(b), b['nr'], b['n'], [v for x, z, nx, nz in b['u'] for v in (*rel(t, [(x, z)]), round(math.degrees(math.atan2(nx, nz))) % 360)], rel(t, list(b['g'].exterior.coords)[:-1]), b['a'], *([b['muu']] if b['muu'] else [])])
 # roads: pieces of the same kind glued together between junctions, cut at the tile borders; bridges and tunnels stay whole
 grp = C.defaultdict(list); solm = C.Counter()
 for c, w, l, n, g in TEED:
@@ -548,7 +557,7 @@ for t, w in W.items():
     suur[t] = kiri(f't/{t[0]}_{t[1]}.json', w)
 tl = C.Counter(b['lo'] for b in B)
 KOKKU = {n: dict(allikas=ALLIKAS[i], tiles=tl[i]) for i, n in enumerate(LINNAOSAD)}
-kiri('linn.json', dict(v=1, tanavad=list(TANAVAD), linnaosad=LINNAOSAD, asumid=ASUMID, tiles=sorted([t[0], t[1], len(W[t]['b'])] for t in VALIK), kokku=KOKKU))
+kiri('linn.json', dict(v=1, tanavad=['' if n in TALUD else n for n in TANAVAD], linnaosad=LINNAOSAD, asumid=ASUMID, tiles=sorted([t[0], t[1], len(W[t]['b'])] for t in VALIK), kokku=KOKKU))
 json.dump(dict(maha={LINNAOSAD[k]: v for k, v in MAHA.items()}, par={LINNAOSAD[k]: v for k, v in PAR.items()}, muu=P2), open(SIIN + '/aruanne.json', 'w'), ensure_ascii=False, indent=1)
 
 # ---------- far skyline: high houses one by one, the rest melted into blocks of a third of a tile
