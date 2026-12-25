@@ -82,7 +82,7 @@ Osa(G => {
     katus(X, Z, y, g0 = maa(X, Z)) { if (!lipp && S()?.mode != 'laeb' || W.ilm || y < g0 + 1.2) return -1e9; let h = -1e9; for (const o of lahi(X, Z, 1)) { if (o.b?.labi && y < o.b.labi.y) continue; h = Math.max(h, col(o, X, Z, y + .5)); } return h; },
     // is a wall (s) or a round thing not in the way of somebody at this height
     yle(s, X, Z, y) {
-      if (!lipp && S()?.mode != 'laeb') return false; if (s.r !== undefined) return s.h === .8 && y > maa(X, Z) + .36; const b = s.b; if (!b) return false; if (b.auto) return y > b.q.y + profiil(b.M.h, b.M.l / 2, clamp((X - b.q.x) * Math.sin(b.q.a) + (Z - b.q.z) * Math.cos(b.q.a), -b.M.l / 2, b.M.l / 2), b.M.box) - .45; if (!b.pts || y < b.y + 1.5 || b.labi && y < b.labi.y) return false; if (b.koht && EI_SIIA.has(b.koht.id)) return false; if (sees(b, X, Z)) return true; if (y > b.y + b.h + .3) return true;
+      if (!lipp && S()?.mode != 'laeb') return false; if (s.r !== undefined || !s.b) return s.h < 4 && y > maa(X, Z) + (s.h === .8 ? .36 : s.h - .15); const b = s.b; if (b.auto) return y > b.q.y + profiil(b.M.h, b.M.l / 2, clamp((X - b.q.x) * Math.sin(b.q.a) + (Z - b.q.z) * Math.cos(b.q.a), -b.M.l / 2, b.M.l / 2), b.M.box) - .45; if (!b.pts || y < b.y + 1.5 || b.labi && y < b.labi.y) return false; if (b.koht && EI_SIIA.has(b.koht.id)) return false; if (sees(b, X, Z)) return true; if (y > b.y + b.h + .3) return true;
       const h = col(majaO(b), X - s.nx * .6, Z - s.nz * .6); return h > -1e8 && h <= y + .55;
     },
     // the higher parts of a roof, chimneys and walls that stand on it
@@ -209,7 +209,7 @@ Osa(G => {
   W.roni = roni; G.varu.tipud = { TIPUD, olek: id => TIPU.has(id) ? (S().tipud || []).includes(id) ? 2 : 1 : 0, nimi: id => TIPU.get(id)?.[1] };
   G.varu.roni = { alusta, alla, leiaSein, jalg, lahi, col, tipuTelg, kaetud, get R() { return R; }, get K0() { return K0; }, get peal() { return peal; }, autod, asjal };
   return {
-    id: 'ronimine', fresh: () => ({}), start() { koristus(); }, cont() { koristus(); const q = S().ronimine?.tipp; if (q && !P.f && !P.car && hyp(q[0] - P.p.x, q[2] - P.p.z) < 45) { const o = lahi(q[0], q[2], 1).find(o => o.f && TIPU.has(o.id)) || lahi(q[0], q[2], 1)[0]; if (o) { lipp = true; P.p.set(...q); tippu(q, o); } } else { delete S().ronimine?.tipp; lipp = P.p.y > maa(P.p.x, P.p.z) + .8; } kroon(); },
+    id: 'ronimine', fresh: () => ({}), start() { koristus(); }, cont() { koristus(); const q = S().ronimine?.tipp; if (q && !P.f && !P.car && hyp(q[0] - P.p.x, q[2] - P.p.z) < 45) { const o = lahi(q[0], q[2], 1).find(o => o.f && TIPU.has(o.id)) || lahi(q[0], q[2], 1)[0]; if (o) { lipp = true; P.p.set(...q); tippu(q, o); const d = jalg(q[0], q[2]); if (d) kutsu(d.x, d.z); } } else { delete S().ronimine?.tipp; lipp = P.p.y > maa(P.p.x, P.p.z) + .8; } kroon(); },
     tick, valja() { lipp = false; }, klahv(c) { if (c == 'KeyX') { if (P.sc?.roni && R && R.mis != 'alla' && R.mis != 'yles') alla(); else if (vabaks()) { if (!alusta() && K0) alla(); } } if (c == 'Space' && P.sc?.tipp) hypa(); },
     todo() { const n = (S().tipud || []).length; return n && !G.lugu ? `Tippe käidud ${n}/${TIPUD.length}` : null; },
     opts(o) {
