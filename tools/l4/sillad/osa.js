@@ -34,7 +34,7 @@
   const vanad = {};
   // the shape and the floor first, for everybody who drives there; drawing comes after. Gives what is left to draw
   function kuju(t, f, r, e) {
-    const pts = [r.pts[0]]; for (let i = 1; i < r.pts.length; i++) { const a = r.pts[i - 1], b = r.pts[i], n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 12); for (let k = 1; k <= n; k++) pts.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]); }
+    const pts = [r.pts[0]]; for (let i = 1; i < r.pts.length; i++) { const a = r.pts[i - 1], b = r.pts[i], n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / (r.c == 6 ? 6 : 12)); for (let k = 1; k <= n; k++) pts.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]); }
     if (e && e.length > 2 && e[1].length != pts.length) e = null; const G = (x, z) => x < 0 || z < 0 || x > 256 || z > 256 ? W.ground(t.x + x, t.z + z) || t.kork(x, z) : t.kork(x, z);
     if (e) { if (vanad.t !== t) { vanad.t = t; vanad.l = [...new Set([...t.tekid.m.values()].flat())]; } for (const q of vanad.l) for (let k = 1; k < r.pts.length; k++) if (!q.oma && q.x0 == r.pts[k - 1][0] && q.z0 == r.pts[k - 1][1] && q.w == r.w / 2) q.w = -1; if (e.length == 2) { return null; } if (e.length == 1) { delete r.ys; r.lvl = 0; varvi(t, r.pts, r.w, 20 + r.c); return W.OSAD.teed ? null : () => maas(t, r); } r.pts = pts; r.ys = kasv(e[1], 10); }
     if (e) for (let i = 1; i < r.pts.length; i++) { const a = r.pts[i - 1], b = r.pts[i], y0 = r.ys[i - 1], y1 = r.ys[i]; tekk(t, ...a, ...b, r.w, y0, y1); if (Math.min(a[0], b[0], a[1], b[1]) < -250 || Math.max(a[0], b[0], a[1], b[1]) > 506) lava(f, ...a, ...b, r.w, y0, y1); }
