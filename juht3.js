@@ -26,29 +26,31 @@ const Juht3 = G => {
   }, LISA = { habe: ['lihas jahtub', 'mul jäi seeria pooleli'], kerb: ['ma suitsetan seni', 'mu habe on jääs'], euro: ['aeg on raha', 'ma võtan tunnitasu'], vargas: ['mis me tegimegi', 'mulle ka üks'], boge: ['diagnoos: laisk', 'ma kirjutan sulle saatelehe'], geg: ['mind ei kuula keegi', 'ma lähen pagasnikku tagasi'] };
   const TEHTUD = { greg: 'Geg on väljas', toru: 'viin on käes', loke: () => G.who == 'boge' ? 'magasid jää peal' : 'Boge magab tule ääres', inglid: 'lumeinglid on tehtud', naaber: 'naaber on võitnud', koer: 'koer on sõber' };
 
-  // ---------- where to stand for a task: [x, z, name]. A mark can be inside a wall or the car, so the main ones have their own places and the rest are moved out
+  // ---------- where to stand for a task: [x, z, name, how near is near enough]. A mark can be inside a wall or the car, so the main ones have their own places and the rest are moved out
   const s = id => G.S[id], osa = id => G.osad.find(q => q.id == id), main = () => G.osad.filter(q => !q.lopp && !q.vaike), vaikesed = () => G.osad.filter(q => q.vaike), lopp = () => G.osad.find(q => q.lopp), oma = () => G.who == 'boge';
-  const vaba = (x, z) => { for (const [x0, x1, z0, z1] of W.SOLID) if (x > x0 && x < x1 && z > z0 && z < z1) { const l = [[x - x0, x0 - .2, z], [x1 - x, x1 + .2, z], [z - z0, x, z0 - .2], [z1 - z, x, z1 + .2]].sort((a, b) => a[0] - b[0])[0]; return [l[1], l[2]]; } return [x, z]; };
+  const vaba = W.vabaks;
   const SEIS = {
     greg: () => { const q = G.loc(0, -2.9); return [q.x, q.z]; }, toru: () => s('toru').k == 0 && G.S.hand == 'laua' && [W.pipe.stand.x, W.pipe.stand.z],
-    loke: () => { const q = s('loke'), h = G.S.hand; return q.k == 0 && (h != 'halg' || q.h + q.n < 3 && Math.hypot(P.p.x + 9.2, P.p.z) < 4) ? [-9.3, 0, 'PUUD'] : q.k == 3 && h != 'tekk' ? [-5.4, 0] : q.k == 3 ? [W.fireAt.x + 2.9, W.fireAt.z] : [W.fireAt.x + 1.4, W.fireAt.z]; },
-    inglid: () => s('inglid').k == 0 ? [4.6, 1.2] : s('inglid').k == 1 && [4.6, -1.5], naaber: () => { const R = osa('naaber').R; return R && R.n < 3 ? [-19.5, 2, 'PEITU'] : [[-30.9, 1.8], [-27, 0], [-27.8, 1], [-27, 1]][Math.min(3, s('naaber').k)]; }, kala: () => s('kala').k == 1 && [W.fish.x, 5.4]
+    loke: () => { const q = s('loke'), h = G.S.hand; return q.k == 0 && (h != 'halg' || q.h + q.n < 3 && Math.hypot(P.p.x + 9.2, P.p.z) < 4) ? [-9.3, 0, 'PUUD'] : q.k == 3 && h != 'tekk' ? [-5.5, 1.05, 'TEKK', .5] : q.k == 3 ? [W.fireAt.x + 2.9, W.fireAt.z] : [W.fireAt.x + 1.4, W.fireAt.z]; },
+    inglid: () => s('inglid').k == 0 ? [4.6, 1.2] : s('inglid').k == 1 && [4.6, -1.5], naaber: () => { const R = osa('naaber').R; return R && R.n < 3 ? [-19.5, 2, 'PEITU'] : [[-30.9, 1.8], [-27, 0], [-27.8, 1], [-27, 1]][Math.min(3, s('naaber').k)]; }, kala: () => s('kala').k == 1 && [W.fish.x, 5.4],
+    koersauna: () => [1, 2].includes(s('koersauna').k) && [4.6, -1.2], lumesoda: () => [10, -.6], hang: () => [-11.3, -3.1], nimi: () => [7.9, 12], kelk: () => s('kelk').k == 2 && [-6.3, 7.9], kalapyyk: () => [2.7, 24.4], auk: () => s('auk').k == 3 ? [4.6, 1.8] : [5, 22], keel: () => [-4.9, 8.6]
   };
-  const koht = q => { const k = q.mark?.(), t = SEIS[q.id]?.(); if (t && k) return [t[0], t[1], t[2] || k[3]]; if (k) return [...(W.room(k[0], k[2]) == 'out' ? vaba(k[0], k[2]) : [k[0], k[2]]), k[3]]; if (q.id == 'koer') return [...vaba(q.d.p.x, q.d.p.z), 'KES HINGELDAB']; return null; };
+  const koht = q => { const k = q.mark?.(), t = SEIS[q.id]?.(); if (t && k) return [t[0], t[1], t[2] || k[3], t[3] || .8]; if (k) return [...(W.room(k[0], k[2]) == 'out' ? vaba(k[0], k[2]) : [k[0], k[2]]), k[3]]; if (q.id == 'koer') return [...vaba(q.d.p.x, q.d.p.z), 'KES HINGELDAB']; return null; };
   function tee(ax, az, bx, bz) { // how to walk there: the next point and the length of the whole way
-    let x = ax, z = az, l = 0, n = null; if (W.room(x, z) == 'out' && (W.room(bx, bz) == 'out' || Math.min(Math.abs(x + 1.9), Math.abs(x - 4.7)) > .9)) [x, z] = vaba(x, z);
-    for (let i = 0; i < 14; i++) { const [u, v] = W.next(x, z, bx, bz), end = Math.hypot(u - bx, v - bz) < .05; l += Math.hypot(u - x, v - z); x = u; z = v; if (!n && (end || Math.hypot(u - ax, v - az) > .5)) n = [u, v]; if (end) break; } return [n || [bx, bz], l];
+    let x = ax, z = az, l = 0, n = null; if (W.room(x, z) == 'out' && (W.room(bx, bz) == 'out' || Math.min(Math.abs(x + 1.9), Math.abs(x - 4.7)) > .9)) { [x, z] = vaba(x, z); if (Math.hypot(x - ax, z - az) > .15) n = [x, z]; } // out of the doorway first, then round the corner
+    for (let i = 0; i < 14; i++) { const [u, v] = W.next(x, z, bx, bz, i ? .32 : .75), end = Math.hypot(u - bx, v - bz) < .05; l += Math.hypot(u - x, v - z); x = u; z = v; if (!n && (end || Math.hypot(u - ax, v - az) > .5)) n = [u, v]; if (end) break; } return [n || [bx, bz], l];
   }
 
   // ---------- which one. It stays until it is done or has to wait; only a thing the player has begun himself (wood in the arms, everybody in the sauna) comes before it
   const ootab = q => q.id == 'loke' && !oma() && [1, 2].includes(s('loke').k) || q.id == 'koer' && !s('koer').k || q.id == 'toru' && s('toru').k == 2;
   const pooleli = q => ({ inglid: () => s('inglid').k > 0, loke: () => G.S.hand == 'halg' || G.S.hand == 'tekk', toru: () => !s('toru').k && G.S.hand == 'laua', naaber: () => !!osa('naaber').R })[q.id]?.();
   const teha = q => q && !s(q.id).ok && !!koht(q), kaugus = q => { const k = koht(q); return tee(P.p.x, P.p.z, k[0], k[1])[1]; }, lahim = l => l.map(q => [kaugus(q), q]).sort((a, b) => a[0] - b[0]).map(a => a[1]);
+  let oota = 0; // a small one that was picked can be without a place for a while (the dog runs after the stick): the arrow waits for it
   function vali() {
-    const f = lopp(); if (f.on()) { G.S.kasi = 0; return G.S.siht = f.id, teha(f) ? f : null; } const q = osa(G.S.siht), ok = teha(q) && !q.lopp; if (ok && G.S.kasi) return q; G.S.kasi = 0; if (!s('greg').ok) return G.S.siht = 'greg', osa('greg');
+    const f = lopp(); if (f.on()) { G.S.kasi = 0; return G.S.siht = f.id, teha(f) ? f : null; } const q = osa(G.S.siht), ok = teha(q) && !q.lopp; if (ok && G.S.kasi) { oota = G.S.t; return q; } if (G.S.kasi && q?.vaike && !s(q.id).ok && G.S.t >= oota && G.S.t - oota < 25) return null; G.S.kasi = 0; if (!s('greg').ok) return G.S.siht = 'greg', osa('greg');
     const l = main().filter(teha), p = l.filter(pooleli), uus = ok && !q.vaike && !ootab(q) && (!p.length || p.includes(q)) ? q : p[0] || lahim(l.filter(q => !ootab(q)))[0] || (ok && !q.vaike ? q : lahim(l)[0]); G.S.siht = uus?.id || ''; return uus;
   }
-  function votta(id) { const q = osa(id); if (!q || lopp().on() || s(id).ok) return; if (!koht(q)) return G.toast(q.todo()); G.S.siht = id; G.S.kasi = 1; G.fx('pick'); nimekiri(); }
+  function votta(id) { const q = osa(id); if (!q || lopp().on() || s(id).ok) return; if (!koht(q)) return G.toast(q.todo()); G.S.siht = id; G.S.kasi = 1; oota = G.S.t; G.fx('pick'); nimekiri(); }
   function jargmine() { if (nupp.hidden || lopp().on()) return; const l = [...main().filter(teha), ...lahim(vaikesed().filter(teha)).slice(0, 3)], i = l.findIndex(q => q.id == G.S.siht); if (l.length > 1) votta(l[(i + 1) % l.length].id); }
   nupp.addEventListener('click', () => { nupp.blur(); jargmine(); }); addEventListener('keydown', e => { if (e.code == 'KeyG' && !e.repeat && G.S.mode == 'play') jargmine(); }); $('todoMain').addEventListener('click', e => { const li = e.target.closest('[data-q]'); if (li) votta(li.dataset.q); });
 
@@ -79,7 +81,7 @@ const Juht3 = G => {
     if ((sT -= dt) < 0) { sT = .5; const n = seis(); if (n !== M.seis) { M.seis = n; M.jouda = M.n = 0; } }
     // the arrow
     nupp.hidden = !k || kinni; let d = 1e9; if (k) {
-      const [n, l] = tee(P.p.x, P.p.z, k[0], k[1]); d = l; kohal = l < (kohal ? 2.4 : 1.6); const a = kohal ? Math.PI : wrap(G.cv.yaw - Math.atan2(n[0] - P.p.x, n[1] - P.p.z)); nurk += wrap(a - nurk) * Math.min(1, dt * 10); nool.style.transform = `rotate(${nurk.toFixed(3)}rad)`;
+      const [n, l] = tee(P.p.x, P.p.z, k[0], k[1]); d = l; kohal = l < (k[3] || 1.6) + (kohal ? .8 : 0); const a = kohal ? Math.PI : wrap(G.cv.yaw - Math.atan2(n[0] - P.p.x, n[1] - P.p.z)); nurk += wrap(a - nurk) * Math.min(1, dt * 10); nool.style.transform = `rotate(${nurk.toFixed(3)}rad)`;
       const h = `<b>${puhas(k[2])}<em>${kohal ? 'siin' : Math.max(2, Math.round(l)) + ' m'}</em></b><small>${puhas(q.todo())}</small>`; if (nupp.h != h) txt.innerHTML = nupp.h = h; nupp.classList.toggle('vaike', !!q.vaike);
     }
     if (G.S.siht != M.siht) { if (q && M.siht && !G.S.kasi && !pooleli(q) && !M.vihje) M.vihje = 2.5; M.siht = G.S.siht; M.parim = d; M.jouda = M.n = 0; nupp.classList.remove('uus'); void nupp.offsetWidth; nupp.classList.add('uus'); }

@@ -16,7 +16,7 @@ const Elukad = G => {
     if (q == 'raputab') { b.rotation.z = Math.sin(t * 21) * .34; head.rotation.z = -Math.sin(t * 21 + .6) * .6; tail.rotation.z = Math.sin(t * 21 + 2) * 1.1; }
     g.position.copy(D.p); g.rotation.set(0, D.face, 0);
   }
-  const vabaKoer = () => G.S.koer.k && !D.own && !D.kinni && D.p.y < 1 && !P.sc && !G.cine && !kala() && !G.S.hand && !leil();
+  const vabaKoer = () => G.S.koer.k && !D.own && !D.kinni && D.p.y < 1 && !P.sc && !G.cine && !kala() && !leil(), kaed = () => !!G.item[G.S.hand]?.two;
 
   // ---------- 1. the dog goes to the sauna. S.koersauna.k: 0 not begun, 1 he follows the sausage, 2 on the bench (m: 1 has the hat on, 2 hears about life), 3 goes out and shakes himself
   G.item.viiner = { n: 'viiner', make: () => O3(null, o => { const c = mat(0xb5482e); mesh(cyl(.035, .035, .26, 8), c, 0, .12, 0, o); for (const y of [-.01, .25]) mesh(sph(.035, 7, 5), c, 0, y, 0, o); }) };
@@ -47,10 +47,10 @@ const Elukad = G => {
   function koduK() { saunamyts.visible = false; if (!leil()) L.forEach(g => G.dress(g, false)); L.forEach(g => G.vaba(g, 'koersauna')); L = []; if (D.p.y > .5) D.p.copy(MAAS); lase(); }
   const sauna = {
     id: 'koersauna', vaike: 1, nimi: 'koer saunas', fresh: () => ({ ok: 0, k: 0, m: 0 }), todo: () => { const s = ks(); return s.k == 0 ? 'meelita suur koer sauna' : s.k == 1 ? 'näita viinerit ja mine sauna' : s.k == 2 ? s.m ? 'aja koeraga juttu' : 'pane koerale saunamüts pähe' : 'vaata mis koer õues teeb'; },
-    mark: () => { const s = ks(); return !G.S.koer.k ? null : s.k == 0 ? [D.p.x, D.p.y + 1.6, D.p.z, 'KOER'] : s.k == 3 ? [OUES[0], 2, OUES[1], 'KOER'] : [4.6, 2.4, W.room(P.p.x, P.p.z) == 'out' ? 4.6 : -1, 'SAUN']; },
+    mark: () => { const s = ks(); return !G.S.koer.k || !s.k && (D.own || kaed()) ? null : s.k == 0 ? [D.p.x, D.p.y + 1.6, D.p.z, 'KOER'] : s.k == 3 ? [OUES[0], 2, OUES[1], 'KOER'] : [4.6, 2.4, W.room(P.p.x, P.p.z) == 'out' ? 4.6 : -1, 'SAUN']; },
     cont() { const s = ks(); koer(); L = []; marjad = []; saunamyts.visible = false; km = peatus = syg = kinni = jutt = rap = u = 0; alt = null; if (!G.S.koer.k || kala() || leil() || s.k == 1 && G.S.hand != 'viiner') s.k = 0; if (G.S.hand == 'viiner' && s.k != 1) G.setHand(null); if (s.k == 1) haara(jalgib); if (s.k == 2) lavale(1); if (s.k == 3) valja(); },
     opts(o) {
-      const s = ks(); if (s.k == 0 && vabaKoer() && near(D.p, s.ok ? 1.7 : 2.6)) o.push(op('viiner', 'Võta taskust viiner', () => { s.k = 1; km = peatus = syg = kinni = 0; G.setHand('viiner'); G.fx('pick'); say(P, 'vaata, viiner', 2); G.hiljem(1, () => say(D, 'AUH', 1.6, 1.35)); haara(jalgib); G.drawTodo(); }));
+      const s = ks(); if (s.k == 0 && vabaKoer() && !kaed() && near(D.p, s.ok ? 1.7 : 2.6)) o.push(op('viiner', 'Võta taskust viiner', () => { s.k = 1; km = peatus = syg = kinni = 0; G.take('viiner'); say(P, 'vaata, viiner', 2); G.hiljem(1, () => say(D, 'AUH', 1.6, 1.35)); haara(jalgib); G.drawTodo(); }));
       if (s.k == 2 && u > 1.2 && !P.sc && near(D.p, 3.4) && W.room(P.p.x, P.p.z) == 'saun') { if (!s.m) o.push(op('koeramyts', 'Pane koerale saunamüts pähe', () => myts(P))); else if (s.m == 1 && jutt > 1) o.push(op('koerajutt', 'Räägi koerale oma elust', () => { s.m = 2; jutt = 0; say(P, { habe: 'ma söön ainult valku', kerb: 'ma jätan homme maha', euro: 'kõik on mulle võlgu', vargas: 'ma ei joo enam kunagi', boge: 'ma olen päriselt ka arst' }[G.who], 2.4); })); }
     },
     skip() { const s = ks(); if (s.k) koduK(); if (G.S.hand == 'viiner') G.setHand(null); s.k = 0; G.valmis('koersauna', 400, 'käisid koeraga saunas'); }, quiet: () => ks().k > 1,
@@ -126,7 +126,7 @@ const Elukad = G => {
     if (s.ok) G.toast(`koer tõi ${a.n}`); else if (i < 2) G.add(50, `koer tõi ${a.n}`); else { G.toast('OPELI STANGE TULI ÄRA', 'huge'); G.valmis('too', 300, `koer tõi ${a.n}`); } G.drawTodo();
   }
   const too = {
-    id: 'too', vaike: 1, nimi: 'koerale kepp', fresh: () => ({ ok: 0, k: 0, a: [] }), todo: () => F ? 'oota mis koer toob' : ['viska koerale kepp', 'viska uuesti, see oli suss', 'viska uuesti, see oli Võru'][Math.min(2, ts().k)], mark: () => G.S.koer.k && !F ? [D.p.x, D.p.y + 1.6, D.p.z, 'KOER'] : null,
+    id: 'too', vaike: 1, nimi: 'koerale kepp', fresh: () => ({ ok: 0, k: 0, a: [] }), todo: () => F ? 'oota mis koer toob' : ['viska koerale kepp', 'viska uuesti, see oli suss', 'viska uuesti, see oli Võru'][Math.min(2, ts().k)], mark: () => G.S.koer.k && !F && !D.own ? [D.p.x, D.p.y + 1.6, D.p.z, 'KOER'] : null,
     cont() { const s = ts(); koer(); F = null; kepp.visible = false; ASJAD.forEach((a, i) => { a.o.visible = false; G.scene.add(a.o); if (Array.isArray(s.a[i]) && s.a[i].every(Number.isFinite)) maha(i, ...s.a[i]); }); },
     opts(o) { if (vabaKoer() && near(D.p, ts().ok ? 1.7 : 2.6) && W.room(P.p.x, P.p.z) == 'out') o.push(op('kepp', ts().k ? 'Viska koerale uus kepp' : 'Viska koerale kepp', viska)); },
     skip() { ts().k = Math.max(3, ts().k); this.cont(); if (D.own === toob) lase(); G.valmis('too', 300, 'koer tõi meie Opeli esistange'); },
