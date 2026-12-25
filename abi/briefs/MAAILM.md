@@ -38,3 +38,7 @@ Names stay as above: `maa` (not ground), `piir: { x0, z0, x1, z1 }`, `udu: [colo
 - Steps: files that fill Samm.<id>, plugged in by command line in the test core. `await game.hupe(i)`: 0 algus, 1 joud, 2 prisma, 3 side, 4 mets, 5 lopp. A step that throws is noted in game.vead and replaced by a plain button; that is a safety net, a finished step has no errors there.
 - Talk line by line: `G.varu.pidu.jutt([[who, text], ...])`, who = 'P', a number (one of the friends) or an id (the line is left out when he is the groom).
 - While P.sc is set only options with `sc: 1` are shown.
+
+# Buttons while a pose holds the player (P.sc)
+- `K.tegu({ ..., sc: 1 })` is offered while P.sc is set, and only then those with `sc: 1` (the same rule as for story options). Without P.sc they are not shown. Works in Koht, Sisu and Maailm.
+- Every pose needs a way out: at least one `sc: 1` button must be on at any time, or the pose ends by itself.
