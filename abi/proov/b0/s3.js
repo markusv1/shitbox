@@ -1,0 +1,16 @@
+const O = '/tmp/claude-0/s/443924955156/scratchpad/l4/pildid/b0-';
+module.exports = async (p, { shot, leht }) => {
+  const w = ms => p.waitForTimeout(ms), R = async (n, f, a) => console.log(n, await p.evaluate(f, a));
+  // whole story on plain buttons, as Torja
+  await R('chain', () => { game.setWho('habe'); game.start(); game.step(.5); game.op('pidu'); game.step(1); const o = []; o.push(game.opts().map(q => q.id) + ''); game.op('jaja'); game.step(20); game.P.p.set(2577, .05, 275); game.step(.2); o.push(game.S.lugu.i); for (let i = 0; i < 4; i++) { game.op('edasi'); game.step(.3); o.push(game.S.lugu.i); } return JSON.stringify([o, game.S.lugu.s, game.G.pagas.length, game.vead, game.G.varu.rahu]); }); await w(600);
+  // save and continue in every stage, with every groom
+  for (const [n, who] of ['kerb', 'euro', 'vargas', 'boge', 'habe', 'kerb', 'euro'].entries()) {
+    await p.evaluate(who => { game.setWho(who); game.start(); game.G.lugu('poissmees'); }, who); await p.evaluate(() => game.hupe(5)); await w(300);
+    await p.evaluate(async n => { game.step(.3); for (let i = 0; i < n; i++) { game.skip(); game.step(.3); } game.step(2); if (n == 3) { game.P.p.set(-3.4, .05, 12.2); game.step(.2); game.op('grill'); game.step(3); } game.save(); game.cont(); }, n); await w(300);
+    await R('cont k' + n + ' ' + who, () => { game.step(3); return JSON.stringify([game.S.lugu.o.lopp, game.G.kus.maailm, game.ALL[game.who].m.blur.visible, game.opts().map(q => q.id), !!game.P.sc, game.P.p.toArray().map(v => +v.toFixed(1)), game.vead]); });
+  }
+  // doing nothing: the meat burns, the reading goes on by itself
+  await p.evaluate(() => { game.setWho('vargas'); game.start(); }); await p.evaluate(() => game.hupe(5)); await w(300); await R('idle', () => { game.step(.3); for (let i = 0; i < 3; i++) game.skip(); game.step(.2); game.P.p.set(-3.4, .05, 12.2); game.step(.2); game.op('grill'); game.step(32); return JSON.stringify([game.S.lugu.o.lopp, game.vead]); });
+  await p.evaluate(() => { const r = game.R; game.G.scene.traverse(o => 0); const h = Object.values(game.ALL).map(q => q.m.g); h.forEach(g => g.traverse(o => o.layers.set(1))); game.cam.position.set(-14, 4, 24); game.cam.lookAt(0, 3, 3); game.render(); console.log(1); }); await R('no people', () => JSON.stringify(game.mootmed()));
+  for (const [n, a, b] of [['pysti', 390, 664], ['kylili', 734, 343]]) { const q = await leht(a, b, true); await q.evaluate(() => { game.setWho('kerb'); game.start(); }); await q.evaluate(() => game.hupe(5)); await q.waitForTimeout(400); await q.evaluate(() => { game.step(.3); for (let i = 0; i < 4; i++) game.skip(); game.step(.3); game.P.p.set(3.9, .05, 9.3); game.step(.3); game.op('istu'); game.step(13); }); await shot(q, O + n + '-laud.png'); await q.evaluate(() => { game.skip(); game.step(.5); game.op('kuulatud'); game.step(.3); }); await shot(q, O + n + '-kone.png'); await q.evaluate(() => { game.op('nutt'); game.step(3); game.op('terviseks'); game.step(3.5); }); await shot(q, O + n + '-toost.png'); await q.evaluate(() => { game.step(4); game.P.p.set(9, .05, 18); game.P.face = game.cv.yaw = 1; game.step(2); }); await shot(q, O + n + '-vaba.png'); console.log(await q.evaluate(() => JSON.stringify(game.vead))); await q.close(); }
+};

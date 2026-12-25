@@ -1,0 +1,6 @@
+Test core without level4.html (level 3's engine + Lugu, Samm, Maailm as in LIIDES.md / MAAILM.md).
+  L/lukk.sh node L/proov/b0/jooks.js SCENARIO.js wt/b0/l4/lood/poissmees.js your l4/lood/*.js your l4/maailmad/*.js
+SCENARIO.js: module.exports = async (page, { shot, leht }) => {...}. See s1.js. leht(390, 664, true) opens a phone page.
+In the page: game.start(), await game.hupe(i) jumps to step i (0 algus, 1 joud, 2 prisma, 3 side, 4 mets, 5 lopp), game.step(sec), game.opts(), game.op(id), game.vead, game.mootmed(), game.save(), game.cont(), game.setWho(id), game.G.
+Also there: G.inp, G.car.oma, P.sc.vaade(cam, dt, t), g.own, G.ride, G.carAt, G.SEAT, G.touch, G.pagas, G.maksa. K.asi gives grey boxes unless a props file is on the command line too.
+Look at it by hand: PORT=8123 node L/proov/b0/kokku.js files..., open / (without #test it runs).
