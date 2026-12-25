@@ -31,7 +31,7 @@ Frozen. Only the owner of the core (`linn.js`, `level4.js`) changes it, and says
 | --- | --- |
 | draw calls in one picture | 150 outside, 120 inside |
 | triangles in one picture | 300 000 |
-| one Koht outside / one floor inside | 25 000 triangles, 25 draw calls; Kolm Lõvi, HC Gym, Alxi juures, Prisma 60 000 and 50 |
+| one Koht outside / one floor inside | 25 000 triangles, 25 draw calls outside and 50 inside; Kolm Lõvi, HC Gym, Alxi juures, Prisma 60 000 and 50 |
 | one Asi | 600 triangles, 3 materials, one call after baking |
 | building one house of a tile | 1 ms on average on this computer |
 | canvas texture of a Koht / Sisu | 2 of 512x512 (the four main places 6) |
