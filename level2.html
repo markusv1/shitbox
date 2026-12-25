@@ -54,6 +54,10 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:1
 #bDrift{position:fixed;right:160px;bottom:32px;width:72px;height:72px;border-radius:50%;border:2px solid #fff6df88;background:#2f6f9cd0;color:#fff6df;font-weight:700;font-size:15px;padding:0;display:none;touch-action:none;z-index:4}#bDrift.on{background:#c94b3a}.touch.playing.libe #bDrift{display:block}.kino #raadio{display:none!important}
 #nool{position:fixed;top:47%;width:26px;height:34px;background:#ffd23f;clip-path:polygon(0 0,100% 50%,0 100%,28% 50%);pointer-events:none;filter:drop-shadow(0 1px 3px #000);animation:nool 1s ease-in-out infinite alternate}#nool.par{right:12px}#nool.vas{left:76px;scale:-1 1}@keyframes nool{to{opacity:.55}}body:not(.playing) #nool,.kino #nool{display:none}
 .kino #todo,.kino #joy,.kino #todoB{display:none!important}.kino #toasts,.touch.kino #toasts{left:16px;top:14px}
+/* phones: nothing over anything else, a computer never gets these */
+.touch #fx{font-size:13px!important;line-height:1.2}.touch.playing #says{z-index:4}.touch #use:has(button:nth-child(7)){gap:5px}.touch #use:has(button:nth-child(7)) button{min-height:38px;padding:3px 9px;font-size:14px}.touch #toasts div:nth-child(n+4){display:none}
+@media(max-width:700px) and (orientation:portrait){.touch #fx{max-width:47vw}.touch #toasts .huge{line-height:1.2}}
+@media(orientation:landscape) and (max-height:500px){.touch #fx{max-width:290px}.touch #toasts{max-width:calc(100vw - 490px)}.touch #toasts .huge{line-height:1.15}.touch #nool{top:141px}}
 </style></head>
 <body>
 <script src="lae.js"></script><script>window.EDASI=new URLSearchParams(location.search);if(EDASI.has("edasi")){let t=+EDASI.get("edasi")||0;const n=Date.now();if(n-t>60000||t>n)t=n-9000;Lae(t,()=>{window.LAETUD?LAETUD():window.LAETUD=1})}</script>
