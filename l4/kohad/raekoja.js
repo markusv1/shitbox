@@ -11,7 +11,7 @@
   const CELL = { valge: [2, 2, 12, 12], aken: [16, 0, 48, 80], aken4: [64, 0, 48, 80], kaar: [112, 0, 48, 80], trell: [160, 0, 48, 80], gooti: [208, 0, 32, 80], pood: [240, 0, 112, 80], uks: [352, 0, 48, 80], uksr: [400, 0, 48, 80], uksp: [448, 0, 64, 80], ait: [16, 82, 48, 46], katus: [64, 82, 64, 46], kell: [128, 82, 46, 46], vapp: [174, 82, 46, 46], ruut: [220, 82, 92, 46], riiul: [312, 82, 200, 46], kauss: [0, 130, 64, 62], preester: [64, 130, 64, 62], lill: [128, 130, 128, 30], kiri: [128, 162, 128, 30] };
   const SILT = ['Raeapteek', 'HOPNERI MAJA', 'Tudengimaja', 'KAERAJAAK', 'TURISTILÕKS', 'PAKS PADDY', 'TAJ MAHLAKAS', 'KARL FRIIK', 'merevaik & sokid', 'PIZZA PEETER', 'TSAAR TASUTA', 'ÕPETAJATE MAJA', 'KOLMAS DRAAKON', 'GLÖGI  VERIVORST', 'MÜTSID SALLID', 'PILETID', 'Apteek ad. 1422', 'MENÜÜ  29 €', 'KITSAS MAJA', 'ainult täna -5%'];
   const MW = { kivi: [0, 128, 8, 2], kivikatus: [128, 64, 6, 1], munakas: [192, 128, 4.5, 1.1], laud: [320, 64, 6, 1], kala: [384, 64, 4, .62], vaip: [448, 64, 8, 1.6] };
-  let MA, MB, ML, MO;
+  let MA, MB, MC, ML, MO;
   function pildid(K) {
     if (MA) return; let s = 5; const r = () => (s = s * 16807 % 2147483647) / 2147483647, F = (g, c, x, y, w, h) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
     const a = K.tex(512, 512, g => {
@@ -38,7 +38,7 @@
       band(384, 64, y => { const c = ['#b5452c', '#3f7f6a', '#5f7fa8', '#d9c48a', '#8f3426', '#2c5a4c', '#c9d0d8', '#c98a4a']; F2('#222', 0, y, 512, 64); for (let i = -4; i < 36; i++) for (const s of [0, 1]) { g.fillStyle = c[((i + 40) % 8 + s * 4) % 8]; g.beginPath(); const x = i * 16; g.moveTo(x, y + (s ? 64 : 0)); g.lineTo(x + 15, y + (s ? 64 : 0)); g.lineTo(x + 31, y + 32); g.lineTo(x + 16, y + 32); g.fill(); } F2('#1c2620', 0, y, 512, 4); F2('#1c2620', 0, y + 60, 512, 4); });
       band(448, 64, y => { F2('#4a4526', 0, y, 512, 64); for (let i = 0; i < 420; i++) { g.fillStyle = ['#7d7440', '#3b4a34', '#a08a4c', '#6e4a2c', '#35506a'][r() * 5 | 0]; g.beginPath(); g.ellipse(r() * 512, y + 6 + r() * 50, 3 + r() * 6, 2 + r() * 3, r() * 3, 0, 7); g.fill(); } for (let i = 0; i < 11; i++) { const x = 24 + i * 46; if (i % 4 == 1) { F2('#c43a2c', x - 9, y + 16, 18, 22); F2('#f2ead2', x - 2, y + 16, 4, 22); F2('#f2ead2', x - 9, y + 24, 18, 4); } else { F2(['#c9a24a', '#8a2f2a', '#3d6a8c'][i % 3], x - 8, y + 24, 16, 28); g.fillStyle = '#e0bd92'; g.beginPath(); g.arc(x, y + 18, 6, 0, 7); g.fill(); F2('#d8b23c', x - 6, y + 9, 12, 4); } } F2('#8a2f2a', 0, y, 512, 4); F2('#8a2f2a', 0, y + 60, 512, 4); });
     });
-    for (const m of [a, b]) { m.vertexColors = true; m.emissive.set(0); m.emissiveMap = null; m.map.wrapS = T.RepeatWrapping; m.map.anisotropy = 4; m.needsUpdate = true; } MA = a; MB = b; ML = new T.MeshBasicMaterial({ vertexColors: true }); MO = new T.MeshBasicMaterial({ vertexColors: true, map: a.map, color: 0xffcf85, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+    for (const m of [a, b]) { m.vertexColors = true; m.emissive.set(0); m.emissiveMap = null; m.map.wrapS = T.RepeatWrapping; m.map.anisotropy = 4; m.needsUpdate = true; } MA = a; MB = b; MC = b.clone(); MC.polygonOffset = true; MC.polygonOffsetFactor = -5; MC.polygonOffsetUnits = -24; ML = new T.MeshBasicMaterial({ vertexColors: true }); MO = new T.MeshBasicMaterial({ vertexColors: true, map: a.map, color: 0xffcf85, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
   }
 
   // ---------- one mesh of many flat pieces. All faces are seen from the side where the points run against the clock
@@ -54,12 +54,12 @@
   const ruv = ([x, y, w, h], e = 1) => { const a = (x + e) / 512, b = (x + w - e) / 512, c = 1 - (y + h - e) / 512, d = 1 - (y + e) / 512; return [[a, c], [b, c], [b, d], [a, d]]; }, VUV = ruv(CELL.valge, 4);
   // the pen: A for windows and plain colours, B for bands, L glows always, O lit windows of the evening
   function Pliiats(K) {
-    pildid(K); const A = Tykk(), B = Tykk(), L = Tykk(), O = Tykk(), Q = {
-      A, B, L, O, rnd: K.rnd,
+    pildid(K); const A = Tykk(), B = Tykk(), C = Tykk(), L = Tykk(), O = Tykk(), Q = {
+      A, B, C, L, O, rnd: K.rnd,
       varv: (a, b, c, d, col) => A.nelik(a, b, c, d, VUV, col), kolmv: (a, b, c, col) => A.kolm(a, b, c, VUV, col), pilt: (a, b, c, d, cell, col, e) => A.nelik(a, b, c, d, ruv(CELL[cell] || cell, e), col),
       ribad(a, b, c, d, band, col = 0xffffff, m = 1) { // a, b below, c, d above; the band is laid in rows one over the other
         const [y, h, mw, mh] = MW[band], H = Math.hypot(...[0, 1, 2].map(i => (d[i] + c[i] - a[i] - b[i]) / 2)), N = Math.max(1, Math.round(H / (mh * m))), l = Math.hypot(...[0, 1, 2].map(i => b[i] - a[i])) || Math.hypot(...[0, 1, 2].map(i => c[i] - d[i])), base = Math.hypot(...[0, 1, 2].map(i => b[i] - a[i])) ? [a, b] : [d, c], D = [0, 1, 2].map(i => (base[1][i] - base[0][i]) / l), U = q => [0, 1, 2].reduce((s, i) => s + (q[i] - a[i]) * D[i], 0) / (mw * m), v0 = 1 - (y + h - 1.5) / 512, v1 = 1 - (y + 1.5) / 512, at = (p, q, t) => [0, 1, 2].map(i => lerp(p[i], q[i], t));
-        for (let i = 0; i < N; i++) { const P = [at(a, d, i / N), at(b, c, i / N), at(b, c, (i + 1) / N), at(a, d, (i + 1) / N)]; B.nelik(...P, P.map((q, j) => [U(q), j < 2 ? v0 : v1]), col); }
+        for (let i = 0; i < N; i++) { const P = [at(a, d, i / N), at(b, c, i / N), at(b, c, (i + 1) / N), at(a, d, (i + 1) / N)]; (band == 'munakas' ? C : B).nelik(...P, P.map((q, j) => [U(q), j < 2 ? v0 : v1]), col); }
       },
       kast(x, y, z, w, h, d, a, col, band) { const c = Math.cos(a), s = Math.sin(a), p = (i, j, k) => [x + i * w / 2 * c + k * d / 2 * s, y + j * h, z - i * w / 2 * s + k * d / 2 * c], f = band ? (q, r, t, m) => Q.ribad(q, r, t, m, band, col) : (q, r, t, m) => Q.varv(q, r, t, m, col); f(p(-1, 0, 1), p(1, 0, 1), p(1, 1, 1), p(-1, 1, 1)); f(p(1, 0, -1), p(-1, 0, -1), p(-1, 1, -1), p(1, 1, -1)); f(p(1, 0, 1), p(1, 0, -1), p(1, 1, -1), p(1, 1, 1)); f(p(-1, 0, -1), p(-1, 0, 1), p(-1, 1, 1), p(-1, 1, -1)); f(p(-1, 1, 1), p(1, 1, 1), p(1, 1, -1), p(-1, 1, -1)); if (y > .6) f(p(-1, 0, -1), p(1, 0, -1), p(1, 0, 1), p(-1, 0, 1)); },
       toru(x, z, prof, n, col, B2, a0 = 0, sis) { const P = (r, y, i) => [x + Math.sin(a0 + i / n * PI * 2) * r, y, z + Math.cos(a0 + i / n * PI * 2) * r]; for (let k = 0; k + 1 < prof.length; k++) { const [r0, y0, c0] = prof[k], [r1, y1] = prof[k + 1]; for (let i = 0; i < n; i++) { const q = [P(r0, y0, i), P(r0, y0, i + 1), P(r1, y1, i + 1), P(r1, y1, i)]; if (sis) q.reverse(); (B2 || Q).varv ? Q.varv(...q, c0 ?? col) : B2.nelik(...q, VUV, c0 ?? col); } } },
@@ -73,7 +73,7 @@
         aken(u, h, w, hh, cell = 'aken', raam = 0xffffff, fw = .13, tuli = .45) { if (raam != null) e.liist(u - w / 2 - fw, u + w / 2 + fw, h - fw, h + hh + fw, .06, raam); const o = raam != null ? .075 : .03; e.plaat(u - w / 2, u + w / 2, h, h + hh, o, 0xffffff, cell); if (K.rnd() < tuli) O.nelik(e.at(u - w / 2, h, o + .01), e.at(u + w / 2, h, o + .01), e.at(u + w / 2, h + hh, o + .01), e.at(u - w / 2, h + hh, o + .01), ruv(CELL[cell], 1), 0xffffff); },
         silt(u, h, w, i, o = .05, col = 0xffffff, hh = w * .124) { const c = [i % 2 * 256, 194 + (i >> 1) * 31.8, 256, 31.8]; e.plaat(u - w / 2, u + w / 2, h, h + hh, o, col, c); }
       }; return e; },
-      valmis(g) { const o = {}; for (const [k, t, m] of [['A', A, MA], ['B', B, MB], ['L', L, ML], ['O', O, MO]]) if (t.n) { const q = o[k] = t.valmis(m); if (k == 'L' || k == 'O') q.castShadow = false; g.add(K.lahti ? K.lahti(q) || q : q); } return o; }
+      valmis(g) { const o = {}; for (const [k, t, m] of [['A', A, MA], ['B', B, MB], ['C', C, MC], ['L', L, ML], ['O', O, MO]]) if (t.n) { const q = o[k] = t.valmis(m); if (k == 'L' || k == 'O') q.castShadow = false; g.add(K.lahti ? K.lahti(q) || q : q); } return o; }
     }; return Q;
   }
 
@@ -378,9 +378,10 @@
 
   // ---------- outside: two places in one frame, so that the square is seen from the tower
   const tuulelipp = K => { const t = Tykk(); toomas(Pliiats2(t)); const m = t.valmis(new T.MeshLambertMaterial({ vertexColors: true, emissive: 0x3a2c0c })); m.scale.setScalar(1.25); m.position.set(TX, 62.2, TZ); K.lahti?.(m); K.g.add(m); let a = 0, s = 9; K.tick((dt, tt) => { s -= dt; if (s < 0) { s = 14 + K.rnd() * 20; a += (K.rnd() - .5) * 2.4; } m.rotation.y += (a - m.rotation.y) * Math.min(1, dt * .6) + Math.sin(tt * .8) * .0004; }); }; // turns with the wind
+  const helgib = (K, O, r, g, b) => { const l = ['A', 'B', 'C'].filter(k => O[k]); for (const k of l) O[k].material = O[k].material.clone(); const f = () => { const o = K.G?.W?.U?.uOo?.value ?? 0; for (const k of l) O[k].material.color.setRGB(1 + o * r, 1 + o * g, 1 + o * b); }; f(); K.tick(f); }; // lit by its own lamps in the evening
   const ohtu = (K, O) => { if (O.O) { O.O.visible = oo(K); K.tick(() => { O.O.visible = oo(K); }); } };
   Koht({ id: 'raekoda', nimi: 'Raekoda', x: KO.x, z: KO.z, a: KO.a, r: 24, kaugus: 700, etak: [581316], jata: false, sees: KODA, takso: TAKSO,
-    valis(K) { ootaMaa(K); const Q = Pliiats(K), g = G(K); raekoda(K, Q); const O = valmis(K, Q); ohtu(K, O); tuulelipp(K); for (const k of ['A', 'B']) O[k].material = O[k].material.clone(); K.tick(() => { const o = K.G?.W?.U?.uOo?.value ?? 0; for (const k of ['A', 'B']) O[k].material.color.setRGB(1 + o * 1.5, 1 + o * 1.05, 1 + o * .45); }); // floodlit in the evening
+    valis(K) { ootaMaa(K); const Q = Pliiats(K), g = G(K); raekoda(K, Q); const O = valmis(K, Q); ohtu(K, O); tuulelipp(K); helgib(K, O, 4.2, 3, 1.3); // floodlit in the evening
       // the neck irons: stand there and be laughed at, eight seconds
       K.tegu({ id: 'raud', x: 11, z: 1.3, y: maa(11, 1.3), r: 1.3, label: 'Pane kael rauda', on: () => !g.P?.sc, fn: () => { const h = (m, tt) => { m.head.rotation.x = .35 + Math.sin(tt * 1.5) * .08; m.head.rotation.z = Math.sin(tt) * .2; for (const s of ['armL', 'armR']) m[s].rotation.x = -.2; }; hoia(K, 10.6, .95, 0, 8.2, h, [KO.a + PI, .12, 4.2], () => g.add(80, 'seisid häbipostis, karjäär läks edasi')); const r = kord(K, 'ra', [['ma laenasin ainult viieka', 'MAKSA ÄRA', 'ta ongi selle näoga'], ['mille eest', 'eilse eest', 'ja homse ka'], ['kes võtme võttis', 'mis võti', 'ma arvasin see on kunst'], ['ma pole süüdi', 'keegi ei küsinudki', 'viska muna']]); g.hiljem(.8, () => mina(K, r[0], 2.2)); g.hiljem(3, () => utle(K, suu(K, 13, .5, 4.5), r[1], 2.2)); g.hiljem(5.2, () => utle(K, suu(K, 7, 0, 4), r[2], 2.4)); } });
     },
@@ -389,7 +390,7 @@
   Koht({ id: 'raekoja', nimi: 'Raekoja plats', x: KO.x, z: KO.z, a: KO.a, r: 90, kaugus: 700, etak: ETAK, jata: false, sees: SEES, takso: TAKSO,
     valis(K) { ootaMaa(K);
       const Q = Pliiats(K), g = G(K); for (const m of MAJAD) { const f = maja(K, Q, m); m.id == 11 ? apteek(K, Q, f) : LISA[m.id]?.(K, Q, f, m); m.f = f; } const P = plats(K, Q); const F = id => MAJAD.find(m => m.id == id).f;
-      terrass(K, Q, F(8), 1, 17, 1.6); terrass(K, Q, F(8), 22, 38, 1.6); terrass(K, Q, F(10), 1, 12.5, 1.4, 0xe4ddc4); terrass(K, Q, F(1), .5, 7, 1.4); terrass(K, Q, F(17), .5, 7.6, 1.2); terrass(K, Q, F(13), 7, 15.4, 1.4, 0xe9ddd4); terrass(K, Q, F(5), .2, 5, 1.4); terrass(K, Q, F(16), 4, 8.2, 1.4, 0xd9b23c); ohtu(K, valmis(K, Q));
+      terrass(K, Q, F(8), 1, 17, 1.6); terrass(K, Q, F(8), 22, 38, 1.6); terrass(K, Q, F(10), 1, 12.5, 1.4, 0xe4ddc4); terrass(K, Q, F(1), .5, 7, 1.4); terrass(K, Q, F(17), .5, 7.6, 1.2); terrass(K, Q, F(13), 7, 15.4, 1.4, 0xe9ddd4); terrass(K, Q, F(5), .2, 5, 1.4); terrass(K, Q, F(16), 4, 8.2, 1.4, 0xd9b23c); { const O = valmis(K, Q); ohtu(K, O); helgib(K, O, 3, 1.9, .7); }
       // people: a seller in two stalls, a guide with a flock, a player
       const inim = o => { const p = K.inimene({ y: maa(o.x, o.z), ...o }); return p?.p ? p : suu(K, o.x, maa(o.x, o.z), o.z); }, M = i => { const q = P[i]; return { x: q.sees[0], z: q.sees[2], a: q.a }; };
       const m1 = inim({ ...M(0), pose: 'tootab', nimi: 'glögimees', jutt: ['kuusk pidi jaanuaris minema, tellija jõi raha maha', 'glögi on suvel sama, ainult inimesed on lollimad', 'verivorst on verest, kelle omast ei küsita'], look: { top: 0x8a2f2a } }), m2 = inim({ ...M(4), pose: 'tootab', nimi: 'mütsimemm', jutt: ['müts pähe, aju külmetab, kui on', 'lammas tuli ise, seisis ja ootas', 'sall on kaks meetrit, tädi on pool'], look: { top: 0x3f5a8a } });
