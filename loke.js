@@ -15,7 +15,7 @@ const Loke = G => {
   const cover = n => { onB.visible = true; boge.m.torso.add(onB); const s = st(); s.k = 4; G.valmis('loke', 1000, n); };
   function wood() { const s = st(); s.n = Math.min(3, s.n + s.h); s.h = 0; G.setHand(null); G.fx('hit'); draw(); if (s.n >= 3) { s.k = 1; t1 = 0; G.toast(own() ? 'Pane tuli põlema' : 'Boge paneb tule põlema', 'huge'); } else G.toast(`Puid ${s.n}/3`); }
   function draw() { const s = st(); logs.forEach((k, i) => k.visible = i < s.n * 2); melt.visible = s.k >= 2; fl.forEach(k => k.visible = s.k >= 2); ring.r = s.n ? .7 : 0; sofaT.visible = s.k < 4 && G.S.hand != 'tekk'; if (s.k < 2) W.lamps.tuli.intensity = 0; }
-  const boys2 = () => { helpers = G.vabad().slice(0, 2); helpers.forEach((g, i) => { G.vaba(g); G.put(g, A.x + 3 + i * .3, A.z + (i ? 1.5 : -1.5), -1.6); G.go(g, A.x + 3 + i * .3, A.z + (i ? 1.5 : -1.5), { by: 'loke', face: -1.5 }); }); };
+  const boys2 = () => { helpers = G.vabad().slice(0, 2); helpers.forEach((g, i) => { const x = A.x + (i ? 1.5 : 2.9), z = A.z - (i ? 2.3 : 1.7), face = Math.atan2(SX - x, A.z - z); G.vaba(g); G.put(g, x, z, face); G.go(g, x, z, { by: 'loke', face }); }); };
   return {
     id: 'loke', fresh: () => ({ ok: 0, k: 0, n: 0, h: 0, arkas: 0 }), draw,
     todo() { const s = st(); return s.k == 0 ? `${own() ? 'vii' : 'vii Bogele'} jääle puid, ${s.n}/3` : s.k == 1 ? own() ? 'pane jää peal tuli põlema' : 'oota kuni Boge tule süütab' : own() ? 'istu tule äärde' : s.k == 2 ? 'vaata kuidas Boge istub' : 'too Bogele toast tekk'; },
@@ -43,7 +43,7 @@ const Loke = G => {
       if (s.arkas) { return; } const b = boge, busy = b.job && !['niisama', 'loke'].includes(b.job.by) || b.own;
       if (s.k == 0) { if ((sn -= dt) < 0) { sn = rnd(9, 13); if (b.p.distanceTo(A) < 4 && P.p.distanceTo(b.p) < 22) say(b, pick(['ma teen jääle tule', 'too puid', 'puid on vaja', 'ma nägin seda youtubest']), 2.4); } return; } if (busy) return;
       if (s.k == 1) { if (b.job?.by != 'loke') G.go(b, A.x + 1.15, A.z, { by: 'loke', face: -Math.PI / 2, pose: crouch, sp: 3.4, tt: 20 }); if (b.at) { t1 += dt; if (t1 > 1.5 && t1 - dt <= 1.5) { say(b, 'oot oot', 1.8); G.fx('open'); G.puff(A.clone().setY(A.y + .4), 6, 0x77777c, { sp: .3, up: 1, g: -.4, life: 1.4 }); } if (t1 > 4.5) { light(); draw(); G.vaba(b); } } return; }
-      if (b.job?.by != 'loke') sleep(s.k > 2); if (s.k == 2 && b.at) { t1 += dt; if (t1 > 5.5 && t1 - dt <= 5.5) say(b, 'ma natuke puhkan silmi', 2.6); if (t1 > 9) { s.k = 3; G.toast('Boge jäi jää peal magama', 'huge'); sn = 0; } }
+      if (b.job?.by != 'loke') sleep(s.k > 2 || b.uus); if (s.k == 2 && b.at) { t1 += dt; if (t1 > 5.5 && t1 - dt <= 5.5) say(b, 'ma natuke puhkan silmi', 2.6); if (t1 > 9) { s.k = 3; G.toast('Boge jäi jää peal magama', 'huge'); sn = 0; } }
       if (s.k >= 3 && b.at && (sn -= dt) < 0) { sn = 4.2; const d = P.p.distanceTo(b.p); if (d < 26) { say(b, pick(['zzzz', 'zzz krooks', 'zzzzzz', 'krhhh']), 2.2); Sound.snore(G.clamp(.6 - d / 40, 0, .5)); } }
     }, stand, stat: () => [['Boge', 'magas jää peal']]
   };
