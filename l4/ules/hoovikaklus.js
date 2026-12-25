@@ -1,0 +1,1 @@
+Ules({ id: 'hoovikaklus', nimi: 'Hoovikaklus: Laagna', lugu: 'lasna', koht: [5314, 0, -1524], r: 4, nupp: 'Kutsu hoov välja', todo: 'viis lainet dressimehi, rekord ripub trepikojas', korda: true, kui: G => !!G.S.tehtud.lasnaohtu });
