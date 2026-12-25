@@ -17,7 +17,7 @@ const STIIL = 'puit tallinnamaja vanalinn juugend funk stalin hrustsovka paneel9
 const TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png' };
 
 // "--n=30 a b" -> { n: '30', _: ['a', 'b'] }
-const lugemine = argv => { const o = { _: [] }; for (const a of argv) { const m = /^--([\w]+)(?:=(.*))?$/s.exec(a); m ? o[m[1]] = m[2] ?? true : o._.push(a); } return o; };
+const lugemine = argv => { const o = { _: [] }; for (const a of argv) { const m = /^--([\w-]+)(?:=(.*))?$/s.exec(a); m ? o[m[1]] = m[2] ?? true : o._.push(a); } return o; };
 const vaated = s => String(s || '734x343').split(',').map(v => { const [w, h] = v.split('x').map(Number); if (!(w > 0 && h > 0)) throw Error('bad --view ' + v); return { width: w, height: h }; });
 const nurk = s => s === '' || s == null ? undefined : /d$/.test(s) ? parseFloat(s) * Math.PI / 180 : +s;
 const arvud = s => { const l = (s || '').split(',').map(q => q.trim()); if (l.some(q => q && !isFinite(parseFloat(q)))) throw Error('not numbers: ' + s); const n = i => l[i] ? +l[i] : undefined; return { x: n(0), z: n(1), a: nurk(l[2]), pitch: nurk(l[3]), dist: n(4), kell: n(5) }; };
