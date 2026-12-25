@@ -1060,7 +1060,7 @@
   // ---------- saving. Tasks, things and people's wishes are kept; whatever somebody was in the middle of starts again from his own place.
   // It is written every 5 s, right after a finished task or new points, and when the page is hidden or closed.
   let savT = 5, savN = 0; const { osa, list } = Salv; function save() {
-    if (!['play', 'pause', 'blackout', 'faint'].includes(S.mode) || rp.k == 9) return; const { mode, ...q } = S, k = rp.k; savT = 5; savN = S.score;
+    if (!['play', 'pause', 'blackout', 'faint'].includes(S.mode) || rp.k == 9 || tele.kaib) return; const { mode, ...q } = S, k = rp.k; savT = 5; savN = S.score;
     Salv.set({ lvl: 1, who, pct: pct(), S: { ...q, inv: false, hand: S.hand || P.drink?.k || null, euro: S.euro + coins.length * 5 + (euro.pk > .7 ? 5 : 0) }, p: [P.p.x, P.p.y, P.p.z, P.face], lk: P.limp || 0, npc: { want: habe.want, hits: habe.hits, n: euro.n, free: euro.free, ld: thief.ld, soft: thief.soft, hard: thief.hard }, seat: crew.filter(g => g.pt == 'seat').map(g => g.npc), sees: crew.filter(g => g.pt == 'sees').map(g => g.npc), koos: crew.filter(g => g.rs == 'kohal' || g.rs == 'appi').map(g => g.npc),
       hide: HIDE.map(h => [h.done, h.loot]), found: [...found], wear: Object.values(wearing).map(w => w.e.id), stock: { ...stock }, zn: znE.o.visible, jar: jar.visible, jarT, loose: loose.filter(e => e.k != 'noor').map(e => [e.k, e.p.x, e.p.y, e.p.z]), kal: { on: kal.on && kal.st != 'walk', epic: kal.epic, got: kal.got, took: relics.filter(r => r.took).map(r => r.k) }, rp: k, car: [car.p.x, car.p.y, car.p.z, car.face], rope: ropeO.position.toArray(), kyla: osa('kyla', shotSave), arst: osa('arst', arstSave), liha: osa('liha', lihaSave), pits: osa('pits', pitsSave), olek: osa('olek', olekSave) });
   }
