@@ -77,3 +77,7 @@ Measured at 54 spots within 50 m, 8 directions, both phone sizes, 864 views, at 
 ## Solid spots on the driving lanes (a lead of Q8), on 74e12c4
 
 125 km of routes in six areas, no moving cars counted. 820,-900 (with the clean part of Pronksi) and Mustamäe: none. Kesklinn 1240,-520: one. By Sikupilli 18: the ramp wall and the pillars of Prisma's entrance roof, where the script measured at street level under a ramp; looked at in pictures, no fault. By Ülemiste 29: 20 the same ramp, the rest at the building site of Ülemiste jaam and one house, not looked into. Old Town 123: nearly all walls and corners of houses within 0.6 m of the lane in narrow streets, among them 9 spots at house 7745313 (225 to 276, -1350 to -1403) and 6 at 576880 (368 to 388, -1337 to -1349). Driven past both with a simple autopilot, there and back: three of four drives arrive in 21 to 38 s without a stop. In the fourth it rubbed along a house on Pikk tn for 90 s, because it only backs out when the car stands still; the same way in the other direction is fine. No fault. The trees of Q8-4 do not lie on the routes that were drawn.
+
+## T1, floors, on 9d3ed14
+
+kinni.js fills all of it now, "too big to fill" did not come: outside and the floors k1 to k4, 29 519 m2, all 108 actions, seats, stairs and doors can be reached and left. For holes a copy of the tool with 450 instead of 45 starting points a floor: 3 s of walking from each in 8 directions (14 400 walks) with the game's own move(), nobody falls or walks into nothing. The rides, the roof and saving are with Q11.
