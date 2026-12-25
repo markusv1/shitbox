@@ -36,6 +36,7 @@ Oma arvutis proovimiseks: `python3 -m http.server 8000` ja ava http://localhost:
 | `drinks.js`, `labels/` | joogid ja sildid |
 | `sound.js` | helid ja muusika |
 | `salv.js` | salvestatud mäng |
+| `rapla.js`, `pits.js` | pitside järele Raplasse: tee ja pood, sõit ja jutt |
 | `ema.js` | Alxi ema naljad, mõlemas osas |
 | `lae.js` | laadimisekraan levelite vahel |
 | `three.min.js` | Three.js r160, seda ära muuda |
