@@ -32,11 +32,11 @@
 | rapiir | yes | Torja 390x664 and computer (Boge: not offered) | taxi, stairs, three vendors | yes, at every step (390x664) | F24 F26 | 06233e7, c8bff00 |
 
 | ylevaatus | **yes** (on version 21; sticker, +60 €) | Torja 390x664, Kerb computer, Vargas 734x343 | Volvo drives, 4 parts into the boot, return drive, inspector | yes, at every step and while in the Volvo | F30, F31 | 2e9e4dea |
-| taksojuht | **no** as a whole: the end screen is reached, but no shift with every customer delivered (the tester script crashed the car) | Boge, Euro, Torja | taxi shifts, two customers delivered and paid | yes, after every step | F28 | 5b62aa8 to 06233e7 |
+| taksojuht | **yes** (on version 21; all 4 customers delivered and paid, 44,70 and 45,90 €) | Boge 390x664, Euro computer | two full taxi shifts | yes, during a ride | F31 F33 | 2e9e4dea |
 
 | uksemees | yes | Kerb 390x664, Boge computer | taxi, trail on foot, door bought and carried | yes, after every step | F29 | 06233e7 |
 
-Open: taksojuht (replay on 2e9e4dea), and replays of changed stories: lovi, savisaar, uksemees, ylemiste. Second runs of changed missions: all done. Rides, shops and bars are with another tester (QA 5).
+Open: replays of changed stories: lovi, savisaar, uksemees, ylemiste. Second runs of changed missions: all done. Rides, shops and bars are with another tester (QA 5).
 
 ## Faults (none blocks a mission)
 
@@ -87,3 +87,4 @@ Not covered: scooter and stranger's car were not taken from scratch at 1200x700;
 - F30: ylevaatus, a part held in the hand is lost on close and continue (hand empty, part back where it was; can be taken again). Likely level4.js setHand(S.hand) running before the story file defines the v1 items.
 - F31: taksojuht, computer: the meters can be drawn over the police badge under the top arrow (minor, one screenshot).
 - F32 (cosmetic): taararetk 390x664 at the machine, the arrow label breaks "TAARAAUTOMA/AT" and the "käru" meter is drawn over it.
+- F33: taksojuht arrow says "keera ringi" for a long stretch on the way from D-terminal to Kristiine (about x 1480 to 1200, Uus-Sadama) while driving the right way; obeying it can loop. Checked twice. Probably juht.js:103, not proven.
