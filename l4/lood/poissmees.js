@@ -165,6 +165,7 @@
   }
   const NEED = ['algus', 'joud', 'prisma', 'side', 'mets', 'lopp'];
   Lugu(G => ({ id: 'poissmees', nimi: 'Poissmeesteõhtu', sammud: NEED.map(id => samm(G, id)),
+    jata() { const c = G.autod[0]; if (!G.S.pidu && c) G.varu.kaart?.siht({ id: 'pidu', nimi: 'Opel, uus pidu', x: c.p.x, z: c.p.z }); }, // the party starts again at the car
     // no story on: the boys at the Opel in Kalamaja wait for the word
     algus: G => { let jt = 14, n = 0; const B = pidu(G), siin = () => !G.kus?.sees && !G.kus?.maailm && G.car && !G.P.drink && (G.P.car || G.autod.some(c => c.g.visible && Math.hypot(G.P.p.x - c.p.x, G.P.p.z - c.p.z) < 9)) && !G.S.politsei?.taga;
       const M = [[[0, 'kle Torja, sa abiellud laupäeval'], ['T', 'ma tean'], [1, 'ja mis enne pulmi on'], ['T', 'uni']], [[2, 'pagasnik on tühi ja see on märk'], ['T', 'mille märk'], [2, 'et viin on otsas']], [[1, 'kui keegi pidu ei alusta, alustab Greg'], ['geg', 'mina ei alusta midagi']], [[0, 'Torja, mul on sinu jaoks sall'], ['T', 'miks'], [0, 'niisama']], [[1, 'kõik on valmis, ainult peigmees on puudu'], ['T', 'ma olen siin'], [1, 'vaimselt puudu']]];
