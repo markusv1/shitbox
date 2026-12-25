@@ -1,4 +1,4 @@
-// Alxi juures, Graniidi 33: the green board house on the corner of Kopli street, its staircase and the flat on the first floor. The outside is from the map and photos, everything inside and everybody in it is made up.
+// Alxi juures: the green board house on the corner of Kopli street, its staircase and the flat on the first floor. The outside is from the map and photos, everything inside and everybody in it is made up.
 // The frame lies along the house: +z to Kopli street, +x to the yard. The staircase and the flat are one place, no doors with a fade between them. F: floor of the flat.
 {
   const T = THREE, PI = Math.PI, H2 = PI / 2, F = 4.3, G1 = 1, LAGI = F + 2.75, GR = 0x9db398, TR = 0x7a3a33, VA = 0xf0eee6, col = new T.Color(), tmp = new T.Matrix4(), eul = new T.Euler(), one = new T.Vector3(1, 1, 1);
@@ -119,7 +119,7 @@
     // things under the window of Alx: what flew out of it
     V.c(6.2, .14, -10.4, .32, .02, .22, 0x23252a); king(V, 5.6, .13, -9.6, 1.2, 0x30343c); king(V, -7.75, .03, -12.6, 2.4, 0xb8b4a8);
     const add = (s, m) => K.mesh(s.geo(), m, 0, 0, 0); add(V, varv(K)); add(KL, klaas(K)); add(LI, mats.oo ??= new T.MeshBasicMaterial({ color: 0xf2c069 })); add(P, leht(K)); for (const s of new Set([laud, pyst, kivi, plekk, tell])) add(s.B, s.m);
-    KK.uks(-7.18, 1, -H2, { to: 'maja', label: 'Mine Alxi juurde', w: 1.1, y: .2 }); KK.uks(1.45, 1, H2, { to: 'maja', label: 'Mine tagauksest', w: 1.1, y: G1 }); 
+    KK.uks(-7.18, 1, -H2, { to: 'maja', label: 'Mine Alxi juurde', w: 1.1, y: .2 }); KK.uks(2.7, .55, 2.1, { to: 'maja', label: 'Mine tagauksest', w: 1.1, y: .5 }); // the yard door: its point is at the foot of the steps and looks along the yard, the corner by the door has no room for the camera
     const kop = [0, 0]; KK.tegu({ id: 'alx_kopli', x: 3.7, z: 13.5, r: 1.6, label: 'Koputa', fn() { fx('hit'); haal(K, 3.7, 2.6, 12.9, KOPLI[kop[0]++ % KOPLI.length]); } }); KK.tegu({ id: 'alx_kuur', x: 10.8, z: -12.9, r: 1.6, label: 'Kiika kuuri', fn() { fx('open'); haal(K, 11, 1.6, -12.9, KUUR[kop[1]++ % KUUR.length]); } }); KK.iste(9.9, -4.4, -H2, { h: .45 });
   }
   const place = (m, x, y, z, a) => { m.position.set(x, y, z); m.rotation.y = a; return m; };
