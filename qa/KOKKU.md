@@ -5,8 +5,9 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 ## Checked, open (newest look: 8c822b9)
 
 - Q1-5 hurts, a lot: after every door the player is invisible and a friend fills the screen. Repeated at Graniidi 21: camera distance 0.63 after 6 s inside, 0.64 after 5 s outside, Kerb's face over the whole picture. Still so on 8c822b9, although 4302f33 (friends stand elsewhere) is in it: camera 0.63 and 0.64 as before. In pictures of 19 houses on b1e2fa2 one or two friends fill the view in most of them. After Q1-4 this is what a player on a phone notices most.
+- Q1-8 hurts: the game stands still for seconds: puff(p, number, colour) called with the two the wrong way round. Checked in the code on 3c13b1d: perroonid.js 82 (steam whistle, 5 x 14 million rounds), virukeskus.js 155 and 211, kaubamaja.js 140; level4.js line 77 has no upper limit. Tester measured about 7 s for the whistle on this computer. Time in the game: being measured again.
 - Q3-3 hurts: a door button in raekoda shows program code. Checked in the code: level4.js uses u.label as it is, three places give a function. Code unchanged on 8c822b9.
-- Q3-2 hurts: dance / wave / pose buttons break. Checked in the code: G.cheer is a pose (m, t), nine buttons call it with the player or with nothing. Code unchanged on 8c822b9.
+- Q1-7 = Q3-2 hurts: dance / wave / pose buttons break. Checked in the code: G.cheer is a pose (m, t), nine buttons call it with the player or with nothing. Code unchanged on 8c822b9.
 - Q4-5 small: no horn on a phone. Checked in the code: only key H calls it.
 - Q4-2 = Q3-6 hurts: Paus does nothing while the left thumb holds the stick. Repeated with two fingers: not held it opens, held it does not. The code has the same onclick on Kaart, Ülesanded, sound and raadio. Not tried on a real iPhone. Still so on 8c822b9.
 - Q4-3 = Q3-5 (upright) hurts: messages, speech bubbles and labels over each other above the player. Seen in the tester's picture q4-takso-kohal; not repeated.
@@ -29,7 +30,7 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 
 ## Reported, not checked yet
 
-- Q4-11 (results board at Shitbox hard to read), Q4-12 (police lamps on long street names), Q6-9 (three taxi stops inside a parked car)
+- Q1-6 (Torja drinks beer in about 20 more places), Q3-9 (white messages on Prisma's pale ceiling), Q3-10 (bubbles on messages, names on names), Q4-11 (results board at Shitbox hard to read), Q4-12 (police lamps on long street names), Q6-9 (three taxi stops inside a parked car)
 
 ## Already fixed on l4
 
