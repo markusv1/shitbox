@@ -29,7 +29,7 @@
     get n() { return p.length / 9; }, valmis(m) { const g = new T.BufferGeometry(); for (const [k, a, s] of [['position', p, 3], ['normal', n, 3], ['uv', u, 2], ['color', c, 3]]) g.setAttribute(k, new T.Float32BufferAttribute(a, s)); return new T.Mesh(g, m); } }; return B; };
   const ooaeg = K => (K.G?.W?.U?.uOo?.value ?? 0) > .35, S512 = 512;
   function Pliiats(K) {
-    MV ??= new T.MeshLambertMaterial({ vertexColors: true }); ML ??= new T.MeshBasicMaterial({ vertexColors: true }); if (!MT) { MT = K.tex(S512, S512, PILT); MT.vertexColors = true; MT.map.wrapS = T.RepeatWrapping; MT.map.anisotropy = 4; MT.needsUpdate = true; MO = new T.MeshBasicMaterial({ vertexColors: true, map: MT.map, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); }
+    MV ??= new T.MeshLambertMaterial({ vertexColors: true }); ML ??= new T.MeshBasicMaterial({ vertexColors: true }); if (!MT) { MT = K.tex(S512, S512, PILT); MT.vertexColors = true; MT.emissive?.set(0); MT.emissiveMap = null; MT.map.wrapS = T.RepeatWrapping; MT.map.anisotropy = 4; MT.needsUpdate = true; MO = new T.MeshBasicMaterial({ vertexColors: true, map: MT.map, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); }
     const A = tykk(), P = tykk(), L = tykk(), O = tykk(); let mx = 0, my = 0, mz = 0, mc = 1, ms = 0, ma = 0, pime = A; const m = q => [mx + q[0] * mc + q[2] * ms, my + q[1], mz - q[0] * ms + q[2] * mc];
     const ruv = ([x, y, w, h]) => { const a = (x + 1) / 512, b = (x + w - 1) / 512, c = 1 - (y + h - 1) / 512, d = 1 - (y + 1) / 512; return [[a, c], [b, c], [b, d], [a, d]]; };
     const Q = {
