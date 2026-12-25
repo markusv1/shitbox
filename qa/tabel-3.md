@@ -78,3 +78,16 @@ Read from the testers' logs; they stopped at the usage limit before reporting.
 N.1 "SAUN siin" shown on the porch, outside the wall.
 N.2 unchecked: on computer the list can't be clicked (mouse captured); no on-screen hint of the G key.
 N.3 continuing restarts the current sub-step.
+
+## Tallinn outside missions (l4-test), so far (on 6e9fbcb / 1c33eb0)
+
+| place or ride | works | screens | closed and continued | faults |
+|---|---|---|---|---|
+| Alcohol shops (9) | yes | pc, phone, 4 also side | yes | taxi to Ida Märg drops 97 m away |
+| Burger places (35) | yes | phone, pc | yes | booth camera goes black |
+| Burger King Balti jaam | no | phone, pc | | door inside a solid wall (l4/kohad/baltijaam.js:71) |
+| Taxi | yes | all destinations pc, mid-ride phone | yes | |
+| Trams T1 to T6 | yes | phone, pc | | no ticket button at a stop |
+| Stranger's car, police, Volvo, scooter, ferry | yes | phone, pc | partly | closing while arrested cancels the arrest |
+| Rubber boat | yes | pc | yes | |
+| Supermarkets, markets, kiosks, petrol, bars, cafes, buses, trains | not yet | | | |
