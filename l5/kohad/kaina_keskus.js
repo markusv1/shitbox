@@ -6,7 +6,7 @@
     valis(K) {
       const { B, silt, ytle, korra, maa } = LaasKardla(K), y = maa(0, 3);
       // board over the windows (the wall itself is the map's house, at z = 0)
-      silt('KOOBI KÄINA KONSA', 8, .8, 0, y + 3.5, .22, 0, { bg: '#1c5aa8' });
+      silt('KOOBI KÄINA KONSA', 8, .8, .8, y + 3.5, .22, 0, { bg: '#1c5aa8' });
       // milk stand with a striped roof and cans
       B(3, y - .4, 2.2, 5.6, y + 1, 3, 0x8a5c34, true); B(2.9, y + 1, 2.1, 5.7, y + 1.08, 3.1, VA);
       for (const x of [3.05, 5.45]) B(x, y + 1, 2.2, x + .1, y + 2.4, 2.3, 0x5a3a22);

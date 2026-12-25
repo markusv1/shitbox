@@ -20,7 +20,7 @@
         else if (n % 3 == 1) { B(gx - .1, g - .1, gz - .08, gx + .1, g + .95, gz + .08, 0xa8a498); B(gx - .35, g + .55, gz - .08, gx + .35, g + .73, gz + .08, 0xa8a498); }
         else B(gx - .32, g - .1, gz - .1, gx + .32, g + .7, gz + .1, HALL);
         K.takista(gx - .3, g - 1, gz - .15, gx + .3, g + .8, gz + .15); }
-      K.tegu({ id: 'haud', x: -7.8, z: 2, y: maa(-7.8, 2), r: 1.8, label: 'Seisa vaikselt', fn: () => { ytle('haud', ['...', 'tuul käib üle rooukatuse', 'vanad nimed, sammal peal']); korra('haud', 20, 'seisid hetke vaikselt'); K.G.varu.elu?.lahe(8); } });
+      K.tegu({ id: 'haud', x: -7.8, z: 2, y: maa(-7.8, 2), r: 1.8, label: 'Seisa vaikselt', fn: () => { ytle('haud', ['...', 'tuul käib üle rookatuse', 'vanad nimed, sammal peal']); korra('haud', 20, 'seisid hetke vaikselt'); K.G.varu.elu?.lahe(8); } });
     }
   });
 }
