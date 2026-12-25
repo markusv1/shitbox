@@ -1,12 +1,13 @@
-// Narva-Jõesuu kursaal (1912), the wing that still stands: peeling cream plaster over brick, two floors of arched windows (empty or boarded), a broken mansard roof with bare rafters, the volute gable and the baroque helmet tower of its good days, a board with the old picture. Seen from outside only. Frame: the middle of the west front, +z out to Hele park.
+// Narva-Jõesuu kursaal (1912), the wing that still stands: peeling cream plaster over brick, two floors of arched windows (empty or boarded), a broken mansard roof with bare rafters, the volute gable and the baroque helmet tower of its good days, a board with the old picture. One side door leads into what is left of a hall. Frame: the middle of the west front, +z out to Hele park.
 {
   const PI = Math.PI, H = PI / 2;
   const P0 = [[-26.8, -15.1], [-19.7, -15.3], [-19.8, -13.2], [16.6, -13], [16.7, -15.1], [26.7, -15.1], [26.8, .1], [-26.8, -.2]];
+  const sein = K => window.IDA.muster(K, 256, 256, g => { g.fillStyle = '#d9c99e'; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 140; i++) { g.fillStyle = `rgba(${i % 2 ? '120,105,75' : '240,230,200'},.16)`; g.fillRect((i * 97) % 256, (i * 53) % 256, 8 + i % 23, 6 + i % 17); } for (const [x, y, w, h] of [[14, 170, 62, 44], [168, 40, 40, 58], [120, 214, 52, 34], [214, 150, 30, 30], [60, 60, 26, 20]]) { g.fillStyle = '#9a5a42'; g.beginPath(); g.moveTo(x, y + 6); g.lineTo(x + w * .4, y); g.lineTo(x + w, y + h * .3); g.lineTo(x + w * .8, y + h); g.lineTo(x + w * .2, y + h * .85); g.fill(); g.strokeStyle = '#c8b090'; g.lineWidth = 1.5; for (let j = y + 10; j < y + h - 6; j += 9) { g.beginPath(); g.moveTo(x + 10, j); g.lineTo(x + w - 12, j); g.stroke(); } } g.strokeStyle = '#6a5a44'; g.lineWidth = 2; g.beginPath(); g.moveTo(96, 0); g.lineTo(108, 44); g.lineTo(98, 80); g.lineTo(112, 124); g.stroke(); });
   Koht({
     id: 'narvajoesuu_kuursaal', nimi: 'Narva-Jõesuu kuursaal', x: 186895, z: -9965.6, a: -2.02, r: 40, kaugus: 600, etak: [641466], takso: [186885, -9970, -2.02],
     valis(K) {
       const IDA = window.IDA, P = IDA.pliiats(K), G = () => K.G, o = K.o;
-      const krohv = IDA.muster(K, 256, 256, g => { g.fillStyle = '#d9c99e'; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 140; i++) { g.fillStyle = `rgba(${i % 2 ? '120,105,75' : '240,230,200'},.16)`; g.fillRect((i * 97) % 256, (i * 53) % 256, 8 + i % 23, 6 + i % 17); } for (const [x, y, w, h] of [[14, 170, 62, 44], [168, 40, 40, 58], [120, 214, 52, 34], [214, 150, 30, 30], [60, 60, 26, 20]]) { g.fillStyle = '#9a5a42'; g.beginPath(); g.moveTo(x, y + 6); g.lineTo(x + w * .4, y); g.lineTo(x + w, y + h * .3); g.lineTo(x + w * .8, y + h); g.lineTo(x + w * .2, y + h * .85); g.fill(); g.strokeStyle = '#c8b090'; g.lineWidth = 1.5; for (let j = y + 10; j < y + h - 6; j += 9) { g.beginPath(); g.moveTo(x + 10, j); g.lineTo(x + w - 12, j); g.stroke(); } } g.strokeStyle = '#6a5a44'; g.lineWidth = 2; g.beginPath(); g.moveTo(96, 0); g.lineTo(108, 44); g.lineTo(98, 80); g.lineTo(112, 124); g.stroke(); });
+      const krohv = sein(K);
       const VA = 0xe6ddc4, MUST = 0x1d1a18, LAUD = 0x8a6a46, KATUS = 0x6b4a40, ROOSTE = 0x7a5244, PUU = 0x4a3424;
       IDA.hoone(K, P, P0, 0, 8, krohv, K.mat(0x35302c), { bw: 7, bh: 8, aar: K.mat(VA), sokkel: K.mat(0x8a8276) });
       const aken = (x, y, z, a, w, h, liik) => {
@@ -20,7 +21,7 @@
       let n = 0;
       for (let x = -24.5; x <= 24.6; x += 3.5) { if (Math.abs(x) < 8) continue; aken(x, 1, .02, 0, 1.7, 2.8, [1, 0, 2, 1, 1, 0][n % 6]); aken(x, 4.9, .02, 0, 1.5, 2.3, [0, 2, 0, 1][n % 4]); n++; }
       for (let x = -23; x <= 23.1; x += 4.6) { aken(x, 1, x > -18 && x < 15 ? -13.12 : -15.22, PI, 1.6, 2.7, n++ % 3); aken(x, 4.9, x > -18 && x < 15 ? -13.12 : -15.22, PI, 1.4, 2.2, n % 2 ? 0 : 1); }
-      for (const [x, a] of [[26.83, H], [-26.83, -H]]) for (const z of [-11.5, -7.5, -3.5]) { aken(x, 1, z, a, 1.6, 2.7, n++ % 3); aken(x, 4.9, z, a, 1.4, 2.2, n % 3 ? 0 : 2); }
+      for (const [x, a] of [[26.83, H], [-26.83, -H]]) for (const z of [-11.5, -7.5, -3.5]) { const liik = n++ % 3; if (x < 0 || z != -3.5) aken(x, 1, z, a, 1.6, 2.7, liik); aken(x, 4.9, z, a, 1.4, 2.2, n % 3 ? 0 : 2); }
       P.kast(krohv, -7.4, 0, -1, 7.4, 9, 1); K.takista(-7.4, -1, -1, 7.4, 8, 1);
       for (const x of [-7.2, -2.8, 2.8, 7.2]) { P.kast(VA, x - .28, 0, 1, x + .28, 8.6, 1.18); P.kast(VA, x - .42, 8.2, 1, x + .42, 8.6, 1.28); }
       P.kast(VA, -7.7, 8.6, -1.2, 7.7, 9.05, 1.35);
@@ -47,12 +48,26 @@
       for (const x of [7.9, 10.1]) P.kast(PUU, x - .06, -.3, 5.5, x + .06, 2.6, 5.58); K.takista(7.8, -1, 5.45, 10.2, 2.6, 5.62);
       P.nel(0xb8ae9c, [-1.6, .04, 10], [1.6, .04, 10], [1.6, .04, 1], [-1.6, .04, 1]);
       K.asi('pink', -6.5, 7, 0); K.iste(-6.5, 7.05, 0, { h: .45 });
+      IDA.uks(K, P, 26.85, -3.5, H, 0x6a5238, 1.4); K.uks(26.95, -3.5, H, { to: 'saal', label: 'Poe varemetesse', w: 1.4 });
       IDA.valvur(K); P.lopp();
       K.tegu({ id: 'silt', x: 9, z: 6.8, r: 1.6, label: 'Loe silti', fn: () => { const g = G(); g.say(g.P, ['siin tantsis terve Peterburi', 'piltidel on tal isegi aknad', 'sada aastat ja ikka püsti, peaaegu'][(o.silt = (o.silt || 0) + 1) % 3], 2.6); if (!o.loe) { o.loe = 1; g.add(30, 'lugesid ajalugu'); } } });
       K.tegu({ id: 'piilu', x: 5, z: 2, r: 1.4, label: 'Piilu aknast sisse', fn: () => { const g = G(); g.say(g.P, K.pick(['pime, ainult tuvi vaatab', 'seal on kroonlühtri koht, mitte lühtrit', 'keegi on sinna diivani unustanud', 'parkett oli, kunagi']), 2.6); if (!o.piilu) { o.piilu = 1; g.add(20, 'piilusid varemesse'); } } });
       K.tegu({ id: 'hoika', x: -5, z: 2.2, r: 1.4, label: 'Hõika sisse', fn: () => { const g = G(); g.say(g.P, 'HALLOO, KAS BAAR ON LAHTI', 1.8); g.hiljem(1.9, () => g.say(g.P, K.pick(['ahti... ahti... ahti', 'kaja ütles kinni', 'tuvid lendasid minema']), 2.4)); } });
       const helgi = K.inimene({ x: -8.6, z: 6.8, a: .5, nimi: 'proua Helgi', pose: 'seisab', jutt: ['mu vanaema tantsis siin valssi', 'igal aastal lubavad korda teha', 'torn oli nii uhke, küsi pildilt', 'varsti on kallim kui kuu'], look: { woman: true, top: 0x6a2f4a, hair: 0xdedad2, age: 81 } });
       K.tegu({ id: 'valss', x: 0, z: 6.5, r: 1.8, label: 'Tantsi varemete ees', fn: () => { const g = G(); const sc = IDA.hoia(K, { x: 0, z: 6.5, a: 0, sek: 6, pose: (m, t) => { m.armL?.rotation.set(-1.4, 0, .6); m.armR?.rotation.set(-1.4, 0, -.2); m.g.rotation.y += t * 2; }, lopp: () => { g.say(helgi, K.pick(['nagu vanasti, ainult halvemini', 'orkester oleks nutnud', 'tubli, sai tolmu lahti']), 2.6); if (!o.valss) { o.valss = 1; g.add(70, 'tantsisid kuursaali ees'); } } }); if (sc) g.say(g.P, 'üks kaks kolm, üks kaks kolm', 2.4); } });
-    }, sees: {}, tapp: []
+    }, sees: {
+      saal: { h: 5, valgus: { taevas: 0xd8d0c0, maa: 0x5a5048 }, tee(K) {
+        const IDA = window.IDA, P = IDA.pliiats(K), G = () => K.G, o = K.o;
+        IDA.tuba(K, P, 12, -11, 26.6, -2, 5, sein(K), K.mat(0x6a5238), K.mat(0x35302c));
+        IDA.uks(K, P, 26.58, -3.5, -H, 0x6a5238, 1.4); K.uks(26.6, -3.5, -H, { to: null, label: 'Mine välja', w: 1.4 });
+        for (let i = 0; i < 40; i++) { const x = 13 + (i * 5.3) % 9, z = -10.6 + (i * 1.9) % 2.4, r = .08 + (i % 4) * .06; P.kast(i % 3 ? 0x9a5a42 : 0xb8ae98, x - r, 0, z - r, x + r, r, z + r); }
+        for (const [x, z] of [[14, -5], [17.5, -9], [23, -10]]) P.kast(0x4a3424, x - 1.3, 0, z - .1, x + 1.3, .12, z + .1);
+        P.kast(0x1d1a18, 13, .7, -7.4, 14, 1.15, -5.6); for (const [x, z] of [[13.15, -7.2], [13.85, -5.8]]) P.kast(0x1d1a18, x - .08, 0, z - .08, x + .08, .7, z + .08); P.kast(0xe8e4d8, 14, .86, -7.3, 14.25, .92, -5.7); K.takista(13, 0, -7.4, 14.25, 1.15, -5.6);
+        K.asi('pink', 19, -2.6, PI); K.iste(19, -2.65, PI, { h: .45 });
+        const tuvi = K.inimene({ x: 16.5, z: -8.5, a: .4, nimi: 'tuvivaht Arvi', pose: 'seisab', jutt: ['lagi on laenuks', 'tuvid maksavad üüri, mitte mulle', 'siin oli parkett, nüüd on mina'], look: { top: 0x5a5a4a, hair: 0xb8b4aa, age: 67 } });
+        K.tegu({ id: 'klaver', x: 14.9, z: -6.5, r: 1.3, label: 'Mängi katkist klaverit', fn: () => { const g = G(); g.fx?.('clank'); g.say(g.P, K.pick(['PLÄNN', 'üks klahv töötab, sellest piisab', 'valss ühe sõrmega']), 2.4); g.hiljem?.(2.2, () => g.say(tuvi, K.pick(['tuvid lahkusid protestiks', 'veel hullem kui vanasti']), 2.4)); if (!o.klaver) { o.klaver = 1; g.add(40, 'andsid varemetes kontserdi'); } } });
+        P.lopp(); K.valgus(19, 4, -6.5, 0xffe8c4, 8, 18);
+      } }
+    }, tapp: []
   });
 }
