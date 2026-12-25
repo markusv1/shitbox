@@ -154,6 +154,6 @@ Osa(G => {
   return {
     id: 'kaart', seesKa: 1, fresh: () => ({ leitud: {}, kaidud: {}, siht: null, soit: null, takso: 0 }), start: algab, cont() { algab(); jargmine = Z().soit; }, quiet: () => !!soit,
     klahv(c) { if (c == 'KeyK') ava(); }, mark() { const s = Z().siht; if (!s || W.tuba || kaugus(s) > 450) return; return [s.x, W.ground(s.x, s.z) + 4, s.z, s.nimi]; },
-    tick(dt) { kell += dt; if (soit) return soidab(dt); if (jargmine) { const k = koht(jargmine); jargmine = null; if (k && saabTakso() && !G.siire) return alusta(k); Z().soit = null; } if ((otsT -= dt) < 0) { otsT = .4; if (!W.tuba) loe(); } if ((leidT -= dt) < 0) { leidT = 2.5; leia(); } sildid(dt); }
+    tick(dt) { kell += dt; if (soit) return soidab(dt); if (jargmine) { const k = koht(jargmine); jargmine = null; if (k && saabTakso() && !G.siire) return alusta(k); Z().soit = null; } if ((otsT -= dt) < 0) { otsT = .4; if (!W.tuba || !tanav && !asum) loe(); /* continued indoors: the street of the house */ } if ((leidT -= dt) < 0) { leidT = 2.5; leia(); } sildid(dt); }
   };
 });
