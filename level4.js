@@ -176,8 +176,9 @@
   // he may stay where he is: not in the way, not too far, and with room around him. When the player walks up to him, he waits as long as he looks at him
   let liikus = 0; // when the player last walked or drove
   function paigal(g, d) {
-    if (d > 4.8 || ees(g)) return false; const [r, m] = g.nk.v, s = Math.hypot(P.v.x, P.v.z); if (s > .6 && d < 3.4 && (P.v.x * (g.p.x - P.p.x) + P.v.z * (g.p.z - P.p.z)) / (s * d || 1) > .93 || g.tuli > T0 && s < .3 && d < 2.6 && Math.abs(wrap(Math.atan2(g.p.x - P.p.x, g.p.z - P.p.z) - P.face)) < .7) g.tuli = T0 + 1; if (g.tuli > T0 && d < 3.4) return true;
-    if (T0 - liikus > 2 && d > 1.4 && !crew.some(o => o !== g && !o.peidus && o.f === g.f && o.st != 'sees' && Math.hypot(o.p.x - g.p.x, o.p.z - g.p.z) < .9)) return true; // the player has stood a while: whoever has a bit of room stands still, ideal place or not
+    if (d > 4.8 || ees(g)) return false; if (g.paik > liikus && d > 1.2) return true; // he has stood still since the player stopped: no second thoughts
+     const [r, m] = g.nk.v, s = Math.hypot(P.v.x, P.v.z); if (s > .6 && d < 3.4 && (P.v.x * (g.p.x - P.p.x) + P.v.z * (g.p.z - P.p.z)) / (s * d || 1) > .93 || g.tuli > T0 && s < .3 && d < 2.6 && Math.abs(wrap(Math.atan2(g.p.x - P.p.x, g.p.z - P.p.z) - P.face)) < .7) g.tuli = T0 + 1; if (g.tuli > T0 && d < 3.4) return true;
+    if (T0 - liikus > 1.5 && d > 1.4 && !crew.some(o => o !== g && !o.peidus && o.f === g.f && o.st != 'sees' && Math.hypot(o.p.x - g.p.x, o.p.z - g.p.z) < .9)) return !!(g.paik = T0); // the player has stood a while: whoever has a bit of room stands still, ideal place or not
     return d > r - .4 && !crew.some(o => o !== g && !o.peidus && o.f === g.f && o.st != 'sees' && Math.hypot(o.p.x - g.p.x, o.p.z - g.p.z) < m - .1);
   }
   // the player stands between him and his place: he goes around, not through
