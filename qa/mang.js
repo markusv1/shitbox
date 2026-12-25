@@ -39,7 +39,7 @@ async function daemon(){
   if(f=='level4.js'){let s=String(d);const r=(a,b)=>{if(!s.includes(a))throw Error('patch: '+a);s=s.replace(a,()=>b)};
    r('if (TEST) window.game =','window.game =');
    r("function loop(n) { const dt = Math.min(.05, (n - last) / 1000); last = n; frame(dt); requestAnimationFrame(loop); }","function loop(n) { let left = Math.min(.8, (n - last) / 1000); last = n; while (left > .001) { const dt = Math.min(.05, left); left -= dt; window.__nodraw = left > .001; window.__gt = (window.__gt || 0) + dt; window.__bot?.(dt); frame(dt); } requestAnimationFrame(loop); }");
-   r('if (!TEST) { W.joonista(R, cam);','if (!TEST && !window.__nodraw) { W.joonista(R, cam);');return s}
+   if(s.includes('function pilt() { '))r('function pilt() { ','function pilt() { if (window.__nodraw) return; ');else r('if (!TEST) { W.joonista(R, cam);','if (!TEST && !window.__nodraw) { W.joonista(R, cam);');return s}
   return null};
  const s=await server(ROOT,muuda),U=`http://127.0.0.1:${s.address().port}/`;const V={phone:[390,664,1],land:[734,343,1],pc:[1280,720,0]}[size];
  const b=await pw.chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']});
