@@ -345,7 +345,7 @@ else if (K > 8.5 && K < 11.5) { if (jh < .5) transformed = vec3(0.); float h1 = 
   // ---------- parked cars: places by the kerb and rows in the car parks, about half of them taken. q: { x, z, a, y, on, k, varv ... }
   let parkUus = 1, parkA = null; const NURK = [[1, -1], [1, 1], [-1, 1], [-1, -1]];
   function seinad(q) { // the four walls of a parked car, they push outwards only
-    const t = q.t, M = MUD[q.k], w = M.w / 2, l = M.l / 2, s = Math.sin(q.a), c = Math.cos(q.a), p = NURK.map(([u, v]) => [q.x - t.x + u * w * c + v * l * s, q.z - t.z - u * w * s + v * l * c]); if (!q.segs) { q.b = { auto: 1 }; q.segs = [0, 1, 2, 3].map(() => t.vork.add({ b: q.b, pauk: (sp, h) => kolks(q, sp, h) }, q.x - t.x - 3.6, q.z - t.z - 3.6, q.x - t.x + 3.6, q.z - t.z + 3.6)); }
+    const t = q.t, M = MUD[q.k], w = M.w / 2, l = M.l / 2, s = Math.sin(q.a), c = Math.cos(q.a), p = NURK.map(([u, v]) => [q.x - t.x + u * w * c + v * l * s, q.z - t.z - u * w * s + v * l * c]); if (!q.segs) { q.b = { auto: 1, q, M }; q.segs = [0, 1, 2, 3].map(() => t.vork.add({ b: q.b, pauk: (sp, h) => kolks(q, sp, h) }, q.x - t.x - 3.6, q.z - t.z - 3.6, q.x - t.x + 3.6, q.z - t.z + 3.6)); }
     q.segs.forEach((g, i) => { const [x0, z0] = p[i], [x1, z1] = p[(i + 1) % 4], L = Math.hypot(x1 - x0, z1 - z0); g.x0 = x0; g.z0 = z0; g.l = L; g.dx = (x1 - x0) / L; g.dz = (z1 - z0) / L; g.nx = g.dz; g.nz = -g.dx; g.h = q.on ? M.h - .1 : -1e9; });
   }
   // does a car standing there shut a door: the two metres before it must stay free. Doors of all tiles, as far as they are loaded
