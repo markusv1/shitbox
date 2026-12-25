@@ -225,7 +225,7 @@
     let px0 = 0, pz0 = 0, auto0 = null;
     function tick(dt, t) {
       if (S0 !== G.S) { S0 = G.S; puhasta(); f0 = undefined; }
-      const k = varu.kaklus; if (k && k.lyyk !== lyyk) { lyyk0 = k.lyyk; k.lyyk = lyyk; }
+      const k = varu.kaklus; if (k && !k.kraam) { k.kraam = 1; lyyk0 = k.lyyk; k.lyyk = lyyk; }
       g.visible = !W.ilm; if (W.ilm) return; dt = min(dt, .05);
       const f = P.f || null; if (f !== f0) { f0 = f; puhasta(); kt = 0; if (f) tuba(f); else kaevatud = 0; }
       if (!f && (kt -= dt) < 0) { kt = .7; taida(!kaevatud); if (W.tiles.size) kaevatud = 1; lastepall(); }
