@@ -9,7 +9,7 @@ window.Pudelid = (() => {
   const R = { longero: [0, 0, 256, 144], beer: [256, 0, 256, 144], monster: [512, 0, 256, 208], laua: [768, 0, 256, 240], lauaneck: [0, 148, 256, 96], viru: [256, 212, 144, 169], znero: [0, 260, 256, 64] };
   const KUJU = { longero: 'longero', beer: 'beer', monster: 'monster', laua: 'laua', viru: 'viru', znero: 'znero' }, ALUS = { viru: .55, znero: .55 }; // the two flasks of people.js are half a metre tall, on a shelf they are a bottle
   const margid = new Map(), ootajad = [], pildid = {}, vorm = new Map(); let c, g, tex, MS, MG, lahter = 0;
-  const teata = () => { if (!tex) return; tex.needsUpdate = true; for (const f of ootajad) f(); };
+  const teata = () => { if (!tex) return; tex.needsUpdate = true; for (let i = ootajad.length - 1; i >= 0; i--) if (ootajad[i]() === false) ootajad.splice(i, 1); }; // false: whom it painted for is gone
   const siltMudelilt = m => { let q = null; m.traverse(o => { if (o.material?.map?.image) q = o.material.map.image; }); return q; };
   function lehed() {
     for (const k of ['viru', 'znero']) { const im = typeof Models != 'undefined' && Models[k] && siltMudelilt(Models[k]()); if (im) { pildid[k] = im; g.drawImage(im, ...R[k]); } }
@@ -114,8 +114,8 @@ window.Pudelid = (() => {
   // a painted cell of a place's own picture (m: its material, made by K.tex) turned into shelves of the same bottles
   function riiulisse(m, x, y, w, h, rows = 2) {
     if (m.userData.pudelid) return m; m.userData.pudelid = 1; const L = ['laua', 'viru', 'laua', 'beer', 'longero', 'beer', 'monster', 'longero'], rh = h / rows, s = (rh - 5) / .3;
-    const maali = () => { const c = m.map?.image, g = c?.getContext('2d'); if (!g) return; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#3a2618'; g.fillRect(x, y, w, h); for (let k = 0; k < rows; k++) { for (let i = 0, X = 2; ; i++) { const q = L[(i / 2 + k * 3 | 0) % 8], W = MOOT[q][0] * s; if (X + W > w - 1) break; pilt(g, q, x + X, y + k * rh + 2, W, rh - 5); X += W + 2; } g.fillStyle = '#7a5a38'; g.fillRect(x, y + (k + 1) * rh - 3, w, 3); } g.restore(); m.map.needsUpdate = true; };
-    maali(); ootajad.push(maali); document.fonts?.load('40px "Lilita One"', 'ÄÜ').then(() => setTimeout(maali, 80), () => {}); return m;
+    const maali = m => { const c = m.map?.image, g = c?.getContext('2d'); if (!g) return; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#3a2618'; g.fillRect(x, y, w, h); for (let k = 0; k < rows; k++) { for (let i = 0, X = 2; ; i++) { const q = L[(i / 2 + k * 3 | 0) % 8], W = MOOT[q][0] * s; if (X + W > w - 1) break; pilt(g, q, x + X, y + k * rh + 2, W, rh - 5); X += W + 2; } g.fillStyle = '#7a5a38'; g.fillRect(x, y + (k + 1) * rh - 3, w, 3); } g.restore(); m.map.needsUpdate = true; };
+    maali(m); const nork = new WeakRef(m), jalle = () => { const q = nork.deref(); if (!q) return false; maali(q); }; ootajad.push(jalle); document.fonts?.load('40px "Lilita One"', 'ÄÜ').then(() => setTimeout(jalle, 80), () => {}); return m;
   }
   return { margi, sona, riiulisse, kogu, ruumi, uks, yks, pilt, moot: k => MOOT[alus(k)], kuiValmis: f => { init(); ootajad.push(f); }, alus };
 })();

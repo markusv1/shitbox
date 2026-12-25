@@ -328,6 +328,9 @@ Names stay as above: `maa` (not ground), `piir: { x0, z0, x1, z1 }`, `udu: [colo
 - **Friends in rooms** stand 1.5 to 2.6 m off, by the walls, never in a doorway or on stairs. In a small handmade room (bounding box under 26 m2) two come in, in a generated one a man for every 14 m2; the others wait at the door and now and then say a line from there. While a story runs all come into handmade rooms.
 - `node tools/l4/ruum.js --n=40 --kind=eramu` or `ruum.js kakikodu:kodu`: width of every room, and where furniture leaves less than about .85 m to walk.
 
+## Food (sook)
+- An item with `sook: 1` is food: `G.drink(k)` eats it ("... söödud"), it counts in `S.soodud`, never in `S.joodud`, makes nobody drunk and fills no bladder.
+
 ## Bars, hitting and peeing (N1)
 - `S.health`, `S.stress` (0..100), the bladder `varu.nupud.kusi`, `S.drunk`. Change them through `G.varu.elu?.viga(n, why)` (hurts), `.ravi(n)`, `.pinge(n)` (stress up), `.lahe(n)` (stress down), `.soo(hp, bad)` (food). `G.fx('gulp')` alone counts as a bite: +7 Elu, -5 Stress; so call it when something is eaten.
 - Empty Elu or full Stress = a blackout and waking up nearby. In a story or another world all of it works at half strength and nobody leaves his step.
