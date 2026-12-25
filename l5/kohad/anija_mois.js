@@ -80,7 +80,7 @@
   // steps up to a terrace at y1 (floor y0 at z1, top at z0), walkable
   const astmed = (K, x0, x1, z0, z1, y0, y1, c) => { const n = max(2, ceil((y1 - y0) / .18)), d = (z1 - z0) / n; for (let i = 0; i < n; i++) K.box(x0, y0 - .6, z0 + i * d, x1, y1 - (y1 - y0) * i / n, z0 + (i + 1) * d, M(K, c), false); K.pind(x0, z0, x1, z1, (x, z) => y1 - (y1 - y0) * max(0, min(1, (z - z0) / (z1 - z0)))); };
   const ROOSA = 0xe2b4b8, VALGE = 0xf2efe6, SOKKEL = 0x9a8f8c, KATUS = 0x4a2e2a, H = 8.2;
-  const RING = [[-31.1, 4.9], [-31.2, -10.3], [-13, -10.2], [-13, -10.4], [22.2, -10.6], [22, -5.9], [18.2, -5.9], [18.2, .6], [20.1, -2.1], [31.3, 5.8], [27, 12], [16.7, 4.6], [-11.4, 4.8], [-11.4, 9.9], [-22.4, 9.9], [-22.3, 4.9]];
+  const RING = [[-31.1, 4.9], [-31.2, -10.3], [-13, -10.2], [-13, -10.4], [18.2, -10.6], [22.2, -10.6], [22, -5.9], [18.2, -5.9], [18.2, .6], [20.1, -2.1], [31.3, 5.8], [27, 12], [16.7, 4.6], [-11.4, 4.8], [-11.4, 9.9], [-22.4, 9.9], [-22.3, 4.9]];
   const madal = m => m[0] > 17.5 || (m[1] > 4.95 && m[0] < -11 && m[0] > -23);
   function maja(K) {
     const P = Pliiats(K), maa = maaK(K);
@@ -92,8 +92,10 @@
       l.forEach((t, j) => { const x = W.at(t, 0)[0]; if (kesk != null && abs(x + 4.5) < 1.6) return; aken(W, t, 1.25, 1.25, 1.95, VALGE, 0, 0xc9b060); if (h > 5) { aken(W, t, 4.95, 1.2, 1.8, VALGE, 0, 0xc9b060); W.r(VALGE, t - .6, t + .6, 3.75, 4.35, .04); } if (j && h > 5) W.r(VALGE, t - 1.82, t - 1.48, .7, h - .45, .08); });
       return h;
     });
+    // the upper floor where a low wing stands against the house
+    for (const [p, q] of [[[-22.4, 4.85], [-11.4, 4.85]], [[18.2, .6], [18.2, -10.6]], [[16.7, 4.6], [18.2, .6]]]) { const W = lai(P, p, q), L = W.L; W.r(ROOSA, 0, L, 3.5, H); W.r(VALGE, -.1, L + .1, H - .45, H - .2, .14); W.r(VALGE, -.2, L + .2, H - .2, H, .28); for (const t of jaod(L, 3.3)) aken(W, t, 4.95, 1.2, 1.8, VALGE, 0, 0xc9b060); }
     // roofs
-    katus(P, -31.2, -10.4, 22.2, 4.8, H, 6, KATUS); katus(P, -22.4, 4.8, -11.4, 9.9, 3.8, 1.6, KATUS, ROOSA); katus(P, 17.5, -5.9, 22, .6, 3.8, 1.5, KATUS);
+    katus(P, -31.2, -10.4, 18.2, 4.8, H, 6, KATUS); katus(P, 18.2, -10.6, 22.2, -5.9, 3.8, 1.2, KATUS); katus(P, -22.4, 4.8, -11.4, 9.9, 3.8, 1.6, KATUS, ROOSA); katus(P, 17.5, -5.9, 22, .6, 3.8, 1.5, KATUS);
     P.f(KATUS, [16.7, 3.8, 4.6], [27, 3.8, 12], [29.2, 5.6, 8.9], [18.4, 5.6, 1.2]); P.f(KATUS, [31.3, 3.8, 5.8], [20.1, 3.8, -2.1], [18.4, 5.6, 1.2], [29.2, 5.6, 8.9]); P.f(ROOSA, [27, 3.8, 12], [31.3, 3.8, 5.8], [29.2, 5.6, 8.9]);
     // the middle: a white attic with little posts over the front door, the door itself, chimneys and round dormers
     kast(K, -4.5, H, 5, 8.4, .25, .5, VALGE); for (let i = 0; i < 14; i++) kast(K, -8.4 + i * .6, H + .25, 5.05, .18, .8, .18, VALGE); kast(K, -4.5, H + 1.05, 5, 8.6, .18, .45, VALGE); for (const x of [-8.7, -.3]) kast(K, x, H, 5.05, .45, 1.45, .5, VALGE);

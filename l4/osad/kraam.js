@@ -134,6 +134,7 @@
     // a room: things on the floor, bottles and mugs on tables and counters
     const LAUAD = { laud: 1, laud_ymar: 1, laud_baar: 1, baarilett: 1, kirjutuslaud: 1, koosolekulaud: 1, arstilaud: 1, tookoda_pink: 1, kummut: 1, suitsulaud: 1, tynn: 1, koolipink: 1, oppetoolid: 1, letid: 1 };
     function tuba(f) {
+      if (window.TASE && (/kirik|kabel|mausoleum|klooster|kalmistu|memoriaal|kool|lasteaed|lasteaia|gümnaasium/i.test(f.r?.koht?.nimi || '') || /^(kirik|kool|lasteaed)$/.test(f.r?.b?.k))) return;
       let n = 0; for (const q of f.asjad || []) { if (!LAUAD[q.n] || n >= 12 || !(q.h > .4 && q.h < 1.25)) continue; const m = 1 + (juh() < .5 ? 1 : 0); for (let i = 0; i < m && n < 12; i++, n++) { const u = rnd(-.35, .35) * q.w, w = rnd(-.25, .25) * q.d, c = cos(q.a), s = sin(q.a), [X, Z] = W.linna(f, q.x + u * c + w * s, q.z - u * s + w * c), y = f.y + q.y + q.h; lisa(juh() < .35 ? 'kruus' : juh() < .7 ? 'pudel' : 'purk', X, y, Z, { toe: y, tais: juh() < .5 ? 1 : 0 }); } }
       const lad = (f.asjad || []).length, x0 = f.x0 ?? -2, x1 = f.x1 ?? 2, z1 = f.z1 ?? 4, mis = f.n > 0 ? N('suss suss kast leht pall purk amber pudel kott') : N('suss purk pall leht pudel suss kast'), m = min(10, 3 + floor((x1 - x0) * z1 / 14));
       for (let i = 0, ok = 0; i < m * 4 && ok < m; i++) { const [X, Z] = W.linna(f, rnd(x0 + .4, x1 - .4), rnd(1.6, max(1.8, z1 - .4))), y = G.support(X, Z, f.y + .4, f); if (!Number.isFinite(y) || y < f.y - 1 || W.hits(X, y + .1, Z, .25, .5, f)) continue; ok++; const t = pick(mis); lisa(t, X, y, Z, t == 'pudel' ? pudelid() : {}); }

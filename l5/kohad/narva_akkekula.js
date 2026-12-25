@@ -1,0 +1,37 @@
+// Narva Äkkeküla ski tracks: a loop of tracks in the clearing, the start gate, the rental hut, a shelter with a table and a campfire with sausages. Frame: world axes, the origin in the middle of the loop.
+{
+  const PI = Math.PI, H2 = PI / 2, OX = 194607, OZ = -3170, RX = 26, RZ = 16;
+  const gy = (x, z) => World.ground(OX + x, OZ + z) - World.ground(OX, OZ);
+  const ring = (t, d = 0) => [Math.sin(t) * (RX + d), Math.cos(t) * (RZ + d)];
+  Koht({
+    id: 'narva_akkekula', nimi: 'Äkkeküla rajad', x: OX, z: OZ, a: 0, r: 38, kaugus: 300, takso: [194718, -3039, 0],
+    valis(K) {
+      const P = IDAN.pen(K), G = () => K.G, o = K.o, utle = (t, s = 2.4) => G()?.say(G().P, t, s), N = 72;
+      const riba = (d0, d1, m, k) => { for (let i = 0; i < N; i++) { const p = (j, d) => { const [x, z] = ring(j / N * PI * 2, d); return [x, gy(x, z) + k, z]; }; P.nel(m, p(i, d0), p(i, d1), p(i + 1, d1), p(i + 1, d0)); } };
+      riba(-1.3, 1.3, 0xeef2f6, .06); for (const d of [-.3, .14]) riba(d, d + .16, 0xb8c8d8, .075);
+      for (let i = 0; i < 12; i++) { const [x, z] = ring((i + .5) / 12 * PI * 2, 1.8), y = gy(x, z); P.toru(0x6a4a2a, x, y - .2, z, .07, .07, 1.3, 5); P.toru(i % 2 ? 0xd84a2a : 0x2a6ac8, x, y + .85, z, .09, .09, .25, 5); }
+      { const z = RZ, y = gy(0, z); for (const s of [-1, 1]) { P.kast(0x8a5a34, -.14, y - .5, z + s * 2 - .14, .14, y + 3.2, z + s * 2 + .14); K.takista(-.16, y - 1, z + s * 2 - .16, .16, y + 3, z + s * 2 + .16); } P.kast(0x2a4a7a, -.08, y + 2.5, z - 2.1, .08, y + 3.2, z + 2.1); for (const s of [-1, 1]) { const q = K.silt(s > 0 ? 'ÄKKEKÜLA · START' : 'FINIŠ', 3.8, .5, { bg: '#2a4a7a', fg: '#ffffff' }); q.position.set(s * .1, y + 2.85, z); q.rotation.y = s * H2; } }
+      { const x = -9, z = 0, y = gy(x, z); P.plokk(0xa8713e, x - 3, y - .8, z - 2.2, x + 3, y + 2.7, z + 2.2); P.viil(0x2f4a38, 0xa8713e, x - 3, z - 2.2, x + 3, z + 2.2, y + 2.7, y + 4.3, 'x', .6); for (let h = .35; h < 2.7; h += .45) P.plokk(0x8a5a30, x - 3.04, y + h, z - 2.24, x + 3.04, y + h + .04, z + 2.24);
+        P.ruut(0x4a2e1a, x - 1.6, y, z + 2.2, 0, 1.1, 2.1, .07); P.ruut(0x2a3644, x + 1, y + .9, z + 2.2, 0, 2, 1.1, .07); P.kast(0xc9a06a, x - .1, y + .85, z + 2.2, x + 2.1, y + .97, z + 2.7); K.takista(x - 3, y - 1, z - 2.2, x + 3, y + 4, z + 2.2); K.takista(x - .1, y, z + 2.2, x + 2.1, y + 1, z + 2.7);
+        const q = K.silt('SUUSALAENUTUS', 3, .42, { bg: '#f4efe0', fg: '#2a4a2a' }); q.position.set(x, y + 2.4, z + 2.3);
+        for (let i = 0; i < 7; i++) { const sx = x + 3.15, sz = z - 1.6 + i * .5; P.kast([0xd84a2a, 0x2a6ac8, 0xe8c030][i % 3], sx, y, sz, sx + .07, y + 1.9 + (i % 3) * .1, sz + .11); } K.takista(x + 3, y, z - 1.7, x + 3.3, y + 1.8, z + 1.8); }
+      { const x = 8, z = -3, y = gy(x, z); for (const i of [-1, 1]) for (const j of [-1, 1]) { P.kast(0x6a4a2a, x + i * 2.4 - .1, y - .5, z + j * 1.6 - .1, x + i * 2.4 + .1, y + 2.5, z + j * 1.6 + .1); K.ring(x + i * 2.4, z + j * 1.6, .14, y, y + 2.5); } P.viil(0x2f4a38, 0x6a4a2a, x - 2.6, z - 1.8, x + 2.6, z + 1.8, y + 2.5, y + 3.5, 'x', .4); P.lagi(0x8a6a46, x - 2.6, z - 1.8, x + 2.6, z + 1.8, y + 2.5);
+        P.kast(0x9a7248, x - 1.3, y + .68, z - .45, x + 1.3, y + .76, z + .45); for (const i of [-1, 1]) P.kast(0x6a4a2a, x + i * 1.1 - .08, y, z - .35, x + i * 1.1 + .08, y + .68, z + .35); K.takista(x - 1.35, y, z - .5, x + 1.35, y + .8, z + .5);
+        for (const s of [-1, 1]) { K.asi('pink', x, z + s * 1.05, s > 0 ? PI : 0, { y }); K.iste(x, z + s * 1.05, s > 0 ? PI : 0, { h: .46, y }); } }
+      const fx = 8, fz = 3.5, fy = gy(fx, fz);
+      for (let i = 0; i < 8; i++) { const a = i * PI / 4; P.toru(0x8a8a84, fx + Math.sin(a) * .7, fy, fz + Math.cos(a) * .7, .22, .15, .25, 6); } for (let i = 0; i < 3; i++) { const a = i * PI / 3, dx = Math.sin(a) * .5, dz = Math.cos(a) * .5; P.kast(0x4a3020, fx - Math.abs(dx) - .06, fy + i * .05, fz - Math.abs(dz) - .06, fx + Math.abs(dx) + .06, fy + .1 + i * .05, fz + Math.abs(dz) + .06); } K.ring(fx, fz, .8, fy - .5, fy + 1);
+      P.lopp();
+      const tuli = new THREE.Group(); for (const [r, h, c, e] of [[.34, .8, 0xff8a20, 0xd05000], [.2, 1.05, 0xffd040, 0xe09000]]) { const q = new THREE.Mesh(new THREE.ConeGeometry(r, h, 6), K.mat(c, { emissive: e })); q.position.y = h / 2; tuli.add(q); } tuli.position.set(fx, fy + .15, fz); K.g.add(tuli); K.lahti(tuli); tuli.visible = !!o.tuli; K.tick((dt, t) => tuli.scale.set(1, 1 + Math.sin(t * 6) * .12, 1));
+      const treener = K.inimene({ x: -5, z: 6, y: gy(-5, 6), a: .2, nimi: 'treener Oleg', look: { top: 0xc23a2e, hair: 0x5a4a3a }, jutt: ['suusk ees, mees järel', 'ring on kakssada meetrit, ära virise', 'määre loeb. ja jalad', 'pärast rada vorst'] });
+      const G0 = () => { const g = G(); g.item.ida_vorst ||= { n: 'grillvorst', sook: 1, make: () => { const q = new THREE.Group(), v = new THREE.Mesh(new THREE.CylinderGeometry(.045, .045, .26, 7), K.mat(0x8a3a20)), p = new THREE.Mesh(new THREE.CylinderGeometry(.008, .008, .45, 4), K.mat(0x8a6a40)); v.position.y = .14; p.position.y = -.06; q.add(v, p); return q; } }; return g; };
+      K.tegu({ id: 'tuli', x: fx, z: fz + 1.3, y: fy, r: 1.3, label: () => o.tuli ? 'Grilli vorst' : 'Süüta lõke', fn: () => { const g = G0(); if (!o.tuli) { o.tuli = 1; tuli.visible = true; g.fx?.('pick'); return utle('põleb. kolmas tikk'); } g.take('ida_vorst'); utle(K.pick(['pealt must, seest külm', 'täpselt paras', 'tahma maitsega'])); } });
+      let s = null;
+      const koht = t => { const [x, z] = ring(t), [X, Z] = ring(t + .02); return { x, z, a: Math.atan2(X - x, Z - z) }; };
+      const suusad = new THREE.Group(); for (const i of [-1, 1]) { const q = new THREE.Mesh(new THREE.BoxGeometry(.09, .04, 1.9), K.mat(0xd84a2a)); q.position.set(i * .19, .02, .1); suusad.add(q); } K.g.add(suusad); K.lahti(suusad); suusad.visible = false;
+      const lopeta = () => { const g = G(), u = s.sc.out; if (g.P.sc === s.sc) { g.P.sc = null; g.P.p.set(u[0], u[1] + .05, u[2]); g.P.v?.set(0, 0, 0); } s = null; suusad.visible = false; };
+      K.tegu({ id: 'suusata', x: 2.5, z: RZ - 2, y: gy(2.5, RZ - 2), r: 2.4, label: 'Sõida suusaring', fn: () => { const g = G(); if (s || g.P.sc) return; const p = koht(0), q = g.koht(K, p.x, p.z, p.a, gy(p.x, p.z) + .1); s = { t: 0, sc: { x: q.x, y: q.y, z: q.z, face: q.face, cam: [q.face, .3, 6], out: [g.P.p.x, g.P.p.y, g.P.p.z, g.P.face], pose: m => { const k = Math.sin((s?.t || 0) * 5); m.body.rotation.x = .22; m.legL?.rotation.set(k * .5, 0, 0); m.legR?.rotation.set(-k * .5, 0, 0); m.armL?.rotation.set(-.6 - k * .6, 0, .15); m.armR?.rotation.set(-.6 + k * .6, 0, -.15); } } }; g.P.sc = s.sc; suusad.visible = true; utle('HOPP HOPP'); } });
+      K.tegu({ id: 'suusk_maha', sc: 1, x: 0, z: RZ, label: 'Võta suusad alt', on: () => !!s && G().P.sc === s.sc, fn: lopeta });
+      K.tick(dt => { if (!s) return; const g = G(); if (g.P.sc !== s.sc) { s = null; suusad.visible = false; return; } s.t += dt; const t = s.t / 22 * PI * 2; if (t >= PI * 2) { lopeta(); utle(K.pick(['kops on kurgus', 'uus isiklik rekord', 'kus vorst on'])); o.ringe = (o.ringe || 0) + 1; if (o.ringe == 1) { g.add(60, 'sõitsid Äkkekülas ringi'); g.say(treener, 'normaalne, teine veel', 2.4); } return; } const p = koht(t), y = gy(p.x, p.z) + .1, q = g.koht(K, p.x, p.z, p.a, y); Object.assign(s.sc, { x: q.x, y: q.y, z: q.z, face: q.face }); s.sc.cam[0] = q.face; suusad.position.set(p.x, y - .03, p.z); suusad.rotation.y = p.a; });
+    }
+  });
+}

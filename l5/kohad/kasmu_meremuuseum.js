@@ -123,7 +123,7 @@
           // the big boat on trestles, one climbs in by the little steps
           paat(K, -10, .12, -1.2, 0, 6.4, 0x2a5a74, 0xb89468); for (const x of [-11.6, -8.4]) B(x - .12, 0, -2.1, x + .12, .2, -.3, TUME); K.takista(-13.2, 0, -2.3, -6.8, .75, -.1);
           B(-10.03, .5, -1.23, -9.97, 3, -1.17, PUIT); B(-9.95, 1.3, -1.22, -9.9, 2.8, -.1, 0xe8dcc0);
-          for (const x of [-11.4, -9]) K.iste(x, -1.2, 0, { h: .62 });
+          for (const x of [-11.4, -9]) K.iste(x, -.7, 0, { h: .62 });
           K.tegu({ id: 'souda', sc: 1, x: -10, z: -1.2, r: 3, label: 'Sõua', fn() { const g = G(), n = o.soud = (o.soud || 0) + 1; g.say(g.P, ['HEI ROHKEM', 'me ei liigu üldse', 'Soome on kohe siin', 'mul on villid', 'keegi teine sõudku'][(n - 1) % 5], 2.2); if (n == 5) g.add(60, 'sõudsid muuseumis Soome'); } });
           // oars, nets with floats, buoys, anchors
           for (let i = 0; i < 4; i++) { const k = K.mesh(new T.BoxGeometry(.07, 2.8, .05), c(0xc8a878), -17 + i * .4, 1.5, Z0 + .1); k.rotation.z = .12; B(-17.25 + i * .4, 2.6, Z0 + .07, -17.07 + i * .4, 3, Z0 + .12, 0xc8a878); }

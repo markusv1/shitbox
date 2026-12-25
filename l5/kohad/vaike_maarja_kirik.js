@@ -83,6 +83,7 @@
       for (const [X, s] of [[-10.2, -1], [10.3, 1]]) for (let i = 0; i < 3; i++) K.takista(Math.min(X, X + s * .9), -2, -10.2 - i * 7, Math.max(X, X + s * .9), 8, -9.2 - i * 7);
       K.uks(0, .3, 0, { to: 'kirik', label: 'Astu kirikusse', w: 2.4 });
       const taat = K.inimene({ x: -4.2, z: 3.4, a: .5, nimi: 'kirikuvaht Kalju', pose: 'seisab', jutt: ['sale ja valge. nagu mina noorena', 'torm viis tipu minema. panime uue', 'torni tipp on kuuskümmend üks meetrit', 'seinad on paksud, jutud õhukesed'], look: { top: 0x2f4a3a, hair: 0xd0d0d0, age: 72 } });
+      tee(K, 'korvaluks', -15.2, 20.4, 'Proovi ust', (G, n) => { heli(K, 'sammud'); G.say(G.P, ['lukus', 'kedagi pole kodus', 'koputasin viisakalt'][(n - 1) % 3], 2.2); }, 1.3);
       tee(K, 'paike', 3.6, 1.6, 'Vaata päikesekella', (G, n) => { const h = G.kell ?? 12, t = h > 8 && h < 17; G.say(G.P, t ? 'umbes ' + Math.floor(h) + '. või mitte' : 'öösel ta ei tööta', 2.4); if (n == 1) { G.add(40, 'lugesid seinalt kella'); hiljem(K, 2.5, () => G.say(taat, 'patareisid pole kunagi vaja', 2.4)); } }, 1.3);
       tee(K, 'tipp', 5, 7, 'Vaata torni tippu', (G, n) => { G.say(G.P, ['nii peenike', 'kuidas see püsti on', 'müts kukkus peast'][(n - 1) % 3], 2.2); if (n == 1) G.add(30, 'vaatasid kaela kangeks'); }, 1.8);
     },

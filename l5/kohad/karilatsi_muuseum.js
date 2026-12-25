@@ -94,7 +94,7 @@
         K.asi('kirjutuslaud', 21.8, 7.3, PI, { y });
         const op = K.inimene({ x: 23.4, z: 7.9, y, a: PI, nimi: 'koolmeister', jutt: ['käed pingile', 'kes hiljaks jäi, küdeb ahju', 'sulg tilgub, poiss ka', 'kepp on eksponaat. täna veel', 'eesti keeles on õ. harjuta'], look: { top: 0x1e1e22, hair: 0x7a7a7a, glasses: 1, age: 64 } });
         const pingid = []; for (const x of [19.3, 22, 24.7]) for (const z of [.2, 2.6, 4.8]) pingid.push([x, z, 0, 0]);
-        K.kobar('koolipink', pingid, { y });
+        K.kobar('koolipink', pingid, { y }); for (const q of K.raam.asjad) if (q.n == 'koolipink') q.n = 'muuseumipink';
         K.iste(22, -.45, 0, { h: .45, y });
         K.asi('ahi', 25.9, -4.3, -H2, { y }); K.asi('nagi', 19, -4.7, 0, { y }); K.asi('raamaturiiul', 25, 8.8, PI, { y });
         kast(TU, 18.3, y, 7.6, 18.5, y + 1.2, 7.8, true); const k = K.mesh(new T.SphereGeometry(.28, 10, 8), M(0x3a6a8a), 18.4, y + 1.45, 7.7); K.lahti(k); let poorleb = 0; K.tick(dt => { poorleb = Math.max(0, poorleb - dt); k.rotation.y += dt * poorleb * 3; });

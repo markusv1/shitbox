@@ -55,7 +55,7 @@
   };
 
   Koht({
-    id: 'poltsamaa_kirik', nimi: 'Põltsamaa kirik', x: 72254.7, z: 84724.6, a: -.675, r: 34, kaugus: 700, etak: [229568], takso: [72232.4, 84791.9, -1.37],
+    id: 'poltsamaa_kirik', nimi: 'Põltsamaa kirik', x: 72254.7, z: 84724.6, a: -.675, r: 34, kaugus: 700, etak: [229568], takso: [72135, 84753, 2.48],
     valis(K) {
       pildid(K); const P = Pliiats(K), G = () => K.G, o = K.o, maa = (x, z) => K.G?.W?.ground ? K.G.W.ground(...K.linna(x, z)) - K.g.position.y : 0;
       kere(P, 1);

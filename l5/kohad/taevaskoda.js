@@ -45,6 +45,14 @@
       K.mesh(new T.BoxGeometry(.14, 1.1, .14), K.mat(TUME), ax - a.dx * .65, maa(ax, az) + .55, az - a.dz * .65);
     }
   }
+  function purre(K, maa) {
+    const x0 = -187.4, z0 = -289.9, x1 = -160.4, z1 = -275.5, l = Math.hypot(x1 - x0, z1 - z0), ux = (x1 - x0) / l, uz = (z1 - z0) / l, q = Math.atan2(-uz, ux), R = 7, at = (s, o = 0) => [x0 + ux * s - uz * o, z0 + uz * s + ux * o];
+    let D = 0; for (let s = R; s <= l - R; s += 1) D = Math.max(D, maa(...at(s)) + 1.65);
+    const ya = maa(x0, z0) + .06, yb = maa(x1, z1) + .06, h = s => s < R ? ya + (D - ya) * Math.max(0, s) / R : s > l - R ? yb + (D - yb) * Math.max(0, l - s) / R : D;
+    for (let i = 0; i < 2 * l; i++) { const s = i / 2 + .25, m = K.kastR(...at(s), q, .24, .9, h(s) - .1, h(s), K.mat(i % 2 ? PUU : 0x7a5c38), false); void m; }
+    K.pind(x0 - 1, z0 - 2, x1 + 1, z1 + 2, (x, z) => { const s = (x - x0) * ux + (z - z0) * uz, o = (z - z0) * ux - (x - x0) * uz; return s < 0 || s > l || Math.abs(o) > .9 ? -1e9 : h(s); });
+    for (const o of [-.95, .95]) for (let s = 0; s < l - 1; s += 1.5) { const m = s + .75, y = h(m); K.kastR(...at(m, o), q, .75, .05, y + .85, y + .95, K.mat(TUME), false); K.kastR(...at(m, o), q, .8, .05, y - .4, y + .95, null); const [px, pz] = at(s, o), g = maa(px, pz) - .5; K.mesh(new T.BoxGeometry(.14, h(s) + .95 - g, .14), K.mat(TUME), px, (h(s) + .95 + g) / 2, pz); }
+  }
   const pink = (K, maa, x, z, a) => { const y = maa(x, z), s = Math.sin(a), c = Math.cos(a), at = (u, v) => [x + u * c + v * s, z - u * s + v * c]; K.kastR(x, z, a, .9, .25, y + .4, y + .5, K.mat(PUU)); K.kastR(...at(0, -.3), a, .9, .05, y + .6, y + 1, K.mat(PUU), false); for (const u of [-.75, .75]) K.kastR(...at(u, 0), a, .06, .2, y - .3, y + .4, K.mat(TUME), false); K.iste(x, z, a, { h: .48, y }); };
   const MAA = K => (x, z) => World.ground(X + x, Z + z) - K.g.position.y;
 
@@ -58,7 +66,7 @@
       const maa = MAA(K), o = K.o, G = () => K.G, M = c => K.mat(c);
       const S = suurJoon(maa), V = vaikeJoon(maa);
       muur(K, maa, S); jogi(K, maa, S, 7); laudtee(K, maa, S, 8, 6, 34);
-      muur(K, maa, V); jogi(K, maa, V, 4); laudtee(K, maa, V, 4.6, 2, 22);
+      muur(K, maa, V); jogi(K, maa, V, 4); laudtee(K, maa, V, 4.6, 2, 22); purre(K, maa);
       for (const i of [9, 15, 16, 24, 29]) { const p = S[i], h = p.y0 + (p.y1 - p.y0) * (.45 + mira(i, 3) * .4), m = K.mesh(new T.SphereGeometry(.45, 7, 5).scale(1, .7, .5), M(0x3a2418), p.x - p.dx * .5, h, p.z - p.dz * .5); m.rotation.y = Math.atan2(p.dx, p.dz); }
       const vaade = (L, i, v) => { const p = L[i]; return [p.x - p.dx * v, p.z - p.dz * v]; };
       const [ex, ez] = vaade(S, 20, 11), [px, pz] = vaade(S, 14, 12), [sx, sz] = vaade(S, 27, 11.5), ya = maa(sx, sz);

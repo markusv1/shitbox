@@ -127,6 +127,7 @@
       const py = maa(TX, TZ + TW + 2) + .5, fz = TZ + TW;
       uks(K, P, TX, fz, 0, { y: py, w: 2.2, h: 2.9, kaar: true, raam: KV, to: 'hall', label: 'Astu lossi', lai: 4 });
       for (const s of [-1, 1]) { kast(K, TX + s * 2.3, -1, fz + .35, .6, py + 4.6, .7, KIVI, true); kast(K, TX + s * 2.3, py + 3.6, fz + .35, .75, .25, .85, KV); }
+      { const y = maa(TX, fz + 3.3) + 2; K.takista(TX - 2, y, fz + 3, TX + 2, y + .05, fz + 3.6); }
       P.lopp();
       silt(K, 0, TX, py + 4.75, fz + .14, 3.6, 0);
       // the forecourt: lamps, benches, a stone ball, the gardener and the ghost in the top window
