@@ -19,7 +19,6 @@
   Koht({
     id: 'sillamae_trepid', nimi: 'Sillamäe trepid', x: OX, z: OZ, a: A, r: 60, kaugus: 700, takso: [171690, -2325, 0],
     valis(K) {
-      K.tick(() => { const f = World.kohtS.get('sillamae_trepid')?.f; if (f?.pinnad) f.pinnad = null; });
       const P = Pliiats(K), gy = (x, z) => World.ground(...K.linna(x, z)) - K.g.position.y, o = () => K.o, G = () => K.G;
       const N = Math.round((Z1 - Z0) * 2), Y = [];
       for (let i = 0; i <= N; i++) { const z = Z0 + i * .5; Y.push(Math.max(...[-W, -3, 0, 3, W].map(x => gy(x, z))) + .14); }
