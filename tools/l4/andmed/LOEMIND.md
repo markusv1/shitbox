@@ -30,6 +30,7 @@ Names: no private people, events, phone numbers or web addresses. `KEELATUD` in 
 - `p` in a tile: lines of garden fences `[x, z, ...]`. They have no gates, so do not make them solid all the way round.
 - `year` is what the register says, corrected from the city's building inventory (`AASTA` in reeglid.py); 1885, 1940, 1946 and 1961 are filler years there. Where such a year is surely wrong the tile has 0 and the style follows the kind of house. A missing year is guessed from the neighbours, for the style only.
 - A road that crosses open water becomes a bridge (`lvl` 1) there. Small streams are interrupted under roads (pipes).
+- Heights are from the laser. Two rules in `reeglid.py` go against it when floors, height and floor area of the building register agree with each other: `liiga_madal` (measured while the house was being built) and `liiga_korge` (the laser hit a tower, trees or the next house).
 - Courtyard houses are one ring: a 3 m gateway through the nearest wing opens the yard.
 - On quays the ground stays up as far as the houses and roads need it, so there the drop into the sea starts up to 16 m further out than the line of the map.
 - `kauge.json` colour index: 0 wood, 1 Old Town plaster, 2 light plaster, 3 grey panel, 4 brick, 5 glass, 6 sheet metal, 7 limestone.
