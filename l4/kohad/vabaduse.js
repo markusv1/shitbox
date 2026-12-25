@@ -66,7 +66,7 @@
     id: 'vabaduse', nimi: 'Vabaduse väljak', x: X0, z: Z0, a: 0, r: 95, kaugus: 650, etak: [], jata: true, takso: [198, -609, H2],
     valis(K) {
       pildid(K); const Y = base(), D = [-X0, -Y, -Z0], P = Pliiats(K, D), o = K.o, G = () => K.G, BET = 0xc3c0b7, BET2 = 0xa9a69d, TUM = 0x55575a, S = 0x4b4e52;
-      const tegu = (id, X, Z, y, label, fn, r = 1.6, on) => K.tegu({ id, x: X - X0, z: Z - Z0, y: y - Y, r, label, fn, on }), iste = (X, Z, y, a, h = .02) => K.iste(X - X0, Z - Z0, a, { h, y: y - Y });
+      const tegu = (id, X, Z, y, label, fn, r = 1.6, on) => K.tegu({ id, x: X - X0, z: Z - Z0, y: y - Y, r, label, fn, on }), iste = (X, Z, y, a, h = .02) => K.iste(X - X0, Z - Z0, a, { h: y - Y + h });
       K.pind(140 - X0, -716 - Z0, 262 - X0, -596 - Z0, (x, z) => pealt(x + X0, z + Z0) - Y);
       // the giant slabs, laid on the ground
       { const a = 205, b = 253, c = -718, W = 4; for (let x = a; x < b; x += W) for (let z = c; z < -610; z += 3) { const x1 = Math.min(b, x + W), z1 = z + 3, h = (X, Z) => [X, maa(X, Z) + .05, Z], u = (X, Z) => [(X - a) / 48, 1 - (Z - c) / 108]; if (taha((x + x1) / 2, z) > 0) continue; P.kolm(MP, h(x, z), h(x, z1), h(x1, z), [u(x, z), u(x, z1), u(x1, z)]); P.kolm(MP, h(x1, z), h(x, z1), h(x1, z1), [u(x1, z), u(x, z1), u(x1, z1)]); } }
@@ -158,7 +158,7 @@
         // shops: pies, coffee, one empty, toilets
         const pood = (x0, x1, s, t) => { P.kast(0x7a5230, (x0 + x1) / 2, y, -599.6, x1 - x0, 1.05, .6); P.pilt(ML, (x0 + x1) / 2, y + .12, -599.92, x1 - x0 - .3, .85, PI, C.vitriin); K.takista(X(x0), y - Y, Z(-599.95), X(x1), y - Y + 1.05, Z(-599.3)); P.pilt(ML, (x0 + x1) / 2, y + 2.1, -598.12, x1 - x0, .42, PI, C.silt[s]); P.pilt(ML, (x0 + x1) / 2, y + 1.15, -598.11, x1 - x0 - .4, .9, PI, C.vitriin); }; pood(222, 229, 4); pood(231, 236, 3); P.kast(0x8d9396, 241, y, -598.3, 7, h, .5); P.pilt(MA, 241, y + 1.2, -598.56, 3.4, .5, PI, C.silt[8]); for (let i = 0; i < 9; i++) P.kast(0x7a8084, 241, y + .15 + i * .26, -598.56, 6.8, .03, .03);
         P.kast(0xc9d4d6, 212.35, y, -606, .5, h, 6); P.pilt(ML, 212.62, y + 2.1, -606, 3.6, .42, H2, C.silt[5]); for (const z of [-607.4, -604.6]) { P.kast(0x3f6f86, 212.63, y, z, .06, 2, .95); P.kast(0xe8ecec, 212.68, y + 1.35, z, .02, .3, .3); }
-        for (const [x, z] of [[227, -606.2], [233, -606.2]]) { P.kast(0x8a6038, x, y + .42, z, 2.6, .08, .6, 0, 1); P.kast(TUM2, x, y, z, 2.2, .42, .3); K.takista(X(x - 1.3), y - Y, Z(z - .3), X(x + 1.3), y - Y + .5, Z(z + .3)); for (const s of [-.6, .6]) K.iste(X(x + s), Z(z - .1), PI, { h: .5, y: y - Y }); }
+        for (const [x, z] of [[227, -606.2], [233, -606.2]]) { P.kast(0x8a6038, x, y + .42, z, 2.6, .08, .6, 0, 1); P.kast(TUM2, x, y, z, 2.2, .42, .3); K.takista(X(x - 1.3), y - Y, Z(z - .3), X(x + 1.3), y - Y + .5, Z(z + .3)); for (const s of [-.6, .6]) K.iste(X(x + s), Z(z - .1), PI, { h: y - Y + .5 }); }
         K.asi('automaat', X(245), Z(-599), PI, { y: y - Y }); K.asi('prygikast', X(238.6), Z(-611.8), 0, { y: y - Y }); P.toru(0x5a3a22, 214.9, y, -585.2, .24, .2, .16, 8); P.toru(0x1a1a1c, 214.9, y + .15, -585.2, .17, .17, .02, 8);
         P.lopp(); K.valgus(X(230), y - Y + 2.3, Z(-605), 0xfff0d0, 14, 22); K.valgus(X(216.5), y - Y + 2.2, Z(-586), 0xffe6b8, 9, 16); K.valgus(X(216.5), y - Y + 2.2, Z(-568), 0xe8f0ff, 7, 13);
         const inimene = (x, z, a, nimi, pose, jutt, look) => K.inimene({ x: X(x), z: Z(z), y: y - Y, a, nimi, pose, jutt, look });
