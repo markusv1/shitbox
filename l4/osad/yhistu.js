@@ -95,8 +95,8 @@ Osa(G => {
   function bussiNupud(o) {
     const r = ride; if (r.k == 2) return kontroll(o, r, { kas: () => ride === r, reisija: () => REI, pileti: () => { Z().pilet = 1; }, valja: () => { fade(() => ride === r && maha('jooksid bussist välja')); } });
     const seisab = !r.tee; if (seisab) o.push(opS('tramm_maha', 'Mine maha', () => maha())); else o.push(opS('yh_jargmine', 'Järgmine peatus', () => hyppa(r.tee ? r.tee.j : r.i + 1))); if (seisab && r.i + 1 < r.l.length) o.push(opS('yh_jargmine', 'Järgmine peatus', () => hyppa(r.i + 1)));
-    o.push(opS('yh_vali', 'Vali peatus', bussiList), opS('yh_raagi', 'Räägi', () => raagi(r.kaas.length ? pick(r.kaas)[0] : P, REI, () => ride === r)));
-    if (!Z().pilet) o.push(opS('tramm_pilet', 'Osta pilet 2 €', () => { if (!G.maksa(2)) return G.toast('raha on otsas, sõida jänest', 'bad'); Z().pilet = 1; G.say(P, pick(['piiks', 'ma olen nüüd aus', 'kaks eurot läks tuulde']), 2); }));
+    o.push(opS('yh_vali', 'Vali peatus', bussiList));
+    if (!Z().pilet) o.push(opS('tramm_pilet', 'Osta pilet 2 €', () => { if (!G.maksa(2)) return G.toast('raha on otsas, sõida jänest', 'bad'); Z().pilet = 1; G.say(P, pick(['piiks', 'ma olen nüüd aus', 'kaks eurot läks tuulde']), 2); })); o.push(opS('yh_raagi', 'Räägi', () => raagi(r.kaas.length ? pick(r.kaas)[0] : P, REI, () => ride === r)));
     const k = G.S.hand && G.item[G.S.hand]; const li = o.length > 4 ? o.splice(o.findIndex(q => q.id == 'yh_raagi'), 1) : []; o.splice(4); o.push(opS('yh_muud', 'Muud', () => muud([...li.map(q => ({ label: q.label, fn: q.fn })), { label: VAADE[r.vaade], fn: () => ride === r && vaataAknast(r, buss.f) }, { label: r.pysti ? 'Istu maha' : 'Tõuse püsti', fn: () => { r.pysti ^= 1; } }, { label: 'Laula', fn: () => { G.say(P, pick(['BUSS SÕIDAB PÕRGUSSE', 'ÜKS ÕLU VEEL', 'JUHT ON MU ISA']), 2.2); G.hiljem(2.3, () => ride === r && G.say(REI, pick(['jää vait', 'mu kõrvad surid', 'veel, veel']), 2.2)); } }, ...(k?.joob !== undefined && !P.drink ? [{ label: `Joo ${k.n} ära`, fn: () => G.drink(G.S.hand) }] : [])])));
   }
   // ---------- signs at the stops near the player
