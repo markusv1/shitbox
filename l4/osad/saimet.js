@@ -65,7 +65,7 @@
         const f = P.f?.r?.b ? P.f.r : null; if (f && oN !== null && f.b === oI && f.n !== oN) mujal = 'lift'; oN = f ? f.n : null; oI = f ? f.b : null; oF = 1;
         if (S.lugu) { const k = S.lugu.id + S.lugu.i; if (this.samm && this.samm !== k) mujal = 'ylesanne'; this.samm = k; } else this.samm = null;
         if (mujal) { const m = mujal; mujal = null; G.hiljem(2.5, () => halb(m)); return; }
-        if (aeg > jargmine) { jargmine = aeg + 8; if (vaba() && !S.lugu && !G.says.length && !G.varu.rahu && (!G.varu.vait || G.varu.vait === 'sk')) { const l = ligi(); if (l.length) kysib(pick(l)); } }
+        if (aeg > jargmine) { jargmine = aeg + 8; if (vaba() && !S.lugu && (G.varu.jutupaus?.vaba() ?? !G.says.length) && !G.varu.rahu && (!G.varu.vait || G.varu.vait === 'sk')) { const l = ligi(); if (l.length) kysib(pick(l)); } }
       },
       opts(o) {
         if (G.S.mode != 'play' || vaikne() || W.ilm) return; const sc = P.sc?.iste ? { sc: 1 } : {};

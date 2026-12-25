@@ -93,7 +93,7 @@
   // ---------- talk, money, drink
   const suu = (K, x, y, z) => ({ p: K.g.localToWorld(new T.Vector3(x, y, z)) }), utle = (K, o, t, s = 2.6) => K.G.say(o, t, s), mina = (K, t, s = 2.4) => K.G.say(K.G.P, t, s), punkt = (K, n, t) => K.G.add(n, t), hiljem = (K, s, fn) => K.G.hiljem(s, fn), heli = (K, n) => K.G.fx?.(n);
   const kord = (K, k, l) => { const i = K.o[k] = ((K.o[k] ?? -1) + 1) % l.length; return l[i]; }, loe = (K, k) => K.o[k] = (K.o[k] || 0) + 1; // jokes in turn, none twice in a row
-  const joo = (K, n, txt, p = 40) => { const S = K.G.S; if (S) S.drunk = clamp((S.drunk || 0) + n, 0, 70); heli(K, 'gulp'); punkt(K, p, txt); };
+  const joo = (K, n, txt, p = 40) => { const S = K.G.S; if (S) S.drunk = clamp((S.drunk || 0) + n, 0, 100); heli(K, 'gulp'); punkt(K, p, txt); };
   const osta = (K, e, kes, fn) => { if (!K.G.maksa(e)) return utle(K, kes, pick(POLE)); heli(K, 'cash'); fn(); };
   const isik = (K, o) => { const g = K.inimene(o); return g?.p ? g : Object.assign(suu(K, o.x, o.y || 0, o.z), { g }); }; // somebody who can be talked for
   const hoia = (K, x, y, z, a, sek, pose, cam, lopp) => { const G = K.G, P = G.P; if (P.sc) return; const c = G.koht?.(K, x, z, a); if (!c) return lopp?.(); const w = K.g.localToWorld(new T.Vector3(x, y, z)), sc = P.sc = Object.assign(Array.isArray(c) ? { x: c[0], y: c[1], z: c[2], face: c[3] } : c, { y: w.y, pose, cam }); G.hiljem(sek, () => { if (P.sc === sc) P.sc = null; lopp?.(); }); return sc; };

@@ -27,7 +27,7 @@
   const lahti = (K, f, x = 0, y = 0, z = 0, a = 0) => { const g = new T.Group(), Q = Pliiats(K); f(Q); Q.valmis(g); g.position.set(x, y, z); g.rotation.y = a; K.g.add(g); K.lahti?.(g); return g; }; // something that moves
   // walls that are not straight: a row of small boxes
   // a straight wall with holes [middle, width, from, to]: picture and collisions
-  const suu = (K, x, y, z) => ({ p: K.g.localToWorld(new T.Vector3(x, y, z)) }), utle = (K, o, t, s = 2.6) => K.G.say(o, t, s), mina = (K, t, s = 2.4) => K.G.say(K.G.P, t, s), kord = (K, k, l) => { const i = K.o[k] = ((K.o[k] ?? -1) + 1) % l.length; return l[i]; }, joo = (K, n) => { const g = K.G; if (g.S) g.S.drunk = clamp((g.S.drunk || 0) + n, 0, 70); g.fx?.('gulp'); };
+  const suu = (K, x, y, z) => ({ p: K.g.localToWorld(new T.Vector3(x, y, z)) }), utle = (K, o, t, s = 2.6) => K.G.say(o, t, s), mina = (K, t, s = 2.4) => K.G.say(K.G.P, t, s), kord = (K, k, l) => { const i = K.o[k] = ((K.o[k] ?? -1) + 1) % l.length; return l[i]; }, joo = (K, n) => { const g = K.G; if (g.S) g.S.drunk = clamp((g.S.drunk || 0) + n, 0, 100); g.fx?.('gulp'); };
   const inim = (K, o) => { const p = K.inimene({ y: maa(o.x, o.z), ...o }); return p?.p ? p : suu(K, o.x, o.y ?? maa(o.x, o.z), o.z); }, osta = (K, e, kes, fn) => { if (!K.G.maksa(e)) return utle(K, kes, kord(K, 'vaene', VAENE)); K.G.fx?.('cash'); fn(); };
   // the player held in a pose at a spot of this place, y may move
   // the small boat: +z is the bow, y 0 the water; the skipper is a part of it

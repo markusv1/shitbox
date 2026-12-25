@@ -178,8 +178,8 @@
     function loose() { // a few things of our own lying about the city, the same ones every time
       const C = 22, I = floor(P.p.x / C), J = floor(P.p.z / C), soov = new Set();
       for (let i = I - 2; i <= I + 2; i++) for (let j = J - 2; j <= J + 2; j++) { const n = i + ',' + j; soov.add(n); if (omad.has(n)) continue; const h = W.sona(n + 'haara'), r = W.juhus(h); if (r() > .45) { omad.set(n, { ara: 1 }); continue; } const k = LOOSE[floor(r() * LOOSE.length)], x = (i + r()) * C, z = (j + r()) * C;
-        if (!W.on(x, z) || hyp(x - P.p.x, z - P.p.z) < 4) continue; const y = W.ground(x, z); if (W.vees(x, y, z) || W.hoone(x, z) || W.hits(x, y + .2, z, .8, 1.5) || (W.mask?.(x, z) || 0) >= 20) { omad.set(n, { ara: 1 }); continue; } const g = kuju(k), a = r() * 6; g.position.set(x, y, z); g.rotation.y = a; if (k == 'pudel' || k == 'redel') { g.rotation.z = PI / 2; g.position.y += .06; } scene.add(g); omad.set(n, { k, g, x, y, z, a, f: null }); }
-      for (const [n, q] of omad) if (!soov.has(n) && !(q.ara && !q.g)) { q.g?.removeFromParent(); omad.delete(n); }
+        if (!W.on(x, z) || hyp(x - P.p.x, z - P.p.z) < 4) continue; const y = W.ground(x, z); if (W.vees(x, y, z) || W.hoone(x, z) || W.hits(x, y + .2, z, .8, 1.5) || (W.mask?.(x, z) || 0) >= 20) { omad.set(n, { ara: 1 }); continue; } const g = kuju(k), a = r() * 6; if (k != 'pudel') W.sulata(g); /* one piece instead of six */ g.position.set(x, y, z); g.rotation.y = a; if (k == 'pudel' || k == 'redel') { g.rotation.z = PI / 2; g.position.y += .06; } scene.add(g); omad.set(n, { k, g, x, y, z, a, f: null }); }
+      for (const [n, q] of omad) if (!soov.has(n) && !(q.ara && !q.g)) { if (q.g) W.havita(q.g); omad.delete(n); }
     }
     const omad = new Map(), KRAAM = { purk: 'pudel', pudel: 'pudel', kruus: 'klaas', kast: 'kast', kott: 'taara', koonus: 'koonus', amber: 'lilleamber', suss: 'jalanoud', pall: null, kary: 'kary', leht: 'ajalehed' };
     function leia() {

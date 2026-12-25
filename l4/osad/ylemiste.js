@@ -16,6 +16,6 @@ Osa(G => {
   return {
     id: 'ylemiste', fresh: () => ({ parim: 0, vesi: 0, pyksid: 0, saagid: [] }), seesKa: 1, start() { kuula(); eel = null; }, cont() { kuula(); eel = null; G.hiljem(.4, leia); }, sisse() { leia(); }, valja() { siin = []; },
     tick() { kuula(); const s = S(), k = G.kell; if (eel !== null && k < eel - .5 && s.vesi == 1 && !G.S.lugu) { s.vesi = 2; G.hiljem(2, () => G.toast(uus('naaber', NAABER))); } eel = k; if (G.S.ylemEnne && !G.S.lugu && !G.siire && !P.sc && !P.car) tagasi(); },
-    opts(l) { if (S().vesi != 2 || !P.f || P.sc || G.S.lugu || P.drink) return; if (siin.some(([x, y, z]) => Math.hypot(P.p.x - x, P.p.z - z) < 1.35 && Math.abs(P.p.y - y) < 1)) l.push(G.op('kraanivesi', 'Joo kraanist vett', () => { G.fx('gulp'); G.S.drunk = Math.min(70, (G.S.drunk || 0) + 2); G.add(15, 'jõid tuttavat vett'); G.hiljem(1, () => G.say(P, G.who == 'vargas' ? uus('ise', ISE) : uus('maitse', MAITSE), 3)); })); }
+    opts(l) { if (S().vesi != 2 || !P.f || P.sc || G.S.lugu || P.drink) return; if (siin.some(([x, y, z]) => Math.hypot(P.p.x - x, P.p.z - z) < 1.35 && Math.abs(P.p.y - y) < 1)) l.push(G.op('kraanivesi', 'Joo kraanist vett', () => { G.fx('gulp'); G.S.drunk = Math.min(100, (G.S.drunk || 0) + 2); G.add(15, 'jõid tuttavat vett'); G.hiljem(1, () => G.say(P, G.who == 'vargas' ? uus('ise', ISE) : uus('maitse', MAITSE), 3)); })); }
   };
 });

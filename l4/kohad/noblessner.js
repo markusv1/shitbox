@@ -48,7 +48,7 @@
   const abi = K => { const G = K.G || {}, DY = K.dy || 0, kotid = new Map(), o = { kinni: null,
       yks(l) { let q = kotid.get(l); if (!q?.length) { q = l.slice(); for (let i = q.length - 1; i > 0; i--) { const j = K.rnd() * (i + 1) | 0; [q[i], q[j]] = [q[j], q[i]]; } kotid.set(l, q); } return q.pop(); },
       ytle: (g, l, s = 2.8) => G.say?.(g || G.P, Array.isArray(l) ? o.yks(l) : l, s), fx: n => G.fx?.(n), heli(n, x = 0, z = 0, v = .7) { const p = G.koht?.(K, x, z, 0); G.varu?.helid?.mangi?.(n, p?.x, p?.z, v); },
-      maksa(n, kes, l) { if (G.maksa(n)) { G.fx?.('cash'); return true; } o.ytle(kes, l); return false; }, joo(n) { G.S.drunk = clamp((G.S.drunk || 0) + n, 0, 70); if (n > 0) G.fx?.('gulp'); },
+      maksa(n, kes, l) { if (G.maksa(n)) { G.fx?.('cash'); return true; } o.ytle(kes, l); return false; }, joo(n) { G.S.drunk = clamp((G.S.drunk || 0) + n, 0, 100); if (n > 0) G.fx?.('gulp'); },
       // hold the player: x, z, a, y in the frame, out = where he stands afterwards
       hoia(x, z, a, h = {}) { const q = G.koht(K, x, z, a), v = h.out || [x, z, a], w = G.koht(K, v[0], v[1], v[2] ?? a); G.P.sc = { ...q, y: (q.y || 0) + DY + (h.y || 0), out: [w.x, (w.y || 0) + DY + (v[3] || 0), w.z, w.face], ...h.sc }; o.kinni = { t: 0, x, z, a, h, sc: G.P.sc }; },
       nihe(x, y, z, a) { const k = o.kinni; if (!k) return; const q = G.koht(K, x, z, a ?? k.a); Object.assign(k.sc, { x: q.x, y: (q.y || 0) + DY + y, z: q.z, face: q.face }); }, lase() { const k = o.kinni; if (!k) return; o.kinni = null; if (G.P.sc === k.sc) G.P.sc = null; k.h.lopp?.(k); },
