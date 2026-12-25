@@ -30,13 +30,13 @@
     const murdus = () => { const s = J(); if (s.ahel >= AHEL) toast(`ahel katkes, oli ${s.ahel}`, 'bad'); s.ahel = 0; };
 
     // a friend asks the player
-    function kysib(g) { V = { g, t: 10 }; jargmine = rnd(200, 360); viim = aeg; say(g, KYSI, 4.5); G.fx('clank'); }
+    function kysib(g) { V = { g, t: 10 }; jargmine = aeg + rnd(300, 480); viim = aeg; say(g, KYSI, 4.5); G.fx('clank'); }
     function lange(utles) { const g = V.g, s = J(); V = null; say(P, utles, 1.8); s.sain++; G.hiljem(1.5, () => { say(g, VASTUS, 3); G.fx('big'); voidutants(g); naer(g); add(-10, 'said saimetatud'); }); }
     function tead([, utles, tagasi]) { const g = V.g; V = null; say(P, utles, 2.4); G.hiljem(2, () => { say(g, pick(tagasi), 3); naer(null, g); voidutants(P); add(40, 'pöörasid Saimeti ümber'); delete J().oskab[g.id]; }); }
     // a friend who has learned it tries it on another friend
     function omavahel(a, b) { viim = aeg; say(a, KYSI, 2.6); G.hiljem(2.4, () => say(b, pick(KES), 2.2)); G.hiljem(4.4, () => { say(a, VASTUS, 3); voidutants(a); naer(a, b); J().oskab[b.id] = 1; }); }
     function halb(miks) { // the worst moment there is
-      if (V || !vaba() || aeg - viim < 45) return; const s = J(), l = ligi(), opp = l.filter(g => s.oskab[g.id]); if (!opp.length || Math.random() > ({ takso: .7, lift: .45, ylesanne: .35 }[miks])) return; const a = pick(opp), muu = l.filter(g => g !== a); if (muu.length && Math.random() < .5) omavahel(a, pick(muu)); else kysib(a);
+      if (V || !vaba() || aeg - viim < 300 || miks == 'ylesanne' || G.S.lugu) return; const s = J(), l = ligi(), opp = l.filter(g => s.oskab[g.id]); if (!opp.length || Math.random() > ({ takso: .7, lift: .45, ylesanne: .35 }[miks])) return; const a = pick(opp), muu = l.filter(g => g !== a); if (muu.length && Math.random() < .5) omavahel(a, pick(muu)); else kysib(a);
     }
 
     // the player asks
@@ -69,7 +69,7 @@
       },
       opts(o) {
         if (G.S.mode != 'play' || vaikne() || W.ilm) return; const sc = P.sc?.iste ? { sc: 1 } : {};
-        if (V) { const l = [op('saimet_kes', 'Kes on Saimet', () => lange('kes on Saimet'))], i = (J().sain + J().n) % TEAN.length; for (let k = 0; k < (o.length > 1 ? 2 : 3); k++) { const t = TEAN[(i + k) % TEAN.length]; l.push(op('saimet_tean' + k, t[0], () => tead(t))); } o.unshift(...l.map(q => ({ ...q, ...sc, taga: 1 }))); return; }
+        if (V) { const l = [op('saimet_kes', 'Kes on Saimet', () => lange('kes on Saimet'))], i = (J().sain + J().n) % TEAN.length; for (let k = 0; k < 1; k++) { const t = TEAN[(i + k) % TEAN.length]; l.push(op('saimet_tean' + k, t[0], () => tead(t))); } o.push(...l.map(q => ({ ...q, ...sc, taga: 1 }))); return; }
         if (P.sc || P.car || P.drink || aeg < oma || o.length > 3 || G.varu.rahu) return; const s = sihtmark(); if (s) o.push({ ...op('saimet', 'Küsi Saimetit', () => kysin(s)), taga: 2 });
       }
     };
