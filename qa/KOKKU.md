@@ -4,22 +4,20 @@ One list per tester next to this file. This page is written by the running sessi
 
 ## Open, blocks
 
-All checked by the running session in the browser at 0a69237, 390x664 with touch, unless it says otherwise.
+None known at 6514239. The core's new room net (4e94a97) is being tested by Q5 and Q2.
 
-- **Kai bar and gallery, Põhjala taproom and factory, Noblessner Proto and hall** (Q5-4; `l4/kohad/kai.js` 122, `pohjala.js` 123 and 149, `noblessner.js` 193 and 232): the room door looks the wrong way, one starts outside the room, falls (Kai and Noblessner about 40 m) and has no button at all. `await game.koht('kai','baar'); game.step(6); game.opts()` = []. The same for `'pohjala','tupp'` and `'noblessner','proto'`. Gallery, factory and hall: only from `kinni.js`. Turning the angles is not enough: `kinni.js` still walks out into the void afterwards, so the rooms have gaps too (tried in a copy). Picture `kokku/kai-noblessner-pohjala.jpg`.
-- **Elephant house** (Q5-5, `l4/kohad/elevandid.js`): walk straight ahead from the door for 5 s and one goes through and falls 20 m, no button. `await game.koht('elevandid','maja'); game.step(.3); game.cv.yaw = game.P.f.a; game.key.KeyW = true; game.step(5); game.key.KeyW = false; [game.P.p.y, game.opts()]` = -9, []. `kinni.js` calls this room fine. Way out according to Q5: map taxi or continuing the save.
-- **Outside Põhjala**: the door to the factory at -39.2, 0.1 cannot be reached (21 m), `node tools/l4/kinni.js pohjala`. Only from `kinni.js`.
+## Open, hurts, seen by the tester only so far
 
-One net in the core would catch all of these, also the ones nobody has found yet: a player inside who is a few metres under the floor of the room, or outside its outline, is put back to the door (`valja`).
-
-## Being fixed (branch l4-l02 at 4c2d7e7, by word of the coordinating session, not checked yet)
-
-- Q5-2 St Catherine's church, Q5-3 Iglupark sauna, Viru keskus (`viru:all`), Müürivahe cafe, the shop and karaoke in Viru street: the same reversed door. Seen in the browser at 0a69237: viru:all, muurivahe:kohvik and virutanav:pood start behind the wall in the dark, with "Mine välja"; church and sauna proven with `kinni.js`.
+- Q7-1 graphics buffers leak while driving, about 260 buffers and 8.7 MB every 5 minutes. The most important one for an iPhone.
+- Q7-2 a handmade place is built in one piece in one frame, up to 111 ms here (Keskturg).
+- Q7-3 a map request that never answers holds the loading screen for ever.
+- Q2-1 a thing in the hand from a room is gone after continuing. Q2-2 and Q2-3 after continuing in a tram the friends stay outside and the ticket is gone (read in the code by the running session too).
 
 ## Fixed on l4
 
 - Q5-1 Harju skating hut: same cause, blocked at f7ff8fe. The door has been turned, `kinni.js harju` is clean at 85c031d.
 - Houses hanging in the air: 130 at ecd2d90 (Gotthard Residents seen in a picture), 26 at 35c5093.
+- Rooms one started outside of or fell out of: Kai bar and gallery, Põhjala taproom and factory, Noblessner Proto and hall, Viru keskus, St Catherine's church, Iglupark sauna, elephant house, Alx's staircase. All 11 checked in the browser at 6514239 (doors turned, net in the core): one starts inside with a button, stands still for 6 s and walks for 5 s without falling, no errors noted.
 
 ## Open, small
 
