@@ -5,15 +5,11 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 ## Checked, open (newest look: 8c822b9)
 
 - Q1-5 hurts, a lot: after every door the player is invisible and a friend fills the screen. Repeated at Graniidi 21: camera distance 0.63 after 6 s inside, 0.64 after 5 s outside, Kerb's face over the whole picture. Still so on 8c822b9, although 4302f33 (friends stand elsewhere) is in it: camera 0.63 and 0.64 as before. In pictures of 19 houses on b1e2fa2 one or two friends fill the view in most of them. After Q1-4 this is what a player on a phone notices most.
-- Q1-8 hurts: the game stands still for seconds: puff(p, number, colour) called with the two the wrong way round. Checked in the code on 3c13b1d: perroonid.js 82 (steam whistle, 5 x 14 million rounds), virukeskus.js 155 and 211, kaubamaja.js 140; level4.js line 77 has no upper limit. Tester measured about 7 s for the whistle on this computer. Time in the game: being measured again.
-- Q3-3 hurts: a door button in raekoda shows program code. Checked in the code: level4.js uses u.label as it is, three places give a function. Code unchanged on 8c822b9.
-- Q1-7 = Q3-2 hurts: dance / wave / pose buttons break. Checked in the code: G.cheer is a pose (m, t), nine buttons call it with the player or with nothing. Code unchanged on 8c822b9.
+- Q1-8 hurts: the game stands still for seconds: puff(p, number, colour) called with the two the wrong way round. Checked in the code on 3c13b1d: perroonid.js 82 (steam whistle, 5 x 14 million rounds), virukeskus.js 155 and 211, kaubamaja.js 140; level4.js line 77 has no upper limit. Tester measured about 7 s for the whistle on this computer. Still so on 5d2f6ec: "Kõnni moelaval" stands still for 1.6 s in the game now that its pose works; the whistle is being timed.
 - Q4-5 small: no horn on a phone. Checked in the code: only key H calls it.
 - Q4-2 = Q3-6 hurts: Paus does nothing while the left thumb holds the stick. Repeated with two fingers: not held it opens, held it does not. The code has the same onclick on Kaart, Ülesanded, sound and raadio. Not tried on a real iPhone. Still so on 8c822b9.
 - Q4-3 = Q3-5 (upright) hurts: messages, speech bubbles and labels over each other above the player. Seen in the tester's picture q4-takso-kohal; not repeated.
-- Q4-7 hurts: messages of the HC Gym contest behind the score table. Checked in the code: level4.html has style="top:64px" on #toasts, it wins over joud.js. Code unchanged on 8c822b9.
 - Q1-2 hurts: Torja drinks beer in Kolm Lõvi. Checked in the code: the refusal knows only `beer`, the bar gives `tapiolu`. Code unchanged on 8c822b9.
-- Q1-3 hurts: things bought beyond the first go to the Opel and cannot be taken out in the free city. Checked in the code: only poissmees.js and prisma.js read G.pagas.
 - Q4-4 small: the end of a long message runs under "Tahan kurt olla". Steps corrected: it needs one or two newer messages, not three (line 4 passes below the button, y 137 against 136). Follows from the measured boxes.
 - Q4-6 small: rows of a long list show under "Kinni". Seen in the tester's picture q4-lift; not repeated.
 - Q3-4 hurts: a two-line speech bubble covers its neighbour. Checked: two-line bubbles measure 44 px, level4.js stacks every bubble 28 px apart.
@@ -42,6 +38,10 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 - Q6-1: black walls in Telliskivi. Not there on 8c822b9: loomehoov and fhoone looked at by day, walls are brick and dark grey. Which change cured it is not known; Q6 repeats it.
 - Q8-1 = Q6-4: street furniture stopped with an error. 599a27f, seen in the code only.
 - Q1-4 (was "blocks"): houses whose door stands outside their map tile could not be entered. b7b1988. Repeated in the game on b1e2fa2: 24 other houses, Depo, 593110 and 7131241: button, in, out, free space in front, all good. Own doors of Linnahall (4), Ülemiste (3) and T1 (4) on 0bf6445: all good. Nobody gets stuck inside 30 such houses (kinni.js). Walls of Depo, Nautica and Balbiino: 109 of 567 spots could be walked through on 8c822b9, none on b1e2fa2.
+- Q1-3: things bought beyond the first come out of the Opel again. 1933e38. Repeated on 5d2f6ec: three things taken, two paid, "Võta Opelist vaas" by the Opel gives the vase, what was in the hand goes in.
+- Q3-3: door buttons that showed program code. 1933e38. Repeated on 5d2f6ec: 41 buttons in raekoda, raekoja and suurhall, none with code.
+- Q1-7 = Q3-2: pose buttons. 1933e38. Repeated on 5d2f6ec: six of them give points, a pose, and let go again. "Kõnni moelaval" now meets Q1-8.
+- Q4-7: messages of the gym contest behind the score table. New css in joud.js; Q3 saw it right upright, Q4 repeats it sideways.
 - Q6-5: errors when entering factories and one house. Gone on 8c822b9 by the tester; none in 120 floors of toostus.js here.
 
 ## For the owner to decide
