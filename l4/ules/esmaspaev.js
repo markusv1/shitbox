@@ -1,1 +1,1 @@
-Ules({ id: 'esmaspaev', nimi: 'Esmaspäev', koht: [-333, 0, -1553], r: 5, nupp: 'Aja kõik tööle', todo: 'hommik Kolme Lõvi ees, kõik täis, kõik peavad üheksaks tööl olema', tasu: 150, korda: true });
+Ules({ id: 'esmaspaev', nimi: 'Esmaspäev', koht: [-333, 0, -1553], r: 5, nupp: 'Aja kõik tööle', todo: 'hommik Kolme Lõvi ees, kõik täis, kõik peavad üheksaks tööl olema', tasu: 150, korda: true, kui: G => { const S = G.S; if (S.kaart?.siht?.id == 'ules:esmaspaev') S.esm = 1; return !!(S.esm || S.t > 600 || Object.keys(S.tehtud).length); } });

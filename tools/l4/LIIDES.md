@@ -284,6 +284,7 @@ Names stay as above: `maa` (not ground), `piir: { x0, z0, x1, z1 }`, `udu: [colo
 - **Mission** = two files. `l4/ules/<id>.js` (tiny, put together with the others in `l4/ules.js` by nimekiri.js, one statement `Ules({...})`): `Ules({ id, nimi, lugu, koht: [x, y, z], r: 3, toas, ruumis, nupp, todo, tasu, korda, kui, who, autos, tehtud })`.
   - `lugu`: the file in l4/lood without `.js`, default the id. Steps in further files must be called `lood/<lugu>_something.js`, they are loaded with it.
   - `koht`: city metres, y the height of the floor there (0 = the ground). `toas: 'place:room'` or `'houseId:floor'`: the button is offered inside that room, anywhere or within `r` of `ruumis: [x, z]` (metres of the room); `koht` is then the outer door, for the map.
+  - `kysi: 'pikk õhtu'`: the button asks first with this text (long missions).
   - `nupp: null`: no button of the core, it stands in the list and on the map only. `kui: G => bool`, `tehtud: G => bool` (done by other means), `autos: true`: the button is not taken away from somebody who starts it from code while in a car.
   - Start by code: `G.ules.alusta(id)`. Also `G.ules.saab(id)`, `G.ules.koik()`, `G.ules.leht()`, `G.ules.jata()`.
 - `l4/lood/<lugu>.js`: a normal `Lugu(G => ({ id, nimi, sammud, lopp }))`. A new start makes the story anew (the function runs again), so closures are clean; everything that must survive closing the page belongs into `S.lugu.o` (starts as `{}`). `S.lugu.ules` is the mission. After the last step the core adds `S.tehtud[id]`, pays `tasu` and says so; say your own joke in the last step.
@@ -305,7 +306,17 @@ Names stay as above: `maa` (not ground), `piir: { x0, z0, x1, z1 }`, `udu: [colo
 ## Other people's cars and scooters (C2)
 - `G.laena(o, id?)` makes a car from plain data (see the comment at `laena` in level4.js), saved by itself, `G.araLaen(car)` takes it away. `car.liik` is 'laen' (a taken car, `l4/osad/varas.js`) or 'touks' (`l4/osad/touks.js`); the Opel and the Volvo have none. `G.car` may be any of them: a story that needs the Opel calls `G.kutsu('opel', x, z)` and `G.autosse(false, G.autod[0])`.
 - A story that needs a real car says `auto: 1` beside its `id`: it begins with the Opel or the Volvo as `G.car`, and while it runs nobody can get on a scooter. The bachelor party begins in the Opel, later any car or scooter will do (`G.asemele(id)` puts an own car in the place of the one he came with).
-- At most five buttons are shown, on an upright phone in the free city three and "Veel". `taga: 1` on a button of `opts()` or `K.tegu`: while a story runs it comes after the story's own (drinks, answers to jokes). `taga: 2`: always last.
+- The order of the buttons (`jark5`, `viis`, `uuenda`, `drawOpts` in level4.js). Never more than five with "Veel"; on an upright phone, and on any phone in the free city, three and "Veel" (more only when the running story itself has four). "Veel" comes only when two or more things wait.
+  1. Order of a new list: the door the running story's arrow leads through, the running story's own `opts()`, start buttons (`ules_`, a story's `algus`), what one rides or goes through (`ESI`), the rest, drinks and `taga: 1`, jokes and `taga: 2`. Within a step the order they were given in. `jrk: number` on a button sets its place by hand (-1 with the story's own, 0 first in the city).
+  2. "Mine välja", "Olen kinni" and putting down what is carried are always among those shown, after the story's own.
+  3. Waiting under "Veel": what does not fit; jokes and "Haara ..." as soon as there are two real things; while the story has a button here also the seats and doings of the room (`K.tegu`, `K.iste`).
+  4. While the player stands about still (within 1 m, same room, same seat) every button keeps its place, one that goes leaves a hole, a new one comes after the others and takes nobody's place unless it matters more. A step he makes puts them in order again.
+  5. A button that has just come, moved or changed its words (numbers don't count) takes no tap or key for .3 s. Don't make anything that must be pressed within .3 s after its button appears.
+  Tests: `game.op(id)` also finds what waits under "Veel", `game.act(i)` counts the shown buttons without holes and without the .3 s, `game.opts()` is what is shown.
+- `G.varu.juht.maa({ x, z })` metres along the streets, `.maaT()` the same as text: the one measure for arrow, label, taxi and lists. Don't show a straight distance to the player.
+- `takso: false` on a story or on a step: no taxi while it runs. Otherwise the taxi stands under the arrow from 300 m on.
+- The clock: when a step sets `G.kell` more than 20 minutes ahead the player is told by the core; a few hours back is ignored, the time stays (not with `varu.kellSeis`).
+- New rooms or doors in a handmade place: run `node tools/l4/uksed.js`, it writes l4/andmed/uksed.json, from which the arrow knows the way through rooms nobody has been in.
 - `G.votta.push(() => [{ d, id, label, fn }])`: things to take on the street, sorted in with the doors by d (metres). `G.autoLiik[liik] = { vette(car, riding), kukkus(car, speed) }`.
 - `G.varu.politsei.teade('vargus', x, z, true)`: only if they see it. `.helista(kind, seconds)`: somebody phones.
 - Top speeds: `car.kiirus` * 1.16 m/s, pull `car.kiirendus` * 1.4 (Opel 31 and 8.5).
@@ -324,6 +335,12 @@ Names stay as above: `maa` (not ground), `piir: { x0, z0, x1, z1 }`, `udu: [colo
 - **Sitting**: `G.sit` puts the hips .10 above `P.sc.y`, so `y` = floor + top of the seat, 5 cm less when it is soft. Feet reach the floor from seats of .40 to .48 (Torja .46 to .52); lower seats `G.sitLow` (legs forward, .12 to .38), higher ones (bar stool .7 to .8) let the feet hang on the ring. The middle of the seat is where the hips are, knees .36 in front, the back needs .12 behind. Eyes about .70 above the seat, `eye: .75`.
 - **Lying**: `m.body.rotation.x = -PI / 2; m.body.position.set(0, .16, .85)` with `P.sc.y` = top of the mattress: he lies on his back, head towards minus `face`, from .73 in front of the point (feet) to .92 behind it (head), Torja 1.03. A bed of 1.9 m is long enough for everybody: the point is the middle of the bed, .1 towards the feet. Width .5 (Torja .8), two in a bed .45 to each side.
 - **Standing at things**: worktop, basin, bar .85 to 1.05, hands reach .55 in front of the shoulder and up to 1.75 (Torja 1.95); a man needs .6 of free width to pass, Torja .8.
+- **Camera in rooms**: up to 4.1 m behind him, never nearer than 2.5 (upright) or 2.3; the wall, wardrobe or door frame in between is cut away along its own face (`cv.loik = [nx, nz, d]`, `loika` in level4.js, laid into the near plane by `W.loika` just before the near scene). Nothing to do for a room; a scene with its own `P.sc.vaade` has no cut.
+- **Friends in rooms** stand 1.5 to 2.6 m off, by the walls, never in a doorway or on stairs. In a small handmade room (bounding box under 26 m2) two come in, in a generated one a man for every 14 m2; the others wait at the door and now and then say a line from there. While a story runs all come into handmade rooms.
+- `node tools/l4/ruum.js --n=40 --kind=eramu` or `ruum.js kakikodu:kodu`: width of every room, and where furniture leaves less than about .85 m to walk.
+
+## Food (sook)
+- An item with `sook: 1` is food: `G.drink(k)` eats it ("... söödud"), it counts in `S.soodud`, never in `S.joodud`, makes nobody drunk and fills no bladder.
 
 ## Bars, hitting and peeing (N1)
 - `S.health`, `S.stress` (0..100), the bladder `varu.nupud.kusi`, `S.drunk`. Change them through `G.varu.elu?.viga(n, why)` (hurts), `.ravi(n)`, `.pinge(n)` (stress up), `.lahe(n)` (stress down), `.soo(hp, bad)` (food). `G.fx('gulp')` alone counts as a bite: +7 Elu, -5 Stress; so call it when something is eaten.

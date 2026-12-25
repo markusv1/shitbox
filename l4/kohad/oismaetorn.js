@@ -37,7 +37,7 @@
   }
   const G = K => K.G, suu = (K, x, y, z) => ({ p: K.g.localToWorld(new T.Vector3(x, y, z)) }), mina = (K, t, s = 2.4) => G(K).say(G(K).P, t, s), utle = (K, o, t, s = 2.4) => G(K).say(o, t, s), kord = (K, k, l) => { const n = K.o[k] = (K.o[k] || 0) + 1; return l[(n - 1) % l.length]; };
   const inimene = (K, q) => { q = { ...q, look: { ...q.look, woman: q.look?.sugu == 'n' }, y: (q.y || 0) + (q.pose == 'istub' ? .42 : 0) }; const p = K.inimene(q); return p?.p ? p : suu(K, q.x, (q.y || 0) + 1, q.z); }, osta = (K, n, kes, fn) => G(K).maksa(n) ? (fn(), true) : (kes ? utle(K, kes, pick(['raha ette, lift pärast', 'võlgu elab siin juba terve kaheksas', 'vii pudelid ära, siis tule'])) : G(K).toast('Raha on puudu', 'bad'), false);
-  const joo = (K, n) => { const S = G(K).S; if (typeof S.drunk == 'number') S.drunk = Math.max(0, Math.min(90, S.drunk + n)); G(K).fx?.('gulp'); }, torja = K => { const g = G(K), w = g.who?.id ?? g.who; return w == 'habe' && (mina(K, 'teeme parem shotte'), true); };
+  const joo = (K, n) => { const S = G(K).S; if (typeof S.drunk == 'number') S.drunk = Math.max(0, Math.min(100, S.drunk + n)); G(K).fx?.('gulp'); }, torja = K => { const g = G(K), w = g.who?.id ?? g.who; return w == 'habe' && (mina(K, 'teeme parem shotte'), true); };
   // the evening: lit windows come, signs glow. Hangs on the drawing too, because the ticks of a place rest while somebody is far away or inside
   const ohtu = (K, o) => { const f = () => { const n = World.U?.uOo?.value ?? 0; if (o.O) o.O.visible = n > .35; PL.color.setScalar(.72 + .28 * n); }; f(); K.tick(f); if (o.A) o.A.onBeforeRender = f; };
   // a small scene: the player is held by P.sc while tick(t, sc, put) moves him; put(x, y, z, a) in the metres of the place
