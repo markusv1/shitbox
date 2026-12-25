@@ -40,6 +40,7 @@ Oma arvutis proovimiseks: `python3 -m http.server 8000` ja ava http://localhost:
 | `salv.js` | salvestatud mäng |
 | `ema.js` | Alxi ema naljad, kõigis osades |
 | `test/` | kontroll, mida robot teeb enne kui muudatus mängu läheb |
+| `rapla.js`, `pits.js` | pitside järele Raplasse: tee ja pood, sõit ja jutt |
 | `lae.js` | laadimisekraan levelite vahel |
 | `three.min.js` | Three.js r160, seda ära muuda |
 

@@ -188,7 +188,7 @@
   const eur = () => +(window.EDASI?.get('eur') || Salv.get()?.eur || 0) || 0;
   function cont() {
     const d = Salv.get(); if (!d || Salv.mujale(3)) return; setWho(d.who); window.EDASI?.set('eur', d.eur); start(); $('toasts').replaceChildren(); later.length = 0; if (!d.S) return;
-    const f = fresh(), q = { ...f, ...d.S, mode: 'play', kylm: 0 }; for (const o of OSAD) q[o.id] = { ...f[o.id], ...d.S[o.id] }; S = q; const [x, y, z, a] = d.p; P.p.set(x, Math.min(y, 5) + .02, z); P.face = cv.yaw = a; setHand(item[S.hand] ? S.hand : null); for (const g of crew) Object.assign(g, { job: null, own: null, spot: null, uus: 1 }); OSAD.forEach(o => o.cont()); says.forEach(s => s.el.remove()); says.length = 0; drawTodo(); $('toasts').replaceChildren(); toast('Jätkad sealt kus pooleli jäi', 'huge');
+    const f = fresh(), q = { ...Salv.mix(f, d.S), mode: 'play', kylm: 0 }; S = q; const [x, y, z, a] = Salv.nums(d.p, 4) ? d.p : [9.4, .05, 12.2, -2.62]; P.p.set(x, Math.min(y, 5) + .02, z); P.face = cv.yaw = a; setHand(item[S.hand] ? S.hand : null); for (const g of crew) Object.assign(g, { job: null, own: null, spot: null, uus: 1 }); OSAD.forEach(o => o.cont()); says.forEach(s => s.el.remove()); says.length = 0; drawTodo(); $('toasts').replaceChildren(); toast('Jätkad sealt kus pooleli jäi', 'huge');
   }
   addEventListener('pagehide', () => save());
   function start() { Sound.init(); Sound.resume(); Sound.stop(); reset(); S.mode = 'play'; show(''); lock(); crew.forEach((g, i) => { g.uus = 0; const a = [[2.4, 2.2], [-2.3, 1.2], [2.2, -1], [-2.4, -1.4], [2, 3]][i], q = loc(...a); put(g, q.x, q.z, -1.6); }); hiljem(1, () => say(crew[0], 'lõpuks', 2)); hiljem(3.4, () => say(crew[1], 'kas saun juba köeb', 2.4)); toast('VÕRU SAUN', 'huge'); }
