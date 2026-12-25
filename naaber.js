@@ -21,7 +21,7 @@ const Naaber = G => {
   const LAUL = ['oo Võru saun, oo Võru saun', 'lund on palju, viina vähe', 'naaber, tule välja', 'meil on külm ja hea', 'OOOOOOOOO'];
   const tss = ['tsss', 'hihihi', 'ära naera', 'ma naeran ennast lõhki', 'nad magavad', 'kiiresti kiiresti', 'mind pole siin'];
   return {
-    id: 'naaber', mees, naine, get R() { return R; }, fresh: () => ({ ok: 0, k: 0, m: 0 }),
+    id: 'naaber', mees, naine, memm, hatT, scared, uks: v => open = v, get R() { return R; }, fresh: () => ({ ok: 0, k: 0, m: 0 }),
     todo() { const s = st(); return R ? R.n == 0 ? 'jookse ja peida ennast' : R.n == 3 ? 'oota mis nüüd tuleb' : 'peida ennast, nad tulid välja' : ['helista naabri kella ja jookse', 'viska naabri aknasse lumepall', s.m ? `ehita lumememm lõpuni, ${s.m}/3` : 'ehita naabri ukse ette lumememm', 'laula naabrile laulu'][Math.min(3, s.k)]; },
     mark: () => [-31, 3.4, 1, 'NAABER'],
     cont() { const s = st(); R = null; open = blast = thr = song = 0; gang = []; jt = 3; ball.visible = puhur.visible = false; nb.g.rotation.y = 0; for (const q of [mees, naine]) { q.vis = 0; q.to = q.pose = null; q.p.copy(O); } lights(0); if (s.k >= 4 && !s.ok) s.k = 3; if (s.k == 2 && s.m >= 3) s.m = 2; splat.visible = splat2.visible = s.k > 1; draw(); hatT.visible = s.k > 2; },
