@@ -102,7 +102,7 @@
   Osa(G => {
     const { P, W, op, say, add, toast, pick, rnd, clamp } = G, J = () => G.S.jook, alko = k => k == 'laua' || k == 'longero' || k == 'beer', kaes = () => KOIK.includes(G.S.hand) ? G.S.hand : null, talv = () => { const m = new Date().getMonth(); return m > 9 || m < 4; };
     let vii = {}; const jarg = (nimi, l) => { if (!l?.length) return ''; let i; do i = Math.random() * l.length | 0; while (l.length > 1 && i === vii[nimi]); vii[nimi] = i; return l[i]; }; // never the same line twice in a row
-    G.item.berry ||= { n: 'mustikas', make: () => { const g = new T.Group(), B = uusB(), o = vorm(); for (const m of karp.slice(0, 9)) o.mari(m[0] * .7, m[1] - .03 + (m[0] > .03 ? .012 : 0), m[2] * .7 + .02, m[3] * 1.05, m[4]); lisa(B, o, 0, .1, 0, 0); g.add(new T.Mesh(geo(B), materjal())); return g; } };
+    G.item.berry ||= { n: 'mustikas', sook: 1, make: () => { const g = new T.Group(), B = uusB(), o = vorm(); for (const m of karp.slice(0, 9)) o.mari(m[0] * .7, m[1] - .03 + (m[0] > .03 ? .012 : 0), m[2] * .7 + .02, m[3] * 1.05, m[4]); lisa(B, o, 0, .1, 0, 0); g.add(new T.Mesh(geo(B), materjal())); return g; } };
 
     // ---------- counting
     function loe(k, n = 1) { const s = J(), v = s[k] || 0; s[k] = v + n; for (const [q, m, p, t] of VERST) if (q == k && v < m && v + n >= m) G.hiljem(1.4, () => { add(p, t); G.fx('big'); }); }

@@ -53,7 +53,7 @@ Osa(G => {
   const SOOK = { vein: ['klaas veini', 'klaas', 0x8a1830], supp: ['supp', 'kauss', 0xd08830], banaan: ['banaan', 'banaan'], sai: ['saia', 'sai'], kook: ['kooki', 'kook'], jaatis: ['jäätist', 'jaatis'], vorst: ['vorsti', 'vorst'], kala: ['kala', 'kala'], oun: ['õun', 'oun'], kohv: ['kohv', 'tops', 0xf0f0f0], vesi: ['klaas vett', 'tops', 0xbfe0f0], piim: ['piim', 'pudel', 0xf4f4f0], kali: ['kali', 'pudel', 0x6a3414], rohi: ['rohulonks', 'pudel', 0x3a5a8a] },
     ASJAD = { porgand: ['porgand', 'porgand'], maasikas: ['karp maasikaid', 'oun', 0xe0303a], pakk: ['pakk', 'asi', 0xc8a878], sidrun: ['sidrun', 'oun', 0xf0d830], muna: ['muna', 'muna'], tops: ['tops', 'tops', 0xf0f0f0], pudel: ['pudel', 'pudel'], purk: ['purk', 'purk'], kivi2: ['asi', 'asi'], lill: ['lill', 'lill'], raamat: ['raamat', 'raamat'], paber: ['paber', 'paber'], kivi: ['kivi', 'kivi'], pall: ['pall', 'pall'], voti: ['võti', 'voti'], myts: ['müts', 'myts'], kiiver: ['kiiver', 'kiiver'], haamer: ['haamer', 'haamer'], part: ['kummipart', 'part'], lipp: ['lipuke', 'lipp'], mynt: ['münt', 'mynt'] };
   const KEY = k => G.item[k] && !SOOK[k] && !ASJAD[k] ? k : 'lg_' + k;
-  for (const [k, [n, kuju, c]] of Object.entries({ ...SOOK, ...ASJAD })) G.item['lg_' + k] ||= { n, joob: 0, make: () => uus(kuju, c) };
+  for (const [k, [n, kuju, c]] of Object.entries({ ...SOOK, ...ASJAD })) G.item['lg_' + k] ||= { n, joob: 0, ...(/^(supp|banaan|sai|kook|jaatis|vorst|kala|oun|porgand|maasikas|sidrun|muna)$/.test(k) ? { sook: 1 } : {}), make: () => uus(kuju, c) };
 
   // ---------- what is moving right now
   const kaib = [];
@@ -112,7 +112,7 @@ Osa(G => {
   function vaata(f) { let b = null, bd = 6; for (const i of f?.inimesed || []) { if (i.pose == 'magab' || i.lgOn || !i.g.visible) continue; const d = Math.hypot(i.p.x - P.p.x, i.p.z - P.p.z); if (d < bd && Math.abs(i.p.y - P.p.y) < 2) { bd = d; b = i; } } if (!b) return; const ry = b.g.rotation.y, y = b.y, a = Math.atan2(P.p.x - b.p.x, P.p.z - b.p.z) - (f.a || 0), istub = b.pose == 'istub'; b.lgOn = 1;
     lisa(2.2, null, u => { if (!istub) b.g.rotation.y = ry + G.wrap(a - ry) * sisse(u); b.y = (y || 0) + (u > .15 && u < .4 ? kumer((u - .15) * 4) * .12 : 0); }, () => { b.g.rotation.y = ry; b.y = y; b.lgOn = 0; }); }
 
-  function tee(spec, f, q) { poosid(); const p = koht(f, q); for (const s of spec.split('+')) { const [k, arg, c] = s.split('.'); FX[k]?.(p, arg, c ? parseInt(c, 16) : undefined); } vaata(f); }
+  function tee(spec, f, q) { poosid(); const p = koht(f, q); for (const s of spec.split('+')) { const [k, arg, c] = s.split('.'); if (q?.moob && (k == 'u' || k == 'd')) continue; /* moobel.js opens the real one */ FX[k]?.(p, arg, c ? parseInt(c, 16) : undefined); } vaata(f); }
 
   // the places a..l (and the burger kiosks): "spec:id id;spec:id"
   const READ = {
