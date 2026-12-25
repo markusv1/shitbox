@@ -6,6 +6,7 @@
   let PILT;
   const pildid = K => PILT ||= K.tex(512, 512, g => SILT.forEach((t, i) => { const y = i * 64; g.fillStyle = i == 0 ? '#c22a30' : i == 2 || i == 3 ? '#16181c' : i == 4 ? '#1c4f8a' : '#f2f0ea'; g.fillRect(0, y, 512, 64); g.fillStyle = i == 2 ? '#7dff7a' : i == 3 ? '#ffd24a' : i == 0 || i == 4 ? '#fff' : '#22262c'; g.font = 'bold 44px Arial,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, 256, y + 34, 490); }));
   const silt = (K, i, w, h, x, y, z, a = 0) => { const q = new T.PlaneGeometry(w, h), uv = q.attributes.uv; for (let k = 0; k < uv.count; k++) uv.setY(k, (448 - i * 64 + uv.getY(k) * 64) / 512); const m = K.mesh(q, pildid(K), x, y, z); m.rotation.y = a; return m; };
+  const ruut = (K, x, y, z, w, h, a, c) => { K.mesh(new T.PlaneGeometry(w, h), K.mat(c), x, y, z).rotation.y = a; };
   const PUMBAD = [[-6, 10.5], [-6, 15.5], [6, 10.5], [6, 15.5]];
 
   Koht({
@@ -58,7 +59,8 @@
         box(-13.2, 0, -11, 7.8, H, -10.8, VA, true); box(-13.2, 0, -10.8, -13, H, -.2, VA, true); box(7.6, 0, -10.8, 7.8, H, -6.8, VA, true); box(7.6, 0, -5.2, 7.8, H, -.2, VA, true); box(7.6, 2.3, -6.8, 7.8, H, -5.2, VA);
         box(-13, 0, -.4, -3.2, .4, -.2, TU, true); box(-.8, 0, -.4, 7.6, .4, -.2, TU, true); box(-13, 3, -.4, 7.6, H, -.2, VA); for (let i = 0; i < 10; i++) { const x = -13 + i * 2.29; if (x > -3.4 && x < -.6) continue; box(x - .05, .4, -.36, x + .05, 3, -.24, HA); } K.takista(-13, .4, -.4, -3.2, 3, -.2); K.takista(-.8, .4, -.4, 7.6, 3, -.2);
         box(-13, 2.5, -10.79, 7.6, 3, -10.74, PU);
-        { const ilm = K.mat(0xbcd8ee, { emissive: 0x506878 }); K.box(-13, .4, -.24, -3.4, 3, -.22, ilm, false); K.box(-.6, .4, -.24, 7.6, 3, -.22, ilm, false); K.box(-13, .4, -.27, 7.6, 1.1, -.26, K.mat(0x8a8c8e), false); }
+        { const ilm = K.mat(0xbcd8ee, { emissive: 0x506878 }); for (const [x0, x1] of [[-13, -3.4], [-.6, 7.6]]) { K.mesh(new T.PlaneGeometry(x1 - x0, 2.6), ilm, (x0 + x1) / 2, 1.7, -.24).rotation.y = PI; ruut(K, (x0 + x1) / 2, .75, -.27, x1 - x0, .7, PI, 0x8a8c8e); } }
+        ruut(K, -2, 1.5, -.26, 2.8, 3, PI, 0xbcd8ee); for (const x of [-3.16, -2, -.84]) ruut(K, x, 1.5, -.28, .08, 3, PI, TU); ruut(K, -2, 2.64, -.28, 2.4, .08, PI, TU);
         K.uks(-2, -.5, PI, { to: null, label: 'Mine välja', w: 2.4 });
         // hot counter along the back wall with the coffee machine and rollers
         box(-4.6, 0, -9.2, 3.6, 1.05, -8.4, PU, true); box(-4.7, 1.05, -9.3, 3.7, 1.12, -8.3, 0xd8d0c0);
@@ -83,6 +85,7 @@
         const masin = K.mat(0x2a2a30); K.box(6.6, 0, -10.6, 7.5, 1.9, -9.8, masin, true); box(6.72, .9, -9.8, 7.38, 1.7, -9.77, 0x3adb8a);
         tegu('masin', 6.9, -9.1, 'Mängi mänguautomaati (1 €)', () => { const g = G(); if (!g.maksa?.(1)) return g.say(g.P, 'taskud tühjad', 2); const v = K.rnd(); if (v < .15) { g.eur += 5; g.fx?.('big'); g.say(g.P, 'VIIS EURI', 2.2); g.add(60, 'võitsid tankla automaadist'); } else g.say(g.P, K.pick(['peaaegu', 'masin naeris', 'kolm sidrunit, null raha']), 2.2); });
         K.valgus(-8, 3, -5, 0xfff4e0, 8, 14); K.valgus(1, 3, -6, 0xfff4e0, 9, 14); K.valgus(5, 3, -2, 0xffe8c0, 4, 8);
+        ruut(K, 7.7, 1.15, -6, 1.6, 2.3, -H2, HA); ruut(K, 7.68, 1.04, -5.47, .15, .08, -H2, TU);
         K.uks(7.5, -6, -H2, { to: 'vets', label: 'Mine vetsu', w: 1.4 });
       } },
       vets: { h: 3, valgus: { taevas: 0xf0f8ff, maa: 0x8a9098 }, tee(K) {
@@ -91,6 +94,7 @@
         K.pind(7.6, -10.8, 13, -.6, 0);
         box(7.6, -.2, -11, 13.2, 0, -.4, 0x8a9498); box(7.6, H, -11, 13.2, H + .1, -.4, VA);
         box(7.6, 0, -11, 13.2, H, -10.8, KL, true); box(13, 0, -10.8, 13.2, H, -.4, VA, true); box(7.6, 0, -.6, 13.2, H, -.4, VA, true); box(7.4, 0, -10.8, 7.6, H, -6.8, VA, true); box(7.4, 0, -5.2, 7.6, H, -.6, VA, true); box(7.4, 2.3, -6.8, 7.6, H, -5.2, VA);
+        ruut(K, 7.5, 1.15, -6, 1.6, 2.3, H2, HA); ruut(K, 7.52, 1.04, -5.47, .15, .08, H2, TU);
         K.uks(7.6, -6, H2, { to: 'saal', label: 'Tagasi poodi', w: 1.4 });
         // two cubicles at the back
         for (const x of [9.6, 11.3, 13]) box(x - .04, .15, -10.8, x + .04, 2.2, -8.8, HA, true);

@@ -82,6 +82,7 @@
       K.uks(0, .3, 0, { to: 'torn', label: 'Astu kirikusse', w: 2.4 });
       const taat = K.inimene({ x: 4.4, z: 3.4, a: -.5, nimi: 'kellamees Juhan', pose: 'seisab', jutt: ['see torn on ehitatud vaenlase jaoks', 'seinad paksemad kui su vabandused', 'tornis on koht, kuhu peituda', 'maantee ääres, kõik näevad. keegi ei peatu'], look: { top: 0x4a4434, hair: 0xb8b8b8, age: 66 } });
       tee(K, 'vaatatorn', -5, 5, 'Vaata torni', (G, n) => { G.say(G.P, ['see on jäme', 'aknad on nagu pilud', 'kael läks kangeks'][(n - 1) % 3], 2.2); if (n == 1) { G.add(30, 'imetlesid Haljala torni'); hiljem(K, 2.3, () => G.say(taat, 'viiskümmend meetrit kindlust', 2.4)); } }, 2);
+      tee(K, 'kulguks', -10.6, -24, 'Proovi külgust', (G, n) => { heli(K, 'sammud'); G.say(G.P, ['lukus. käin eest', 'krigiseb, aga ei anna', 'siit käib vist ainult kass'][(n - 1) % 3], 2.2); }, 1.4);
       tee(K, 'koputa', 5.5, 1.5, 'Koputa müüri', (G, n) => { heli(K, 'sammud'); G.say(G.P, ['tumm. täiesti tumm', 'siit läbi ei murra', 'sõrm valus'][(n - 1) % 3], 2.2); }, 1.3);
     },
     kauge(K) { World.ground(86703.5, -2364.5); const P = Pliiats(K); kere(P, 0); P.lopp(); },

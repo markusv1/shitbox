@@ -25,7 +25,7 @@
   const plokk = (K, x0, y0, z0, x1, y1, z1, solid = true) => { const g = new T.BoxGeometry(x1 - x0, y1 - y0, z1 - z0), u = g.attributes.uv, s = [[z1 - z0, y1 - y0], [z1 - z0, y1 - y0], [x1 - x0, z1 - z0], [x1 - x0, z1 - z0], [x1 - x0, y1 - y0], [x1 - x0, y1 - y0]]; for (let i = 0; i < 24; i++) { const [a, b] = s[i / 4 | 0]; u.setXY(i, u.getX(i) * a / 4, u.getY(i) * b / 4); } K.mesh(g, MP, (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); if (solid) K.takista(x0, y0, z0, x1, y1, z1); };
   const joaProf = Y => [[-1.6, Y + .02], [-.6, Y - .08], [0, Y - .7], [.35, Y - 2.4], [.55, Y - 4.4], [.75, -1.2]];
   Koht({
-    id: 'jagala_juga', nimi: 'Jägala juga', x: 24832, z: -2829, a: -PI / 2, r: 60, kaugus: 450, takso: [24815, -2945, PI / 2],
+    id: 'jagala_juga', nimi: 'Jägala juga', x: 24832, z: -2829, a: -PI / 2, r: 60, kaugus: 450, takso: [24870, -2733, 2.06],
     valis(K) {
       pildid(K); const G = () => K.G, o = K.o, W = K.G?.W, M = c => K.mat(c);
       const maa = (x, z) => W?.ground ? W.ground(...K.linna(x, z)) - K.g.position.y : 0, Y = TOP - K.g.position.y;

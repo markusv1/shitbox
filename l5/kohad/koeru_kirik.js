@@ -163,6 +163,7 @@
       K.inimene({ x: -2.6, z: 19, y: maa(-2.6, 19), a: .4, nimi: 'kirikuvaht Õie', pose: 'seisab', jutt: ['meie torn on sale, mitte kõhn', 'altar on sees, mine vaata', 'jalad puhtaks palun', 'maalingud tulid krohvi alt välja'], look: { top: 0x6a3040, hair: 0xd0d0d0, glasses: 1, age: 66, female: 1 } });
       P.lopp(); paevaks(K);
       { const [x, z, a] = [2.55, 16.2, 0], y = maa(x + Math.sin(a), z + Math.cos(a)); const Q = Pliiats(K); portaal(Q, x, Math.min(y, .2) - .05, z, a); Q.lopp(); K.pind(x - 1.2, z - 1.2, x + 1.2, z + 1.2, (X, Z) => Math.max(maa(X, Z), Math.min(y, .2) - .05)); K.uks(x + Math.sin(a) * .35, z + Math.cos(a) * .35, a, { to: 'kirik', label: 'Astu kirikusse', w: 2.4, y: Math.max(y, Math.min(y, .2)) }); }
+      { const x = -12.9, z = -1.4; K.tegu({ id: 'pohjauks', x, z, y: maa(x, z), r: 1.5, label: 'Proovi ust', fn: () => { const g = K.G; g.say(g.P, K.pick(['lukus. käi eest', 'hinged pole õli näinud', 'kinni. pühapäevani']), 2.4); } }); }
     },
     kauge(K) { World.ground(74798.7, 50115.9); const P = Pliiats(K); kere(P, 0); P.lopp(); },
     sees: {

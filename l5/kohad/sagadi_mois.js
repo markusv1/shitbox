@@ -60,7 +60,7 @@
   // ---- furniture
   const laud = (K, x, z, w, d, c = PU, lina) => { kast(K, x, .72, z, w, .05, d, lina ?? c); for (const i of [-1, 1]) for (const j of [-1, 1]) kast(K, x + i * (w / 2 - .09), 0, z + j * (d / 2 - .09), .08, .72, .08, c); K.takista(x - w / 2, 0, z - d / 2, x + w / 2, .77, z + d / 2); };
   const tool = (K, x, z, a, c, iste = true) => { const s = sin(a), q = cos(a); kast(K, x, .42, z, .44, .07, .44, c, false, a); kast(K, x - s * .2, .49, z - q * .2, .44, .5, .05, c, false, a); for (const i of [-.16, .16]) for (const j of [-.16, .16]) kast(K, x + i * q + j * s, 0, z - i * s + j * q, .05, .42, .05, TU, false, a); if (iste) K.iste(x, z, a, { h: .48 }); K.takista(x - .22, 0, z - .22, x + .22, .48, z + .22); };
-  const pink = (K, x, z, a, w = 1.8, c = PU) => { const s = sin(a), q = cos(a); kast(K, x, .4, z, w, .07, .42, c, false, a); for (const i of [-1, 1]) kast(K, x + i * (w / 2 - .1) * q, 0, z - i * (w / 2 - .1) * s, .08, .4, .36, TU, false, a); K.takista(x - abs(q) * w / 2 - abs(s) * .2, 0, z - abs(s) * w / 2 - abs(q) * .2, x + abs(q) * w / 2 + abs(s) * .2, .45, z + abs(s) * w / 2 + abs(q) * .2); for (const i of w > 1.3 ? [-w / 4, w / 4] : [0]) K.iste(x + i * q, z - i * s, a, { h: .47 }); };
+  const pink = (K, x, z, a, w = 1.8, c = PU, y = 0) => { const s = sin(a), q = cos(a); kast(K, x, y + .4, z, w, .07, .42, c, false, a); for (const i of [-1, 1]) kast(K, x + i * (w / 2 - .1) * q, y, z - i * (w / 2 - .1) * s, .08, .4, .36, TU, false, a); K.takista(x - abs(q) * w / 2 - abs(s) * .2, y, z - abs(s) * w / 2 - abs(q) * .2, x + abs(q) * w / 2 + abs(s) * .2, y + .45, z + abs(s) * w / 2 + abs(q) * .2); for (const i of w > 1.3 ? [-w / 4, w / 4] : [0]) K.iste(x + i * q, z - i * s, a, { h: .47, y }); };
   const kyynal = (K, x, y, z) => { sil(K, x, y, z, .018, .018, .16, 0xf4ecd0, 5); kera(K, x, y + .19, z, .024, K.mat(0xffc84a, { emissive: 0xffa020 })); };
   const kroon = (K, x, z, h, y = h - 1, c = KU) => { sil(K, x, y, z, .015, .015, h - y, TU, 4); kera(K, x, y, z, .12, c); for (let i = 0; i < 8; i++) { const a = i / 8 * PI * 2, X = x + sin(a) * .5, Z = z + cos(a) * .5; kast(K, (x + X) / 2, y - .03, (z + Z) / 2, .03, .03, .5, c, false, a); kyynal(K, X, y - .02, Z); kera(K, X, y - .14, Z, .03, 0xdfe8f0); } };
   // a white tiled stove
@@ -124,7 +124,7 @@
       tee(m, 16.2, -2.8, 120, 4, 0xc4b48c); tee(m, 22, 54, 100, 2.5, 0xc4b48c); tee(54, 100, 57, 119, 2.5, 0xc4b48c); tee(m, 22, -41, 106.7, 2.5, 0xc4b48c);
       for (let i = 0; i < 26; i++) { const a = i / 26 * PI * 2, x = 13 + sin(a) * 3.2, z = 55 + cos(a) * 3.2; kera(K, x, maa(x, z) + .28, z, .12, [0xc8402e, 0xe8c030, 0xf0f0f0, 0x8a4ab0][i % 4]); } { const y = maa(13, 55); sil(K, 13, y - .2, 55, 3.6, 3.7, .35, 0x3f6a30, 20); sil(K, 13, y, 55, 1.6, 1.8, .5, KV, 14); sil(K, 13, y + .5, 55, .2, .3, 1.2, KV, 8); sil(K, 13, y + 1.7, 55, .8, .25, .35, KV, 12); K.ring(13, 55, 1.8); }
       for (const [x, z] of [[-7, 30], [4, 30], [-8, 75], [3, 75]]) { const y = maa(x, z); sil(K, x, y, z, .06, .09, 2.8, 0x22262a, 6); kast(K, x, y + 2.8, z, .34, .4, .34, K.mat(0xffe8a8, { emissive: 0x605020 })); kast(K, x, y + 3.2, z, .44, .08, .44, 0x22262a); K.ring(x, z, .1); }
-      pink(K, -9, 45, H2, 1.8);
+      pink(K, -9, 45, H2, 1.8, PU, maa(-9, 45));
       const posti = (x, z, i, w, a) => { const y = maa(x, z); for (const s of [-1, 1]) kast(K, x + s * w * .4 * cos(a), y, z - s * w * .4 * sin(a), .08, 1.1, .08, TU); silt(K, i, x + sin(a) * .03, y + 1.3, z + cos(a) * .03, w, a); silt(K, i, x - sin(a) * .03, y + 1.3, z - cos(a) * .03, w, a + PI); K.ring(x, z, .25); };
       posti(-9, 118, 0, 2.6, 0);
       // the gatehouse: two piers, the arch between, the clock in its gable and a bell shaped roof
@@ -141,7 +141,7 @@
       { const y = maa(56, 119); silt(K, 1, 54.9, y + 3.1, 119.1, 3.4, H2); kast(K, 54.75, y, 119.1, .16, 2.5, 1.6, TU); kast(K, 54.82, y, 119.1, .06, 2.3, 1.3, PU); K.uks(55, 119.1, H2, { to: 'muuseum', label: 'Astu metsamuuseumi', y }); loom(K, 'karu', 57.5, 115, H2); }
       { const y = maa(-42, 106.7); silt(K, 2, -43.2, y + 3.1, 106.7, 2.8, H2); kast(K, -43.35, y, 106.7, .16, 2.5, 1.6, TU); kast(K, -43.28, y, 106.7, .06, 2.3, 1.3, PU); K.uks(-43.1, 106.7, H2, { to: 'hotell', label: 'Astu hotelli', y }); }
       // the pond behind the house: a bench and ducks
-      pink(K, 12, -74, PI, 1.8);
+      pink(K, 12, -74, PI, 1.8, PU, maa(12, -74));
       const pardid = [[5, -100], [-8, -112], [18, -108]].map(([x, z], i) => { const s = new THREE.Group(); K.g.add(s); K.lahti(s); const o = (r, c, a, b, d) => K.mesh(K.sph(r, 7, 5), K.mat(c), a, b, d, s); o(.2, 0x7a5a3a, 0, .1, 0).scale.set(1, .7, 1.5); o(.1, 0x2a5a3a, 0, .32, .25); o(.04, 0xe8a020, 0, .3, .37); return { s, x, z, y: maa(x, z) + 1.5, i }; });
       K.tick((dt, t) => { for (const p of pardid) { const a = t * .2 + p.i * 2.3; p.s.position.set(p.x + sin(a) * 4, p.y + sin(t * 3 + p.i) * .02, p.z + cos(a) * 4); p.s.rotation.y = a + H2; } });
       nali(K, 'pardid', 12, -76, 'Prääksu pardid', ['part prääksus vastu', 'nad arvavad, et sa oled saiamees', 'üks part ignoreeris sind täielikult'], 'pardid', 30, 'rääkisid partidega', 'pick', { y: maa(12, -76), r: 2 });
