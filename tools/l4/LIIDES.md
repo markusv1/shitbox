@@ -291,3 +291,15 @@ Names stay as above: `maa` (not ground), `piir: { x0, z0, x1, z1 }`, `udu: [colo
 - **Cars**: `G.car` is always the one last used (read it fresh, never keep it), `G.autod` all: `{ id: 'opel' | 'volvo', nimi, p, face, g, s, oma, w, l }`. `G.kutsu(id, x, z, face?)` puts one on the nearest street, or exactly there when `face` is given. `G.autosse(false, car)` sits into a certain one. The Volvo stands in front of Graniidi 33. The bachelor party takes the Opel by itself.
 - **A model**: `Auto('volvo', () => ({ g, wheels: [4 meshes], sw, ...the fields of Models.opel() }))` in l4/asjad/volvo.js, may carry `w`, `l` (half sizes). It replaces the stand-in when the file has come.
 - **Followers**: `G.kaasa.lisa({ id, g, p?, r: .22, h: .5, tuba: true, iste: [x, y, z], vahe: 1.5, kiirus: 7.8, tick(dt, t, o) })`. The core walks it after the player, through doors (`tuba: false`: it waits outside), into the car (`iste` in the metres of the car). In `tick` you only animate: `o.sp` is its speed, `o.autos` whether it rides, `o.face`. `o.siht = { x, z }` sends it somewhere, `null` calls it back; `o.ise = true`: you move `o.g` yourself. `G.kaasa.eemalda(id)`, `G.kaasa.get(id)`. Nothing is saved: call `lisa` again in `start()` and `cont()` of your Osa.
+
+## The way there, running (C2)
+- `l4/osad/juht.js` shows an arrow (`#suund`), metres and small arrows on the street to `mark()` of the running step, else to the place chosen on the map, else quietly to the nearest mission. A step only has to give a good `mark()`: `[x, y, z, name]` in city metres; without one there is no arrow. `G.looMark()` is that mark now, `G.lugu1` the running story or null. `G.varu.juht.vali(id)` points at a mission.
+- `G.varu.teed.tee(x0, z0, x1, z1, heading?, onFoot?)`.
+- Running: 2 s in about the same direction, or Shift. `P.jooks` true while he runs, 9.2 m/s in the city, 5.4 in rooms, walking 4.6 and 3.4, all times `P.kiirus`. `P.komist > 0`: he has tripped.
+- The taxi: a tap or a key ends the ride as soon as the other end is there.
+
+## Other people's cars and scooters (C2)
+- `G.laena(o, id?)` makes a car from plain data (see the comment at `laena` in level4.js), saved by itself, `G.araLaen(car)` takes it away. `car.liik` is 'laen' (a taken car, `l4/osad/varas.js`) or 'touks' (`l4/osad/touks.js`); the Opel and the Volvo have none. `G.car` may be any of them: a story that needs the Opel calls `G.kutsu('opel', x, z)` and `G.autosse(false, G.autod[0])`.
+- `G.votta.push(() => [{ d, id, label, fn }])`: things to take on the street, sorted in with the doors by d (metres). `G.autoLiik[liik] = { vette(car, riding), kukkus(car, speed) }`.
+- `G.varu.politsei.teade('vargus', x, z, true)`: only if they see it. `.helista(kind, seconds)`: somebody phones.
+- Top speeds: `car.kiirus` * 1.16 m/s, pull `car.kiirendus` * 1.4 (Opel 31 and 8.5).
