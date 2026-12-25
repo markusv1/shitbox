@@ -68,6 +68,15 @@ The surroundings stand, the place is taken away, he is put inside its outline an
 
 It takes a net so slow that the file of a place comes when the Opel already stands where the building belongs. **Cured in f72f91b6**: at fea2abde the same eight spots, the Opel stands outside every time and drives away (14 to 41 m in a minute of turning).
 
+## Map tiles that come late, places built a second time (running session, a752af8, the same core as l4 3b91d33c)
+
+Plain node with drawing, a fresh game each time, all waiting times shrunk to a tenth (the 12 s limit too), tiles 2 to 10 s late or, "very late", half of them 15 to 24 s.
+- Continuing at laululava, raekoja, lennujaam, jaamaturg, rocca, Kolm Lõvi and HC Gym, on the street and in a room: 14 of 14 on the same spot (0.0 m), room back, never under the ground, free to walk 8 to 19 m.
+- Taxi to laululava and raekoja with very late tiles: lands on the ground, the place at the right heights. With tiles near the goal failing for good (laululava, rocca) the taxi takes one back to where one started.
+- Second build of laululava after very late ground: the same number of meshes, actions, seats and doors and the same heights as with a fast net. The old core (9082369a) also ended right in this one try, so the original fault itself was not reproduced here.
+- When ground tiles near a place never come, the place stands partly at the wrong height (laululava), as the core intends.
+Not tested here: the parked Opel and picked up things across a second build, story steps (Q2), real times and pictures in the browser.
+
 ## Balti jaam (baltijaam, perroonid, jaamaturg), done by the running session at 7a60c60
 
 Nothing blocking. kontroll4 --mang passes; market upstairs 19 332 triangles; 8 outer doors in and out by button; ride inside, on the roof, jumping off, coin, whistle, boiler, steps to the engine; 7 platforms from end to end and across the tracks; saving and continuing in the browser by touch in the hall, pavilion, on the platforms and three market floors (at most 0.5 m moved, room back after 2 s). Continuing in the train (browser, by touch) puts one back on the platform with the friends, on the roof the same (without a browser, 3c13b1d).
