@@ -136,7 +136,7 @@ kirik > vargas: millal amen on > kerb: kohe pärast veini
 haigla > boge: mulle sama mis eelmine kord > habe: mida nad panid > boge: ei mäleta, hea oli
 kool > euro: mul oli siin kolm > vargas: mul oli siin soe
 jaam > geg: kuhu see rong läheb > kerb: ära
-kultuur > vargas: millal film algab > geg: see on aken
+kultuur > vargas: millal film algab > geg: see on ju aken
 amet > euro: siin peab numbri võtma > vargas: mul on juba, vanglast
 toos > boge: mis see masin teeb > habe: sõrmi vähemaks
 hotell > kerb: kus minibaar on > vargas: oli
@@ -169,11 +169,11 @@ kopli > euro: siin on hinnad põhjas > vargas: tiigis v
 kadri > boge: ma heidan roosidesse > kerb: seal on okkad > boge: need on süstid
 pirita > euro: kelle jaht see on > vargas: praegu veel võõra
 nomme > habe: orav vahib mind > boge: ta kaalub kolmsada grammi > habe: puhas lihas
-meri > boge: ma näen Soomet > kerb: see on udu > boge: väga soomlase moodi udu
+meri > boge: Soome paistab > kerb: see on udu > boge: väga soomlase moodi udu
 haigla > vargas: mul on siin sõber > geg: mis palatis > vargas: parklas
 kool > kerb: mind visati siit välja > geg: mis klassist > kerb: laulmisest
 kontor > vargas: kas nad lähevad õhtul koju > euro: jah > vargas: ilus komme
-kirik > boge: ma käisin pihil > kerb: mis ta ütles > boge: kutsus teise preestri appi
+kirik > boge: ma käisin pihil > kerb: mida ta sulle ütles > boge: kutsus teise preestri appi
 jaam > euro: üks pilet viiele > geg: meid on kuus > euro: kes see kuues on
 amet > boge: tulin töövõimetust küsima > habe: ja > boge: ei jaksanud oodata
 hommik > geg: ma tegin kohvi > boge: kellele > geg: teile. kolmandat päeva
@@ -212,8 +212,8 @@ ohtu > habe: üks shott ja koju > kerb: kelle koju`.trim().split('\n').map(l => 
     lamp: [[['vargas', 'mind pole siin, ma olen lamp'], ['kerb', 'lamp haiseb Lauduri järgi'], ['vargas', 'lülita välja kui lähed']], [['vargas', 'omanik ei saa midagi aru'], ['geg', 'eelmine lamp oli ilusam'], ['vargas', 'lamp solvus']]],
     kott: [[['vargas', 'ma ei võtnud midagi'], ['geg', 'su kõht on kandiline'], ['vargas', 'ma ootan last']], [['vargas', 'sõin hommikul palju'], ['euro', 'su kõht kõliseb'], ['vargas', 'seedimine']]],
     tuvi: [[['geg', 'tuvi valis minu'], ['kerb', 'hea kaabu, esimene mis sulle sobib'], ['geg', 'tal on nimi, Greg'], ['geg', 'läks ka ära']], [['geg', 'ärge liigutage, ta usaldab mind'], ['habe', 'tuvi on väike kana'], ['geg', 'ta kuulis seda'], ['geg', 'see soe on küll tuvi oma']]],
-    koputab: [[['uks', 'KOP KOP'], ['kerb', 'ära tee lahti, misjonärid'], ['uks', 'see on Greg'], ['euro', 'nad teavad ta nime'], ['geg', 'te panite ukse kinni']], [['uks', 'TERE, KAS TE OLETE SEES'], ['habe', 'kodus pole kedagi'], ['uks', 'selge, ma siis ootan'], ['geg', 'lõpuks tuli keegi välja']]],
-    aken: [[['aken', 'VAIT SEAL ALL'], ['kerb', 'ISE OLED ÜLEVAL']], [['aken', 'MA KUTSUN POLITSEI'], ['vargas', 'kutsu, nad võlgnevad mulle vöö']], [['aken', 'LAPS JUST JÄI MAGAMA'], ['habe', 'TUBLI, LAS KASVAB']], [['aken', 'MIS KELL TEIL ON'], ['euro', 'pantisin ära, küsi temalt']]],
+    koputab: [[['uks', 'KOPUTI KOPUTI'], ['kerb', 'ära tee lahti, misjonärid'], ['uks', 'see on Greg'], ['euro', 'nad teavad ta nime'], ['geg', 'te panite ukse kinni']], [['uks', 'TERE, KAS TE OLETE SEES'], ['habe', 'kodus pole kedagi'], ['uks', 'selge, ma siis ootan'], ['geg', 'lõpuks tuli keegi välja']]],
+    aken: [[['aken', 'VAIT SEAL ALL'], ['kerb', 'ISE OLED ÜLEVAL']], [['aken', 'MA HELISTAN POLITSEISSE'], ['vargas', 'helista, nad võlgnevad mulle vöö']], [['aken', 'LAPS JUST JÄI MAGAMA'], ['habe', 'TUBLI, LAS KASVAB']], [['aken', 'MIS KELL TEIL ON'], ['euro', 'pantisin ära, küsi temalt']]],
     pilt: { habe: ['selg ees, muidu ei mahu'], kerb: ['kaabust ülespoole ka'], euro: ['kes selle pildi eest maksab'], vargas: ['ainult mitte profiilis, neil juba on'], boge: ['ma olen valmis, ära oota'], geg: ['kas ma jään peale'] }
   };
   const PILDID = R('viis meest ja üks küünarnukk | keegi pilgutas, see oli maja | habe varjab pool linna | Greg on taustal, või on see post | näpp jäi ette, hea näpp | kõik vaatavad teist autot | Boge lamab, kunst'), LOPP = { loendus: 'neli meest on koos ja Greg', mynt: 'Kak sai kahe sendiga ühe sõrme haigeks', laulab: 'keegi viskas Kerbile nööbi', meri: 'Soome jäi vastu', kott: 'Alx sai kaksikud, mõlemad õlled', sein: 'Kerb on nüüd osa majast', kannab: 'Boge toodi kohale', opel: 'opel sai põlvetõstet' };
@@ -277,7 +277,7 @@ ohtu > habe: üks shott ja koju > kerb: kelle koju`.trim().split('\n').map(l => 
     }
 
     // ---------- where somebody can stand: on dry ground, off the road, away from doors
-    function uksed(x, z, r) { const f = P.f; let b = null; const v = (X, Z) => { const d = hyp(X - x, Z - z); if (d < r && (!b || d < b.d)) b = { x: X, z: Z, d }; }, q = (f, l) => { for (const u of l) v(...W.linna(f, u.x + Math.sin(u.a || 0) * .5, u.z + Math.cos(u.a || 0) * .5)); }; if (f) { q(f, f.uksed); q(f, f.trepid); if (f.r.b && !f.r.n) v(...W.linna(f, 0, .5)); return b; } for (const q1 of W.lahedal) if (hyp(q1.x - x, q1.z - z) < q1.rad + 4) q(q1, q1.uksed); const t = W.tile(x, z); if (t?.uksed) for (const u of t.uksed.near(x - t.x, z - t.z, r + 1)) v(t.x + u.x + Math.sin(u.a) * .5, t.z + u.z + Math.cos(u.a) * .5); return b; }
+    function uksed(x, z, r) { const f = P.f; let b = null; const v = (X, Z) => { const d = hyp(X - x, Z - z); if (d < r && (!b || d < b.d)) b = { x: X, z: Z, d }; }, q = (f, l) => { for (const u of l) v(...W.linna(f, u.x + Math.sin(u.a || 0) * .5, u.z + Math.cos(u.a || 0) * .5)); }; if (f) { q(f, f.uksed); q(f, f.trepid); if (f.r.b && !f.r.n) v(...W.linna(f, 0, .5)); return b; } for (const q1 of W.lahedal) if (hyp(q1.x - x, q1.z - z) < q1.rad + 4) q(q1, q1.uksed); const t0 = W.tile(x, z); for (const [u, t] of W.uksiLigi ? W.uksiLigi(x, z, r + 1) : t0?.uksed ? t0.uksed.near(x - t0.x, z - t0.z, r + 1).map(u => [u, t0]) : []) v(t.x + u.x + Math.sin(u.a) * .5, t.z + u.z + Math.cos(u.a) * .5); return b; }
     const sobib = (x, z, o = {}) => { const f = P.f; if (!f && !W.on(x, z)) return false; const y = W.support(x, z, P.p.y + .6, f); if (Math.abs(y - P.p.y) > (o.dy ?? .9) || W.hits(x, y + .05, z, o.r ?? .36, 1.6, f)) return false; if (!f) { const v = W.mask(x, z); if (W.vesi(x, z) !== null || !o.tee && (v == 20 || v == 21 || v == 25 || v == 26 || v == 9)) return false; if (!o.auto && hyp(x - G.car.p.x, z - G.car.p.z) < 3) return false; for (const c of W.liikuv) if (hyp(x - c.p.x, z - c.p.z) < c.l + 1.2) return false; } return !uksed(x, z, o.uks ?? 1.5); };
     const otse = (a, b, c, d) => { const n = Math.ceil(hyp(c - a, d - b) / .45), f = P.f; for (let i = 1; i < n; i++) { const x = a + (c - a) * i / n, z = b + (d - b) * i / n; if (W.hits(x, W.support(x, z, P.p.y + .6, f) + .05, z, .24, 1.6, f) || !f && W.vesi(x, z) !== null) return false; } return true; };
     function ruum(r0, r1, o = {}) { const y = G.cv.yaw; for (let i = 0; i < 26; i++) { const a = y + (i % 2 ? 1 : -1) * rnd(.4, .75 + i * .05), r = rnd(r0, r1), x = P.p.x + Math.sin(a) * r, z = P.p.z + Math.cos(a) * r; if (sobib(x, z, o) && otse(P.p.x, P.p.z, x, z)) return [x, z, a]; } return null; }
