@@ -9,9 +9,9 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 - Q4-5 small: no horn on a phone. Checked in the code: only key H calls it.
 - Q4-2 = Q3-6 hurts: Paus does nothing while the left thumb holds the stick. Repeated with two fingers: not held it opens, held it does not. The code has the same onclick on Kaart, Ülesanded, sound and raadio. Not tried on a real iPhone. Still so on 8c822b9.
 - Q4-3 = Q3-5 (upright) hurts: messages, speech bubbles and labels over each other above the player. Seen in the tester's picture q4-takso-kohal; not repeated.
-- Q1-2 hurts: Torja drinks beer in Kolm Lõvi. Checked in the code: the refusal knows only `beer`, the bar gives `tapiolu`. Code unchanged on 8c822b9.
 - Q4-4 small: the end of a long message runs under "Tahan kurt olla". Steps corrected: it needs one or two newer messages, not three (line 4 passes below the button, y 137 against 136). Follows from the measured boxes.
 - Q4-6 small: rows of a long list show under "Kinni". Seen in the tester's picture q4-lift; not repeated.
+- Q1-6 hurts: Torja drinks beer in about 20 places that pour it by their own button. On 5d2f6ec 19 of the 21 files looked at have no word about him. "Joo Antsu õlu ära" in Kolm Lõvi too (pressed as Torja: drunk +4.5).
 - Q3-4 hurts: a two-line speech bubble covers its neighbour. Checked: two-line bubbles measure 44 px, level4.js stacks every bubble 28 px apart.
 - Q6-2 hurts: new blocks of flats stand as one-storey sheds, 43 houses at least 2 floors too low, 15 with one floor. Repeated on 8c822b9: Tõnismägi 11a (7513958) has one floor, the map data gives 3 m for Jalami 1 and Tammsaare tee 92 too. The cause in teisenda.py is the tester's reading.
 - Q8-2 small: four houses hang above the ground, 1.3 m at most (Pärnu mnt 62/1). Repeated with tools/l4/ohus.js on b1e2fa2, not looked at in a picture.
@@ -26,7 +26,7 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 
 ## Reported, not checked yet
 
-- Q1-6 (Torja drinks beer in about 20 more places), Q3-9 (white messages on Prisma's pale ceiling), Q3-10 (bubbles on messages, names on names), Q4-11 (results board at Shitbox hard to read), Q4-12 (police lamps on long street names), Q6-9 (three taxi stops inside a parked car)
+- Q3-9 (white messages on Prisma's pale ceiling), Q3-10 (bubbles on messages, names on names), Q4-11 (results board at Shitbox hard to read), Q4-12 (police lamps on long street names), Q6-9 (three taxi stops inside a parked car)
 
 ## Already fixed on l4
 
@@ -38,6 +38,7 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 - Q6-1: black walls in Telliskivi. Not there on 8c822b9: loomehoov and fhoone looked at by day, walls are brick and dark grey. Which change cured it is not known; Q6 repeats it.
 - Q8-1 = Q6-4: street furniture stopped with an error. 599a27f, seen in the code only.
 - Q1-4 (was "blocks"): houses whose door stands outside their map tile could not be entered. b7b1988. Repeated in the game on b1e2fa2: 24 other houses, Depo, 593110 and 7131241: button, in, out, free space in front, all good. Own doors of Linnahall (4), Ülemiste (3) and T1 (4) on 0bf6445: all good. Nobody gets stuck inside 30 such houses (kinni.js). Walls of Depo, Nautica and Balbiino: 109 of 567 spots could be walked through on 8c822b9, none on b1e2fa2.
+- Q1-2: Torja and the tap beer of Kolm Lõvi. 1933e38. Repeated on 5d2f6ec: he keeps the glass and does not get drunk, "teeme parem shotte" is in the code for him and for beer offered to him.
 - Q1-3: things bought beyond the first come out of the Opel again. 1933e38. Repeated on 5d2f6ec: three things taken, two paid, "Võta Opelist vaas" by the Opel gives the vase, what was in the hand goes in.
 - Q3-3: door buttons that showed program code. 1933e38. Repeated on 5d2f6ec: 41 buttons in raekoda, raekoja and suurhall, none with code.
 - Q1-7 = Q3-2: pose buttons. 1933e38. Repeated on 5d2f6ec: six of them give points, a pose, and let go again. "Kõnni moelaval" now meets Q1-8.
