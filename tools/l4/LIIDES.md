@@ -175,6 +175,9 @@ What the core really does where the text above leaves room. Nothing above is tak
 - All heights in E count from the floor of the ground floor (`b.y` in the city). A wall that starts at 0 is drawn down into the ground by the kit (plinth colour `sokkel`).
 - `E.sein(edge, y0, y1, layer, { col, bays, floors, off, from, to, v0, sokkel })`: `off` metres out from the wall, `from`/`to` metres along the edge for a part of it. `E.seinad(b, y0, y1, layer, o)`: o may be a function edge => options, or null to skip that edge; shared walls are done plain, or not at all when the neighbour is higher (`paljas`: their colour).
 - `E.nelik`: uv is kept exactly as given, one unit is one window cell. Without uv it is laid out in metres. `E.katus` uses the `h`, `pts` and `obb` of the `b` it is given, so a copy with another h works; more options: `y` (height of the eaves), `gcol`, `r`, `pts`, `obb`. `E.kast(..., { all: 1 })` also has a bottom. `E.uks(door, { w, h, col, layer, raam, off, aste })` stands out at most 9 cm; a door the file forgets is drawn plain. `E.kork(x, z)`: ground there above the floor. `E.hulk(pts, metres)`: outline made wider.
+- While `maja()` runs `b.y` is 0 (and `e.shared.y` counts from this floor too), so it does not matter whether a file adds it. The height above the sea is `b.meri`. `nihe` in E.sein: where the pattern starts, in repeats; `off` is always metres.
+- From far away every wall is one panel, the biggest part of it stretched over the whole edge.
+- Check a facade without a browser: `node tools/l4/majad.js --stiil=puit`.
 - Night: a cell (whole number of uv) is lit when a hash of floor(uv) says so, about a third in the evening, where the mask `oo` is white. A layer with `tuled: 'mask'` (and all called uus_...) is lit exactly as its mask is.
 - Far away the same `maja()` runs with `E.kaugel` true: only sein, seinad, katus and big boxes and pipes are drawn then. Full houses stand within about 115 m (85 on a phone).
 - Back faces are never drawn.
@@ -205,6 +208,8 @@ What the core really does where the text above leaves room. Nothing above is tak
 ## G, more
 - `G.vali(title, [{ label, fn }])` a list to choose from. `G.inp = { x, y }`. `P.sc.vaade(cam, dt, t)` own camera. `P.sc.iste` a seat one can leave. `G.car.oma = true` the core leaves the Opel alone; `G.carAt()`, `G.ride(q, x, y, z, k, turn)`, `G.SEAT`. `G.kell` hour 0..24. `G.alasti(true)`. `G.varu.vait` stops the small talk. `G.viga(name, error)`.
 - `G.varu.kellSeis = true` stops the clock.
+
+- Wrap every file in `{ }`: names at the top level belong to everybody, two files with the same one kill each other. `nimekiri.js` tells.
 
 ## Testing, more
 - `game.hits(x, y, z, r, h)`, `game.support(x, z, y)` in city metres, in the room when in one; `game.sees` the live K of the room (`x0, x1, z1, h, n, nmax, b, tegud, istmed, uksed, trepid, raam`; `game.G.koht(K, x, z, a)` turns a place into the city) or null; `game.tiles`; `game.registrid`; `game.W`.
