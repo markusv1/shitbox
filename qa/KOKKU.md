@@ -4,8 +4,7 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 
 ## Checked, open (newest look: 8c822b9)
 
-- **Q1-4 BLOCKS: about 2300 houses can never be entered, no "Mine sisse" at the main door.** 6514239, level4.js line 179: collect() looks for doors only in the tile the player stands in, but a door belongs to the tile of its house. 2324 of 56618 main doors open onto another tile. Repeated: Argentiina Restoran 593110 and Pizza 313 7131241, 12 spots each, never; a neighbour house of each, 12 of 12. Still so on 8c822b9. b7b1988 should cure it and is in l4 since b1e2fa2: being tested on 24 other houses, the big ones and the walls.
-- Q1-5 hurts, a lot: after every door the player is invisible and a friend fills the screen. Repeated at Graniidi 21: camera distance 0.63 after 6 s inside, 0.64 after 5 s outside, Kerb's face over the whole picture. Still so on 8c822b9, although 4302f33 (friends stand elsewhere) is in it: camera 0.63 and 0.64 as before.
+- Q1-5 hurts, a lot: after every door the player is invisible and a friend fills the screen. Repeated at Graniidi 21: camera distance 0.63 after 6 s inside, 0.64 after 5 s outside, Kerb's face over the whole picture. Still so on 8c822b9, although 4302f33 (friends stand elsewhere) is in it: camera 0.63 and 0.64 as before. In pictures of 19 houses on b1e2fa2 one or two friends fill the view in most of them. After Q1-4 this is what a player on a phone notices most.
 - Q3-3 hurts: a door button in raekoda shows program code. Checked in the code: level4.js uses u.label as it is, three places give a function. Code unchanged on 8c822b9.
 - Q3-2 hurts: dance / wave / pose buttons break. Checked in the code: G.cheer is a pose (m, t), nine buttons call it with the player or with nothing. Code unchanged on 8c822b9.
 - Q4-5 small: no horn on a phone. Checked in the code: only key H calls it.
@@ -25,7 +24,7 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 
 ## Reported, not checked yet
 
-- Q6-5, Q8-3
+- Q4-11 (results board at Shitbox hard to read), Q4-12 (police lamps on long street names), Q6-5, Q8-3
 
 ## Already fixed on l4
 
@@ -36,3 +35,8 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 - Q6-3: kohad/margareeta.js and kolmode.js are in l4 since 86d4eaf. Picture on 8c822b9: round tower, seen from its door side.
 - Q6-1: black walls in Telliskivi. Not there on 8c822b9: loomehoov and fhoone looked at by day, walls are brick and dark grey. Which change cured it is not known; Q6 repeats it.
 - Q8-1 = Q6-4: street furniture stopped with an error. 599a27f, seen in the code only.
+- Q1-4 (was "blocks"): houses whose door stands outside their map tile could not be entered. b7b1988. Repeated on b1e2fa2 so far: 16 other houses, Depo, 593110 and 7131241: button, in, out, free space in front. Nobody gets stuck inside 30 such houses (kinni.js). Walls of Depo, Nautica and Balbiino: 109 of 567 spots could be walked through on 8c822b9, none on b1e2fa2. Eight more houses and the own doors of Linnahall, Ülemiste and T1 are still being run.
+
+## For the owner to decide
+
+- The naked player has the pixel mosaic only in front; from behind (long walks in the wood) nothing covers him. The model is the same as on main, line for line, so it is not new in level 4. AGENTS.md says "nothing modelled, pixel mosaic over it".
