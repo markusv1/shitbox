@@ -19,7 +19,7 @@
     B(-2.6, d + 3.4, 57, 10.6, d + 3.6, 86, VALGE); B(-2, d + 3.6, 58, 10, d + 6.2, 85, VALGE); B(-2.05, d + 4.5, 57.95, 10.05, d + 5.6, 85.05, TUME); B(-1, d + 6.2, 61, 9, d + 8.4, 70, VALGE); B(-1.05, d + 7, 60.95, 9.05, d + 8, 70.05, TUME);
     for (const x of [.3, 6.5]) { B(x, d + 6.2, 77, x + 1.2, d + 9.6, 80, KOLL); B(x - .05, d + 8.9, 76.95, x + 1.25, d + 9.4, 80.05, 0x1b1c1e); }
     for (const [a, o] of [[-H2, -2.53], [H2, 10.53]]) silt('TUULE LIINID', 14, 1.5, o, d + 2.2, 72, a, { bg: '#eef0f2', fg: '#c23a30' }).userData.kaugelt = 1;
-    silt('HIIU HÜLJES', 6, .8, 4, d + 5.9, 57.9, PI, { bg: '#1f3f7a' });
+    silt('VARULAEV', 6, .8, 4, d + 5.9, 57.9, PI, { bg: '#1f3f7a' });
     if (kauge) return;
     for (let z = 53; z < 92; z += 3) for (const x of [-2.53, 10.5]) B(x, d + 1.1, z, x + .03, d + 2, z + 1.6, z % 2 ? TUME : TUME);
     for (let z = 47; z < 98; z += 2) for (const x of [-2.55, 10.47]) if (z < 51 || z > 93) B(x, d + 1.1, z, x + .08, d + 2, z + .08, VALGE);
@@ -49,7 +49,7 @@
     // the sausage kiosk, east of the road
     { const x = -9, z = 8, y = maa(x, z); B(x - 1.3, y - .5, z - 1.5, x + 1.3, y + 2.6, z + 1.5, PUNANE); B(x - 1.55, y + 2.6, z - 1.75, x + 1.55, y + 2.8, z + 1.75, VALGE); B(x + 1.3, y + 1.1, z - .9, x + 1.34, y + 2.1, z + .9, TUME); B(x + 1.3, y + 1, z - 1.05, x + 1.7, y + 1.1, z + 1.05, 0x9a6a3a); silt('VORST', 2.6, .8, x + 1.36, y + 3.2, z, H2, { bg: '#d9a62c', fg: '#7a1a14' }); silt('VORST 3 €\nSINEP TASUTA', 1.3, .9, x, y + 1.5, z - 1.52, PI, { bg: '#eef0f2', fg: '#c23a30' });
       for (let i = 0; i < 4; i++) { const m = toru(x + 1.52, y + 1.1, z - .7 + i * .22, .05, .05, .3, 0xa8482c, 6); m.rotation.z = H2; m.position.y = y + 1.16; } toru(x + 1.5, y + 1.1, z + .6, .07, .06, .2, KOLL); K.takista(x - 1.3, y - 1, z - 1.5, x + 1.7, y + 2.6, z + 1.5);
-      const vm = K.inimene({ x: x + .9, z: z + 2.3, y: maa(x + .9, z + 2.3), a: H2, nimi: 'vorstimüüja Maie', jutt: ['sinep on tasuta, salvrätt ka', 'vorst on mandrilt, mina siit', 'praam tuleb. see seal ongi praam', 'kes enne praami sööb, see merel kahetseb'], look: { top: 0xeef0f2, woman: true, hair: 0x8a5a30, age: 52 } });
+      const vm = K.inimene({ x: x + .9, z: z + 2.3, y: maa(x + .9, z + 2.3), a: H2, nimi: 'vorstimüüja Maie', jutt: ['sinep on tasuta, salvrätt ka', 'vorst on mandrilt, mina siit', 'see on varupraam. päris on ida pool', 'kes enne praami sööb, see merel kahetseb'], look: { top: 0xeef0f2, woman: true, hair: 0x8a5a30, age: 52 } });
       tegu('vorst', x + 2.4, z, 'Osta vorst, 3 €', () => { if (!G().maksa(3)) return G().say(vm, 'raha pole, nuusuta', 2.4); G().fx('gulp'); const n = ytle('vorst', ['krõbe ja rasvane', 'sinep läks ninna', 'kolmas vorst, praami ikka pole']); korra('vorst', 25, 'sõid sadamavorsti'); if (n == 3) G().hiljem(2.6, () => G().say(vm, 'sul on kojusõit pikk', 2.4)); });
       tegu('limps', x + 2.4, z + 1.3, 'Osta kali, 2 €', () => { if (!G().maksa(2)) return G().say(vm, 'vesi on meres', 2.4); G().fx('gulp'); ytle('kali', ['hapu ja külm', 'krooks', 'peaaegu õlu, ainult peaaegu']); }); }
     { for (const x of [-1.6, 9.4]) { const y = maa(x, 34); B(x - .1, y - .5, 33.9, x + .1, y + 4.6, 34.1, HALL); K.takista(x - .12, y - 1, 33.88, x + .12, y + 4.6, 34.12); } const y = maa(4, 34); B(-1.6, y + 4.5, 33.95, 9.4, y + 5.5, 34.05, SININE); silt('HELTERMAA SADAM', 9, .85, 3.9, y + 5, 33.9, PI, { bg: '#1f3f7a' }); silt('MANDRILE\nJÄRJEKORD SIIA', 3, 1.1, -6, maa(-6, -6) + 2, -6, PI, { bg: '#eef0f2', fg: '#1f3f7a' }); B(-6.06, maa(-6, -6) - .3, -5.98, -5.94, maa(-6, -6) + 1.5, -5.86, HALL); }
@@ -58,7 +58,7 @@
     K.inimene({ x: -6.2, z: 19, y: maa(-6.2, 19), a: H2, pose: 'joob', nimi: 'ootaja Vello', jutt: ['ootan teisipäevast', 'hiidlane ei kiirusta, praam ka mitte', 'mandrile v. ainult apteeki', 'auto aku sai tühjaks, mina veel mitte'], look: { top: 0x3f5a46, hat: 1, beard: 1, age: 64 } });
     tegu('aken', -1.3, 5.4, 'Koputa autoaknale', () => { G().fx('clank'); ytle('aken', ['mees magab, müts silmil', 'naine lahendab ristsõna: hüljes, kuus tähte', 'koer haugub tagaistmel', '"kas praam juba läks?"']); }, { r: 2 });
     tegu('loe', -1, -4, 'Loe järjekord üle', () => { ytle('loe', ['viis autot ja üks kajakas', 'meie opelit pole, meie oleme siin', 'kõik ees, keegi ei liigu']); korra('loe', 20, 'lugesid järjekorra üle'); }, { r: 2 });
-    tegu('praam', -1.6, 37, 'Küsi, millal praam läheb', () => ytle('millal', ['siis, kui täis saab', 'kapten sööb suppi', 'kell üksteist. mis päeval, ei öelnud'], tiit), { r: 2.2 });
+    tegu('praam', -1.6, 37, 'Küsi, millal praam läheb', () => ytle('millal', ['see siin on varus. päris sõidab ida poolt', 'kapten sööb suppi', 'kell üksteist. mis päeval, ei öelnud'], tiit), { r: 2.2 });
     K.tegu({ id: 'tuut', x: 4, z: 52, y: d, r: 2.4, label: 'Hüüa AHOI', fn: () => { G().fx('horn'); ytle('ahoi', ['AHOI', 'praam tuututas vastu', 'kajakas vastas ebaviisakalt']); korra('ahoi', 40, 'astusid praamile'); } });
     K.tegu({ id: 'vesi', x: 1, z: 96.5, y: d, r: 1.6, label: 'Vaata merd', fn: () => ytle('meri', ['mandrit paistab, kahjuks', 'hüljes vaatas vastu', 'külm, märg, sinine']) });
     B(-.1, d, 62.4, -.04, d + 2.3, 63.8, TUME); silt('SALONG', 1.4, .4, .03, d + 2.6, 63.1, H2, { bg: '#1f3f7a' }); K.uks(.06, 63.1, H2, { to: 'salong', label: 'Mine salongi', y: d, w: 1.3 });

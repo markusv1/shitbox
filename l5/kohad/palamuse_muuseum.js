@@ -41,7 +41,7 @@
           for (const z of [-2.5, 2.5]) K.valgus(9, 2.9, z, 0xfff0d0, 8, 13);
           for (const x of [3.5, 6, 8.5, 11, 13.5]) for (const [z, s] of [[6.27, 1], [-5.97, -1]]) if (Math.abs(x - 9.4) > 1.2 || s < 0) { B(x - .6, .9, z - .05, x + .6, 2.9, z, VALGE); B(x - .52, 1, z - .07 * s - .01, x + .52, 2.8, z - .07 * s + .01, 0xa8c8d8); }
           K.asi('tahvel', 15.45, -.6, -H2, { w: 3.6, vana: 1 });
-          for (const x of [6, 8.2, 10.4]) for (const z of [-3.6, -1.6, 1.6]) K.asi('koolipink', x, z, H2, { vana: 1 });
+          for (const x of [6, 8.2, 10.4]) for (const z of [-3.6, -1.6, 1.6]) K.asi('koolipink', x, z, H2, { vana: 1 }); for (const q of K.raam.asjad) if (q.n == 'koolipink' || q.n == 'kirjutuslaud') q.h = 1.3;
           B(13, 0, -2, 13.8, .8, .4, 0x6a4426, true); B(12.95, .8, -2.05, 13.85, .86, .45, 0x7a5432); B(13.3, .86, -1.6, 13.5, .98, -1.4, 0x141416); B(13.2, .86, -.5, 13.7, .9, .1, 0xe8e0cc);
           B(14.3, .42, -1.1, 14.8, .5, -.5, 0x5a3a20); B(14.76, .5, -1.1, 14.82, 1.3, -.5, 0x5a3a20); B(14.35, 0, -1.05, 14.45, .42, -.95, 0x5a3a20); B(14.35, 0, -.65, 14.45, .42, -.55, 0x5a3a20);
           const opet = K.inimene({ x: 13.9, z: 1.6, a: -2.2, pose: 'seisab', nimi: 'õpetaja Laur', look: { age: 46, hair: 0x3a2a1c, beard: true, top: 0x24262c, skin: 0xe4b08c }, jutt: ['istuge. ka teie seal taga', 'kes toolile nõela paneb, peseb tahvlit', 'kevad on, aga teie olete ikka sama klass', 'vaikus on kuldne, teil on vaske'] });

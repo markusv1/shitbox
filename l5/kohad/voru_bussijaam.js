@@ -41,7 +41,7 @@
     sees: {
       ootesaal: { h: 3.4, valgus: { taevas: 0xf4f4ff, maa: 0x80786a }, tee(K) {
         const G = () => K.G, o = K.o, { M, kast, pane, silt } = abi(K), tegu = (id, x, z, label, fn, r = 1.2) => K.tegu({ id, x, z, r, label, fn }), SE = 0xe2ddcc;
-        K.pind(-9, -7.2, 9, -.1, 0); for (let i = 0; i < 18; i++) for (let j = 0; j < 7; j++) kast((i + j) % 2 ? 0xa8a296 : 0x8e887e, -8.5 + i, -.1, -6.7 + j, 1, .1, 1);
+        K.pind(-9, -7.3, 9, -.1, 0); kast(0x8e887e, 0, -.14, -3.7, 18.1, .12, 7.3); for (let i = 0; i < 18; i++) for (let j = 0; j < 7; j++) kast((i + j) % 2 ? 0xa8a296 : 0x8e887e, -8.5 + i, -.1, -6.7 + j, 1, .1, 1);
         K.box(-9.15, 0, -7.45, 9.15, 3.4, -7.3, M(SE)); K.box(-9.15, 0, -.1, 9.15, 3.4, .05, M(SE)); K.box(-9.15, 0, -7.3, -9, 3.4, -.1, M(SE)); K.box(9, 0, -7.3, 9.15, 3.4, -.1, M(SE)); kast(0xd0ccc0, 0, 3.4, -3.65, 18.3, .1, 7.8);
         for (const x of [-6.6, -3.6, 3.6]) { kast(VA, x, .95, -.14, 2.4, 2.05, .04); kast(0xa8c8d8, x, 1.05, -.17, 2.2, 1.85, .03); }
         kast(TUME, 0, 0, -.13, 1.6, 2.4, .06); K.uks(0, -.12, PI, { to: null }); kast(TUME, 6, 0, -7.27, 1.4, 2.3, .06); K.uks(6, -7.28, 0, { to: null, label: 'Mine perroonile' });

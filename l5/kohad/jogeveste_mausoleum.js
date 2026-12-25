@@ -2,6 +2,7 @@
 {
   const T = THREE, PI = Math.PI, H2 = PI / 2, SEIN = 0xd8c288, VALGE = 0xefeadc, KIVI = 0x8f8a80, KATUS = 0x5a5f62, TUME = 0x2a2622, PRONKS = 0x5a5236;
   const tyk = list => { const p = []; for (const q of list) for (const k of q.length == 3 ? [0, 1, 2] : [0, 1, 2, 0, 2, 3]) p.push(...q[k]); const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.computeVertexNormals(); return g; };
+  const puhas = K => K.tick(() => { const k = K.G.varu.kraam; if (k) k.asjad.length = 0; });
   const vaikselt = (K, id, x, z, label, utle, o2 = {}) => K.tegu({ id, x, z, r: 1.3, label, ...o2, fn: () => { const g = K.G, n = K.o[id] = (K.o[id] || 0) + 1; g.say(g.P, utle[(n - 1) % utle.length], 2.8); if (n == 1 && o2.p) g.add(o2.p, o2.tegi); } });
   const kyynal = (K, x, y, z) => { K.mesh(new T.CylinderGeometry(.04, .04, .25, 6), K.mat(VALGE), x, y + .12, z); K.mesh(K.sph(.04, 6, 5), K.mat(0xffd080, { emissive: 0xffa030 }), x, y + .3, z); };
   Koht({
@@ -34,6 +35,7 @@
       kabel: {
         h: 5.4, tee(K) {
           const c = K.mat, X = (x0, y0, z0, x1, y1, z1, col, s = false) => K.box(x0, y0, z0, x1, y1, z1, c(col), s), H = 5.4;
+          puhas(K);
           K.pind(-3.7, -4.9, 3.7, 5, 0); for (let i = 0; i < 8; i++) for (let j = 0; j < 10; j++) X(-3.7 + i * .925, -.2, -4.9 + j * .99, -2.775 + i * .925, 0, -3.91 + j * .99, (i + j) % 2 ? 0x6a6660 : 0xb8b2a4);
           X(-3.9, 0, -5.1, -3.7, H, 5, 0xc9c2b0, true); X(3.7, 0, -5.1, 3.9, H, 5, 0xc9c2b0, true); X(-3.7, 0, -5.1, 3.7, H, -4.9, 0xc9c2b0, true); X(-3.7, 0, 5, 3.7, H, 5.2, 0xc9c2b0, true); X(-3.7, H, -4.9, 3.7, H + .15, 5, VALGE);
           for (const x of [-3.6, 3.6]) for (const z of [-4.3, -1.4, 1.5]) K.mesh(new T.CylinderGeometry(.16, .18, H - .5, 10), c(VALGE), x * .97, (H - .5) / 2, z);
@@ -54,6 +56,7 @@
       volv: {
         h: 2.7, tee(K) {
           const c = K.mat, X = (x0, y0, z0, x1, y1, z1, col, s = false) => K.box(x0, y0, z0, x1, y1, z1, c(col), s);
+          puhas(K);
           K.pind(-3.4, -4.4, 3.4, 4.2, 0); X(-3.4, -.2, -4.4, 3.4, 0, 4.2, 0x5a5650); X(-3.6, 0, -4.6, -3.4, 2.7, 4.4, 0x8a8278, true); X(3.4, 0, -4.6, 3.6, 2.7, 4.4, 0x8a8278, true); X(-3.4, 0, -4.6, 3.4, 2.7, -4.4, 0x8a8278, true); X(-3.4, 0, 4.2, 3.4, 2.7, 4.4, 0x8a8278, true); X(-3.4, 2.7, -4.4, 3.4, 2.85, 4.2, 0x78726a);
           for (const z of [-2.6, 0, 2.6]) for (const s of [-1, 1]) { const m = K.mesh(new T.BoxGeometry(1.5, .18, .3), c(0x9a9288), s * 2.85, 2.25, z); m.rotation.z = -s * .6; }
           for (const x of [-1.3, 1.3]) { X(x - .65, 0, -3.3, x + .65, .3, -.7, KIVI, true); X(x - .5, .3, -3.15, x + .5, .9, -.85, 0x2e2a28, true); X(x - .56, .9, -3.2, x + .56, 1.02, -.8, 0x3c3834); X(x - .04, 1.02, -2.7, x + .04, 1.04, -1.6, 0xb8963a); X(x - .25, 1.02, -2.4, x + .25, 1.04, -2.32, 0xb8963a); for (const z of [-2.8, -2, -1.2]) for (const s of [-1, 1]) X(x + s * .5 - .03, .55, z - .12, x + s * .5 + .03, .65, z + .12, 0xb8963a); }

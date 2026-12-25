@@ -63,6 +63,7 @@
       K.takista(-3.75, -2, -6.8, 3.75, 20, 0); K.takista(-9.2, -2, -30.3, 9.3, 10, -6.8); K.takista(-5.3, -2, -41.2, 5.3, 8, -30.3); K.takista(-10.9, -2, -41, -5.3, 4, -30.2);
       K.pind(-2, -.1, 2, 1, .04);
       K.uks(0, .4, 0, { to: 'kirik', label: 'Astu kirikusse', w: 2.4 });
+      K.uks(9.55, -18.4, H2, { to: 'kirik', label: 'Astu kõrvaluksest', w: 1.6, y: maa(9.8, -18.4) });
       const h = maa(3.6, 5), mees = K.inimene({ x: 3.6, z: 5, y: h, a: -.4, nimi: 'koorijuht Taavi', pose: 'seisab', jutt: ['siin linnas laulab isegi postkast', 'tornist näeb järve ja naabri sauna', 'roosaken on ümmargune, nagu minu kõht', 'kui sa viisi ei pea, hoia vähemalt rütmi', 'punane tipp. nii leiad kodutee'], look: { top: 0x2c3a52, hair: 0x8a7a6a, age: 57, glasses: 1 } });
       K.tegu({ id: 'torn', x: -2.6, z: 7, r: 1.8, label: 'Vaata tornitippu', fn: () => { const g = G(), k = o.torn = (o.torn || 0) + 1; g.say(g.P, ['kael jäi kangeks', 'kikas vaatab vastu', 'päris kõrge latv'][(k - 1) % 3], 2.2); if (k == 1) g.add(30, 'vaatasid kikkale silma'); } });
       K.tegu({ id: 'viis', x: 3, z: 8, r: 1.8, label: 'Ümise viisi', fn: () => { const g = G(); heli(K, 'orel'); g.say(g.P, K.pick(['mm-mm MMM', 'tii-ri-ri', 'see oli vist õllereklaam']), 2.2); g.hiljem?.(2.3, () => g.say(mees, K.pick(['pool tooni mööda', 'heliloojad nutavad mullas', 'bravo, ainult vaiksemalt']), 2.4)); if (!o.viis) { o.viis = 1; g.add(60, 'ümisesid heliloojate linnas'); } } });

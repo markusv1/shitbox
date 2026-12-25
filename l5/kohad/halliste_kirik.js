@@ -74,6 +74,7 @@
       K.takista(-4.2, -2, -8, 4.2, 23, 0); K.takista(-8.2, -2, -27.5, 8.2, 9, -8); K.takista(-12.2, -2, -51, 12.2, 9, -27.5); K.takista(-5.6, -2, -59, 5.6, 7.6, -51); K.takista(-3.5, -2, -62.5, 3.5, 5, -59); for (const s of [-1, 1]) for (const z of [-15, -21]) K.takista(s * 8.2 - .5, -2, z - .5, s * 8.2 + .5, 7, z + .5);
       K.pind(-2, -.1, 2, 1.2, .04);
       K.uks(0, .45, 0, { to: 'kirik', label: 'Astu kirikusse', w: 2.2 });
+      K.uks(12.45, -33.8, H2, { to: 'kirik', label: 'Astu kõrvaluksest', w: 1.6, y: maa(12.7, -33.8) });
       const h = maa(3.6, 5), mees = K.inimene({ x: 3.6, z: 5, y: h, a: -.4, nimi: 'kirikuvanem Arvo', pose: 'seisab', jutt: ['kirik oli ahervare. nüüd vaata', 'torn paistab üle terve Mulgimaa. peaaegu', 'punane telliskaar, hall maakivi', 'külarahvas tassis ise kive tagasi', 'mütsi võta uksel maha'], look: { top: 0x1c1c24, hair: 0xb0aca0, age: 66, glasses: 1 } });
       K.tegu({ id: 'torn', x: -3, z: 9.5, y: maa(-3, 9), r: 1.8, label: 'Vaata tornitippu', fn: () => { const g = G(), n = o.torn = (o.torn || 0) + 1; g.say(g.P, ['nii kõrge', 'kael teeb krõks', 'rist läigib'][(n - 1) % 3], 2.2); if (n == 1) g.add(30, 'vaatasid Halliste torni'); } });
     },

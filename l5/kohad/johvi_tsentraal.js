@@ -21,6 +21,7 @@
         for (const e of [-1.5, 0, 1.5]) { K.mesh(K.cyl(.14, .24, .8, 8), K.mat(e ? col : KOLLANE), x + e, y + 1.25, .3); K.mesh(new T.SphereGeometry(.14, 8, 6), K.mat(0xe4b08c), x + e, y + 1.85, .3); B(x + e - .03, y + .25, .27, x + e + .03, y + .85, .33, TUME); }
         silt(K, x < 0 ? 'ALLAHINDLUS -70%' : 'UUS HOOAEG', 3.6, .45, x, y + 2.4, .35, 0, '#c4202c'); }
       K.uks(0, .3, 0, { to: 'pood', label: 'Mine Tsentraaži', y, w: 2.6 });
+      { const x = 6.6, z = 13.2, h = maa(x, z); for (const e of [-1.5, 1.5]) B(x + e - .08, h - .3, z - .08, x + e + .08, h + 3.2, z + .08, HALL, true); B(x - 1.9, h + 2, z - .1, x + 1.9, h + 3.2, z + .1, PUNANE); silt(K, 'TSENTRAAŽ', 3.6, .9, x, h + 2.6, z + .11, 0, '#c4202c'); silt(K, 'TSENTRAAŽ', 3.6, .9, x, h + 2.6, z - .11, PI, '#c4202c'); }
       for (let i = 0; i < 4; i++) K.asi('kary', 6.8, 1.2 + i * .34, H2, { y: maa(6.8, 1.5) });
       for (const x of [-4.2, 4.2]) { const h = maa(x, 3.2); B(x - .6, h - .2, 2.9, x + .6, h + .55, 3.5, TUME, true); for (let i = 0; i < 5; i++) K.mesh(new T.SphereGeometry(.2, 6, 5), K.mat(i % 2 ? ROH : 0x2f6a30), x - .4 + i * .2, h + .66, 3.2); }
       const lill = K.inimene({ x: -7.6, z: 3, y: maa(-7.6, 3), a: .2, pose: 'seisab', nimi: 'lillemüüja Tamara', look: { age: 62, woman: true, hair: 0x8a4a2a, top: ROH }, jutt: ['tulbid, värsked', 'naisele või endale', 'kolm õit, mitte kaks', 'tsentraal on linna süda'] });
