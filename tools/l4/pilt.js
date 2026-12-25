@@ -50,6 +50,8 @@ const PROOV = `Maailm({ id: 'a3_proov', maa: () => 0, tee(K) { if (window.PROOVK
 
 // what all tools need in the page: into a house wherever it stands, outside a handmade place, a spot in the metres of a room
 const ABI = () => {
+  // a shader that does not compile draws nothing and says so only to the console: into the list of faults, with the key of its material
+  const R = game.R; if (R && !R.debug.onShaderError) R.debug.onShaderError = (gl, p, v, f) => { const q = R.info.programs.find(q => q.program === p), s = [v, f].map(s => (gl.getShaderInfoLog(s) || '').trim()).filter(Boolean).join(' ') || gl.getProgramInfoLog(p), t = `shader ${q ? `${q.name || q.type || ''} "${String(q.cacheKey).slice(-40)}"` : ''} does not compile: ${String(s).replace(/\s+/g, ' ').slice(0, 300)}`; if (!game.vead.includes(t)) game.vead.push(t); };
   const W = World, P = game.P, A3 = window.A3 = {}; A3.vaata = v => { if (v.pitch !== undefined) game.cv.pitch = v.pitch; if (v.dist !== undefined) game.cv.dist = game.cv.cur = v.dist; if (v.kell !== undefined) { game.S.kell = v.kell; W.paev(v.kell); } };
   A3.sisse = async (id, x, z, uks = 0, n = 0) => { let b = W.leiaMaja(id); if (!b) { await game.mine(x, z, 0, { near: true }); b = W.leiaMaja(id); } if (!b) throw Error('the house is not in its tile'); if (b.koht?.sees) { const e = Error('this house is the handmade place ' + b.koht.id); e.koht = b.koht.id; throw e; } await game.sisse(id, { uks, n }); };
   A3.paika = (x, z, a) => { const f = P.f; if (!f) return; const [X, Z] = W.linna(f, x, z); P.p.set(X, W.support(X, Z, P.p.y + .5, f), Z); P.v.set(0, 0, 0); P.face = game.cv.yaw = f.a + a; };
@@ -91,8 +93,8 @@ const TEE = async ({ s, o }) => {
   if (s.t == 'sees') { await A3.sisse(s.id, s.mx, s.mz, s.uks, s.n); if (v.x !== undefined) A3.paika(v.x, v.z ?? 0, v.a ?? 0); }
   A3.vaata(S); for (const g of game.crew) g.peidus = !o.poisid; game.step(.1); A3.vaata(S); game.step(.034);
   for (const id of o.op) { game.opts(); game.op(id); game.step(.3); } if (o.step) game.step(o.step); const ms = performance.now() - t0; let f, up;
-  if (o.ise) { const c = game.cam, sc = game.W.scene; f = sc.fog; sc.fog = null; up = [c.up.clone(), c.far, c.position.clone(), c.quaternion.clone()]; c.up.set(0, 0, -1); c.position.set(game.P.p.x, game.P.p.y + o.ise, game.P.p.z); c.lookAt(game.P.p.x, game.P.p.y, game.P.p.z); c.far = o.ise + 400; c.updateProjectionMatrix(); c.updateMatrixWorld(); }
-  if (o.tyhi) game.ALL[game.who].m.g.visible = false; game.render(); const url = o.ekraan ? '' : game.R.domElement.toDataURL('image/png'), m = game.mootmed(); if (o.ise) { const c = game.cam; game.W.scene.fog = f; c.up.copy(up[0]); c.far = up[1]; c.position.copy(up[2]); c.quaternion.copy(up[3]); c.updateProjectionMatrix(); }
+  if (o.ise) { const c = game.cam, N = game.W.NAGU; f = [N.lahi, N.kaugus]; N.lahi = 1e5; N.kaugus = 2e5; up = [c.up.clone(), c.far, c.position.clone(), c.quaternion.clone()]; c.up.set(0, 0, -1); c.position.set(game.P.p.x, game.P.p.y + o.ise, game.P.p.z); c.lookAt(game.P.p.x, game.P.p.y, game.P.p.z); c.far = o.ise + 400; c.updateProjectionMatrix(); c.updateMatrixWorld(); }
+  if (o.tyhi) game.ALL[game.who].m.g.visible = false; game.render(); const url = o.ekraan ? '' : game.R.domElement.toDataURL('image/png'), m = game.mootmed(); if (o.ise) { const c = game.cam; [game.W.NAGU.lahi, game.W.NAGU.kaugus] = f; c.up.copy(up[0]); c.far = up[1]; c.position.copy(up[2]); c.quaternion.copy(up[3]); c.updateProjectionMatrix(); }
   return { url, m, ms, p: [game.P.p.x, game.P.p.y, game.P.p.z, game.P.face] };
 };
 const lahti = (q, K) => { const l = q.split(':'), v = s => arvud(s || ''); switch (l[0]) {
