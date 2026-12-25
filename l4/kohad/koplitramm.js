@@ -64,7 +64,7 @@
   const palju = (K, k, n) => { const c = K.o['n_' + k] = (K.o['n_' + k] || 0) + 1; return c > 3 ? 1 : n; }, lisa = (K, k, n, t) => K.G.add(palju(K, k, n), t); // the same trick pays only three times
   const heli = (K, n, v) => K.G.varu?.helid?.mangi?.(n, null, null, v), fx = (K, n) => K.G.fx?.(n);
   const isik = (K, o) => { const p = K.inimene(o); return p?.p ? p : suu(K, o.x, o.y || 0, o.z); };
-  const joo = (K, n, p, txt) => { const S = K.G.S; if (S) S.drunk = clamp((S.drunk || 0) + n, 0, 70); fx(K, 'gulp'); K.G.add(p, txt); };
+  const joo = (K, n, p, txt) => { const S = K.G.S; if (S) S.drunk = clamp((S.drunk || 0) + n, 0, 100); fx(K, 'gulp'); K.G.add(p, txt); };
   const osta = (K, e, kes, fn) => { if (!K.G.maksa(e)) return utle(K, kes, pick(VAENE)); fx(K, 'pick'); fn(); };
   // holds the player for some seconds; tee(s, k) may move him: s the scene, k 0..1
   const hoia = (K, x, y, z, a, sek, o = {}) => { const g = K.G; if (g.P.sc) return null; const w = K.g.localToWorld(V3(x, y, z)), f = a + KO.a, s = { x: w.x, y: w.y, z: w.z, face: f, pose: o.pose, cam: o.cam || [f, .2, 4], out: null }; const u = o.out ? K.g.localToWorld(V3(...o.out)) : w; s.out = [u.x, u.y, u.z, f]; g.P.sc = s; KINNI = { s, t: 0, sek, tee: o.tee, K }; g.hiljem(sek, () => { if (g.P.sc == s) { g.P.sc = null; if (g.P.p?.set) g.P.p.set(...s.out.slice(0, 3)); } if (KINNI?.s == s) KINNI = null; o.parast?.(); }); return s; };

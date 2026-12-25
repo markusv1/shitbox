@@ -57,7 +57,7 @@
   const utle = (K, o, t, s = 2.8) => K.G.say(o, t, s), mina = (K, t, s = 2.8) => K.G.say(K.G.P, t, s), suu = (K, base, x, y, z) => ({ p: K.g.localToWorld(V3(x, y - base, z)) });
   const kord = (K, k, l) => { const o = K.o, i = o[k] = ((o[k] ?? -1) + 1) % l.length; return l[i]; }; // in turn, none twice in a row
   const osta = (K, e, kes, fn) => { if (!K.G.maksa(e)) return utle(K, kes, pick(['kultuur maksab, sina ei maksa', 'rahata saab ainult aknast vaadata', 'su rahakott on minimalism']), 2.6); K.G.fx?.('cash'); fn(); };
-  const joo = (K, n) => { const S = K.G.S; if (S) S.drunk = clamp((S.drunk || 0) + n, 0, 70); K.G.fx?.('gulp'); };
+  const joo = (K, n) => { const S = K.G.S; if (S) S.drunk = clamp((S.drunk || 0) + n, 0, 100); K.G.fx?.('gulp'); };
   const hoia = (K, base, x, y, z, a, sek, pose, cam, parast, tik) => { const g = K.G, q = g.koht(K, x, z, a), W3 = (x, y, z) => K.g.localToWorld(V3(x, y - base, z)), p = W3(x, y, z), face = q?.face ?? q?.a ?? a + KO.a; if (g.P.sc) return; const sc = g.P.sc = { x: p.x, y: p.y, z: p.z, face, pose, cam: [face + cam[0], cam[1], cam[2]], out: [p.x, p.y, p.z, face] }; if (tik) sc.tik = t => { const [X, Y, Z] = tik(t), v = W3(X, Y, Z); sc.x = v.x; sc.y = v.y; sc.z = v.z; sc.out = [v.x, v.y, v.z, face]; }; g.hiljem(sek, () => { if (g.P.sc === sc) g.P.sc = null; parast?.(); }); };
   const oo = K => K.G?.W?.U?.uOo?.value ?? 0;
 
