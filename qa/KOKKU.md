@@ -73,3 +73,7 @@ Measured at 54 spots within 50 m, 8 directions, both phone sizes, 864 views, at 
 - From the stop there is a way on foot to every door, found by search and walked with the game's own move(): stairwell 40 m, main door 261 m, café 287 m, lower stairwell door 304 m. Down the stairwell and over the yard to the main door 90 m.
 - Always on the yard floor at 26.6 m, never on the lowered ground (22.9 to 24.1 m) under it. All four doors: in and out, good.
 - Saving in the yard and going on: under the floor, see K-1.
+
+## Solid spots on the driving lanes (a lead of Q8), on 74e12c4
+
+125 km of routes in six areas, no moving cars counted. 820,-900 (with the clean part of Pronksi) and Mustamäe: none. Kesklinn 1240,-520: one. By Sikupilli 18: the ramp wall and the pillars of Prisma's entrance roof, where the script measured at street level under a ramp; looked at in pictures, no fault. By Ülemiste 29: 20 the same ramp, the rest at the building site of Ülemiste jaam and one house, not looked into. Old Town 123: nearly all walls and corners of houses within 0.6 m of the lane in narrow streets, among them 9 spots at house 7745313 (225 to 276, -1350 to -1403) and 6 at 576880 (368 to 388, -1337 to -1349). Whether the Opel gets stuck there is not tried. The trees of Q8-4 do not lie on the routes that were drawn.
