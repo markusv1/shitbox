@@ -69,7 +69,7 @@ globalThis.TLK ??= (() => {
   };
   // ---------- small help for the jokes: points only the first time, paying, eating
   const abi = K => { const G = K.G, S1 = typeof Sound != 'undefined' ? Sound : null, P = () => G.P, A = { G, say: (t, s = 2.4, o) => G.say?.(o || P(), t, s), toast: (t, c) => G.toast?.(t, c), pick: l => l[Math.random() * l.length | 0], yks(id, n, t) { const o = K.o; if (o[id]) return false; o[id] = 1; G.add?.(n, t); return true; }, hiljem: (s, f) => G.hiljem ? G.hiljem(s, f) : f(), fx: n => S1?.fx?.(n), puff: (x, y, z, n, c, o) => { if (G.puff && G.V && K.linna) { const [X, Z] = K.linna(x, z); G.puff(G.V(X, (K.raam?.y || 0) + y, Z), n, c, o); } },
-      osta(hind, f, t) { if (G.maksa && !G.maksa(hind)) { A.say(A.pick(t || ['mu rahakott on minimalist', `${hind} eurot, ma ei osta seda maja`, 'ma maksan positiivse suhtumisega', 'ma tahtsin tegelikult ainult vetsu'])); return false; } A.fx('cash'); f?.(); return true; },
+      osta(hind, f, t) { if (G.maksa && !G.maksa(hind)) { A.say(A.pick(t || ['rahakott on dieedil', `${hind} eurot, ma ei osta seda maja`, 'mul on ainult pesumasina žetoon', 'kas korduvkasutusega ka saab'])); return false; } A.fx('cash'); f?.(); return true; },
       klaas(id, n, joob, c, vaht = 0xf6efdc) { if (!G.item) return; G.item[id] ||= { n, joob, make() { const g = new T.Group(), m = new T.Mesh(new T.CylinderGeometry(.045, .035, .15, 8), K.mat(c)), q = new T.Mesh(new T.CylinderGeometry(.046, .046, .025, 8), K.mat(vaht)); m.position.y = .075; q.position.y = .16; g.add(m, q); return g; } }; G.setHand?.(id); }, jutud(l) { let i = -1; return () => l[i = (i + 1) % l.length]; } }; return A; };
   return { kogu, uus, abi, F, fit, r, KA, raam, klaasi, mats, seeme: n => s0 = n };
 })();
