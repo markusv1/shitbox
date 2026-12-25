@@ -51,7 +51,7 @@
     pesu: ['trumlis käib sokk, juba aastaid', 'pesid jope ära, seljas', 'masin läks ukse poole', 'pesupulber, mitte tuhksuhkur'],
     saal: ['laulsid mutionut, mutt lahkus', 'tantsisid kaera-jaani, Jaan ei tulnud', 'kummardasid ja jäidki, sind viidi välja', 'põdral maja metsa sees, põder kolis ära'],
     joon: ['minu isa ja tema sõber Laudur', 'see on ema, või hobune', 'maja põleb, kõik naeratavad', 'päikesel on hambad', 'koer sõidab opeliga', 'isa magab vannis', 'perepilt, vanaisa on nurgas, üksi', 'isa on laua all, värvid on õiged'],
-    karikas: ['kolmas koht kabes, osalejaid kolm', 'karikas on täis, mitte teed', 'parim sööja 1988', 'suusatamine, eelviimane, lund polnud', 'jõid karikast, tolm on kuiv', 'karikas kõliseb, sees on 1987. aasta purjus treener'],
+    karikas: ['kolmas koht kabes, osalejaid kolm', 'karikas on täis, mitte teed', 'parim sööja 1988', 'suusatamine, eelviimane, lund polnud', 'jõid karikast, tolm on kuiv', 'karikas kõliseb, keegi sülitas siia hamba'],
     ping: ['pall läks lõhki, püksid ka', 'mängisid seinaga, sein võitis', 'reket oli taldrik', '11:0, vastast polnud, napp', 'pall on supis, supp on järgmisel lapsel'],
     kell: ['kell helises, keegi ei tulnud', 'TUND ALGAB, ÕLU ALLA', 'vahetund, kõik on 30 aastat vanemad', 'kell kadus ära, müra jäi']
   };
