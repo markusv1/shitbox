@@ -1,0 +1,1 @@
+Ules({ id: 'juurutus', nimi: 'Reedene juurutus', koht: [789.4, 0, -1065], toas: 'torjakontor:kontor', nupp: 'Alusta reedest juurutust', todo: 'Onnofi kontoris: uus kood üles, reedel, pärast pitse', tasu: 300 });
