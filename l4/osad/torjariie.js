@@ -1,0 +1,11 @@
+// Clothes from the wardrobe of Torja in Koidu 62. G.varu.riided: { list: [[id, name, what he says]], pane(id), id }. Kept in S.torjariie.
+Osa(G => {
+  const T = THREE, OMA = { muscle: true, longBeard: true, hair: 0xe8c55a, hairStyle: 'short', belly: -.6, height: 1.12, stache: true }, L = {
+    tava: ['Roheline pluus', 'vana sõber, auk kaenla all', m => { G.top(m, 0x3f6b46, { big: 1, long: 1 }); G.pants(m, 0x4a4238, 1); }], kont: ['Tööpusa', 'insener. klaviatuur nutab juba', m => { G.top(m, 0x2a4f8a, { big: 1, long: 1 }); G.pants(m, 0x26282f, 1); G.mesh(new T.BoxGeometry(.09, .12, .012), G.mat(0xffffff), .02, .26, .285, m.torso); G.mesh(new T.BoxGeometry(.012, .26, .01), G.mat(0xe8743a), .02, .44, .262, m.torso).rotation.x = -.12; }],
+    peig: ['Peigmehe ülikond', 'mahun. kui ei hinga', m => { G.top(m, 0x17181c, { big: 1, long: 1 }); G.pants(m, 0x17181c, 1); G.mesh(new T.BoxGeometry(.13, .34, .02), G.mat(0xf6f4ee), 0, .4, .247, m.torso).rotation.x = -.1; for (const s of [-1, 1]) G.mesh(new T.ConeGeometry(.034, .07, 4), G.mat(0xb3201c), s * .036, .565, .245, m.torso).rotation.z = s * Math.PI / 2; }],
+    tren: ['Trennisärk', 'KÄED VÄLJAS, linn hoia alt', m => { G.top(m, 0xb3201c, { big: 1 }); G.pants(m, 0x1c1c20, 1); }], roosa: ['Roosa hommikumantel', 'see on LÕHE. mitte roosa', m => { G.top(m, 0xe89ab0, { big: 1, long: 1 }); G.pants(m, 0xe89ab0, 1); G.mesh(new T.CylinderGeometry(.29, .33, .42, 12, 1, true), G.mat(0xe08aa4), 0, -.18, 0, m.torso); G.mesh(new T.CylinderGeometry(.275, .275, .06, 12), G.mat(0xf6f0ea), 0, .04, 0, m.torso); }]
+  }, h = G.ALL.habe, algne = h.d, tehtud = { tava: algne }, me = () => G.S.torjariie ||= {};
+  function selga(id) { if (!L[id]) id = 'tava'; const d = tehtud[id] ||= G.build(OMA, L[id][2]); if (h.d === d) return; const vana = h.d, seljas = h.m === vana; h.d = d; if (!seljas) return; if (G.who == 'habe') { if (!G.S.alasti) { G.alasti(true); G.alasti(false); } } else { vana.g.visible = false; h.m = d; } }
+  G.varu.riided = { list: Object.entries(L).map(([id, [n]]) => [id, n, L[id][1]]), pane(id) { me().id = id; selga(id); }, get id() { return me().id || 'tava'; } };
+  const algus = () => selga(me().id || 'tava'); return { id: 'torjariie', fresh: () => ({}), start: algus, cont: algus };
+});
