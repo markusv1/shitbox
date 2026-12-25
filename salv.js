@@ -36,4 +36,4 @@ const Ekraan = {
 };
 Ekraan.alga();
 // the version the players see in the menu and on pause: raise it by one with every change to the game
-const VERSIOON = 15; for (const e of document.querySelectorAll('.ver')) e.textContent = VERSIOON;
+const VERSIOON = 18; for (const e of document.querySelectorAll('.ver')) e.textContent = VERSIOON;
