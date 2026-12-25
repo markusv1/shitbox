@@ -53,7 +53,9 @@ Not covered: pictures of how the change looks, a phone that loads slowly, textur
 
 ## Big places that load late (running session, 19d50df8, without a browser)
 
-The surroundings stand, the place is taken away, he is put inside its outline and the place is built around him. KUMU, T1, Linnahall: 73 tries, 54 in the Opel and 19 on foot, nobody shut in. All 113 places with a radius from 60 m: running.
+The surroundings stand, the place is taken away, he is put inside its outline and the place is built around him. All 113 places with a radius from 60 m, 842 tries that really began inside an outline (26 places had none): on foot nobody was ever shut in. The Opel was at 9 places (kadriorg 5 of 8, muurivahe 3 of 4, jaamaturg 3, ylemiste 2, arsenal, estonia, mektory, toompea, nommeturg 1 each). Repeated with a minute of driving at eight spots at f5e25f1f: at six it gets no further than 5 to 8 m, at toompea and nommeturg it gets out. The player can get out of the car and walk away; the Opel is still there after going 700 m away and back.
+
+**Hurts, rare**: on a phone with a very slow net the file of a place can come when the Opel already stands where the building belongs; the car is then lost inside. Cure to try: when a place has been built and the Opel is inside its outline (`W.koheSees`), put it on the nearest road (`G.teeAar`).
 
 ## Balti jaam (baltijaam, perroonid, jaamaturg), done by the running session at 7a60c60
 
