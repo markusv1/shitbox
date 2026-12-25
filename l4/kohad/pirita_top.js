@@ -180,7 +180,7 @@
     K.tegu({ id: 'viin', x: 24.8, z: 5.2, y, r: 1.4, label: 'Võta kohvitass viina, 3 €', fn: () => osta(K, 3, linda, () => { joo(K, 11, kord(K, 'vk', ['tassi peal oli Kremli pilt, all põhi', 'kohv maitses nagu regatt', 'jõid ja nägid purje, seda ei olnud']), 45); G.hiljem(1.5, () => utle(K, linda, pick(['suhkrut ka v', 'tass tuleb tagasi tuua, muuseum küsib']))); }) });
     K.tegu({ id: 'kringel', x: 22, z: 5.2, y, r: 1.2, label: 'Hammusta kringlit', fn: () => { G.fx?.('ow'); G.add(20, kord(K, 'kr', ['kringel võitis, hammas kaotas', 'kringel on nüüd relv', 'maitses nagu hotelli tulevik'])); G.hiljem(1.2, () => utle(K, linda, pick(['leota õlles', 'sellega lõin eelmise vargauurija maha']))); } });
   }
-  Koht({ id: 'pirita_top', nimi: 'Pirita TOP', ...KO, r: 135, kaugus: 700, etak: [593430], jata: false, takso: [4767, -4284, 4.03], tapp: [], valis,
+  Koht({ id: 'pirita_top', nimi: 'Pirita TOP', ...KO, r: 135, kaugus: 700, etak: [593430], jata: false, takso: [4762.1, -4277.9, -2.25], tapp: [], valis,
     kauge(K) { ootaMaa(K); const Q = Pliiats(K); for (const s of [1, -1]) { Q.kast(-7, -2, s > 0 ? 30 : -37, 224, 7.8, 9, 0, BET); Q.kast(-7, -2, s > 0 ? 19.4 : -26.4, 224, 13.9, 12, 0, BET); } Q.kast(-10, -2, -3.4, 216, 7, 36, 0, BET2); Q.kast(-67, 5, -.4, 82, 8.6, 24, 0, BET); Q.kast(-65, 13.6, 0, 69, 3.8, 18, 0, 0x2a3338); Q.kast(-68, 17.4, 0, 52, 7.6, 11, 0, ROHE); telk(Q, 9, 38, -14, 9.4, 5, 9.4, 15.6, 4.6, ROHE2); telk(Q, 51, 90, -14.4, 9.6, 5, 11.4, 19.6, 5.4, ROHE); Q.valmis(); },
     sees: { fuajee: { h: 7, tee: fuajee }, koridor: { tee: koridor }, bassein: { h: 14, tee: bassein }, kuulisaal: { tee: kuulisaal } } });
 })();

@@ -63,8 +63,8 @@
   // a thing that moves: its own small mesh
   const asi = (K, fn, x = 0, y = 0, z = 0) => { const t = tykk(), q = Pliiats(K), g = new T.Group(); q.valmis = null; fn(q); if (q.A.n) g.add(q.A.valmis(MV)); if (q.P.n) g.add(q.P.valmis(MT)); if (q.L.n) g.add(q.L.valmis(ML)); g.position.set(x, y, z); K.g.add(g); return K.lahti ? K.lahti(g) || g : g; };
   // ground of the place in metres above its middle: the core's own when it lends one, otherwise the grid from the map
-  let kyla = null; const ootaMaa = K => { const W = K.G?.W, h = W?.ground?.(KO.x, KO.z), c = Math.cos(KO.a), s = Math.sin(KO.a); kyla = typeof h == 'number' && isFinite(h) && W.tile?.(KO.x, KO.z) ? (x, z) => W.ground(KO.x + x * c + z * s, KO.z - x * s + z * c) - h : null; };
-  const maa = (x, z) => { if (kyla) return kyla(x, z); const [r, st, m] = MAA, n = m.length - 1, u = clamp((x + r) / st, 0, n - .001), v = clamp((z + r) / st, 0, n - .001), i = u | 0, j = v | 0, a = u - i, b = v - j; return ((m[j][i] * (1 - a) + m[j][i + 1] * a) * (1 - b) + (m[j + 1][i] * (1 - a) + m[j + 1][i + 1] * a) * b) / 10; };
+  let kyla = null; const ootaMaa = K => { const W = K.G?.W, c = Math.cos(KO.a), s = Math.sin(KO.a), h = W?.ground && W.tile?.(KO.x, KO.z)?.h ? W.ground(KO.x, KO.z) : null; kyla = h == null ? null : (x, z) => { const X = KO.x + x * c + z * s, Z = KO.z - x * s + z * c; return W.tile(X, Z)?.h ? W.ground(X, Z) - h : null; }; };
+  const maa = (x, z) => { const o = kyla?.(x, z); if (o != null) return o; const [r, st, m] = MAA, n = m.length - 1, u = clamp((x + r) / st, 0, n - .001), v = clamp((z + r) / st, 0, n - .001), i = u | 0, j = v | 0, a = u - i, b = v - j; return ((m[j][i] * (1 - a) + m[j][i + 1] * a) * (1 - b) + (m[j + 1][i] * (1 - a) + m[j + 1][i + 1] * a) * b) / 10; };
   // ---------- people, talk, small deeds
   const V3 = (x, y, z) => new T.Vector3(x, y, z), pick = l => l[Math.random() * l.length | 0], suu = (K, x, y, z) => ({ p: K.g.localToWorld(V3(x, y, z)) }), utle = (K, o, t, s = 2.6) => K.G.say(o, t, s), mina = (K, t, s = 2.4) => K.G.say(K.G.P, t, s);
   const kord = (K, k, l) => l[K.o[k] = ((K.o[k] ?? -1) + 1) % l.length]; // jokes in turn, none twice in a row
