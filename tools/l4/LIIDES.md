@@ -306,3 +306,10 @@ Names stay as above: `maa` (not ground), `piir: { x0, z0, x1, z1 }`, `udu: [colo
 - `G.varu.politsei.teade('vargus', x, z, true)`: only if they see it. `.helista(kind, seconds)`: somebody phones.
 - Top speeds: `car.kiirus` * 1.16 m/s, pull `car.kiirendus` * 1.4 (Opel 31 and 8.5).
 - Ules, for the arrow inside: `ruumis: [x, z, y]` and `trepp: [foot x, z, top x, z]` when the room has two floors. The arrow stays until the start button is offered; indoors it points to the door, lift or stairs that lead there (`G.varu.juht.toas`). A step's `mark()` always wins over the place chosen on the map. When a step belongs in another room of the same house, `mark()` gives the outer door of that house, as before.
+
+## Climbing and standing on things (C3, l4/osad/ronimine.js)
+- The core asks `W.roni` (support, seinast, hits, move in linn.js; outOf, the friends' trail and the list of buttons in level4.js). It sleeps while the player is on the ground. `W.majaPind(b)` gives the triangles of a house; places keep theirs in `f.pinnad` (made before the first drawing, meshes forget them).
+- `S.tipud`: ids of the tops reached, twenty in all (`TIPUD` in the file). `S.ronimine.tipp`: he sits on a point, restored after continuing. `P.sc.roni`: he climbs, slides, crouches or lies.
+- `W.roni.korgel()`: on a roof or on the way there. `G.varu.roni.alusta()` / `.alla()` by code.
+- No climbing at memorials and graves: the list `EI_SIIA` in the file and wherever `G.varu.seltskond.vaikne` holds.
+- Check without a browser: `node tools/l4/ronimine.js --n=200`, `--tipud`, `--koht=id,id`.
