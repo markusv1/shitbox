@@ -1,0 +1,1 @@
+const { ava } = require('./lib.js'), U = require('./lugu.js'); (async () => { const M = await ava({ log: 'soit' }); M.pildiloks = 1; try { await M.alusta(process.argv[2] || 'boge'); console.log(await U.algus(M, { kuula: false })); console.log(await M.seis()); await M.pilt('soit-kohal'); } catch (e) { console.log(e); } console.log(M.vead); await M.kinni(); })();
