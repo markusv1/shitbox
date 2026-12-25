@@ -1,4 +1,5 @@
 // Flats of the old houses: puit, tallinnamaja, vanalinn, juugend, funk, stalin. Everything comes from the id of the house: the plan first (hall, flats, rooms, doors), then walls, then who lives there.
+{
 (() => {
 const T = THREE, PI = Math.PI, rng = s => { s = (Math.imul(s ^ 0x5bd1e995, 48271) >>> 0) % 2147483647 || 1; for (let i = 0; i < 3; i++) s = s * 16807 % 2147483647; return () => (s = s * 16807 % 2147483647) / 2147483647; };
 const cl = (v, a, b) => Math.max(a, Math.min(b, v)), pk = (r, l) => l[r() * l.length | 0], sega = (r, l) => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [l[i], l[j]] = [l[j], l[i]]; } return l; };
@@ -291,3 +292,4 @@ function korrus(b, n, K) {
 Sisu({ k: ['korter'], s: ['puit', 'tallinnamaja', 'vanalinn', 'juugend', 'funk', 'stalin'], korrus(b, n, K) { korrus(b, n, K); } });
 if (typeof module != 'undefined') module.exports = { plaan, korrus, JUTT, KODU };
 })();
+}
