@@ -55,8 +55,9 @@
       const [tx, tz, ta = 0] = q.takso || [q.x, q.z, q.a]; if (q.laad == 'katus') return katusele(q.x, q.z) || (q.laad = '', tavaline(q)); if (q.laad == 'kaev') return ring(q.x, q.z, 0, 16); if (q.laad == 'kallas') { const vesi = (x, z) => [0, 1, 2, 3, 4, 5, 6, 7].some(i => W.vesi(x + sin(i * .785) * 2.6, z + cos(i * .785) * 2.6) !== null); return ring(q.x, q.z, 0, 70, 0, vesi) || pind(K().maandu(tx, tz, ta)); } return tavaline(q);
       function tavaline() { if (q.id == 'lugu') return ring(q.x, q.z, 1.2, 6) || uks(q.x, q.z) || ring(q.x, q.z, 6, 40) || pind(K().maandu(q.x, q.z, 0)); if (/^(vaba|iga|peatus:)/.test(q.id || 'vaba')) return ring(q.x, q.z, 0, 14) || pind(K().maandu(q.x, q.z, 0)) || ring(q.x, q.z, 14, 90); return pind(K().juurde(q.id, [tx, tz])) || ring(tx, tz, 0, 12, ta) || pind(K().maandu(tx, tz, ta)); }
     }
-    // missed by a bit: some 15 to 30 m off, still on open ground
-    function mooda(q) { for (let i = 0; i < 40; i++) { const a = rnd(0, 6.283), r = rnd(12, 30), x = q[0] + sin(a) * r, z = q[1] + cos(a) * r, y = ok(x, z); if (y !== null && abs(y - q[3]) < 4) return [x, z, a + PI, y]; } return q; }
+    // missed by a bit: some 12 to 30 m off, on open ground and with a free way straight to the right place, so he never wakes in a walled yard
+    function sirge(q, x, z) { const l = hyp(x - q[0], z - q[1]), n = Math.ceil(l / .35); let y = q[3]; for (let i = 1; i <= n; i++) { const X = q[0] + (x - q[0]) * i / n, Z = q[1] + (z - q[1]) * i / n, g = W.support(X, Z, y + .4); if (abs(g - y) > .42 || W.hits(X, g + .05, Z, .34, 1.6)) return false; y = g; } return true; }
+    function mooda(q) { for (let i = 0; i < 160; i++) { const a = rnd(0, 6.283), r = rnd(12, 30), x = q[0] + sin(a) * r, z = q[1] + cos(a) * r, y = ok(x, z); if (y !== null && abs(y - q[3]) < 4 && sirge(q, x, z)) return [x, z, a + PI, y]; } return q; }
     function istuta(x, y, z) { const g = new T.Group(), m = G.mat(0x4a6b38), n = G.mat(0x39572c); for (let i = 0; i < 11; i++) { const a = i * 2.4, r = i < 7 ? .72 : .4, o = new T.Mesh(new T.IcosahedronGeometry(rnd(.34, .5), 1), i % 3 ? m : n); o.position.set(sin(a) * r, i < 7 ? rnd(.2, .42) : .2, cos(a) * r); o.rotation.set(a, i, 0); g.add(o); } g.position.set(x, y, z); G.scene.add(g); poosas?.g.removeFromParent(); poosas = { g, t: 0 }; }
 
     // ---------- the way there
