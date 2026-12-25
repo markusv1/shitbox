@@ -24,8 +24,7 @@
   const B = (w, h, d) => new T.BoxGeometry(w, h, d), C = (a, b, h, n = 8) => new T.CylinderGeometry(a, b, h, n), Sf = (r, a = 8, b = 6) => new T.SphereGeometry(r, a, b);
   // r radius, h height, m weight, k how long it rolls, b bounce, lie: lies and rolls on its side, fix: stands where it is, hit: reach of a fixed thing
   const TYYP = {
-    purk: { r: .034, h: .12, m: .3, k: .9, b: .45, lie: 1, hääl: 'clank', g: () => [[C(.034, .034, .12), 0xc9ced1], [C(.035, .035, .07), 0xc8382c]] },
-    pudel: { r: .037, h: .27, m: .5, k: .8, b: .3, lie: 1, hääl: 'clank', g: () => [[C(.037, .037, .17), 0x3f7a35, 0, -.05], [C(.014, .03, .07), 0x3f7a35, 0, .07], [C(.017, .017, .02), 0xd8b040, 0, .122], [C(.0385, .0385, .06), 0xe8e2d0, 0, -.05]] },
+    ...Object.fromEntries([['laua', .036, .29, .6], ['beer', .033, .115, .3], ['longero', .033, .115, .3], ['monster', .033, .168, .35]].map(([k, r, h, m]) => [k, { jook: k, r: r * 1.3, h: h * 1.3, m, k: .88, b: k == 'laua' ? .3 : .45, lie: 1, hääl: 'clank' }])),
     kruus: { r: .05, h: .1, m: .4, k: .5, b: .1, katki: 1, hääl: 'clank', g: () => [[C(.048, .042, .1), 0xe8e4dc], [B(.02, .06, .014), 0xe8e4dc, .06], [C(.04, .04, .004), 0x6a4020, 0, .051]] },
     pall: { r: .13, h: .26, m: .5, k: .93, b: .72, ball: 1, hääl: 'boing', g: () => [[Sf(.13, 12, 9), 0xf2f0ea], [Sf(.045), 0x202024, 0, .1], [Sf(.045), 0x202024, .1, -.03, .05], [Sf(.045), 0x202024, -.08, -.04, .08], [Sf(.045), 0x202024, 0, -.03, -.11]] },
     kast: { r: .22, h: .34, m: 1, k: .45, b: .2, tumb: 1, hääl: 'hit', g: () => [[B(.42, .34, .36), 0xb08a58], [B(.43, .02, .09), 0x8a6a40, 0, .17]] },
@@ -67,9 +66,9 @@
     const fx = (n, gap = .12) => { if (n && !(heliT[n] > G.t)) { heliT[n] = G.t + gap; G.fx(n); } };
     let utlesT = 0; const yt = (kes, list, s = 2.4) => { if (utlesT > G.t || G.says.length > 1) return; utlesT = G.t + 2.2; G.say(kes, pick(list), s); };
     const linnas = (x, z, y) => G.support(x, z, y + .35, P.f);
-    function lisa(typ, x, y, z, o = {}) { const d = TYYP[typ]; if (!d.fix && l.reduce((n, a) => n + (a.d.fix ? 0 : 1), 0) >= MAHUB) return null; const a = { typ, d, p: new T.Vector3(x, y, z), v: new T.Vector3(), a: rnd(0, 2 * PI), roll: 0, tilt: 0, w: 0, ay: 0, magab: 1, kukk: 0, ...o }; a.kodu = a.p.clone(); l.push(a); return a; }
+    function lisa(typ, x, y, z, o = {}) { typ = typ == 'pudel' ? 'laua' : typ == 'purk' ? pick(['beer', 'longero', 'monster']) : typ; const d = TYYP[typ]; if (!d.fix && l.reduce((n, a) => n + (a.d.fix ? 0 : 1), 0) >= MAHUB) return null; const a = { typ, d, p: new T.Vector3(x, y, z), v: new T.Vector3(), a: rnd(0, 2 * PI), roll: 0, tilt: 0, w: 0, ay: 0, magab: 1, kukk: 0, ...o }; a.kodu = a.p.clone(); l.push(a); return a; }
     const ara = a => { const i = l.indexOf(a); if (i >= 0) l.splice(i, 1); };
-    function puhasta() { l.length = 0; lahtrid.clear(); loob = sihtA = null; for (const k in net) net[k].count = 0, net[k].visible = false; }
+    function puhasta() { l.length = 0; lahtrid.clear(); loob = sihtA = null; for (const k in net) for (const m of net[k]) m.count = 0, m.visible = false; }
     // ---- moving one
     function loo(a, dir, v, up = 0) { if (a.d.fix) return puutu(a, dir, v); a.magab = 0; a.toe = null; a.tild = 0; const m = max(.35, min(2, a.d.m)), s = v / (.55 + m * .45); a.v.set(sin(dir) * s, up / (.6 + m * .4), cos(dir) * s); a.a = dir; a.w = rnd(-8, 8); if (a.d.lie) a.tilt = PI / 2; if (a.d.lind) { a.v.y = rnd(3, 5); a.lendab = 1; yt(P, TUVI); } if (a.d.kerge) a.v.y = max(a.v.y, rnd(1, 2.5)); fx(a.d.hääl, .1); }
     function puru(a, c, n = 14) { G.puff(a.p, n, c, { sp: 2.4, up: 2.2, s: .045, life: .7 }); ara(a); }
@@ -185,22 +184,26 @@
     }
     // ---- drinking and the deposit
     function joo(a) {
-      const i = juh() * MAHT.length | 0, joob = LAHJA.includes(i) ? 0 : KANGE.includes(i) ? 20 : 8; G.item.kraam_lonks = { n: 'võõras pudel', joob, make: () => { const m = new T.Mesh(geo('pudel'), mat); return m; } };
-      a.tais = 0; const purk = a.typ; ara(a); G.drink('kraam_lonks', () => { G.say(P, MAHT[i], 3.2); st().joodud++; st().taara++; G.toast('tühi ' + (purk == 'purk' ? 'purk' : 'pudel') + ' kotti, taarat ' + st().taara); });
+      const kind = a.d.jook; if (kind == 'beer' && G.who == 'habe') return G.say(P, 'teeme parem shotte', 2.4);
+      const i = juh() * MAHT.length | 0, joob = LAHJA.includes(i) ? 0 : KANGE.includes(i) ? 20 : 8; G.item.kraam_lonks = { n: 'võõras pudel', joob, make: () => Drinks.make(kind, 1.5) };
+      a.tais = 0; const purk = kind != 'laua'; ara(a); G.drink('kraam_lonks', () => { G.say(P, MAHT[i], 3.2); st().joodud++; st().taara++; G.toast('tühi ' + (purk ? 'purk' : 'pudel') + ' kotti, taarat ' + st().taara); });
     }
     const votaTaara = a => { st().taara++; ara(a); fx('pick'); G.toast('taarakotis ' + st().taara); };
     function annaTaara(x, y, z) { const n = st().taara; if (!n) return; st().taara = 0; G.eur = G.S.eur + Math.round(n * 10) / 100; fx('cash'); fx('clank'); G.add(n * 3, `${n} tükki, ${(n / 10).toFixed(2)} €. rikas mees`); G.say(P, pick(R('automaat luristas rahuga | elu esimene aus palk | see on juba pool õlut | ta sõi mu pudeli ja ei tänanud')), 2.6); }
     const geod = {}, geo = t => geod[t] ||= kokku(TYYP[t].g());
+    // a drink is level 1's own model (drinks.js): its meshes put together by material, so a kind costs a few calls however many lie around
+    function osad(t) { const d = TYYP[t]; if (!d.jook) return [[geo(t), mat]]; const o = Drinks.make(d.jook, 1.3), by = new Map(); o.updateMatrixWorld(true); o.traverse(c => { if (c.isMesh) (by.get(c.material) || by.set(c.material, []).get(c.material)).push([c.geometry, c.matrixWorld, c.renderOrder]); });
+      return [...by].map(([m, list]) => { const a = { position: [], normal: [], uv: [] }; for (const [g0, mx] of list) { const q = (g0.index ? g0.toNonIndexed() : g0.clone()).applyMatrix4(mx); for (const k in a) { const v = q.attributes[k].array; for (let i = 0; i < v.length; i++) a[k].push(v[i]); } q.dispose(); } const G2 = new T.BufferGeometry(); for (const k in a) G2.setAttribute(k, new T.Float32BufferAttribute(a[k], k == 'uv' ? 2 : 3)); G2.translate(0, -d.h / 2, 0); return [G2, m, list[0][2]]; }); }
     function joonista() {
       mat ||= new T.MeshLambertMaterial({ vertexColors: true }); const n = {};
-      for (const a of l) { let m = net[a.typ]; if (!m) { m = net[a.typ] = new T.InstancedMesh(geo(a.typ), mat, a.d.fix ? 10 : MAHUB); m.frustumCulled = false; g.add(m); } const i = n[a.typ] || 0; if (i >= m.instanceMatrix.count) continue; n[a.typ] = i + 1; const d = a.d; P1.copy(a.p);
+      for (const a of l) { const m = net[a.typ] ||= osad(a.typ).map(([geom, mt, jrk = 0]) => { const k = new T.InstancedMesh(geom, mt, a.d.fix ? 10 : MAHUB); k.frustumCulled = false; k.renderOrder = jrk; g.add(k); return k; }); const i = n[a.typ] || 0; if (i >= m[0].instanceMatrix.count) continue; n[a.typ] = i + 1; const d = a.d; P1.copy(a.p);
         if (!d.fix) P1.y += a.tilt ? max(d.r, d.h / 2 * abs(cos(a.tilt))) : d.h / 2; if (d.lind && a.magab) P1.y += max(0, sin(G.t * 3 + a.a * 5)) * .02;
         Q.setFromAxisAngle(AY, a.a); if (a.kald) Q.multiply(Q2.setFromAxisAngle(AZ, a.kald));
         if (a.typ == 'prygi' && a.tilt) { Q.multiply(Q2.setFromAxisAngle(AX, a.tilt)); P1.y -= sin(a.tilt) * .18; P1.x += sin(a.a) * sin(a.tilt) * .4; P1.z += cos(a.a) * sin(a.tilt) * .4; }
         else if (d.ball || d.lie && a.tilt) { if (a.roll) Q.multiply(Q2.setFromAxisAngle(AX, a.roll)); if (d.lie) Q.multiply(Q2.setFromAxisAngle(AZ, a.tilt)); } else if (!d.fix && a.tilt) Q.multiply(Q2.setFromAxisAngle(AX, a.tilt));
         S1.setScalar(1); if (d.lind && a.lendab) S1.set(1 + abs(sin(G.t * 18 + a.a)) * 1.4, 1, 1);
-        m.setMatrixAt(i, M.compose(P1, Q, S1)); }
-      for (const k in net) { const m = net[k]; m.count = n[k] || 0; m.visible = m.count > 0; if (m.visible) m.instanceMatrix.needsUpdate = true; }
+        M.compose(P1, Q, S1); for (const k of m) k.setMatrixAt(i, M); }
+      for (const k in net) for (const m of net[k]) { m.count = n[k] || 0; m.visible = m.count > 0; if (m.visible) m.instanceMatrix.needsUpdate = true; }
     }
     function fixid(a, dt) {
       if (a.kukub) { a.tilt = min(PI / 2, a.tilt + (a.kukub += dt * 5) * dt * 3); if (a.tilt >= PI / 2) { a.kukub = 0; fx('hit'); } }
@@ -217,7 +220,7 @@
       if (W.ilm) return; if (P.sc) { const a = P.sc.kraam; if (a && a != 'loob') { if (a.typ == 'karussell') o.push(G.opS('kraam_hoog', 'Lükka hoogu', () => { a.w = min(6, a.w + 1.8); fx('swing'); })); o.push(G.opS('kraam_pysti', 'Tõuse püsti', () => { const out = P.sc.out; P.sc = null; P.p.set(out[0], out[1], out[2]); })); } return; }
       if (P.car || P.drink || vaikne()) return; let b = null, bd = 1.3, tk = null;
       for (const a of l) { const d = hyp(a.p.x - P.p.x, a.p.z - P.p.z); if (abs(a.p.y - P.p.y) > 2.2) continue;
-        if (a.typ == 'pudel' || a.typ == 'purk') { if (d < bd) { bd = d; b = a; } } else if (a.typ == 'taara' && d < 1.7 && st().taara) tk = ['kraam_taara', `Anna taara ära (${st().taara})`, () => annaTaara()]; else if ((a.typ == 'karussell' || a.typ == 'kiigelaud') && d < 2) tk = ['kraam_istu', a.typ == 'karussell' ? 'Istu karussellile' : 'Istu kiigelauale', () => istu(a)]; else if (a.typ == 'putka' && d < 1.5) tk = ['kraam_toru', 'Võta toru', () => { fx('ring', 1); a.kaasa.lahti = 4; G.say(P, 'hallo', 1.4); G.hiljem(1.6, () => G.say({ p: new T.Vector3(a.p.x, a.p.y + .4, a.p.z) }, pick(TORU), 3)); }]; }
+        if (a.d.jook) { if (d < bd) { bd = d; b = a; } } else if (a.typ == 'taara' && d < 1.7 && st().taara) tk = ['kraam_taara', `Anna taara ära (${st().taara})`, () => annaTaara()]; else if ((a.typ == 'karussell' || a.typ == 'kiigelaud') && d < 2) tk = ['kraam_istu', a.typ == 'karussell' ? 'Istu karussellile' : 'Istu kiigelauale', () => istu(a)]; else if (a.typ == 'putka' && d < 1.5) tk = ['kraam_toru', 'Võta toru', () => { fx('ring', 1); a.kaasa.lahti = 4; G.say(P, 'hallo', 1.4); G.hiljem(1.6, () => G.say({ p: new T.Vector3(a.p.x, a.p.y + .4, a.p.z) }, pick(TORU), 3)); }]; }
       if (!tk && P.f && st().taara) for (const q of P.f.asjad || []) if (q.n == 'taara') { const [X, Z] = W.linna(P.f, q.x, q.z); if (hyp(X - P.p.x, Z - P.p.z) < 1.6) tk = ['kraam_taara', `Anna taara ära (${st().taara})`, () => annaTaara()]; }
       if (b) o.push({ ...(b.tais ? G.op('kraam_joo', 'Joo lõpuni', () => joo(b)) : G.op('kraam_korja', 'Pane taarakotti', () => votaTaara(b))), taga: b.tais ? 1 : 2 });
       if (tk) o.push({ ...G.op(...tk), taga: 1 });
