@@ -218,7 +218,7 @@ What the core really does where the text above leaves room. Nothing above is tak
 - `K.trepp(x, z, a)`: x, z is the foot, the stairs rise towards a, 1.2 x 2.4 m; one stands before the foot. `K.lift(x, z, a)`: the doors look towards a.
 - `K.valis({ m, aken, porand, lagi, h, samm, aw, ay, ah })` draws walls, floor and ceiling; without a call the core does it plain.
 - Props: the core calls `teeb(o, A, opts)`, opts is what was given to K.asi / K.kobar, also in `A.o`; `A.w, A.d, A.h`. In the definition: `kova: false` no collision, `iste: [[x, z, a, h]]` places to sit. `w, d, h` in opts win over the declared size; `{ w, d, h, kastid: [[x0, z0, x1, z1, h]] }` returned by teeb wins over both.
-- Boxes up to 0.5 m high are stepped onto, higher ones block. `K.pind(...)` may give -1e9 for no floor here. `K.ring(x, z, r, y0, y1)`. `y` in tegu, uks, asi, inimene is height in the frame; reach needs it within 2 m.
+- Boxes up to 0.5 m high are stepped onto, higher ones block. `K.pind(...)` may give -1e9 for no floor here. `K.sild(x0, z0, x1, z1)`: a deck over water, the map's water does not count there. `K.ring(x, z, r, y0, y1)`. `y` in tegu, uks, asi, inimene is height in the frame; reach needs it within 2 m.
 - `K.tegu({ sc: 1 })`: offered only while the player is held by `P.sc`, wherever he is. If nothing is offered for 8 s a plain way out appears.
 - `K.iste(x, z, a, { h, y })`: `h` is the seat above its floor, `y` that floor in the frame. Older files give `h` with the floor in it and `y` too; the kit sees that.
 - `K.valgus(x, y, z, colour, power, range)`: power about 3 to 12. `K.kastR(x, z, a, half w, half d, y0, y1, material, solid)` a turned box. `K.sph`, `K.linna(x, z)`.
