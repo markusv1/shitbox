@@ -6,10 +6,10 @@
     id: 'viljandi_muuseum', nimi: 'Viljandi muuseum', x: 51626.1, z: 117705.9, a: -.341, r: 26, kaugus: 300, etak: [218881], jata: true, takso: [51628, 117712, 1.2],
     valis(K) {
       const V = Vil2(K), { B } = V;
-      V.silt('VILJANDI MUUSEUM', 4.8, .65, 0, 4.4, .25, 0, { bg: '#f6f2e6', fg: '#5a2a1c' });
-      for (const [x, col] of [[-3, 0x8a2a22], [3, 0x1d4a7a]]) { B(x - .45, 1.1, .08, x + .45, 3.4, .14, col); V.silt(x < 0 ? 'AJALUGU' : 'REHETARE', .85, .3, x, 2.9, .16, 0, { bg: '#f2eee0', fg: '#2a1c14' }); }
+      for (const [x, col] of [[-7, 0x8a2a22], [-2.6, 0x1d4a7a]]) { B(x - .45, 1.1, .08, x + .45, 3.4, .14, col); V.silt(x < -5 ? 'AJALUGU' : 'REHETARE', .85, .3, x, 2.9, .16, 0, { bg: '#f2eee0', fg: '#2a1c14' }); }
       K.mesh(new T.CylinderGeometry(.6, .6, .25, 14), V.c(KIVI), 5.2, .6, .5).rotation.x = H2; K.mesh(new T.CylinderGeometry(.12, .12, .28, 8), V.c(0x3a3630), 5.2, .6, .5).rotation.x = H2; K.takista(4.6, 0, .3, 5.8, 1.2, .7);
-      K.uks(0, .15, 0, { to: 'ajalugu', label: 'Mine muuseumi', w: 1.6 });
+      K.uks(-4.8, .15, 0, { to: 'ajalugu', label: 'Mine muuseumi', w: 1.6 });
+      for (const [i, x, z] of [[1, 8.6, -12], [2, 8.9, -33.8], [3, 10.9, -15.1]]) V.tegu('tagauks' + i, x, z, 'Koputa uksele', () => V.ytle(null, 'lukus. töötajatele', 'kop kop. vaikus', 'see pole muuseumi uks, see on tagauks'), { r: 1.1, y: V.maa(x, z) });
       V.tegu('kivi', 5.2, 1.5, 'Veereta veskikivi', () => V.ytle(null, 'ei liigu. see on muuseum', 'selg ütles ei', 'keegi on selle siia tassinud. mitte mina'));
     },
     sees: {
@@ -31,8 +31,8 @@
           B(3.6, 0, -2.4, 5.4, 1.05, -1.7, PUIT, true);
           const tadi = K.inimene({ x: 4.5, z: -2.9, a: 0, pose: 'tootab', nimi: 'piletitädi Virve', look: { age: 66, woman: true, hair: 0xc8c4c0, top: 0x5a3a5a, glasses: 1 }, jutt: ['pilet on ja näpud taskus', 'sussid jalga, põrand on vana', 'siin oli enne apteek. rohtu enam ei saa', 'maakonna lugu mahub kahte tuppa'] });
           V.tegu('pilet', 4.5, -.9, 'Osta pilet 4 €', () => { const g = G(); if (o.pilet) return g.say(tadi, 'sul juba on'); if (!g.maksa(4)) return g.say(tadi, 'sõbrahind on ka neli'); o.pilet = 1; g.add(60, 'ostsid muuseumipileti. ise'); g.say(tadi, 'kleeps rinda ja mine'); });
-          K.asi('pink', -4, -2, H2);
-          K.uks(0, -.08, PI, { to: null, label: 'Mine õue', w: 1.6 }); B(-.9, 0, -.04, .9, 2.5, 0, PUIT);
+          K.asi('pink', -2.4, -2, H2);
+          K.uks(-4.8, -.08, PI, { to: null, label: 'Mine õue', w: 1.6 }); B(-5.7, 0, -.04, -3.9, 2.5, 0, PUIT);
           K.uks(-5.92, -4.5, H2, { to: 'tare', label: 'Mine rehetuppa', w: 1.4 }); B(-6, 0, -5.3, -5.96, 2.5, -3.7, PUIT);
         }
       },
