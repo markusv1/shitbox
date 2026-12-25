@@ -85,7 +85,7 @@ geg: kapp: läksin peitu, mängisime neljakesi | see oli kolmandas klassis | tä
     // put somebody somewhere at once; mine: let him walk there
     function nayt(id, o) { if (id == G.who) return null; const g = G.ALL[id], r = roll[id] = { x: 0, z: 0, y: F1, a: 0, v: 1.7, tee: [], uus: 1, ...o }; g.job = null; g.st = ''; g.ootel = null; g.peidus = 0; g.own = own(id); return r; }
     function mine(id, siht, o = {}) { if (id == G.who || !f) { o.on?.(); return null; } let r = roll[id]; if (!r || !G.ALL[id].own) { const [x, z] = W.kohalik(f, G.ALL[id].p.x, G.ALL[id].p.z), y = G.ALL[id].f === f ? G.ALL[id].p.y - f.y : siin()[2]; r = nayt(id, G.ALL[id].f === f ? { x, z, y } : { x: siin()[0], z: siin()[1], y }); } r.jalgi = 0; r.istub = 0; r.poos = o.poosTeel || null; r.v = o.v || 1.7; r.lopp = o; r.tee = tee(r.x, r.z, r.y, siht); return r; }
-    const vabaks = id => { for (const k of id ? [id] : Object.keys(roll)) { const g = G.ALL[k]; delete roll[k]; if (!g || !g.own) continue; g.own = null; g.sy = 0; g.uus = 1; if (W.tuba !== f || !f) g.f = null; } }, istuma = ids => { for (const id of ids || Object.keys(KOHT)) { const [x, z, a, s] = KOHT[id]; if (!roll[id]) nayt(id, { x, z, a, istub: s, vaata: !s }); } };
+    const vabaks = id => { for (const k of id ? [id] : Object.keys(roll)) { const g = G.ALL[k]; delete roll[k]; if (!g || !g.own) continue; g.own = null; g.sy = 0; g.uus = 1; if (W.tuba !== f || !f) g.f = null; } }, istuma = ids => { for (const id of ids || Object.keys(KOHT)) { const [x, z, a, s] = KOHT[id]; if (id != G.who && (!roll[id] || !G.ALL[id].own)) nayt(id, { x, z, a, istub: s, vaata: !s }); } };
     const juua = (id, klaas) => { if (id == G.who) return; const o = roll[id]; if (!o) return; const k = klaas || pitsM(); keha(id).hand.add(k); k.position.set(0, -.1, .03); o.klaas = k; o.joob = 1.4; };
 
     // ---------- things
@@ -166,7 +166,7 @@ geg: kapp: läksin peitu, mängisime neljakesi | see oli kolmandas klassis | tä
       },
       opts(o) { if (mang) return mang.opts?.(o); if (!K || S().lugu || !kodus || jrk.length || P.sc) return; const r = roll.euro; if (r && ligi(r.x, r.z, r.y, 1.5)) o.push(G.op('kak', 'Räägi Kakiga', kakiga)); if (S().tehtud?.rapiir && ligi(-.1, -8.2, F1, .9)) o.push(G.op('konks', 'Vaata tühja konksu', () => G.say(P, uus('konks', R('siin rippus sõprus | silt ütleb: VÕTI ON MINU PÜKSTES. EI ÜTLE MILLISTES | rapiir on kapis, kapp on lukus, lukk on laenatud')), 2.8))); },
       // after the rapier evening: at the door of any house
-      sisse(k) { if (!S().tehtud?.rapiir || S().lugu || G.who == 'euro' || hirmT > 0 || k?.id == ID || Math.random() > .35) return; hirmT = 50; G.hiljem(2.4, () => { const g = G.ALL.euro; if (!P.f || g.own || g.job || g.f !== P.f) return; G.say(g, uus('hirm', HIRM), 2.8); G.go(g, g.p.x, g.p.z, { by: 'kakihirm', face: g.face, pose: kohkub }); G.hiljem(1.9, () => G.vaba(g, 'kakihirm')); }); },
+      sisse(k) { if (!S().tehtud?.rapiir || S().lugu || G.who == 'euro' || hirmT > 0 || k?.id == ID || Math.random() > .35) return; hirmT = 50; G.hiljem(2.4, () => { const g = G.ALL.euro; if (!P.f || g.own || g.job) return; if (g.f !== P.f) return void G.say(P, uus('oue', R('Kak jäi õue. ütles et siin on UKS | kus Kak on. ahah, ootab kuni keegi uksest eemale läheb | Kak tuleb järele, küljega')), 2.8); G.say(g, uus('hirm', HIRM), 2.8); G.go(g, g.p.x, g.p.z, { by: 'kakihirm', face: g.face, pose: kohkub }); G.hiljem(1.9, () => G.vaba(g, 'kakihirm')); }); },
       valja() { if (K) lahku(); }, quiet: () => !!mang || jrk.length > 0
     };
   });
