@@ -128,11 +128,13 @@ globalThis.Loomad ??= (() => {
   const ytle = (K, L, txt, sek = 2.6) => { const h = L.D ? L.D.jalg * L.s * 2.1 : 1.8, q = linna(K, L.x, L.z, 0, 0); const o = { id: 'loom', p: new T.Vector3(q.x, q.y + (L.yy ?? L.y ?? 0) + h - 1.6, q.z) }; K.G.say?.(o, txt, sek); };
   // the ground of the map under a place, in its own metres: T = [x0, z0, columns, 'decimetres every 16 m'], 0 at the middle of the place
   const maapind = (X, Z, A, [x0, z0, n, s]) => { const h = s.split(' ').map(Number), m = h.length / n, co = cos(A), si = sin(A), at = (wx, wz) => { const u = clamp((wx - x0) / 16, 0, n - 1.001), v = clamp((wz - z0) / 16, 0, m - 1.001), a = u | 0, b = v | 0, f = u - a, g = v - b, q = (i, j) => h[j * n + i] / 10, p = q(a + 1, b), r = q(a, b + 1), o = f + g < 1 ? q(a, b) : q(a + 1, b + 1); return f + g < 1 ? o + f * (p - o) + g * (r - o) : o + (1 - f) * (r - o) + (1 - g) * (p - o); }, h0 = at(X, Z); return (x, z) => at(X + x * co + z * si, Z - x * si + z * co) - h0; };
+  // the core offers an action only within 2 m of its height: give every action and seat the height of the ground under it, and let the wide ones (r over 10) follow the player
+  const maas = (K, f = () => 0) => { const tegu = K.tegu, iste = K.iste, wide = []; K.tegu = q => { const t = tegu({ ...q, y: q.y ?? f(q.x, q.z) }); if (t && q.r > 10 && !q.sc) wide.push(t); return t; }; K.iste = (x, z, a, q = {}) => iste(x, z, a, { ...q, h: (q.h ?? .45) + (q.y || 0) }); K.tick(() => { const P = K.G?.P; if (wide.length && P?.p) { const y = P.p.y - linna(K, 0, 0).y; for (const t of wide) t.y = y; } }); };
   const salv = K => new Proxy({}, { get: (_, k) => K.o[k], set: (_, k, v) => { K.o[k] = v; return true; } }); // the saved object, also after a save is loaded
   // the player held in a pose (on a back, in a hole) and let go again; out = [x, z, a, y]
   const hoia = (K, x, z, a, y, { istu = true, cam = [0, .2, 5], out = [x, z, a, y], eye } = {}) => { const G = K.G, q = linna(K, x, z, a, y), e = linna(K, out[0], out[1], out[2] ?? a, out[3] ?? 0); return G.P.sc = { ...q, ...(eye ? { eye } : {}), cam: [q.face + cam[0], cam[1], cam[2]], out: [e.x, e.y, e.z, e.face], pose: (m, t) => { if (istu) G.sit?.(m, t); } }; };
   const lase = K => { const P = K.G.P, s = P.sc; P.sc = null; if (s?.out && P.p?.set) { P.p.set(s.out[0], s.out[1] + .05, s.out[2]); P.v?.set?.(0, 0, 0); } };
-  return { T, PI, clamp, rng, wrap, mat, kogu, sildid, kari, linna, ytle, ohtu, maapind, sees, salv, hoia, lase, LO, AR };
+  return { T, PI, clamp, rng, wrap, mat, kogu, sildid, kari, linna, ytle, ohtu, maapind, sees, salv, maas, hoia, lase, LO, AR };
 })();
 
 (() => {
