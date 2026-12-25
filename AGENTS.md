@@ -18,3 +18,4 @@
 - The version number the players see is `VERSIOON` in `salv.js`. Raise it by one with every change to the game itself.
 - `node test/salvestus.js` closes the page at every step of the story and continues from the save (one part: `node test/salvestus.js "1 opel"`). Add new steps to `OSAD` there.
 - Run `node test/kontroll.js` before pushing. Extend it when a new level or main mission is added.
+- Vercel has a limit of deployments a day, so `vercel.json` lets it build only `main` and branches named `test-*` (those get a preview link). Work on any other branch, put several small changes into one pull request.
