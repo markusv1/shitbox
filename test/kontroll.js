@@ -116,6 +116,12 @@ const WHO = ['habe', 'kerb', 'euro', 'vargas', 'boge'], bad = [];
     P.p.set(13.3, -1.82, 7.4); P.v.set(0, 0, 0); f.pt = 'follow'; f.p.set(12.6, -1.82, 7.4); G.step(1);
     return P.p.y > 0 && f.p.y > 0 || `all: mina ${P.p.y.toFixed(2)}, sõber ${f.p.y.toFixed(2)}`;
   }); must(r === true, r); }, false);
+  // after a death by stress: two calm minutes, and doing nothing does not kill a second time
+  await run('level 1 pärast surma on rahu', '#test', async p => { var r = await p.evaluate(() => {
+    var G = game, P = G.P, sure = () => { G.S.mode = 'menu'; G.setWho('kerb'); G.start(true); G.step(.3); G.S.drunk = 0; G.S.stress = 99.9; G.step(.2); G.step(8); return G.S.mode == 'play' && G.S.stats.dead == 1; };
+    if (!sure()) return 'ei surnud ega ärganud'; G.step(400); if (G.S.stats.dead != 1) return 'saunas seistes suri uuesti';
+    if (!sure()) return 'ei surnud ega ärganud'; P.p.set(-1, .05, 13.5); P.v.set(0, 0, 0); G.step(120); return G.S.stats.dead == 1 || 'õues tuli surm enne kahte minutit';
+  }); must(r === true, r); }, false);
   // down the stairs in short steps: the floor beside the stair hole used to catch the head and hold him there
   await run('level 1 trepist alla lühikeste sammudega', '#test', async p => { var r = await p.evaluate(() => {
     var G = game, P = G.P, K = G.key; G.setWho('kerb'); G.start(true); G.step(.3);
