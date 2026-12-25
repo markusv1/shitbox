@@ -10,7 +10,6 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 - Q1-6 hurts: Torja drinks beer in about 20 places that pour it by their own button. On 5d2f6ec 19 of the 21 files looked at have no word about him. "Joo Antsu õlu ära" in Kolm Lõvi too (pressed as Torja: drunk +4.5).
 - Q6-2 hurts: new blocks of flats stand as one-storey sheds, 43 houses at least 2 floors too low, 15 with one floor. Repeated on 8c822b9: Tõnismägi 11a (7513958) has one floor, the map data gives 3 m for Jalami 1 and Tammsaare tee 92 too. The cause in teisenda.py is the tester's reading.
 - Q8-2 small: four houses hang above the ground, 1.3 m at most (Pärnu mnt 62/1). Repeated with tools/l4/ohus.js on b1e2fa2, not looked at in a picture.
-- K-1b small: a save made UNDER the KUMU yard before the repair is not lifted onto it. Repeated on 19d50df in the plain page and with #test, also after 45 s more. From the main door (24.05) and the lower stairwell door (22.9) no way out on foot, W.lossis() says null, so the net thinks he is free; the nearest door is over 4 m out of reach. From the middle he is put 11 m aside, still under it, but there is a way into the open to the east (3287, -997). A taxi got him out before the repair. Only saves from before f8ab186 can be like that.
 - Q8-7 hurts: two houses beside Oleviste, Suurtüki 4c/1 and 4c/2 (563789, 7031476), are 23 and 22 m high with 7 floors, one a bright blue wall by the road. Checked in the map data; that they have about 2 storeys in reality is the tester's reading of aerial photos.
 - Q6-6 hurts, high up in the list because it is Raekoja plats: a big house by Saiakang has a bare wall towards the square, no windows, no door, a gap under the roof. l4/kohad/raekoja.js. Repeated on 3c13b1d, and there are two such walls: the cream one from (300, -1112) looking east and a pink one from (340.7, -1088.7) looking north.
 - Q6-3 hurts: the Estonia ferry memorial (Katkenud liin, 600, -1638) is an ordinary bronze man on a pedestal. Checked in the code: osad/tanav.js line 159 gives every statue it does not know one of three figures. The friends are already quiet there (seltskond.js). Paks Margareeta and Kolm Õde are right.
@@ -82,3 +81,14 @@ Measured at 54 spots within 50 m, 8 directions, both phone sizes, 864 views, at 
 ## T1, floors, on 9d3ed14
 
 kinni.js fills all of it now, "too big to fill" did not come: outside and the floors k1 to k4, 29 519 m2, all 108 actions, seats, stairs and doors can be reached and left. For holes a copy of the tool with 450 instead of 45 starting points a floor: 3 s of walking from each in 8 directions (14 400 walks) with the game's own move(), nobody falls or walks into nothing. The rides, the roof and saving are with Q11.
+
+## Being repaired (told by the coordinating session, 04:13)
+
+- l4-x4: Q6-6, Q1-8, Q6-3, Q1-6, Q8-3 and three wall / passage places
+- l4-t04: Q8-4
+- l4-a1: Q6-2, Q8-7
+- l4-x5: menus, notch (Q4-13), taxi search (Q3-8), handbrake (Q1-9)
+- l4-x6: gateways through houses (Q6-7)
+- Dropped: K-1b, old saves from under the KUMU yard. Level 4 was never public, nobody has one.
+
+To repeat when they are in l4.
