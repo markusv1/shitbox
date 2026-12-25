@@ -49,8 +49,8 @@
       kirik: { h: 12, valgus: { taevas: 0xfff8ea, maa: 0x8a7e68 }, tee(K) {
         const L = LAAS_K, S = LAAS_S, P = L.pliiats(K), o = K.o, G = () => K.G, say = (w, s = 2.6) => K.G.say(K.G.P, w, s);
         pildid(K); const SE = L.kivi(K, 1), tk = (x0, z0, x1, z1, y1 = 5) => K.takista(x0, -1, z0, x1, y1, z1);
-        K.pind(-19.2, -6.9, 9, 5.7, 0); K.pind(9, -5.4, 10, .2, 0); K.pind(10, -6.4, 16.8, 1.2, x => x > 14 ? .17 : 0); K.pind(16.8, -5.4, 20, .2, .17);
-        for (const [x0, x1, z0, z1, y] of [[-19.2, 9, -6.9, 5.7, 0], [9, 10, -5.4, .2, 0], [10, 14, -6.4, 1.2, 0], [14, 16.8, -6.4, 1.2, .17], [16.8, 20.8, -5.6, .4, .17]]) { const nx = Math.ceil((x1 - x0) / 1.7), nz = Math.ceil((z1 - z0) / 1.6); for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { const a = x0 + (x1 - x0) * i / nx, b = x0 + (x1 - x0) * (i + 1) / nx, c = z0 + (z1 - z0) * j / nz, d = z0 + (z1 - z0) * (j + 1) / nz; P.nel([0xb0a892, 0xbcb49e, 0xa49c86][(i + j * 2) % 3], [a, y, c], [b, y, c], [b, y, d], [a, y, d], [0, 1, 0]); } }
+        K.pind(-19.2, -6.9, 9, 5.7, 0); K.pind(9, -5.4, 10, .2, 0); K.pind(10, -6.4, 16.8, 1.2, x => x > 14 ? .17 : 0); K.pind(16.8, -6.4, 20.8, 1.2, .17);
+        for (const [x0, x1, z0, z1, y] of [[-19.2, 9, -6.9, 5.7, 0], [9, 10, -5.4, .2, 0], [10, 14, -6.4, 1.2, 0], [14, 16.8, -6.4, 1.2, .17], [16.8, 20.8, -6.4, 1.2, .17]]) { const nx = Math.ceil((x1 - x0) / 1.7), nz = Math.ceil((z1 - z0) / 1.6); for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { const a = x0 + (x1 - x0) * i / nx, b = x0 + (x1 - x0) * (i + 1) / nx, c = z0 + (z1 - z0) * j / nz, d = z0 + (z1 - z0) * (j + 1) / nz; P.nel([0xb0a892, 0xbcb49e, 0xa49c86][(i + j * 2) % 3], [a, y, c], [b, y, c], [b, y, d], [a, y, d], [0, 1, 0]); } }
         S.tahk(P, SE, -19.2, -6.9, 9, -6.9, 0, 10.8, [0, 0, 1]); S.tahk(P, SE, 9, 5.7, -19.2, 5.7, 0, 10.8, [0, 0, -1]); S.tahk(P, SE, -19.2, 5.7, -19.2, -6.9, 0, 10.8, [1, 0, 0]);
         tk(-19.8, -7.5, 9, -6.9); tk(-19.8, 5.7, 9, 6.3); tk(-19.8, -7.5, -19.2, 6.3);
         L.sein(K, P, 'z', 9.5, -6.9, 5.7, 10.8, { t: 1, m: SE, serv: RI, aken: [[-2.6, 5.6, 0, 3.6, 2.8]] });
@@ -58,7 +58,7 @@
         // the many-sided apse
         const A = [[16.8, -6.4], [19.6, -5.6], [20.8, -4], [20.8, -1.2], [19.6, .4], [16.8, 1.2]];
         for (let i = 0; i < 5; i++) { const [ax, az] = A[i], [bx, bz] = A[i + 1], mx = 17.5 - (ax + bx) / 2, mz = -2.6 - (az + bz) / 2, l = Math.hypot(mx, mz), n = [mx / l, 0, mz / l]; S.tahk(P, SE, ax, az, bx, bz, 0, 6.6, n); P.kolm(SE, [ax, 6.6, az], [bx, 6.6, bz], [16.8, 9.4, -2.6], [n[0], -1, n[2]]); P.nel(RI, [ax, 6.6, az], [ax + n[0] * .06, 6.62, az + n[2] * .06], [16.8, 9.36, -2.6], [16.8, 9.4, -2.6], [n[0], -1, n[2]]); if (i > 0 && i < 4) { const a = Math.atan2(bz - az, ax - bx) , d = Math.sin(a) * n[0] + Math.cos(a) * n[2] < 0 ? a + PI : a; L.aken(P, (ax + bx) / 2 + n[0] * .03, 2.2, (az + bz) / 2 + n[2] * .03, d, 1, 3.4, RI, K.mat(0x9ab8c8, { emissive: 0x546a78 })); } }
-        tk(19.6, -6.2, 20.6, -4.6); tk(20.8, -5, 21.4, 0); tk(19.6, -.6, 20.6, 1); tk(16.8, -6.8, 19.6, -5.9); tk(16.8, .7, 19.6, 1.6);
+        for (let i = 0; i < 5; i++) { const [ax, az] = A[i], [bx, bz] = A[i + 1], l = Math.hypot(bx - ax, bz - az), m = Math.ceil(l / .3); for (let j = 0; j <= m; j++) { const x = ax + (bx - ax) * j / m + (bz - az) / l * .35, z = az + (bz - az) * j / m - (bx - ax) / l * .35; tk(x - .35, z - .35, x + .35, z + .35); } }
         // three nave vaults and the eight-fold one of the choir
         for (const [x0, x1] of [[-19.2, -9.8], [-9.8, -.4], [-.4, 9]]) S.volv(P, SE, x0, -6.9, x1, 5.7, 4.2, 10.6, RI);
         S.volv(P, SE, 10, -6.4, 16.8, 1.2, 3.8, 9.4, RI);

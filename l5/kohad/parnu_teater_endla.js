@@ -80,7 +80,7 @@
       saal: { h: 9, valgus: { taevas: 0xfff0e0, maa: 0x8a7468 }, tee(K) {
         const G = () => K.G, o = K.o, ytle = (w, s) => G().say(w, s, 2.6), sein = K.mat(0x5a2c2c, { emissive: 0x140808 }), tk = (x0, z0, x1, z1, y0 = 0, y1 = 1) => K.takista(x0, y0, z0, x1, y1, z1), LY = 1;
         K.pind(-13.9, -28, 16, 3.8, 0); K.pind(-27.8, -28, -14, 3.8, LY);
-        for (const [z0, z1] of [[-27.9, -25.4], [1.2, 3.7]]) { K.pind(-14, z0, -11.6, z1, x => Math.max(0, Math.min(LY, (-11.6 - x) / 2.4 * LY))); for (let i = 0; i < 4; i++) kast(K, 0x3a2418, -14 + i * .6, 0, z0, -13.4 + i * .6, LY - i * .25 - .02, z1); }
+        for (const [z0, z1] of [[-27.9, -25.4], [1.2, 3.7]]) { K.pind(-14, z0, -11.6, z1, x => Math.max(0, Math.min(LY, (-11.6 - x) / 2.4 * LY))); for (let i = 0; i < 4; i++) kast(K, 0x3a2418, -14 + i * .6, 0, z0, -13.4 + i * .6, LY - i * .25 - .02, z1); const s = z0 < -5 ? z1 : z0; for (let i = 0; i < 2; i++) tk(-14 + i * .6, s - .06, -13.4 + i * .6, s + .06, -1, LY - (i + 1) * .25); }
         for (let i = 0; i < 30; i++) kast(K, i % 2 ? 0x6a4a30 : 0x5c3e28, -14, -.1, -28 + i * 1.06, 16, 0, -26.94 + i * 1.06);
         for (let i = 0; i < 16; i++) kast(K, i % 2 ? 0xa07850 : 0x946c46, -28, LY - .1, -28 + i * 2, -14, LY, -26 + i * 2);
         kast(K, 0x1c1210, -14.15, 0, -25.4, -14, LY - .02, 1.2); tk(-14.15, -25.4, -14, 1.2, -1, LY - .1);

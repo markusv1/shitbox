@@ -39,9 +39,9 @@
       });
       K.tegu({ id: 'yles', sc: 1, x: 0, z: 0, label: 'Tõuse püsti', on: () => G().P.sc?.eye === .4, fn: () => { const g0 = G(), q = g0.P.sc; g0.P.sc = null; g0.P.p.set(q.out[0], q.out[1], q.out[2]); } });
       // vesi: põlvini sulistamine
-      let vz = 20; while (vz < 60 && gy(0, vz) + K.raam.y > -.1) vz += .5;
+      let vz = 20; while (vz < 60 && K.G?.W.vesi(...K.linna(0, vz)) == null) vz += .5;
       for (const x of [-4, 4]) { const g = gy(x, vz); K.mesh(K.cyl(.06, .06, 1.4, 6), valge, x, g + .7, vz); K.mesh(K.cyl(.2, .2, .25, 8), punane, x, g + 1.45, vz); K.ring(x, vz, .1, g - 1, g + 1.5); }
-      K.tegu({ id: 'sulista', x: 0, z: vz + 5, y: gy(0, vz + 5), r: 8, label: 'Sulista põlvini vees', on: () => !G().P.sc, fn: () => { const g0 = G(), n = o().vesi = (o().vesi || 0) + 1; g0.puff?.(g0.P.p.clone(), 14, 0xcfe4ee, { sp: 2, up: 2.5, s: .08 }); window.Sound?.fx?.('splash'); g0.say(g0.P, ['AI KURAT KÜLM', 'jalgu enam ei tunne, hea', 'põlvini piisab küll', 'kala näksas varvast'][(n - 1) % 4], 2.4); if (n == 1) g0.add(80, 'käisid põlvini meres'); } });
+      K.tegu({ id: 'sulista', x: 0, z: vz + 1.5, y: gy(0, vz + 1.5), r: 3.5, label: 'Sulista põlvini vees', on: () => !G().P.sc, fn: () => { const g0 = G(), n = o().vesi = (o().vesi || 0) + 1; g0.puff?.(g0.P.p.clone(), 14, 0xcfe4ee, { sp: 2, up: 2.5, s: .08 }); window.Sound?.fx?.('splash'); g0.say(g0.P, ['AI KURAT KÜLM', 'jalgu enam ei tunne, hea', 'põlvini piisab küll', 'kala näksas varvast'][(n - 1) % 4], 2.4); if (n == 1) g0.add(80, 'käisid põlvini meres'); } });
       // silt
       const s = K.silt('PÄRNU RAND\nsügavam kui põlv = oma asi', 3.2, .9, { bg: '#2f6f8f' }); const sg = gy(-3, -14); s.position.set(-3, sg + 1.9, -14); s.rotation.y = PI; for (const x of [-4.4, -1.6]) K.mesh(K.cyl(.05, .05, 2, 6), must, x, sg + 1, -14.05);
       const s2 = K.silt('PÄRNU RAND', 3.2, .6, { bg: '#2f6f8f' }); s2.position.set(-3, sg + 1.9, -14.1);

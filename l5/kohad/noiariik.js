@@ -33,7 +33,7 @@
   const LAUD = PUIT;
   const taust = (K, x0, z0, x1, z1, y) => { for (const [w, x, z, a] of [[x1 - x0, (x0 + x1) / 2, z0, 0], [x1 - x0, (x0 + x1) / 2, z1, PI], [z1 - z0, x0, (z0 + z1) / 2, H2], [z1 - z0, x1, (z0 + z1) / 2, -H2]]) K.mesh(new T.PlaneGeometry(w, 9), K.mat(0x140e0a), x, y + 2, z).rotation.y = a; K.mesh(new T.PlaneGeometry(x1 - x0 + 12, z1 - z0 + 12).rotateX(-H2), K.mat(0x140e0a), (x0 + x1) / 2, y - 2.5, (z0 + z1) / 2); };
   Koht({
-    id: 'noiariik', nimi: 'Nõiavald', x: 110372, z: 168038, a: 0, r: 40, kaugus: 500, etak: [], takso: [110241.6, 168222.4, 1.6],
+    id: 'noiariik', nimi: 'Nõiavald', x: 110372, z: 168038, a: 0, r: 40, kaugus: 500, etak: [], takso: [110362, 168054.5, 2.6],
     valis(K) {
       pildid(K); const W = K.G?.W;
       const maa = (x, z) => W?.ground ? W.ground(...K.linna(x, z)) - K.g.position.y : 0;
@@ -55,6 +55,10 @@
       box(-1.6, G, 0, 1.6, F, .8, LAUD); for (let i = 0; i < 6; i++) { const z = .8 + i * .36, y = F + (maa(0, z) - F) * (i + .5) / 6; box(-1.6, y - .3, z, 1.6, y, z + .34, i % 2 ? LAUD : PALK); }
       for (const x of [-1.5, 1.5]) { box(x - .08, G, .7, x + .08, F + 2.3, .86, TUME); K.mesh(new T.SphereGeometry(.16, 8, 6), hele(ORANZ), x, F + 2.45, .78); }
       for (const [x, a] of [[-2.4, .2], [-2.9, -.15], [-3.4, .1]]) luud(K, x, maa(x, .5), .5, a, -.2);
+      { const P = [[-42, 11.5], [-30, 14], [-10, 16.5], [-2, 13], [0, 4]], g = new T.BufferGeometry(), v = [];
+        for (let i = 0; i < 4; i++) { const [ax, az] = P[i], [bx, bz] = P[i + 1], L = Math.hypot(bx - ax, bz - az), n = Math.ceil(L), ox = (bz - az) / L * .7, oz = (ax - bx) / L * .7;
+          for (let j = 0; j < n; j++) { const q = [j / n, (j + 1) / n].flatMap(u => [1, -1].map(s => { const x = ax + (bx - ax) * u + s * ox, z = az + (bz - az) * u + s * oz; return [x, maa(x, z) + .06, z]; })); for (const k of [0, 2, 1, 1, 2, 3]) v.push(...q[k]); } }
+        g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(v.length / 3 * 2, 2)); g.computeVertexNormals(); K.mesh(g, K.mat(0x8a7456, { side: T.DoubleSide })); }
       nali(K, 'luuad', -2.9, 1.4, 'Proovi luuda', ['ei tõuse. vale kaal', 'see on parkimisel', 'HOPPA, kukkusin', 'luud tahab load näha'], { y: maa(-2.9, 1.4), add: 'proovisid lennata', fx: 'pick' });
       { const x = 5.6, z = 3.2, y = maa(x, z), sega = pada(K, x, y, z, 1.1); K.ring(x, z, .75, y - 1, y + 1.3);
         for (let i = 0; i < 3; i++) { const a = i * 2.09 + .5; tala(K, [x + Math.sin(a) * 1.3, maa(x + Math.sin(a) * 1.3, z + Math.cos(a) * 1.3) - .2, z + Math.cos(a) * 1.3], [x, y + 2.5, z], .05, TUME); }
@@ -82,7 +86,8 @@
         for (const x of [-3.6, 3.6]) aken(K, x, F + 1.6, z1, PI, 1.3, 1.1); for (const z of [-2, -6]) { aken(K, x1, F + 1.6, z, -H2); aken(K, x0, F + 1.6, z, H2); }
         K.uks(0, z1 - .02, PI, { to: null, label: 'Mine õue', y: F, w: 1.5 });
         K.uks(-3.4, z0 + .05, 0, { to: 'ait', label: 'Mine nõiakambrisse', y: F, w: 1.1 }); box(-4.1, F, z0, -2.7, F + 2.3, z0 + .07, 0x3a1a4a);
-        box(.6, F, z0, 4.2, F + .12, z0 + 2.2, KIVI); box(.6, F, z0, 4.2, F + 2.4, z0 + .35, KIVI); box(.6, F, z0 + .35, 1, F + 1.8, z0 + 1.2, KIVI); box(3.8, F, z0 + .35, 4.2, F + 1.8, z0 + 1.2, KIVI);
+        box(.6, F, z0, 4.2, F + .12, z0 + 2.2, 0x4e4942); box(.6, F, z0, 4.2, F + 2.4, z0 + .35, 0x4e4942); box(.6, F, z0 + .35, 1, F + 1.8, z0 + 1.2, 0x4e4942); box(3.8, F, z0 + .35, 4.2, F + 1.8, z0 + 1.2, 0x4e4942);
+        for (let i = 0; i < 26; i++) { const x = .75 + (i % 7) * .5 + (i % 2) * .12, y = F + .5 + Math.floor(i / 7) * .48; box(x - .18, y - .13, z0 + .35, x + .18, y + .13, z0 + .38, [0x6a645a, 0x3a362f, 0x5c5248][i % 3]); }
         const sega = pada(K, 2.4, F + .12, z0 + 1.25); K.ring(2.4, z0 + 1.25, .78, F - 1, F + 1.4); K.takista(.6, F - 1, z0, 1, F + 2, z0 + 1.2); K.takista(3.8, F - 1, z0, 4.2, F + 2, z0 + 1.2);
         nali(K, 'sega', 2.4, z0 + 2.9, 'Sega katelt', ['mull mull, abrakadabra', 'supp vaatas vastu', 'kulp on raske nagu Boge', 'lõhn on õige'], { y: F, heli: 'tilk', add: 'segasid nõiasuppi', fn: sega });
         nali(K, 'supp', 3.8, z0 + 2.7, 'Söö nõiasuppi (3 €)', ['kuum, tra', 'maitseb nagu mets ja suits', 'mu kõrvad soojenesid', 'kauss on tühi, kõht täis'], { y: F, hind: 3, fx: 'gulp', add: 'sõid katlasuppi', p: 60 });

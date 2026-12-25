@@ -66,7 +66,7 @@
     for (let z = -21; z <= -12; z += 3) { K.box(x0 + .01, .9, z - 1.2, x0 + .05, 3.4, z + 1.2, K.mat(0x9ac4d8, { emissive: 0x4a6a78 }), false); K.box(x0 + .05, .9, z - 1.2, x0 + .07, 1.7, z + 1.2, K.mat(0x3a6a80, { emissive: 0x182c38 }), false); K.box(x0 + .05, .9, z - .04, x0 + .09, 3.4, z + .04, K.mat(VALGE), false); }
     silt(K, 7, 7.98, 2.9, -11.5, -H2, 2.4, .6); K.box(7.96, 0, -16.1, 7.99, 2.2, -14.9, K.mat(PUU2), false); silt(K, 8, -1, 3, -22.98, 0, 5, 1);
     const treener = K.inimene({ x: 4.6, z: -12, a: -2.3, nimi: 'vesiaeroobika Sirje', pose: 'seisab', jutt: ['ja KÄED üles ja kaks', 'nuudel ei ole relv', 'mull on tasuta, rohkem mitte midagi'], look: { woman: true, top: 0xd0407a, hair: 0x3a2618, age: 45 } });
-    K.inimene({ x: -2, z: -18.5, y: -.8, a: .5, nimi: 'härra basseinis', pose: 'seisab', jutt: ['olen siin hommikust. kortsus', 'ärge pritsige, mul on leht'], look: { top: 0xe0b090, hair: 0xd0d0d0, age: 68 } });
+    K.inimene({ x: -2, z: -19.4, y: -.8, a: .5, nimi: 'härra basseinis', pose: 'seisab', jutt: ['olen siin hommikust. kortsus', 'ärge pritsige, mul on leht'], look: { top: 0xe0b090, hair: 0xd0d0d0, age: 68 } });
     let uju = null, tt = 0;
     const valja = () => { const g = G(); if (g.P.sc === uju) g.pysti(); uju = null; };
     K.tegu({ id: 'uju', x: 0, z: -12.3, r: 1.8, label: 'Hüppa basseini', on: () => !G().P.sc, fn: () => { const g = G(), q = g.koht(K, -1, -15, 0, 0), valjas = g.koht(K, 0, -12, 0, 0); tt = 0; let t0 = null;
