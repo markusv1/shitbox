@@ -22,16 +22,30 @@ Q = {
     'teed': f'way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service|pedestrian)(_link)?$"]{B};out geom;',
 }
 H = ['https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter']
+def kysi(q, n, tries):
+    for k in range(tries):
+        try:
+            r = S.post(H[k % 4], data={'data': '[out:json][timeout:170];' + q}, timeout=200)
+            if not r.text.startswith('{'): raise ValueError(f'{r.status_code}')
+            d = r.json()
+            if d.get('remark'): raise ValueError(d['remark'])
+            return d['elements']
+        except Exception as e: print(n, H[k % 4][8:22], str(e)[:140], flush=True); time.sleep(min(45, 5 + 3 * k))
 if __name__ == '__main__':
     for n, q in Q.items():
         f = f'{T}/osm_{n}.json'
         if os.path.exists(f): continue
-        for k in range(60):
-            try:
-                r = S.post(H[k % 4], data={'data': '[out:json][timeout:170];' + q}, timeout=200)
-                if not r.text.startswith('{'): raise ValueError(f'{r.status_code} {r.text[:80]!r}')
-                d = r.json()
-                if d.get('remark'): raise ValueError(d['remark'])
-                json.dump(d['elements'], open(f, 'w')); print(n, len(d['elements']), d['osm3s']['timestamp_osm_base'], flush=True); break
-            except Exception as e: print(n, H[k % 4][8:22], str(e)[:140], flush=True); time.sleep(min(60, 6 + 3 * k))
-        time.sleep(4)
+        d = kysi(q, n, 2)
+        if d is None:                                            # the server is busy: ask for twelve smaller boxes and drop what comes twice
+            a, b, c, e = map(float, B[1:-1].split(',')); d = {}
+            for i in range(3):
+                for j in range(4):
+                    u = f'({a + (c - a) * i / 3:.4f},{b + (e - b) * j / 4:.4f},{a + (c - a) * (i + 1) / 3:.4f},{b + (e - b) * (j + 1) / 4:.4f})'; w = f'{T}/osa_{n}_{i}{j}.json'
+                    if os.path.exists(w): v = json.load(open(w))
+                    else:
+                        v = kysi(q.replace(B, u), f'{n} {i}{j}', 40)
+                        if v is None: raise SystemExit('gave up ' + n)
+                        json.dump(v, open(w, 'w')); time.sleep(2)
+                    for m in v: d[m['type'], m['id']] = m
+            d = list(d.values())
+        json.dump(d, open(f, 'w')); print(n, len(d), flush=True); time.sleep(3)
