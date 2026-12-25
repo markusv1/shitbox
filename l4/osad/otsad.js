@@ -1,0 +1,72 @@
+// Jobs and dares that may be played again and again (l4/lood/taksojuht.js, taararetk.js, kulleriots.js, talisuplus.js, kesjulgeb.js): what they share, more places to begin them, and the boys who dare you while you walk.
+// G.varu.otsad = { uus(key, list) a line not heard yet, inimene(look) a person of our own, naita(...) the meters at the top, sammas(x, z) a pillar of light, leia(f, min) a free spot in a room one can walk to, parim(id, n), raha(n), alusta(id) }. Best scores: S.parim[id], JSON.
+Osa(G => {
+  const { T, W, P, rnd, pick, clamp, wrap } = G, V = G.V, ID = 'otsad', NIMI = { habe: 'Torja', kerb: 'Kerb', euro: 'Kak', vargas: 'Alx', boge: 'Boge', geg: 'Greg' };
+  const S = () => G.S[ID] ||= {}, kotid = {}, uus = (k, l) => { const v = kotid[k] ||= []; if (!v.length) v.push(...l.map((_, i) => i).sort(() => Math.random() - .5)); return l[v.pop() % l.length]; };
+  const vahe = (x, z, p = P.p) => Math.hypot(p.x - x, p.z - z), maa = (x, z, y) => W.support(x, z, y ?? W.ground(x, z) + 1.2);
+
+  // ---------- people of the jobs: built like the friends, with fewer corners
+  const NAHK = [0xe8b48e, 0xf0c8a4, 0xd9a078, 0xc68c62], JUUS = [0x2a1c14, 0x5b3a22, 0x8a6a3a, 0x1a1410, 0xb8642a];
+  function inimene(o = {}) {
+    const L = o.look || {}, vana = L.vana, m = G.build({ skin: L.skin ?? pick(NAHK), hair: L.hair ?? (vana ? 0xd8d4cc : pick(JUUS)), hairStyle: L.soeng ?? (L.naine ? 'bun' : 'short'), belly: L.kere ?? .3, stache: !!L.vurr, beard: !!L.habe, longBeard: !!L.pikk, height: L.h ?? 1, muscle: !!L.muskel, woman: !!L.naine }, m => { if (L.paljas) return G.pants(m, L.pyksid ?? 0xf2f0ea); G.top(m, L.top ?? 0x55636e, { long: 1, big: L.muskel }); G.pants(m, L.pyksid ?? 0x2c3440); L.lisa?.(m); });
+    if (m.kered) m.keha.geometry = m.kered[1]; const q = { m, id: o.id || 'keegi', name: o.nimi || '', p: V(o.x || 0, 0, o.z || 0), v: V(), r: .28, h: 1.65, face: o.face || 0, ph: rnd(0, 6), side: 0, f: o.f || null, st: '', sy: 0, wasG: true, jutt: 1, kinni: 0 }; q.p.y = o.y ?? (q.f ? P.p.y : maa(q.p.x, q.p.z));
+    // walks to a place; true when he is there. Whoever is stuck is put further on
+    q.mine = (x, z, sp, dt, t, stop = .5) => { const d = vahe(x, z, q.p); if (d < stop) { q.v.set(0, 0, 0); q.sp = 0; return true; } const a = q.p.x, b = q.p.z; G.walk(q, x, z, Math.min(sp, .6 + d * 2), dt, t, .05); q.sp = sp; if (vahe(a, b, q.p) < sp * dt * .35) q.kinni += dt; else q.kinni = Math.max(0, q.kinni - dt); if (q.kinni > 2.5) { q.kinni = 0; const k = Math.min(1, 5 / d), [X, Z] = W.vaba(q.p.x + (x - q.p.x) * k, q.p.z + (z - q.p.z) * k); q.p.set(X, maa(X, Z), Z); } return false; };
+    q.pilt = (t, poos) => { const on = (q.f || null) === (P.f || null) && !q.peidus; m.g.visible = on; if (!on) return; m.g.scale.setScalar(1); G.pose(m, t + q.ph, q.sp || 0); poos?.(m, t, q); m.head.rotation.y += Math.sin(t * .6 + q.ph) * .2; m.g.position.copy(q.p); m.g.rotation.set(0, q.face, 0); };
+    q.vaata = dt => q.face += wrap(Math.atan2(P.p.x - q.p.x, P.p.z - q.p.z) - q.face) * Math.min(1, dt * 5);
+    q.ara = () => { m.g.removeFromParent(); for (const g of new Set([m.keha?.geometry, ...m.kered || []])) g?.dispose(); m.keha?.skeleton?.dispose?.(); }; return q;
+  }
+
+  // ---------- the meters: naita([['tuju', .7, '#colour', [from, to]], ...], 'text'), naita() takes them away
+  let el = null, elK = ''; function naita(read, txt = '') {
+    if (!read) { el?.remove(); el = null; elK = ''; return; } if (!el) { el = document.createElement('div'); el.id = 'otsM'; el.innerHTML = '<style>#otsM{position:fixed;left:50%;top:max(8px,env(safe-area-inset-top));transform:translateX(-50%);pointer-events:none;color:#fff6df;font:700 13px "PT Sans",Arial,sans-serif;text-shadow:0 1px 3px #000,0 0 2px #000;z-index:3;width:max-content;max-width:380px}#otsM div{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}#otsM i{position:relative;display:block;width:74px;height:10px;background:#000a;border:1px solid #fff6dfaa}#otsM i b{display:block;height:100%;width:0}#otsM i u{position:absolute;top:-3px;bottom:-3px;border:2px solid #fff6df;border-width:0 2px;background:#fff6df44}#otsM p{margin:2px 0 0;font:400 18px/1.05 "Lilita One","Arial Black",sans-serif;color:#ffd23f}@media(max-width:1000px){#otsM{left:14px;transform:none;translate:var(--nv,0);top:calc(51px + env(safe-area-inset-top));max-width:200px;font-size:12px;line-height:14px}#otsM div{justify-content:flex-start;gap:0 8px}#otsM i{width:56px;height:8px}#otsM p{font-size:15px;margin:1px 0 0}}@media(orientation:landscape) and (max-height:500px){#otsM{max-width:268px}}body:has(#otsM) #fx{display:none}body:has(#otsM) #kohas.kitsas{top:12px;display:block;font-size:17px}body:not(.playing) #otsM,.kino #otsM{visibility:hidden}</style><div></div><p></p>'; document.body.append(el); elK = ''; }
+    const k = read.map(q => q[0] + (q[3] || '') + q[2]).join('|'), d = el.querySelector('div'); if (k != elK) { elK = k; d.replaceChildren(...read.map(([n, , c, u]) => { const e = document.createElement('span'); e.append(n); const i = document.createElement('i'), b = document.createElement('b'); b.style.background = c || '#8fc46a'; i.append(b); if (u) { const m = document.createElement('u'); m.style.left = u[0] * 100 + '%'; m.style.width = (u[1] - u[0]) * 100 + '%'; i.append(m); } e.append(i); return e; })); }
+    [...d.querySelectorAll('b')].forEach((b, i) => { const w = Math.round(clamp(read[i][1], 0, 1) * 100) + '%'; if (b.style.width != w) b.style.width = w; }); const p = el.querySelector('p'); if (p.textContent != txt) p.textContent = txt;
+  }
+
+  // ---------- a pillar of light where one has to go
+  let sam = null; function sammas(x, z, r = 1.2, y) { if (x === undefined) { if (sam) sam.visible = false; return; } if (!sam) { const g = new T.CylinderGeometry(1, 1, 1, 18, 1, true); g.translate(0, .5, 0); sam = new T.Mesh(g, new T.MeshBasicMaterial({ color: 0xffd23f, transparent: true, opacity: .24, side: T.DoubleSide, depthWrite: false, fog: false })); sam.renderOrder = 3; G.scene.add(sam); } sam.visible = !P.f || y !== undefined; sam.position.set(x, y ?? maa(x, z), z); sam.scale.set(r, 2.6 + Math.sin(G.t * 2) * .25, r); }
+
+  // a free spot that one can walk to from where he stands: min to max steps of half a metre away, the farther the better
+  function leia(f, min = 6, max = 16, x0 = P.p.x, z0 = P.p.z, y0 = P.p.y) {
+    const A = .5, olnud = new Set(['0_0']), q = [[0, 0, y0, 0]]; let b = null; while (q.length && olnud.size < 1500) { const [i, j, y, n] = q.shift(); if (n >= min && (!b || n > b.n)) b = { x: x0 + i * A, z: z0 + j * A, y, n }; if (n >= max) continue; for (const [a, c] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const k = (i + a) + '_' + (j + c); if (olnud.has(k)) continue; olnud.add(k); const x = x0 + (i + a) * A, z = z0 + (j + c) * A; if (f && W.porand(f, ...W.kohalik(f, x, z), y - f.y + .4) === null) continue; const g = W.support(x, z, y + .5, f); if (Math.abs(g - y) > .5 || W.hits(x, g + .05, z, .33, 1.5, f)) continue; q.push([i + a, j + c, g, n + 1]); } } return b;
+  }
+  // the ground one can walk to from here, in squares of 2 m: a map "i_j" -> the square before it
+  function ala(R = 130, x0 = P.p.x, z0 = P.p.z) { const D = 2, M = new Map([['0_0', null]]), q = [[0, 0, maa(x0, z0, P.p.y + .5)]], m = R / D; for (let k = 0; k < q.length; k++) { const [i, j, y] = q[k]; for (const [a, c] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const I = i + a, J = j + c, n = I + '_' + J; if (M.has(n) || I * I + J * J > m * m) continue; const x = x0 + I * D, z = z0 + J * D; if (!W.on(x, z) || W.vesi(x, z) !== null) continue; const g = W.support(x, z, y + .9); if (Math.abs(g - y) > 1.1 || W.hits(x, g + .4, z, .36, 1.2) || W.hits(x - a * D / 2, (g + y) / 2 + .5, z - c * D / 2, .36, 1.1)) continue; M.set(n, i + '_' + j); q.push([I, J, g]); } } M.sees = (x, z) => { const i = Math.round((x - x0) / D), j = Math.round((z - z0) / D); return M.has(i + '_' + j); }; M.x0 = x0; M.z0 = z0; M.D = D; return M; }
+  // outside: a dry free spot r0..r1 m from a point, not on a road, near a wall when it can be
+  function hoov(x, z, r0, r1, sein = .6) { for (let n = 0; n < 60; n++) { const a = rnd(0, 6.283), r = r0 + (r1 - r0) * Math.sqrt(Math.random()), X = x + Math.sin(a) * r, Z = z + Math.cos(a) * r; if (!W.on(X, Z) || W.hoone(X, Z) || W.vesi(X, Z) !== null) continue; const m = W.mask(X, Z), y = maa(X, Z); if (m >= 20 && m < 23 || Math.abs(y - W.ground(X, Z)) > 1 || W.hits(X, y + .1, Z, .45, 1.5)) continue; if (Math.random() < sein && n < 40 && !W.hits(X, y + .3, Z, 4, 1)) continue; return [X, Z]; } return W.vaba(x, z); }
+
+  const parim = (id, n) => { const l = G.S.parim ||= {}, v = l[id] || 0; if (n > v) l[id] = Math.round(n * 100) / 100; return n > v && v > 0; }, raha = n => { n = Math.max(0, Math.round(n * 10) / 10); G.eur = G.S.eur + n; if (n) G.fx('cash'); return n; }, eurot = n => `${n % 1 ? n.toFixed(2).replace('.', ',') : n} €`;
+  const alusta = id => (G.ules?.alusta || G.lugu)(id), jutt = l => { let s = .2; for (const [k, x] of l) { G.hiljem(s, () => { const o = typeof k == 'string' ? k == 'P' ? P : G.one(k) : k; if (o && (o === P || !o.m || o.m.g.visible || o.st == 'sees')) G.say(o, x, 2.6); }); s += 1.4 + x.length * .045; } return s; };
+  const sober = (v = []) => G.crew.filter(g => g.id != 'geg' && !g.peidus && !g.own && !v.includes(g.id)), otsas = () => { naita(); sammas(); P.kiirus = 1; };
+  const kuulajad = new Set(); G.varu[ID] = { uus, inimene, naita, sammas, leia, ala, hoov, parim, raha, eurot, alusta, jutt, sober, otsas, vahe, maa, NIMI, kuula(f) { kuulajad.add(f); return () => kuulajad.delete(f); }, pakub: id => paku(id), get pakkumine() { return pak; } };
+
+  // ---------- more places to begin the same jobs, so that every end of the city has work
+  const MUJAL = [
+    ['taksojuht', -3012, 4626, 'Hakka taksojuhiks'], ['taksojuht', -5330, 474, 'Hakka taksojuhiks'], ['taararetk', 7528, -1641, 'Korja taarat'], ['taararetk', -3124, 4497, 'Korja taarat'],
+    ['kulleriots', -5241, 1887, 'Vii toitu laiali'], ['kulleriots', 7636, -1622, 'Vii toitu laiali'], ['talisuplus', 5092, -4977, 'Mine talisuplema']
+  ];
+
+  // ---------- "kes julgeb": what may be offered here. The dares themselves are in l4/lood/kesjulgeb.js
+  const uksed = r => W.uksiLigi(P.p.x, P.p.z, r).filter(([u]) => u.b && !u.b.koht), madal = b => b.h > 2.2 && b.h < 7.5 && ['kuur', 'garaaz', 'pood', 'eramu', 'tehno', 'ladu'].includes(b.k), vesi = () => { for (const r of [5, 10, 17, 26, 38]) for (let i = 0; i < 16; i++) { const x = P.p.x + Math.sin(i * .3927) * r, z = P.p.z + Math.cos(i * .3927) * r; if (W.on(x, z) && W.vesi(x, z) !== null && maa(x, z) < W.vesi(x, z) - .6) return [x, z]; } return null; }, ligi = n => (G.varu.rahvas?.lahedal?.(P.p.x, P.p.z, 45).length || 0) > n;
+  const JULGE = {
+    kai: { on: () => !!vesi(), kutse: ['kes julgeb kailt alla. meri ootab', 'vesi on kaks kraadi, see on kaks rohkem kui mu toas', 'hüppa merre, ma hoian su telefoni. alles', 'kala vaatas mulle otsa ja küsis kas sa julged'] },
+    katus: { on: () => uksed(26).some(([u]) => madal(u.b)), kutse: ['kes julgeb katusele. vihmaveetoru peab, arvatavasti', 'roni üles ja vaata kas mu kaabu on seal', 'katusel on parem levi ja vähem mente', 'kass sai üles, sina ei saa'] },
+    saun: { on: () => uksed(30).some(([u]) => u.b.k == 'eramu' || u.b.k == 'korter'), kutse: ['selles majas köeb saun. mine istu lavale nagu oma inimene', 'võõras saun on puhtam kui oma. kes julgeb', 'küsi kas leili on. ära küsi kelle oma'] },
+    kell: { on: () => uksed(24).length > 0, kutse: ['anna uksele ja jookse. nagu kolmandas klassis, eelmisel aastal', 'kolm koputust ja minema. kes julgeb', 'ma koputaks ise, aga ma elan siin vist'] },
+    tere: { on: () => ligi(4), kutse: ['ütle kümnele võõrale tere. Eestis. päeval', 'tervita inimesi, vaatame kes esimesena kiirabi kutsub', 'kes julgeb olla sõbralik. mina ei julge'] },
+    jalg: { on: () => true, kutse: ['seisa ühel jalal, politsei tahab ka alati seda', 'flamingo. kohe. kes julgeb', 'kahel jalal seisab igaüks. enamasti'] },
+    kivi: { on: () => ligi(2), kutse: ['müü see kivi kellelegi maha. ütle et see on Tallinn', 'leia loll kes ostab kivi. mitte mina, mul juba on', 'kes julgeb kivi müüa. kinnisvara, alumine ots'] }
+  };
+  let pak = null; const viimased = () => S().viimased ||= [], voib = () => G.S.mode == 'play' && !G.S.lugu && !P.car && !P.sc && !P.f && !W.ilm && !G.siire && !G.cine && !G.varu.rahu && !G.varu.vaikus && !G.varu.seltskond?.vaikne && !G.varu.politsei?.taga && !G.S.alasti;
+  const saab = () => Object.keys(JULGE).filter(k => { try { return JULGE[k].on(); } catch { return false; } }), valiJulge = () => { const v = viimased(), l = saab(); return pick(l.filter(q => !v.includes(q) && q != 'jalg')) || pick(l.filter(q => !v.includes(q))) || pick(l); }, margi = k => { const v = viimased(); v.push(k); if (v.length > 3) v.shift(); return k; };
+  function paku(id) { const k = id || valiJulge(); if (!k) return null; const l = sober().filter(g => vahe(g.p.x, g.p.z) < 14), g = pick(l.length ? l : sober()); pak = { k, t: 26, g }; if (g) G.say(g, uus('kutse' + k, JULGE[k].kutse), 5); return k; }
+  const vasta = ja => { const q = pak; if (!q) return; pak = null; if (ja) { S().valik = margi(q.k); S().jargmine = rnd(150, 240); alusta('kesjulgeb'); } else { S().jargmine = rnd(200, 320); G.say(q.g || P, uus('argpyks', ['teadsin', 'munad jäid Alxi autosse v', 'kirjutan su nime argade seinale', 'pole hullu, mu ema ka ei julgenud', 'järgmine kord toome sulle pehme mängu', 'sa oled täna nagu kohupiim']), 2.6); } };
+  Object.assign(G.varu[ID], { JULGE, vesi, madal, uksed, valiJulge, margi });
+
+  return {
+    id: ID, seesKa: 1, fresh: () => ({ jargmine: 100, viimased: [], valik: null }), start() { pak = null; otsas(); }, cont() { pak = null; if (!G.S.lugu) otsas(); }, tuut() { for (const f of kuulajad) f('tuut'); }, karje() { for (const f of kuulajad) f('karje'); },
+    tick(dt) { if (el && !G.S.lugu) otsas(); if (pak) { pak.t -= dt; if (pak.t < 0 || !voib()) pak = null; return; } if (!voib()) return; const s = S(); if ((s.jargmine = (s.jargmine ?? 100) - dt) < 0) { s.jargmine = 45; if (Math.hypot(P.v.x, P.v.z) > .5) paku(); } },
+    opts(o) { if (G.S.lugu || P.car || P.f || P.sc || G.varu.rahu) return; if (pak) o.push(G.op('julgen', 'Mina julgen', () => vasta(1)), G.op('eijulge', 'Ei julge', () => vasta(0))); const q = MUJAL.find(q => vahe(q[1], q[2]) < 6); if (q) o.push(G.op('ots_' + q[0], q[3], () => alusta(q[0]))); }
+  };
+});

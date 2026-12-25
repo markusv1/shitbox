@@ -32,6 +32,8 @@ Oma arvutis proovimiseks: `python3 -m http.server 8000` ja ava http://localhost:
 | --- | --- |
 | `index.html`, `game.js`, `world.js` | level 1: menüü, mäng, maailm |
 | `level2.html`, `level2.js`, `road.js` | level 2: menüü, mäng, maantee ja Statoil |
+| `level3.html`, `level3.js`, `voru.js` | level 3: menüü, mäng ja seltskond, Võru saun |
+| `greg.js`, `toru.js`, `loke.js`, `inglid.js`, `naaber.js`, `koer.js`, `kala.js` | level 3 ülesanded, igaüks omas failis: Greg pagasnikus, viin torus, lõke jääl, lumeinglid, naaber, koer ja lõpp. Puust kala nimi on ainult `kala.js` alguses |
 | `level4.html`, `level4.js`, `linn.js` | level 4, Tallinn: menüü ja mäng, linn ise (majad, teed, põrked, tööriistad osade jaoks) |
 | `l4/` | level 4 osad, igaüks omas failis: `kohad` (Kolm Lõvi, HC Gym, Alxi juures, Prisma, kirikud, keskused), `fassaad` (majad väljast), `sees` (majad seest), `asjad` (mööbel), `osad` (inimesed, liiklus, helid), `lood` ja `maailmad` (poissmeesteõhtu), `andmed` (linna kaart) |
 | `l4/nimekiri.json` | l4 failide nimekiri, teeb `node tools/l4/nimekiri.js`, käsitsi ära muuda |
@@ -40,8 +42,9 @@ Oma arvutis proovimiseks: `python3 -m http.server 8000` ja ava http://localhost:
 | `drinks.js`, `labels/` | joogid ja sildid |
 | `sound.js` | helid ja muusika |
 | `salv.js` | salvestatud mäng |
+| `ema.js` | Alxi ema naljad, kõigis osades |
+| `test/` | kontroll, mida robot teeb enne kui muudatus mängu läheb |
 | `rapla.js`, `pits.js` | pitside järele Raplasse: tee ja pood, sõit ja jutt |
-| `ema.js` | Alxi ema naljad, mõlemas osas |
 | `lae.js` | laadimisekraan levelite vahel |
 | `three.min.js` | Three.js r160, seda ära muuda |
 
@@ -49,6 +52,7 @@ Oma arvutis proovimiseks: `python3 -m http.server 8000` ja ava http://localhost:
 
 - `/?opel`: Paus, siis "Hüppa Opeli juurde"
 - `/level2.html`: kohe level 2, 69 € taskus, pausi all "Hüppa edasi" viib loo järgmisse kohta
+- `/level3.html`: kohe level 3, pausi all "Hüppa edasi" teeb järgmise ülesande ise ära
 - `/level4.html`: kohe Tallinnas Kolm Lõvi ees, 69 € taskus. `/level4.html?proov`: loo ajal pausi all "Hüppa edasi"
 
 ## Tallinna kaart

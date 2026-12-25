@@ -19,7 +19,7 @@ Lugu(G => {
   }
   const pilt = (g, t, f) => { const m = g.m; G.pose(m, t + g.ph, 0); f?.(m); G.beard(m, t); m.g.scale.setScalar(1); m.g.visible = true; m.g.position.copy(g.p); m.g.rotation.set(0, g.face, 0); };
   // every step begins here, also after the page was closed
-  function lava(k) { aeg = .3; const Vr = G.varu; Vr.rahu = Vr.vait = Vr.vaikus = Vr.kellSeis = true; if (G.kell > 3.5 && G.kell < 21.7) { G.kell = 22.4; W.paev(22.4); G.hiljem(.5, () => G.toast('kell sai pool üksteist, keegi ei vaidle')); } if (!mang()) { Vr.ylemiste?.keha('vargas'); L.riie(o().riie || 0); } rivi(k); uinu(); }
+  function lava(k) { aeg = .3; const Vr = G.varu; Vr.rahu = Vr.vait = Vr.vaikus = Vr.kellSeis = true; if (G.kell > 3.5 && G.kell < 21.7) { G.kell = 22.4; W.paev(22.4); G.hiljem(.5, () => G.toast('kell sai pool üksteist, keegi ei vaidle')); } if (!mang()) { Vr.ylemiste?.keha('vargas'); L.riie(o().riie || 0); } rivi(k); uinu(); sammas(); }
 
   // ---------- the bet
   const kihl = { id: 'kihlvedu', todo: () => ({ pudel: 'võta auto juurest viimane Laudur', joo: 'joo aia ääres viimane lonks', panus: 'pane midagi mängu' })[o().k] || 'tule aia äärde', mark: () => { const [x, z] = R(...o().k == 'pudel' ? AUTO : [KIVIS, aed(KIVIS) - 1]); return [x, maa(x, z) + 2.4, z, o().k == 'pudel' ? 'LAUDUR' : 'AED']; },
