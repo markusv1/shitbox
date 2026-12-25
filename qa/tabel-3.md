@@ -15,6 +15,7 @@ Screens: phone 390x664 touch, pc 1280x720, side 734x343 touch. Level 1 was hande
 | Farja, Boge, Hiis, ending as Alx | no | Alx phone | | | |
 | Anything as Torja | no | | | | |
 | 24 side tasks (Lollused, Boge soovid, Grill) | yes | Kak phone only | car into the lake | mostly | L1.1, L1.2 |
+| Level 1 to level 2 by itself (real clock, page change) | yes | Boge pc, phone, side (from a save made by play) | Opel | yes (closed during loading) | |
 | "Kiire öö, 10 minutit" | no | | | | |
 
 ## Level 2
