@@ -236,7 +236,7 @@ else Osa(G => {
     }
     if (G.lugu1 || G.varu.kellSeis) { utle('tukk'); return; }
     const uni = document.getElementById('uni'); uni.textContent = 'zzz...'; uni.style.transition = 'opacity .8s'; uni.style.background = '#05060a'; uni.style.opacity = 1; oma.magab = 1; S().und++;
-    G.hiljem(1.6, () => { G.kell = 8.5; G.S.drunk = 0; uni.textContent = 'hommik'; }); G.hiljem(3, () => { uni.style.opacity = 0; uni.style.background = ''; pysti(); G.say(P, vali('ara'), 3); G.save(); });
+    G.hiljem(1.6, () => { G.varu.magas = 1; G.kell = 8.5; G.S.drunk = 0; uni.textContent = 'hommik'; }); G.hiljem(3, () => { uni.style.opacity = 0; uni.style.background = ''; pysti(); G.say(P, vali('ara'), 3); G.save(); });
   }
   const pick = l => l[Math.floor(Math.random() * l.length)];
   // ---------- friends sit and lie down too

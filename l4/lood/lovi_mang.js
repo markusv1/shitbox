@@ -91,7 +91,7 @@ Samm.lovi_mang = G => G.varu.lovimang ||= (() => {
 
     tick(dt, t) {
       T1 = t; for (let i = aeg.length - 1; i >= 0; i--) if (aeg[i] && (aeg[i].t -= dt) <= 0) { const [q] = aeg.splice(i, 1); q.fn(); }
-      if (rida && (rida.t -= dt) <= 0) { const q = rida.l.shift(); if (!q) { const f = rida.fn; rida = null; f?.(); } else if (typeof q == 'function') q(); else if (typeof q == 'number') rida.t = q; else { const o = M.kes(q[0]); if (o) { const s = q[2] || 1.25 + q[1].length * .052; G.say(o, q[1], s); rida.t = s + .2; } } }
+      if (rida && (rida.t -= dt) <= 0) { const q = rida.l.shift(); if (!q) { const f = rida.fn; rida = null; f?.(); } else if (typeof q == 'function') q(); else if (typeof q == 'number') rida.t = q; else { const o = M.kes(q[0]); if (o) { const s = q[2] || 1.15 + q[1].length * .047; G.say(o, q[1], s); rida.t = s + .12; } } }
       nyyd?.tick(dt); for (const o of M.rahvas) o.tick(dt, t); if (mustV != mustS) { mustV = clamp(mustV + Math.sign(mustS - mustV) * dt * 1.4, 0, 1); must.style.opacity = mustV; }
       // the picture closes in and the stick pulls to one side, slowly
       const d = clamp((G.S.drunk - 26) / 44, 0, 1); udu ||= el('div', 'lmX'); udu.style.opacity = (d * .85).toFixed(2); if (d) udu.style.transform = `translate(${(Math.sin(t * .41) * 5 * d).toFixed(1)}%,${(Math.cos(t * .53) * 3 * d).toFixed(1)}%) scale(${(1.12 - d * .16 + Math.sin(t * .6) * .05 * d).toFixed(3)})`; if (d > .1 && !P.sc && !P.car && Math.hypot(P.v.x, P.v.z) > 1) G.cv.yaw += Math.sin(t * .47) * d * .3 * dt;
