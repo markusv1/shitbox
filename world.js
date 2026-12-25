@@ -69,7 +69,7 @@ const World = (() => {
   box(-6.1, .2, -4.6, 6.1, 6.05, -4.4, L); box(-6.1, .2, -4.4, -5.9, 6.05, 4.6, L);                       // back, west
   box(-5.9, .2, 4.4, -1.8, 6.05, 4.6, L); box(-.2, .2, 4.4, 6.1, 6.05, 4.6, L); box(-1.8, 2.5, 4.4, -.2, 6.05, 4.6, L); // front + door
   box(5.9, .2, -4.4, 6.1, 3.2, 4.4, L); box(5.9, 3.2, -4.4, 6.1, 6.05, -.75, L); box(5.9, 3.2, .75, 6.1, 6.05, 4.4, L); box(5.9, 5.4, -.75, 6.1, 6.05, .75, L); // lake side + balcony door
-  box(-5.9, 3, -3.2, 5.9, 3.2, 4.4, M.floor); box(-1, 3, -4.4, 5.9, 3.2, -3.2, M.floor); box(-5.9, 3, -4.4, -4, 3.2, -3.2, M.floor); // upper floor with stair hole
+  box(-5.9, 3, -3.2, 5.9, 3.2, 4.4, M.floor); box(-1, 3, -4.4, 5.9, 3.2, -3.2, M.floor); box(-5.9, 3, -4.4, -4.3, 3.2, -3.2, M.floor); // upper floor with stair hole
   box(-5.9, 5.9, -4.4, 5.9, 6.05, 4.4, M.inner);
   for (let i = 0; i < 12; i++) box(-4.6 + i * .3, i < 2 ? .2 : .2 + (i - 1) * .25, -4.4, -4.3 + i * .3, .2 + (i + 1) * .25, -3.25, M.wood);
   box(-4, 4.05, -3.22, -1, 4.15, -3.14, M.wood); box(-4, 3.2, -3.22, -1, 4.05, -3.14, null); for (let i = 0; i < 7; i++) box(-3.95 + i * .48, 3.2, -3.21, -3.9 + i * .48, 4.05, -3.15, M.wood, false);
@@ -207,10 +207,11 @@ const World = (() => {
     mix(1, sky.material.uniforms.a.value); mix(2, sky.material.uniforms.b.value); scene.fog.color.copy(sky.material.uniforms.b.value); mix(3, sun.color); sun.intensity = A[4] + (B[4] - A[4]) * k; hemi.intensity = A[5] + (B[5] - A[5]) * k; hemi.color.copy(sky.material.uniforms.a.value).lerp(c1.set(0xffffff), .65);
     const a = -.6 + t * 2.6; sun.position.set(focus.x + Math.cos(a) * 34, focus.y + 26, focus.z + 24 + Math.sin(a) * 14); sun.target.position.copy(focus); sky.position.set(focus.x, 0, focus.z);
   }
+  let wet = 0; function quench(k) { wet = k; }
   function tick(t, beat) {
     const p = water.geometry.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, Math.sin(t * 1.3 + p.getX(i) * .9) * .035 + Math.cos(t * 1.1 + p.getZ(i) * .7) * .035); p.needsUpdate = true;
-    flames.forEach((f, i) => { f.scale.y = 1 + Math.sin(t * 9 + i * 2) * .18; f.rotation.y = t * 2 + i; }); lamps.fire.intensity = 22 + Math.sin(t * 13) * 4; fire.material.color.setHSL(.06 + Math.sin(t * 8) * .015, 1, .55); flag.rotation.y = Math.sin(t * .8) * .25 - .4;
+    const q = 1 - wet * .7; flames.forEach((f, i) => { f.visible = wet < 1; f.scale.set(q, (1 + Math.sin(t * 9 + i * 2) * .18) * q, q); f.rotation.y = t * 2 + i; }); lamps.fire.intensity = wet < 1 ? (22 + Math.sin(t * 13) * 4) * q : 0; fire.material.color.setHSL(.06 + Math.sin(t * 8) * .015, 1, .55); flag.rotation.y = Math.sin(t * .8) * .25 - .4;
     lamps.disco.intensity = beat ? 16 : 0; if (beat) { lamps.disco.color.setHSL(t * .25 % 1, 1, .6); disco.rotation.y = t * 1.5; }
   }
-  return { bake, keep, scene, boxes, circles, surfaces, ground, lakeD, mat, M, mesh, cyl, box, LAKE, LADDER, PEN, roofY, speakers, fridge, grill, bonfire, bucket, tiles, sun, sky, HIIS, setTime, tick, rnd, water };
+  return { quench, bake, keep, scene, boxes, circles, surfaces, ground, lakeD, mat, M, mesh, cyl, box, LAKE, LADDER, PEN, roofY, speakers, fridge, grill, bonfire, bucket, tiles, sun, sky, HIIS, setTime, tick, rnd, water };
 })();

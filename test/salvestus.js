@@ -180,6 +180,9 @@ async function katkine(p, U, url, make) {
   }); must(!n.length, n.slice(0, 8).join(' | '));
 }
 
+// ---------- level 1, the floor one stands on
+OSAD['1 koht'] = { url: '#test', who: 'kerb', sammud: [['sillal', 13.6, .12, 7.4, .1], ['ülakorrusel', 1.8, 3.25, -1.4, 3.2], ['rõdul', 7, 3.25, 0, 3.2], ['trepil', -2.8, 2, -3.8, 1.95]].map(([n, x, y, z, k]) => [n, `(() => { at(${x}, ${z}, ${y}); G.step(.5); return Math.abs(G.P.p.y - ${k}) < .4 || 'y ' + G.P.p.y; })()`, `(() => Math.abs(G.P.p.y - ${k}) < .4 || 'kukkus, y ' + G.P.p.y)()`]) };
+
 // ---------- level 2
 const K = (n, k, pre, edasi, o) => [n, `(() => { const S = G.S, c = G.car, W = G.W, road = z => { c.p.set(W.cx(z) - 1.8, 0, z); c.face = G.cv.yaw = Math.atan(W.slope(z)); c.s = 0; G.P.p.copy(c.p); W.update(z, true); }; G.P.car = true; S.boys = ${k} > 4 ? 5 : 0; S.dt = 31; S.jt = 1; if (${k} >= 12) { S.az = 3300; G.step3(${k}); G.farther(); } else G.step3(${k}); road(${k} < 4 ? 500 : ${k} < 7 ? 3100 : ${k} < 14 ? 3340 : 4040); return (${pre})(S, c, W, road); })()`, `(() => { const S = G.S, c = G.car, W = G.W, road = z => { c.p.set(W.cx(z) - 1.8, 0, z); c.face = G.cv.yaw = Math.atan(W.slope(z)); c.s = 0; G.P.p.copy(c.p); W.update(z, true); }; return (${edasi})(S, c, W, road); })()`, o];
 const poodi = (S, c, W, road) => { road(2960); G.step(.2); return S.k == 4; };
@@ -214,7 +217,7 @@ OSAD['2 geg'] = { url: 'level2.html#test', who: 'habe', sammud: [
   K('Geg räägib', 14, (S, c, W, road) => { road(G.geg.p.z - 2); G.step(.2); G.op('geg'); G.step(4); return S.k == 15; }, S => { G.step(.2); G.op('geg'); return til(() => S.k == 16, 30); }),
   K('Geg läheb pagasnikusse', 14, (S, c, W, road) => { road(G.geg.p.z - 2); G.step(.2); G.op('geg'); return til(() => G.geg.st == 'pagas', 12); }, S => { G.step(.2); G.op('geg'); return til(() => S.k == 16, 30); }),
   K('Võru poole', 16, (S, c, W, road) => { road(5000); c.s = 20; }, (S, c, W, road) => { if (G.geg.st != 'sees') return 'Geg'; road(W.tz + G.PAST + 2); G.step(.2); return S.k == 17; }),
-  K('metsatee', 16, (S, c, W) => { const [x, z, f] = W.sideAt(60); c.p.set(x, 0, z); c.face = f; W.update(z, true); G.step(.2); return S.k == 18; }, (S, c, W) => { const [x, z, f] = W.sideAt(W.GOAL - 2); c.p.set(x, 0, z); c.face = f; G.step(.3); return til(() => S.k == 19, 5); }),
+  K('metsatee', 16, (S, c, W) => { S.kal = 1; G.step(.1); const [x, z, f] = W.sideAt(60); c.p.set(x, 0, z); c.face = f; W.update(z, true); G.step(.2); return S.k == 18; }, (S, c, W) => { const [x, z, f] = W.sideAt(W.GOAL - 2); c.p.set(x, 0, z); c.face = f; G.step(.3); return til(() => S.k == 19, 5); }),
   K('läbi', 18, (S, c, W) => { const [x, z, f] = W.sideAt(W.GOAL - 2); c.p.set(x, 0, z); c.face = f; W.update(z, true); G.step(.3); return S.k == 19; }, S => { G.step(1); return S.k == 19; })
 ] };
 OSAD['2 kalevipoeg'] = { url: 'level2.html#test', who: 'euro', sammud: ['peatub', 'hyppab', 'tostab', 'jookseb', 'paneb', 'raagib', 'joob', 'kukub', 'magab'].map(st => K('Kalevipoeg ' + st, 16, `(S, c, W, road) => { road(W.tz + G.PAST + 2); G.step(.2); return til(() => { if (G.kal.st == 'jookseb' && !G.kal.kiire) G.kal.kiire = 2; return G.kal.st == '${st}' && (G.kal.t > .3 || '${st}' == 'magab'); }, 90); }`, (S, c, W) => { if (!til(() => { if (G.kal.st == 'jookseb') G.kal.kiire = 2; return S.k == 16 && S.kal; }, 120)) return 'kal ' + G.kal.st; G.step(1); if (Math.hypot(c.p.x - W.tx, c.p.z - W.tz) > 40 || G.kal.st != 'magab') return 'auto ' + [c.p.x - W.tx, c.p.z - W.tz]; const [x, z, f] = W.sideAt(60); c.p.set(x, 0, z); c.face = f; G.step(.3); return S.k == 18; })) };
