@@ -6,7 +6,6 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 
 - Q1-5, what is left, small: coming out of Kalda tn 7c/1 Kerb still stands in front of the camera, at P. Pinna 12 a corner of the house covers half the view. One and one of 16 pictures on 5d2f6ec.
 - Q8-2 small: four houses hang above the ground, 1.3 m at most (Pärnu mnt 62/1). Repeated with tools/l4/ohus.js on b1e2fa2, not looked at in a picture.
-- Q6-6 hurts, NOT repaired by 7e7547d. Repeated on bd4ff43. Pink: house 575362 Raekoja plats 13, the 18 m wall from (334.7, -1102.6) to (352.7, -1100.3), completely bare. Cream: house 575022 (Mad Murphy's), the wall from (313.6, -1117.7) to (315.2, -1108.5), one small window now, no door, and the sky still shows through a gap under the roof. To see it: pilt.js "340.7,-1088.7,3.3,.05,6" "300,-1112,95d,.05,4". l4/kohad/raekoja.js.
 - Q1-6, what is left, small: Taltech "Tee ühine külmkapp lahti": Torja drinks somebody's beer (drunk +4.7 before, still counted on bd4ff43). Loomelinnaku hoov "Võta suvaline õlu 6 €": he is not drunk, but the message says "jõid Konna Kõrvits ära".
 - Q3-11 hurts: upright, some lists close by themselves when the finger is lifted: the list opens on finger down (#use, pointerdown), "Kinni" lies under the finger and gets the click. Repeated on 38fc957 with a real tap at Rocca "Osta süüa", Kitsemägi "Pane suurele kitsele nimi" and Lindakivi "Riputa oma pilt": 3 of 3 closed at 390x664, 0 of 3 at 734x343. The tester has it at the tram timetable and the kiosk too; with a longer list another line could be pressed. level4.js. A cure that worked in the page is in q3.md. Not tried on a real iPhone.
 - Q3-14 hurts: after getting off a tram the screen shows only the side of the tram. Seen in the tester's pictures from 19d50df, 4 of 4 stops. osad/tramm.js maha() and camera() in level4.js, which does not count trams.
@@ -87,10 +86,13 @@ kinni.js fills all of it now, "too big to fill" did not come: outside and the fl
 
 ## Being repaired (told by the coordinating session, 04:20)
 
-- l4-x4: Q6-6 and the two Torja leftovers
 - l4-x5: Q3-11, menus, notch (Q4-13), taxi search (Q3-8), handbrake (Q1-9)
 - core, l4-a2: Q3-14
 - l4-x6: gateways through houses (Q6-7)
 - Dropped: K-1b (nobody has such a save), Jõesaare tn (stays)
 
 To repeat when they are in l4.
+
+## False alarms
+
+- Q6-6, bare walls on Raekoja plats: wrong, passed on by the running session twice. Both camera points lie inside the houses that were reported (340.7, -1088.7 in 575362, 300, -1112 in 575022), and near walls are not drawn from inside. Found by the coordinating session, checked here with the outlines of the map data and eight pictures from the open square on 42809fb: every front has windows and doors.
