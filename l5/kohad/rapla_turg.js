@@ -25,7 +25,7 @@
   const sildid = K => PILT ||= K.tex(512, 384, g => { LETID.forEach((l, i) => { const y = i * 64; g.fillStyle = '#f0e6cc'; g.fillRect(0, y, 512, 64); g.strokeStyle = '#4a2a18'; g.lineWidth = 6; g.strokeRect(3, y + 3, 506, 58); g.fillStyle = '#3a2010'; g.font = 'bold 40px Georgia,serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(l.silt, 256, y + 34, 480); }); });
 
   Koht({
-    id: 'rapla_turg', nimi: 'Rapla turg', x: 3525, z: 47137, a: 0, r: 30, kaugus: 300, etak: [9432983, 9697979, 9697977, 9697973, 9697975, 9697976], takso: [-15, 8, 0],
+    id: 'rapla_turg', nimi: 'Rapla turg', x: 3525, z: 47137, a: 0, r: 30, kaugus: 300, etak: [9432983, 9697979, 9697977, 9697973, 9697975, 9697976], takso: [3510, 47145, 0],
     valis(K) {
       const G = () => K.G, o = K.o, PU = 0x8a6038, TU = 0x54361f, VA = 0xe8e0cc, W = K.G?.W;
       const maa = (x, z) => W?.ground ? W.ground(...K.linna(x, z)) - K.g.position.y : 0, M = c => K.mat(c);
