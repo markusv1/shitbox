@@ -173,7 +173,7 @@
     const pick4 = (r, l) => l[r() * l.length | 0];
     function ehitaja(aeg) { // finishes the tiles whose neighbours are known, the nearest first
       const t0 = performance.now(); for (;;) { if (!jarg.length) return; let b = null, bd = 1e9; if (jarg[0].tanav?.too) b = jarg[0]; else { for (const t of jarg) { const d = Math.hypot(t.x + 128 - P.p.x, t.z + 128 - P.p.z); if (d < bd && (t.tanav.N || (t.tanav.N = naabrid(t)))) { bd = d; b = t; } } if (!b) return; jarg.splice(jarg.indexOf(b), 1); jarg.unshift(b); b.tanav.too = ehita(b, b.tanav.N); }
-        let valmis = false; do { if (b.tanav.N.some(n => n.st < 0)) { b.tanav.N = naabrid(b); if (!b.tanav.N) return; } try { valmis = b.tanav.too.next().done; } catch (e) { G.viga('tanav', e); valmis = true; } } while (!valmis && performance.now() - t0 < aeg); if (!valmis) return; jarg.shift(); b.tanav.too = null; b.tanav.N = null; b.tanav.ok = 1; if (bdist(b) < 215) must = 1; if (performance.now() - t0 >= aeg) return; }
+        let valmis = false; do { if (b.tanav.N.some(n => n.st < 0)) { const N = naabrid(b); if (!N) return; b.tanav.N = N; } try { valmis = b.tanav.too.next().done; } catch (e) { G.viga('tanav', e); valmis = true; } } while (!valmis && performance.now() - t0 < aeg); if (!valmis) return; jarg.shift(); b.tanav.too = null; b.tanav.N = null; b.tanav.ok = 1; if (bdist(b) < 215) must = 1; if (performance.now() - t0 >= aeg) return; }
     }
 
     // ---- writing the buffers
