@@ -27,14 +27,36 @@ OSM_MAJA = {'apartments': 'korter', 'dormitory': 'korter', 'residential': 'korte
 OSM_KOHT = {'place_of_worship': 'kirik', 'school': 'kool', 'university': 'kool', 'college': 'kool', 'kindergarten': 'lasteaed', 'hospital': 'tervis', 'clinic': 'tervis', 'theatre': 'kultuur', 'cinema': 'kultuur', 'library': 'kultuur', 'arts_centre': 'kultuur', 'townhall': 'avalik', 'police': 'avalik', 'fire_station': 'avalik',
     'courthouse': 'avalik', 'embassy': 'avalik', 'post_office': 'avalik', 'bus_station': 'jaam', 'ferry_terminal': 'jaam', 'fuel': 'tankla', 'restaurant': 'toit', 'cafe': 'toit', 'bar': 'toit', 'pub': 'toit', 'fast_food': 'toit', 'nightclub': 'toit', 'bank': 'kontor'}
 # houses the register gets wrong, checked by hand: id -> kind
-KASITSI = {583090: 'sport'}
+KASITSI = {583090: 'sport', **dict.fromkeys((591371, 590528, 5334402, 6466435, 7771859, 478340, 453977), 'tankla')}
 NIMI = {571262: 'Kolm Lõvi', 583090: 'HC Gym', 574790: 0}
+
+TREPIKODA = {'paneel9': 22.5, 'paneel16': 22.5, 'hrustsovka': 15.5}      # metres from staircase to staircase, five-floor blocks 15.5, all others 14
 
 ELU = {'korter', 'eramu', 'ridaelamu'}
 PUIDUALA = {'Kalamaja', 'Pelgulinn', 'Kopli', 'Karjamaa', 'Sitsi', 'Kassisaba', 'Kelmiküla', 'Uus Maailm', 'Kitseküla', 'Luite', 'Tatari', 'Veerenni', 'Juhkentali', 'Keldrimäe', 'Kadriorg', 'Raua', 'Torupilli', 'Kompassi', 'Sibulaküla', 'Tõnismäe', 'Lilleküla', 'Tondi', 'Sikupilli', 'Kurepõllu', 'Uuslinn', 'Paljassaare', 'Merimetsa', 'Pelguranna', 'Mõigu', 'Sadama', 'Nõmme', 'Hiiu', 'Kivimäe', 'Pääsküla', 'Rahumäe', 'Järve', 'Männiku', 'Liiva'}
 VANAD_KESKLINNAD = {'Vanalinn', 'Südalinn', 'Tõnismäe', 'Kompassi', 'Raua', 'Kadriorg', 'Tatari', 'Sibulaküla', 'Maakri', 'Sadama', 'Keldrimäe', 'Torupilli', 'Uus Maailm', 'Kassisaba', 'Kelmiküla', 'Kalamaja'}
-# the register writes 1946 for 'old, nobody knows': in these quarters such small houses are pre-war
-TEADMATA = PUIDUALA - {'Pelguranna', 'Sitsi', 'Karjamaa', 'Kopli', 'Merimetsa', 'Lilleküla', 'Männiku', 'Tondi'}
+# true years of houses the register has wrong or not at all: the inventory of the city's building department (uuringud.tallinn.ee, file 1643) and the heritage list
+AASTA = {
+    'Auru tn 1': 1934, 'C. R. Jakobsoni tn 14': 1880, 'C. R. Jakobsoni tn 14/1': 1880, 'Estonia pst 17': 1906, 'Gonsiori tn 5a': 1935, 'Hariduse tn 1': 1901, 'Hariduse tn 11': 1937, 'Hariduse tn 2': 1938,
+    'Hariduse tn 8': 1939, 'J. Kunderi tn 15': 1880, 'J. Kunderi tn 15/1': 1880, 'J. Kunderi tn 15/2': 1880, 'J. Kunderi tn 15/4': 1880, 'Jakobi tn 17': 1937, 'Juhkentali tn 16/1': 1910, 'Kastani tn 9': 1912,
+    'Kaupmehe tn 2': 1935, 'Kentmanni tn 19': 1932, 'Kivisilla tn 4': 1936, 'Koidu tn 113a': 1939, 'Koidu tn 113b': 1939, 'Lastekodu tn 43': 1910, 'Lastekodu tn 45': 1910, 'Lembitu tn 3': 1938,
+    'Liivalaia tn 19': 1929, 'Luha tn 37': 1899, 'Luha tn 38': 1880, 'Luite tn 8': 1939, 'Lõuna tn 15': 1912, 'Maakri tn 25': 1900, 'Maakri tn 29': 1899, 'Mardi tn 1': 1890,
+    'Masina tn 2': 1882, 'Narva mnt 10': 1939, 'Narva mnt 15': 1935, 'Narva mnt 17': 1940, 'Narva mnt 18': 1939, 'Narva mnt 20': 1903, 'Narva mnt 81': 1870, 'Narva mnt 91': 1884,
+    'P. Süda tn 1': 1910, 'Paadi tn 4': 1905, 'Paldiski mnt 19': 1870, 'Pirita tee 12': 1912, 'Pirita tee 20/4': 1914, 'Pärnu mnt 102': 1912, 'Pärnu mnt 132': 1930, 'Pärnu mnt 21': 1937,
+    'Pärnu mnt 37': 1928, 'Ravi tn 17': 1936, 'Roosikrantsi tn 16': 1936, 'Roosikrantsi tn 4': 1929, 'Roosikrantsi tn 4C': 1937, 'Roosikrantsi tn 7': 1930, 'Sakala tn 12': 1936, 'Sakala tn 19': 1884,
+    'Sakala tn 23a': 1907, 'Sakala tn 4': 1936, 'Suitsu tn 28': 1910, 'Tartu mnt 39': 1938, 'Tartu mnt 51': 1939, 'Tartu mnt 6': 1936, 'Tartu mnt 62/1': 1911, 'Tartu mnt 73': 1881,
+    'Tartu mnt 81': 1910, 'Tatari tn 1/1': 1919, 'Tatari tn 1/2': 1920, 'Tatari tn 54': 1902, 'Tatari tn 6': 1936, 'Toom-Kuninga tn 12': 1882, 'Toom-Kuninga tn 20': 1914, 'Toom-Kuninga tn 20d': 1930,
+    'Toom-Kuninga tn 26': 1911, 'Torupilli ots 2': 1900, 'Tuukri põik 10': 1890, 'Tuukri põik 10a': 1890, 'Tuukri põik 6/1': 1903, 'Tuukri tn 11': 1899, 'Tuukri tn 48': 1903, 'Tuvi tn 18': 1933,
+    'Tõnismägi 11': 1904, 'Tõnismägi 16a': 1940, 'Tõnismägi 5b': 1935, 'Vana-Lõuna tn 41': 1936, 'Viadukti tn 28': 1934, 'Võistluse tn 10': 1883, 'Võistluse tn 8': 1883,
+}
+# 1885, 1940, 1946 and 1961 are filler years of the register ("old, nobody knows"). 1946 on a small house is a pre-war wooden house, everywhere but in these quarters of workers' blocks
+TOOLISED = {'Pelguranna', 'Sitsi', 'Merimetsa'}
+def aasta(y, k, f, A, asum):                                     # -> the year the style is chosen by
+    if y == 1946 and k in ('korter', 'eramu', 'ridaelamu', 'muu') and f <= 3 and A < (420 if f < 3 else 330) and asum not in TOOLISED: return 1928 if k != 'eramu' and f >= 2 and A > 170 else 1912
+    if y < 1958 and y > 1900 and k == 'korter' and f >= 7 and asum not in VANAD_KESKLINNAD: return 1975
+    if y < 1956 and k == 'korter' and f == 5 and asum not in VANAD_KESKLINNAD: return 1963
+    if y == 1961 and k == 'korter' and 2 <= f <= 3 and A > 250: return 1955
+    return y
 AEDLINN = {'Nõmme', 'Hiiu', 'Kivimäe', 'Pääsküla', 'Rahumäe', 'Järve', 'Männiku', 'Liiva', 'Lilleküla', 'Merivälja', 'Pelguranna'}
 
 def kind(kood, nim, tyyp, A, f, H, osm, koht, asum):
@@ -58,8 +80,7 @@ def kind(kood, nim, tyyp, A, f, H, osm, koht, asum):
     return k
 
 # y: year of first use, or the guess from the neighbours when the register has none
-def stiil(k, y, f, A, asum, H, nim, kivi, tyyp, L):
-    if y == 1946 and asum in TEADMATA and f <= 3 and A < 500: y = 1925 if A > 130 and f == 2 and not kivi else 1910
+def stiil(k, y, f, A, asum, H, nim, kivi, tyyp, L, osa=''):
     vana = y < 1945
     if tyyp == 'Vare': return 'paekivi'
     if k in ('ehitus', 'tehno', 'tankla', 'parkla', 'garaaz', 'kuur', 'ladu', 'ridaelamu', 'kirik'):
@@ -76,10 +97,11 @@ def stiil(k, y, f, A, asum, H, nim, kivi, tyyp, L):
         return 'eramu_nouk' if y < 1992 else 'eramu_uus'
     if k == 'korter':
         if vana:
-            if f <= 3 and asum in PUIDUALA and not kivi: return 'tallinnamaja' if y >= 1922 and f >= 2 and A > 130 else 'puit'
+            if f <= 3 and asum in PUIDUALA and not (kivi or f == 3 and y < 1920 and A > 420): return 'tallinnamaja' if y >= 1922 and f >= 2 and A > 130 else 'puit'
             if f <= 2: return 'eramu_vana'
             return 'juugend' if y < 1920 else 'funk'
         if y < 1958: return 'stalin' if f >= 2 else 'eramu_nouk'
+        if f == 5 and 1971 <= y < 1993 and osa in ('Lasnamäe', 'Haabersti'): return 'paneel9'
         if y < 1993: return 'paneel16' if f >= 12 else 'paneel9' if f >= 6 else 'hrustsovka' if f >= 4 else 'tellis'
         return 'uuskorter'
     if k in ('pood', 'toit'):

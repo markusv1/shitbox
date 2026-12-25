@@ -6,12 +6,12 @@
   // pieces of the atlas: u0, v0, u1, v1
   const LP = 'toostus_lapid', GAR = [.004, .504, .496, .996], GRAF = [.504, .504, .996, .996], SEG = [.004, .254, .496, .496], AKEN = [.004, .004, .496, .246], HV = [.504, .004, .746, .496], LUUK = [.754, .004, .996, .496];
   const jrk = (r, l) => l[r() * l.length | 0], tumm = (c, f) => { const k = i => clampv(round((c >> i & 255) * f), 0, 255) << i; return k(16) | k(8) | k(0); };
-  const sari = (p, q) => { const dx = q[0] - p[0], dz = q[1] - p[1], len = hypot(dx, dz) || .01; return { x0: p[0], z0: p[1], x1: q[0], z1: q[1], len, nx: dz / len, nz: -dx / len }; };
+  const sari = (p, q) => { const dx = q[0] - p[0], dz = q[1] - p[1], len = hypot(dx, dz) || .01; return { i: 0, x0: p[0], z0: p[1], x1: q[0], z1: q[1], len, nx: dz / len, nz: -dx / len }; };
   const nimi = (v, l) => typeof v == 'number' ? World[l][v] : v;
   // t metres from the left end as seen from the street
   const pt = (e, t, y, o = 0) => { const a = t / e.len; return [e.x1 + (e.x0 - e.x1) * a + e.nx * o, y, e.z1 + (e.z0 - e.z1) * a + e.nz * o]; };
   let nihe = 0; // whole repeats added to u, so that every wall has its own lit windows
-  const ruut = (E, e, t0, t1, y0, y1, o, layer, u, col) => { if (u) { if (layer === LP) nihe++; u = [u[0] + nihe, u[1], u[2] + nihe, u[3]]; } E.nelik(pt(e, t0, y0, o), pt(e, t1, y0, o), pt(e, t1, y1, o), pt(e, t0, y1, o), { layer, uv: u && [[u[0], u[1]], [u[2], u[1]], [u[2], u[3]], [u[0], u[3]]], col }); };
+  const ruut = (E, e, t0, t1, y0, y1, o, layer, u, col) => { if (o > .02 && E.n > 600 && (E.n > 660 || !u)) return; if (u) { if (layer === LP) nihe++; u = [u[0] + nihe, u[1], u[2] + nihe, u[3]]; } E.nelik(pt(e, t0, y0, o), pt(e, t1, y0, o), pt(e, t1, y1, o), pt(e, t0, y1, o), { layer, uv: u && [[u[0], u[1]], [u[2], u[1]], [u[2], u[3]], [u[0], u[3]]], col }); };
   const varv = (m, t0, t1) => { const v = m.k / 4; return [t0 / 3, v + .03, t1 / 3, v + .22]; };
   // far away the core only wants whole walls
   const kaug = (E, e, y0, y1, M, col, bays, floors) => { if (!varjus(E, e, y1)) E.sein(e, y0, y1, M && M.k == null && bays ? M.l : null, { col, bays, floors }); }, varjus = (E, e, y1) => e.shared && e.shared.h != null && e.shared.y + e.shared.h * .95 > (E.b0.y || 0) + y1;
@@ -20,7 +20,7 @@
     const L = t1 - t0, H = y1 - y0; if (L < .02 || H < .02) return; if (E.kaugel) return void (t0 < .01 && t1 > e.len - .01 && !o && kaug(E, e, y0, y1, null, M.k == null ? tumm(col ?? 0xffffff, .82) : col)); if (varjus(E, e, y1)) return;
     if (M.k != null) return ruut(E, e, t0, t1, y0, y1, o, M.l, varv(M, t0, t1), col);
     if (M === PAN) { const n = E.n > 480 ? 1 : clampv(round(H / 1.5), 1, 9); for (let i = 0; i < n; i++) ruut(E, e, t0, t1, y0 + H * i / n, y0 + H * (i + 1) / n, o, M.l, [t0 / 6, .015, t1 / 6, .28], col); return; }
-    const w = 2 * M.s * M.w, n = clampv(ceil(L / (w * 1.15)), 1, E.n > 520 ? 1 : E.n > 380 ? 4 : 24); for (let i = 0; i < n; i++) { const k = (i % 2 ? -1 : 1) * M.s * min(1, L / n / w); ruut(E, e, t0 + L * i / n, t0 + L * (i + 1) / n, y0, y1, o, M.l, [-k, 0, k, H / M.h], col); }
+    const w = 2 * M.s * M.w, n = clampv(ceil(L / (w * 1.15)), 1, E.n > 460 ? 1 : E.n > 340 ? 3 : 24); for (let i = 0; i < n; i++) { const k = (i % 2 ? -1 : 1) * M.s * min(1, L / n / w); ruut(E, e, t0 + L * i / n, t0 + L * (i + 1) / n, y0, y1, o, M.l, [-k, 0, k, H / M.h], col); }
   };
   // wall with window bays; holes: [t0, t1] where no window may be, rows: floors
   const sein = (E, e, y0, y1, M, o = {}) => {
@@ -28,7 +28,7 @@
     if (e.shared) return tyhi(E, e, 0, L, y0, y1, M, col), [];
     const n = aknad && M.k == null ? floor((L - vaba * 2) / (M.w * .82 * samm)) : 0; if (n < 1) return tyhi(E, e, 0, L, y0, y1, M, col, off), [];
     if (E.kaugel) return kaug(E, e, y0, y1, M, col, n, rows), [];
-    const bw = min(M.w * samm * (M === PAN ? 1.4 : 1.22), (L - vaba * 2) / n), a = (L - bw * n) / 2, tyhik = i => vahe && n > vahe && i % vahe == (n % vahe >> 1), kinni = i => tyhik(i) || augud.some(q => q[1] > a + bw * (i + .12) && q[0] < a + bw * (i + .88));
+    const bw = min(M.w * samm * (M === PAN ? 1.4 : 1.22), (L - vaba * 2) / n), a = (L - bw * n) / 2, tyhik = i => vahe && E.n < 420 && n > vahe && i % vahe == (n % vahe >> 1), kinni = i => tyhik(i) || augud.some(q => q[1] > a + bw * (i + .12) && q[0] < a + bw * (i + .88));
     tyhi(E, e, 0, a, y0, y1, M, col, off); tyhi(E, e, L - a, L, y0, y1, M, col, off);
     for (let i = 0; i < n;) { let j = i + 1; const k = kinni(i), v = tyhik(i); while (j < n && kinni(j) == k && !v && !tyhik(j)) j++;
       if (!k) ruut(E, e, a + bw * i, a + bw * j, y0, y1, off, M.l, [i, 0, j, rows], col);
@@ -51,7 +51,7 @@
     return { b, E, R, Y, k: nimi(b.k, 'KIND'), H: b.h, A, c, S, pikk, lai: q, old, uus, pohi: b.linnaosa?.startsWith('Põhja'), M: Y + b.h };
   };
   // foundation down the slope and the metal edge of the roof
-  const sokkel = (h, col = 0x8d8a84) => { const all = min(-1.2, (h.b.all || 0) - .3); for (const { e } of h.S) if (e.len > .3 && !e.shared) ruut(h.E, e, 0, e.len, all, h.Y + .02, .03, 0, null, col); };
+  const sokkel = (h, col = 0x8d8a84) => { const all = (h.b.all || 0) - 2.1; for (const { e } of h.S) if (e.len > .02 && !varjus(h.E, e, h.M)) ruut(h.E, e, 0, e.len, all, h.Y + .02, .03, 0, null, col); };
   const serv = (h, y, col, t = .28, o = .1) => { if (h.S.length < 40) for (const { e } of h.S) if (!e.shared) h.E.nelik(pt(e, -o, y - t, o), pt(e, e.len + o, y - t, o), pt(e, e.len + o, y + .03, o), pt(e, -o, y + .03, o), { col }); };
   const lame = (h, col, b = h.b) => h.E.katus(b, { t: 'lame', h: 0, layer: 0, col });
   // a gabled roof of our own over four corners; walls stand to y, the ridge is H higher
@@ -83,7 +83,7 @@
   const kohad = (e, u, n, w) => { const l = []; for (let i = 0; i < n; i++) { const t = e.len * (i + .5) / n; if (t > w / 2 + .5 && t < e.len - w / 2 - .5 && !u.some(k => abs(k[1] - t) < w / 2 + 1.1)) l.push(t); } return l; };
   const silt = (h, text, o) => { const s = h.S.find(s => s.u.length) || h.S[0]; if (!s || !text) return; const w = min(o.w || 4, s.e.len - .4); if (w > 1) h.E.silt(s.u[0] ? s.u[0][2] : s.e, text, { y: h.Y + 3, h: .6, bg: '#24282c', fg: '#f3efe2', ...o, w }); };
   const SILDID = { toostus: ['OSAÜHING PALK HILINEB', 'REMONT JA MUUD VABANDUSED', 'TEHAS NR 7, TEISED PÕLESID', 'PÄEVI ÕNNETUSETA: 0', 'METALL JA PEAVALU', 'KEEVITUS, LÕIKUS, KIRUMINE', 'VAHETUS LÕPPES 1991', 'DIREKTOR ON LÕUNAL', 'SAUNAAHJUD JA SÜÜTUNNE', 'TÖÖ KIIDAB AGA EI MAKSA'],
-    ladu: ['LADU 4, LAOMEES MAGAB', 'KAUP TULEB HOMME', 'ALUSEID EI ANNA', 'KÕIK LÄKS SAATUSEGA ROOTSI', 'EI OLE LAOS, EI TULE KA', 'LAADIMINE ENNE KELLA 7 VÕI ÜLDSE MITTE', 'KÜLMLADU, SOE ÕLU', 'TÕSTUK ON KATKI, SELG KA', 'PALUN MITTE MAGADA RAMBI PEAL'],
+    ladu: ['LADU 4, LAOMEES MAGAB', 'KAUP TULEB HOMME', 'ALUSEID EI ANNA', 'KÕIK LÄKS KOGEMATA ROOTSI', 'EI OLE LAOS, EI TULE KA', 'LAADIMINE ENNE KELLA 7 VÕI ÜLDSE MITTE', 'KÜLMLADU, SOE ÕLU', 'TÕSTUK ON KATKI, SELG KA', 'PALUN MITTE MAGADA RAMBI PEAL'],
     garaaz: ['ÜHISTU VIIMANE KÄIK', 'ÄRA PARGI ETTE, LASEN REHVID TÜHJAKS', 'SIIN POLE MIDAGI VARASTADA', 'NAISED EI TEA SEDA KOHTA', 'REHVIVAHETUS JA NUTT', 'ÜHISTU TAGURPIDI', 'KANISTRID TAGASI TUUA', 'OPEL SEES, ÄRA KÜSI', 'BOKS 13 VÕLGNEB KÕIGILE'],
     tehno: ['KÕRGEPINGE, MADAL PALK', 'ÄRA KATSU, VANJA KATSUS', 'ELU OHTLIK', 'ELEKTER ON, RAHA EI OLE'], katel: ['KATLAMAJA, SEES ON SOE', 'KÜTAME NII KUIS JÕUAME'],
     ehitus: ['VALMIB VAREM VÕI HILJEM', 'KIIVER PÄHE, PILL KOTTI', 'EHITAJA ON PAUSIL', 'VALMIS 2019', 'NAABRID JUBA KAEBASID', 'MÜÜA KORTER, SEINAD LISATASU EEST'], pae: ['AJALOOLINE HOONE, VETS KATKI', 'EHTNE PAEKIVI, VÕLTS BOHEEM', 'SIIN TEHTI KUNAGI TÖÖD'], vare: ['MÜÜA, KATUS PUUDUB', 'VARISEB, AGA AUSALT'] };
@@ -98,6 +98,7 @@
     let i = 0; for (const s of S) for (const [, , d] of s.u) uks(h, d, { w: i ? 1.1 : 1.9, h: i++ ? 2.1 : 2.6, col: jrk(R, [0x3f5a4a, 0x5a4030, 0x25282b]) }); if (b.name) silt(h, b.name.toUpperCase(), { y: Y + 3.1, w: clampv(b.name.length * .4, 2, 8), h: .6 }); return true; };
   // ---- limestone
   const paekivi = h => {
+    if (h.teada === undefined) { h.teada = teada(h); if (h.teada && h.teada[0] != 'pae') return toostus(h); }
     const { b, E, R, Y, H, S, c } = h, tt = h.teada || 0, col = tt[0] == 'pae' && tt[1] || jrk(R, PAEV), f = max(1, b.f), vana = !b.year || b.year < 1960, puhas = ['pood', 'toit', 'kontor', 'hotell', 'kultuur', 'korter', 'avalik'].includes(h.k) || b.year > 1990, vaike = h.A < 90 || H < 3.4, elevaator = f < 3 && H > 14 && h.A > 150, viilk = c && !tt[2] && h.lai < 34 && H > 4 && !elevaator && R() < (h.pikk > 60 ? .45 : .8), HR = viilk ? min(H * .42, h.lai * (f > 2 ? .3 : .22) + .6) : 0, lisa = tt[2] ? H / max(3, f) : !viilk && puhas && f > 1 && H / f > 3 && h.A > 250 && R() < .6 ? H / f : 0, y1 = Y + H - HR - lisa, rows = max(1, min(f - (lisa ? 1 : 0), round((y1 - Y) / 2.6)) || 1), rr = rows == 1 && y1 - Y > 7.4 ? 2 : rows, samm = jrk(R, [.86, 1, 1, 1.14, 1.3]), vahe = h.pikk > 26 ? jrk(R, [0, 0, 4, 5, 7]) : 0, voo = R() < .5;
     for (const { e, u } of S) sein(E, e, Y, y1, PAE, { col, rows: rr, samm, vahe, augud: u.map(k => [k[1] - 1.2, k[1] + 1.2]), aknad: !vaike && !elevaator });
     if (vaike && !elevaator) for (const { e, u } of S) if (e.len > 3.4 && !e.shared) for (const t of kohad(e, u, max(1, round(e.len / 4)), 1.2)) ruut(E, e, t - .55, t + .55, Y + 1.1, Y + 2, .04, LP, AKEN, 0xe8e4dc);
@@ -112,7 +113,7 @@
   };
   // ---- factories
   const toostus = h => {
-    const { b, E, R, Y, H, S, c } = h, f = max(1, b.f), tt = h.teada = teada(h), t = R(), liik = tt ? 'tellis' : h.uus ? 'plekk' : h.old ? 'tellis' : !b.year && h.pohi && t < .4 ? 'tellis' : f > 2 || t < .42 ? 'paneel' : t < .82 ? 'tellis' : 'plekk'; if (tt[0] == 'kaar' && kaared(h)) return; if (tt ? tt[0] == 'pae' : h.old && R() < .22 && f < 4) return paekivi(h);
+    const { b, E, R, Y, H, S, c } = h, f = max(1, b.f), tt = h.teada = h.teada || teada(h), t = R(), liik = tt ? 'tellis' : h.uus ? 'plekk' : h.old ? 'tellis' : !b.year && h.pohi && t < .4 ? 'tellis' : f > 2 || t < .42 ? 'paneel' : t < .82 ? 'tellis' : 'plekk'; if (tt[0] == 'kaar' && kaared(h)) return; if (tt ? tt[0] == 'pae' : h.old && R() < .22 && f < 4) return paekivi(h);
     if (liik == 'plekk' && !tt) return plekk(h, 0);
     const M = liik == 'paneel' && !tt ? PAN : TEL, punane = h.old || R() < .35, col = tt[0] == 'punane' ? tt[1] : tt[0] == 'valge' ? jrk(R, TINT.valge) : M === PAN ? jrk(R, [0xe2e0d8, 0xd6d4cc, 0xc8ccca, 0xe8e0cc]) : jrk(R, punane ? TINT.punane : R() < .85 ? TINT.valge : TINT.muu), rows = f > 1 ? min(f, round(H / 2.6)) : H > 7.6 ? 2 : 1, HR = 0, viilk = c && f < 4 && h.lai < 26 && H > 5 && M === TEL && R() < .5, hr = viilk ? min(H * .35, h.lai * .16 + .5) : 0, saeg = !viilk && c && h.lai > 20 && f == 1 && M === TEL && R() < .6, y1 = Y + H - hr - (saeg ? min(2.6, H * .3) : 0), gt = min(3.4, (y1 - Y) / rows * .82), gc = jrk(R, RAUD), plaan = [];
     for (const s of S) { const { e, u } = s, vv = h.A > 180 && e.len > 14 && !e.shared && (u.length || R() < .45) ? kohad(e, u, max(1, round(e.len / 18)), 3.6).slice(0, 5) : []; const torn = M === PAN && f > 2 && e.len < 24 && e.len > 7 && !e.shared && R() < .8; sein(E, e, Y, y1, M, { col, rows, aknad: !torn, augud: [...u.map(k => [k[1] - .9, k[1] + .9]), ...vv.map(t => [t - 2, t + 2])] }); for (const t of vv) { const roll = R() < .5; varav(h, e, t, 3.4, gt, { u: roll ? SEG : GAR, col: roll ? 0xc6cacc : gc }); } if (torn) plaan.push(e); }
