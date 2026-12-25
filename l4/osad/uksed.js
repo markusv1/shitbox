@@ -110,7 +110,7 @@
     function aita() { const s = A.soov; fx('pick'); G.add(20, s[2]); A.tuju = 'kutse'; A.t = 0; ytle(A.hy, uus(KUTSE), 3); }
 
     // ---- the pushing contest
-    let el = null; const hud = t => { if (!t) return void (el && (el.style.display = 'none')); if (!el) { el = document.createElement('div'); el.style.cssText = 'position:fixed;left:50%;top:22%;transform:translateX(-50%);font:bold 20px system-ui;color:#fff;background:#000a;padding:6px 14px;border-radius:10px;z-index:4;pointer-events:none;white-space:nowrap'; document.body.appendChild(el); } el.style.display = ''; if (el.textContent != t) el.textContent = t; };
+    let el = null; const hud = t => { if (!t) return void (el && (el.style.display = 'none')); if (!el) { el = document.createElement('div'); el.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);font:bold 20px system-ui;color:#fff;background:#000a;padding:6px 14px;border-radius:10px;z-index:4;pointer-events:none;white-space:nowrap'; document.body.appendChild(el); } el.style.display = ''; el.style.top = `calc(env(safe-area-inset-top, 0px) + ${innerHeight > innerWidth ? 252 : 66}px)`; if (el.textContent != t) el.textContent = t; };
     function suru() {
       const a = A, d = a.d, [x, z] = koht(d, .95), f = atan2(d.x - x, d.z - z); a.st = 'voitlus'; a.t = 0; a.v = a.jalg ? .55 : .4; a.siht = .55; a.hoog = 0;
       a.sc = P.sc = { x, y: P.p.y, z, face: f, cam: [f + .75, .22, d.toas ? 2.2 : 3.2], eye: 1.4, out: [P.p.x, P.p.y, P.p.z, f], pose: (m, t) => { G.pose(m, t, 0); const k = a.hoog; m.body.rotation.x = .3 + k * .15; for (const h of [m.armL, m.armR]) { h.rotation.x = -1.45; h.userData.k.rotation.x = -.35 + k * .3; } m.legL.rotation.x = -.45; m.legL.userData.k.rotation.x = .6; m.legR.rotation.x = .3; } };
@@ -136,7 +136,7 @@
     function looPeremees(x, y, z, kes, tyyp) {
       const per = mees(kes, x, y, z, atan2(P.p.x - x, P.p.z - z)); K = { per, f: P.f, tyyp, t: 0, lyyb: 0, loodud: 1, cd: 1.6, p0: [x, y, z] }; P.f?.inimesed.push(per);
       if (tyyp == 'suss') { const s = new T.Mesh(new T.BoxGeometry(.13, .09, .34), G.mat(0xb03a5a)); s.position.set(0, -.06, .08); per.k.hand?.add(s); ytle(per, uus(SUSS)); }
-      else if (tyyp == 'ment') { ytle(per, uus(MENT), 3.4); fx('ring'); G.hiljem(2, () => { if (!G.lugu1) G.varu.politsei?.helista?.('vargus', 18); }); }
+      else if (tyyp == 'ment') { ytle(per, uus(MENT), 3.4); fx('ring'); S().kaebus = 30; } // indoors they would give up at once: they are there when he comes out
       else { ytle(per, uus(ANNAB), 3); G.hiljem(1.8, () => { if (K?.per === per) joo(per, per.nimi, 'jõid võõra köögis'); }); }
     }
     function peremees() { // a flat door: he comes out onto the stairs
@@ -172,6 +172,7 @@
       aeg += dt; const s = S(); if (oliKell !== null && G.S.kell < oliKell - 1) { s.paev++; s.d = {}; } oliKell = G.S.kell;
       if (P.f !== oliF) { oliF = P.f; if (A && (A.d.toas || P.f)) kinni(); kellad = null; if (P.f?.r?.b) korterid(P.f); }
       const q = s.sees; if (K) peremehega(dt, t); else if (q && P.f?.r.id == q.id && !G.siire) { const [x, z] = vabaKoht(1.9); looPeremees(x, P.p.y, z, q.kes, q.tyyp); } else if (q && !P.f && !G.siire && S().sees && !A) { if ((q.n += dt) > 8) s.sees = null; }
+      if (s.kaebus > 0 && !P.f && !G.siire) { s.kaebus -= dt; if (G.lugu1) s.kaebus = 0; else if (G.varu.politsei?.helista?.('kaklus', 4)) { s.kaebus = 0; const q = G.S.politsei; if (q) q.tase = max(q.tase || 0, .8); } } // (one call alone only sends a car past: forcing a door is worth a chase)
       if (kellad) { kellad.t += dt; if (hyp(P.p.x - kellad.d.x, P.p.z - kellad.d.z) > 7) { jooksis(kellad.d, 40); kellad = null; } }
       if (!A) return; const a = A, d = a.d; a.t += dt;
       if (a.g) { a.nurk += (a.siht - a.nurk) * min(1, dt * 7); a.leht.rotation.y = -a.nurk; if (a.st != 'ukselt') { const m = a.mees.k; G.pose(m, t, 0); if (a.st == 'voitlus') { for (const h of [m.armL, m.armR]) h.rotation.x = -1.4; m.body.rotation.x = .2 + (1 - a.v) * .2; } else { m.armR.rotation.x = a.tuju == 'saada' ? -1.2 - sin(t * 7) * .5 : -.1; m.head.rotation.y = sin(t * 1.7) * .2; } } }
@@ -196,6 +197,7 @@
       if (A) { const d = A.d; if (d.kodu) ilma(d); if (hyp(P.p.x - d.x, P.p.z - d.z) > 2.6) return;
         if (A.st == 'haal') lisa('koputa', 'Koputa uuesti', () => { fx('hit'); A.q.n++; if (juh() < .55 || api.test?.tulem == 'lahti') avaneb(); else { A.t = 0; ytle(A.hy, uus(HAAL2), 3); } });
         if (A.st != 'lahti' || A.t < .6) return;
+        for (let i = o.length; i--;) if (o[i].id == 'saimet') o.splice(i, 1); // the door has its own
         if (A.tuju == 'kutse') { lisa('uks_astu', d.toas ? 'Võta pits' : 'Astu sisse', astu); lisa('uks_vaba', 'Vabanda', vabandab); }
         else if (A.tuju == 'soov') { lisa('uks_aita', A.soov[1], aita); lisa('uks_sisse', 'Suru sisse', suru); }
         else { lisa('uks_sisse', 'Suru sisse', suru); if (!A.jalg) lisa('uks_jalg', 'Pane jalg vahele', jalg); else if (!A.kus && G.S.saimet?.n !== undefined && A.h % 2 == 0) lisa('uks_saimet', 'Küsi Saimetit', saimet); else lisa('uks_vaba', 'Vabanda', vabandab); }
