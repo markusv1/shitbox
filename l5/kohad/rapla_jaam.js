@@ -180,6 +180,7 @@
           B(X0, Y - .2, Z0, X1, Y, Z1, 0x4a4e56); B(X0, Y, 21.05, X1, Y + .008, 21.85, 0x6a6e76); B(X0, Y + 2.45, Z0, X1, Y + 2.55, Z1, VALGE);
           for (const [z0, z1] of [[Z0 - .1, Z0], [Z1, Z1 + .1]]) { const uks = z0 < 21; for (const [a, b] of uks ? [[X0, 7.1], [8.9, X1]] : [[X0, X1]]) { B(a, Y, z0, b, Y + .85, z1, VALGE); K.takista(a, Y, z0, b, Y + 2.4, z1); } B(X0, Y + 1.95, z0, X1, Y + 2.45, z1, VALGE); for (let x = X0; x <= X1; x += 2) if (!uks || x < 6.5 || x > 9.5) B(x - .09, Y + .85, z0, x + .09, Y + 1.95, z1, 0x3a3d42); }
           for (const x of [7.1, 8.9]) B(x - .08, Y, Z0 - .12, x + .08, Y + 1.95, Z0 + .03, ORANZ);
+          B(7.18, Y, Z0 - .09, 8.82, Y + 1.95, Z0 - .05, ORANZ); B(7.4, Y + .9, Z0 - .05, 8.6, Y + 1.75, Z0 - .04, 0x1c252e); B(7.98, Y, Z0 - .05, 8.02, Y + 1.95, Z0 - .035, 0x3a3d42); K.takista(7.1, Y, Z0 - .1, 8.9, Y + 2.4, Z0);
           for (const [x0, x1] of [[X0 - .15, X0], [X1, X1 + .15]]) { B(x0, Y, Z0, x1, Y + 2.45, Z1, VALGE, true); B(x0 - .02, Y, 21, x1 + .02, Y + 2.1, 21.9, 0x5a6068); B(x0 - .03, Y + 1, 21.15, x1 + .03, Y + 1.85, 21.75, 0x1c252e); }
           for (const z of [20.55, 22.35]) B(X0, Y + 2.4, z - .1, X1, Y + 2.45, z + .1, c(0xfff6e0, { emissive: 0xfff0d0 }));
           for (const x of [3, 8, 13]) K.valgus(x, Y + 2.2, 21.45, 0xfff2e0, 3.5, 6);
