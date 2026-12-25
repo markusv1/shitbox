@@ -69,7 +69,7 @@
   const RPX = 256, SH = 256, X0 = 1159.2, Z0 = -687.4, A0 = -.4115;
   const CA = Math.cos(A0), SA = Math.sin(A0), lo = ([x, z]) => { const a = x - X0, b = z - Z0; return [a * CA - b * SA, a * SA + b * CA]; };
   const maaf = K => { const W = K.G?.W, h = W?.ground?.(X0, Z0); return typeof h == 'number' && isFinite(h) ? (x, z) => { const q = W.ground(X0 + x * CA + z * SA, Z0 - x * SA + z * CA); return isFinite(q) ? q - h : 0; } : () => 0; };
-  const mees = (K, x, z, a, nimi, jutt, look = {}, pose = 'seisab', y) => K.inimene({ x, z, a, nimi, jutt, look, pose, ...(y ? { y } : {}) }), joo = (K, d) => { K.G.S.drunk = clamp((K.G.S.drunk || 0) + d, 0, 70); };
+  const mees = (K, x, z, a, nimi, jutt, look = {}, pose = 'seisab', y) => K.inimene({ x, z, a, nimi, jutt, look, pose, ...(y ? { y } : {}) }), joo = (K, d) => { K.G.S.drunk = clamp((K.G.S.drunk || 0) + d, 0, 100); };
   const r4 = (x0, z0, x1, z1) => [[x0, z0], [x1, z0], [x1, z1], [x0, z1]]; // an outline in the order the map uses
   const PANK = [[1184, -717.2], [1182.4, -677.2], [1135.9, -697.5], [1170.4, -731]].map(lo), KUUP = [[1170.4, -731], [1163.1, -723.9], [1143.8, -705.1], [1127.4, -722.7], [1144.4, -749.9], [1164.9, -737]].map(lo);
   const [NE, SE, SW, NW] = PANK, TY = 38; // corners; height of the terrace floor

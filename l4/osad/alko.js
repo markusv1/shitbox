@@ -74,7 +74,7 @@ Kali Vana Hea;energia;0;1.4;0;kaine;naer;#4a2a10;#d8b060;p;vanaema lubab;mul on 
   Osa(G => {
     const { T, P, W, say, toast, add, op, pick, clamp } = G, KAUP = TABEL, leia = k => KAUP.find(p => p.k == k);
     const J = () => { const s = G.S.alko; if (!s || !s.kott) G.S.alko = { kott: [], paev: 1, kell: null, dok: 0, maits: 0, ostud: 0, kiire: 0, ...s }; return G.S.alko; };
-    const lahti = () => { const h = G.S.kell; return h >= 10 && h < 22; };
+    const oo = () => G.S.kell >= 22 || G.S.kell < 10, lahti = () => !oo() || G.S.lugu?.id != 'enne_kummet'; // only that mission has the shop closing at ten; otherwise they sell at night too, quietly
     let vii = {}; const jarg = (n, l) => { let i; do i = Math.random() * l.length | 0; while (l.length > 1 && i === vii[n]); vii[n] = i; return l[i]; };
 
     // ---------- the thing in the hand
@@ -88,7 +88,7 @@ Kali Vana Hea;energia;0;1.4;0;kaine;naer;#4a2a10;#d8b060;p;vanaema lubab;mul on 
       uni: () => { J().kiire = -20; P.kiirus = .8; say(P, 'ma haigutan nii et Kopli kuuleb', 2.6); },
       kaine: () => { G.S.drunk = Math.max(0, G.S.drunk - 12); toast('natuke selgem, kahjuks', ''); },
       raha: () => { if (Math.random() < .4) { const n = pick([1, 2, 5]); G.eur = G.S.eur + n; add(30, `taskust tuli ${n} €, kallis jook toob raha`); } else say(P, 'rikas olla on imelik, väsitab', 2.6); },
-      mall: () => { if (G.S.drunk > 30 && Math.random() < .35) G.hiljem(1.2, () => G.varu.jook?.mall?.()); },
+      mall: () => { if (G.S.drunk > 30 && Math.random() < .35) G.hiljem(1.7, () => G.varu.jook?.mall?.()); },
       kroox: () => G.hiljem(.8, () => G.fx('kroox')),
       soe: () => say(P, jarg('soe', ['jalad lähevad Kanaaridele', 'seest on juuli', 'võtan jope ära, väljas on miinus viis']), 2.6),
       laul: () => G.hiljem(1.4, () => say(G.crew.find(g => g.id == 'kerb' && g.p.distanceTo(P.p) < 12) || P, jarg('laul', ['laulan nüüd kõigi eest', 'oi ma olen purjus, la la', 'see on hümn, püsti']), 2.8)),
@@ -111,7 +111,7 @@ Kali Vana Hea;energia;0;1.4;0;kaine;naer;#4a2a10;#d8b060;p;vanaema lubab;mul on 
     function paneel(p, c) { // c: { pood, muuja, sama: [products of this shelf], osta(p), suletud() }
       const l = c.sama || KAUP, i = l.indexOf(p), h = c.hind(p), mis = [];
       if (c.korv) mis.push({ label: `Pane korvi, ${eur(h)}`, fn: () => c.korv(p) });
-      else if (lahti() || c.alati?.()) mis.push({ label: `Osta, ${eur(h)}`, fn: () => c.osta(p) });
+      else if (lahti() || c.alati?.()) mis.push({ label: `${oo() ? 'Osta öösel' : 'Osta'}, ${eur(h)}`, fn: () => c.osta(p) });
       else mis.push({ label: 'Palu ikka', fn: () => c.suletud() });
       if (l.length > 1) mis.push({ label: 'Järgmine pudel', fn: () => paneel(l[(i + 1) % l.length], c) }, { label: 'Eelmine pudel', fn: () => paneel(l[(i + l.length - 1) % l.length], c) });
       G.vali(p.nimi, mis); const e = document.getElementById('inv'), q = document.createElement('p'), cv = document.createElement('canvas'), t = document.createElement('span'); cv.width = cv.height = 160; sildiJoon(cv.getContext('2d'), 0, 0, 160, 160, p); cv.style.cssText = `float:left;width:84px;height:84px;margin:0 10px 2px 0;border-radius:4px;box-shadow:0 0 0 5px ${p.keha}`; t.textContent = `${p.vol}% · ${eur(h)}${h < p.hind ? ' (PÄEVA PAKKUMINE, muidu ' + eur(p.hind) + ')' : ''}. ${p.nali}`; q.style.cssText = 'overflow:hidden;margin:0;color:#fff6df;line-height:1.3;padding:5px'; q.append(cv, t); e.children[0].after(q);
@@ -174,10 +174,10 @@ Kali Vana Hea;energia;0;1.4;0;kaine;naer;#4a2a10;#d8b060;p;vanaema lubab;mul on 
         { label: 'Laula talle', fn: () => { mina('õõõ viinake mu viinake', 2.6); if (G.who == 'kerb' || Math.random() < .2) { J().luba = G.S.t + 45; G.hiljem(2.8, () => ut('lõpeta, ainult lõpeta. minut aega', 3)); } else G.hiljem(2.8, () => ut('nüüd on kaks põhjust kinni olla', 3)); } },
         { label: G.S.hand == 'berry' ? 'Anna talle mustikaid' : 'Paku midagi vastu', fn: () => { if (G.S.hand == 'berry') { G.setHand(null); J().luba = G.S.t + 90; ut('mustikad. keegi pole mulle ammu midagi korjanud. kiiresti', 3.4); } else ut('mul on kodus kõike peale mustikate', 3); } }];
         G.vali('KINNI', l.slice(G.S.hand == 'berry' ? 1 : 0)); }
-      K.tegu({ id: 'muuja', x: .95, z: -3.5, r: 1.1, label: () => G.varu.alko.korv && pd.id == 'cityalko' ? 'Maksa korv' : lahti() ? `Küsi ${M.nimi} käest` : 'Kell on läbi?', fn: () => { if (G.varu.alko.korv && pd.id == 'cityalko') return vanus(() => G.varu.alko.maksa(ut)); if (!lahti() && !(J().luba > G.S.t)) return suletud(); const p = pakkumine(pd.id); ut(jarg(pd.id + 'n', [...M.jutt, `täna soovitan ${p.nimi}, muidu läheb aegunuks`]), 3.4); } });
+      K.tegu({ id: 'muuja', x: .95, z: -3.5, r: 1.1, label: () => G.varu.alko.korv && pd.id == 'cityalko' ? 'Maksa korv' : lahti() ? `Küsi ${M.nimi} käest` : 'Kell on läbi?', fn: () => { if (G.varu.alko.korv && pd.id == 'cityalko') return vanus(() => G.varu.alko.maksa(ut)); if (!lahti() && !(J().luba > G.S.t)) return suletud(); const p = pakkumine(pd.id); ut(oo() && Math.random() < .6 ? jarg('oomyyk', ['kell on kümme läbi, kella ma ei näe', 'öösel müün. päeval kahetsen', 'vaikselt, seadus magab', 'pane pudel põue ja ära kõlista']) : jarg(pd.id + 'n', [...M.jutt, `täna soovitan ${p.nimi}, muidu läheb aegunuks`]), 3.4); } });
       // the tasting table
       const tx = -4.2, tz = -2.2; K.box(tx - .6, .72, tz - .35, tx + .6, .78, tz + .35, K.mat(0x8a5a2a), false); for (const x of [tx - .55, tx + .5]) K.box(x, 0, tz - .3, x + .05, .72, tz + .3, tume, false); K.takista(tx - .6, 0, tz - .35, tx + .6, .8, tz + .35); for (let i = 0; i < 6; i++) K.box(tx - .5 + i * .18, .78, tz - .03, tx - .44 + i * .18, .85, tz + .03, K.mat([0xdfeff2, 0xc02050, 0xc9a63c, 0x3d4f9e, 0x7dd03a, 0x5a2a10][i]), false); silt('PROOVI TASUTA\n(kolm korda, loeme)', 1, .4, tx, 1.25, tz, 0, '#f4f0e6', '#111');
-      K.tegu({ id: 'maitse', x: tx, z: tz - .8, r: .9, label: 'Proovi lonksu', fn: () => { const s = J(); if (!lahti()) return suletud(); if (s.maitsPaev !== s.paev) { s.maitsPaev = s.paev; s.maits = 0; } if (s.maits >= 3) return ut(jarg('laud', ['laud on kinni, sa ei ole ostja, sa oled külaline', 'neljas on juba lõunasöök', 'ma nägin kuidas sa vuntsid ette panid']), 3); s.maits++; const p = pick(KAUP.filter(p => p.joob > 0 && p.liik != 'olu')); G.fx('gulp'); G.S.drunk = clamp(G.S.drunk + 4, 0, 70); toast(`lonks: ${p.nimi}`, ''); mina(p.maitse, 2.8); G.hiljem(2.9, () => ut(jarg('maits', ['noh, võtad v ainult vahid', 'see oli pool lonksu, ära esine', 'see seisab lahti jõuludest saati']), 2.8)); } });
+      K.tegu({ id: 'maitse', x: tx, z: tz - .8, r: .9, label: 'Proovi lonksu', fn: () => { const s = J(); if (!lahti()) return suletud(); if (s.maitsPaev !== s.paev) { s.maitsPaev = s.paev; s.maits = 0; } if (s.maits >= 3) return ut(jarg('laud', ['laud on kinni, sa ei ole ostja, sa oled külaline', 'neljas on juba lõunasöök', 'ma nägin kuidas sa vuntsid ette panid']), 3); s.maits++; const p = pick(KAUP.filter(p => p.joob > 0 && p.liik != 'olu')); G.fx('gulp'); G.S.drunk = clamp(G.S.drunk + 4, 0, 100); toast(`lonks: ${p.nimi}`, ''); mina(p.maitse, 2.8); G.hiljem(2.9, () => ut(jarg('maits', ['noh, võtad v ainult vahid', 'see oli pool lonksu, ära esine', 'see seisab lahti jõuludest saati']), 2.8)); } });
       let oli = null; K.tick(() => { const k = !lahti() && !(J().luba > G.S.t); if (k !== oli) { oli = k; vore.visible = k; } });
       pd.lisa?.(K, { muuja, ut, mina });
     }

@@ -125,7 +125,7 @@
   Sisu({ k: ['toit'], s: null, korrus(b, n, K) {
     const H = maja(b), q = H.q, [cs, cp, muster, cf, cm, cl] = H.c, r = seeme(((b.id | 0) || 1) * 13 + n * 101 + 7), G = K.G || {}, D0 = K.z1, W0 = K.x1 - K.x0, h = K.h, role = H.korrus(n), pidu = role == 'pidu' ? H.peod[n % H.peod.length] : null, algus = performance.now();
     const P1 = l => l[r() * l.length | 0], mSein = K.mat(cs), mPaneel = K.mat(cp), mMob = K.mat(cm), hele = role == 'taga' ? K.mat(0xd8d2c4) : mSein;
-    const S = () => G.S || {}, meel = (k, d) => { if (G.S) S().drunk = clamp((S().drunk || 0) + d, 0, 70); }, fx = k => { try { G.fx?.(k); } catch { } }, hiljem = (s, f) => G.hiljem ? G.hiljem(s, f) : f(), lisa = (p, t) => G.add?.(p, t), maksa = v => G.maksa ? G.maksa(v) : true;
+    const S = () => G.S || {}, meel = (k, d) => { if (G.S) S().drunk = clamp((S().drunk || 0) + d, 0, 100); }, fx = k => { try { G.fx?.(k); } catch { } }, hiljem = (s, f) => G.hiljem ? G.hiljem(s, f) : f(), lisa = (p, t) => G.add?.(p, t), maksa = v => G.maksa ? G.maksa(v) : true;
     const ytle = (o, t, s = 2.6) => { if (o && G.say) G.say(o.p ? o : o.hyyd ??= { p: G.koht ? G.koht(K, o.x, o.z, 0) : o }, t, s); }, mina = (t, s = 2.4) => G.say?.(G.P, t, s), kuri = () => G.who == 'habe';
 
     // ---------- the part that is used: near the door, the rest of a big house is walled off

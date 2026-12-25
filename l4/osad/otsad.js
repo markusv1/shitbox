@@ -66,7 +66,7 @@ Osa(G => {
 
   return {
     id: ID, seesKa: 1, fresh: () => ({ jargmine: 100, viimased: [], valik: null }), start() { pak = null; otsas(); }, cont() { pak = null; if (!G.S.lugu) otsas(); }, tuut() { for (const f of kuulajad) f('tuut'); }, karje() { for (const f of kuulajad) f('karje'); },
-    tick(dt) { if (el && !G.S.lugu) otsas(); if (pak) { pak.t -= dt; if (pak.t < 0 || !voib() || pak.g && vahe(pak.g.p.x, pak.g.p.z) > 14) pak = null; return; } if (!voib()) return; const s = S(); if ((s.jargmine = (s.jargmine ?? 100) - dt) < 0) { s.jargmine = 45; if (Math.hypot(P.v.x, P.v.z) > .5) paku(); } },
+    tick(dt) { if (el && !G.S.lugu) otsas(); if (pak) { pak.t -= dt; if (pak.t < 0 || !voib() || pak.g && vahe(pak.g.p.x, pak.g.p.z) > 14) pak = null; return; } if (!voib()) return; const s = S(); if ((s.jargmine = (s.jargmine ?? 100) - dt) < 0) { s.jargmine = 45; if (G.varu.jutupaus && !G.varu.jutupaus.vaba()) s.jargmine = 4; else if (Math.hypot(P.v.x, P.v.z) > .5) paku(); } },
     opts(o) { if (G.S.lugu || P.car || P.f || P.sc || G.varu.rahu) return; if (pak) o.push(G.op('julgen', 'Mina julgen', () => vasta(1)), G.op('eijulge', 'Ei julge', () => vasta(0))); const q = MUJAL.find(q => vahe(q[1], q[2]) < 6); if (q) o.push(G.op('ots_' + q[0], q[3], () => alusta(q[0]))); }
   };
 });

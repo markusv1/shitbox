@@ -87,7 +87,7 @@ Samm.lasna_kaklus = G => {
     if (e.boss) { if (Math.ceil(e.hp / 6) < Math.ceil((e.hp + (o.dmg || 0)) / 6)) { olek(e, 'uimane'); e.uimT = 1.8; } } else if (++e.jarjest > 2 && juh() < .3 + E.tase * .04) { e.jarjest = 0; olek(e, 'vinnab'); e.t = .1; } else if (e.st != 'hoog' || juh() < .5) olek(e, 'vapub'); ytle(e, SAI, 1.5, .35); return true;
   }
   const KOp = ['üks vähem, hoov hõredam', 'läks pikali vabatahtlikult', 'kükitab nüüd selili', 'dress sai rohumaad', 'number läks vabaks', 'hoov sai uue vaiba', 'jäi istuma, leidis semkid', 'viisakas löök, ta tänas vist'];
-  function valja(e, tekst) { if (e.out) return; e.out = 1; e.silt = 1; const n = ++H.kombo; H.kT = 5; H.ko++; punkt((e.boss ? 500 : 60) + min(n, 6) * 15, tekst || uus(KOp), 1); if (n > 1) siis(.5, () => E && G.toast(n > 5 ? `${n} järjest` : KOMBO[n], n > 3 ? 'huge' : '')); }
+  function valja(e, tekst) { if (e.out) return; e.out = 1; e.silt = 1; const n = ++H.kombo; H.kT = 5; H.ko++; G.varu.lambid?.('P'); punkt((e.boss ? 500 : 60) + min(n, 6) * 15, tekst || uus(KOp), 1); if (n > 1) siis(.5, () => E && G.toast(n > 5 ? `${n} järjest` : KOMBO[n], n > 3 ? 'huge' : '')); }
   // somebody flies: over he goes, lies, sits up with his seeds
   function ko(e, dir, v = 5, vy = 4.4, o = {}) { const jaab = !e.hp || e.hp <= .05 || o.kindel; e.face = dir + PI; e.v.set(sin(dir) * v, vy, cos(dir) * v); e.keerd = v > 6.5 ? 1 : 0; e.lT = 0; e.lendN = o.keegel || 0; e.mk = o.kust; olek(e, 'lend'); fx(v > 6 ? 'smash' : 'hit'); if (jaab) valja(e, o.tekst); if (juh() < .6) viska('suss', V(e.p.x, e.p.y + .5, e.p.z), V(e.p.x + rnd(-2, 2), e.p.y, e.p.z + rnd(-2, 2)), 3); }
   // the last blow with a bare hand: the swing, the flight and the stars of osad/kaklus.js, everybody in his own way
@@ -175,7 +175,7 @@ Samm.lasna_kaklus = G => {
   }
   // lost: on his back, dark, and then the bench, without the hat. The step itself starts the wave again (E.kaotus)
   function maha1(dir) {
-    H.maas = { t: 0 }; E.on = 0; relv(null); H.sw = null; fx('smash'); const sc = P.sc = { x: P.p.x, y: P.p.y, z: P.p.z, face: dir + PI, eye: .9, out: [P.p.x, P.p.y, P.p.z, P.face], pose: (m, t) => { const k = clamp(H.maas ? H.maas.t / .55 : 1, 0, 1); m.body.rotation.x = -H2 * ease(k); m.body.position.y += .16 * k + sin(PI * k) * .4; POOS.maas(m, t); } }; ytle(P, ['äkki teeme viiki', 'ma ainult puhkan natuke', 'mu hambad lähevad ilma minuta koju', 'öelge emale et ma libisesin'], 2.2); H.maas.sc = sc; E.kaotusi = (E.kaotusi || 0) + 1;
+    H.maas = { t: 0 }; G.varu.lambid?.(null, { ise: 1, viivitus: 2.4 }); E.on = 0; relv(null); H.sw = null; fx('smash'); const sc = P.sc = { x: P.p.x, y: P.p.y, z: P.p.z, face: dir + PI, eye: .9, out: [P.p.x, P.p.y, P.p.z, P.face], pose: (m, t) => { const k = clamp(H.maas ? H.maas.t / .55 : 1, 0, 1); m.body.rotation.x = -H2 * ease(k); m.body.position.y += .16 * k + sin(PI * k) * .4; POOS.maas(m, t); } }; ytle(P, ['äkki teeme viiki', 'ma ainult puhkan natuke', 'mu hambad lähevad ilma minuta koju', 'öelge emale et ma libisesin'], 2.2); H.maas.sc = sc; E.kaotusi = (E.kaotusi || 0) + 1;
   }
   const PINK = [['ärkasid pingil. mütsi pole', 'mu müts, keegi läks mu peaga koju'], ['jälle pink, müts on ikka kadunud', 'nad jätsid sussi asemele, vale number'], ['kolmas pink, mütsi kannab juba tuvi', 'ma hakkan seda pinki koduks kutsuma'], ['pingil on nüüd su nimi', 'müts tuli tagasi ja läks jälle']], TUJU = ['kaks hammast on uued, kelle omad ära küsi', 'dressimehed andsid pausi, neil oli söömaaeg'];
   function tickMaas(dt) {
