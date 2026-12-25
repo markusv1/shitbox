@@ -35,7 +35,7 @@ body:has(#suund:not([hidden])) #party{top:68px}#todoBox p[data-q]{pointer-events
     const loom = k => lahim(G.loose.filter(e => e.k == k).map(e => samm(e.p, N(k), 'võta üles')));
     const SAMM = {
       leia: () => samm(HS, 'HIIS', 'rada läheb maja tagant metsa'),
-      ohver: () => P.sheep || Object.keys(G.ITEM).some(k => !['noor', 'viht', 'viru', 'znero'].includes(k) && !G.relics.some(r => r.k == k) && G.have(k)) ? samm(HS, 'HIIEKIVI', 'pane midagi kivile', { kaes: true }) : vota('beer', 'võta hiiele ohvriand'),
+      ohver: () => P.sheep || Object.keys(G.ITEM).some(k => !['noor', 'viht', 'viru', 'znero'].includes(k) && !G.relics.some(r => r.k == k) && G.have(k)) ? samm(HS, 'HIIEKIVI', 'pane midagi kivile', { kaes: true }) : lahim([vota('beer', 'võta hiiele ohvriand'), vota('berry', 'võta hiiele ohvriand')]),
       hiis: () => { const q = S().quest; if (!q) return SAMM.ohver(); const k = q.k; return k == 'cars' ? autoga('sõida järve') : k == 'roof' ? kuse() : k == 'viht' ? SAMM.vihtS() : k == 'offBerry' ? G.have('berry') ? samm(HS, 'HIIEKIVI', 'pane mustikas kivile', { kaes: true }) : vota('berry') : k == 'offSheep' ? P.sheep ? samm(HS, 'HIIEKIVI', 'mine lambaga kivi juurde', { kaes: true }) : lammas() : k == 'blackout' ? SAMM.blackout() : k == 'grilled' ? G.have('good') ? siin('SÖÖ ÄRA', 'käsi vabaks ja grilli veel', { kaes: true }) : liha() : SAMM.seen(); },
       kutsu: () => samm(HS, 'HIIEKIVI', 'vajuta Kutsu Kalevipoeg'),
       kalev: () => { if (!kal.on) return samm(HS, 'HIIEKIVI', 'kutsu Kalevipoeg'); const l = G.relics.filter(r => !kal.got[r.k]); if (!l.length) return oota('Kalevipoeg kasvab', kal.p); const h = l.find(r => G.have(r.k)); if (h) return samm(kal.p, 'KALEVIPOEG', `anna talle ${h.n}`, { kaes: true }); const m = l.flatMap(r => { const e = loom(r.k); return e ? [e] : []; }); return lahim(m) || lahim(l.filter(r => !r.took).map(r => samm(r.o.position, r.n.toUpperCase(), r.w[0], { otsi: true }))); },
@@ -109,10 +109,10 @@ body:has(#suund:not([hidden])) #party{top:68px}#todoBox p[data-q]{pointer-events
     }
     const patsient = () => G.who == 'boge' && D().barst && S().ars && !S().ars.ok && S().ars.g >= 0 && samm(guests[S().ars.g].p, 'HAIGE', 'mine ravi ära');
     let M = null, viim = '';
-    const hind = k => { const q = sammOf(k); return q && d2(q) + (q.otsi ? 45 : 0) + (q.oota ? 200 : 0) - (q.kaes ? 45 : 0) + (G.MAIN.some(c => c[1].some(t => t[0] == k)) ? 0 : 12) + (['hiis', 'sein', 'lend', 'clothes', 'blackout', 'bmons'].includes(k) ? 30 : 0); };
+    const jaotis = k => G.MAIN.find(c => c[1].some(t => t[0] == k)), hind = (k, jatk) => { const q = sammOf(k), c = jaotis(k); return q && d2(q) + (q.otsi ? 45 : 0) + (q.oota ? 200 : 0) - (q.kaes ? 45 : 0) + (c ? 0 : 12) + (['hiis', 'sein', 'lend', 'clothes', 'blackout', 'bmons'].includes(k) ? 30 : 0) - (c && c[0] === jatk ? 60 : 0); };
     function vali() {
-      const k = kiire(); if (k && (k == 'opel' || !S().kasi)) return k; const q = S().siht; if (q && q != 'opel' && !D()[q] && SAMM[q]) { const s = sammOf(q); if (s && (S().kasi || !s.oota)) return q; } S().kasi = 0;
-      return avatud().map(k => [hind(k), k]).filter(a => a[0] !== null).sort((a, b) => a[0] - b[0])[0]?.[1] || '';
+      const k = kiire(); if (k && (k == 'opel' || !S().kasi)) return k; const q = S().siht; if (q && q != 'opel' && !D()[q] && SAMM[q]) { const s = sammOf(q); if (s && (S().kasi || !s.oota)) return q; } S().kasi = 0; const jatk = q && D()[q] ? jaotis(q)?.[0] : null; // what has just been done goes on
+      return avatud().map(k => [hind(k, jatk), k]).filter(a => a[0] !== null).sort((a, b) => a[0] - b[0])[0]?.[1] || '';
     }
     function votta(k) { if (!SAMM[k] || D()[k] && !(k == 'lihat' && G.li.fire > 0)) return; S().siht = k; S().kasi = 1; T = 0; G.fx('pick'); }
     function jargmine() { if (nupp.hidden) return; const l = avatud().filter(k => sammOf(k)); if (!l.length) return; const a = [...l.filter(k => !sammOf(k).oota)]; if (a.length) votta(a[(a.indexOf(S().siht) + 1) % a.length]); }
