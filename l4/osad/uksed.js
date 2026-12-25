@@ -105,7 +105,7 @@
     const vabandab = () => { const a = A; ytle(P, uus(VABAND)); G.hiljem(1.6, () => { if (A !== a) return; if (api.test?.vab || juh() < .3) { a.tuju = 'kutse'; a.t = 0; ytle(a.hy, uus(VAB_JAH), 3); } else { ytle(a.hy, uus(VAB_EI), 2); G.hiljem(1.4, () => A === a && kinni()); } }); };
     function saimet() { const a = A; a.kus = 1; a.t = 0; ytle(P, 'kas sa Saimet tead', 2); G.hiljem(1.8, () => { if (A !== a) return; ytle(a.hy, juh() < .5 ? 'Saimet?' : 'kes on Saimet', 2); G.hiljem(1.8, () => { if (A !== a) return; ytle(P, 'SA IMED MU MUNNI', 2.4); G.add(30, 'saimetasid võõra ukse peal'); G.hiljem(1.6, () => A === a && kinni(uus(ARA))); }); }); }
     function jalg() { A.jalg = 1; A.t = 0; A.siht = 1; fx('hit'); ytle(A.hy, uus(JALG), 2.6); G.hiljem(1.2, () => ytle(P, uus(JALG_P), 2)); }
-    function joo(per, nimi, tekst) { const j = G.varu.jook?.pits?.(per, nimi); if (j) j.then(ok => ok && G.add(25, tekst)); else { G.S.drunk = min(70, (G.S.drunk || 0) + 6); fx('gulp'); G.add(25, tekst); } }
+    function joo(per, nimi, tekst) { const j = G.varu.jook?.pits?.(per, nimi); if (j) j.then(ok => ok && G.add(25, tekst)); else { G.S.drunk = min(100, (G.S.drunk || 0) + 6); fx('gulp'); G.add(25, tekst); } }
     function astu() { const d = A.d; ytle(A.hy, 'jalanõud võid jalga jätta, põrand on hullem', 2.4); A.st = 'sisse'; A.t = 0; A.tyyp = 'pits'; A.siht = 2; if (d.toas) { const a = A; G.hiljem(.6, () => A === a && peremees()); } else sisene(); }
     function aita() { const s = A.soov; fx('pick'); G.add(20, s[2]); A.tuju = 'kutse'; A.t = 0; ytle(A.hy, uus(KUTSE), 3); }
 

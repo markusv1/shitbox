@@ -142,13 +142,13 @@ Osa(G => {
 
   // ---------- the corner of the screen
   function sildid(dt) {
-    const sh = Z().siht, sis = !!W.tuba; if (sh && !sis && !UL(sh.id)) { /* a mission keeps its arrow until it begins */ const d = kaugus(sh); if (d < 22 || d < 45 && P.car) { Z().siht = null; G.toast(`${sh.id == 'vaba' ? 'Siin see koht ongi' : sh.nimi + ' ongi siin'}`, 'huge'); } }
+    const sh = Z().siht, sis = !!W.tuba; if (sh && sis && sh.id && G.kus.sees?.id === sh.id) Z().siht = null; if (sh && !sis && !UL(sh.id)) { /* a mission keeps its arrow until it begins */ const d = kaugus(sh); if (d < (sh.id == 'vaba' ? 22 : 9) || P.car && d < (sh.id == 'vaba' ? 45 : 16)) { Z().siht = null; G.toast(`${sh.id == 'vaba' ? 'Siin see koht ongi' : sh.nimi + ' ongi siin'}`, 'huge'); } }
     if ((siltT -= dt) > 0) return; siltT = .2; const on = !W.ilm; kohas.hidden = !on || !(tanav || asum); kohas.classList.toggle('kitsas', !!$('fx').textContent); if (kohasT.textContent != tanav) kohasT.textContent = tanav; if (kohasA.textContent != asum) kohasA.textContent = asum;
   }
   // the parts sleep in other worlds and in the menu: this one looks after its own things then
   setInterval(() => { const ilm = !!W.ilm; kB.hidden = ilm; if (ilm) kohas.hidden = suund.hidden = true; if (lahti && !document.body.classList.contains('playing')) { lahti = false; kast.hidden = true; G.varu.kaartLahti = false; } if (soit && soit.S !== G.S) { soit = null; kast.hidden = true; } }, 400);
   const algab = () => { asum = tanav = osa = uusA = ''; uusN = 0; olin = {}; kell = 0; otsT = 0; siltT = 0; leidT = 3; soit = jargmine = null; lahti = false; kast.hidden = true; G.varu.kaartLahti = false; lae(); };
-  G.varu.kaart = { hind, saab: id => saabTakso() && !!koht(id), ava, kinni, telli, siht: s => { Z().siht = s; }, get lahti() { return lahti; }, get soit() { return !!soit; }, get vaade() { return { ...v }; }, joonista() { a.s = 0; maali(); }, vaata(x, z, s = v.s) { Object.assign(v, { x, z, s }); uus(); } };
+  G.varu.kaart = { hind, asum: (x, z) => linnajagu({ x, z }), saab: id => saabTakso() && !!koht(id), ava, kinni, telli, siht: s => { Z().siht = s; }, get lahti() { return lahti; }, get soit() { return !!soit; }, get vaade() { return { ...v }; }, joonista() { a.s = 0; maali(); }, vaata(x, z, s = v.s) { Object.assign(v, { x, z, s }); uus(); } };
   return {
     id: 'kaart', seesKa: 1, fresh: () => ({ leitud: {}, kaidud: {}, siht: null, soit: null, takso: 0 }), start: algab, cont() { algab(); jargmine = Z().soit; }, quiet: () => !!soit,
     klahv(c) { if (c == 'KeyK') ava(); }, mark() { const s = Z().siht; if (!s || W.tuba || kaugus(s) > 450) return; return [s.x, W.ground(s.x, s.z) + 4, s.z, s.nimi]; },
