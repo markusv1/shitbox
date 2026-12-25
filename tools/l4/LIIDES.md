@@ -168,6 +168,15 @@ Estonian, casual and spoken: about 3 words, lower case, no full stop, "v" for a 
 
 # Additions by the core (l4-a2)
 
+- `G.cheer` is a pose `(m, t)`; called as `G.cheer(G.P)`, `G.cheer(friend)` or `G.cheer()` it makes him cheer for two seconds.
+- `label` of `op`, `K.tegu` and `K.uks` may be a function.
+- `W.uksiLigi(x, z, r)`: the doors of ordinary houses near a place, `[[door, tile], ...]`. Never look into one tile only: a house stands up to 160 m over the edge of its tile.
+- `W.labiUkse(f, x, y, z, t)`: the doorway of a room somebody has just walked through, or null (local metres, seconds).
+- `W.vaba(x, z, y)`: with the height he was at it also finds a place down in a tunnel.
+- `S.pagas`: keys of things (or their names) in the Opel; in the free city one takes them out at the back of the car. What a thing is called and whether one can drink it is kept in `S.vara`, so it is still in the hand after continuing.
+- Sitting down (`K.iste`) only the `sc: 1` actions within reach of the seat are offered; scenes with their own `P.sc` show all.
+- Buttons with `onclick` work for a second finger too (the core gives them the click), nothing to do in the parts.
+
 What the core really does where the text above leaves room. Nothing above is taken back unless it says so here.
 
 ## Buildings and E
