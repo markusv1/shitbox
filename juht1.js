@@ -108,12 +108,15 @@ body:has(#suund:not([hidden])) #party{top:68px}#todoBox p[data-q]{pointer-events
       if (G.pitsK() == 4 && !D().pkoju) return 'pkoju';
     }
     const patsient = () => G.who == 'boge' && D().barst && S().ars && !S().ars.ok && S().ars.g >= 0 && samm(guests[S().ars.g].p, 'HAIGE', 'mine ravi ära');
+    SAMM.ravi = () => patsient() || null;
+    // a drink before the stress kills
+    const joogile = () => { if (S().stress <= 85) return null; if (G.S.hand == 'beer' || G.S.hand == 'longero') return siin('STRESS', 'joo ära, muidu kärvad', { kaes: true }); const q = lahim([vota('beer'), vota('longero')].filter(q => q && !q.oota)); return q && { ...q, n: 'STRESS', t: 'võta juua, muidu kärvad' }; };
     let M = null, viim = '';
     const jaotis = k => G.MAIN.find(c => c[1].some(t => t[0] == k)), hind = (k, jatk) => { const q = sammOf(k), c = jaotis(k); return q && d2(q) + (q.otsi ? 45 : 0) + (q.oota ? 200 : 0) - (q.kaes ? 45 : 0) + (c ? 0 : 12) + (['hiis', 'sein', 'lend', 'clothes', 'blackout', 'bmons'].includes(k) ? 30 : 0) - (c && c[0] === jatk ? 60 : 0); };
     const sules = () => { const h = G.S.hand; return h == 'viru' && !D().vlaud ? 'vlaud' : h == 'znero' && !D().zlaud ? 'zlaud' : P.box == 'beer' && !D().calm && G.who != 'vargas' ? 'calm' : P.box == 'plank' && !D().planks ? 'planks' : h && G.relics.some(r => r.k == h) && !D().kalev ? 'kalev' : G.who == 'vargas' && P.carry?.o.woman && !D().anaine ? 'anaine' : ''; };
     function vali() {
       const k = kiire() || !S().kasi && sules(); if (k && (k == 'opel' || !S().kasi)) return k; const q = S().siht; if (q && q != 'opel' && !D()[q] && SAMM[q]) { const s = sammOf(q); if (s && (S().kasi || !s.oota)) return q; } S().kasi = 0; const jatk = q && D()[q] ? jaotis(q)?.[0] : null;
-      return avatud().map(k => [hind(k, jatk), k]).filter(a => a[0] !== null).sort((a, b) => a[0] - b[0])[0]?.[1] || '';
+      const l = avatud().map(k => [hind(k, jatk), k]).filter(a => a[0] !== null), h = patsient(); if (h) l.push([d2(h) - 40, 'ravi']); return l.sort((a, b) => a[0] - b[0])[0]?.[1] || '';
     }
     function votta(k) { if (!SAMM[k] || D()[k] && !(k == 'lihat' && G.li.fire > 0)) return; S().siht = k; S().kasi = 1; T = 0; G.fx('pick'); }
     function jargmine() { if (nupp.hidden) return; const l = avatud().filter(k => sammOf(k)); if (!l.length) return; const a = [...l.filter(k => !sammOf(k).oota)]; if (a.length) votta(a[(a.indexOf(S().siht) + 1) % a.length]); }
@@ -142,12 +145,12 @@ body:has(#suund:not([hidden])) #party{top:68px}#todoBox p[data-q]{pointer-events
     let nurk = 0, T = 0, otsiT = 0, vanaK = '';
     function tick(dt) {
       if (S().mode != 'play' || G.pits.on || S().inv) { nupp.hidden = true; return; }
-      if ((T -= dt) < 0) { T = .4; const k = vali(); if (k != S().siht) { S().siht = k; G.drawTodo(); } const q = k == 'opel' || k && !D()[k] || k == 'lihat' && G.li.fire > 0 ? sammOf(k) : null; M = G.li.fire > 0 && sammOf('lihat') || (patsient() && (!S().kasi || G.mainDone()) ? patsient() : q); const v = k + (k == 'kalev' ? M?.n : ''); if (v != vanaK) { vanaK = v; otsiT = 0; G.drawTodo(); } }
+      if ((T -= dt) < 0) { T = .4; const k = vali(); if (k != S().siht) { S().siht = k; G.drawTodo(); } const q = k == 'opel' || k && !D()[k] || k == 'lihat' && G.li.fire > 0 ? sammOf(k) : null; M = G.li.fire > 0 && sammOf('lihat') || joogile() || G.mainDone() && patsient() || q; const v = k + (k == 'kalev' ? M?.n : ''); if (v != vanaK) { vanaK = v; otsiT = 0; G.drawTodo(); } }
       const q = M; nupp.hidden = !q; if (!q) return;
       const otsib = q.otsi && (otsiT += dt) < 40, [n, l] = tee(q.p), siin = q.p === P.p || l < 1.8 && Math.abs(q.p.y - P.p.y) < 1.8;
       const a = otsib || q.oota ? 0 : siin ? Math.PI : wrap(cv.yaw - Math.atan2(n.x - P.p.x, n.z - P.p.z)); nurk += wrap(a - nurk) * Math.min(1, dt * 10); nool.style.transform = `rotate(${nurk.toFixed(2)}rad)`; nupp.classList.toggle('otsi', !!(otsib || q.oota));
-      const trepp = !siin && !otsib && !q.oota && (n.y - P.p.y > .8 ? n.y > 5 ? ' ↑' : ' ↑ trepist' : P.p.y - n.y > .8 && P.p.y < 5 ? ' ↓ trepist' : ''), e = enne(S().siht);
-      const h = `<b>${q.n}<em>${otsib ? 'otsi' : siin ? q.oota ? '' : 'siin' : `${Math.round(l)} m`}${trepp || ''}</em>${touch ? '' : ' <kbd>V</kbd>'}</b><small>${q.t}${e ? ` (enne: ${e})` : ''}</small>`; if (h !== viim) txt.innerHTML = viim = h;
+      const u = tasa(q.p), a0 = tasa(P.p), trepp = siin || otsib || q.oota ? '' : q.p.y > 5 && P.p.y < 5 ? ' ↑ redelist' : u == 2 && a0 != 2 ? ' ↑ trepist' : a0 == 2 && u != 2 ? ' ↓ trepist' : '';
+      const h = `<b>${q.n}<em>${otsib ? 'otsi' : siin ? q.oota ? '' : 'siin' : `${Math.round(l)} m`}${trepp}</em>${touch ? '' : ' <kbd>V</kbd>'}</b><small>${q.t}</small>`; if (h !== viim) txt.innerHTML = viim = h;
     }
     return { tick, votta, jargmine, enne, sammOf, tee };
   }
