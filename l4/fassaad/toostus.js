@@ -51,7 +51,7 @@
     return { b, E, R, Y, k: nimi(b.k, 'KIND'), H: b.h, A, c, S, pikk, lai: q, old, uus, pohi: b.linnaosa?.startsWith('Põhja'), M: Y + b.h };
   };
   // foundation down the slope and the metal edge of the roof
-  const sokkel = (h, col = 0x8d8a84) => { const all = min(-1.2, (h.b.all || 0) - .3); for (const { e } of h.S) if (e.len > .3 && !e.shared) ruut(h.E, e, 0, e.len, all, h.Y + .02, .03, 0, null, col); };
+  const sokkel = (h, col = 0x8d8a84) => { const all = (h.b.all || 0) - 2.1; for (const { e } of h.S) if (e.len > .02 && !varjus(h.E, e, h.M)) ruut(h.E, e, 0, e.len, all, h.Y + .02, .03, 0, null, col); };
   const serv = (h, y, col, t = .28, o = .1) => { if (h.S.length < 40) for (const { e } of h.S) if (!e.shared) h.E.nelik(pt(e, -o, y - t, o), pt(e, e.len + o, y - t, o), pt(e, e.len + o, y + .03, o), pt(e, -o, y + .03, o), { col }); };
   const lame = (h, col, b = h.b) => h.E.katus(b, { t: 'lame', h: 0, layer: 0, col });
   // a gabled roof of our own over four corners; walls stand to y, the ridge is H higher
@@ -83,7 +83,7 @@
   const kohad = (e, u, n, w) => { const l = []; for (let i = 0; i < n; i++) { const t = e.len * (i + .5) / n; if (t > w / 2 + .5 && t < e.len - w / 2 - .5 && !u.some(k => abs(k[1] - t) < w / 2 + 1.1)) l.push(t); } return l; };
   const silt = (h, text, o) => { const s = h.S.find(s => s.u.length) || h.S[0]; if (!s || !text) return; const w = min(o.w || 4, s.e.len - .4); if (w > 1) h.E.silt(s.u[0] ? s.u[0][2] : s.e, text, { y: h.Y + 3, h: .6, bg: '#24282c', fg: '#f3efe2', ...o, w }); };
   const SILDID = { toostus: ['OSAÜHING PALK HILINEB', 'REMONT JA MUUD VABANDUSED', 'TEHAS NR 7, TEISED PÕLESID', 'PÄEVI ÕNNETUSETA: 0', 'METALL JA PEAVALU', 'KEEVITUS, LÕIKUS, KIRUMINE', 'VAHETUS LÕPPES 1991', 'DIREKTOR ON LÕUNAL', 'SAUNAAHJUD JA SÜÜTUNNE', 'TÖÖ KIIDAB AGA EI MAKSA'],
-    ladu: ['LADU 4, LAOMEES MAGAB', 'KAUP TULEB HOMME', 'ALUSEID EI ANNA', 'KÕIK LÄKS SAATUSEGA ROOTSI', 'EI OLE LAOS, EI TULE KA', 'LAADIMINE ENNE KELLA 7 VÕI ÜLDSE MITTE', 'KÜLMLADU, SOE ÕLU', 'TÕSTUK ON KATKI, SELG KA', 'PALUN MITTE MAGADA RAMBI PEAL'],
+    ladu: ['LADU 4, LAOMEES MAGAB', 'KAUP TULEB HOMME', 'ALUSEID EI ANNA', 'KÕIK LÄKS KOGEMATA ROOTSI', 'EI OLE LAOS, EI TULE KA', 'LAADIMINE ENNE KELLA 7 VÕI ÜLDSE MITTE', 'KÜLMLADU, SOE ÕLU', 'TÕSTUK ON KATKI, SELG KA', 'PALUN MITTE MAGADA RAMBI PEAL'],
     garaaz: ['ÜHISTU VIIMANE KÄIK', 'ÄRA PARGI ETTE, LASEN REHVID TÜHJAKS', 'SIIN POLE MIDAGI VARASTADA', 'NAISED EI TEA SEDA KOHTA', 'REHVIVAHETUS JA NUTT', 'ÜHISTU TAGURPIDI', 'KANISTRID TAGASI TUUA', 'OPEL SEES, ÄRA KÜSI', 'BOKS 13 VÕLGNEB KÕIGILE'],
     tehno: ['KÕRGEPINGE, MADAL PALK', 'ÄRA KATSU, VANJA KATSUS', 'ELU OHTLIK', 'ELEKTER ON, RAHA EI OLE'], katel: ['KATLAMAJA, SEES ON SOE', 'KÜTAME NII KUIS JÕUAME'],
     ehitus: ['VALMIB VAREM VÕI HILJEM', 'KIIVER PÄHE, PILL KOTTI', 'EHITAJA ON PAUSIL', 'VALMIS 2019', 'NAABRID JUBA KAEBASID', 'MÜÜA KORTER, SEINAD LISATASU EEST'], pae: ['AJALOOLINE HOONE, VETS KATKI', 'EHTNE PAEKIVI, VÕLTS BOHEEM', 'SIIN TEHTI KUNAGI TÖÖD'], vare: ['MÜÜA, KATUS PUUDUB', 'VARISEB, AGA AUSALT'] };
