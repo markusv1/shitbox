@@ -13,6 +13,10 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 - Q13-7 small: every second stolen fish says "0  varastasid ühe kala". Checked in the code.
 - Q13-4, Q13-5, Q13-6, Q13-8 small: Kolm Lõvi, see q13.md. Not repeated.
 - Q11-1 small (the tester first called it hurts): T1, who closes the page in a bumper car stands in the arena afterwards without a button. Not shut in: on 42809fb I walked out through the entrance with the game's own move(), 138 m to the next door or stairs.
+- Q12-1 small: a closed row of parked cars stands right before the gateway of Toompea castle, the Opel gets in only along the front. Not repeated.
+- Q12-2 small: on the Harju rink the skating buttons are gone after most runs, one has to walk 5 m back to the middle. Not repeated.
+- K-2 small: two buttons outdoors cannot be reached, by kinni.js on 01400cd: toompea "l03vile" at (5.9, 7) of the place, the nearest spot is 2.8 m away, and one at virukeskus (-14, 64.9), where nobody can stand.
+- K-3 small: the friends stand inside each other for a moment after the start and at 2 of 11 taxi stops (Patkuli, Kadriorg), 3 s later no more; in 2 of 8 small hallways two of them still do after 3 s. Measured on 01400cd.
 - Q4-13 hurts on an iPhone, read from the code only: level4.html, level2.html and index.html have no viewport-fit=cover, so every env(safe-area-inset-*) in them is 0. Safari then leaves a stripe beside the notch sideways, and the home bar may lie over the lower edge of the buttons. Adding cover needs the insets for the stick, street name and score at the same time. To be looked at on the owner's phone.
 - Q6-7 small: some streets end at a house that stands over them on the map. Repeated on 3c13b1d for Tatari tn (215, 340); Pagari is not clear in my picture. Whether they are open in reality is not checked.
 
@@ -101,3 +105,12 @@ To repeat when they are in l4.
 ## False alarms
 
 - Q6-6, bare walls on Raekoja plats: wrong, passed on by the running session twice. Both camera points lie inside the houses that were reported (340.7, -1088.7 in 575362, 300, -1112 in 575022), and near walls are not drawn from inside. Found by the coordinating session, checked here with the outlines of the map data and eight pictures from the open square on 42809fb: every front has windows and doors.
+
+## The frozen version, 01400cd, last round
+
+- Going on from raised floors: kumu, linnahall, patkuli, t1, toompea, all in the same place.
+- 24 shader programs, no error. Every script passes node --check.
+- Lists stay open when the finger is lifted, 6 of 6. Paus works with a thumb on the stick.
+- kinni.js for toompea, niguliste, neitsitorn, harju, kiek, kolmlovi, virukeskus, kaubamaja, hotellviru, kumu: 45 floors and rooms, 695 things, nobody gets stuck, two buttons out of reach (K-2). Kolm Lõvi: all 42 in the room, all 7 outside.
+- K-1 by Q12 with real taps: 19 saves at 17 spots on roofs and towers (19d50df, four of them again on 42809fb), all good.
+- Kolm Lõvi, the list of Q13: being repeated.
