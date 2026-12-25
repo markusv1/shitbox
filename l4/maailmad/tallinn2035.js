@@ -2,7 +2,7 @@
 // On G.ilm: seis (1: the whole street stands still, "sünkroonimine"), STEND { id: [x, z, a] } where the boys are found, mundril (the officer at the gate), varju(0..1) the shadow of the hand on the curtain, tuuled(k) the slow light.
 Maailm({
   id: 'tallinn2035', nimi: 'Tallinn 2035', algus: [0, 54, Math.PI], piir: { x0: -8.4, z0: -50.5, x1: 8.4, z1: 59 }, maa: () => 0, kell: 22, taevas: 0x232a4c, udu: [0x2b3158, 26, 118], auto: null,
-  valgus: { taevas: [0xa9b4ee, 0x4c4a66, 2.1], paike: [0xc9d2ff, 1.2, -.4, .8, .45] },
+  valgus: { taevas: [0xb4beee, 0x5c5a7a, 2.7], paike: [0xc9d2ff, 1.2, -.4, .8, .45] },
   tee(K) {
     const T = THREE, G = K.G, RB = G.varu.robot, PI = Math.PI, H2 = PI / 2, r = K.rnd, M = K.mat, hele = {}, he = c => hele[c] ||= new T.MeshBasicMaterial({ color: c }), box = (w, h, d, x, y, z, m) => K.mesh(new T.BoxGeometry(w, h, d), m, x, y, z), lahti = o => { K.g.add(o); K.lahti(o); return o; };
     // ground, pavements, the lane everybody keeps to
@@ -34,7 +34,7 @@ Maailm({
     const ilm = { seis: 0, STEND, mundril, avatud: 0, rahvas, samm: 0, vari: 0, tick(dt, t) {
       const I = G.ilm; if (!I) return; const el = I.seis ? 0 : 1; I.samm += dt * el; rahvas.forEach(({ m, l }) => { l.forEach((q, i) => { q.z += q.s * q.v * dt * el; if (q.z < -42) { q.z = -42; q.s = 1; } if (q.z > 40) { q.z = 40; q.s = -1; } const d = Math.hypot(G.P.p.x - q.x, G.P.p.z - q.z), k = Math.sin(I.samm * 5 * q.v + q.f); if (d < .7 && el) { q.x += (q.x - G.P.p.x) / (d || 1) * dt * 2; } O.position.set(Math.max(-8, Math.min(8, q.x)), Math.abs(k) * .035, q.z); O.rotation.set(0, (q.s > 0 ? 0 : PI) + k * .06, k * .03); O.updateMatrix(); m.setMatrixAt(i, O.matrix); }); m.instanceMatrix.needsUpdate = true; });
       varav.position.y += ((I.avatud ? 5.4 : 0) - varav.position.y) * Math.min(1, dt * 2); varav.visible = varav.position.y < 5; mg.rotation.y = Math.atan2(G.P.p.x - 2.3, G.P.p.z - 45.6); if (I.kang) { const u = I.seis ? 0 : Math.sin(t * 1.4); I.kang.position.y = 1.75 + u * .45; }
-      vM.opacity += ((I.vari ? .75 : 0) - vM.opacity) * Math.min(1, dt * 1.6); vari.visible = vM.opacity > .02; const s = 1.1 + .25 * (I.vari || 0); vari.scale.setScalar(s); vari.rotation.z = Math.sin(t * .9) * .09; vari.userData.s.forEach((q, i) => q.scale.y = .9 + .1 * Math.sin(t * 1.3 + i)); kr.position.x = Math.sin(t * .7) * .04;
+      vM.opacity += ((I.vari ? .88 : 0) - vM.opacity) * Math.min(1, dt * 1.6); vari.visible = vM.opacity > .02; const s = 1.2 + .3 * (I.vari || 0); vari.scale.setScalar(s); vari.rotation.z = Math.sin(t * .9) * .09; vari.userData.s.forEach((q, i) => q.scale.y = .9 + .1 * Math.sin(t * 1.3 + i)); kr.position.x = Math.sin(t * .7) * .04;
     } }; ilm.kang = this.kang; return ilm;
   }
 });
