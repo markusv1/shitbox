@@ -2,10 +2,10 @@
 {
   const T = THREE, PI = Math.PI, H2 = PI / 2, OX = 138390, OZ = -5200;
   const KR = 0xeee6cc, PU = 0x9a3a2e, VA = 0xf6f2e6, ME = 0x4a5a64, AST = 0x9aa0a4, PR = 0x6a4a30;
-  const DX = 39.2, DZ = 113.6, DA = .9, SX = -12;
+  const DX = 19.5, DZ = 114, DA = -.663, SX = -12;
   const XS = [-45, -38, -30, -22, -15, -9, -2, 6, 14], ZF = [-2, -18, -28, -30, -30, -31, -28, -16, -2];
   Koht({
-    id: 'saka_mois', nimi: 'Saka mõis', x: OX, z: OZ, a: 0, r: 160, kaugus: 700, takso: [138420, -5025, -2.2], jata: true,
+    id: 'saka_mois', nimi: 'Saka mõis', x: OX, z: OZ, a: 0, r: 160, kaugus: 700, takso: [138420, -5025, -2.2], etak: [304720], jata: true,
     valis(K) {
       const P = KLINT.pliiats(K), G = () => K.G, o = K.o, mk = KLINT.kihid(K), maa = (x, z) => World.ground(OX + x, OZ + z) - K.raam.y;
       const utle = (s, a, t = 2.4) => G().say(s, K.pick(a), t), hiljem = (s, f) => G().hiljem?.(s, f);
