@@ -66,7 +66,7 @@
         // health: slow healing, falls, blows, crashes, cold water
         if (s.health > 0) ravi(dt * .06); const sd = s.kaklus?.saadud || 0; if (sd > saadud) { viga(9, 'said molli'); lisaS(4); } saadud = sd;
         if (P.sc || P.car || P.lend || G.siire || G.cine || vees /* a flight is no fall */ || P.f !== lang.f || lang.p && lang.p.distanceTo(P.p) > 5) lang = { f: P.f, y: P.p.y, p: P.p.clone() }; else { if (!P.ground) lang.y = Math.max(lang.y, P.p.y); else { const h = lang.y - P.p.y; if (h > 3.4) kukub('alla', Math.min(30, (h - 2.6) * 7)); lang.y = P.p.y; } lang.p.copy(P.p); }
-        if (P.car && !P.sc) { const v = G.car.s; if (Math.abs(soit) - Math.abs(v) > 7 && v * soit <= 0) viga((Math.abs(soit) - 5) * 1.3, 'auto peatus, sina mitte'); soit = v; } else soit = 0;
+        if (P.car && !P.sc) { const v = G.car.s; if (!window.TASE && Math.abs(soit) - Math.abs(v) > 7 && v * soit <= 0) viga((Math.abs(soit) - 5) * 1.3, 'auto peatus, sina mitte'); soit = v; } else soit = 0;
         if (vees || s.alasti && !lugu() && !P.f && !P.car) { viga(dt * (vees ? .9 : .25), 'külmusid ära'); if (vees && (kylmT -= dt) < 0) { kylmT = 9; say(P, uus('kylm'), 2.2); } } else kylmT = 0;
         if (d >= 90) viga(dt * 1.5, 'liiga palju viina'); { let dk = s.kell - viimK; if (dk < -12) dk += 24; if (dk > 1.4 && dk < 14 && !W.ilm) { ravi(45); lisaS(-35); if (Math.random() < .5) say(P, uus('maga'), 2.4); } viimK = s.kell; }
         if (halbT > 0 && (halbT -= dt) <= 0) { const h = $('hurt'); if (h) h.style.opacity = 0; }
