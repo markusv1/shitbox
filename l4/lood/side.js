@@ -74,10 +74,11 @@ Samm.side = G => {
   function kate() {
     if (el) return el; const c = document.createElement('canvas'); c.width = 24; c.height = 20; const g = c.getContext('2d'); g.fillStyle = '#1b0f14'; g.fillRect(0, 0, 24, 20); for (const y of [0, 10]) for (const x of [0, 12]) { g.strokeStyle = y ? '#331a22' : '#2c171e'; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(x + 2, y + 1); g.lineTo(x + 6, y + 8); g.lineTo(x + 10, y + 1); g.stroke(); }
     el = document.createElement('div'); el.id = 'sideKate'; el.innerHTML = `<style>#sideKate{position:fixed;inset:0;pointer-events:none;overflow:hidden}#sideKate i{position:absolute;left:-6%;right:-6%;height:120%;background:url(${c.toDataURL()})}#sideKate i:nth-of-type(1){bottom:50%;box-shadow:0 0 14px 7px #12090d}#sideKate i:nth-of-type(2){top:50%;box-shadow:0 0 14px 7px #12090d}#sideKate b{position:absolute;inset:0;background:#000;opacity:0}#sideKate p{position:absolute;margin:0;transform:translate(-50%,-100%);background:#fff6df;color:#241a12;font:700 16px/1.25 "PT Sans",Arial,sans-serif;padding:3px 10px;border-radius:9px;text-align:center;width:max-content;max-width:min(44vw,300px)}#sideKate p small{display:block;font-size:11px;opacity:.6;line-height:1}#sideKate em{position:absolute;top:47%;font:400 clamp(22px,5vw,42px)/1 "Lilita One","Arial Black",sans-serif;color:#ffd23f;text-shadow:0 2px 5px #000;opacity:0;transition:opacity .35s;max-width:46vw}#sideKate u{position:absolute;left:50%;top:12px;transform:translateX(-50%);text-decoration:none;font:400 24px "Lilita One","Arial Black",sans-serif;color:#ffe39a;text-shadow:0 1px 4px #000}#sideKate u{translate:0 var(--ny)}#sideKate em:first-of-type{translate:var(--nv)}#sideKate em:last-of-type{translate:calc(-1*var(--np))}@media(max-height:500px){#sideKate u{left:150px;translate:var(--nv) var(--ny)}#sideKate p{font-size:14px;max-width:min(30vw,calc(32vw - 2*max(var(--nv),var(--np))))}}</style><i></i><i></i><b></b><em style="left:4%"></em><em style="right:4%;text-align:right"></em><u></u>`;
-    const h = $('tags'); h ? h.before(el) : document.body.append(el); const [y, a] = el.querySelectorAll('i'), [v, p] = el.querySelectorAll('em'); koht = { y, a, v, p, must: el.querySelector('b'), km: el.querySelector('u'), l: [] }; return el;
+    const h = $('tags'); h ? h.before(el) : document.body.append(el); const [y, a] = el.querySelectorAll('i'), [v, p] = el.querySelectorAll('em'); const tt = document.createElement('style'); tt.textContent = '#toasts div:nth-child(n+4),.touch #toasts div:nth-child(n+3){display:none!important}@media(orientation:landscape) and (max-height:500px){#toasts,.touch #toasts{left:264px!important;top:52px!important;max-width:254px!important}}'; el.append(tt); // under the scarf the messages keep away from the bubbles, goes away with the scarf
+    koht = { tt, y, a, v, p, must: el.querySelector('b'), km: el.querySelector('u'), l: [] }; return el;
   }
   const KUS = { // where the bubbles stand, in percent: computer, phone upright, phone sideways. Left stays left and right stays right
-    a: { rool: [28, 32], ees: [54, 24], vasak: [27, 45], parem: [73, 63], taga: [52, 71], mina: [25, 63], luuk: [73, 63] }, p: { rool: [26, 37], ees: [74, 37], vasak: [26, 46], parem: [74, 46], taga: [74, 56.6], mina: [26, 56.6], luuk: [74, 46] }, s: { rool: [17, 27], ees: [59, 48], vasak: [17, 47], parem: [84, 66], taga: [59, 66], mina: [34, 66], luuk: [84, 66] }
+    a: { rool: [28, 32], ees: [54, 24], vasak: [27, 45], parem: [73, 63], taga: [52, 71], mina: [25, 63], luuk: [73, 63] }, p: { rool: [26, 37], ees: [74, 37], vasak: [26, 46], parem: [74, 46], taga: [74, 56.6], mina: [26, 56.6], luuk: [74, 46] }, s: { rool: [17, 27], ees: [59, 50], vasak: [17, 47], parem: [84, 66], taga: [59, 66], mina: [34, 66], luuk: [84, 66] }
   };
   function mull(id, x, sec) { kate(); const k = id == 'P' ? 'mina' : id == 'luuk' ? 'luuk' : kus(id), v = koht.l.find(q => q.k == k), K = KUS[innerHeight < 500 ? 's' : innerWidth < innerHeight ? 'p' : 'a'][k]; if (v) { v.e.remove(); koht.l.splice(koht.l.indexOf(v), 1); } const e = document.createElement('p'), s = document.createElement('small'); s.textContent = id == 'P' ? 'sina' : id == 'luuk' ? 'luuk' : NIMI[id]; e.append(s, x); e.style.left = K[0] + '%'; e.style.top = K[1] + '%'; el.append(e); koht.l.push({ k, e, t: Math.max(sec, 1.4 + x.length * .055) }); }
   function haal(x, p) { kate(); const e = p < 0 ? koht.v : koht.p; e.textContent = x; e.style.opacity = 1; e.t = 2.2; }
@@ -115,8 +116,8 @@ Samm.side = G => {
   // ---------- 1: under the scarf
   const S0 = z => z - W.Z0 + (z > W.RING ? W.RL : 0); // place on the road -> metres along the path
   const KYSI = {
-    tramm: [['tramm', 1], ['jäätiseauto'], ['kirik']], lennuk: [['lennuk', 1], ['tolmuimeja'], [() => `${KELEL[istub.vasak]} on kõht lahti`]], sild: [['sõidame üle silla', 1], ['sõidame trepist alla'], ['keegi trummeldab']],
-    ring: [['kolm ringi', 1], ['kaks ringi'], ['me seisame paigal']], lehm: [['lehm', 1], ['laev'], [() => NIMI[istub.taga]]]
+    tramm: [['tramm', 1], ['jäätiseauto'], ['kirik']], lennuk: [['lennuk', 1], ['tolmuimeja'], [() => `${KELEL[istub.vasak]} on kõht lahti`]], sild: [['sild', 1], ['trepp'], ['trummar']],
+    ring: [['kolm ringi', 1], ['kaks ringi'], ['seisame']], lehm: [['lehm', 1], ['laev'], [() => NIMI[istub.taga]]]
   };
   const PIME = [ // [z, name, what]
     [-1478, 'karu', () => { Heli.kolks(); haal('KOLKS', 1); hyppa(1.6); siis(.7, () => ytle('kolks')); siis(3.6, () => raagi('geg', 'ma tagurdasin edasi')); }],
@@ -223,7 +224,7 @@ Samm.side = G => {
   function aste(dt, t) {
     const q = o(), c = G.car; kellad(dt); if (!W) return; if (q.k == 1) pime(dt, t); else if (q.k == 2) roolis(dt, t); else if (q.k == 3) metsas(dt, t); if (!W || q.k > 3) return; auto(dt, t); W.vaata(c.p.z);
     if (G.P.sc?.vaade !== vaade) sc(); Object.assign(G.P.sc, { x: c.p.x, y: 0, z: c.p.z, face: c.face, out: [c.p.x, 0, c.p.z, c.face] }); G.P.sc.cam[0] = c.face;
-    b.mv = clamp((b.mv ?? 1) + (b.valge && !b.must ? -dt * 1.6 : dt * 2.2), 0, 1); must(b.mv); if (q.k != 1) { b.kald = 0; b.lai = Math.min(130, (b.lai || 2) + dt * 90); pragu(b.lai); } koht.km.textContent = q.k == 2 && b.mv < .5 ? `${Math.round(kmh())} km/h` : ''; katab(dt);
+    b.mv = clamp((b.mv ?? 1) + (b.valge && !b.must ? -dt * 1.6 : dt * 2.2), 0, 1); must(b.mv); if (q.k != 1) { b.kald = 0; b.lai = Math.min(130, (b.lai || 2) + dt * 90); pragu(b.lai); } koht.km.textContent = q.k == 2 && b.mv < .5 ? `${Math.round(kmh())} km/h` : ''; koht.tt.media = q.k == 1 ? '' : 'not all'; katab(dt);
   }
 
   // ---------- 0: by the Opel
