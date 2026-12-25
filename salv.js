@@ -1,10 +1,10 @@
 // The saved game: one slot in this browser. Every level writes to it by itself while you play.
 const Salv = {
-  get() { try { const s = JSON.parse(localStorage.getItem('shitbox.save')); return s && s.v === 1 && (s.lvl === 2 || s.lvl === 4 && (s.S == null || Salv.obj(s.S)) || s.lvl === 3 || s.lvl === 1 && Salv.obj(s.S)) ? s : null; } catch { return null; } },
+  get() { try { const s = JSON.parse(localStorage.getItem('shitbox.save')); return s && s.v === 1 && (s.lvl === 2 || (s.lvl === 4 || s.lvl === 5) && (s.S == null || Salv.obj(s.S)) || s.lvl === 3 || s.lvl === 1 && Salv.obj(s.S)) ? s : null; } catch { return null; } },
   set(o) { try { localStorage.setItem('shitbox.save', JSON.stringify({ v: 1, ...o })); return true; } catch { return false; } },
   del() { try { localStorage.removeItem('shitbox.save'); } catch { } },
   // a game saved in another level goes on there: true when we are leaving
-  mujale(lvl) { const s = Salv.get(), f = { 1: 'index.html', 2: 'level2.html', 3: 'level3.html', 4: 'level4.html' }[s?.lvl]; if (!f || s.lvl == lvl) return false; location.href = f + '?jatka=1'; return true; },
+  mujale(lvl) { const s = Salv.get(), f = { 1: 'index.html', 2: 'level2.html', 3: 'level3.html', 4: 'level4.html', 5: 'eesti.html' }[s?.lvl]; if (!f || s.lvl == lvl) return false; location.href = f + '?jatka=1'; return true; },
   obj: o => !!o && typeof o == 'object' && !Array.isArray(o),
   nums: (l, n) => Array.isArray(l) && l.length >= n && l.every(Number.isFinite), list: l => Array.isArray(l) ? l : [],
   // a saved state on top of a fresh one: what is missing or of a wrong kind stays fresh, so old and broken saves still load
@@ -14,7 +14,7 @@ const Salv = {
   // a button that starts over asks once more when there is a saved game to lose
   guard(b, fn) { let t = 0, old = ''; b.onclick = () => { if (!Salv.get() || t) { if (t) { clearTimeout(t); t = 0; b.textContent = old; } Salv.del(); return fn(); } old = b.textContent; b.textContent = 'Kindel? Vana mäng kustub'; t = setTimeout(() => { t = 0; b.textContent = old; }, 4000); }; },
   // the "Jätka mängu" button of the menu
-  menu(txt) { const b = document.getElementById('jatka'), s = Salv.get(); b.hidden = !s; if (!b.mujal) { b.mujal = 1; b.addEventListener('click', e => { if (Salv.mujale(+(/level(\d)/.exec(location.pathname)?.[1] || 1))) e.stopImmediatePropagation(); }, true); } if (s) b.textContent = `Jätka mängu (level ${s.lvl}${txt && s.lvl == 1 && s.pct >= 0 ? ', ' + s.pct + '%' : ''}${Salv.NIMI[s.who] ? ', ' + Salv.NIMI[s.who] : ''})`; Salv.kes(); },
+  menu(txt) { const b = document.getElementById('jatka'), s = Salv.get(); b.hidden = !s; if (!b.mujal) { b.mujal = 1; b.addEventListener('click', e => { if (Salv.mujale(window.TASE?.lvl || +(/level(\d)/.exec(location.pathname)?.[1] || 1))) e.stopImmediatePropagation(); }, true); } if (s) b.textContent = `Jätka mängu (level ${s.lvl}${txt && s.lvl == 1 && s.pct >= 0 ? ', ' + s.pct + '%' : ''}${Salv.NIMI[s.who] ? ', ' + Salv.NIMI[s.who] : ''})`; Salv.kes(); },
   // the one picked in the menu is not the one in the saved game: it says so under the button
   NIMI: { habe: 'Torja', kerb: 'Kerb', euro: 'Kak', vargas: 'Alx', boge: 'Boge' },
   kes() { const b = document.getElementById('jatka'), l = document.getElementById('who'); if (!b?.parentNode || !l) return; if (!Salv.rida) { Salv.rida = document.createElement('small'); Salv.rida.id = 'jatkaK'; Salv.rida.style.cssText = 'align-self:center;max-width:100%;font-size:14px;line-height:1.25;color:#ffe39a'; b.after(Salv.rida); l.addEventListener('click', () => setTimeout(Salv.kes)); } const s = Salv.get(), v = l.querySelector('[aria-pressed=true]')?.dataset.w, a = Salv.NIMI[s?.who], u = Salv.NIMI[v]; Salv.rida.hidden = !a || !u || a == u; Salv.rida.textContent = `pooleli mängus oled ikka ${a}, ${u} peab uue mängu tegema`; },
@@ -25,4 +25,4 @@ Salv.moot(); addEventListener('resize', () => { Salv.moot(); setTimeout(Salv.moo
 // a list that opens when the finger goes down must not get the click of the same finger going up: a click counts only in the box where the finger went down. The keyboard has no finger (detail 0)
 { const kast = e => e.target.closest?.('#inv,#kaart,.screen,#todo,#top,#piltra') || null; let all = null, oli = false; addEventListener('pointerdown', e => { if (e.isPrimary) { all = kast(e); oli = true; } }, true); addEventListener('click', e => { if (e.isTrusted && e.detail && oli && kast(e) && kast(e) !== all) { e.stopImmediatePropagation(); e.preventDefault(); } }, true); }
 // the version the players see in the menu and on pause: raise it by one with every change to the game
-const VERSIOON = 12; for (const e of document.querySelectorAll('.ver')) e.textContent = VERSIOON;
+const VERSIOON = 13; for (const e of document.querySelectorAll('.ver')) e.textContent = VERSIOON;

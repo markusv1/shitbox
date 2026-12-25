@@ -163,7 +163,7 @@ Osa(G => {
     PAN.forEach(q => { if (q.ara) return; q.tee(); if (q.kova) t.sein(...q.A, ...q.B, q.h); }); yield; valmista(L, 'riba'); valmista(L, 'kast'); L.m = null; L.aiad = p.length;
   }
   function aiaTookaim(L) { // the tile given to the parts has no p, so its file is asked for again (it comes from the browser's own store), and only near the player
-    L.aed = 1; const t = L.t; (t.p ? Promise.resolve({ m: t.p }) : W.toob(`l4/andmed/t/${t.i}_${t.j}.json`, 2)).then(d => { if (L.surnud) return; const p = d.m || (d.p || []).map(l => { const o = []; for (let i = 0; i + 1 < l.length; i += 2) o.push([l[i] / 10, l[i + 1] / 10]); return o; }); if (p.length) jargi.push({ L, g: aiad(L, p) }); else { L.m = null; L.aiad = 0; } }).catch(e => W.viga('loodus aiad', e)); }
+    L.aed = 1; const t = L.t; (t.p ? Promise.resolve({ m: t.p }) : W.ruut(t.i, t.j, 2)).then(d => { if (L.surnud) return; const p = d.m || (d.p || []).map(l => { const o = []; for (let i = 0; i + 1 < l.length; i += 2) o.push([l[i] / 10, l[i + 1] / 10]); return o; }); if (p.length) jargi.push({ L, g: aiad(L, p) }); else { L.m = null; L.aiad = 0; } }).catch(e => W.viga('loodus aiad', e)); }
   // ---------- every picture: choose the squares, copy them
   const viimP = new T.Vector3(1e9, 0, 0), viimS = new T.Vector3(), suund = new T.Vector3(), nyyd = new T.Vector3(), FR = new T.Frustum(), PM = new T.Matrix4(), KR = new T.Sphere(), RL = touch ? .8 : 1, VAL = [], LAH = []; let nahN = 0, viimSaast = 1;
   // from, to which pool, how many metres, share left at a distance. o: we stand in the Old Town, where there is nothing to spare
