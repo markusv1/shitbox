@@ -5,7 +5,7 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 ## Checked, open (newest look: 8c822b9)
 
 - Q1-5, what is left, small: coming out of Kalda tn 7c/1 Kerb still stands in front of the camera, at P. Pinna 12 a corner of the house covers half the view. One and one of 16 pictures on 5d2f6ec.
-- Q8-4 hurts: 18 trees stand in the traffic lanes of Pronksi tn (x 1400, z -928 to -1068) and Mere pst (x 758, z -1341 to -1392). Repeated on 5d2f6ec: the game has something solid at the four I asked, the mask there is road. In the tester's picture of Pronksi the row stands in the middle of a lane. osad/loodus.js. Being driven into with the Opel.
+- Q8-4 hurts: 18 trees stand in the traffic lanes of Pronksi tn (x 1400, z -928 to -1068) and Mere pst (x 758, z -1341 to -1392). Repeated on 5d2f6ec: the game has something solid at the four I asked, the mask there is road. In the tester's picture of Pronksi the row stands in the middle of a lane. osad/loodus.js. Driven into with the Opel: stopped dead at three of five tries (1403, -926), (1405, -912) and (758, -1365), one can reverse out.
 - Q1-8 hurts: the game stands still for seconds: puff(p, number, colour) called with the two the wrong way round. Checked in the code on 3c13b1d: perroonid.js 82 (steam whistle, 5 x 14 million rounds), virukeskus.js 155 and 211, kaubamaja.js 140; level4.js line 77 has no upper limit. Tester measured about 7 s for the whistle on this computer. Still so on 5d2f6ec: "Kõnni moelaval" stands still for 1.6 s in the game now that its pose works; the code of the steam whistle at Balti jaam (perroonid.js 82) is unchanged too: one pull costs 6.5 s of standstill on this computer, up to 1.3 s at a time. (An earlier note here said the whistle was quick now: wrong, that was another whistle.)
 - Q4-3 = Q3-5 (upright) hurts: messages, speech bubbles and labels over each other above the player. Seen in the tester's picture q4-takso-kohal; not repeated.
 - Q4-4 small: the end of a long message runs under "Tahan kurt olla". Steps corrected: it needs one or two newer messages, not three (line 4 passes below the button, y 137 against 136). Follows from the measured boxes.
@@ -18,6 +18,8 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 - Q6-3 hurts: the Estonia ferry memorial (Katkenud liin, 600, -1638) is an ordinary bronze man on a pedestal. Checked in the code: osad/tanav.js line 159 gives every statue it does not know one of three figures. The friends are already quiet there (seltskond.js). Paks Margareeta and Kolm Õde are right.
 - Q1-9, what is left, small: on a phone there is no handbrake and no swearing at the wheel. The horn has its button now ("Tuut", seen on 5d2f6ec).
 - Q1-10 small: another character picked in the menu and "Jätka mängu": you go on as the old one without a word. Fits the code (cont() sets who from the save).
+- Q10-5 hurts, old, main has it too: level 2's menu does not show a saved game of level 1, but "Käivita Opel" asks about it. Checked in the code: level2.js show() lets only 2 and 4 through.
+- Q10-8 small: the credit line in level 4's menu leaves out the building register, which README names.
 - Q3-8 small: the taxi list has about 185 places and no search. Checked in the code: kaart.js has no search field. The map itself can be tapped.
 - Q4-8 small: the arrow label goes under Paus. Seen in the tester's picture q4-prisma-9-k12; not repeated.
 - Q4-9 small: under the scarf the stick and Hüppa show but do nothing. Seen in the tester's picture q4-side-3-k3; not repeated.
@@ -27,13 +29,14 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 
 ## Reported, not checked yet
 
-- Q8-5 (upper half of Oleviste in the sky from high places), Q8-6 (snow cut off at a tile edge in Õismäe), Q3-9 (white messages on Prisma's pale ceiling), Q3-10 (bubbles on messages, names on names), Q4-11 (results board at Shitbox hard to read), Q4-12 (police lamps on long street names), Q6-9 (three taxi stops inside a parked car)
+- Q1-11 (the player speaks of himself by name in about 12 places), Q1-12 (all players say the same at the gym), Q10-7 (old: the task box over "raadio" in level 2 sideways), Q10-9 (l3 and l4 clash in salv.js, only when level 3 comes in), Q10-10 (11 old commits without a session line), Q8-5 (upper half of Oleviste in the sky from high places), Q8-6 (snow cut off at a tile edge in Õismäe), Q3-9 (white messages on Prisma's pale ceiling), Q3-10 (bubbles on messages, names on names), Q4-11 (results board at Shitbox hard to read), Q4-12 (police lamps on long street names), Q6-9 (three taxi stops inside a parked car)
 
 ## Already fixed on l4
 
 - Q1-1 = Q3-1 = Q4-1: no street surface was drawn (uMarg declared twice, teed.js and taevas.js). Name changed in d008cd9. Checked on ecd2d90: setts and pavements drawn, 26 programs, no shader error.
 - Q10-1: v6 is merged, no commit of it is missing on 8c822b9.
-- Q10-2, Q10-3, Q10-4: 9e8f77c. Seen in the code only on 8c822b9, Q10 repeats them with real taps.
+- Q10-2, Q10-3, Q10-4: 9e8f77c. Q10 repeated them with real taps at both sizes, last on 3c13b1d.
+- Q10-6: kontroll.js failed at "Alxi elu" on 8c822b9 though the game was fine; the test is corrected since 3c13b1d, Q10 ran it three times.
 - Q3-7: dbc2ee4. Repeated on d3adcbf: one pair of buttons.
 - Q6-3, first half: kohad/margareeta.js and kolmode.js are in l4 since 86d4eaf. Picture on 8c822b9: round tower, seen from its door side.
 - Q6-1: black walls in Telliskivi. Not there on 8c822b9: loomehoov and fhoone looked at by day, walls are brick and dark grey. Which change cured it is not known; Q6 repeats it.
