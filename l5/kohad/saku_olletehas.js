@@ -46,6 +46,7 @@
       K.takista(-13.5, -2, -15.5, 14, 14, 0); K.takista(1.8, -2, -52, 14, 9, -15.5);
       for (const [x, z] of TANGID) K.ring(x, z, 2.6, -1, 8);
       K.takista(-9.6, -1, 1.9, -6.9, 1.6, 2.5); K.takista(3.9, -1, 1.7, 5.3, 1.6, 2.3); K.takista(-16.9, -1, -6.3, -15.1, 2, -2.7); K.takista(6.1, -1, 1.1, 8.2, 1.2, 3.3); K.takista(-16.6, -1, 8.8, -8.3, 3.4, 11.2);
+      for (const x of [-8, -4, 0, 4]) for (const z of [2.6, 6.6]) K.ring(x, z, 2, -1, maa(x, z) + .4);
       K.uks(0, .2, 0, { to: 'pubi', label: 'Astu õlletehasesse', w: 2.6 });
       const valvur = K.inimene({ x: 2.6, z: 2.6, y: maa(2.6, 2.6), a: -.3, nimi: 'väravamees Ants', pose: 'seisab', jutt: ['pubi uks on lahti', 'tankid on täis, ära küsi', 'haisu järgi teisipäev', 'kaste loen kolm korda päevas', 'autoga sees käid, jala välja'], look: { top: PU, hair: 0x9a9a9a, age: 63 } });
       K.tegu({ id: 'tank', x: -4.8, z: -16.6, y: maa(-4.8, -16.6), r: 1.6, label: 'Koputa tanki', fn: () => { const g = G(), n = o.tank = (o.tank || 0) + 1; g.varu?.helid?.mangi('kell', g.P?.p?.x, g.P?.p?.z, .5); g.say(g.P, ['PÕMM. täis', 'keegi koputas vastu', 'kümme tuhat liitrit õlut'][(n - 1) % 3], 2.4); if (n == 1) g.add(50, 'koputasid õlletanki'); } });

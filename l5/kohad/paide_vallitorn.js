@@ -90,7 +90,7 @@
       P.kolm(n % 2 ? 0x8a6a45 : 0x7d5d3c, f(-h, y), f(h, y), [0, y, 0]); if (n < N - 1 || k % 2) P.kolm(k % 2 ? 0x54391f : 0x5e4024, f(h, y + KOR - .2), f(-h, y + KOR - .2), [0, y + KOR - .2, 0]); else P.kolm(n == N - 1 ? 0x1b2040 : 0x54391f, f(h, y + KOR - .2), f(-h, y + KOR - .2), [0, y + KOR - .2, 0]);
       K.kastR(Math.sin(t) * (AS + .3), Math.cos(t) * (AS + .3), t, h + .15, .3, y - .1, y + KOR, null);
     }
-    K.pind(-5.4, -5.4, 5.4, 5.4, y);
+    K.pind(-6.05, -6.05, 6.05, 6.05, y);
     for (const x of [-2.2, 2.2]) P.kast(TU, x - .15, y + KOR - .45, -5.1, x + .15, y + KOR - .2, 5.1);
     // stairs in the wall
     const trepp = (k, yles) => { const t = S8 + k * PI / 4, s = Math.sin(t), c = Math.cos(t), f = pinnal(AS - .04, k, true); P.nel(0x17130f, f(-.75, y), f(.75, y), f(.75, y + 2.3), f(-.75, y + 2.3)); const g = pinnal(AS - .08, k, true); P.nel(VA, g(-.9, y + 2.3), g(.9, y + 2.3), g(.9, y + 2.55), g(-.9, y + 2.55));
@@ -194,7 +194,7 @@
       P.nel(MK, e(-AP * TAN, y - .2), e(AP * TAN, y - .2), e(AP * TAN, y + 1.42), e(-AP * TAN, y + 1.42), uvw(0, 2 * AP * TAN, 0, 1.6));
       K.kastR(Math.sin(t) * (A + .3), Math.cos(t) * (A + .3), t, h + .15, .3, y - .1, y + 3, null);
     }
-    merlonid(P, AP + .02, y + 1.42, MK); K.pind(-6.5, -6.5, 6.5, 6.5, y); flag(P, y); K.ring(0, 0, .25, y, y + 4);
+    merlonid(P, AP + .02, y + 1.42, MK); K.pind(-7.45, -7.45, 7.45, 7.45, y); flag(P, y); K.ring(0, 0, .25, y, y + 4);
     // the little stair house
     { const t = S8 + 5 * PI / 4, x = Math.sin(t) * 5, z = Math.cos(t) * 5; P.toru(KI, x, y, z, 1.1, 1.1, 2.4, 8); P.toru(0x7a3428, x, y + 2.4, z, 1.35, 0, 1, 8); K.ring(x, z, 1.1, y, y + 3);
       const u = -Math.sin(t), v = -Math.cos(t), px = x + u * 1.12, pz = z + v * 1.12, c = Math.cos(t), s = -Math.sin(t); P.nel(0x17130f, [px + c * .5, y, pz + s * .5], [px - c * .5, y, pz - s * .5], [px - c * .5, y + 2, pz - s * .5], [px + c * .5, y + 2, pz + s * .5]);
