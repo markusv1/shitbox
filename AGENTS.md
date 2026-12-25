@@ -1,7 +1,8 @@
 # Shitbox, notes for Claude
 
 - Static site, no build step, no npm. Plain scripts share globals: `THREE`, `World`, `Models`, `Drinks`, `Sound`, `Salv`, `Lae`.
-- `world.js` (level 1) and `road.js` (level 2) both define `World`, so the levels are separate pages.
+- `world.js` (level 1), `road.js` (level 2) and `linn.js` (level 4) all define `World`, so the levels are separate pages.
+- Level 4 (Tallinn) is made of plug-in files in `l4/`; read `tools/l4/LIIDES.md` before touching them, run `node tools/l4/nimekiri.js` after adding or removing one, and check it with `node tools/l4/kontroll4.js FILE`. They share one global scope: wrap a file in `{ }` or a function.
 - Game texts are casual spoken Estonian. The owner's own lines are final: fix only õ/ä/ö/ü and plain typos.
 - It must run on a computer and on an iPhone, upright and sideways. Check both sizes (390x664, 734x343) after changing the screen layout.
 - Opening a page with `#test` stops the clock and exposes `window.game` (`step(seconds)`, `op(id)`, `S`, `P`) for scripted tests.
