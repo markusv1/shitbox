@@ -74,7 +74,7 @@
     // the board over the south stairs
     const g = y(0, 103); q.kast(-7.6, g - 1, 105.2, 7.6, g + 7.6, 106.6, 0x1b1d20); for (const x of [-7, 7]) q.kast(x - .3, g - 1, 105, x + .3, g + 7.9, 106.8, 0x33363a); return o; }
   const f0 = a => a;
-  const LAUA = kott(['tuul oli vastu, elu ka', 'kohtunik haigutas', 'see oli kõnd koos lootusega', 'jalad jõudsid enne, sina hiljem', 'maks loobus poolel maal']);
+  const LAUA = kott(['tuul oli vastu, kõht hoidis kinni', 'kohtunik haigutas', 'see oli kõnd koos lootusega', 'jalad jõudsid enne, sina hiljem', 'maks loobus poolel maal']);
   function valis(K) { const G = K.G, q = koguja(K), y = maaF(K), o = K.o, pick = K.pick, S = kere(K, q, y); ohtul(G, .4);
     const lagi = (x, z) => { const s = Math.sign(x) || 1, r = Math.hypot(Math.abs(x) + CX, z), f = Math.atan2(z, Math.abs(x) + CX), d = r - RR; return d < 0 || d > 17.2 || f < AK[0] || f > AK[1] ? -1e9 : S.korgus(s, d, f); };
     K.pind(-59.8, -90, 59.8, 90, (x, z) => { const u = Math.max(0, Math.abs(z) - LS); return Math.hypot(x, u) < 46.5 || Math.abs(z) < 46 ? Math.max(F0, y(x, z) + .06) : -1e9; }); K.pind(-78, -80, -44, 80, lagi); K.pind(44, -80, 78, 80, lagi);
