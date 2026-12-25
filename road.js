@@ -128,7 +128,11 @@ const World = (() => {
     { const [x, y] = at(SL - 22, 0), k = new T.Mesh(G.spruceW, vf); k.position.set(x - 1, .5, y - 5); k.rotation.set(1.5, .15, 0); k.scale.setScalar(1.25); k.castShadow = true; scene.add(k); placed.push(k); } // a fallen spruce closes the road for now
     const o = new T.Group(), m = label(640, 200, g => { g.fillStyle = '#6b4526'; g.fillRect(0, 0, 640, 200); g.fillStyle = '#7d5432'; for (let i = 0; i < 4; i++) g.fillRect(0, i * 50 + 4, 640, 40); g.fillStyle = '#fff3d0'; g.font = '92px "Lilita One",sans-serif'; g.fillText('VÕRU SAUN', 265, 134, 450); g.beginPath(); g.moveTo(510, 82); g.lineTo(560, 82); g.lineTo(560, 50); g.lineTo(624, 100); g.lineTo(560, 150); g.lineTo(560, 118); g.lineTo(510, 118); g.fill(); });
     mesh(new T.PlaneGeometry(4.2, 1.31).rotateY(Math.PI), m, 0, 2.3, -.07, o); mesh(new T.BoxGeometry(4.2, 1.31, .1), M.wood, 0, 2.3, 0, o); mesh(new T.BoxGeometry(4.4, .16, .34), snow, 0, 3.02, 0, o); for (const s of [-1, 1]) { mesh(cyl(.09, .1, 3, 7), M.wood, s * 1.6, 1.5, .1, o); circles.push({ x: X - 8.4 + s * 1.6, z: z - 9, r: .12 }); } o.position.set(X - 8.4, 0, z - 9); bake(o); scene.add(o); placed.push(o);
+    // snowed in until Kalevipoeg has carried the car back: a drift across the forest road and snow on the sign
+    const h = new T.Group(); hang = { h, c: [] }; for (let i = -4; i <= 4; i++) { const [x, y] = at(27, i * 1.35), k = mesh(new T.IcosahedronGeometry(1.25, 1), snow, x, .1, y, h); k.scale.y = .95 + (i * i % 3) * .12; const c = { x, z: y, r: 1 }; circles.push(c); hang.c.push(c); }
+    mesh(new T.BoxGeometry(4.1, 1.24, .1), snow, X - 8.4, 2.3, z - 9.12, h); scene.add(h); placed.push(h);
   }
+  let hang = null; const lahti = on => { if (hang && hang.h.visible == on) { hang.h.visible = !on; for (const c of hang.c) c.r = on ? -9 : 1; } };
 
   // ---------- signs
   const placed = []; let st = null;
@@ -205,5 +209,5 @@ const World = (() => {
   }
   function light(f) { S.fx = f.x; const A = aut(f.z), Q = win(f.z), u = sky.material.uniforms; lc(u.a.value, 0x5fa0dd, 0x7f9dbb, A, [0x93a9be, Q]); lc(u.b.value, 0xffdcae, 0xf3cf9c, A, [0xe3eaf0, Q]); lc(scene.fog.color, 0xf3dcb8, 0xe9cda0, A, [0xdde6ed, Q]); scene.fog.near = 90 - 45 * Q; scene.fog.far = 290 - 70 * Q; lc(hemi.groundColor, 0x7c8450, 0x8a7848, A, [0xa9b4c0, Q]); hemi.intensity = 1.7 - .25 * Q; lc(sun.color, 0xffe6bd, 0xffd49a, A, [0xf2f4ff, Q]); sun.intensity = 2.3 - .9 * Q;
     sun.position.set(f.x + 26, f.y + 34, f.z - 18); sun.target.position.copy(f); sky.position.set(f.x, 0, f.z); }
-  return { bake, keep, scene, boxes, circles, near: list, surfaces, ground, mat, M, mesh, cyl, label, cx, slope, side, sideD, hold, turn, win, weather, get tz() { return S.tz; }, get tx() { return S.tx; }, GOAL, get goal() { return [S.tx - GOAL, S.tz + sw(GOAL)]; }, toGoal: (x, z) => { const d = sideD(x, z); return d > 0 ? Math.max(0, ARC[GOAL] - ARC[Math.min(SL, Math.round(d))]) : 1000 + Math.hypot(S.tx - x, S.tz - z); }, sideAt: d => [S.tx - d, S.tz + sw(d), Math.atan2(-1, swk(d))], update, reset, fell, field, sign, station, politsei, light, HALF, get zs() { return S.zs; } };
+  return { lahti, bake, keep, scene, boxes, circles, near: list, surfaces, ground, mat, M, mesh, cyl, label, cx, slope, side, sideD, hold, turn, win, weather, get tz() { return S.tz; }, get tx() { return S.tx; }, GOAL, get goal() { return [S.tx - GOAL, S.tz + sw(GOAL)]; }, toGoal: (x, z) => { const d = sideD(x, z); return d > 0 ? Math.max(0, ARC[GOAL] - ARC[Math.min(SL, Math.round(d))]) : 1000 + Math.hypot(S.tx - x, S.tz - z); }, sideAt: d => [S.tx - d, S.tz + sw(d), Math.atan2(-1, swk(d))], update, reset, fell, field, sign, station, politsei, light, HALF, get zs() { return S.zs; } };
 })();
