@@ -269,7 +269,8 @@ body.joudV #toasts{top:176px}body.joudV #use{bottom:44px!important}body.joudV #u
   const ops = (id, label, fn) => ({ ...G.op(id, label, fn), sc: 1 });
   function valmisTul(k) { const s = o(), a = ALAD[k], t = s.tul[a.id] = {}; for (const id of BOYS) t[id] = a.yh == 'kg' ? a.tul[id] : Math.max(1, Math.round(a.tul[id] * rnd(.85, 1.15))); [...BOYS].sort((x, y) => t[y] - t[x]).forEach((id, i) => s.pt[id] = (s.pt[id] || 0) + (t[id] ? 5 - i : 0)); s.i = k + 1; }
 
-  const API = G.varu ? G.varu.voistlus = { get E() { return E; }, get B() { return B; }, get o() { return o(); }, ALAD, L, PEIG, vajuta, lase, alusta, tick, G0, hyppa(i) { const s = o(); if (E) { koristaLava(); lopeta(); } s.tul = {}; s.pt = {}; s.i = 0; for (let k = 0; k < i; k++) valmisTul(k); B = null; } } : null;
+  G.varu?.voistlus?.kao(); // the core may make this step anew after loading: the one before takes its things along
+  if (G.varu) G.varu.voistlus = { get E() { return E; }, get B() { return B; }, get o() { return o(); }, ALAD, L, PEIG, vajuta, lase, alusta, tick, G0, kao() { koristaLava(); medalMaha(); if (E && P.sc?.vaade === vaade) P.sc = null; E = B = null; hl = []; ekraan(0); lahtiSobrad(); if (tel?.parent) tel.removeFromParent(); G0.removeFromParent(); if (el) for (const k in el) el[k].remove(); el = null; }, hyppa(i) { const s = o(); if (E) { koristaLava(); lopeta(); } s.tul = {}; s.pt = {}; s.i = 0; for (let k = 0; k < i; k++) valmisTul(k); B = null; } };
   return {
     id: 'joud', todo: () => { const s = o(); return s.ok ? 'trenn tehtud' : !saalis() && !s.out ? 'vii poisid HC Gymi' : `võida poisse: ${ala().nimi.toLowerCase()} ${s.i + 1}/5`; },
     mark: () => { const s = o(); if (s.ok || E) return; const b = s.out || (saalis() ? alus(ala()) : null); return b ? [b.x, b.y + 2.2, b.z, ala().nimi.toUpperCase()] : [UKS.x, (P.p.y || 0) + 4, UKS.z, 'HC GYM']; },
