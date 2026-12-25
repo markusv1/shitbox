@@ -1,0 +1,1 @@
+Ules({ id: 'puumaha_kopli', nimi: 'Puu maha: Kopli', lugu: 'puumaha', koht: [-3428.4, 0, -2587.2], r: 4.5, nupp: 'Võta puu maha', todo: 'kolm puud Kopli heinamaal, mööda kõigest mis katki läheb', korda: true });

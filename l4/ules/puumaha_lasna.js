@@ -1,0 +1,1 @@
+Ules({ id: 'puumaha_lasna', nimi: 'Puu maha: Lasnamäe', lugu: 'puumaha', koht: [5046.6, 0, -1035.2], r: 4.5, nupp: 'Võta puu maha', todo: 'kolm puud Lasnamäel paneelide vahel, mööda kõigest mis katki läheb', korda: true });
