@@ -143,6 +143,6 @@ globalThis.TLK ??= (() => {
       // photo booth in the street
       v.kast(26.6, 0, -7.2, 1.7, 2.2, .8, 0, 0xb8b4a8); E.pilt('foto', 27.1, .5, -7.61 - .01, .6, 1.2, PI); v.kast(26.1, .4, -7.63, .75, 1.6, .03, 0, 0x7a1f26); h.kast(26.6, 2, -7.62, 1.5, .16, .03, 0, 0xffe8b8); K.takista(25.75, 0, -7.6, 27.45, 2.2, -6.8); K.tegu({ id: 'foto', x: 26.4, z: -8.5, r: 1.5, label: 'Tee 4 pilti 4 €', fn: () => A.osta(4, () => { for (let i = 0; i < 4; i++) A.hiljem(.6 + i * 1.3, () => { A.fx('step'); A.say(['NAERATUS', 'silmad kinni', 'veel naeratus', 'miks see ukse taga on'][i], 1.2); }); A.hiljem(6, () => { A.toast('neljandal pildil on keegi veel'); A.yks('foto', 100, 'said 4 pilti, ühel oled sina'); }); }) });
       for (const x of [-20, -8, 6, 16]) { K.asi('pink', x, -7.3, PI, {}); } for (let i = 0; i < 12; i++) { const x = X0 + 2.4 + i * 4.6; v.varb([x, 4, -8.1], [x, 3.2, -8.1], .012, 0x111111, 3); h.pall(x, 3.1, -8.1, .11, 0xffd98a, 1.2, 5, 3); }
-      K.valgus(-12, 3.4, -9, 0xffe2b0, 12, 16); K.valgus(4, 3.4, -10, 0xffe2b0, 12, 16); K.valgus(20, 3.4, -10, 0xffe2b0, 12, 16); E.valmis({ day: .3, night: .55, oma: .4 });
+      K.valgus(-12, 3.4, -9, 0xffe2b0, 12, 16); K.valgus(4, 3.4, -10, 0xffe2b0, 12, 16); K.valgus(20, 3.4, -10, 0xffe2b0, 12, 16); E.valmis({ day: .2, night: .45, oma: .25 });
     } } } });
 }
