@@ -56,7 +56,7 @@
 
   // ---------- small helpers for things to do
   const G = K => K.G, suu = (K, x, y, z) => { K.g.updateWorldMatrix(true, false); return { p: K.g.localToWorld(new T.Vector3(x, y, z)) }; }, utle = (K, o, t, s = 2.6) => G(K).say(o, t, s), mina = (K, t, s = 2.4) => G(K).say(G(K).P, t, s), pick = l => l[Math.random() * l.length | 0], kord = (K, k, l) => l[K.o[k] = ((K.o[k] ?? -1) + 1) % l.length];
-  const joo = (K, n, txt, p = 40) => { const g = G(K); if (g.S) g.S.drunk = clamp((g.S.drunk || 0) + n, 0, 70); g.fx?.('gulp'); g.add(p, txt); }, torja = K => G(K).who == 'habe';
+  const joo = (K, n, txt, p = 40) => { const g = G(K); if (g.S) g.S.drunk = clamp((g.S.drunk || 0) + n, 0, 100); g.fx?.('gulp'); g.add(p, txt); }, torja = K => G(K).who == 'habe';
   const osta = (K, e, kes, fn) => { if (!G(K).maksa(e)) return utle(K, kes, pick(['tühja kaarti ma ei vii', 'raha on ka allveelaev, kadunud', 'osta siis kui palgapäev'])); G(K).fx?.('pick'); fn(); };
   const hoia = (K, x, z, y, a, sek, pose, cam, parast) => { const g = G(K), q = { ...(g.koht?.(K, x, z, a) || { x: linn(x, z)[0], z: linn(x, z)[1], y: 0, face: a + KO.a }) }; if (g.P.sc) return; const v = suu(K, x, y, z).p; q.x = v.x; q.y = v.y; q.z = v.z; const s6 = cam.length == 6 && [suu(K, ...cam.slice(0, 3)).p, suu(K, ...cam.slice(3)).p]; g.P.sc = { ...q, pose, cam: s6 ? [q.face + PI, .2, 2] : cam, ...(s6 ? { vaade: c => { c.position.copy(s6[0]); c.lookAt(s6[1]); } } : {}), out: [q.x, q.y, q.z, q.face] }; g.hiljem(sek, () => { g.P.sc = null; parast?.(); }); };
   const inim = (K, o) => { const p = K.inimene(o); return p?.p ? p : suu(K, o.x, (o.y || 0) + 1.6, o.z); }, vaba = K => !G(K).P?.sc;
