@@ -28,7 +28,7 @@
       K.box(.2, 0, 16.9, 3, 2.7, 17.7, M(0x2a3a44), false); K.box(1.55, 0, 17.7, 1.65, 2.6, 17.75, M(0xe8ece8), false); K.box(-.8, 2.9, 16.8, 4, 3.15, 19.2, M(0xe8ece8), false);
       silt(K, 'KONTSERDIMAJA', 7, .8, 1.6, 4, 17.8);
       K.uks(1.6, 17.9, 0, { to: 'saal', label: 'Astu kontserdile', w: 1.8 });
-      K.tegu({ id: 'katus', x: 6, z: 20.5, label: 'Vaata katust', fn: () => { const g = G(), n = o.katus = (o.katus || 0) + 1; g.say(g.P, ['katus on lainetab', 'arhitekt joonistas merehaigena', 'kael jäi kinni'][(n - 1) % 3], 2.4); if (n == 1) g.add(40, 'vaatasid lainekatust'); } });
+      K.tegu({ id: 'katus', x: 6, z: 20.5, label: 'Vaata katust', fn: () => { const g = G(), n = o.katus = (o.katus || 0) + 1; g.say(g.P, ['katus lainetab', 'arhitekt joonistas merehaigena', 'kael jäi kinni'][(n - 1) % 3], 2.4); if (n == 1) g.add(40, 'vaatasid lainekatust'); } });
     },
     kauge(K) { kest(K); },
     sees: {

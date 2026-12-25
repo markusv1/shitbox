@@ -21,7 +21,7 @@
       K.takista(-L, -1, -1.4, L, 6, -.6);
       K.pind(-L, -.6, L, 6, (x, z) => .4 * Math.min(6, Math.floor((6 - z) / 1.1) + 1));
       for (const x of [-C, -C + 9, -C + 18, -C + 27, 9, 18, 27, C]) K.takista(x - .12, 0, 6.05, x + .12, 5, 6.25);
-      const s = K.silt('RANNASTAADION', 9, .9, { bg: '#7a3a2c', fg: '#f0ead8' }); s.position.set(0, 3.3, -.55);
+      const s = K.silt('RANNASTAADION', 9, .9, { bg: '#7a3a2c', fg: '#f0ead8' }); s.position.set(4.5, 3.3, -.55);
       for (const [x, k] of [[-6, 1], [3, 2], [-2, 4], [7, 1]]) { const y = .4 * k; K.iste(x, 6 - (k + .5) * 1.1, 0, { h: .4, y }); }
       // the goal and the ball
       for (const x of [-3.6, 3.6]) { kast(x - .06, 0, 20, x + .06, 2.4, 20.12, 0xffffff); K.takista(x - .08, 0, 20, x + .08, 2.4, 20.12); } kast(-3.66, 2.34, 20, 3.66, 2.46, 20.12, 0xffffff);

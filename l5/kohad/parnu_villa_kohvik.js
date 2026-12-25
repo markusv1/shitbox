@@ -45,7 +45,7 @@
         const tegu = (id, x, z, label, fn, x2 = {}) => K.tegu({ id, x, z, r: 1.5, label, fn, ...x2 });
         tegu('kook', -.6, -4.4, 'Osta kooki (3 €)', () => { const g = G(); if (!g.maksa?.(3)) return g.say(müüja, 'lõhn on tasuta', 2); heli('klirin'); g.drink('parnu_saiakook'); g.say(müüja, K.pick(['head isu', 'see on toorjuustuga', 'ära puru pilluta']), 2.4); if (!o.kook) { o.kook = 1; g.add(60, 'sõid Pärnus kooki'); } });
         tegu('kohv', 2.2, -4.4, 'Võta kohv (2 €)', () => { const g = G(); if (!g.maksa?.(2)) return g.say(müüja, 'vesi on kraanist', 2); g.fx?.('gulp'); g.say(g.P, 'silmad läksid lahti', 2.2); });
-        tegu('naps', -2.4, -1.6, 'Näppa härra kooki', () => { const g = G(), n = o.naps = (o.naps || 0) + 1; g.say(härra, ['HEI. see on minu kook', 'jälle sina', 'võta. ma olen täis'][Math.min(2, n - 1)], 2.4); if (n == 3) g.add(50, 'härra andis koogi ära'); }, { sc: 1, on: () => !!G().P.sc?.iste });
+        tegu('naps', -2.4, -1.6, 'Näppa härra kooki', () => { const g = G(), n = o.naps = (o.naps || 0) + 1; g.say(härra, ['HEI. see on minu kook', 'jälle sina', 'võta. ma olen täis'][Math.min(2, n - 1)], 2.4); if (n == 3) g.add(50, 'härra andis koogi ära'); }, { sc: 1, on: () => { const [X, Z] = K.linna(-3.2, -1.6), p = G().P; return !!p.sc?.iste && Math.hypot(p.p.x - X, p.p.z - Z) < 2; } });
         tegu('loe', -3, -4.4, 'Loe kooke', () => { const g = G(); g.say(g.P, K.pick(['kuus kooki, üks kõht', 'viis. üks läks just suhu', 'kuus. valida ei oska']), 2.4); });
       } }
     }, tapp: []
