@@ -41,13 +41,13 @@
     // ---------- what the friends put into his hand
     function pakkumine(dt) {
       if (pakk) { if ((pakk.t -= dt) < 0 || pakk.g.f !== P.f || pakk.g.p.distanceTo(P.p) > 9 || pakk.g.own) pakk = null; return; }
-      if ((pakT -= dt) > 0) return; pakT = 4; if (P.sc || P.drink || P.car || G.S.hand || varu.seltskond?.vaikne || varu.vaikus || varu.pidu?.raagib || G.cine || G.siire || varu.kaklus?.kaib() || G.S.drunk > 70) return; const l = G.crew.filter(g => PAKUB[g.id] && !g.own && !g.job && !g.st && !g.joob && naeb(g) && g.p.distanceTo(P.p) < 6); if (!l.length) return; const g = pick(l), [k0, r] = PAKUB[g.id], k = G.who == 'habe' && k0 == 'beer' ? 'laua' : k0; pakk = { g, k, t: 20 }; say(g, pick(r), 3.6); pakT = (G.S.drunk < 15 ? rnd(55, 85) : rnd(75, 125)) / k05();
+      if ((pakT -= dt) > 0) return; pakT = 4; if (varu.jutupaus && !varu.jutupaus.vaba()) return; if (P.sc || P.drink || P.car || G.S.hand || varu.seltskond?.vaikne || varu.vaikus || varu.pidu?.raagib || G.cine || G.siire || varu.kaklus?.kaib() || G.S.drunk > 70) return; const l = G.crew.filter(g => PAKUB[g.id] && !g.own && !g.job && !g.st && !g.joob && naeb(g) && g.p.distanceTo(P.p) < 6); if (!l.length) return; const g = pick(l), [k0, r] = PAKUB[g.id], k = G.who == 'habe' && k0 == 'beer' ? 'laua' : k0; pakk = { g, k, t: 20 }; say(g, pick(r), 3.6); pakT = (G.S.drunk < 15 ? rnd(55, 85) : rnd(75, 125)) / k05();
     }
     function vota() { const q = pakk; if (!q) return; pakk = null; G.take(q.k); lisaS(-3); }
 
     function kukub(l, valu) { P.komist = 1.1; G.fx('hit'); say(P, uus(l), 2.2); if (valu) viga(valu, 'kukkusid'); const s = G.crew.filter(g => !g.own && naeb(g)); if (s.length && Math.random() < .6) G.hiljem(1, () => say(pick(s), uus('naerS'), 2)); }
     function purjus(dt) { // laughing, burps, hiccups, falling over where he stands
-      const d = G.S.drunk * k05(), vaba = !P.sc && !P.car && !P.drink && !varu.seltskond?.vaikne && !G.cine && !G.siire; if (d < 22) return;
+      const d = G.S.drunk * k05(), vaba = !P.sc && !P.car && !P.drink && !varu.seltskond?.vaikne && !G.cine && !G.siire && (varu.jutupaus?.vaba() ?? true); if (d < 22) return;
       if ((haalT -= dt) < 0) { haalT = rnd(14, 34) * (d > 50 ? .6 : 1); G.fx('burp'); if (vaba && Math.random() < .4) say(P, pick(['hik', 'jorrr', 'hik... hups', 'mok']), 1.2); }
       if (d > 34 && (naerT -= dt) < 0) { naerT = rnd(24, 55); if (vaba && !varu.pidu?.raagib) { say(P, uus('naer'), 2.2); lisaS(-3); const l = G.crew.filter(g => !g.own && naeb(g)); if (l.length) G.hiljem(1.1, () => say(pick(l), uus('naerS'), 2.2)); } }
       kukT -= dt; if (d > 48 && vaba && P.ground && !(P.komist > 0) && kukT < 0 && Math.random() < dt * .045 * (d > 62 ? 1.6 : 1)) { kukT = 9; kukub('kukkus', 3); }
@@ -62,7 +62,7 @@
         // stress: being sober or bored pushes only up to the middle, by itself it sinks back there; above that it is the bladder, the police and blows
         let st = 0; const piir = d < 3 ? 50 : 30; if (kusi > 90) st += .4; if (taga) st += .8; if (!st) st = s.stress < piir ? d < 3 ? .06 : .02 : s.stress > piir + 1 ? -.06 : 0; if (Sound.playing) st -= .22; if (varu.nupud?.kuseb) st -= 5; if (saun) { st -= 2.5; ravi(dt * .8); } if (P.sc?.iste) st -= .7; if (vees) st -= .5; lisaS(st * dt);
         const jn = s.joodud || 0, ln = s.kaklus?.n || 0; if (jn > joodud) lisaS(-14 * (jn - joodud)); if (ln > loodud) lisaS(-6); joodud = jn; loodud = ln; vihjed(kusi, dt);
-        if (d < 5) { if ((kaineT -= dt) < 0) { kaineT = rnd(70, 130); if (!lugu() && !P.sc && !varu.seltskond?.vaikne) say(P, uus(s.stress > 45 && Math.random() < .5 ? 'igav' : 'kaine'), 3); } } else kaineT = 45;
+        if (d < 5) { if ((kaineT -= dt) < 0) { kaineT = rnd(70, 130); if (!lugu() && !P.sc && !varu.seltskond?.vaikne && (varu.jutupaus?.vaba() ?? true)) say(P, uus(s.stress > 45 && Math.random() < .5 ? 'igav' : 'kaine'), 3); } } else kaineT = 45;
         // health: slow healing, falls, blows, crashes, cold water
         if (s.health > 0) ravi(dt * .06); const sd = s.kaklus?.saadud || 0; if (sd > saadud) { viga(9, 'said molli'); lisaS(4); } saadud = sd;
         if (P.sc || P.car || G.siire || G.cine || vees || P.f !== lang.f || lang.p && lang.p.distanceTo(P.p) > 5) lang = { f: P.f, y: P.p.y, p: P.p.clone() }; else { if (!P.ground) lang.y = Math.max(lang.y, P.p.y); else { const h = lang.y - P.p.y; if (h > 3.4) kukub('alla', Math.min(70, (h - 2.6) * 7)); lang.y = P.p.y; } lang.p.copy(P.p); }
