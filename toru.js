@@ -16,7 +16,7 @@ const Toru = G => {
   }
   return {
     id: 'toru', fresh: () => ({ ok: 0, k: 0, n: 0 }),
-    todo: () => st().k == 2 ? 'viin on torus, tee enne muud' : st().k == 3 ? 'raputa viin torust välja' : G.S.hand == 'laua' ? 'peida viin vihmaveetorusse' : 'võta autost viin ja peida ära',
+    todo: () => st().k == 2 ? 'viin on torus, tee vahepeal muud' : st().k == 3 ? 'raputa viin torust välja' : G.S.hand == 'laua' ? 'peida viin vihmaveetorusse' : 'võta autost viin ja peida ära',
     mark: () => st().k == 2 ? null : st().k == 3 ? [pipe.out.x, 1.6, pipe.out.z, 'VIIN TORUS'] : G.S.hand == 'laua' ? [pipe.top.x, 3.3, pipe.top.z, 'TORU'] : [W.car.x - .6, 2.1, W.car.z, 'VIIN'],
     cont() { fall = shake = 0; pudel.visible = sokk.visible = false; pipe.g.position.set(0, 0, 0); juttT = 30; if (st().k == 1) st().k = 0; },
     opts(o) {

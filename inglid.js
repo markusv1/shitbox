@@ -21,12 +21,12 @@ const Inglid = G => {
   function rise(g, first) { g.own = null; const p = SLOT[g.koht]; G.put(g, p[0], p[1] + .3, Math.PI); G.puff(V(p[0], .6, p[1]), 14, 0xf4f8fb, { sp: 1.2, up: 1.5 }); if (first) { say(g, pick(['no ja siis, mul on külm', 'olgu, olen siis, lähen sauna', 'jaa jaa, aga soojas']), 3); G.toast(`${g.name} tõusis esimesena, palju õnne`, 'huge'); G.fx('big'); grats(g); G.hiljem(1.4, () => P.sc && say(P, 'PALJU ÕNNE', 2.4)); } else say(g, pick(['mu varbad ei vasta', 'mul hakkas igav', 'saun kutsub', 'krt, aitab küll', 'olgu, sa võitsid']), 2.6); G.go(g, 4.4 + g.koht % 3 * .7, 1.2 + (g.koht / 3 | 0) * .9, { by: 'inglid', sp: 5, tt: 12, on: () => { G.dress(g, false); G.vaba(g); } }); }
   function finish() {
     const s = st(), left = L.filter(g => g.own), first = left.length == L.length && L.length; P.sc = null; const p = SLOT[ME]; P.p.set(p[0], .1, p[1] + .6); G.S.kylm = 0; G.kylm.hidden = true; s.k = 4; G.puff(V(p[0], .6, p[1]), 18, 0xf4f8fb, { sp: 1.4, up: 1.8 });
-    if (first) { say(P, 'no ja siis, mul on külm', 3); G.toast('Tõusid esimesena, palju õnne', 'huge'); grats(null, 4); s.koht = 'esimene püsti'; } else s.koht = left.length ? `${left.length + 1}. viimane püsti` : 'viimane lumeingel';
+    if (first) { say(P, 'no ja siis, mul on külm', 3); G.toast('Tõusid esimesena, palju õnne', 'huge'); grats(null, 4); s.koht = 'esimene püsti'; } else s.koht = ['viimane lumeingel', 'eelviimane püsti'][left.length] || 'pool aega lumes';
     left.forEach((g, i) => G.hiljem(5 + i * 1.1, () => { if (g.own) rise(g, false); })); G.valmis('inglid', first ? 700 : left.length ? 1200 : 2500, first ? 'julge poiss, ausalt' : left.length ? 'tegid korraliku lumeingli' : 'jäid viimasena lumme'); if (!left.length) G.toast('SINA VÕITSID', 'huge');
   }
   const home = () => { for (const g of Object.values(G.ALL)) if (g !== G.ALL[G.who]) G.dress(g, false); };
   return {
-    id: 'inglid', fresh: () => ({ ok: 0, k: 0, l: 0, koht: '' }), todo() { const s = st(); return s.k == 0 ? 'mine sauna ja kutsu kõik sauna' : s.k == 1 ? `viska leili, veel ${3 - s.l}` : s.k == 2 ? 'jookse otse lumme' : 'ära esimesena tõuse'; },
+    id: 'inglid', fresh: () => ({ ok: 0, k: 0, l: 0, koht: '' }), todo() { const s = st(); return s.k == 0 ? 'kutsu kõik sauna' : s.k == 1 ? `viska leili, veel ${3 - s.l}` : s.k == 2 ? 'jookse otse lumme' : 'ära esimesena tõuse'; },
     mark() { const s = st(); return s.k < 2 ? [4.6, 2.4, W.room(P.p.x, P.p.z) == 'out' ? 4.6 : -1, 'SAUN'] : [SLOT[ME][0], 1.6, SLOT[ME][1], 'LUMI']; },
     cont() { const s = st(); cool = u = 0; order = []; G.S.kylm = 0; G.kylm.hidden = true; prints.forEach(o => o.visible = s.k == 4); W.stove.fire.visible = true; L = []; if (s.k == 1) { s.k = s.l = 0; } if (s.k == 2 || s.k == 3) { s.k = 2; G.dress(P, true); L = free(); L.forEach((g, i) => { g.koht = i < ME ? i : i + 1; g.uus = 0; G.dress(g, true); lie(g, g.koht); }); } },
     opts(o) {
