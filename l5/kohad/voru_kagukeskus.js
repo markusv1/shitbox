@@ -17,16 +17,16 @@
   };
 
   Koht({
-    id: 'voru_kagukeskus', nimi: 'Võru Kagukeskus', x: 136558.4, z: 172359.1, a: 150 * PI / 180, r: 30, kaugus: 350, etak: [6075407], jata: true, takso: [136564.6, 172352, 1.04],
+    id: 'voru_kagukeskus', nimi: 'Võru Kagunurk', x: 136558.4, z: 172359.1, a: 150 * PI / 180, r: 30, kaugus: 350, etak: [6075407], jata: true, takso: [136564.6, 172352, 1.04],
     valis(K) {
       const G = () => K.G, o = K.o, W = K.G?.W, maa = (x, z) => W?.ground ? W.ground(...K.linna(x, z)) - K.g.position.y : 0, { M, kast, silt } = abi(K);
       const tegu = (id, x, z, label, fn, r = 1.3) => K.tegu({ id, x, z, y: maa(x, z), r, label, fn });
       K.uks(0, .1, 0, { to: 'galerii', label: 'Astu keskusse', w: 2 });
-      kast(SI, 0, 5.1, 1.5, 19, 4.4, .14); silt('KAGUKESKUS', 16, 2.4, 0, 7.3, 1.59);
-      kast(SI, 0, 20.1, -3, 9.6, 2.7, 1.3); silt('KAGUKESKUS', 8.8, 1.8, 0, 21.45, -2.33);
-      { const x = 11, z = 3.4, y = maa(x, z); kast(TU, x, y - .5, z, .5, 9, .5); kast(SI, x, y + 5.2, z, 2.6, 4, .35); K.takista(x - .3, y - .5, z - .3, x + .3, y + 3, z + .3); ['KAGU\nKESKUS', 'toit · õlu', 'apteek', 'riided'].forEach((s, i) => silt(s, 2.3, i ? .6 : 1.3, x, y + (i ? 7.7 - i * .75 : 8.4), z + .19, 0, i ? '#f2f0ea' : '#1f5aa8', i ? '#1f5aa8' : '#ffffff')); }
+      kast(SI, 0, 5.1, 1.5, 19, 4.4, .14); silt('KAGUNURK', 16, 2.4, 0, 7.3, 1.59);
+      kast(SI, 0, 20.1, -3, 9.6, 2.7, 1.3); silt('KAGUNURK', 8.8, 1.8, 0, 21.45, -2.33);
+      { const x = 11, z = 3.4, y = maa(x, z); kast(TU, x, y - .5, z, .5, 9, .5); kast(SI, x, y + 5.2, z, 2.6, 4, .35); K.takista(x - .3, y - .5, z - .3, x + .3, y + 3, z + .3); ['KAGU\nNURK', 'toit · õlu', 'apteek', 'riided'].forEach((s, i) => silt(s, 2.3, i ? .6 : 1.3, x, y + (i ? 7.7 - i * .75 : 8.4), z + .19, 0, i ? '#f2f0ea' : '#1f5aa8', i ? '#1f5aa8' : '#ffffff')); }
       { const x = -7, z = 2.6, y = maa(x, z); for (let i = 0; i < 4; i++) K.asi('kary', x + i * .32, z, -H2, { y });
-        tegu('karu', x, z + 1.2, 'Lükka käru', () => { const g = G(); g.say(g.P, K.pick(['üks ratas laulab', 'münt jäi sisse', 'vasakule veab. nagu Opel']), 2.4); if (!o.karu) { o.karu = 1; g.add(20, 'lükkasid Kagukeskuse käru'); } }); }
+        tegu('karu', x, z + 1.2, 'Lükka käru', () => { const g = G(); g.say(g.P, K.pick(['üks ratas laulab', 'münt jäi sisse', 'vasakule veab. nagu Opel']), 2.4); if (!o.karu) { o.karu = 1; g.add(20, 'lükkasid Kagunurga käru'); } }); }
       { const x = 6, z = 3.6, y = maa(x, z); kast(PN, x, y, z, 2, 1.1, 1, true); kast(VA, x, y + 1.1, z, 2.1, .08, 1.1); for (const s of [-1, 1]) kast(TU, x + s * .95, y + 1.1, z, .06, 1.3, .06); kast(KO, x, y + 2.4, z, 2.4, .18, 1.4); silt('VIINER', 1.8, .4, x, y + .65, z + .52, 0, '#f0c030', '#7a1a10');
         const m = K.inimene({ x, z: z - .9, y: maa(x, z - .9), a: 0, nimi: 'viinerimees Toomas', pose: 'seisab', jutt: ['viiner saiaga, muud pole', 'sinep on tasuta, kurat', 'keskus on suur, kõht veel suurem'], look: { top: 0xb03430, hair: 0x4a3a2a, age: 48 } });
         tegu('viiner', x, z + 1.3, 'Osta viiner (2 €)', () => { const g = G(); if (!g.maksa?.(2)) return g.say(m, 'raha enne, sinep pärast', 2.4); g.fx?.('gulp'); g.say(g.P, K.pick(['kuum KUUM', 'sinep läks ninna', 'parim viiner kagus']), 2.4); if (!o.viiner) { o.viiner = 1; g.add(30, 'sõid parklas viinerit'); } }); }
