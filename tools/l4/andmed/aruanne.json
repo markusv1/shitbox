@@ -35,7 +35,7 @@
    "height guessed": 296,
    "shed too high, lowered": 105,
    "floors cut to fit the height": 6,
-   "kind from the name": 15,
+   "kind from the name": 17,
    "filler year taken out": 333,
    "door from OSM": 244
   },
@@ -66,7 +66,7 @@
    "floors cut to fit the height": 14,
    "filler year taken out": 66,
    "year from the city inventory": 72,
-   "kind from the name": 32,
+   "kind from the name": 37,
    "door from OSM": 278
   },
   "Nõmme": {
@@ -95,7 +95,7 @@
    "shed too high, lowered": 25,
    "height guessed": 87,
    "floors cut to fit the height": 11,
-   "kind from the name": 5,
+   "kind from the name": 6,
    "filler year taken out": 12,
    "door from OSM": 456
   },
@@ -116,7 +116,7 @@
    "shed too high, lowered": 265,
    "floors cut to fit the height": 10,
    "filler year taken out": 48,
-   "kind from the name": 8,
+   "kind from the name": 10,
    "door from OSM": 318
   }
  },
