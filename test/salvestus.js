@@ -231,7 +231,7 @@ async function samm4(p, U, who, [name, enne, edasi]) {
 const kond = async () => { const a = G.P.p.clone(); for (let i = 0; i < 4 && G.P.p.distanceTo(a) < 1; i++) { G.cv.yaw = i * Math.PI / 2; G.key.KeyW = true; G.step(1.2); G.key.KeyW = false; } return G.P.p.distanceTo(a) > 1 || 'ei saa liikuda'; };
 const LINN = [
   ['tänaval', () => { G.key.KeyW = true; G.step(2); G.key.KeyW = false; }, kond],
-  ['Opelis', async () => { await G.autosse(); G.key.KeyW = true; G.step(5); G.key.KeyW = false; return G.P.car && G.car.s > 3; }, () => { const a = G.car.p.clone(); G.key.KeyW = true; G.step(4); G.key.KeyW = false; return G.car.p.distanceTo(a) > 4 || 'Opel ei sõida'; }],
+  ['Opelis', async () => { await G.autosse(); G.key.KeyW = true; G.step(2.5); /* later somebody may drive in front of him */ G.key.KeyW = false; return G.P.car && G.car.s > 3; }, () => { const a = G.car.p.clone(); G.key.KeyW = true; G.step(4); G.key.KeyW = false; return G.car.p.distanceTo(a) > 4 || 'Opel ei sõida'; }],
   ['majas teisel korrusel', async () => { const b = G.tiles.flatMap(t => t.b).find(b => b.k == 'korter' && b.f > 2); await G.sisse(b.id, { n: 1 }); G.step(.3); }, async () => { await G.valja(); G.step(.3); return !G.G.kus.sees; }]
 ];
 OSAD['4 linn'] = { url: 'level4.html#test', sammud: [], osa: (p, U, w, nimi) => samm4(p, U, w, LINN.find(s => s[0] == nimi)), lisa: async (p, U) => { for (const w of WHO) for (const s of LINN) await samm4(p, U, w, s); } };
