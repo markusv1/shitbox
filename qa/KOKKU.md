@@ -4,7 +4,9 @@ One list per tester next to this file. This page is written by the running sessi
 
 ## Open, blocks
 
-None known at fea2abde.
+- **The first tap on many doors fails** since 9e179ae3 (found by the other testing session): `peidaSees()` in linn.js reads arrays that are thrown away once a thing has been drawn. Reproduced by the running session at 01400cd1 with a stand-in that frees the arrays as the real renderer does: `sisse: Cannot read properties of null (reading '0')` on going into handmade places; 39 doors of ordinary houses gave no error. Being cured.
+
+All runs here "without a browser" up to 04:45 UTC did not draw, so they could not show this kind of fault. The important ones are repeated with drawing after the cure.
 
 ## Open, hurts, seen by the tester only unless it says otherwise
 
