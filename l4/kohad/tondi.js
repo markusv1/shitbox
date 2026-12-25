@@ -30,7 +30,7 @@
       nali(id, n, txt, l, { kes, fx = 'pick', s = 2.8 } = {}) { const k = K.o['n_' + id] = (K.o['n_' + id] || 0) + 1; A.fx(fx); if (k == 1 && n) A.add(n, txt); A.say(kes?.(), l[(k - 1) % l.length], s); return k; },
       tegu: (id, x, z, label, fn, o = {}) => K.tegu({ id, x, z, r: 1.5, on: A.vaba, label, fn, ...o }),
       osta(h, fn) { if (G.maksa?.(h)) { A.fx('cash'); fn(); } else { A.fx('swear'); A.say(0, ['rahakotis on üks leht, kask', 'kaart deserteerus', 'palk langes esimesel päeval'][Math.random() * 3 | 0]); } },
-      jook(n) { if (G.S) G.S.drunk = clamp((G.S.drunk || 0) + n, 0, 90); A.fx('gulp'); },
+      jook(n) { if (G.S) G.S.drunk = clamp((G.S.drunk || 0) + n, 0, 100); A.fx('gulp'); },
       poos(x, y, z, a, cam, pose, sek, siis) { const w = K.g.localToWorld(new T.Vector3(x, y, z)), P = G.P; if (!P || P.sc) return; const f = a + (A.suund ??= new T.Euler().setFromQuaternion(K.g.getWorldQuaternion(new T.Quaternion()), 'YXZ').y), k = { x: w.x, y: w.y, z: w.z, face: f, pose, cam: [f + cam[0], cam[1], cam[2]], out: P.p ? [P.p.x, P.p.y, P.p.z, f] : [w.x, w.y, w.z, f] }; P.sc = k; if (sek) A.hiljem(sek, () => { if (P.sc === k) { P.sc = null; if (P.p) P.p.set(k.out[0], k.out[1], k.out[2]); } siis?.(); }); return k; } }; return A; };
   const inimesed = (K, L, R) => L.map(([id, x, z, a, y = 0, pose]) => { const r = R[id]; return R[id].o = K.inimene({ x, y, z, a, pose: pose || r.pose || 'seisab', look: r.look, nimi: r.nimi, jutt: r.jutt }); });
   // ---------- the sheet: bays of three windows on two floors, end pavilions, gables; the ruin's windows are real holes

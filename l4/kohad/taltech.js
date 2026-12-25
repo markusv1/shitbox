@@ -41,7 +41,7 @@
   const pime = K => (K.G?.W?.U?.uOo?.value ?? (window.PIME ? 1 : 0)) > .35; // evening, says the core
   // ---------- talking, paying, drinking
   const suu = (K, x, y, z) => ({ p: K.g.localToWorld(new T.Vector3(x, y, z)) }), utle = (K, o, t, s = 2.6) => K.G.say(o, t, s), mina = (K, t, s = 2.6) => K.G.say(K.G.P, t, s), kord = (K, k, l) => { const i = K.o[k] = ((K.o[k] ?? -1) + 1) % l.length; return l[i]; };
-  const joo = (K, n, txt, p = 40) => { const g = K.G; g.S.drunk = clamp((g.S.drunk || 0) + n, 0, 70); g.fx?.('gulp'); g.add(p, txt); };
+  const joo = (K, n, txt, p = 40) => { const g = K.G; g.S.drunk = clamp((g.S.drunk || 0) + n, 0, 100); g.fx?.('gulp'); g.add(p, txt); };
   const osta = (K, e, kes, fn, vaene = ['stipp ei ole laekunud ja ei laeku ka', 'su kaart kukkus läbi, tule sügisel uuesti', 'null korda õlu on ikka null']) => { if (!K.G.maksa(e)) return utle(K, kes, kord(K, 'vaene', vaene)); K.G.fx?.('cash'); fn(); };
   const tegu = (K, id, x, y, z, r, label, fn, on) => K.tegu({ id, x, y, z, r, label, fn, ...(on ? { on } : {}) });
   const maa = K => { const W = K.G?.W, o = K.g.localToWorld(new T.Vector3(0, 0, 0)), h = W?.ground?.(o.x, o.z); return (x, z) => { if (typeof h != 'number') return 0; const p = K.g.localToWorld(new T.Vector3(x, 0, z)), y = W.ground(p.x, p.z); return isFinite(y) ? y - o.y : 0; }; }; // the ground of the core under a place of ours

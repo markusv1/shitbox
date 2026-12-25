@@ -35,7 +35,7 @@
   // ---------- talking, paying, holding still
   const pick = l => l[Math.random() * l.length | 0], suu = (K, x, y, z) => ({ p: K.g.localToWorld(new T.Vector3(x, y, z)) }), utle = (K, o, t, s = 2.6) => K.G.say(o, t, s), mina = (K, t, s = 2.6) => K.G.say(K.G.P, t, s), kord = (K, k, l) => l[K.o[k] = ((K.o[k] ?? -1) + 1) % l.length];
   const poisid = K => (K.G.crew || []).filter(g => g && g !== K.G.P && g !== K.G.ALL?.[K.G.who]), kes = K => pick(poisid(K)) || K.G.P;
-  const osta = (K, e, kes, fn) => { if (!K.G.maksa(e)) return utle(K, kes, pick(VAENE)); K.G.fx?.('cash'); fn(); }, joo = (K, n, txt, p = 40) => { K.G.S.drunk = clamp((K.G.S.drunk || 0) + n, 0, 70); K.G.fx?.('gulp'); K.G.add(p, txt); };
+  const osta = (K, e, kes, fn) => { if (!K.G.maksa(e)) return utle(K, kes, pick(VAENE)); K.G.fx?.('cash'); fn(); }, joo = (K, n, txt, p = 40) => { K.G.S.drunk = clamp((K.G.S.drunk || 0) + n, 0, 100); K.G.fx?.('gulp'); K.G.add(p, txt); };
   const vaba = K => () => !K.G.P?.sc;
   // hoia: the player does something for a while, h: { kaua, pose, cam, tick(t, dt, sc), lopp() }
   const hoia = (K, x, z, a, h) => { const g = K.G, P = g.P; if (P.sc) return; const y = h.y ?? maa(x, z), q = g.koht(K, x, z, a), wy = suu(K, x, y, z).p.y, o = h.out && g.koht(K, ...h.out), sc = P.sc = { ...q, y: wy, pose: h.pose, cam: h.cam, out: o ? [o.x, suu(K, h.out[0], (h.y ?? maa(h.out[0], h.out[1])) + .1, h.out[1]).p.y, o.z, o.face] : [q.x, wy, q.z, q.face] }; K.kinni = { t: 0, sc, ...h }; };

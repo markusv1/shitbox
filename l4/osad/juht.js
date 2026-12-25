@@ -55,7 +55,7 @@ Osa(G => {
   };
 
   // ---------- the rough net of the whole city
-  let vork = null, laeb = null; const lae = () => laeb ||= (W.kaardiAndmed ||= W.toob('l4/andmed/kaart.json')).then(d => { ehita(d); W.toob('l4/andmed/uksed.json').then(d => { tabel = d; }, () => { }); }, () => { laeb = W.kaardiAndmed = null; });
+  let vork = null, laeb = null, laebU = null; const lae = () => { laebU ||= W.toob('l4/andmed/uksed.json').then(d => { tabel = d; }, () => { laebU = null; }); return lae1(); }, lae1 = () => laeb ||= (W.kaardiAndmed ||= W.toob('l4/andmed/kaart.json')).then(d => { ehita(d); }, () => { laeb = W.kaardiAndmed = null; });
   function ehita(d) {
     const S = new Map(), ruut = new Map(), votan = (x, z) => { const k = x * 65536 + z; let n = S.get(k); if (!n) S.set(k, n = { x, z, l: [] }); return n; }, seo = (a, b, k = 1) => { const L = H(a.x - b.x, a.z - b.z) * k; a.l.push([b, L, L / k]); b.l.push([a, L, L / k]); }, kast = (x, z) => Math.floor(x / 60) * 4096 + Math.floor(z / 60), otsad = [];
     for (const [c, , l] of d.teed) { if (c > 1) continue; let a = null; const rida = {}; for (let i = 0; i < l.length; i += 2) { const b = votan(l[i], l[i + 1]); if (a && a !== b) { seo(a, b, c ? 1.12 : 1); const n = Math.ceil(H(b.x - a.x, b.z - a.z) / 30); for (let k = 0, v = null; k <= n; k++) { const q = kast(a.x + (b.x - a.x) * k / n, a.z + (b.z - a.z) * k / n); if (q !== v) { v = q; let m = ruut.get(q); if (!m) ruut.set(q, m = []); m.push([a, b, rida]); } } } if (!i || i > l.length - 3) otsad.push([b, rida]); a = b; } }

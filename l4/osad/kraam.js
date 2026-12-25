@@ -64,7 +64,7 @@
     const st = () => G.S.kraam ||= { taara: 0, joodud: 0, varavad: 0, korvid: 0 }, MAHUB = 40;
     const vaikne = () => !!(varu.seltskond?.vaikne || varu.rahu || varu.vaikus);
     const fx = (n, gap = .12) => { if (n && !(heliT[n] > G.t)) { heliT[n] = G.t + gap; G.fx(n); } };
-    let utlesT = 0; const yt = (kes, list, s = 2.4) => { if (utlesT > G.t || G.says.length > 1) return; utlesT = G.t + 2.2; G.say(kes, pick(list), s); };
+    let utlesT = 0; const yt = (kes, list, s = 2.4) => { if (utlesT > G.t || G.says.length > 1) return; const JP = G.varu.jutupaus, rida = JP ? JP.uus(list) : pick(list); if (!rida) return; utlesT = G.t + (JP ? 9 : 2.2); G.say(kes, rida, s); }; // bumped by accident: not again at once, not the same for ten minutes
     const linnas = (x, z, y) => G.support(x, z, y + .35, P.f);
     function lisa(typ, x, y, z, o = {}) { typ = typ == 'pudel' ? 'laua' : typ == 'purk' ? pick(['beer', 'longero', 'monster']) : typ; const d = TYYP[typ]; if (!d.fix && l.reduce((n, a) => n + (a.d.fix ? 0 : 1), 0) >= MAHUB) return null; const a = { typ, d, p: new T.Vector3(x, y, z), v: new T.Vector3(), a: rnd(0, 2 * PI), roll: 0, tilt: 0, w: 0, ay: 0, magab: 1, kukk: 0, ...o }; a.kodu = a.p.clone(); l.push(a); return a; }
     const ara = a => { const i = l.indexOf(a); if (i >= 0) l.splice(i, 1); };
