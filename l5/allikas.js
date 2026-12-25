@@ -29,6 +29,13 @@ window.TASE = (() => {
     for (let n = L.uv(); n > 0; n--) { const i = L.u8(), l = L.uv(); t.set(i, L.p); L.p += l; }
     return { b, s, t };
   }
+  // the heights are coarser than the shores: land beside a lake or a river above the sea would lie under its water, so it is lifted over it (the level is found as meri.js does)
+  const sees = (p, x, z) => { let s = false; for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) if (p[i + 1] > z != p[j + 1] > z && x < (p[j] - p[i]) * (z - p[i + 1]) / (p[j + 1] - p[i + 1]) + p[i]) s = !s; return s; };
+  function kaldad(d) {
+    const vesi = d.a.filter(a => a[0] == 1); if (!vesi.length) return; const P = Array.from({ length: 289 }, (_, k) => [Math.min(2559, Math.max(.5, k % 17 * 160)), Math.min(2559, Math.max(.5, (k / 17 | 0) * 160))]), marg = new Set(), tasemed = [];
+    for (const [, p, augud = []] of vesi) { const l = [], n = new Map(); P.forEach(([x, z], k) => { if (sees(p, x, z) && !augud.some(h => sees(h, x, z))) { l.push(k); marg.add(k); n.set(d.h[k], (n.get(d.h[k]) || 0) + 1); } }); let y = null, m = 0; for (const [h, c] of n) if (c > m) { m = c; y = h + 15; } if (y !== null && y > 5) tasemed.push([y, l]); }
+    for (const [y, l] of tasemed) for (let k = 0; k < 289; k++) if (!marg.has(k) && d.h[k] >= y - 17 && d.h[k] < y + 4 && l.some(q => Math.abs(q % 17 - k % 17) <= 4 && Math.abs((q / 17 | 0) - (k / 17 | 0)) <= 4)) d.h[k] = y + 4;
+  }
   // one tile in the same shape as the files of level 4 have: decimetres from its corner
   function ruudust(q, p) {
     const L = lugeja(q.b, p), n = L.u8(), H = []; let v = 0; for (let i = 0; i < n * n; i++) H.push(v += L.zz());
@@ -43,7 +50,7 @@ window.TASE = (() => {
     for (let m = L.uv(); m > 0; m--) { const t = L.u8(), rings = []; for (let r = L.uv(); r > 0; r--) rings.push(L.punktid(L.uv(), 10)); d.a.push(rings.length > 1 ? [t, rings[0], rings.slice(1)] : [t, rings[0]]); }
     d.t = L.punktid(L.uv(), 10);
     for (let m = L.uv(); m > 0; m--) { const t = L.u8(), x = L.zz(), z = L.zz(), a = L.uv(), f = L.u8(); d.o.push([t, x, z, a, f == 1 ? s() : f == 2 ? L.uv() : 0]); }
-    return d;
+    kaldad(d); return d;
   }
   function too(bi, bj) {
     const k = bi + '_' + bj; let q = laetud.get(k);
