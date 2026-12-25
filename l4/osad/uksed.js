@@ -46,7 +46,7 @@
     function lahim() { // the street door of a home he stands at
       if (P.f || vaikne()) return null; let best = null, bd = 1.45;
       for (const [u, t] of W.uksiLigi(P.p.x, P.p.z, 1.9)) { const d = hyp(P.p.x - t.x - u.x - sin(u.a) * .5, P.p.z - t.z - u.z - cos(u.a) * .5); if (d < bd) { bd = d; best = [u, t]; } }
-      if (!best) return null; const [u, t] = best, b = u.b, k = liik(b); if (b.koht || k != 'eramu' && k != 'ridaelamu' && k != 'korter') return null;
+      if (!best) return null; const [u, t] = best, b = u.b, k = liik(b); if (b.koht || k != 'eramu' && k != 'ridaelamu' && k != 'korter' || W.poeks(b, 0) != b) return null;
       const q = b.doors[u.n] || b.doors[0], x = t.x + u.x, z = t.z + u.z, y = b.y + q.y; if (Math.abs(P.p.y - y) > 2 || lugu(x, z, b.id)) return null;
       const n = b.name || [b.street, b.nr].filter(Boolean).join(' ');
       return { key: `${b.id}:${u.n}`, x, y, z, a: u.a, b, n: u.n, kodu: k != 'korter', s: typeof b.s == 'number' ? W.STIIL[b.s] : b.s, silt: 'Mine sisse' + (n ? ': ' + n : '') };
