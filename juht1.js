@@ -141,7 +141,7 @@ body:has(#suund:not([hidden])) #party{top:68px}#todoBox p[data-q]{pointer-events
     let nurk = 0, T = 0, otsiT = 0, vanaK = '';
     function tick(dt) {
       if (S().mode != 'play' || G.pits.on || S().inv) { nupp.hidden = true; return; }
-      if ((T -= dt) < 0) { T = .4; const k = vali(); if (k != S().siht) { S().siht = k; G.drawTodo(); } const q = k == 'opel' || k && !D()[k] || k == 'lihat' && G.li.fire > 0 ? sammOf(k) : null; M = G.li.fire > 0 && sammOf('lihat') || (patsient() && (!S().kasi || G.mainDone()) ? patsient() : q); if (k != vanaK) { vanaK = k; otsiT = 0; G.drawTodo(); } }
+      if ((T -= dt) < 0) { T = .4; const k = vali(); if (k != S().siht) { S().siht = k; G.drawTodo(); } const q = k == 'opel' || k && !D()[k] || k == 'lihat' && G.li.fire > 0 ? sammOf(k) : null; M = G.li.fire > 0 && sammOf('lihat') || (patsient() && (!S().kasi || G.mainDone()) ? patsient() : q); const v = k + (k == 'kalev' ? M?.n : ''); if (v != vanaK) { vanaK = v; otsiT = 0; G.drawTodo(); } }
       const q = M; nupp.hidden = !q; if (!q) return;
       const otsib = q.otsi && (otsiT += dt) < 40, [n, l] = tee(q.p), siin = q.p === P.p || l < 1.8 && Math.abs(q.p.y - P.p.y) < 1.8;
       const a = otsib || q.oota ? 0 : siin ? Math.PI : wrap(cv.yaw - Math.atan2(n.x - P.p.x, n.z - P.p.z)); nurk += wrap(a - nurk) * Math.min(1, dt * 10); nool.style.transform = `rotate(${nurk.toFixed(2)}rad)`; nupp.classList.toggle('otsi', !!(otsib || q.oota));
