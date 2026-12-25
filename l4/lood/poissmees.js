@@ -33,6 +33,7 @@
         const m = G.ALL[G.who]?.m, q = on ? B.o('mets') : {}, l = on ? [B.s.riie, q.kaabu && 'kaabu', q.kummik && 'kummik'].filter(k => RIIE[k]) : [], key = l.join(); if (!m || key == seljas.key && (!key || m === seljas.m)) return; for (const o of seljas.o) o.removeFromParent(); if (seljas.m?.blur) seljas.m.blur.visible = seljas.m === ihu[G.who];
         const w = G.who == 'habe' ? 1.2 : G.who == 'euro' ? 1.08 : 1; Object.assign(seljas, { m, key, o: l.flatMap(k => RIIE[k](G, m, w)) }); if (key && m.blur) m.blur.visible = B.s.riie != 'kott';
       },
+      lahku() { B.vait(); if (!B.kaib) return; B.kaib = 0; for (const k of ['side', 'prisma']) Samm[k]?.vana?.(); V.voistlus?.kao?.(); }, // no story any more, by its end or through the menu: the steps take away what they left on the screen
       kontrolli() { const q = G.ALL[G.who], on = B.paljas; if (q && on != (!!q.m && q.m === ihu[G.who])) B.alasti(on); },
       // what a step should have left behind, for jumps and for steps that are not there yet
       taida(id) { const s = B.s; if (id == 'joud' && !s.punktid) { s.punktid = Object.fromEntries(VIIS.map(k => [k, 22 + Math.random() * 60 | 0])); } if (id == 'joud' && !s.voit) s.voit = VIIS.reduce((a, b) => (s.punktid[b] || 0) > (s.punktid[a] || 0) ? b : a); if (id == 'prisma') { if (!G.pagas?.length) { G.pagas ||= []; G.pagas.push(...OST); } s.arve ??= 87; } if (id == 'side') s.arvas ??= 0; if (id == 'mets') { s.metsas ??= 960; s.kaod ??= []; s.riie ??= 0; } }
@@ -98,7 +99,7 @@
       id: 'lopp',
       todo: () => !W() ? 'mine Shitboxi' : [near(0, 6, 40) ? 'mine poiste juurde grilli äärde' : 'mine tulede poole', 'küsi riided tagasi', 'lase oma püksid mastist alla', kuum ? 'vaata et liha ei kõrbe' : 'pane liha grillile', o().istub ? 'kuula mis su päevast arvatakse' : 'istu laua taha', 'pea kõne ja löö klaasid kokku', 'ole siin nii kaua kui tahad, Opel viib linna'][o().k || 0],
       mark() { const w = W(); if (!w) return null; const k = o().k || 0; return k == 0 || k == 3 ? [w.GR[0], 2.6, w.GR[1], k ? 'GRILL' : 'SUITS'] : k == 2 ? [w.MAST[0], 5, w.MAST[1], 'PÜKSID'] : k == 4 && !o().istub ? [3.3, 2.4, 7, 'LAUD'] : k == 6 ? [w.AUTO[0], 2.3, w.AUTO[1], 'OPEL'] : null; },
-      start() { for (const id of ['joud', 'prisma', 'side', 'mets']) B.taida(id); Object.assign(o(), { k: 0, r: 0 }); B.s.paljas = 1; seatud = null; ilma(); }, cont() { seatud = null; ilma(o().p); },
+      start() { for (const id of ['joud', 'prisma', 'side', 'mets']) B.taida(id); const q = o(); for (const k in q) delete q[k]; Object.assign(q, { k: 0, r: 0 }); B.s.paljas = 1; seatud = null; ilma(); }, cont() { seatud = null; o().laheb = 0; ilma(o().p); },
       ok: () => !!o().ok,
       skip() { const q = o(), w = W(); B.vait(); if (!w) return; const k = q.k || 0; if (k == 6) return this.koju(); q.k = k + 1; if (q.k == 4) q.liha ||= 'hea'; if (q.k == 5) q.istub = 1; if (q.k == 6) this.labi(); tousta(); saa(); if (q.k == 1) P.p.set(-1.5, .05, 13); },
       labi() { o().k = 6; o().istub = 0; G.S.pidu = 1; G.add(5000, 'jäid oma poissmeesteõhtul ellu'); },
@@ -139,7 +140,7 @@
     const B = pidu(G); let q = null, viga = 0; const taga = () => id == 'algus' ? algus(G, B) : id == 'lopp' ? Samm.lopp(G) : tyhi(G, B, id);
     const r = () => { if (q) return q; try { q = id == 'algus' || viga || !Samm[id] ? taga() : Samm[id](G); } catch (e) { console.error('samm ' + id, e); G.viga?.('samm ' + id, e); viga = 1; q = taga(); } return q; }, kutsu = (n, a = [], muu) => { try { return r()[n]?.(...a) ?? muu; } catch (e) { console.error('samm ' + id + ' ' + n, e); if (G.viga) G.viga(`samm ${id} ${n}`, e); if (viga++ > 20 && !['algus', 'lopp'].includes(id)) q = tyhi(G, B, id); return muu; } };
     return { id, get osa() { return r(); }, todo: () => kutsu('todo', [], 'poissmeesteõhtu'), mark: () => kutsu('mark') || null,
-      start() { q = null; viga = 0; B.vait(); B.rahu(true); B.o(id); if (LAHEB[id]) G.toast(LAHEB[id], 'huge'); kutsu('start'); }, cont() { q = null; viga = 0; B.vait(); B.rahu(true); B.kontrolli(); kutsu('cont'); },
+      start() { q = null; viga = 0; B.kaib = 1; B.vait(); B.rahu(true); B.o(id); if (LAHEB[id]) G.toast(LAHEB[id], 'huge'); kutsu('start'); }, cont() { q = null; viga = 0; B.kaib = 1; B.vait(); B.rahu(true); B.kontrolli(); kutsu('cont'); },
       tick(dt, t) { B.tick(dt); B.kontrolli(); kutsu('tick', [dt, t]); }, opts(o) { kutsu('opts', [o]); }, skip() { B.vait(); kutsu('skip'); if (id != 'lopp') B.o(id).labi = 1; },
       ok() { const l = !!B.o(id).labi || !!kutsu('ok', [], false); if (l) { B.taida(id); B.o(id).labi = 1; if (id == 'lopp') { B.rahu(false); B.vait(); if (B.paljas) B.alasti(false); } } return l; } };
   }
@@ -148,5 +149,5 @@
     // no story on: the boys at the Opel in Kalamaja wait for the word
     algus: G => { let jt = 14, n = 0; const B = pidu(G), siin = () => !G.kus?.sees && !G.kus?.maailm && G.car && Math.hypot(G.P.p.x - G.car.p.x, G.P.p.z - G.car.p.z) < 7 && !G.S.politsei?.taga;
       const M = [[[0, 'kle sa abiellud laupäeval'], ['P', 'ma tean'], [1, 'ja mis enne pulmi on'], ['P', 'uni']], [[2, 'pagasnik on tühi ja see on märk'], ['P', 'mille märk'], [2, 'et õlu on otsas']], [[3, 'kui sa pidu ei alusta, alustab Greg'], ['geg', 'mina ei alusta midagi']], [[0, 'mul on sinu jaoks sall'], ['P', 'miks'], [0, 'niisama']], [[1, 'kõik on valmis, ainult peigmees on puudu'], ['P', 'ma olen siin'], [1, 'vaimselt puudu']]];
-      return { opts(o) { if (siin() && !G.P.sc) o.push(G.op('pidu', G.S.pidu ? 'Tee uus poissmeesteõhtu' : 'Alusta pidu', () => { B.vait(); G.lugu('poissmees'); })); }, tick(dt) { B.tick(dt); B.kontrolli(); B.selga(0); if (!G.S.pidu && siin() && !B.raagib && (jt -= dt) < 0) { jt = 30 + Math.random() * 25; B.jutt(M[n++ % M.length]); } } }; } }));
+      return { opts(o) { if (siin() && !G.P.sc) o.push(G.op('pidu', G.S.pidu ? 'Tee uus poissmeesteõhtu' : 'Alusta pidu', () => { B.vait(); G.lugu('poissmees'); })); }, tick(dt) { if (B.kaib) B.lahku(); B.tick(dt); B.kontrolli(); B.selga(0); if (!G.S.pidu && siin() && !B.raagib && (jt -= dt) < 0) { jt = 30 + Math.random() * 25; B.jutt(M[n++ % M.length]); } } }; } }));
 }
