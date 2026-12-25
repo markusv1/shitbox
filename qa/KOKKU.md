@@ -62,4 +62,4 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 
 ## Katariina käik, on 230d2ab
 
-Measured at 54 spots within 50 m, 8 directions, both phone sizes, 864 views, 15:00: the heaviest draws 210 886 triangles with 93 calls (734x343, from 519, -1136 at 315 degrees), the most calls in one view are 100, the middle one 170 967 and 88. Nothing over the limits. The picture with 307 043 did not come back.
+Measured at 54 spots within 50 m, 8 directions, both phone sizes, 864 views, at the hour the game starts with (16.4, the clock was not set): the heaviest draws 210 886 triangles with 93 calls (734x343, from 519, -1136 at 315 degrees), the most calls in one view are 100, the middle one 170 967 and 88. Nothing over the limits. The picture with 307 043 did not come back.
