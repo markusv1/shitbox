@@ -14,9 +14,14 @@
       const M = c => K.mat(c), pane = (geo, c, x, y, z, rx = 0, ry = 0, rz = 0) => { const m = K.mesh(geo, M(c), x, y, z); m.rotation.set(rx, ry, rz, 'YXZ'); return m; };
       const V = (x, y, z) => { const [X, Z] = K.linna(x, z); return G().V(X, K.g.position.y + y, Z); };
       for (const [p, q, ...off] of SILLAD) {
-        const [ax, az] = L(...p), [bx, bz] = L(...q), l = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / l, uz = (bz - az) / l, n = Math.ceil(l / 1.5), s = l / n, a = Math.atan2(ux, uz);
+        let [ax, az] = L(...p), [bx, bz] = L(...q), l = Math.hypot(bx - ax, bz - az), h = -1e9; const ux = (bx - ax) / l, uz = (bz - az) / l, a = Math.atan2(ux, uz), lai = Math.max(...off.map(Math.abs)), mx = (ax + bx) / 2, mz = (az + bz) / 2, yd = (x, z) => Math.max(maa(x, z), h);
+        const veed = [-1, 1].flatMap(e => [3, 6, 10].map(d => vesi(mx - uz * e * (lai + d), mz + ux * e * (lai + d), null))).filter(v => v !== null), w = veed.length ? Math.min(...veed) : null;
+        if (w !== null && maa(mx, mz) < w + .2) { h = w + .4; const ots = e => { let t = l / 2; while (t < 40 && maa(mx + ux * e * t, mz + uz * e * t) < h) t++; return t; }, t0 = ots(-1), t1 = ots(1); ax = mx - ux * t0; az = mz - uz * t0; bx = mx + ux * t1; bz = mz + uz * t1; l = t0 + t1;
+          K.pind(Math.min(ax, bx) - lai, Math.min(az, bz) - lai, Math.max(ax, bx) + lai, Math.max(az, bz) + lai, (x, z) => { const u = (x - ax) * ux + (z - az) * uz, v = (z - az) * ux - (x - ax) * uz; return u >= 0 && u <= l && Math.abs(v) <= lai ? yd(x, z) : -1e9; });
+          for (let i = 0, m = Math.ceil(l / 1.5); i < m; i++) { const u = (i + .5) * l / m, x = ax + ux * u, z = az + uz * u, y0 = yd(ax + ux * i * l / m, az + uz * i * l / m), y1 = yd(ax + ux * (i + 1) * l / m, az + uz * (i + 1) * l / m); pane(new T.BoxGeometry(lai * 2, .3, l / m + .05), 0x55565a, x, (y0 + y1) / 2 - .13, z, -Math.atan2(y1 - y0, l / m), a); } }
+        const n = Math.ceil(l / 1.5), s = l / n;
         for (const d of off) {
-          const P = i => { const x = ax + ux * s * i - uz * d, z = az + uz * s * i + ux * d; return [x, maa(x, z), z]; };
+          const P = i => { const x = ax + ux * s * i - uz * d, z = az + uz * s * i + ux * d; return [x, yd(x, z), z]; };
           for (let i = 0; i <= n; i++) { const [x, y, z] = P(i); pane(new T.BoxGeometry(.14, 1.15, .14), MU, x, y + .55, z, 0, a); if (i == 0 || i == n) { pane(new T.BoxGeometry(.5, 1.3, .5), KI, x, y + .6, z, 0, a); pane(new T.SphereGeometry(.16, 8, 6), VA, x, y + 1.38, z); } }
           for (let i = 0; i < n; i++) { const [x0, y0, z0] = P(i), [x1, y1, z1] = P(i + 1), x = (x0 + x1) / 2, y = (y0 + y1) / 2, z = (z0 + z1) / 2, t = -Math.atan2(y1 - y0, s); pane(new T.BoxGeometry(.1, .1, s), VA, x, y + 1.08, z, t, a); pane(new T.BoxGeometry(.05, .05, s), MU, x, y + .6, z, t, a); K.kastR(x, z, a, .08, s / 2, y - 1, y + 1.15, null); pane(new T.BoxGeometry(.3, .5, s), KI, x, y - .22, z, t, a); }
         }

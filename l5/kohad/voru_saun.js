@@ -7,7 +7,8 @@
   const AKEN = [['ees', -5, 1.6, 1.2, 1], ['ees', -3.5, 1.6, .9, 1], ['ees', 6.2, 1.7, .7, .6], ['louna', 2.3, 1.6, 1.2, 1], ['louna', -2.6, 1.8, .8, .5], ['pohi', 0, 1.6, 1.2, 1], ['taga', -3, 1.6, 1.2, 1], ['taga', 1, 1.6, 1.2, 1]];
   const maa = (K, x, z) => { const W = K.G?.W; return W?.ground ? W.ground(...K.linna(x, z)) - K.g.position.y : 0; };
   const porand = (K, x0, z0, x1, z1) => { let y = -9; for (let x = x0; x <= x1 + .1; x += (x1 - x0) / 6) for (let z = z0; z <= z1 + .1; z += (z1 - z0) / 6) y = Math.max(y, maa(K, x, z)); return Math.max(.3, y + .06); };
-  const korrus = K => porand(K, -7.2, -4.6, 7.2, 4.6), dokk = (K, F, z) => z < 10 ? F - .05 + (dokk(K, F, 10) - F + .05) * Math.max(0, z - 7.4) / 2.6 : maa(K, 4.5, z) + 1;
+  const veeY = K => { const w = K.G?.W?.vesi?.(...K.linna(4.5, 25)); return w == null ? maa(K, 4.5, 25) + .65 : w - K.g.position.y; };
+  const korrus = K => porand(K, -7.2, -4.6, 7.2, 4.6), dokk = (K, F, z) => z < 10 ? F - .05 + (dokk(K, F, 10) - F + .05) * Math.max(0, z - 7.4) / 2.6 : Math.max(maa(K, 4.5, z) + .1, veeY(K) + .35);
   const liim = (K, l, p, x = 0, y = 0, z = 0) => { const P = [], N = [], C = [], c = new T.Color(); for (const [g, col] of l) { const q = g.index ? g.toNonIndexed() : g; q.computeVertexNormals(); c.set(col); P.push(...q.attributes.position.array); N.push(...q.attributes.normal.array); for (let i = 0; i < q.attributes.position.count; i++) C.push(c.r, c.g, c.b); } const o = new T.BufferGeometry(); o.setAttribute('position', new T.Float32BufferAttribute(P, 3)); o.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); o.setAttribute('color', new T.Float32BufferAttribute(C, 3)); return K.mesh(o, K.mat(0xffffff, { vertexColors: true }), x, y, z, p); };
   const BX = (w, h, d, x = 0, y = 0, z = 0) => new T.BoxGeometry(w, h, d).translate(x, y, z), ICO = (r, x, y, z, s, d = 1) => { const g = new T.IcosahedronGeometry(r, d); if (s) g.scale(...s); return g.translate(x, y, z); };
   let PT;

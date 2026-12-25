@@ -1,6 +1,6 @@
 // Pühajärve rand (Otepää): liivarand, ujumissild, riietuskabiinid, vetelvalve tool, kiosk, võrkpall ja sõudepaat. Raam: rannariba, +z lõunasse järve poole, +x itta.
 {
-  const T = THREE, PI = Math.PI, H2 = PI / 2, X0 = 103450, Z0 = 151550, VESI = 115.5;
+  const T = THREE, PI = Math.PI, H2 = PI / 2, X0 = 103450, Z0 = 151550, VESI = 115.6;
   const PU = 0x9a7650, TU = 0x54381f, VA = 0xf4f2ea, PN = 0xc0392b, SI = 0x2a6fb0, KO = 0xe8c030;
   const maa = (x, z) => World.ground(X0 + x, Z0 + z) - World.ground(X0, Z0);
   Koht({
@@ -10,7 +10,7 @@
       const q = [];
       for (let x = -34; x < 34; x += 4) for (let z = -2; z < 14; z += 2) { const p = (u, v) => [u, maa(u, v) + .05, v], a = p(x, z + 2), c = p(x + 4, z + 2), d = p(x + 4, z), e = p(x, z); q.push(...a, ...c, ...d, ...a, ...d, ...e); }
       { const G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute(q, 3)); G.computeVertexNormals(); K.mesh(G, K.mat(0xe2cd96)); }
-      const dy = .5, d0 = maa(0, 5) + .05;
+      const dy = vy + .35, d0 = maa(0, 5) + .05;
       for (let z = 5; z < 34; z += .7) { const y = z < 10 ? d0 + (dy - d0) * (z - 4.7) / 5.3 : dy; b(-1.3, y - .1, z, 1.3, y, z + .64, z % 1.4 < .7 ? PU : 0x8a6844); }
       b(-7, dy - .1, 30, -1.3, dy, 34, PU);
       K.pind(-1.3, 5, 1.3, 10, (x, z) => d0 + (dy - d0) * (z - 5) / 5); K.pind(-1.3, 10, 1.3, 34, dy); K.pind(-7, 30, -1.3, 34, dy);
