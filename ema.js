@@ -2,21 +2,21 @@
 // instead (WHEN tells which list fits that line); he also answers what others just said and talks to the things around him.
 const Ema = (() => {
   const LINES = {
-    vannub: ['ma panen su ema', 'ma panen su ema', 'SU EMA', 'su ema raisk', 'no su ema noh', 'MA PANEN SU EMA', 'ma panen mu... oot', 'tervita ema'],
-    suva: ['su ema', 'ma panen su ema', 'su ema oli ka selline', 'küsi oma emalt', 'su ema on kodus v', 'su ema kirjutas mulle, ütles et tule koju', 'su ema jäi bussist maha', 'su ema võitis mind kabes', 'su ema on mul telefonis Ema 2'],
+    vannub: ['ma panen su ema', 'ma panen su ema', 'SU EMA', 'su ema raisk', 'no su ema noh', 'MA PANEN SU EMA', 'su ema... oot kus ma jäin', 'tervita ema'],
+    suva: ['su ema', 'ma panen su ema', 'su ema oli ka selline', 'küsi oma emalt', 'su ema on kodus v', 'su ema kirjutas et tule koju', 'su ema jäi bussist maha', 'su ema võitis mind kabes', 'su ema on mul telefonis Ema 2'],
     vastus: ['su ema', 'su ema', 'su ema oli ka selline', 'küsi oma emalt', 'su ema ütles sama', 'tervita ema', 'ma panen su ema', 'su ema teab'],
-    tais: ['su ema... oota ma unustasin ära', 'ma panen mu... oot', 'mu ema... ei, su ema', 'su ema... mis ma rääkisin', 'oot, kumb ema'],
+    tais: ['su ema... oota ma unustasin ära', 'su ema... või oli see isa', 'mu ema... ei, su ema', 'su ema... mis ma rääkisin', 'oot, kumb ema'],
     kes: ['oot, kas sa oled mu ema'], telefon: ['su ema helistab, kus mu telefon on'], taevas: ['su ema käskis tagasi tulla'],
     lyyk: ['su ema lööb kõvemini', 'ma ütlen su emale', 'ma panen su ema', 'su emal on plaastrit v'],
     joob: ['su ema terviseks', 'su ema joob mu laua alla', 'su ema valas rohkem'], tynn: ['su ema on ka tünnis', 'see on su ema supp'],
-    tostab: ['su ema kannab paremini', 'pane maha, su ema näeb'], auto: ['su ema sõidab ka nii', 'kle auto, su ema oli tõukeratas', 'mine käima, su ema ootab'], soit: ['su ema sõidab ka nii', 'su ema sõidab kiiremini', 'kle rool, su ema oli lenks'],
+    tostab: ['su ema kannab paremini', 'pane maha, su ema näeb'], auto: ['su ema parkis paremini', 'kle auto, su ema oli tõukeratas', 'mine käima, su ema ootab'], soit: ['su ema sõidab ka nii', 'su ema sõidab kiiremini', 'kle rool, su ema oli lenks'],
     grill: ['su ema grillib paremini', 'kle grill, su ema oli pliit'], kylmik: ['kle külmik, su ema oli sahver', 'su ema külmikus on rohkem õlut'], lammas: ['mis vahid, su ema on kampsun', 'su ema on ka villane'], saun: ['su ema viskab rohkem leili'],
-    ment: ['su ema on ka ment', 'TERVITA EMA, MENT', 'ment, su ema kutsus sööma'], pood: ['võta oma emale ka jäätis', 'su emal on Statoili kaart'], katki: ['kle opel, su ema oli tõukeratas', 'helista emale, las toob köie', 'su ema parandas mu rolleri ära'], talv: ['su ema ütles, et pane müts pähe'],
+    ment: ['su ema on ka ment', 'TERVITA EMA, MENT', 'ment, su ema kutsus sööma'], pood: ['võta oma emale ka jäätis', 'su emal on Statoili kaart'], katki: ['kle opel, su ema oli traktor', 'helista emale, las toob köie', 'su ema parandas mu rolleri ära'], talv: ['su ema ütles et pane müts pähe'],
     maksab: ['su ema maksab'], norskab: ['su ema norskab ka nii'], haises: ['see oli su ema'], jalg: ['su ema jalg'], mets: ['vaata, su ema'], syya: ['su ema teeb süüa'], muusika: ['su ema laulab paremini']
   };
   // what the boys answer him, naine is any woman nearby
   const REPLY = {
-    habe: ['jäta mu ema rahule', 'mu ema on proteiini peal', 'mu ema surub sada kilo'], euro: ['mu ema ostis bitcoini', 'jäta mu ema rahule'], kerb: ['mu ema jättis ka suitsu maha', 'mu ema kinkis selle kaabu'],
+    habe: ['jäta mu ema rahule', 'mu ema on proteiini peal', 'mu ema surub sada kilo'], euro: ['mu ema ostis bitcoini', 'mu ema on praegu börsil'], kerb: ['mu ema jättis ka suitsu maha', 'mu ema kinkis selle kaabu'],
     boge: ['mis ema', 'mu ema on valuvaigisti peal', 'ema tahab ka longerot'], geg: ['ema ka ei tea mu nime', 'mul on kaks ema'], naine: ['ma olengi kellegi ema']
   };
   // his old lines that may turn into a mother joke, by moment. Lines that carry the story are left out on purpose.

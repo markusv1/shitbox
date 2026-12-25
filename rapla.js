@@ -7,8 +7,9 @@ const Rapla = (() => {
     const d = () => { g.fillStyle = bg; g.fillRect(0, 0, 512, H); g.strokeStyle = fg; g.lineWidth = 8; g.strokeRect(8, 8, 496, H - 16); g.fillStyle = fg; g.textAlign = 'center'; g.font = size + 'px "Lilita One","Arial Black",sans-serif'; g.fillText(txt, 256, H / 2 + size * .36, 460); t.needsUpdate = true; }; d(); document.fonts.load('74px "Lilita One"').then(d, () => {});
     return new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshLambertMaterial({ map: t }));
   }
-  // egg cups with chicken feet: the last thing in the shop that holds liquid
-  function cup() { const o = new T.Group(), y = mat(0xf08a1c); mesh(cyl(.05, .034, .07, 9), M.white, 0, .085, 0, o); mesh(cyl(.041, .041, .008, 9), mat(0xd9c9a0), 0, .118, 0, o); for (const s of [-1, 1]) { bx(.012, .05, .012, y, s * .018, .03, 0, o); bx(.03, .012, .05, y, s * .02, .006, .012, o); } return W.bake(o); }
+  // a shot glass: clear walls, a thick bottom and a bright rim, so it can be seen from afar
+  const clear = new T.MeshLambertMaterial({ color: 0xcfeaf6, transparent: true, opacity: .42, side: T.DoubleSide, depthWrite: false }), solid = mat(0xb4d8e8), rimM = mat(0xffffff);
+  function glass(o = new T.Group(), x = 0, y = 0, z = 0, k = 1) { mesh(new T.CylinderGeometry(.04 * k, .029 * k, .085 * k, 10, 1, true), clear, x, y + .045 * k, z, o).castShadow = false; mesh(cyl(.0305 * k, .029 * k, .02 * k, 10), solid, x, y + .011 * k, z, o); mesh(new T.TorusGeometry(.04 * k, .0045 * k, 5, 12).rotateX(Math.PI / 2), rimM, x, y + .088 * k, z, o); return o; }
   let b = null;
   function build() {
     if (b) return b; const g = new T.Group(), st = new T.Group(); g.position.set(X, Y, 0); W.scene.add(g); g.add(st); let seed = 5; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, flat = (w, d, m, x, y, z, par = st) => { const k = mesh(new T.PlaneGeometry(w, d, 1, Math.ceil(d / 24)).rotateX(-Math.PI / 2), m, x, y, z, par); k.castShadow = false; k.receiveShadow = true; return k; };
@@ -30,8 +31,8 @@ const Rapla = (() => {
     const nm = sign('RAPLA POOD', 6.4, 1.3, '#c2352b', '#fff6df', 80); nm.position.set(0, 4.95, zc - 4.97); nm.rotation.y = Math.PI; g.add(nm);
     bx(6, 1, .8, M.log, 0, .5, 0, sh); bx(6.2, .08, .95, M.bench, 0, 1.03, 0, sh); bx(.6, .3, .45, M.dark, -1.9, 1.22, 0, sh); bx(.5, .22, .05, M.green, -1.9, 1.48, .1, sh).rotation.x = .3; for (const y of [.9, 1.7, 2.5, 3.3]) bx(9.6, .08, .5, M.wood, 0, y, 4.4, sh); for (const x of [-4.8, 4.8]) bx(.1, 3.6, .5, M.wood, x, 1.8, 4.4, sh);
     const col = [M.red, M.yellow, M.blue, M.green, M.white, mat(0xe08a3c)]; for (const y of [.94, 1.74, 3.34]) for (let i = 0; i < 26; i++) if (rnd() > .25) { const h = .2 + rnd() * .3, x = -4.5 + i * .36; i % 3 ? bx(.24, h, .22, col[rnd() * 6 | 0], x, y + h / 2, 4.35, sh) : mesh(cyl(.1, .1, h, 7), col[rnd() * 6 | 0], x, y + h / 2, 4.35, sh); }
-    const gone = sign('PITSID', 1.7, .4, '#fff6df', '#33261b', 78); gone.position.set(0, 2.62, zc + 4.1); gone.rotation.y = Math.PI; g.add(gone); // the empty shelf
-    const lone = new T.Group(); lone.position.set(1.15, 1.07, zc - .1); for (let i = 0; i < 6; i++) { const k = cup(); k.scale.setScalar(1.9); k.position.x = i * .24; lone.add(k); } g.add(lone);
+    const gone = sign('PITSID', 1.7, .4, '#fff6df', '#33261b', 78); gone.position.set(0, 2.78, zc + 4.1); gone.rotation.y = Math.PI; g.add(gone); const shelf = new T.Group(); for (let i = 0; i < 22; i++) { const x = (i % 2 ? 1 : -1) * (1.1 + (i >> 1) * .32); glass(shelf, x, 2.54, zc + 4.28, 2.4); } g.add(W.bake(shelf)); // the shelf with the shot glasses
+    const lone = new T.Group(); lone.position.set(-1.5, 1.07, zc - .12); for (let i = 0; i < 6; i++) { const k = W.bake(glass()); k.scale.setScalar(2.3); k.position.set(i % 3 * .25, 0, (i / 3 | 0) * .24 - .1); lone.add(k); } g.add(lone);
     W.bake(sh); W.bake(st, false);
     // people. p is where they are in the world, for the speech bubbles
     const lady = (o, c) => { const m = Models.man({ woman: true, ...o }); mesh(cyl(.235, .33, .82, 10), mat(c), 0, .2, 0, m.torso).scale.z = .86; m.blur.visible = false; g.add(m.g); return m; };
@@ -46,5 +47,5 @@ const Rapla = (() => {
   }
   // the sign in the yard where the road to Rapla begins
   function yard(x, z) { const o = new T.Group(), y = W.ground(x, z), s = sign('RAPLA', 2.4, .9, '#1d4fa3', '#ffffff', 96); s.position.set(0, 2.2, 0); o.add(s); bx(2.5, 1, .05, M.grey, 0, 2.2, -.04, o); for (const q of [-.8, .8]) mesh(cyl(.05, .05, 2.4, 6), M.grey, q, 1.2, -.1, o); o.position.set(x, y, z); o.rotation.y = -Math.PI / 2; W.scene.add(o); return o; }
-  return { X, Y, Z0, Z1, build, cup, yard };
+  return { X, Y, Z0, Z1, build, glass: () => W.bake(glass()), yard };
 })();
