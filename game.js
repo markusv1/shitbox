@@ -575,8 +575,8 @@
   Object.assign(more, { A, get alxSlow() { return alxSlow(); } });
 
   // ---------- kiddie car
-  const car = { ...Models.car(), home: V(-10, 0, 21), p: V(-10, 0, 21), v: V(), r: .62, h: 1.1, face: 2.4, s: 0, sink: 0, gone: 0, npc: false, ai: null }; npcReset(); scene.add(car.g); const carCan = Drinks.make('monster', 1.6); carCan.position.set(.1, .6, -1.2); car.g.add(carCan); let carCanT = 0;
-  const KID = { g: car.g, wheels: car.wheels, sw: car.sw, r: car.r, h: car.h }, OP = { ...Models.opel(), r: 1, h: 1.4 }; OP.g.visible = false; scene.add(OP.g); const OSEAT = [[-.38, .3, .15], [.5, .3, -.8], [0, .3, -.8], [-.5, .3, -.8]], OWAY = [[-62, 27], [-22, 27], [-8, 25], [1, 21.5]];
+  const car = { ...Models.car(), silm: 1, home: V(-10, 0, 21), p: V(-10, 0, 21), v: V(), r: .62, h: 1.1, face: 2.4, s: 0, sink: 0, gone: 0, npc: false, ai: null }; npcReset(); scene.add(car.g); const carCan = Drinks.make('monster', 1.6); carCan.position.set(.1, .6, -1.2); car.g.add(carCan); let carCanT = 0;
+  const KID = { g: car.g, wheels: car.wheels, sw: car.sw, r: car.r, h: car.h, silm: 1 }, OP = { ...Models.opel(), r: 1, h: 1.4, silm: 1 }; OP.g.visible = false; scene.add(OP.g); const OSEAT = [[-.38, .3, .15], [.5, .3, -.8], [0, .3, -.8], [-.5, .3, -.8]], OWAY = [[-62, 27], [-22, 27], [-8, 25], [1, 21.5]];
   function opelOff() { Object.assign(car, KID); OP.g.visible = false; KID.g.visible = true; }
   function opelCome() { // everybody is woken up and the real car drives in
     { const c = cargo(); if (c) { c.held = 0; bye(c); } } if (P.car) leaveCar(); putMan(); if (P.sheep) putSheep(); shotReset(); arstReset(); lihaReset(); pitsReset(); S.opel = 1; for (const g of crew) { if (g.held || g.fly || g.tub || g.ko > 0 || g.pt || !['', 'calm'].includes(g.st)) { g.p.copy(g.home); g.face = g.f; } Object.assign(g, { held: 0, fly: 0, tub: 0, ko: 0, pt: '', st: '', pk: 0, sing: 0, last: false, soft: 0, hard: 0, tt: 99 }); g.v.set(0, 0, 0); } dress(true); lots.g.visible = ray1.visible = halo.visible = false; box.owner = null; box.busy = false; box.p.copy(box.home);

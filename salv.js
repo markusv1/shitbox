@@ -51,9 +51,9 @@ const Vaade = {
   lahti() { if (Vaade.m) { Vaade.m.head.scale.setScalar(1); Vaade.m = null; } },
   // m: his model, cv: where he looks, jalgsi: on his own feet, so he turns with the eyes; auto: the car, the eyes turn with it; dr: how drunk he is
   kaamera(cam, m, P, cv, t, { jalgsi, auto, dr = 0 } = {}) {
-    if (!Vaade.esi) return false; const v = Vaade.v ||= new THREE.Vector3(); if (auto) { if (Vaade.face !== null) cv.yaw += Math.atan2(Math.sin(auto.face - Vaade.face), Math.cos(auto.face - Vaade.face)); Vaade.face = auto.face; } else Vaade.face = null;
-    if (jalgsi) { P.face = cv.yaw; m.g.rotation.y = cv.yaw; } m.head.updateWorldMatrix(true, false); m.head.getWorldPosition(v); m.head.scale.setScalar(.001); Vaade.m = m; m.g.visible = true; const cp = Math.cos(cv.pitch), x = Math.sin(cv.yaw), z = Math.cos(cv.yaw); if (jalgsi) { v.x = P.p.x; v.z = P.p.z; }
-    const e = auto ? -.12 : .1; cam.position.set(v.x + x * e, v.y + (auto ? .27 : .15), v.z + z * e); cam.lookAt(cam.position.x + x * cp, cam.position.y - Math.sin(cv.pitch), cam.position.z + z * cp); cam.rotateZ(Math.sin(t * .9) * dr * .2); cam.rotateY(Math.sin(t * .7) * dr * .06); return true;
+    if (!Vaade.esi) return false; const v = Vaade.v ||= new THREE.Vector3(), nina = auto && auto.nina; if (auto) { if (Vaade.face !== null) cv.yaw += Math.atan2(Math.sin(auto.face - Vaade.face), Math.cos(auto.face - Vaade.face)); Vaade.face = auto.face; } else Vaade.face = null;
+    if (jalgsi) { P.face = cv.yaw; m.g.rotation.y = cv.yaw; } m.head.updateWorldMatrix(true, false); m.head.getWorldPosition(v); m.head.scale.setScalar(.001); Vaade.m = m; m.g.visible = true; const cp = Math.cos(cv.pitch), x = Math.sin(cv.yaw), z = Math.cos(cv.yaw); if (jalgsi) { v.x = P.p.x; v.z = P.p.z; } if (nina) v.set(auto.p.x + Math.sin(auto.face) * nina, auto.p.y + (auto.hop || 0) + auto.silmY, auto.p.z + Math.cos(auto.face) * nina); /* a closed car with no inside drawn: from its nose */
+    const e = nina ? 0 : auto ? auto.silm ? .28 : -.12 : .1; /* auto.silm: a car with a dashboard, seen from over it so the road stays free */ cam.position.set(v.x + x * e, v.y + (nina ? 0 : auto ? auto.silm ? .72 : .27 : .15), v.z + z * e); cam.lookAt(cam.position.x + x * cp, cam.position.y - Math.sin(cv.pitch), cam.position.z + z * cp); cam.rotateZ(Math.sin(t * .9) * dr * .2); cam.rotateY(Math.sin(t * .7) * dr * .06); return true;
   }
 };
 Vaade.alga();
