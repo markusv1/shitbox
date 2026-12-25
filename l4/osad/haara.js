@@ -212,7 +212,7 @@
       if (s.t == 'tanav' || pood && juh() < .5) politsei();
     }
     // ---- the joke uses: [button, what it does]
-    const maha = () => paneMaha(), pahe = () => { const k = kaes(), o = mudel(k), m = G.ALL[G.who].m, g = new T.Group(); G.setHand(null); o.position.y = -L[k].h * (k == 'lamp' ? .9 : k == 'koonus' ? 0 : .6); if (k == 'lamp' || k == 'gloobus') g.scale.setScalar(.9); g.add(o); g.position.y = .32; m.head.add(g); pea = { k, g }; utle(PEAS); fx('boing'); for (const q of inimesed(P.p.x, P.p.y, P.p.z, 7).slice(0, 2)) G.hiljem(.8 + juh(), () => utle(KUMMARDAB, 2, q)); };
+    const maha = () => paneMaha(); G.varu.haara = { maha }; const pahe = () => { const k = kaes(), o = mudel(k), m = G.ALL[G.who].m, g = new T.Group(); G.setHand(null); o.position.y = -L[k].h * (k == 'lamp' ? .9 : k == 'koonus' ? 0 : .6); if (k == 'lamp' || k == 'gloobus') g.scale.setScalar(.9); g.add(o); g.position.y = .32; m.head.add(g); pea = { k, g }; utle(PEAS); fx('boing'); for (const q of inimesed(P.p.x, P.p.y, P.p.z, 7).slice(0, 2)) G.hiljem(.8 + juh(), () => utle(KUMMARDAB, 2, q)); };
     const peast = () => { if (!pea) return; pea.g.removeFromParent(); const k = pea.k; pea = null; if (G.S.hand) jata(k, P.p.x, P.p.y, P.p.z, P.face, tuba()); else G.take('h_' + k); };
     const liigu = (s, l) => { sw = .6; swK = s; utle(l, 1.8); fx(s == 'pumpa' ? 'clank' : 'hit'); };
     const ERI = {
