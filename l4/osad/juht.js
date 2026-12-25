@@ -10,7 +10,7 @@ Osa(G => {
   let pakub = null, pakT = 0, siht = null, sihtK = '';
   function kuhu() { // the step of the running mission first, then what was chosen
     if (W.ilm || G.jatkub) return null; /* his own mission is still on its way: no other one is offered */ const s = G.S.kaart?.siht, l = G.looMark?.(), u = s && String(s.id).startsWith('ules:') ? W.ules[String(s.id).slice(5)] : null;
-    if (l && Number.isFinite(l[0]) && Number.isFinite(l[2])) return { id: 'lugu', nimi: String(l[3] || 'siia'), x: l[0], y: l[1], z: l[2], liik: 'lugu', ...(Number.isFinite(l[4]?.kork) ? { kork: l[4].kork } : {}) }; if (s && !(u && G.lugu1)) return { id: s.id, nimi: s.nimi, x: s.x, z: s.z, liik: 'siht', u, ...(s.uks ? { uks: s.uks } : {}) }; if (W.tuba || G.lugu1) return null;
+    if (l && Number.isFinite(l[0]) && Number.isFinite(l[2])) return { id: 'lugu', nimi: String(l[3] || 'siia'), x: l[0], y: l[1], z: l[2], liik: 'lugu', ...(Number.isFinite(l[4]?.kork) ? { kork: l[4].kork } : {}) }; if (s && G.S.kaart.juhib === 0 && !G.lugu1) return null; /* put to sleep on the map */ if (s && G.S.kaart.juhib !== 0 && !(u && G.lugu1)) return { id: s.id, nimi: s.nimi, x: s.x, z: s.z, liik: 'siht', u, ...(s.uks ? { uks: s.uks } : {}) }; if (W.tuba || G.lugu1) return null;
     return pakub && { id: 'ules:' + pakub.id, nimi: '★ ' + pakub.nimi, x: pakub.x, z: pakub.z, liik: 'pakub', u: W.ules[pakub.id] };
   }
   // ---------- inside a house: { x, z } to walk to, siin: the goal itself is in this room, else tekst says which door, lift or stairs; null when nobody can tell
@@ -52,7 +52,7 @@ Osa(G => {
   function taksoNupp(on) { const n = on && !P.car && G.S.mode == 'play' && $('inv').hidden && maa(algne) > 300 && takso(siht)[0]?.label; tN.hidden = !n; if (!n) return; if (tN.previousElementSibling !== e) e.after(tN); if (tN.textContent != n) tN.textContent = n; const r = e.getBoundingClientRect(), k = innerHeight < 501 && innerWidth > 700; tN.style.top = r.bottom + 7 + 'px'; tN.style.left = innerWidth < 701 ? 'auto' : (k ? r.left : r.left + r.width / 2) + 'px'; tN.style.right = innerWidth < 701 ? innerWidth - r.right + 'px' : 'auto'; tN.style.transform = k || innerWidth < 701 ? '' : 'translateX(-50%)'; }
   e.onclick = () => {
     if (G.S.mode != 'play' || !siht) return; const q = siht, d = kmT(maa(algne)), l = []; if (q.liik == 'pakub') { const u = pakub; vali(u); G.fx('pick'); l.push({ label: 'Lähme ise, nool näitab', fn() { } }, ...takso(q)); if (l.length > 1) G.vali(`${u.nimi}, ${d}${u.todo ? ': ' + u.todo : ''}`, l); return; }
-    l.push(...takso(q)); if (q.liik == 'siht') l.push({ label: 'Võta nool maha', fn: () => kaart()?.siht(null) }); if (!G.lugu1) l.push({ label: 'Vali muu ülesanne', fn: () => G.hiljem(.01, G.ules.leht) }); if (l.length) G.vali(`${q.nimi.replace('★ ', '')}, ${d}`, l);
+    l.push(...takso(q)); if (q.liik == 'siht') l.push({ label: 'Peida juhis, siht jääb kaardile', fn: () => kaart()?.peida() }, { label: 'Võta siht maha', fn: () => kaart()?.siht(null) }); if (!G.lugu1) l.push({ label: 'Vali muu ülesanne', fn: () => G.hiljem(.01, G.ules.leht) }); if (l.length) G.vali(`${q.nimi.replace('★ ', '')}, ${d}`, l);
   };
 
   // ---------- the rough net of the whole city
