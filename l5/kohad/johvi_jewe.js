@@ -9,11 +9,11 @@
       const silt = (t, w, h, x, y, z, a, bg, fg) => { const m = K.silt(t, w, h, { bg, fg }); m.position.set(x, y, z); m.rotation.y = a; return m; };
       B(-9.2, 3.2, .02, 9.2, 4.6, .3, PUN); silt('J E E V E', 8, 1.3, 0, 3.9, .32, 0, '#a8323c', '#ffffff'); silt('KAUBAMAJA · УНИВЕРМАГ', 6, .55, 0, 8.6, .12, 0, '#f0e6cc', '#a8323c'); B(-9.2, 9.3, -.1, 9.2, 9.75, .2, PUN);
       B(-9, 2.75, .05, 9, 2.9, 1.3, PUN); for (let i = 0; i < 9; i++) B(-9 + i * 2, 2.7, 1.3, -8 + i * 2, 2.9, 1.34, KREEM);
-      for (const x of [-7, -4, 4, 7]) { B(x - 1.3, .4, .02, x + 1.3, 2.6, .1, KREEM); B(x - 1.15, .55, .1, x + 1.15, 2.45, .12, KLAAS); for (const e of [-.5, .5]) { B(x + e - .2, .9, .12, x + e + .2, 1.75, .15, e > 0 ? KULD : PUN); K.mesh(new T.SphereGeometry(.14, 8, 6), K.mat(0xd8b090), x + e, 1.95, .16).scale.z = .4; } }
-      for (let i = 0; i < 6; i++) { const x = -7 + i * 2.8; B(x - .9, 5.3, .02, x + .9, 7.4, .1, KREEM); B(x - .75, 5.45, .1, x + .75, 7.25, .12, KLAAS); B(x - .03, 5.45, .12, x + .03, 7.25, .14, KREEM); }
-      B(-1.45, -.3, .02, 1.45, 2.65, .1, TUME); for (const e of [-.68, .68]) B(e - .6, .1, .1, e + .6, 2.5, .13, 0x9fc4d8);
-      silt('SOODUS -30%', 1.7, .5, -7, 2.15, .16, 0, '#f2c230', '#a8323c'); silt('SUKAD SOKID', 1.7, .4, 7, .8, .16, 0, '#f0e6cc', '#2b2e34');
-      K.uks(0, .15, 0, { to: 'pood', label: 'Mine Jeevesse', w: 2.4 });
+      B(-9.2, 0, 0, 9.2, 3.2, .27, 0xc9b89a);
+      for (const x of [-7, -4, 4, 7]) { B(x - 1.3, .4, .2, x + 1.3, 2.6, .28, KREEM); B(x - 1.15, .55, .28, x + 1.15, 2.45, .3, KLAAS); for (const e of [-.5, .5]) { B(x + e - .2, .9, .3, x + e + .2, 1.75, .33, e > 0 ? KULD : PUN); K.mesh(new T.SphereGeometry(.14, 8, 6), K.mat(0xd8b090), x + e, 1.95, .34).scale.z = .4; } }
+      B(-1.45, -.3, .2, 1.45, 2.65, .28, TUME); for (const e of [-.68, .68]) B(e - .6, .1, .28, e + .6, 2.5, .31, 0x9fc4d8);
+      silt('SOODUS -30%', 1.7, .5, -7, 2.15, .34, 0, '#f2c230', '#a8323c'); silt('SUKAD SOKID', 1.7, .4, 7, .8, .34, 0, '#f0e6cc', '#2b2e34');
+      K.uks(0, .35, 0, { to: 'pood', label: 'Mine Jeevesse', w: 2.4 });
       const m = K.inimene({ x: 5.5, z: 1.8, a: -.3, pose: 'seisab', nimi: 'proua Galina', look: { age: 70, woman: true, hair: 0xb0a0c0, top: 0x4a6a5a }, jutt: ['ma siin juba nõuka ajast', 'saame Jeeve juures, nagu alati', 'see pood teab mu kingaNUMBRIT', 'bussini on veel aega'] });
       K.tegu({ id: 'kohtume', x: 4.4, z: 2.6, r: 1.5, label: 'Oota Jeeve ees', fn() { const g = K.G, o = K.o; g.say(g.P, K.pick(['keegi ei tulnud', 'kõik saavad siin kokku', 'pool linna käis mööda']), 2.6); g.say(m, 'noorhärra, seisa sirgelt', 2.6); if (!o.ootas) { o.ootas = 1; g.add(10, 'ootasid Jeeve ees'); } } });
     },

@@ -3,16 +3,16 @@
   const PI = Math.PI, H2 = PI / 2, OX = 196414, OZ = -1921, W = 20, D = 15, H = 4.2;
   const kohev = (x, z) => Math.max(0, Math.min(H, Math.min(W - Math.abs(x), D - Math.abs(z)) * .6));
   const korg = (x, z) => World.ground(OX + x, OZ + z) - World.ground(OX, OZ) + kohev(x, z) + .03;
-  const val = (K, P, samm) => {
+  const val = (K, P, samm, kova) => {
     const nx = Math.round(2 * W / samm), nz = Math.round(2 * D / samm), p = (i, j) => { const x = -W + i * 2 * W / nx, z = -D + j * 2 * D / nz; return [x, korg(x, z), z]; };
     for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { const a = p(i, j + 1), b = p(i + 1, j + 1), c = p(i + 1, j), d = p(i, j), k = kohev((a[0] + b[0]) / 2, (a[2] + d[2]) / 2), m = k >= H - .1 ? 0x6f8a45 : (i + j) % 7 == 0 ? 0x5e7a3a : 0x647f3e; P.nel(m, a, b, c, d); }
-    for (let x = -W; x < W; x += 2) for (const s of [-1, 1]) { const y = korg(x + 1, s * D); P.plokk((x & 2) ? 0xbab29c : 0xa9a18c, x + .06, y - 1, s * D - .3, x + 1.94, y + .45, s * D + .3); }
-    for (let z = -D; z < D - 1; z += 2) for (const s of [-1, 1]) { const y = korg(s * W, z + 1); P.plokk((z & 2) ? 0xbab29c : 0xa9a18c, s * W - .3, y - 1, z + .06, s * W + .3, y + .45, z + 1.94); }
+    for (let x = -W; x < W; x += 2) for (const s of [-1, 1]) { const y = korg(x + 1, s * D); P.plokk((x & 2) ? 0xbab29c : 0xa9a18c, x + .06, y - 1, s * D - .3, x + 1.94, y + .45, s * D + .3); if (kova) K.takista(x + .06, y - 1, s * D - .3, x + 1.94, y + .4, s * D + .3); }
+    for (let z = -D; z < D - 1; z += 2) for (const s of [-1, 1]) { const y = korg(s * W, z + 1); P.plokk((z & 2) ? 0xbab29c : 0xa9a18c, s * W - .3, y - 1, z + .06, s * W + .3, y + .45, z + 1.94); if (kova) K.takista(s * W - .3, y - 1, z + .06, s * W + .3, y + .4, z + 1.94); }
   };
   Koht({
     id: 'narva_kuningavall', nimi: 'Kuningavall', x: OX, z: OZ, a: 0, r: 30, kaugus: 350, takso: [196420, -1961, H2],
     valis(K) {
-      const P = IDAN.pen(K), G = () => K.G, o = K.o; val(K, P, 2); K.pind(-W, -D, W, D, (x, z) => korg(x, z));
+      const P = IDAN.pen(K), G = () => K.G, o = K.o; val(K, P, 2, 1); K.pind(-W, -D, W, D, (x, z) => korg(x, z));
       const y = korg(0, 0), heli = n => G()?.fx?.(n), utle = (t, s = 2.4) => G()?.say(G().P, t, s);
       { const x = -6, z = -3.5; P.kast(0x6a4428, x - .55, y + .25, z - .7, x + .55, y + .75, z + .9); for (const s of [-1, 1]) for (const dz of [-.45, .55]) P.kast(0x3f2a1a, x + s * .62 - .08, y, z + dz - .32, x + s * .62 + .08, y + .64, z + dz + .32);
         const t = K.mesh(new THREE.CylinderGeometry(.2, .3, 2.3, 9), K.mat(0x34383c), x, y + 1, z - .35); t.rotation.x = -H2 + .08; K.takista(x - .75, y, z - 1.5, x + .75, y + 1.25, z + 1); }

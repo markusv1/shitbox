@@ -13,7 +13,7 @@
       P.kast(0xb83a30, -3.6, 2.8, 0, 3.6, 3.2, 2.2);
       I.uks(K, P, 0, .03, 0, 0x2a5a72, 2.6);
       I.silt(K, 'KERESSE KESKUS', 0, 9.3, .2, 0, 14, 1.5, { bg: '#b83a30', fg: '#fff6e0' });
-      I.silt(K, 'РИНОК · KAUBAD', 0, 3.45, .38, 0, 5.4, .5, { bg: '#b83a30', fg: '#fff' });
+      I.silt(K, 'РИНОК · KAUBAD', 0, 3, 2.23, 0, 5.4, .38, { bg: '#b83a30', fg: '#fff' });
       P.lopp();
       K.pind(-3.6, -.2, 3.6, 2.4, .05);
       K.uks(0, .2, 0, { to: 'pood', label: 'Astu keskusesse', w: 2.6 });
@@ -28,7 +28,8 @@
         I.uks(K, P, 0, -.02, PI, 0x2a5a72, 2.4);
         K.uks(0, 0, PI, { to: null, label: 'Mine välja', w: 2.4 });
         K.asi('riiul_pood', -7.4, -9, PI / 2, { w: 3 }); K.asi('riiul_pood', -7.4, -4.5, PI / 2, { w: 3 }); K.asi('riiul_pood', -2, -11.4, 0, { w: 3.4 });
-        K.asi('kassa', 4.2, -5, -PI / 2);
+        P.kast(0x8a6a48, 3.9, 0, -6, 4.6, .86, -4); P.kast(0xd8ceb4, 3.85, .86, -6.05, 4.65, .92, -3.95); K.takista(3.9, 0, -6, 4.6, .92, -4);
+        K.asi('kassa', 4.25, -5, -PI / 2, { y: .92, kova: false });
         const muuja = K.inimene({ x: 5.4, z: -5, a: -PI / 2, nimi: 'müüja Sveta', pose: 'seisab', jutt: ['kott on kakskümmend senti', 'kohukesed on värsked', 'kaardiga v sulas'], look: { top: 0xb83a30, hair: 0x7a3a1a, female: 1, age: 44 } });
         K.tegu({ id: 'kohuke', x: 3.2, z: -5, r: 1.5, label: 'Osta kohuke, 1 €', fn: () => { const g = G(); if (!g.maksa(1)) return g.say(muuja, 'üks euro, kallis', 2); g.fx?.('cash'); g.item.kohuke ||= { n: 'kohuke', sook: 1, make() { const t = new K.T.Group(); World.mesh(new K.T.BoxGeometry(.05, .04, .12), K.mat(0x5a3418), 0, .06, 0, t); return t; } }; g.take('kohuke'); g.say(muuja, 'head isu', 2); if (!o.kohuke) { o.kohuke = 1; g.add(50, 'ostsid kohukese'); } } });
         P.toru(0x8a6a48, 1.5, 0, -10.4, .05, .05, 1.5, 6); P.toru(0xc03a30, 1.5, 1.5, -10.4, .26, .2, .14, 10); P.toru(0xc03a30, 1.5, 1.64, -10.4, .18, .02, .2, 10); K.ring(1.5, -10.4, .28, 0, 1.7);

@@ -10,7 +10,7 @@
       for (const [x, z, s] of [[-28, -8, 1.3], [27, -14, 1.2], [-25, 18, 1], [29, 14, 1.1], [0, -30, 1.45], [-14, -27, .9], [16, -26, 1]]) tamm(x, z, s);
       const kivi = (x, y, z, w, h, d, c) => { const t = [[x - w * .35, y + h, z - d * .3], [x + w * .25, y + h * .92, z - d * .3], [x + w * .25, y + h * .92, z + d * .3], [x - w * .35, y + h, z + d * .3]], b = [[x - w / 2, y, z - d / 2], [x + w / 2, y, z - d / 2], [x + w / 2, y, z + d / 2], [x - w / 2, y, z + d / 2]]; P.nel(c, t[3], t[2], t[1], t[0]); P.nel(c, b[3], b[2], t[2], t[3]); P.nel(c, b[1], b[0], t[0], t[1]); P.nel(c, b[2], b[1], t[1], t[2]); P.nel(c, b[0], b[3], t[3], t[0]); };
       const y0 = maa(0, -6); kivi(0, y0 - .2, -6, 2.6, 3, 1, KIVI); K.takista(-1.3, y0 - 1, -6.5, 1.3, y0 + 3, -5.5);
-      S.silt(K, 'küüditatute ja hukatute mälestuseks', -.1, y0 + 1.6, -5.5, 0, 1.9, .35, '#2a2a2c', '#e8e4d8');
+      S.silt(K, 'küüditatute ja hukatute mälestuseks', -.1, y0 + 1.6, -5.6, 0, 1.9, .35, '#2a2a2c', '#e8e4d8').rotation.x = -.067;
       for (const [x, z] of [[-3, -7], [3.2, -6.6]]) { const y = maa(x, z); kivi(x, y - .2, z, 1.3, 1.1, .8, HELE); K.ring(x, z, .7); }
       const KAART = [[-6, 5], [-3, 3.4], [1, 3], [6, 3.4], [5, 6], [6, 9.6], [2, 10], [0, 8.4], [-2, 9.4], [-4.6, 8], [-6.4, 8.6]], my = maa(0, 6.5) + .05;
       for (let i = 1; i < KAART.length - 1; i++) P.kolm(HELE, [KAART[0][0], my, KAART[0][1]], [KAART[i + 1][0], my, KAART[i + 1][1]], [KAART[i][0], my, KAART[i][1]]);
@@ -18,7 +18,7 @@
       const leegid = []; for (const x of [-1, -.35, .35, 1]) { const y = maa(x, -4.7); P.toru(0xa83028, x, y, -4.7, .09, .09, .18, 8); const l = new THREE.Mesh(new THREE.ConeGeometry(.035, .11, 5), new THREE.MeshBasicMaterial({ color: 0xffc050 })); l.position.set(x, y + .24, -4.7); l.visible = leegid.length < (o.kuunal || 0); K.g.add(l); K.lahti(l); leegid.push(l); }
       K.tick((dt, t) => leegid.forEach((l, i) => l.scale.y = 1 + Math.sin(t * 3 + i * 2) * .12));
       for (const [x, z, a] of [[-10, 2, H2], [10, 2, -H2], [-7, -12, .5]]) { S.pink(K, P, x, z, a, maa(x, z)); }
-      const sx = 35, sz = 309, sy = maa(sx, sz); for (const s of [-1.3, 1.3]) P.kast(TUVI, sx + s - .1, sy - .5, sz - .1, sx + s + .1, sy + 1.9, sz + .1); P.kast(TUVI, sx - 1.5, sy + 1.1, sz - .08, sx + 1.5, sy + 2, sz + .08); S.silt(K, 'hiiemäe mälestuspark 300 m', sx, sy + 1.55, sz + .1, 0, 2.8, .5, '#3a2c1c', '#f0e8d0'); K.takista(sx - 1.5, sy - 1, sz - .15, sx + 1.5, sy + 2, sz + .15);
+      const sx = 35, sz = 309, sy = maa(sx, sz); for (const s of [-1.3, 1.3]) P.kast(TUVI, sx + s - .1, sy - .5, sz - .1, sx + s + .1, sy + 1.9, sz + .1); P.kast(TUVI, sx - 1.5, sy + 1.1, sz - .08, sx + 1.5, sy + 2, sz + .08); K.lahti(S.silt(K, 'hiiemäe mälestuspark\n300 m', sx, sy + 1.55, sz + .1, 0, 2.8, .8, '#3a2c1c', '#f0e8d0')).userData.kaugelt = 1; K.takista(sx - 1.5, sy - 1, sz - .15, sx + 1.5, sy + 2, sz + .15);
       P.lopp();
       const hoidja = K.inimene({ x: 6, z: -3, y: maa(6, -3), a: -.8, nimi: 'pargihoidja Helmi', pose: 'seisab', jutt: ['siin on iga tamm kellegi jaoks', 'igal kivil on oma maakond', 'mu vanaema tuli Siberist tagasi', 'kõik ei tulnud', 'istu natuke, siin on vaikne'], look: { top: 0x3a3a44, hair: 0xd0ccc4, female: 1, age: 76 } });
       S.tegu(K, 'kuunal', 0, -3.8, 'Süüta küünal', g => { o.kuunal = Math.min(4, (o.kuunal || 0) + 1); leegid.forEach((l, i) => l.visible = i < o.kuunal); g.say(g.P, K.pick(['puhake rahus', 'me mäletame', 'neile, kes ei tulnud tagasi']), 2.8); }, 1.5, maa(0, -3.8));

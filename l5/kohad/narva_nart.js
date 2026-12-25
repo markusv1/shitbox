@@ -40,7 +40,7 @@
       let c; const maal = K.tex(512, 256, g => { c = g; puhas(g); for (const [, f] of MOTIIVID.slice(0, o.maale ?? 0)) f(g); });
       B(-16.2, .2, -4.3, -15.8, 3.2, 4.3, 0x8a8478, true); for (const z of [-4.2, 4.2]) B(-16.3, 0, z - .2, -15.7, 3.4, z + .2, 0x6a645a, true);
       const pind = K.mesh(new T.PlaneGeometry(8, 2.8), maal, -16.22, 1.75, 0); pind.rotation.y = -H2; K.lahti(pind);
-      const t2 = K.silt('MAALI SIIA', 2.6, .5, { bg: '#2a2a2a', fg: '#f6c23c' }); t2.position.set(-16.22, 3.55, 0); t2.rotation.y = -H2;
+      const t2 = K.silt('MAALI SIIA', 2.6, .5, { bg: '#2a2a2a', fg: '#f6c23c' }); t2.position.set(-16.22, 3.43, 0); t2.rotation.y = -H2;
       for (const [z, col] of [[-3.2, 0xd03a30], [-2.7, 0x3a78b8], [-2.3, 0xf6c23c], [3, 0x3c9a5a], [3.4, 0xd0407a]]) { K.mesh(new T.CylinderGeometry(.17, .17, .32, 9), M(0x8c9296), -16.8, .16, z); K.mesh(new T.CylinderGeometry(.15, .15, .04, 9), M(col), -16.8, .33, z); }
       const kirjuta = () => { puhas(c); for (const [, f] of MOTIIVID.slice(0, o.maale)) f(c); maal.map.needsUpdate = true; if (maal.emissiveMap) maal.emissiveMap.needsUpdate = true; };
       const dasha = K.inimene({ x: -18, z: 2.5, a: H2, nimi: 'kunstnik Daša', pose: 'seisab', jutt: ['pintsel on ämbris', 'sein kannatab kõike', 'ära küsi, maali', 'mina teen ainult ruute'] });
