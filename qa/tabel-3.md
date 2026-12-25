@@ -63,3 +63,18 @@ Seven full runs: Boge phone and pc, Alx phone and pc, Kerb phone, Kak pc, Torja 
 L3.1 cosmetic/by design: continuing restarts the current sub-step.
 L3.2 cosmetic: sideways phone, speech bubbles lie over the messages and the cold counter.
 L3.3 low, from code only: the house's solid rectangle in voru.js reaches into the porch strip, so way-finding points through the wall there.
+
+## New level 3 (branch l3-ules c97013c), unfinished pass
+Read from the testers' logs; they stopped at the usage limit before reporting.
+
+| step | played to the end | screens | closed and continued | faults |
+|---|---|---|---|---|
+| Nine small missions (all but kaabuvaras) | yes | phone, pc, side | partly | |
+| Kaabuvaras | phone only | phone | yes | N.3 |
+| Whole level following the arrow, to level 4 | yes | phone (Boge), saves carried between runs | yes | N.1, N.2 |
+| Whole level following the arrow | no | pc | | N.2 |
+| Level 2 to 3 changes on this branch | no | | | |
+
+N.1 "SAUN siin" shown on the porch, outside the wall.
+N.2 unchecked: on computer the list can't be clicked (mouse captured); no on-screen hint of the G key.
+N.3 continuing restarts the current sub-step.
