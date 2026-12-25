@@ -49,7 +49,7 @@
         K.box(x0 - .2, 0, z0 - .2, x1 + .2, H, z0, SE); K.box(x0 - .2, 0, z1, x1 + .2, H, z1 + .2, SE); K.box(x0 - .2, 0, z0, x0, H, z1, SE); K.box(x1, 0, z0, x1 + .2, H, z1, SE);
         K.box(x0, 0, z0, x1, .9, z0 + .05, M(VALGE), false); K.box(x1 - .05, 0, z0, x1, .9, z1, M(VALGE), false);
         K.box(-4.4, 0, z1 - .06, -2.6, 2.6, z1, M(0x5a3a26), false); K.uks(-3.5, z1 - .1, PI, { to: null, label: 'Mine välja', w: 1.8 });
-        for (const x of [-8, -4, 0, 4]) { K.box(x - .6, 1, z0 + .05, x + .6, 2.8, z0 + .08, K.mat(0xbcd8e8, { emissive: 0x40545c }), false); K.box(x - .03, 1, z0 + .08, x + .03, 2.8, z0 + .1, M(VALGE), false); }
+        for (const x of [-8, -4, 0, 4]) { K.box(x - .6, 1, z0, x + .6, 2.8, z0 + .01, K.mat(0xbcd8e8, { emissive: 0x40545c }), false); K.box(x - .03, 1, z0 + .01, x + .03, 2.8, z0 + .012, M(VALGE), false); }
         K.box(x0, 0, .5, x0 + .08, 2.6, 2.3, M(0x6a4a30), false); K.uks(x0 + .1, 1.4, H2, { to: 'riided', label: 'Mine rahvariiete tuppa', w: 1.6 });
         const at = (id, x, z, label, fn) => K.tegu({ id, x, z, r: 1.3, label, fn });
         // the spinning wheel
@@ -74,7 +74,7 @@
         K.pind(x0, z0, x1, z1, 0); K.box(x0, -.1, z0, x1, 0, z1, M(0x8a6440), false); K.box(x0, H, z0, x1, H + .1, z1, M(0xf4f0e4), false);
         K.box(x0 - .2, 0, z0 - .2, x1 + .2, H, z0, SE); K.box(x0 - .2, 0, z1, x1 + .2, H, z1 + .2, SE); K.box(x0 - .2, 0, z0, x0, H, z1, SE); K.box(x1, 0, z0, x1 + .2, H, z1, SE);
         K.box(x1 - .08, 0, .5, x1, 2.6, 2.3, M(0x6a4a30), false); K.uks(x1 - .1, 1.4, -H2, { to: 'saal', label: 'Mine tagasi saali', w: 1.6 });
-        for (const x of [-19, -15.6, -12.4]) K.box(x - .6, 1, z1 - .08, x + .6, 2.8, z1 - .05, K.mat(0xbcd8e8, { emissive: 0x40545c }), false);
+        for (const x of [-19, -15.6, -12.4]) K.box(x - .6, 1, z1 - .01, x + .6, 2.8, z1, K.mat(0xbcd8e8, { emissive: 0x40545c }), false);
         // five folk costumes on stands: striped skirts and dark coats
         const V = [[0xa82c2c, 0x2a3a6a], [0x2a5a3a, 0xc08a2a], [0x2a2a3a, 0xa82c2c], [0x7a2a4a, 0x3a6a5a], [0x2a4a7a, 0xd8d0c0]];
         V.forEach(([a, b], i) => { const x = -19.8 + i * 2.1, z = -3.4; K.box(x - .5, 0, z - .5, x + .5, .25, z + .5, M(0x4a2f1c));

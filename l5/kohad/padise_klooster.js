@@ -28,6 +28,8 @@
     valis(K) {
       const G = () => K.G, o = K.o, M = c => K.mat(c), m = kivi(K), kast = (x0, y0, z0, x1, y1, z1, mt = m, solid = true) => K.box(x0, y0, z0, x1, y1, z1, typeof mt == 'number' ? M(mt) : mt, solid);
       const heli = n => G()?.varu?.helid?.mangi(n, G().P?.p?.x, G().P?.p?.z, .8);
+      // the ground falls to the west: the height at x, z, and a strip laid on it
+      const maa = (x, z) => K.G?.W?.ground ? K.G.W.ground(...K.linna(x, z)) - K.g.position.y : 0, vaip = (c, A, B, C, D, n, m, lift) => { const p = (u, v) => { const x = (A[0] + (B[0] - A[0]) * u) * (1 - v) + (D[0] + (C[0] - D[0]) * u) * v, z = (A[1] + (B[1] - A[1]) * u) * (1 - v) + (D[1] + (C[1] - D[1]) * u) * v; return [x, maa(x, z) + lift, z]; }; for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) nel(K, c, p(i / n, j / m), p((i + 1) / n, j / m), p((i + 1) / n, (j + 1) / m), p(i / n, (j + 1) / m)); };
       // ---- the church: north wing, two storeys high, steep gables, low plank roof
       muur(K, -8, -24.4, 26, -24.4, 13, { t: 1.2 }); muur(K, -8, -11.6, 26, -11.6, 13, { t: 1.2 }); muur(K, -7.4, -24, -7.4, -12, 13, { t: 1.2 }); muur(K, 25.4, -24, 25.4, -12, 13, { t: 1.2 });
       for (const [x, s] of [[-8.02, -1], [26.02, 1]]) { nel(K, m, ...(s > 0 ? [[x, 13, -11], [x, 13, -25], [x, 17.4, -18]] : [[x, 13, -25], [x, 13, -11], [x, 17.4, -18]])); teravik(K, x, 6, -18, s * H2, 2.4, 6.4); teravik(K, x, 13.6, -18, s * H2, .8, 2); }
@@ -52,11 +54,11 @@
       muur(K, -9.6, -8.6, -5.9, 12.4, 4.4, { rag: 2.4, seed: 8, ava: [[10.2, 3, 3.6]] }); muur(K, -1.4, -9.2, -.2, 12.2, 3.6, { rag: 1.8, seed: 9, ava: [[10.6, 3, 3.6]] }); muur(K, -5.9, 12.6, -.2, 12.3, 3.4, { rag: 1.6, seed: 10 });
       for (let i = 0; i < 6; i++) kast(-9.1 + i * .06, 2.9, .2 + i * .5, -9 + i * .06, 3.7, .28 + i * .5, 0x3a3632, false);
       // grass of the courtyard and the gravel way in
-      nel(K, 0x66733f, [-1, .04, 9.9], [17.8, .04, 6.9], [16.3, .04, -11], [-1.2, .04, -10.8]); nel(K, 0xb0a890, [-22, .07, 3.4], [8, .07, .6], [8, .07, -1.6], [-22, .07, .6]); nel(K, 0xb0a890, [7, .075, -.5], [9.6, .075, -.5], [9, .075, -10.8], [7, .075, -10.8]);
+      vaip(0x66733f, [-1, 9.9], [17.8, 6.9], [16.3, -11], [-1.2, -10.8], 5, 5, .05); vaip(0xb0a890, [-22, 3.4], [8, .6], [8, -1.6], [-22, .6], 12, 1, .09); vaip(0xb0a890, [7, -.5], [9.6, -.5], [9, -10.8], [7, -10.8], 1, 4, .1);
       // the well and a bench
       K.cyl && (() => { const s = new T.CylinderGeometry(.9, 1, .9, 10, 1, true); K.mesh(s, m, 4, .45, 3); K.mesh(new T.CircleGeometry(.85, 10).rotateX(-H2), M(0x14202a), 4, .5, 3); K.ring(4, 3, 1, 0, 1.1); })();
       for (const x of [3, 5]) kast(x - .08, 0, 2.95, x + .08, 2.3, 3.05, TU, false); kast(2.9, 2.2, 2.9, 5.1, 2.35, 3.1, TU, false);
-      kast(12.2, .4, 3.6, 14.4, .48, 4.1, PU, false); for (const x of [12.3, 14.2]) kast(x, 0, 3.65, x + .1, .4, 4.05, TU, false); K.takista(12.2, 0, 3.6, 14.4, .45, 4.1); K.iste(13.3, 3.85, PI, { h: .48 });
+      { const y = maa(13.3, 3.85); kast(12.2, y + .4, 3.6, 14.4, y + .48, 4.1, PU, false); for (const x of [12.3, 14.2]) kast(x, y - .2, 3.65, x + .1, y + .4, 4.05, TU, false); K.takista(12.2, y, 3.6, 14.4, y + .45, 4.1); K.iste(13.3, 3.85, PI, { h: .48, y }); }
       // ---- the gate tower and the wooden stair round three of its sides
       K.box(-21, -1, -35, -11, 18, -25, m); teravik(K, -16, 0, -24.98, 0, 2.8, 4.2); for (const y of [6.5, 12]) teravik(K, -16, y, -24.98, 0, .7, 1.8);
       for (const [x, z, a] of [[-21.02, -30, -H2], [-16, -35.02, PI], [-10.98, -30, H2]]) teravik(K, x, 13.6, z, a, .9, 2);
@@ -67,15 +69,16 @@
       K.pind(-11, -35, -9.5, -25, (x, z) => 12 + (z + 35) * .6); K.pind(-11.1, -26.6, -9.5, -25, 18);
       const aste = (x, y, z, w, d) => kast(x - w / 2, y - .12, z - d / 2, x + w / 2, y, z + d / 2, PU, false), post = (x, y, z) => { kast(x - .06, y, z - .06, x + .06, y + 1.05, z + .06, TU, false); };
       for (let i = 0; i < 20; i++) { const q = i * .5 + .25; aste(-21.75, q * .6 + .12, -25 - q, 1.5, .48); aste(-21 + q, 6.12 + q * .6, -35.75, .48, 1.5); aste(-10.25, 12.12 + q * .6, -35 + q, 1.5, .48); }
-      for (const [x, y, z] of [[-21.75, 6, -35.8], [-10.25, 12, -35.8], [-10.25, 18, -25.8]]) { aste(x, y, z, 1.55, 1.6); kast(x - .1, 0, z - .1, x + .1, y - .1, z + .1, TU, false); }
+      for (const [x, y, z] of [[-21.75, 6, -35.8], [-10.25, 12, -35.8], [-10.25, 18, -25.8]]) { aste(x, y, z, 1.55, 1.6); kast(x - .1, -1, z - .1, x + .1, y - .1, z + .1, TU, false); }
       for (let i = 0; i <= 8; i++) { const q = i * 1.25, y = q * .6; post(-22.5, y, -25 - q); post(-21 + q, 6 + y, -36.5); post(-9.5, 12 + y, -35 + q); }
       for (let i = 0; i < 16; i++) { const q = i * .625 + .312, y = q * .6; K.takista(-22.65, y - .3, -25 - q - .32, -22.5, y + 1.2, -25 - q + .32); K.takista(-21 + q - .32, 5.7 + y, -36.75, -21 + q + .32, 7.2 + y, -36.6); K.takista(-9.5, 11.7 + y, -35 + q - .32, -9.35, 13.2 + y, -35 + q + .32);
         kast(-22.55, y + .95, -25 - q - .33, -22.45, y + 1.05, -25 - q + .33, TU, false); kast(-21 + q - .33, 6.95 + y, -36.55, -21 + q + .33, 7.05 + y, -36.45, TU, false); kast(-9.55, 12.95 + y, -35 + q - .33, -9.45, 13.05 + y, -35 + q + .33, TU, false); }
       K.takista(-22.65, 5, -36.75, -22.5, 7.2, -35); K.takista(-22.65, 5, -36.75, -21, 7.2, -36.6); K.takista(-11, 11, -36.75, -9.35, 13.2, -36.6); K.takista(-9.5, 11, -36.75, -9.35, 13.2, -35); K.takista(-11.1, 17, -25, -9.35, 19.2, -24.85); K.takista(-9.5, 17, -26.6, -9.35, 19.2, -25);
       // ---- people and things
-      const giid = K.inimene({ x: -11, z: 4.6, a: -2, nimi: 'giid Kalle', pose: 'seisab', jutt: ['tsistertslased. vaikisid palju', 'munkadel polnud torni lubatud. ehitati värav', 'kelder on all, julged minna v', 'trepp viib torni. ära loe valjusti', 'sada aastat ehitati. nagu su remont'], look: { top: 0x4a5a6a, hair: 0x9a8a7a, glasses: 1, age: 52 } });
+      const giid = K.inimene({ x: -13, z: -.2, y: maa(-13, -.2), a: 1.2, nimi: 'giid Kalle', pose: 'seisab', jutt: ['tsistertslased. vaikisid palju', 'munkadel polnud torni lubatud. ehitati värav', 'kelder on all, julged minna v', 'trepp viib torni. ära loe valjusti', 'sada aastat ehitati. nagu su remont'], look: { top: 0x4a5a6a, hair: 0x9a8a7a, glasses: 1, age: 52 } });
       K.tegu({ id: 'kaev', x: 4, z: 4.6, r: 1.4, label: 'Viska münt kaevu', fn: () => { const g = G(); if (!g.maksa?.(1)) return g.say(g.P, 'münti pole', 2); heli('klirin'); g.say(g.P, K.pick(['soov: opel käima', 'ei kostnud plartsu', 'soovisin külma õlut']), 2.4); if (!o.kaev) { o.kaev = 1; g.add(60, 'viskasid mündi kaevu'); } } });
-      K.tegu({ id: 'vars', x: -12, z: 2, r: 1.6, label: 'Imetle varemeid', fn: () => { const g = G(); g.say(g.P, K.pick(['küll on vana', 'keegi unustas katuse', 'paekivi, ilus paekivi']), 2.4); g.hiljem?.(2, () => g.say(giid, 'need on konserveeritud. nagu su kurgid', 2.6)); if (!o.ime) { o.ime = 1; g.add(40, 'imetlesid kloostrit'); } } });
+      K.tegu({ id: 'varav', x: -16, z: -23.8, y: maa(-16, -23.8), r: 1.5, label: 'Koputa väravale', fn: () => { const g = G(); g.say(g.P, K.pick(['kinni. mungad magavad', 'kop kop. vaikus', 'võti jäi abtile']), 2.4); } });
+      K.tegu({ id: 'vars', x: -12, z: 2, y: maa(-12, 2), r: 1.6, label: 'Imetle varemeid', fn: () => { const g = G(); g.say(g.P, K.pick(['küll on vana', 'keegi unustas katuse', 'paekivi, ilus paekivi']), 2.4); g.hiljem?.(2, () => g.say(giid, 'need on konserveeritud. nagu su kurgid', 2.6)); if (!o.ime) { o.ime = 1; g.add(40, 'imetlesid kloostrit'); } } });
       K.tegu({ id: 'huika', x: -16, z: -30, y: 18, r: 3.5, label: 'Huika tornist', fn: () => { const g = G(); g.say(g.P, 'PADISE! MA OLEN ÜLEVAL!', 2.6); g.fx?.('choir'); g.hiljem?.(2.4, () => g.say(g.P, '...üleval ... al ... al', 2)); if (!o.torn) { o.torn = 1; g.add(150, 'ronisid kloostri torni'); } } });
       K.tegu({ id: 'vaade', x: -19, z: -27, y: 18, r: 2.5, label: 'Vaata kaugele', fn: () => { const g = G(), p = g.P.p; const q = g.P.sc = { x: p.x, y: p.y, z: p.z, face: g.P.face, pose: m => m.armR?.rotation.set(-2.3, 0, -.35), out: [p.x, p.y, p.z, g.P.face], k: 0, vaade: (cam, dt) => { q.k += dt * .25; cam.position.set(p.x, p.y + 3.4, p.z); cam.lookAt(p.x + Math.sin(q.k + 2) * 40, p.y - 3, p.z + Math.cos(q.k + 2) * 40); } }; g.say(g.P, K.pick(['näen lehma', 'meri v. ei, põld', 'sealt me tulime']), 3); } });
       K.tegu({ id: 'vaadeara', x: -19, z: -27, y: 18, sc: 1, label: 'Lõpeta vaatamine', on: () => !!G()?.P?.sc?.vaade, fn: () => { G().P.sc = null; } });
