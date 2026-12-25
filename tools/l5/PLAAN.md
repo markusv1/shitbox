@@ -101,13 +101,14 @@ Agents so far (measured): research 5 agents, about 1 million tokens; 3 builders,
 - The land between the towns counts as much as the towns: roads in their true course, width and surface with signs, water where it is and as it is, forests, fields and bogs in their borders, real heights, power lines, masts, wind farms, life on the long drives, and an accuracy check against about 50 known points per region (deviation in metres written here).
 - Wall and roof material per house from the register, for true colours.
 
-## Where each part stands (25.12. 17:55 UTC)
+## Where each part stands (25.12. 18:05 UTC)
 | Part | State |
 | --- | --- |
 | Pilot (Rapla, Alu, Hagudi) | done, checked |
 | Rural and small-town styles, rooms | done (farm, byres and silos, manors, culture houses, churches, resorts, Peipsi, lighthouses, windmills, water towers) |
 | Far from zero (people, cars, lamps, heights), trains and buses | done |
 | Whole-country conversion | works (about 3 000 blocks, 116 MB, about 825 000 houses outside Tallinn); not committed: materials, roads, water and forest are being added first |
-| Materials, roads, water, forest, signs and power lines | in progress (converter, road drive test, water and terrain) |
+| Roads, ferries, signs | listed main routes and both ferries driven by script on the old-format data (`tools/l5/sõida.js`); ferries to Muhu and Hiiumaa, village signs and distance boards pushed. Left: a few spots that stop the car, bridges over roads and railways still flat |
+| Materials, water, forest, power lines, real heights | in progress (converter, water and terrain) |
 | Traffic and life between towns, accuracy | animals, field machines, roadside stops done; accuracy measured (below) |
-| Handmade places | 375 places merged and pushed: ranks 1 and 2 in every county (the west finishes its last rank 2). Now: an independent walk-through of what is built, then rank 3, at most 6 builders per area |
+| Handmade places | 419 places merged and pushed: ranks 1 and 2 complete in every county. Now: an independent walk-through, then rank 3, at most 6 builders per area |
