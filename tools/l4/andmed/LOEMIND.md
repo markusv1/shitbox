@@ -43,3 +43,5 @@ Names: no private people, events, phone numbers or web addresses. `KEELATUD` in 
 - Maa- ja Ruumiamet, Eesti topograafia andmekogu ja kõrgusmudel, detsember 2026 (avaandmete litsents); ehitisregister, detsember 2026
 
 The files in `l4/andmed` are partly made from OpenStreetMap data and are offered under the ODbL as well.
+
+After new map files (houses or roads) run `node tools/l4/labi.js`: it writes `l4/andmed/labi.json`, the gateways of the houses a street runs through. `--kontroll` only says whether it is up to date.
