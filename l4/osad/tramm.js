@@ -252,7 +252,7 @@
     const puhas = () => { lase(); lainud(); spT = 0; viimP = [1e9, 1e9]; must = true; };
     return {
       id: 'tramm', fresh: () => ({ t: 137, soite: 0, pilet: 0, sees: null, liinid: {} }), start: puhas,
-      cont() { const s = S().sees; puhas(); if (!s) return; const r = ringid.find(r => r.id == s[0]), i = r && !P.f && !P.car && !P.sc && !G.S.lugu && ideaal(r, s[1]); if (!i) return; const q = kus(i[0], i[1], {}); if (Math.hypot(q.x - P.p.x, q.z - P.p.z) > 380 || !W.on(q.x, q.z)) return; const n = S().soite; peale(loo(r, s[1], i[0], i[1], r.id + ':' + s[1])); S().soite = n; },
+      cont() { const s = S().sees; puhas(); if (!s) return; const r = ringid.find(r => r.id == s[0]), i = r && !P.f && !P.car && !P.sc && !G.S.lugu && ideaal(r, s[1]); if (!i) return; const q = kus(i[0], i[1], {}); if (Math.hypot(q.x - P.p.x, q.z - P.p.z) > 380 || !W.on(q.x, q.z)) return; const n = S().soite, pilet = S().pilet; peale(loo(r, s[1], i[0], i[1], r.id + ':' + s[1])); S().soite = n; S().pilet = pilet; },
       tile(t) { tood.set(t, loePlaat(t)); tee1(t, tood.get(t)); }, tileOff(t) { tood.delete(t); if (tykid.delete(t)) must = true; sillad.delete(t); ylekaigud.delete(t); },
       tick(dt, t) {
         const s = S(); s.t += dt; if (tood.size) tootle(); if ((spT -= dt) < 0) { spT = .5; ymberringi(); } for (const v of [...elus.values()]) soida(v, dt, t); if (soit) soidusT(dt, t); if (must || Math.hypot(P.p.x - ex, P.p.z - ez) > 40) ehita(); kogu(); if ((bT -= dt) < 0) { bT = .15; otsiUks(); }
