@@ -16,7 +16,7 @@ Samm.side = G => {
     lennuk: { kerb: 'aken lahti, keegi sureb', euro: 'mu eralennuk, ma olen selle eest võlgu', vargas: 'mu lend, ma jäin maha', boge: 'see tuli kellegi kõhust, ma kuulsin' },
     sild: { kerb: 'me sõitsime trepist alla', euro: 'maksin just sillaraha iseendale', vargas: 'see oli siil. kakskümmend siili', boge: 'rehv jäi terveks, su selgroog mitte' },
     ring1: { kerb: 'seda põõsast ma juba tean', euro: 'see on seitsmes ring', vargas: 'su ema käib ka ringi peal', boge: 'pea käib ringi, see on hea märk' },
-    ring2: { kerb: 'mu suits põleb nüüd ringi', euro: 'mitmes see oli, mul on raha peal', vargas: 'oot, see olime ju meie ees', boge: 'kes oksendab, see avab akna' },
+    ring2: { kerb: 'mu suits põleb nüüd ringi', euro: 'mitmes see oli, mul on raha peal', vargas: 'oot, see olime ju meie ees', boge: 'kes ketib, see avab akna' },
     kruus: { kerb: 'tuhk läks sulle krae vahele', euro: 'opel kaotas just poole väärtusest', vargas: 'su ema hoov on ka selline', boge: 'kes hammast otsib, see on siin' },
     lehm: { kerb: 'aa, naabrimees', euro: 'pulliturg. ma ütlesin et tuleb', vargas: 'oi, tere su ema', boge: 'see hääl on ainult su peas' },
     oige: { kerb: 'raisk, sall on õhuke', euro: 'ta teab liiga palju', vargas: 'küsis oma emalt', boge: 'silmad on kinni aga aju töötab, haruldane' },
