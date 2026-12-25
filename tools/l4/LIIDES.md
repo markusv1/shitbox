@@ -297,6 +297,7 @@ Names stay as above: `maa` (not ground), `piir: { x0, z0, x1, z1 }`, `udu: [colo
 - `G.varu.eiLenda = true` keeps him on the ground (also ends a flight); set it back to false in `lopp()`. Scenes with `P.sc`, rooms, cars and `G.varu.vaikus` do that by themselves.
 ## The way there, running (C2)
 - `l4/osad/juht.js` shows an arrow (`#suund`), metres and small arrows on the street to `mark()` of the running step, else to the place chosen on the map, else quietly to the nearest mission. A step only has to give a good `mark()`: `[x, y, z, name]` in city metres; without one there is no arrow. `G.looMark()` is that mark now, `G.lugu1` the running story or null. `G.varu.juht.vali(id)` points at a mission.
+- On foot the way to the goal is searched on what one can really walk on (`otsiJalg` in juht.js: gates, yards, stairs, doors 0.9 m wide), the last 125 m outside and everything inside; so `mark()` may name the goal itself, no waypoints needed. `G.varu.juht.leitav(x, z)` tells whether one can get there on foot from where he stands: `{ ok, d, l }`, good for tests.
 - `G.varu.teed.tee(x0, z0, x1, z1, heading?, onFoot?)`.
 - Running: 2 s in about the same direction, or Shift. `P.jooks` true while he runs, 9.2 m/s in the city, 5.4 in rooms, walking 4.6 and 3.4, all times `P.kiirus`. `P.komist > 0`: he has tripped.
 - The taxi: a tap or a key ends the ride as soon as the other end is there.
@@ -304,7 +305,7 @@ Names stay as above: `maa` (not ground), `piir: { x0, z0, x1, z1 }`, `udu: [colo
 ## Other people's cars and scooters (C2)
 - `G.laena(o, id?)` makes a car from plain data (see the comment at `laena` in level4.js), saved by itself, `G.araLaen(car)` takes it away. `car.liik` is 'laen' (a taken car, `l4/osad/varas.js`) or 'touks' (`l4/osad/touks.js`); the Opel and the Volvo have none. `G.car` may be any of them: a story that needs the Opel calls `G.kutsu('opel', x, z)` and `G.autosse(false, G.autod[0])`.
 - A story that needs a real car says `auto: 1` beside its `id`: it begins with the Opel or the Volvo as `G.car`, and while it runs nobody can get on a scooter. In the bachelor party only the Opel can be entered.
-- At most five buttons are shown. `taga: 1` on a button of `opts()` or `K.tegu`: while a story runs it comes after the story's own (drinks, answers to jokes). `taga: 2`: always last.
+- At most five buttons are shown, on an upright phone in the free city three and "Veel". `taga: 1` on a button of `opts()` or `K.tegu`: while a story runs it comes after the story's own (drinks, answers to jokes). `taga: 2`: always last.
 - `G.votta.push(() => [{ d, id, label, fn }])`: things to take on the street, sorted in with the doors by d (metres). `G.autoLiik[liik] = { vette(car, riding), kukkus(car, speed) }`.
 - `G.varu.politsei.teade('vargus', x, z, true)`: only if they see it. `.helista(kind, seconds)`: somebody phones.
 - Top speeds: `car.kiirus` * 1.16 m/s, pull `car.kiirendus` * 1.4 (Opel 31 and 8.5).

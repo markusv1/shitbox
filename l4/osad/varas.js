@@ -32,7 +32,7 @@ Osa(G => {
     else { varu.helid?.mangi?.('signa', q.x, q.z, .7); if (Math.random() < .5) { const y = q.y + 6, koht = { p: new T.Vector3(q.x + Math.cos(q.a) * 7, y, q.z - Math.sin(q.a) * 7), jutt: 1 }; G.hiljem(1.2, () => G.say(koht, lause('aken'), 3)); if (Math.random() < .6) G.hiljem(5, () => c === G.car && varu.politsei?.helista?.('vargus', 7)); } }
     varu.politsei?.teade?.('vargus', q.x, q.z, true); if (Math.random() < .6) G.hiljem(4.4, () => P.car && G.say(P, lause('ise'), 2.4)); poisT = 9; G.save();
   }
-  const votame = () => { if (P.car || P.f || P.sc || hetk > 0 || G.lugu1?.id == 'poissmees') return []; const b = varu.liiklus?.votaL?.(); if (!b) return []; return [{ d: b.d + .75, id: 'vota_auto', label: b.v > .3 ? b.k == 5 ? 'Peata ja võta buss' : 'Peata ja võta auto' : b.k == 5 ? 'Võta buss' : 'Võta auto', fn: () => vota(b) }]; }; G.votta.push(votame);
+  const votame = () => { if (P.car || P.f || P.sc || hetk > 0 || G.lugu1?.id == 'poissmees') return []; const b = varu.liiklus?.votaL?.(); if (!b) return []; return [{ d: b.d + .75, id: 'vota_auto', label: b.v > .3 ? b.k == 5 ? 'Peata ja varasta buss' : 'Peata ja varasta auto' : b.k == 5 ? 'Varasta buss' : 'Varasta auto', fn: () => vota(b) }]; }; G.votta.push(votame);
 
   // caught: the car goes back to its owner, nobody loses anything else
   varu.varas = { kinni(c) { if (c?.liik != 'laen') return; c.lukus = 1; c.lukT = 16; G.hiljem(5, () => G.toast(lause('tagasi'))); }, get mehed() { return mehed; }, vota };
