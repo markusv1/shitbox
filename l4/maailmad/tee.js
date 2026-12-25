@@ -87,7 +87,7 @@ Maailm((() => {
     return {
       cx, slope, half, rada, field, lahedal, vaata, valgus, tramm, lennuk, putka, pulm, lehmad, muu, poder, kast, valk, kiir, augud, C, Z0, LOPP, PORI, RING, RR, RL, LUUK, KAAM, KARI, PODER, LANE, PIKK: -Z0 + RL,
       sees(scene) { if (S) return; S = scene; vana = scene.fog; scene.fog = fog; }, // our own fog, darker along the way
-      leave() { if (S) S.fog = vana; S = null; for (const i of [...chunks.keys()]) drop(i); for (const k in POOL) POOL[k].dispose(); W.traverse(o => o.geometry?.dispose()); for (const m of [vm, hele, WT, sm, kiir.material, sky.material]) { m.map?.dispose(); m.dispose(); } }
+      leave() { if (S && S.fog === fog) S.fog = vana; S = null; for (const i of [...chunks.keys()]) drop(i); for (const k in POOL) POOL[k].dispose(); W.traverse(o => o.geometry?.dispose()); for (const m of [vm, hele, WT, sm, kiir.material, sky.material]) { m.map?.dispose(); m.dispose(); } }
     };
   }
   return { id: 'tee', nimi: 'Tee linnast välja', algus: [cx(Z0) - LANE, Z0, 0], auto: [cx(Z0) - LANE, Z0, 0], piir: { x0: -420, z0: Z0 - 60, x1: 420, z1: LOPP + 40 }, maa, kell: 20.5, taevas: 0x46608c, udu: [0xa08a8c, 60, 235], valgus: { taevas: [0xd6dcf0, 0x5a5a4a, 1.5], paike: [0xffc890, 1.3, 40, 30, -50] }, tee };

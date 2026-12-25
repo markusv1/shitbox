@@ -50,7 +50,7 @@
   const RAHVAS = {
     aivar: ['ma olin kaks meetrit, elu tegi lühemaks', 'kõrv on kõrgem kui korv, arvuta sellega', 'koputa lauda ja küsi luba', 'jooksku pall, temal põlvi ei ole', 'iga möödavise on kunst', '1988 ma pealt panin, siis tuli põlv'],
     silvi: ['kohv, sai või vaikus', 'korvpallurid söövad nagu hobused, hobused maksavad', 'pirukas on lihaga, hobuse nimi oli Marta', 'dressides ei teenindata, oota, siin kõik on dressides', 'jääballett sõi 1962 terve puhveti tühjaks', 'kohv on kaks eurot, tass jääb siia'],
-    ulo: ['ma olen valvur, ma valvan tooli', 'tribüün tuleb seinast välja, naine ei tule kaasa', 'põrand on 90 senti madalam, mul on kõik 90 senti madalam', 'eelmine valvur jäi tribüüni vahele, vahel koputab', 'jalanõud ära, ei, teised jalanõud', 'siin oli jää, siis moeshow, nüüd sina', 'valgus läheb kell kümme, mina üheksa'],
+    ulo: ['ma olen valvur, ma valvan tooli', 'tribüün tuleb seinast välja, naine ei tule kaasa', 'põrand on 90 senti madalam, mul on kõik 90 senti madalam', 'tribüün sõi mu võtmed, nüüd ootan kuni välja tuleb', 'jalanõud ära, ei, teised jalanõud', 'siin oli jää, siis moeshow, nüüd sina', 'valgus läheb kell kümme, mina üheksa'],
     birgit: ['lint läks sõlme aastal 2019', 'painduvus on see kui saad ise sokid jalga', 'spagaat on lihtne, tagasi on raske', 'see seal seina peal olen mina, ei ole', 'sul on puusad nagu kapil']
   };
   function valis(K) { const G = K.G, q = koguja(K), y = maaF(K), o = K.o, g0 = -2.2, br = (a, b, c, d) => q.nelik(a, b, c, d, 0xffffff, LEHT(), BRICK()), E = Math.max(.05, y(0, 6) + .06, y(0, 1) + .06);
