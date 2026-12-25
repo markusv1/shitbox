@@ -51,7 +51,7 @@ Osa(G => {
 
   // things one can eat or be given
   const SOOK = { vein: ['klaas veini', 'klaas', 0x8a1830], supp: ['supp', 'kauss', 0xd08830], banaan: ['banaan', 'banaan'], sai: ['saia', 'sai'], kook: ['kooki', 'kook'], jaatis: ['jäätist', 'jaatis'], vorst: ['vorsti', 'vorst'], kala: ['kala', 'kala'], oun: ['õun', 'oun'], kohv: ['kohv', 'tops', 0xf0f0f0], vesi: ['klaas vett', 'tops', 0xbfe0f0], piim: ['piim', 'pudel', 0xf4f4f0], kali: ['kali', 'pudel', 0x6a3414], rohi: ['rohulonks', 'pudel', 0x3a5a8a] },
-    ASJAD = { porgand: ['porgand', 'porgand'], sidrun: ['sidrun', 'oun', 0xf0d830], muna: ['muna', 'muna'], tops: ['tops', 'tops', 0xf0f0f0], pudel: ['pudel', 'pudel'], purk: ['purk', 'purk'], kivi2: ['asi', 'asi'], lill: ['lill', 'lill'], raamat: ['raamat', 'raamat'], paber: ['paber', 'paber'], kivi: ['kivi', 'kivi'], pall: ['pall', 'pall'], voti: ['võti', 'voti'], myts: ['müts', 'myts'], kiiver: ['kiiver', 'kiiver'], haamer: ['haamer', 'haamer'], part: ['kummipart', 'part'], lipp: ['lipuke', 'lipp'], mynt: ['münt', 'mynt'] };
+    ASJAD = { porgand: ['porgand', 'porgand'], maasikas: ['karp maasikaid', 'oun', 0xe0303a], pakk: ['pakk', 'asi', 0xc8a878], sidrun: ['sidrun', 'oun', 0xf0d830], muna: ['muna', 'muna'], tops: ['tops', 'tops', 0xf0f0f0], pudel: ['pudel', 'pudel'], purk: ['purk', 'purk'], kivi2: ['asi', 'asi'], lill: ['lill', 'lill'], raamat: ['raamat', 'raamat'], paber: ['paber', 'paber'], kivi: ['kivi', 'kivi'], pall: ['pall', 'pall'], voti: ['võti', 'voti'], myts: ['müts', 'myts'], kiiver: ['kiiver', 'kiiver'], haamer: ['haamer', 'haamer'], part: ['kummipart', 'part'], lipp: ['lipuke', 'lipp'], mynt: ['münt', 'mynt'] };
   const KEY = k => G.item[k] && !SOOK[k] && !ASJAD[k] ? k : 'lg_' + k;
   for (const [k, [n, kuju, c]] of Object.entries({ ...SOOK, ...ASJAD })) G.item['lg_' + k] ||= { n, joob: 0, make: () => uus(kuju, c) };
 
@@ -156,8 +156,8 @@ Osa(G => {
     hotellviru: "o.kell+p.tirib:kell;p.lehvita:voti teksad laud arata;p.kaed:spioon rodu;u+p.piilu:kohver;h.mynt:masin;s.vein:viski;u+d:minibaar;v.telefon+m:mikrofon;p.piilu:vaade;v.paber:kindral;p.hupe+c.c8b8e0:kuula;v.asi:telefon;g.ff5040+p.katsu:nupud",
     itk: "h.mynt:tiik;d+a.paber:number;p.piilu+c.d0c8b0:nagemine;s.supp:supp",
     jaahall: "p.hupe:jaale0;p.katsu+c.e8c8a0:karikas;l.pall:varav;p.tants+m:piruett;h.mynt+v.asi:uisud;p.kaed:mikker;s.vein:glogi;s.sai:viiner;l.kivi.8a9098:kivi",
-    jaakarud: "a.porgand:jk_kala;s.kala:jk_soo;p.katsu+v.paber:kb_teip;p.piilu:kb_ohk;h.kala:jk_viska;p.kaed:jk_karju;p.hupe:jk_aeda;p.piilu+z:jk_laku;p.koputa+c.d8c8a0:kb_koputa;p.tants:kb_nagu",
-    jaamaturg: "a.porgand:maasik sokk pyks2 kauplev;p.lehvita:kauple pea jous;o.kell:putka;p.hupe:pall;s.sai:liha pelm burk wokk hapu;t.kast+p.piilu:kaal;p.piilu+c.d0c8b0:kala;t.pall.3a8a3a:arbuus;h.mynt:mang akordion;p.hupe+c.c8b8e0:pyks gaas;s.beer:olu;v.myts.4a5a3a:muts;h.purk+h.mynt:taara;u+p.piilu:viin;s.vesi:kassa",
+    jaakarud: "a.kala:jk_kala;s.kala:jk_soo;p.katsu+v.paber:kb_teip;p.piilu:kb_ohk;h.kala:jk_viska;p.kaed:jk_karju;p.hupe:jk_aeda;p.piilu+z:jk_laku;p.koputa+c.d8c8a0:kb_koputa;p.tants:kb_nagu",
+    jaamaturg: "a.maasikas:maasik;p.lehvita:kauple pea jous;o.kell:putka;a.pakk:sokk pyks2 kauplev;p.hupe:pall;s.sai:liha pelm burk wokk hapu;t.kast+p.piilu:kaal;p.piilu+c.d0c8b0:kala;t.pall.3a8a3a:arbuus;h.mynt:mang akordion;p.hupe+c.c8b8e0:pyks gaas;s.beer:olu;v.myts.4a5a3a:muts;h.purk+h.mynt:taara;u+p.piilu:viin;s.vesi:kassa",
     jalgpallihall: "p.koputa+c.d8c8a0:jh_kumise;t.asi+c.d0c090:jh_graanul;l.pall:jh_loo jh_too jh_sein jh_lapsed",
     jalgpallikyla: "l.pall:jk_koksi jk_loo jk_ule;s.sai:jk_kiosk;s.laua:jk_nuuska;p.tants+l.pall:jk_koonus;p.kaed:jk_isa",
     jarve: "h.pudel+a.paber:taara;v.haamer+p.tirib:kapp;v.telefon+m:mikker;s.beer:olu;p.lehvita:taim;d+p.piilu:pallid",
@@ -169,7 +169,7 @@ Osa(G => {
     kaubamaja: "p.kaed:kreem;s.sai:vorst;v.paber+p.katsu:kaebus;p.hupe+c.c8b8e0:kabiin;p.lehvita:nukk;v.myts:kybar;v.telefon+m:mikker;p.hupe:madrats",
     keskturg: "s.sai:kurk sylt;p.lehvita:kauple;p.hupe+c.c8b8e0:sussid;p.katsu+c.e8c8a0:kass siga;t.kast+p.piilu:kaal;v.haamer+p.viskab+c.f0e0d0:raiu;a.pudel:aken;p.tants+m:tants;m+p.koputa:klaver;p.kaed:kone",
     kiirestikuulja: "p.hupe+c.c8b8e0:ratik;t.kast+p.piilu:vait;s.sai:pirukas;g.ffb040:kyynal kyynal2;p.lehvita:raagi;o.kell+p.tirib:kell;p.kaed:laul",
-    kitsemagi: "a.porgand:km_pellet;s.sai:km_syy kl2_juust;h.sai.d9b060+vaata:km_toida;p.kaed:km_puksi;o.kell+p.tirib:km_kell;d+p.piilu:km_leo;p.tirib+w:kl2_lypsa;h.asi+c.d8c050:kl2_uni;p.kummardus+l.pall.f0e8d8:kl2_tited",
+    kitsemagi: "a.pakk:km_pellet;s.sai:km_syy kl2_juust;h.sai.d9b060+vaata:km_toida;p.kaed:km_puksi;o.kell+p.tirib:km_kell;d+p.piilu:km_leo;p.tirib+w:kl2_lypsa;h.asi+c.d8c050:kl2_uni;p.kummardus+l.pall.f0e8d8:kl2_tited",
     kohtuotsa: "s.sai:pannkook soo;d+a.paber:magnet;p.pildista:poos sein;p.piilu:toru0 toru1",
     kolmlovi: "s.sai:kl_kilu kl_kurk kl_liha;s.kala:kl_koogis;v.asi.f0ead8:kl_male;s.vesi:kl_vaat kl_moob;p.koputa+c.d8c8a0:kl_tiks;m:kl_muss;h.mynt:kl_tarn",
     kristiine: "p.kaed:linn;p.pildista:kott;s.sai:taldrik pasta kohuke;p.lehvita:automaat;l.kivi.303236:kuul;p.piilu:katuselt liikuv;d+a.paber:piljet ulev;s.beer:baar;s.supp:supp;p.hupe+c.c8b8e0:pyksid;r.kast:karu",
@@ -221,7 +221,7 @@ Osa(G => {
     kerbikontor: "s.kohv:kohvimasin;v.paber+p.katsu:joonista;g.ff5040+p.katsu:plotter",
     kiek: "t.purk+t.pudel:makett;v.paber:kaart;p.lehvita:arst;v.kivi.303236+p.tirib:viska;v.asi:telefon;v.paber+p.katsu:sein;k.ratas:sireen",
     kolhoosimaja: "p.kummardus+c.e0c880:liiv;u+p.piilu:postkast;s.laua:koputa;m:raadio;s.supp:supp;p.jalg+r.kast.70747a:teler;s.beer:kapp;p.hupe+c.c8b8e0:dress",
-    kollanekeskus: "p.tirib+c.8a6a4a:diivan;p.lehvita:kalju wc maitse hind paar;o.kell+p.tirib:kell;a.porgand:sokk;p.hupe+c.c8b8e0:mantel;p.pildista:voti;a.kivi:uss;v.asi:olu;w+v.pang:pudel;u+p.piilu:kapp",
+    kollanekeskus: "p.tirib+c.8a6a4a:diivan;p.lehvita:kalju wc maitse hind paar;o.kell+p.tirib:kell;a.pakk:sokk;p.hupe+c.c8b8e0:mantel;p.pildista:voti;a.kivi:uss;v.asi:olu;w+v.pang:pudel;u+p.piilu:kapp",
     kolmode: "o.kell+p.tirib:kell;d+a.voti:tuba;p.piilu+g.fff0c0:oed;m+p.koputa:klaver;s.sai:risoto leib;s.vein:vein;p.piilu+c.d0c8b0:all;w:vann;v.asi+p.piilu:mantel;u+d:kirst;p.koputa+c.d8c8a0:koputa;p.hupe:voodi",
     kolukorts: "p.katsu+c.e8c8a0:hobune loom;s.beer:olu;s.laua:pits;s.sai:leib;p.kaed:laul;g.ff7030+p.kaed:rehi;p.piilu+c.d0c8b0:leid;m:raadio",
     kopli: "p.lehvita:liin_hind liin_arvo;s.vein:liin_vein;p.kaed:liin_meri;p.koputa+c.d8c8a0:liin_k2 liin_k3 liin_k4;u+w:liin_wc;v.asi+p.piilu:liin_kartul;m:liin_raadio",
