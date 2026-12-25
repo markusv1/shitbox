@@ -17,7 +17,7 @@
     }; return P;
   };
   const cell = (x, y, w, h, e = .8) => { const a = (x + e) / 512, b = (x + w - e) / 512, c = 1 - (y + h - e) / 512, d = 1 - (y + e) / 512; return [[a, c], [b, c], [b, d], [a, d]]; };
-  const C = { vitr: [0, 1, 2, 3].map(i => cell(i * 64, 0, 64, 160)), altar: cell(256, 0, 128, 160), kell: cell(384, 0, 64, 64), roos: cell(448, 0, 64, 64), uks: cell(384, 64, 64, 96), aken: cell(448, 64, 64, 96), kivi: cell(0, 160, 128, 128), vaip: cell(128, 160, 64, 128), pink: cell(192, 160, 128, 64), laulud: cell(192, 224, 64, 64), luuk: cell(256, 224, 32, 64), pilt: cell(320, 160, 96, 128), silt: cell(0, 288, 256, 32), silt2: cell(256, 288, 256, 32), rinn: cell(0, 320, 512, 48), mees: cell(416, 160, 96, 128) };
+  const C = { vitr: [0, 1, 2, 3].map(i => cell(i * 64, 0, 64, 160)), altar: cell(256, 0, 128, 160), kell: cell(384, 0, 64, 64), roos: cell(448, 0, 64, 64), uks: cell(384, 64, 64, 96), aken: cell(448, 64, 64, 96), kivi: cell(0, 160, 128, 128, 2), vaip: cell(128, 160, 64, 128, 3), pink: cell(192, 160, 128, 64), laulud: cell(192, 224, 64, 64), luuk: cell(256, 224, 32, 64), pilt: cell(320, 160, 96, 128), silt: cell(0, 288, 256, 32), silt2: cell(256, 288, 256, 32), rinn: cell(0, 320, 512, 48), mees: cell(416, 160, 96, 128) };
   let MA, ML; const KIVI = {};
   const pildid = K => { if (MA) return; let s = 11; const r = () => (s = s * 16807 % 2147483647) / 2147483647, m = K.tex(512, 512, g => {
     const F = (c, x, y, w, h) => { g.fillStyle = c; g.fillRect(x, y, w, h); }, t = (x, y, w, q, z, c, f = '"Lilita One","Arial Black",sans-serif') => { g.fillStyle = c; g.font = `${z}px ${f}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(q, x, y, w); }; F('#fff', 0, 0, 512, 512);
