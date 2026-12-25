@@ -23,7 +23,7 @@ KETID = re.compile(r'\b(selver|rimi|maxima|coop|konsum|prisma|lidl|grossi|olerex
 ERA = re.compile(r'autokool|hambaravi|salong|stuudio|büroo|töökoda|trahter|\bvilla\b|\b(OÜ|AS|MTÜ|FIE|UÜ)\b', re.I)
 def nimi_ok(n, k): return n if n and k not in KODU and not KEELATUD.search(n) and not ERA.search(n) and (KETID.search(n) or ASUTUS.search(n)) else 0
 # styles level 4 does not have, after its own 31: the order is kept in l5/allikas.js
-UUED = 'rehi palk saun laut silo alevi mois moisa_abi kultuurimaja suvila_vana aiamaja peipsi tuletorn tuulik veetorn'.split()
+UUED = 'rehi palk saun laut silo alevi mois moisa_abi kultuurimaja suvila_vana aiamaja peipsi tuletorn tuulik veetorn maakirik'.split()
 ST = {**ST, **{n: len(STIIL) + i for i, n in enumerate(UUED)}}
 KUURORT = {'Pärnu linn', 'Haapsalu linn', 'Kuressaare linn', 'Narva-Jõesuu linn'}
 PEIPSI = {'Raja', 'Kükita', 'Tiheda', 'Kasepää', 'Omedu', 'Kallaste', 'Nina', 'Kolkja', 'Sofia', 'Logoza', 'Varnja', 'Voronja', 'Kikita', 'Suur-Kolkja', 'Väike-Kolkja', 'Piirissaare', 'Mustvee', 'Lohusuu', 'Tooni', 'Saburi', 'Alatskivi'}
@@ -33,6 +33,7 @@ def maastiil(b, kula, asumi, taisnimi):                                  # -> th
     for w, st in (('tuletorn|majakas', 'tuletorn'), ('tuuleveski|tuulik\\b', 'tuulik'), ('veetorn', 'veetorn')):
         if re.search(w, nimed): return st
     if b['ty'] == 'Vare': return None
+    if k == 'kirik': return 'maakirik'
     if b['o'].get('historic') == 'manor' or re.search(r'mõisa (peahoone|härrastemaja)|härrastemaja|mõisahoone', nimed): return 'mois'
     if re.search(r'rahvamaja|seltsimaja|kultuurimaja|klubihoone', nimed) and f <= 3: return 'kultuurimaja'
     if re.search(r'suitsusaun|\bsaun', nim) and A < 120 and k in ('kuur', 'eramu', 'muu', 'sport'): return 'saun'
@@ -479,7 +480,7 @@ def plokk(arg):
     nb = sum(len(W[t]['b']) for t in tiles)
     far = [[x, z, round(b['L'] / 2), round(b['A'] / max(b['L'], 1) / 2), 0, round(b['H']), 3 if b['k'] == 'korter' else 1] for x, z, b in kauge]
     far += [[round(x), round(z), 2, 2, 0, n, 4 if t == 6 else 6] for t_ in tiles for t, x, z, a, n in W[t_]['o'] if t in (6, 7) and n > 25]
-    tol, suur, klass = (60, 600000, (0, 6)) if lai_kaart else (12, 40000, (0, 1, 6))     # the map of a large part of the country is much coarser
+    tol, suur, klass = (150, 1500000, (0, 6)) if lai_kaart else (12, 40000, (0, 1, 6))     # the map of a large part of the country is much coarser
     kaart = dict(mets=[[[round(v) for p in q.exterior.coords for v in p]] for t, g in ALAD if t == 2 for q in polyd(shapely.clip_by_rect(g.simplify(tol), *kast)) if q.area > suur],
                  vesi=[[[round(v) for p in q.exterior.coords for v in p]] for t, g in ALAD if t == 1 for q in polyd(shapely.clip_by_rect(g.simplify(tol * .7), *kast)) if q.area > suur / 5],
                  meri=[[[round(v) for p in q.exterior.coords for v in p]] for t, g in ALAD if t == 0 for q in polyd(g.simplify(tol * 1.7)) if q.area > 8000],
