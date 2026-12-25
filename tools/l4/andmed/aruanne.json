@@ -35,6 +35,7 @@
    "height guessed": 296,
    "shed too high, lowered": 105,
    "floors cut to fit the height": 6,
+   "kind from the name": 15,
    "filler year taken out": 333,
    "door from OSM": 244
   },
@@ -45,6 +46,7 @@
    "height guessed": 420,
    "floors cut to fit the height": 2,
    "filler year taken out": 12,
+   "kind from the name": 7,
    "door from OSM": 32
   },
   "Lasnamäe": {
@@ -53,6 +55,7 @@
    "height guessed": 205,
    "floors cut to fit the height": 11,
    "filler year taken out": 49,
+   "kind from the name": 10,
    "door from OSM": 100
   },
   "Kesklinn": {
@@ -63,6 +66,7 @@
    "floors cut to fit the height": 14,
    "filler year taken out": 66,
    "year from the city inventory": 72,
+   "kind from the name": 32,
    "door from OSM": 278
   },
   "Nõmme": {
@@ -72,6 +76,7 @@
    "height guessed": 1319,
    "floors cut to fit the height": 7,
    "filler year taken out": 1390,
+   "kind from the name": 9,
    "year from the city inventory": 2,
    "door from OSM": 121
   },
@@ -82,6 +87,7 @@
    "height guessed": 212,
    "floors cut to fit the height": 10,
    "filler year taken out": 146,
+   "kind from the name": 7,
    "door from OSM": 142
   },
   "Mustamäe": {
@@ -89,6 +95,7 @@
    "shed too high, lowered": 25,
    "height guessed": 87,
    "floors cut to fit the height": 11,
+   "kind from the name": 5,
    "filler year taken out": 12,
    "door from OSM": 456
   },
@@ -98,6 +105,7 @@
    "shed too high, lowered": 181,
    "height guessed": 422,
    "floors cut to fit the height": 4,
+   "kind from the name": 7,
    "filler year taken out": 1,
    "door from OSM": 16,
    "no free wall, door on the least covered one": 1
@@ -108,6 +116,7 @@
    "shed too high, lowered": 265,
    "floors cut to fit the height": 10,
    "filler year taken out": 48,
+   "kind from the name": 8,
    "door from OSM": 318
   }
  },
