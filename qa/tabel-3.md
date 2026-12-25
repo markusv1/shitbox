@@ -42,3 +42,23 @@ L2.1 medium: turning at "VÕRU SAUN" before Kalevipoeg appears skips his whole s
 L2.2 low: sideways phone, "raadio" button and the task box overlap.
 L2.3 low: camera goes inside spruces on foot (level2.js:331).
 L2.4 low: missing the sauna turn replays Kalevipoeg's scene, +1500 each time (level2.js:157).
+
+## Level 3 (main) and the way to Tallinn
+Seven full runs: Boge phone and pc, Alx phone and pc, Kerb phone, Kak pc, Torja side. "Hüppa edasi" never used.
+
+| step | played to the end by hand | as whom, screen | drives, shops, rides | closed and continued | faults |
+|---|---|---|---|---|---|
+| Greg out of the boot | yes | all five; all three | | no (one press) | |
+| Vodka into the pipe and out | yes | all five | | yes | |
+| Dog | yes | all five | | yes | |
+| Neighbours: bell, snowball, snowman, song | yes | all five | | yes | L3.1 |
+| Sauna, leil, snow angels | yes | all five | | yes | L3.1, L3.2 |
+| Fire on the ice (Boge's version) | yes | Boge phone, pc | | yes | |
+| Fire on the ice (others' version) | yes | Alx, Kerb, Kak, Torja | | yes | |
+| Finale: the fish (Alx's and helper's version) | yes | all five | | yes | L3.1 |
+| Into the car, drive away, end screen | yes | all five | boarding, drive-away | yes | L3.1 |
+| "Sõida Tallinna": level 4 loads and is playable | yes | all five | | yes (from end screen) | |
+
+L3.1 cosmetic/by design: continuing restarts the current sub-step.
+L3.2 cosmetic: sideways phone, speech bubbles lie over the messages and the cold counter.
+L3.3 low, from code only: the house's solid rectangle in voru.js reaches into the porch strip, so way-finding points through the wall there.
