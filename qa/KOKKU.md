@@ -7,14 +7,13 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 - Q1-5, what is left, small: coming out of Kalda tn 7c/1 Kerb still stands in front of the camera, at P. Pinna 12 a corner of the house covers half the view. One and one of 16 pictures on 5d2f6ec.
 - Q8-2 small: four houses hang above the ground, 1.3 m at most (Pärnu mnt 62/1). Repeated with tools/l4/ohus.js on b1e2fa2, not looked at in a picture.
 - Q10-5 hurts, old, main has it too: level 2's menu does not show a saved game of level 1, but "Käivita Opel" asks about it. Checked in the code: level2.js show() lets only 2 and 4 through.
-- Q4-11 hurts: the board with the results at Shitbox can hardly be read (Q4 saw it again on 0a6948a).
 - Q13-2 hurts: Kolm Lõvi, every visit starts with the same talk in the same order, the slot machine draws the same numbers too. Checked in the code: jutt = kott(POISID) with K.rnd, seeded by the room's name at every entry.
 - Q13-3 hurts: Kolm Lõvi, at the slot machine your own back covers the machine, both sizes. Seen in the tester's pictures.
 - Q13-1 hurts: Kolm Lõvi, what people say about what you just did is mostly not on the screen (songs, jukebox, darts, kitchen, toilet). The tester's count, not repeated.
 - Q13-7 small: every second stolen fish says "0  varastasid ühe kala". Checked in the code.
 - Q13-4, Q13-5, Q13-6, Q13-8 small: Kolm Lõvi, see q13.md. Not repeated.
+- Q11-1 small (the tester first called it hurts): T1, who closes the page in a bumper car stands in the arena afterwards without a button. Not shut in: on 42809fb I walked out through the entrance with the game's own move(), 138 m to the next door or stairs.
 - Q4-13 hurts on an iPhone, read from the code only: level4.html, level2.html and index.html have no viewport-fit=cover, so every env(safe-area-inset-*) in them is 0. Safari then leaves a stripe beside the notch sideways, and the home bar may lie over the lower edge of the buttons. Adding cover needs the insets for the stick, street name and score at the same time. To be looked at on the owner's phone.
-- Q4-9 small: under the scarf the stick and Hüppa show but do nothing. Seen in the tester's picture q4-side-3-k3; not repeated.
 - Q6-7 small: some streets end at a house that stands over them on the map. Repeated on 3c13b1d for Tatari tn (215, 340); Pagari is not clear in my picture. Whether they are open in reality is not checked.
 
 ## Reported, not checked yet
@@ -42,6 +41,8 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 - Q1-9: Tuut, Käsikas and Kurat! have buttons at the wheel. b940294. Seen on 42809fb, both sizes; the handbrake not driven with.
 - Q1-10, Q10-8: the menu says who goes on, the credit names the building register. 846e0b2. Seen on 42809fb, both sizes.
 - Torja's last two beers (Taltech, Loomelinnak). Repeated on 42809fb.
+- Q4-9: no dead stick and Hüppa under the scarf. b940294. Seen on 42809fb at 734x343.
+- Q4-11: the results at Shitbox stand large at the top left of the screen. b940294. Seen on 42809fb at 734x343.
 - Q3-7: dbc2ee4. Repeated on d3adcbf: one pair of buttons.
 - Q6-3, first half: kohad/margareeta.js and kolmode.js are in l4 since 86d4eaf. Picture on 8c822b9: round tower, seen from its door side.
 - Q6-1: black walls in Telliskivi. Not there on 8c822b9: loomehoov and fhoone looked at by day, walls are brick and dark grey. Which change cured it is not known; Q6 repeats it.
