@@ -36,7 +36,7 @@ jobs:
           REPO: ${{ github.repository }}
   proov:
     # runs the friend's code, merged with the newest main, so it gets no rights to change anything
-    # six slices side by side; its result is success only when all of them are
+    # ten slices side by side; its result is success only when all of them are
     needs: otsi
     if: needs.otsi.outputs.pr != ''
     runs-on: ubuntu-latest
@@ -44,7 +44,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        n: [1, 2, 3, 4, 5, 6]
+        n: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     permissions:
       contents: read
     steps:
@@ -61,7 +61,7 @@ jobs:
           node-version: 22
       - run: for f in *.js; do node --check "$f"; done
       - run: npm i --no-save playwright && npx playwright install --with-deps chromium
-      - run: node test/kontroll.js --osa=${{ matrix.n }}/6
+      - run: node test/kontroll.js --osa=${{ matrix.n }}/10
   sisse:
     needs: [otsi, proov]
     if: always() && needs.otsi.outputs.pr != '' && (needs.proov.result == 'success' || needs.proov.result == 'failure')

@@ -281,7 +281,7 @@ Names stay as above: `maa` (not ground), `piir: { x0, z0, x1, z1 }`, `udu: [colo
 - Every pose needs a way out: at least one `sc: 1` button must be on at any time, or the pose ends by itself.
 
 ## Missions, cars, followers (second round, C1)
-- **Mission** = two files. `l4/ules/<id>.js` (tiny, loaded at the start): `Ules({ id, nimi, lugu, koht: [x, y, z], r: 3, toas, ruumis, nupp, todo, tasu, korda, kui, who, autos, tehtud })`.
+- **Mission** = two files. `l4/ules/<id>.js` (tiny, put together with the others in `l4/ules.js` by nimekiri.js, one statement `Ules({...})`): `Ules({ id, nimi, lugu, koht: [x, y, z], r: 3, toas, ruumis, nupp, todo, tasu, korda, kui, who, autos, tehtud })`.
   - `lugu`: the file in l4/lood without `.js`, default the id. Steps in further files must be called `lood/<lugu>_something.js`, they are loaded with it.
   - `koht`: city metres, y the height of the floor there (0 = the ground). `toas: 'place:room'` or `'houseId:floor'`: the button is offered inside that room, anywhere or within `r` of `ruumis: [x, z]` (metres of the room); `koht` is then the outer door, for the map.
   - `nupp: null`: no button of the core, it stands in the list and on the map only. `kui: G => bool`, `tehtud: G => bool` (done by other means), `autos: true`: the button is not taken away from somebody who starts it from code while in a car.
@@ -292,8 +292,12 @@ Names stay as above: `maa` (not ground), `piir: { x0, z0, x1, z1 }`, `udu: [colo
 - **A model**: `Auto('volvo', () => ({ g, wheels: [4 meshes], sw, ...the fields of Models.opel() }))` in l4/asjad/volvo.js, may carry `w`, `l` (half sizes). It replaces the stand-in when the file has come.
 - **Followers**: `G.kaasa.lisa({ id, g, p?, r: .22, h: .5, tuba: true, iste: [x, y, z], vahe: 1.5, kiirus: 7.8, tick(dt, t, o) })`. The core walks it after the player, through doors (`tuba: false`: it waits outside), into the car (`iste` in the metres of the car). In `tick` you only animate: `o.sp` is its speed, `o.autos` whether it rides, `o.face`. `o.siht = { x, z }` sends it somewhere, `null` calls it back; `o.ise = true`: you move `o.g` yourself. `G.kaasa.eemalda(id)`, `G.kaasa.get(id)`. Nothing is saved: call `lisa` again in `start()` and `cont()` of your Osa.
 
+## Flying (l4/osad/propeller.js)
+- `P.lend` is set while the player flies on the propeller: he is in the air above whatever `W.support` says, only buttons with `lend: 1` are shown, saving puts him on the ground at `P.lend.out`. `G.varu.propeller = { anna(), algus(), maandu(), lendab }`.
+- `G.varu.eiLenda = true` keeps him on the ground (also ends a flight); set it back to false in `lopp()`. Scenes with `P.sc`, rooms, cars and `G.varu.vaikus` do that by themselves.
 ## The way there, running (C2)
 - `l4/osad/juht.js` shows an arrow (`#suund`), metres and small arrows on the street to `mark()` of the running step, else to the place chosen on the map, else quietly to the nearest mission. A step only has to give a good `mark()`: `[x, y, z, name]` in city metres; without one there is no arrow. `G.looMark()` is that mark now, `G.lugu1` the running story or null. `G.varu.juht.vali(id)` points at a mission.
+- On foot the way to the goal is searched on what one can really walk on (`otsiJalg` in juht.js: gates, yards, stairs, doors 0.9 m wide), the last 125 m outside and everything inside; so `mark()` may name the goal itself, no waypoints needed. `G.varu.juht.leitav(x, z)` tells whether one can get there on foot from where he stands: `{ ok, d, l }`, good for tests.
 - `G.varu.teed.tee(x0, z0, x1, z1, heading?, onFoot?)`.
 - Running: 2 s in about the same direction, or Shift. `P.jooks` true while he runs, 9.2 m/s in the city, 5.4 in rooms, walking 4.6 and 3.4, all times `P.kiirus`. `P.komist > 0`: he has tripped.
 - The taxi: a tap or a key ends the ride as soon as the other end is there.
@@ -301,8 +305,22 @@ Names stay as above: `maa` (not ground), `piir: { x0, z0, x1, z1 }`, `udu: [colo
 ## Other people's cars and scooters (C2)
 - `G.laena(o, id?)` makes a car from plain data (see the comment at `laena` in level4.js), saved by itself, `G.araLaen(car)` takes it away. `car.liik` is 'laen' (a taken car, `l4/osad/varas.js`) or 'touks' (`l4/osad/touks.js`); the Opel and the Volvo have none. `G.car` may be any of them: a story that needs the Opel calls `G.kutsu('opel', x, z)` and `G.autosse(false, G.autod[0])`.
 - A story that needs a real car says `auto: 1` beside its `id`: it begins with the Opel or the Volvo as `G.car`, and while it runs nobody can get on a scooter. In the bachelor party only the Opel can be entered.
-- At most five buttons are shown. `taga: 1` on a button of `opts()` or `K.tegu`: while a story runs it comes after the story's own (drinks, answers to jokes). `taga: 2`: always last.
+- At most five buttons are shown, on an upright phone in the free city three and "Veel". `taga: 1` on a button of `opts()` or `K.tegu`: while a story runs it comes after the story's own (drinks, answers to jokes). `taga: 2`: always last.
 - `G.votta.push(() => [{ d, id, label, fn }])`: things to take on the street, sorted in with the doors by d (metres). `G.autoLiik[liik] = { vette(car, riding), kukkus(car, speed) }`.
 - `G.varu.politsei.teade('vargus', x, z, true)`: only if they see it. `.helista(kind, seconds)`: somebody phones.
 - Top speeds: `car.kiirus` * 1.16 m/s, pull `car.kiirendus` * 1.4 (Opel 31 and 8.5).
 - Ules, for the arrow inside: `ruumis: [x, z, y]` and `trepp: [foot x, z, top x, z]` when the room has two floors. The arrow stays until the start button is offered; indoors it points to the door, lift or stairs that lead there (`G.varu.juht.toas`). A step's `mark()` always wins over the place chosen on the map. When a step belongs in another room of the same house, `mark()` gives the outer door of that house, as before.
+
+## Climbing and standing on things (C3, l4/osad/ronimine.js)
+- The core asks `W.roni` (support, seinast, hits, move in linn.js; outOf, the friends' trail and the list of buttons in level4.js). It sleeps while the player is on the ground. `W.majaPind(b)` gives the triangles of a house; places keep theirs in `f.pinnad` (made before the first drawing, meshes forget them).
+- `S.tipud`: ids of the tops reached, twenty in all (`TIPUD` in the file). `S.ronimine.tipp`: he sits on a point, restored after continuing. `P.sc.roni`: he climbs, slides, crouches or lies.
+- `W.roni.korgel()`: on a roof or on the way there. `G.varu.roni.alusta()` / `.alla()` by code.
+- No climbing at memorials and graves: the list `EI_SIIA` in the file and wherever `G.varu.seltskond.vaikne` holds.
+- Check without a browser: `node tools/l4/ronimine.js --n=200`, `--tipud`, `--koht=id,id`.
+
+## The size of people (Z1)
+- The world is in real metres and so are the people now: `Models.man` in this level puts a joint of .86 between `m.g` and `m.body` (`m.suurus`), `rahvas.kuju` draws at .9. Torja is 1.84 high and .77 wide, Kak 1.77, Boge and Greg 1.64, Alx 1.61, Kerb 1.84 with the hat, the people of the city 1.5 to 1.8. `m.g` keeps scale 1 and takes city metres; **everything inside (`m.body.position`, things in `m.hand`, `m.torso`, `m.head`) is in the old measures** (hips .86, shoulder 1.38, eyes 1.75) and shrinks with him, so old poses stay right.
+- Real height of a point: `y * (m.suurus || 1) * m.body.scale.y`. When a pose must put hands or hips at an exact place of the world, divide by `m.suurus` first (see `haara` in hcgym.js, `raam` in joud.js).
+- **Sitting**: `G.sit` puts the hips .10 above `P.sc.y`, so `y` = floor + top of the seat, 5 cm less when it is soft. Feet reach the floor from seats of .40 to .48 (Torja .46 to .52); lower seats `G.sitLow` (legs forward, .12 to .38), higher ones (bar stool .7 to .8) let the feet hang on the ring. The middle of the seat is where the hips are, knees .36 in front, the back needs .12 behind. Eyes about .70 above the seat, `eye: .75`.
+- **Lying**: `m.body.rotation.x = -PI / 2; m.body.position.set(0, .16, .85)` with `P.sc.y` = top of the mattress: he lies on his back, head towards minus `face`, from .73 in front of the point (feet) to .92 behind it (head), Torja 1.03. A bed of 1.9 m is long enough for everybody: the point is the middle of the bed, .1 towards the feet. Width .5 (Torja .8), two in a bed .45 to each side.
+- **Standing at things**: worktop, basin, bar .85 to 1.05, hands reach .55 in front of the shoulder and up to 1.75 (Torja 1.95); a man needs .6 of free width to pass, Torja .8.

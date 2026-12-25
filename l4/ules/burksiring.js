@@ -1,0 +1,1 @@
+Ules({ id: 'burksiring', nimi: 'Suur burksiring', koht: [541.8, 0, -984.6], r: 3, nupp: 'Alusta burksiringi', todo: 'Mäkk, Hess ja King ühe õhtuga, tops ei tohi tühjaks saada', tasu: 45, korda: true });
