@@ -128,6 +128,18 @@ const WHO = ['habe', 'kerb', 'euro', 'vargas', 'boge'], bad = [];
     if (!sure()) return 'ei surnud ega ärganud'; G.step(400); if (G.S.stats.dead != 1) return 'saunas seistes suri uuesti';
     if (!sure()) return 'ei surnud ega ärganud'; P.p.set(-1, .05, 13.5); P.v.set(0, 0, 0); G.step(120); return G.S.stats.dead == 1 || 'õues tuli surm enne kahte minutit';
   }); must(r === true, r); }, false);
+  // whatever the arrow says to press is on the screen: with other trousers on, in the car, with a sheep, a crate or a bottle in the arms
+  await run('level 1 nool ei nimeta puuduvat nuppu', '#test', async p => { var r = await p.evaluate(() => {
+    var G = game, P = G.P, olud = [() => {}, () => G.setHand('beer'), () => G.setHand('seen'), () => { G.S.kott = true; G.S.bag.beer = G.S.bag.laua = G.S.bag.viht = 1; }, () => { P.car = true; P.p.copy(G.car.p); }, () => { P.sheep = G.flock[0]; }, () => { P.box = 'beer'; }, () => G.enterTub()];
+    for (var who of ['boge', 'habe', 'vargas']) for (var [i, f] of olud.entries()) for (var faas of who == 'boge' ? ['algus', 'sauna', 'helistatud', 'palja', 'shortsid'] : ['algus']) {
+      G.S.mode = 'menu'; G.setWho(who); G.start(true); G.step(.3); if (faas != 'algus' && faas != 'shortsid') G.did('bkeris'); if (faas == 'helistatud' || faas == 'palja') { G.S.bp = 1; G.did('b112'); } if (faas == 'palja') G.did('bpalja');
+      if (faas == 'shortsid') { var e = G.items.find(e => e.slot == 'legs'); P.p.copy(e.holder.position); P.p.y = Math.max(0, P.p.y - .3); G.step(.3); G.op('wear:'); G.step(.3); }
+      P.p.set(-1, .05, 13.5); f(); G.step(.3);
+      for (var [k] of G.TODO) { var q = G.juht.teha(G.juht.sammOf(k)); if (!q || q.p !== P.p) continue; var m = q.t.match(/vajuta (Kutsu kiirabi|Pane püksid jalga|Võta püksid jalast|Tule autost välja|Tule tünnist välja|Pane lammas maha|Pane see maha|Sõida Raplasse|Vaata kotti|Joo|Söö)/);
+        var nupud = [...document.querySelectorAll('#use button')].map(b => b.textContent); if (m && !nupud.some(l => l.includes(m[1])) && !(m[1] == 'Vaata kotti' && G.S.kott)) return `${who} ${faas} ${i} ${k}: "${q.t}", nupud: ${nupud}`; }
+    }
+    return true;
+  }); must(r === true, r); }, false);
   // down the stairs in short steps: the floor beside the stair hole used to catch the head and hold him there
   await run('level 1 trepist alla lühikeste sammudega', '#test', async p => { var r = await p.evaluate(() => {
     var G = game, P = G.P, K = G.key; G.setWho('kerb'); G.start(true); G.step(.3);
