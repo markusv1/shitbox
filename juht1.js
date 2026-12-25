@@ -110,8 +110,9 @@ body:has(#suund:not([hidden])) #party{top:68px}#todoBox p[data-q]{pointer-events
     const patsient = () => G.who == 'boge' && D().barst && S().ars && !S().ars.ok && S().ars.g >= 0 && samm(guests[S().ars.g].p, 'HAIGE', 'mine ravi ära');
     let M = null, viim = '';
     const jaotis = k => G.MAIN.find(c => c[1].some(t => t[0] == k)), hind = (k, jatk) => { const q = sammOf(k), c = jaotis(k); return q && d2(q) + (q.otsi ? 45 : 0) + (q.oota ? 200 : 0) - (q.kaes ? 45 : 0) + (c ? 0 : 12) + (['hiis', 'sein', 'lend', 'clothes', 'blackout', 'bmons'].includes(k) ? 30 : 0) - (c && c[0] === jatk ? 60 : 0); };
+    const sules = () => { const h = G.S.hand; return h == 'viru' && !D().vlaud ? 'vlaud' : h == 'znero' && !D().zlaud ? 'zlaud' : P.box == 'beer' && !D().calm && G.who != 'vargas' ? 'calm' : P.box == 'plank' && !D().planks ? 'planks' : h && G.relics.some(r => r.k == h) && !D().kalev ? 'kalev' : G.who == 'vargas' && P.carry?.o.woman && !D().anaine ? 'anaine' : ''; };
     function vali() {
-      const k = kiire(); if (k && (k == 'opel' || !S().kasi)) return k; const q = S().siht; if (q && q != 'opel' && !D()[q] && SAMM[q]) { const s = sammOf(q); if (s && (S().kasi || !s.oota)) return q; } S().kasi = 0; const jatk = q && D()[q] ? jaotis(q)?.[0] : null;
+      const k = kiire() || !S().kasi && sules(); if (k && (k == 'opel' || !S().kasi)) return k; const q = S().siht; if (q && q != 'opel' && !D()[q] && SAMM[q]) { const s = sammOf(q); if (s && (S().kasi || !s.oota)) return q; } S().kasi = 0; const jatk = q && D()[q] ? jaotis(q)?.[0] : null;
       return avatud().map(k => [hind(k, jatk), k]).filter(a => a[0] !== null).sort((a, b) => a[0] - b[0])[0]?.[1] || '';
     }
     function votta(k) { if (!SAMM[k] || D()[k] && !(k == 'lihat' && G.li.fire > 0)) return; S().siht = k; S().kasi = 1; T = 0; G.fx('pick'); }
