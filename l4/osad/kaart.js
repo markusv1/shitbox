@@ -142,7 +142,7 @@ Osa(G => {
 
   // ---------- the corner of the screen
   function sildid(dt) {
-    const sh = Z().siht, sis = !!W.tuba; if (sh && sis && sh.id && G.kus.sees?.id === sh.id) Z().siht = null; if (sh && !sis && !UL(sh.id)) { /* a mission keeps its arrow until it begins */ const d = kaugus(sh); if (d < (sh.id == 'vaba' ? 22 : 9) || P.car && d < (sh.id == 'vaba' ? 45 : 16)) { Z().siht = null; G.toast(`${sh.id == 'vaba' ? 'Siin see koht ongi' : sh.nimi + ' ongi siin'}`, 'huge'); } }
+    const sh = Z().siht, sis = !!W.tuba; if (sh && sis && sh.id && G.kus.sees?.id === sh.id) Z().siht = null; if (sh && !sis && !UL(sh.id)) { /* a mission keeps its arrow until it begins */ const d = kaugus(sh); if (d < (String(sh.id).startsWith('peatus:') ? 7 : sh.id == 'vaba' ? 22 : 9) || P.car && d < (sh.id == 'vaba' ? 45 : 16)) { /* a stop's button is there only right by it */ Z().siht = null; G.toast(`${sh.id == 'vaba' ? 'Siin see koht ongi' : sh.nimi + ' ongi siin'}`, 'huge'); } }
     if ((siltT -= dt) > 0) return; siltT = .2; const on = !W.ilm; kohas.hidden = !on || !(tanav || asum); kohas.classList.toggle('kitsas', !!$('fx').textContent); if (kohasT.textContent != tanav) kohasT.textContent = tanav; if (kohasA.textContent != asum) kohasA.textContent = asum;
   }
   // the parts sleep in other worlds and in the menu: this one looks after its own things then
