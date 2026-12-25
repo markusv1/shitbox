@@ -34,6 +34,8 @@ for m, (b, i, j) in enumerate(M):
         if G[m].contains(q): c['door looking inwards'] += 1
         if any(o != m and G[o].distance(q) < .15 for o in T.query(q.buffer(.3))): c['door against another house' + (' (main)' if not k else '')] += 1
         if len(W.query(q, predicate='within')): c['door in water'] += 1
+for r, i, j, g in roads:
+    if not r[2] and any(vesi[k].intersection(g).length > 4 for k in W.query(g, predicate='intersects')): c['road on the level in water'] += 1
 # roads that end in the air: an end of a road one can drive that touches no other road and does not simply stop at a house, a yard or the border of the map
 E = C.Counter(); 
 for r, i, j, g in roads:
