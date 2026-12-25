@@ -177,6 +177,7 @@ Estonian, casual and spoken: about 3 words, lower case, no full stop, "v" for a 
 - A room may say how big a hole it needs in the city: `auk: [x0, z0, x1, z1]` in its own metres, or `auk: false` for none (a room high up that looks down on the ground). Without it the hole is as big as the room.
 - When the graphics chip loses the picture (`webglcontextlost`) the page saves, loads itself again and goes on; parts need not do anything.
 - A texture nobody has seen for 25 s may be freed on the graphics chip and is sent again from its canvas. Never draw several textures one after another on the same canvas, unless `userData.jaab = 1` keeps them.
+- `G.W.ground` may be used while a place is built: the core fetches the heights around it first (`r` + 25 m and the 3 x 3 tiles around its middle). What was asked for and missing (heights farther away, `W.mask`, `W.tile`) is noticed, and the place is built once more when it is there and nobody is near. Never keep a height that was read in `kauge` for use in `valis`.
 - Sitting down (`K.iste`) only the `sc: 1` actions within reach of the seat are offered; scenes with their own `P.sc` show all.
 - Buttons with `onclick` work for a second finger too (the core gives them the click), nothing to do in the parts.
 
