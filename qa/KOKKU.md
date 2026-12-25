@@ -24,7 +24,7 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 
 ## Reported, not checked yet
 
-- Q4-11 (results board at Shitbox hard to read), Q4-12 (police lamps on long street names), Q6-5, Q8-3
+- Q4-11 (results board at Shitbox hard to read), Q4-12 (police lamps on long street names), Q6-5, Q6-6 (house without windows on Raekoja plats), Q6-7 (streets that end at a house), Q6-8 (camera in a tree at Kalma saun), Q8-3
 
 ## Already fixed on l4
 
@@ -35,8 +35,15 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 - Q6-3: kohad/margareeta.js and kolmode.js are in l4 since 86d4eaf. Picture on 8c822b9: round tower, seen from its door side.
 - Q6-1: black walls in Telliskivi. Not there on 8c822b9: loomehoov and fhoone looked at by day, walls are brick and dark grey. Which change cured it is not known; Q6 repeats it.
 - Q8-1 = Q6-4: street furniture stopped with an error. 599a27f, seen in the code only.
-- Q1-4 (was "blocks"): houses whose door stands outside their map tile could not be entered. b7b1988. Repeated on b1e2fa2 so far: 16 other houses, Depo, 593110 and 7131241: button, in, out, free space in front. Nobody gets stuck inside 30 such houses (kinni.js). Walls of Depo, Nautica and Balbiino: 109 of 567 spots could be walked through on 8c822b9, none on b1e2fa2. Eight more houses and the own doors of Linnahall, Ülemiste and T1 are still being run.
+- Q1-4 (was "blocks"): houses whose door stands outside their map tile could not be entered. b7b1988. Repeated in the game on b1e2fa2: 24 other houses, Depo, 593110 and 7131241: button, in, out, free space in front, all good. Own doors of Linnahall (4), Ülemiste (3) and T1 (4) on 0bf6445: all good. Nobody gets stuck inside 30 such houses (kinni.js). Walls of Depo, Nautica and Balbiino: 109 of 567 spots could be walked through on 8c822b9, none on b1e2fa2.
 
 ## For the owner to decide
 
 - The naked player has the pixel mosaic only in front; from behind (long walks in the wood) nothing covers him. The model is the same as on main, line for line, so it is not new in level 4. AGENTS.md says "nothing modelled, pixel mosaic over it".
+
+## Asked for by the coordinator: insides of l4/sees/toostus.js, on 0bf6445
+
+- kontroll4.js without a browser: all good, 20 houses of each of the 8 kinds. Its own estimate puts some factories and garages over 25 000 triangles (up to 30 730); the count in the real game is still queued.
+- kinni.js: nobody gets stuck in 80 such houses (93 floors and rooms).
+- Real game at 390x664, 11 houses, every kind at least once, 4 garages: 66 of 68 buttons pressed with real taps, all work (two in the factory left out by a limit of the script); one save and continue inside each, back at the same spot every time; no error noted.
+- Dark strips in garage 481751: not seen in four directions from the middle, nor in garages 5711765, 494833 and 5714276. Evening light still to come.
