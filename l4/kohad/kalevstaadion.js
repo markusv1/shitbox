@@ -21,7 +21,7 @@
   // a row of small boxes, for walls that stand askew
   const viltu = (K, x0, z0, x1, z1, y0, y1, r = .5) => { const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, z1 - z0) / (r * 2))); for (let i = 0; i < n; i++) { const t = (i + .5) / n, x = lerp(x0, x1, t), z = lerp(z0, z1, t); K.takista(x - r, y0, z - r, x + r, y1, z + r); } };
   // the player in the metres of the place
-  const ohtul = (G, k) => { const h = G.kell ?? 14; YO.value = k * clamp(h > 12 ? (h - 16.5) / 2 : (8.5 - h) / 2, 0, 1); };
+  const ohtul = (G, k) => { const h = G.kell ?? 14; const q = clamp(h > 12 ? (h - 16.5) / 2 : (8.5 - h) / 2, 0, 1); YO.value = k * q; MK().emissive.setHex(0x1c2630).lerp(LAMP, q); }, LAMP = new T.Color(0x9a7a42);
   const siin = (K, X, Z, A) => { const P = K.G.P, dx = P.p.x - X, dz = P.p.z - Z, c = Math.cos(A), s = Math.sin(A); return { x: dx * c - dz * s, z: dx * s + dz * c, y: P.p.y - (K.G.koht?.(K, 0, 0, 0)?.y ?? 0), a: (P.face || 0) - A }; };
   const kott = l => { let q = []; return () => { if (!q.length) q = l.map(s => [Math.random(), s]).sort((a, b) => a[0] - b[0]).map(p => p[1]); return q.pop(); }; };
   // ground of the city in the metres of the place, a grid that lies on it, a football pitch and a ball
