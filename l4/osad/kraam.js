@@ -64,13 +64,13 @@
     const st = () => G.S.kraam ||= { taara: 0, joodud: 0, varavad: 0, korvid: 0 }, MAHUB = 40;
     const vaikne = () => !!(varu.seltskond?.vaikne || varu.rahu || varu.vaikus);
     const fx = (n, gap = .12) => { if (n && !(heliT[n] > G.t)) { heliT[n] = G.t + gap; G.fx(n); } };
-    let utlesT = 0; const yt = (kes, list, s = 2.4) => { if (utlesT > G.t || G.says.length > 1) return; const JP = G.varu.jutupaus, rida = JP ? JP.uus(list) : pick(list); if (!rida) return; utlesT = G.t + (JP ? 9 : 2.2); G.say(kes, rida, s); }; // bumped by accident: not again at once, not the same for ten minutes
+    let utlesT = 0, tuviT = 0; const yt = (kes, list, s = 2.4) => { if (utlesT > G.t || G.says.length > 1) return; const JP = G.varu.jutupaus, rida = JP ? JP.uus(list) : pick(list); if (!rida) return; utlesT = G.t + (JP ? 9 : 2.2); G.say(kes, rida, s); }; // bumped by accident: not again at once, not the same for ten minutes
     const linnas = (x, z, y) => G.support(x, z, y + .35, P.f);
     function lisa(typ, x, y, z, o = {}) { typ = typ == 'pudel' ? 'laua' : typ == 'purk' ? pick(['beer', 'longero', 'monster']) : typ; const d = TYYP[typ]; if (!d.fix && l.reduce((n, a) => n + (a.d.fix ? 0 : 1), 0) >= MAHUB) return null; const a = { typ, d, p: new T.Vector3(x, y, z), v: new T.Vector3(), a: rnd(0, 2 * PI), roll: 0, tilt: 0, w: 0, ay: 0, magab: 1, kukk: 0, ...o }; a.kodu = a.p.clone(); l.push(a); return a; }
     const ara = a => { const i = l.indexOf(a); if (i >= 0) l.splice(i, 1); };
     function puhasta() { l.length = 0; lahtrid.clear(); loob = sihtA = null; for (const k in net) for (const m of net[k]) m.count = 0, m.visible = false; }
     // ---- moving one
-    function loo(a, dir, v, up = 0) { if (a.d.fix) return puutu(a, dir, v); a.magab = 0; a.toe = null; a.tild = 0; const m = max(.35, min(2, a.d.m)), s = v / (.55 + m * .45); a.v.set(sin(dir) * s, up / (.6 + m * .4), cos(dir) * s); a.a = dir; a.w = rnd(-8, 8); if (a.d.lie) a.tilt = PI / 2; if (a.d.lind) { a.v.y = rnd(3, 5); a.lendab = 1; yt(P, TUVI); } if (a.d.kerge) a.v.y = max(a.v.y, rnd(1, 2.5)); fx(a.d.hääl, .1); }
+    function loo(a, dir, v, up = 0) { if (a.d.fix) return puutu(a, dir, v); a.magab = 0; a.toe = null; a.tild = 0; const m = max(.35, min(2, a.d.m)), s = v / (.55 + m * .45); a.v.set(sin(dir) * s, up / (.6 + m * .4), cos(dir) * s); a.a = dir; a.w = rnd(-8, 8); if (a.d.lie) a.tilt = PI / 2; if (a.d.lind) { a.v.y = rnd(3, 5); a.lendab = 1; if (G.t > tuviT) { tuviT = G.t + 60; yt(P, TUVI); } } if (a.d.kerge) a.v.y = max(a.v.y, rnd(1, 2.5)); fx(a.d.hääl, .1); }
     function puru(a, c, n = 14) { G.puff(a.p, n, c, { sp: 2.4, up: 2.2, s: .045, life: .7 }); ara(a); }
     function katki(a) { fx('smash'); yt(P, KARU); puru(a, 0xf0ece4); G.add(2, null); }
     function valja(a, n, mis) { for (let i = 0; i < n; i++) { const q = lisa(pick(mis), a.p.x + rnd(-.2, .2), a.p.y + .4, a.p.z + rnd(-.2, .2), { tais: 0 }); if (q) loo(q, a.a + rnd(-1.2, 1.2), rnd(1, 3), rnd(.5, 2)); } }

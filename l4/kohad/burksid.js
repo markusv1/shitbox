@@ -118,7 +118,7 @@ bk_laagri|Burger King Laagri|-6170.4 7831.6 1.71|-6.5 6 17|9083287|-6139.1 7827.
 bk_ylemiste|Burger King Ülemiste|3064 514.2 3.142|-7 7 12||3063.8 494.1 1.58|silt=4.4,3.1
 bk_centrum|Burger King Lasnamäe Centrum|7042 -1553.4 -3.06|-6.5 6.5 12||7012.4 -1621.1 -1.39|silt=4.4,3.1
 bk_rocca|Burger King Rocca|-4989.7 236.9 .445|-7 7 12||-4942.9 347.9 -1.17|lipp
-bk_balti|Burger King Balti jaam|-123 -1413.7 .571|-4 8 13||-74.7 -1431.6 -2.71|lipp`;
+bk_balti|Burger King Balti jaam|-97.8 -1407.3 .5751|-4 8 13||-74.7 -1431.6 -2.71|lipp`;
   const TEINE = { mc: { silt: 'TEINE KORRUS', label: 'Mine teisele korrusele' }, he: { silt: 'KELDER', label: 'Mine keldrisse' }, bk: { silt: 'TAGATUBA', label: 'Mine tagatuppa' } };
 for (const rida of KOHAD.trim().split('\n')) {
   const [id, nimi, uks, tuba, maja, takso, lipud] = rida.split('|'), N = s => s.split(/[ ,]/).map(Number), [x, z, a] = N(uks), [x0, x1, dd] = N(tuba), l = Object.fromEntries(lipud.split(' ').map(q => { const [k, v] = q.split('='); return [k, v ? N(v) : 1]; })), k = id.slice(0, 2), q = l.luuk, d = { ...l, id, k, nimi, x0, x1, d: dd, zf: l.zf?.[0] || 0, luuk: q && [q.slice(0, 3), q.slice(3)], teine: l.teine ? TEINE[k] : null }, h = l.suur ? 3.5 : 3.2, valgus = { taevas: 0xfff4e4, maa: k == 'bk' ? 0x8a6a50 : 0xcabfae, jou: k == 'bk' ? 1.35 : 1.6 };
