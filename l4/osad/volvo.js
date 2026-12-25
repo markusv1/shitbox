@@ -11,8 +11,8 @@ Osa(G => {
 
   // ---------- the stage. nyyd: the story it belongs to
   let nyyd = null, asjad = [], inimesed = {}, tuut = null, karje = null, nool = null; const voi = () => G.S.lugu?.id;
-  const lava = () => { puhas(); nyyd = voi(); return A; };
-  function puhas() { for (const q of asjad) { q.g.removeFromParent(); q.g.traverse(c => { if (c.isMesh && !c.geometry.userData.yhine && !c.userData.jaab) c.geometry.dispose(); if (c.isInstancedMesh) c.dispose(); }); } for (const k in inimesed) minema(k); asjad = []; inimesed = {}; jrk = []; jt = 0; tuut = karje = nool = null; hud(null); leht(null); nyyd = null; P.kiirus = 0; if (/^v1/.test(G.S.hand || '')) G.setHand(null); }
+  const lava = () => { puhas(1); nyyd = voi(); return A; };
+  function puhas(kasi) { for (const q of asjad) { q.g.removeFromParent(); q.g.traverse(c => { if (c.isMesh && !c.geometry.userData.yhine && !c.userData.jaab) c.geometry.dispose(); if (c.isInstancedMesh) c.dispose(); }); } for (const k in inimesed) minema(k); asjad = []; inimesed = {}; jrk = []; jt = 0; tuut = karje = nool = null; hud(null); leht(null); nyyd = null; P.kiirus = 0; if (!kasi && /^v1/.test(G.S.hand || '')) G.setHand(null); }
   // a thing in the city: made at once, put on the ground as soon as there is one
   function asi(x, z, a, ehita, { y = 0, sulab = 1 } = {}) { const g = new T.Group(), q = { g, x, z, a, y, p: V(x, 0, z), on: false }; ehita?.(g, q); if (sulab) W.sulata(g); g.visible = false; G.scene.add(g); asjad.push(q); maha(q); return q; }
   function maha(q) { if (!W.on(q.x, q.z)) { q.on = q.g.visible = false; return; } const Y = W.support(q.x, q.z, W.ground(q.x, q.z) + 1.2) + q.y; q.p.set(q.x, Y, q.z); q.g.position.copy(q.p); q.g.rotation.y = q.a; q.on = true; q.g.visible = !W.tuba && !q.peidus; }
