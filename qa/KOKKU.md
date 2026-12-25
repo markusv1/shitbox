@@ -5,7 +5,8 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 ## Checked, open (newest look: 8c822b9)
 
 - Q1-5, what is left, small: coming out of Kalda tn 7c/1 Kerb still stands in front of the camera, at P. Pinna 12 a corner of the house covers half the view. One and one of 16 pictures on 5d2f6ec.
-- Q1-8 hurts: the game stands still for seconds: puff(p, number, colour) called with the two the wrong way round. Checked in the code on 3c13b1d: perroonid.js 82 (steam whistle, 5 x 14 million rounds), virukeskus.js 155 and 211, kaubamaja.js 140; level4.js line 77 has no upper limit. Tester measured about 7 s for the whistle on this computer. Still so on 5d2f6ec: "Kõnni moelaval" stands still for 1.6 s in the game now that its pose works; the whistle is being timed.
+- Q8-4 hurts: 18 trees stand in the traffic lanes of Pronksi tn (x 1400, z -928 to -1068) and Mere pst (x 758, z -1341 to -1392). Repeated on 5d2f6ec: the game has something solid at the four I asked, the mask there is road. In the tester's picture of Pronksi the row stands in the middle of a lane. osad/loodus.js. Being driven into with the Opel.
+- Q1-8 hurts: the game stands still for seconds: puff(p, number, colour) called with the two the wrong way round. Checked in the code on 3c13b1d: perroonid.js 82 (steam whistle, 5 x 14 million rounds), virukeskus.js 155 and 211, kaubamaja.js 140; level4.js line 77 has no upper limit. Tester measured about 7 s for the whistle on this computer. Still so on 5d2f6ec: "Kõnni moelaval" stands still for 1.6 s in the game now that its pose works; the steam whistle no longer does (0.2 s for 2 s of game on 5d2f6ec).
 - Q4-5 small: no horn on a phone. Checked in the code: only key H calls it.
 - Q4-2 = Q3-6 hurts: Paus does nothing while the left thumb holds the stick. Repeated with two fingers: not held it opens, held it does not. The code has the same onclick on Kaart, Ülesanded, sound and raadio. Not tried on a real iPhone. Still so on 8c822b9.
 - Q4-3 = Q3-5 (upright) hurts: messages, speech bubbles and labels over each other above the player. Seen in the tester's picture q4-takso-kohal; not repeated.
@@ -17,6 +18,8 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 - Q8-2 small: four houses hang above the ground, 1.3 m at most (Pärnu mnt 62/1). Repeated with tools/l4/ohus.js on b1e2fa2, not looked at in a picture.
 - Q6-6 hurts, high up in the list because it is Raekoja plats: a big house by Saiakang has a bare wall towards the square, no windows, no door, a gap under the roof. l4/kohad/raekoja.js. Repeated on 3c13b1d, and there are two such walls: the cream one from (300, -1112) looking east and a pink one from (340.7, -1088.7) looking north.
 - Q6-3 hurts: the Estonia ferry memorial (Katkenud liin, 600, -1638) is an ordinary bronze man on a pedestal. Checked in the code: osad/tanav.js line 159 gives every statue it does not know one of three figures. The friends are already quiet there (seltskond.js). Paks Margareeta and Kolm Õde are right.
+- Q1-9 hurts, half open: on a phone there is no handbrake and no swearing at the wheel. The horn button came with 1933e38, its run is queued.
+- Q1-10 small: another character picked in the menu and "Jätka mängu": you go on as the old one without a word. Fits the code (cont() sets who from the save).
 - Q3-8 small: the taxi list has about 185 places and no search. Checked in the code: kaart.js has no search field. The map itself can be tapped.
 - Q4-8 small: the arrow label goes under Paus. Seen in the tester's picture q4-prisma-9-k12; not repeated.
 - Q4-9 small: under the scarf the stick and Hüppa show but do nothing. Seen in the tester's picture q4-side-3-k3; not repeated.
@@ -26,7 +29,7 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 
 ## Reported, not checked yet
 
-- Q3-9 (white messages on Prisma's pale ceiling), Q3-10 (bubbles on messages, names on names), Q4-11 (results board at Shitbox hard to read), Q4-12 (police lamps on long street names), Q6-9 (three taxi stops inside a parked car)
+- Q8-5 (upper half of Oleviste in the sky from high places), Q8-6 (snow cut off at a tile edge in Õismäe), Q3-9 (white messages on Prisma's pale ceiling), Q3-10 (bubbles on messages, names on names), Q4-11 (results board at Shitbox hard to read), Q4-12 (police lamps on long street names), Q6-9 (three taxi stops inside a parked car)
 
 ## Already fixed on l4
 
