@@ -1,4 +1,4 @@
-// Alxi juures, Graniidi 33: the green board house on the corner of Kopli street, its staircase and the flat on the first floor. The outside is from the map and photos, everything inside and everybody in it is made up.
+// Alxi juures: the green board house on the corner of Kopli street, its staircase and the flat on the first floor. The outside is from the map and photos, everything inside and everybody in it is made up.
 // The frame lies along the house: +z to Kopli street, +x to the yard. The staircase and the flat are one place, no doors with a fade between them. F: floor of the flat.
 {
   const T = THREE, PI = Math.PI, H2 = PI / 2, F = 4.3, G1 = 1, LAGI = F + 2.75, GR = 0x9db398, TR = 0x7a3a33, VA = 0xf0eee6, col = new T.Color(), tmp = new T.Matrix4(), eul = new T.Euler(), one = new T.Vector3(1, 1, 1);
@@ -345,5 +345,5 @@
     } }; return api;
   }
 
-  Koht({ id: 'alxkodu', nimi: 'Alxi juures, Graniidi 33', x: -645, z: -1615, a: -.4126, r: 30, kaugus: 400, etak: [574790, 490954], jata: false, valis, sees: { maja: { valis: true, tee: maja } }, takso: [-655.9, -1617.6, 2.729], tapp: [] });
+  Koht({ id: 'alxkodu', nimi: 'Alxi juures, Graniidi tänav', x: -645, z: -1615, a: -.4126, r: 30, kaugus: 400, etak: [574790, 490954], jata: false, valis, sees: { maja: { valis: true, tee: maja } }, takso: [-655.9, -1617.6, 2.729], tapp: [] });
 }
