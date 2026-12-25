@@ -39,5 +39,8 @@
   window.LAAS_S = { plokk, tugi, tahk, volv, kurat, tekst, heli };
   // the map has two ordinary trees where the Orissaare oak stands: they must be gone before the trees are made (l4/osad/loodus runs first, so its tile is wrapped once)
   const tammele = t => { if (Math.abs(t.x + 95532) < 300 && Math.abs(t.z - 96641) < 300 && t.trees) t.trees = t.trees.filter(([x, z]) => Math.hypot(t.x + x + 95532.5, t.z + z - 96641.5) > 5); };
-  Osa(G => { let haagitud = false; const haagi = () => { const l = G.W.OSAD?.loodus; if (haagitud || !l?.tile) return; haagitud = true; const vana = l.tile; l.tile = q => { tammele(q); return vana.call(l, q); }; }; haagi(); return { id: 'laas_saare', tile(t) { haagi(); tammele(t); } }; });
+  // the map's fuel point at the Pihtla road station would put the street's own pumps among those of the handmade place
+  const tanklale = t => { if (Math.abs(t.x + 129860) < 400 && Math.abs(t.z - 130016) < 400 && t.o) t.o = t.o.filter(o => o.t != 12 || Math.hypot(t.x + o.x + 129859.75, t.z + o.z - 130016) > 12); };
+  const puhasta = t => { tammele(t); tanklale(t); };
+  Osa(G => { const haagitud = {}, haagi = () => { for (const n of ['loodus', 'tanav']) { const l = G.W.OSAD?.[n]; if (haagitud[n] || !l?.tile) continue; haagitud[n] = true; const vana = l.tile; l.tile = q => { puhasta(q); return vana.call(l, q); }; } }; haagi(); return { id: 'laas_saare', tile(t) { haagi(); puhasta(t); } }; });
 }

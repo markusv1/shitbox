@@ -5,7 +5,8 @@
     id: 'paddaste_mois', nimi: 'Pädaste mõis', x: -83871.6, z: 97744.4, a: 38 * PI / 180, r: 34, kaugus: 400, etak: [172119], jata: true, takso: [-83856.8, 97763.3, 38 * PI / 180],
     valis(K) {
       const S = LaasSaare(K);
-      S.silt('PÄDASTE MÕIS\nhotell mere ääres', 3, .85, -5.3, 3.4, 17.75, 0, { bg: '#20302c', fg: '#eadfb8' });
+      // the sign on its own posts in front: on the wall the columns of the portico would cut it
+      { const x = -9, z = 21.5, yp = S.maa(x, z); for (const u of [-1.1, 1.1]) { S.toru(x + u, yp - .3, z - .06, .06, .06, 2.1, 0x3a2a1c, 6); K.ring(x + u, z - .06, .1, yp - .5, yp + 1.8); } S.silt('PÄDASTE MÕIS\nhotell mere ääres', 2.6, .75, x, yp + 1.45, z + .01, 0, { bg: '#20302c', fg: '#eadfb8' }); }
       K.uks(-5.3, 17.75, 0, { to: 'saal', label: 'Astu mõisa', w: 1.8 });
       for (const x of [-7.4, -3.2]) { const y = S.maa(x, 18.6); S.toru(x, y - .1, 18.5, .22, .32, .6, 0x8a8478); K.mesh(new THREE.IcosahedronGeometry(.34, 1), K.mat(0x3f6a34), x, y + .8, 18.5); K.ring(x, 18.5, .36, y - .5, y + 1.2); }
       const y = S.maa(-1.4, 19.5);

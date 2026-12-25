@@ -7,7 +7,7 @@
     id: 'kaarma_kirik', nimi: 'Kaarma kirik', x: -129297.1, z: 119421.6, a: 5.009, r: 45, kaugus: 600, etak: [181303], jata: true, takso: [-129318, 119416, 1.9], tapp: [],
     valis(K) {
       K.uks(0, .1, 0, { to: 'kirik', label: 'Astu kirikusse', w: 1.9 });
-      K.box(2.2, -.5, .9, 2.3, 1.2, 1, K.mat(0x5a3c26)); const s = K.silt('KAARMA KIRIK\nvanad kujud sees', 1.5, .55, { bg: '#f1ebda', fg: '#2a2418' }); s.position.set(2.25, 1.35, 1.03); K.g.add(s);
+      K.box(2.6, -.5, 1.9, 2.7, 1.2, 2, K.mat(0x5a3c26)); const s = K.silt('KAARMA KIRIK\nvanad kujud sees', 1.5, .55, { bg: '#f1ebda', fg: '#2a2418' }); s.position.set(2.65, 1.35, 2.03); K.g.add(s);
     },
     sees: {
       kirik: { h: 10, valgus: { taevas: 0xfff4e4, maa: 0x80725e }, tee(K) {
@@ -24,7 +24,7 @@
         P.lopp();
         const vaata = (id, x, z, label, l, p, t) => K.tegu({ id, x, z, r: 1.3, label, fn: () => { const n = o['n_' + id] = (o['n_' + id] || 0) + 1; say(l[(n - 1) % l.length]); if (n == 1) G().add(p, t); } });
         vaata('puukuju', -6, -5.8, 'Uuri puukuju', ['mitusada aastat püsti', 'tal on rahulikum nägu kui meil', 'ma ei julge puutuda'], 50, 'vaatasid vana puukuju');
-        vaata('kivikuju', -6, 5.8, 'Uuri kivikuju', ['nina on ajaga kulunud', 'Torja seisaks sama kaua, kui õlu oleks', 'keegi raius selle käsitsi'], 40, 'vaatasid kivikuju');
+        vaata('kivikuju', -6, 5.8, 'Uuri kivikuju', ['nina on ajaga kulunud', 'Torja seisaks sama kaua, kui viin oleks', 'keegi raius selle käsitsi'], 40, 'vaatasid kivikuju');
         vaata('vesi', -L + 1.8, -4.6, 'Vaata ristimiskivi', ['üks Saare vanemaid kive', 'ei, sellest ei jooda', 'siin on vist pool valda ristitud'], 40, 'leidsid vana ristimiskivi');
         vaata('plaat', 6.2, 5.8, 'Loe hauaplaati', ['kiri on peaaegu kadunud', 'kedagi on kaua mäletatud'], 30, 'lugesid vana kivi');
         const vaht = K.inimene({ x: -L + 3.4, z: 2.4, a: -2.2, pose: 'seisab', nimi: 'kirikuema Leida', look: { age: 68, female: 1, hair: 0xbab4aa, top: 0x4a3a52, glasses: 1 }, jutt: ['kujud on vanemad kui teie mured', 'paekivi siitsamast, meie oma murrust', 'hääl kostab kaugele, sosista', 'võtmeid on kolm, üks alati kadunud'] });
