@@ -12,6 +12,7 @@ if (!globalThis.Loomad && typeof XMLHttpRequest == 'function') { const x = new X
 
   function valis(K) {
     const Z = Loomad, B = Z.kogu(K), silt = Z.sildid(K, 'ahv', SILDID), G = K.G, o = Z.salv(K), maa = Z.maapind(X0, Z0, A, MAA), R = Z.rng(41), T = Z.T, m2 = Z.mat.kaks(), t9 = Z.mat.tuli();
+    Z.maas(K, maa);
     const iY = (x, z) => Z.sees(YLE, x, z), iA = (x, z) => Z.sees(ALL, x, z), kung = (x, z, a, b, r, h) => h * max(0, 1 - ((x - a) ** 2 + (z - b) ** 2) / r / r), M = (x, z) => max(maa(x, z) + .16, VA + .14) + kung(x, z, -12, -5, 14, 1.45) + kung(x, z, 2, -4, 6, .5);
     B.maa(-24, -18.5, 11, 22, 1.7, M, (x, z) => { const q = sin(x * .5) + cos(z * .43) + R() * .8; return q > 1.2 ? 0x5f8a3c : q > 0 ? 0x74994a : q < -1 ? 0xa8946a : 0x88a052; }, (x, z) => !iY(x, z) && !iA(x, z), AED);
     for (const [P, v] of [[YLE, VY], [ALL, VA]]) { B.polu(P, v, 0x3f5f4a); const m = P.reduce((s, p) => [s[0] + p[0] / P.length, s[1] + p[1] / P.length], [0, 0]); B.polu(P.map(([x, z]) => [x + (m[0] - x) * .35, z + (m[1] - z) * .35]), v + .015, 0x2f4d42); P.forEach((a, i) => { const b = P[(i + 1) % P.length], n = Math.ceil(hypot(b[0] - a[0], b[1] - a[1]) / 2.1); for (let k = 0; k < n; k++) { const p = [a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n], q = [a[0] + (b[0] - a[0]) * (k + 1) / n, a[1] + (b[1] - a[1]) * (k + 1) / n], y0 = max(M(...p), v) + .1, y1 = max(M(...q), v) + .1; B.nelik([p[0], v - .1, p[1]], [q[0], v - .1, q[1]], [q[0], y1, q[1]], [p[0], y0, p[1]], 0x7f7a66, m2); if ((i + k) % 2) B.kivi(p[0], y0, p[1], .45 + R() * .4, KIVI, i * 9 + k); } }); }
@@ -55,6 +56,7 @@ if (!globalThis.Loomad && typeof XMLHttpRequest == 'function') { const x = new X
   // ---------- the house of the small monkeys: cages of net, and a gallery of what the apes painted
   function galerii(K) {
     const Z = Loomad, B = Z.kogu(K), silt = Z.sildid(K, 'ahv', SILDID), G = K.G, o = Z.salv(K), R = Z.rng(3), t9 = Z.mat.tuli(), T = Z.T, x0 = -16, x1 = 6, z0 = -21, z1 = -13, h = 3.2, zk = -15.8;
+    Z.maas(K);
     K.pind(x0, z0, x1, z1, 0); B.kast(x0, -.2, z0, x1, 0, z1, 0x8d8a82); for (let x = x0; x < x1; x += 1.6) B.kast(x, .003, z0, x + .025, .007, zk, 0x75726a); B.polu([[x0, z0], [x1, z0], [x1, z1], [x0, z1]], h, 0x77746c, undefined, true); const w = (a, b, c, d, k = 0xb8b4a6) => { B.sein(a, b, c, d, 0, h, .3, k); }; w(x0, z0, x0, z1); w(x1, z0, x1, z1); w(x0, z0, x1, z0, 0xe6e2d4); w(x0, z1, x1, z1, 0x8a8474); for (let x = x0 + 2; x < x1; x += 4) { B.kast(x, h - .22, z0, x + .22, h, z1, 0x6a675f); B.kast(x + 1.5, h - .1, -19.2, x + 2.6, h - .04, -18.8, 0xfff2cc, t9); }
     B.kast(-5.9, 0, z0 + .14, -4.1, 2.3, z0 + .22, Z.ohtu() > .5 ? 0x26304a : 0xdfeaec, t9); for (const x of [-5.9, -5, -4.1]) B.kast(x - .05, 0, z0 + .12, x + .05, 2.4, z0 + .28, 0x2a2622);
     // paintings with little lamps, an easel in the corner
