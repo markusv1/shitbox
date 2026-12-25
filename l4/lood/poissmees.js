@@ -37,7 +37,7 @@
         G.hiljem(.6, () => G.toast(jatk ? 'Eksitus. Peigmees on ikka Torja' : 'Täna oled sa Torja, tema ju abiellub')); return true;
       },
       tagasi() { // no party any more: he is himself again
-        const e = G.S.peigEnne; if (!e) return; if (G.who == PEIG) { if (G.kus?.maailm || G.siire || P.sc || P.drink) return; B.keha(e); G.toast(`Oled jälle ${NIMI[e]}${B.labi ? ', pohmell jääb Torjale' : ''}`); G.hiljem(1.2, () => G.S.lugu || G.say(G.ALL[PEIG], B.labi ? 'miks mul kõik valutab ja üks sokk on puudu' : 'pidu jäi pooleli, abielu kahjuks mitte', 3)); } delete G.S.peigEnne; B.labi = 0; try { localStorage.setItem('shitbox.who', G.who); } catch { }
+        const e = G.S.peigEnne; if (!e || G.S.lugu) return; if (G.who == PEIG) { if (G.kus?.maailm || G.siire || P.sc || P.drink) return; B.keha(e); G.toast(`Oled jälle ${NIMI[e]}${B.labi ? ', pohmell jääb Torjale' : ''}`); G.hiljem(1.2, () => G.S.lugu || G.say(G.ALL[PEIG], B.labi ? 'miks mul kõik valutab ja üks sokk on puudu' : 'pidu jäi pooleli, abielu kahjuks mitte', 3)); } delete G.S.peigEnne; B.labi = 0; try { localStorage.setItem('shitbox.who', G.who); } catch { } G.save();
       },
       tick(dt) { if ((paus -= dt) > 0) return; paus = 0; while (rida.length && paus <= 0) { const q = rida.shift(); if (typeof q == 'function') q(); else if (typeof q == 'number') paus = q; else { const o = B.kes(q[0]); if (!o) continue; const s = q[2] || 1.4 + q[1].length * .055; G.say(o, q[1], s); paus = s + .25; } } },
       rahu(on) { V.rahu = !!on; },
