@@ -15,7 +15,7 @@
     return { M, pane, kast, silt, tuub, purk };
   };
   Koht({
-    id: 'poltsamaa_toidumuuseum', nimi: 'Põltsamaa toidumuuseum', x: 72155.2, z: 84664.15, a: -.675, r: 8, kaugus: 250, takso: [72167.0, 84712.2, -0.68],
+    id: 'poltsamaa_toidumuuseum', nimi: 'Põltsamaa toidumuuseum', x: 72155.2, z: 84664.15, a: -.675, r: 8, kaugus: 250, takso: [72155.7, 84726, -0.68],
     valis(K) {
       const G = () => K.G, o = K.o, { M, pane, kast, silt, tuub, purk } = Kit(K);
       kast(TU, .1, 2.8, 2.3, .06, 1.4, 0); kast(0x2e4a32, .1, 2.55, 1.9, .1, 1.28, 0); kast(TU, .04, 2.5, .08, .17, 1.28, 0); for (const z of [-.45, .45]) { kast(KL, .04, .9, .55, .17, 1.7, z); kast(KU, .08, .16, .06, .2, 1.1, z * .25); }
