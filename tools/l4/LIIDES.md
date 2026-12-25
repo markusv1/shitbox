@@ -177,7 +177,7 @@ What the core really does where the text above leaves room. Nothing above is tak
 - `E.nelik`: uv is kept exactly as given, one unit is one window cell. Without uv it is laid out in metres. `E.katus` uses the `h`, `pts` and `obb` of the `b` it is given, so a copy with another h works; more options: `y` (height of the eaves), `gcol`, `r`, `pts`, `obb`. `E.kast(..., { all: 1 })` also has a bottom. `E.uks(door, { w, h, col, layer, raam, off, aste })` stands out at most 9 cm; a door the file forgets is drawn plain. `E.kork(x, z)`: ground there above the floor. `E.hulk(pts, metres)`: outline made wider.
 - While `maja()` runs `b.y` is 0 (and `e.shared.y` counts from this floor too), so it does not matter whether a file adds it. The height above the sea is `b.meri`. `nihe` in E.sein: where the pattern starts, in repeats; `off` is always metres.
 - From far away every wall is one panel, the biggest part of it stretched over the whole edge.
-- Check a facade without a browser: `node tools/l4/majad.js --stiil=puit`.
+- Check a facade without a browser: `node tools/l4/ohus.js --style=puit` (hanging walls, parts away from the house, height, triangles, time).
 - Night: a cell (whole number of uv) is lit when a hash of floor(uv) says so, about a third in the evening, where the mask `oo` is white. A layer with `tuled: 'mask'` (and all called uus_...) is lit exactly as its mask is.
 - Far away the same `maja()` runs with `E.kaugel` true: only sein, seinad, katus and big boxes and pipes are drawn then. Full houses stand within about 115 m (85 on a phone).
 - Back faces are never drawn.
@@ -191,6 +191,7 @@ What the core really does where the text above leaves room. Nothing above is tak
 - `W.liikuv.add({ p, face, w, l, pauk(speed) })` (half sizes): something moving that stops the Opel and pushes people. Take it out with `delete`.
 - `W.vmat({ color, vertexColors, map }, { auk: 1 })`: cheap material with the light of the city, day and night, headlights. Use it for everything in `t.g`; `auk: 1` for things lying on the ground. Shared: never dispose it. `W.joonG(P, C, material, group)`, `W.riba(t, pts, width, colour, P, C, lift, off)`: strips on the ground.
 - Geometry in `t.g` is disposed with the tile. A geometry used many times: `geometry.userData.yhine = 1`. Materials of your own: `material.userData.oma = 1` when they should go too.
+- `W.saast` 0..4: the load governor. When a picture goes over 150 calls or 300 000 triangles the core hides what the parts put into far tiles (from 260 m, 150, 60, then all but the tile you are in), then shortens sight and the circle of full houses. Parts with things of their own in the scene (crowd, traffic) should draw about a quarter less per step. `mesh.userData.kaugelt = 1`: never hidden this way (towers, bridges).
 - `tick` sleeps inside houses unless the part has `seesKa: 1`. More hooks: `sisse(where)`, `valja()`, `tuut()` (horn), `karje()` (swearing), `klahv(code)`.
 - `G.teeAar(x, z, 1)`: nearest road, `{ x, z, a, d, w, street }`, by the kerb.
 

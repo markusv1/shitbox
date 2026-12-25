@@ -27,7 +27,7 @@ OSM_MAJA = {'apartments': 'korter', 'dormitory': 'korter', 'residential': 'korte
 OSM_KOHT = {'place_of_worship': 'kirik', 'school': 'kool', 'university': 'kool', 'college': 'kool', 'kindergarten': 'lasteaed', 'hospital': 'tervis', 'clinic': 'tervis', 'theatre': 'kultuur', 'cinema': 'kultuur', 'library': 'kultuur', 'arts_centre': 'kultuur', 'townhall': 'avalik', 'police': 'avalik', 'fire_station': 'avalik',
     'courthouse': 'avalik', 'embassy': 'avalik', 'post_office': 'avalik', 'bus_station': 'jaam', 'ferry_terminal': 'jaam', 'fuel': 'tankla', 'restaurant': 'toit', 'cafe': 'toit', 'bar': 'toit', 'pub': 'toit', 'fast_food': 'toit', 'nightclub': 'toit', 'bank': 'kontor'}
 # houses the register gets wrong, checked by hand: id -> kind
-KASITSI = {583090: 'sport'}
+KASITSI = {583090: 'sport', **dict.fromkeys((591371, 590528, 5334402, 6466435, 7771859, 478340, 453977), 'tankla')}
 NIMI = {571262: 'Kolm Lõvi', 583090: 'HC Gym', 574790: 0}
 
 TREPIKODA = {'paneel9': 22.5, 'paneel16': 22.5, 'hrustsovka': 15.5}      # metres from staircase to staircase, five-floor blocks 15.5, all others 14
