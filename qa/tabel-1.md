@@ -44,3 +44,9 @@ From the testers' notes; faults not yet checked a second time by the lead unless
 | buttons, repeated presses | e5c5bdb, v21 | no ending button under a repeated press in the missions tried; PC tram F is "Mine maha"; phone tram "Mine maha" comes under the finger | 734x343, most of them on pc |
 | kerbisuits after the freeze | v21 | tram to the end finished on phone | |
 | kulleriots F key | be5d57c | NOT cured: F is "Näksi kliendi toitu" on the walk, at the door and at the customer | phone |
+| kulleriots F key | v22 0c4c58d | cured: F never ate on pc to the end or on phone; task text shows "0. korrus" until the third house loads | plain page |
+| grill party berries, late hits | v22 | about 35 thefts, no error, nothing stuck | after the berry step |
+| first person view | v22 | jaaauk finished; in the car on an upright phone the wheel hides most of the road | voidusoit, bogekapp, hoovikaklus2 to the end |
+| bogekapp, fridge lost under the floor | v22, v23 | v22 blocker (lift shaft); v23 finished by hand, fridge always retrievable | pc, 734x343 on v23 |
+| bogelift, put down outdoors | v23 | "Pane Boge maha" does nothing and logs an error (l4/lood/bogelift.js:38) | |
+| Rapla to Tallinn drive (eesti) | ffbcf261 | does not go the whole way: map server 404; with data served locally reaches central Tallinn, two arrow loops | the last 2 km, real iPhone |
