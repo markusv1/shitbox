@@ -25,7 +25,7 @@
 | trenn | yes (on computer without closing at hide and seek) | Torja 390x664, Kerb computer | taxi, door | yes, except hide and seek (B1) | B1 F18 | 436cd4a |
 | voidusoit | yes | Torja 390x664, Kerb computer | taxi, race round 3 km | yes, during the countdown | none | 436cd4a |
 | ivitt | yes | Alx 390x664, Euro computer | taxi, iVitt shop, HC Gym | yes, after every step (390x664) | none | 436cd4a |
-| savisaar | yes | Torja 390x664, Euro computer | bus driven with the Opel, taxi | yes | none noted | 6e9fbcb to 06233e7 |
+| savisaar | yes | Torja 390x664, Euro computer | bus driven with the Opel, taxi | yes | F20 | 6e9fbcb to 06233e7 |
 | pyyaalx | yes (computer run pending) | Torja 390x664 and 734x343 | harku first, drive to Harku | yes | F19 | 6e9fbcb |
 
 Open: uksemees rapiir lovi taksojuht ylevaatus; pyyaalx on computer. Second runs of changed missions on c8bff00 under way. Rides, shops and bars are with another tester (QA 5).
@@ -52,3 +52,4 @@ Open: uksemees rapiir lovi taksojuht ylevaatus; pyyaalx on computer. Second runs
 - F17 (minor): taararetk stairwell, no indoor arrow to the crate, the way goes round behind the stairs.
 - F18 (minor, seen twice): on computer the first click on "Ülesanded" after a new game shows no list button, the second does.
 - F19 (not rechecked): harku boat tilt, "PAAT VAJUB VASAKULE" needs "Kalluta vasakule"; the counter-lean fills the boat. l4/lood/harku.js `kaldu()`.
+- F20: savisaar, after "volikiri" a whistled Opel lands in the castle yard and the arrow leads at the yard wall; the gate must be found by oneself. level4.js:63 `kutsu`, l4/osad/juht.js.
