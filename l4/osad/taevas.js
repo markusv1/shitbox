@@ -115,12 +115,13 @@ void main() { float lumi = step(fract(s.w * 7.31), uLumi), k = .8 + .4 * step(.5
       for (const [H, D] of [[W.tuba ? null : W.hemi, W.tuba ? null : W.sun], [hemi2, sun2]]) if (H) { H.color.copy(U.uTaevas.value); H.groundColor.copy(U.uMaa.value); H.intensity = 3.1; D.color.copy(U.uPaike.value); D.intensity = 3; D.position.copy(U.uSuund.value).multiplyScalar(60); }
       const f = linn.fog; f.color.copy(alla); f.near = lerp(W.NAGU.lahi, 5, udu); f.far = lerp(W.NAGU.kaugus, 125, udu) * (1 - .14 * saju); const tf = taust.fog; tf.color.copy(alla); tf.near = lerp(-300, 20, udu); tf.far = lerp(9500, 420, udu);
     }
-    taust.onBeforeRender = (r, sc, cam) => {
+    const enne = [taust.onBeforeRender, linn.onBeforeRender]; // others hang on the same hooks: theirs goes on after ours
+    taust.onBeforeRender = function (r, sc, cam, ...q) {
       valgusta(); if (!kaugOK && linnK && linnK.children.length != lapsi) { lapsi = linnK.children.length; kauge(); } tahed.visible = uTahti.value > .02; if (tahed.visible) { suund(0, 0, sai.lst, ex); suund(Math.PI / 2, 0, sai.lst, ey); suund(0, Math.PI / 2, sai.lst, ez); tahed.matrix.makeBasis(ex, ey, ez).setPosition(kuppel.position); tahed.matrixWorld.copy(tahed.matrix); }
-      if (lambid) lambid.visible = !W.ilm && uLamp.value > .02; if (lennuk.parent === taust) lennuk.visible = !!L && !W.ilm;
+      if (lambid) lambid.visible = !W.ilm && uLamp.value > .02; if (lennuk.parent === taust) lennuk.visible = !!L && !W.ilm; enne[0]?.call(this, r, sc, cam, ...q);
     };
-    linn.onBeforeRender = (r, sc, cam) => { // the far scene is not drawn in rooms without a view and then nothing falls either
-      const naeb = !W.ilm && !(W.tuba && (W.tuba.r.koht ? !W.tuba.valis : W.tuba.K.kinni)); if (!naeb) valgusta(); const s = S(); sadu.visible = naeb && s.v[2] > .02; uS.uSadu.value = s.v[2]; uS.uLumi.value = s.v[3]; if (sadu.visible) { uS.uKaam.value.copy(cam.position); uS.uTuul.value.set(Math.cos(s.tuul), Math.sin(s.tuul)); uS.uValg.value.copy(U.uTaevas.value).lerp(c1.set(0xffffff), .12).multiplyScalar(1.15); } if (lennuk.parent === linn) lennuk.visible = !!L && naeb;
+    linn.onBeforeRender = function (r, sc, cam, ...q) { // the far scene is not drawn in rooms without a view and then nothing falls either
+      const naeb = !W.ilm && !(W.tuba && (W.tuba.r.koht ? !W.tuba.valis : W.tuba.K.kinni)); if (!naeb) valgusta(); const s = S(); sadu.visible = naeb && s.v[2] > .02; uS.uSadu.value = s.v[2]; uS.uLumi.value = s.v[3]; if (sadu.visible) { uS.uKaam.value.copy(cam.position); uS.uTuul.value.set(Math.cos(s.tuul), Math.sin(s.tuul)); uS.uValg.value.copy(U.uTaevas.value).lerp(c1.set(0xffffff), .12).multiplyScalar(1.15); } if (lennuk.parent === linn) lennuk.visible = !!L && naeb; enne[1]?.call(this, r, sc, cam, ...q);
     };
 
     // ---------- the weather goes on by the clock of the game: an hour there is a minute here
