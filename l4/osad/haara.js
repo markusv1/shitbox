@@ -18,6 +18,9 @@
   asi('kassiliiv', 'kassiliiv', 2, 1, 'pahe', .5, .2, .4, 0x8a8a80); asi('akvaarium', 'akvaarium', 3, 9, 'loe', 1, .6, .4, 0x4a90b0); asi('radiaator', 'radikas', 3, 4, 'peks', 1, .6, .12, 0xe0e0da); asi('veeautomaat', 'veeautomaat', 3, 7, 'peks', .5, 1.2, .5, 0xd0dce4); asi('olualus', 'õllealus', 3, 5, 'peks', .8, .6, .6, 0xc09040);
   asi('menyytahvel', 'menüütahvel', 3, 2, 'loe', .6, 1, .4, 0x202a22); asi('tynn', 'tünn', 3, 6, 'pahe', .6, .9, .6, 0x6a4a2a); asi('kaablirull', 'kaablirull', 3, 7, 'peks', .7, .7, .5, 0xb08030); asi('kriit', 'kriidiämber', 2, 2, 'pahe', .4, .8, .4, 0xd8d8d8); asi('kohvimasin', 'kohvimasin', 2, 12, 'loe', .6, .5, .5, 0x2a2a2e); asi('kassa', 'kassaaparaat', 2, 10, 'peks', .4, .35, .4, 0x44484e);
   asi('laud_ymar', 'ümmargune laud', 3, 7, 'peks', 1.1, .75, 1.1, 0x8a5a30); asi('laud', 'laud', 3, 8, 'peks', 1.3, .75, .8, 0x8a5a30); asi('laud_baar suitsulaud diivanilaud', 'lauake', 3, 4, 'peks', .7, 1, .7, 0x6a4a30); asi('grill grillstend', 'grill', 3, 9, 'peks', .8, 1, .6, 0x222428); asi('hinnasilt', 'hinnasilt', 1, 1, 'loe', .5, .3, .05, 0xf0d020); asi('kaal', 'kaal', 2, 3, 'loe', .4, .15, .4, 0xb0b4b8);
+  asi('klaas', 'klaas', 1, 1, 'puruks', .08, .12, .08, 0xcfe8f4); asi('tuhatoos', 'tuhatoos', 1, 1, 'nuusuta', .16, .05, .16, 0x8a9096); asi('padi', 'padi', 2, 2, 'peks', .5, .16, .34, 0xd8d0e8); asi('kauss', 'kassikauss', 1, 1, 'nuusuta', .2, .07, .2, 0xd84858); asi('pult', 'telekapult', 1, 2, 'loe', .06, .03, .2, 0x202024);
+  asi('sai', 'sai', 1, 1, 'sook', .32, .11, .13, 0xd89a48); asi('vorst', 'vorst', 1, 2, 'sook', .3, .07, .07, 0xb04838); asi('piim', 'piimapakk', 1, 1, 'sook', .09, .24, .09, 0xf4f4f0); asi('rohud', 'rohukarp', 1, 3, 'sook', .14, .08, .09, 0xf0f0f4); asi('siiber', 'siiber', 1, 1, 'pahe', .36, .12, .28, 0xe8ecee); asi('kark', 'kark', 2, 2, 'peks', .16, 1.2, .08, 0xa8b0b8); asi('tilguti', 'tilgutipost', 3, 4, 'tants', .4, 1.7, .4, 0xc8ced4);
+  asi('vaas', 'vaas', 2, 14, 'puruks', .22, .4, .22, 0x3a5aa0); asi('byst', 'büst', 2, 15, 'lemmik', .28, .42, .24, 0xe0dcd0);
   asi('koonus', 'koonus', 1, 2, 'pahe', .36, .6, .36, 0xf07020); asi('mark', 'liiklusmärk', 3, 6, 'istuta', .66, 2.6, .1, 0x2060c0); asi('kivi', 'kivi', 2, 1, 'lemmik', .35, .25, .3, 0x8d8a82); asi('laud2', 'plank', 3, 2, 'peks', 2.2, .06, .22, 0xb8925a); asi('pott', 'lillepott', 2, 1, 'nuusuta', .34, .36, .34, 0xa85a38); asi('lumi', 'lumepall', 1, 0, null, .18, .18, .18, 0xf4f8fc);
   const LOOSE = ['koonus', 'koonus', 'kivi', 'laud2', 'kary', 'redel', 'tool', 'kuusk', 'pott', 'telekas', 'pudel'], TANAV = { pink: 'pink', kast: 'prygikast', mark: 'mark', jalgratas: 'jalgratas', lilled: 'kasvukast' };
   const HAARE = R('minu oma nüüd | see tuleb kaasa | tule issi juurde | laenan, igaveseks | keegi ei vajanud seda | raske nagu pohmell | selg, ära nüüd | uus sõber | see sobib mulle | ostsin, raha jäi maksmata | oi kui ilus asi | ma olen tugev ja loll'),
@@ -39,9 +42,23 @@
     const geo = (k, f) => { let g = geod.get(k); if (!g) { geod.set(k, g = f()); g.userData.yhine = 1; } return g; };
     const tykk = (p, c, x, y, z, a, b, d, rz = 0) => { const m = new T.Mesh(geo(`b${a},${b},${d}`, () => new T.BoxGeometry(a, b, d)), mat(c)); m.position.set(x, y, z); m.rotation.z = rz; p.add(m); return m; };
     const toru = (p, c, x, y, z, r0, r1, h, n = 8) => { const m = new T.Mesh(geo(`c${r0},${r1},${h},${n}`, () => new T.CylinderGeometry(r1, r0, h, n)), mat(c)); m.position.set(x, y, z); p.add(m); return m; };
+    const JOOK = ['beer', 'longero', 'laua', 'monster'], jooginou = j => { const o = Drinks.make(j, 1.5), g = new T.Group(); o.traverse(c => { if (c.geometry) c.geometry.userData.yhine = 1; }); /* shared with the hand and the fridges: never disposed */ o.position.y = -new T.Box3().setFromObject(o).min.y; g.add(o); return g; };
     function kuju(k) { // our own drawing of a kind, origin on the floor in the middle
       const g = new T.Group(), { w, h, d, c } = L[k];
       if (k == 'koonus') { tykk(g, 0x303034, 0, .02, 0, .36, .04, .36); toru(g, c, 0, .32, 0, .14, .03, .56); toru(g, 0xf4f4f4, 0, .34, 0, .095, .075, .1); }
+      else if (k == 'klaas') { toru(g, c, 0, .06, 0, .032, .042, .12); toru(g, 0xd8a838, 0, .04, 0, .034, .037, .07); }
+      else if (k == 'tuhatoos') { toru(g, c, 0, .02, 0, .08, .075, .04); toru(g, 0x303034, 0, .042, 0, .055, .055, .008); tykk(g, 0xf4f4f0, .02, .055, 0, .09, .012, .012); tykk(g, 0xe08830, .075, .055, 0, .025, .014, .014); }
+      else if (k == 'kauss') { toru(g, c, 0, .03, 0, .08, .1, .06); toru(g, 0x8a5a30, 0, .062, 0, .075, .075, .006); }
+      else if (k == 'pult') { tykk(g, c, 0, .015, 0, .06, .03, .2); tykk(g, 0xd83828, 0, .032, -.07, .02, .006, .02); for (const z of [-.02, .02, .06]) tykk(g, 0xc8c8c8, 0, .032, z, .035, .006, .02); }
+      else if (k == 'sai') { toru(g, c, 0, .055, 0, .06, .06, .26).rotation.z = PI / 2; for (const x of [-.13, .13]) toru(g, 0xc88838, x, .055, 0, .052, .052, .04).rotation.z = PI / 2; for (const x of [-.06, 0, .06]) tykk(g, 0xf0d090, x, .114, 0, .022, .008, .09); }
+      else if (k == 'vorst') { toru(g, c, 0, .035, 0, .035, .035, .28).rotation.z = PI / 2; for (const x of [-.15, .15]) tykk(g, 0xe8e0c8, x, .035, 0, .02, .02, .02); }
+      else if (k == 'piim') { tykk(g, c, 0, .1, 0, w, .2, d); tykk(g, 0x2a70c0, 0, .09, 0, w + .004, .08, d + .004); tykk(g, c, 0, .215, 0, w, .03, d * .4); }
+      else if (k == 'rohud') { tykk(g, c, 0, h / 2, 0, w, h, d); tykk(g, 0xd83828, 0, h, 0, .06, .004, .02); tykk(g, 0xd83828, 0, h, 0, .02, .004, .06); }
+      else if (k == 'siiber') { toru(g, c, 0, .05, 0, .12, .15, .1); toru(g, 0x8a9aa0, 0, .102, 0, .11, .11, .006); tykk(g, c, .19, .08, 0, .1, .04, .06); }
+      else if (k == 'kark') { toru(g, c, 0, .55, 0, .018, .018, 1.1); tykk(g, 0x303034, 0, 1.16, 0, .16, .05, .06); tykk(g, 0x303034, .03, .7, 0, .09, .03, .04); toru(g, 0x202020, 0, .02, 0, .028, .028, .04); }
+      else if (k == 'tilguti') { toru(g, c, 0, .85, 0, .018, .018, 1.66); tykk(g, c, 0, .03, 0, .4, .04, .04); tykk(g, c, 0, .03, 0, .04, .04, .4); tykk(g, c, 0, 1.68, 0, .26, .025, .025); tykk(g, 0xbfe8f4, .1, 1.52, 0, .11, .24, .05); }
+      else if (k == 'vaas') { toru(g, c, 0, .13, 0, .06, .11, .26); toru(g, c, 0, .31, 0, .11, .04, .1); toru(g, 0xf0e8d0, 0, .38, 0, .04, .06, .05); }
+      else if (k == 'byst') { tykk(g, 0x6a6660, 0, .04, 0, .2, .08, .18); tykk(g, c, 0, .16, 0, .28, .16, .14); tykk(g, c, 0, .31, 0, .15, .18, .16); tykk(g, c, 0, .3, .09, .03, .05, .04); }
       else if (k == 'mark') { toru(g, 0x9aa0a4, 0, 1.2, 0, .035, .035, 2.4); toru(g, c, 0, 2.4, 0, .33, .33, .04, 16).rotation.x = PI / 2; tykk(g, 0xf4f4f4, 0, 2.4, .03, .36, .07, .01); }
       else if (k == 'kuusk') { toru(g, 0x6a4a2a, 0, .15, 0, .07, .07, .3); for (let i = 0; i < 3; i++) toru(g, c, 0, .55 + i * .45, 0, .45 - i * .11, .03, .65); tykk(g, 0xffd23f, 0, 1.82, 0, .1, .1, .1); }
       else if (k == 'jalgratas') { for (const x of [-.55, .55]) { const r = new T.Mesh(geo('tor', () => new T.TorusGeometry(.32, .035, 5, 14)), mat(0x1c1c1e)); r.position.set(x, .35, 0); g.add(r); } tykk(g, c, 0, .52, 0, .8, .05, .05, .2); tykk(g, c, -.2, .55, 0, .05, .5, .05, -.3); tykk(g, c, .45, .65, 0, .05, .6, .05, .35); tykk(g, 0x202020, -.3, .82, 0, .22, .06, .09); tykk(g, 0x202020, .34, .96, 0, .05, .05, .42); }
@@ -50,7 +67,7 @@
       else if (/tool$|^taburet|^baaripukk|^pink|^diivan|^ootetool|^laud(_|$)|lauake|suitsulaud|diivanilaud/.test(k)) { const laud = /laud/.test(k), y = laud ? h : min(h, k == 'baaripukk' ? h : .45); tykk(g, c, 0, y - .04, 0, w, .08, d); for (const x of [-1, 1]) for (const z of [-1, 1]) tykk(g, 0x3a2a20, x * (w / 2 - .05), (y - .08) / 2, z * (d / 2 - .05), .05, y - .08, .05); if (!laud && h > .6 && k != 'baaripukk') tykk(g, c, 0, (h + y) / 2, -d / 2 + .04, w, h - y, .07); }
       else if (k == 'lamp') { toru(g, 0x44484e, 0, .03, 0, .16, .16, .06); toru(g, 0x44484e, 0, .65, 0, .02, .02, 1.25); toru(g, c, 0, 1.33, 0, .22, .13, .3); }
       else if (/^(lill|pott|lilleamber|kasvukast)$/.test(k)) { toru(g, k == 'lill' ? 0xa85a38 : c, 0, .15, 0, w * .3, w * .4, .3); for (let i = 0; i < 5; i++) tykk(g, i % 2 ? 0x3f7a3a : 0x55903f, sin(i * 2.4) * w * .2, .38 + i * .06 * h, cos(i * 2.4) * w * .2, .14, .1, .14, i); if (k == 'kasvukast') tykk(g, c, 0, .15, 0, w, .3, d); }
-      else if (k == 'pudel') { const o = Drinks.make(['beer', 'longero', 'laua', 'monster'][floor(juh() * 4)], 1.5); o.traverse(c => { if (c.geometry) c.geometry.userData.yhine = 1; }); /* shared with the hand and the fridges: never disposed */ o.position.y = -new T.Box3().setFromObject(o).min.y; g.add(o); } // the bottles and cans of level 1, never our own
+      else if (k == 'pudel') g.add(jooginou(['beer', 'longero', 'laua', 'monster'][floor(juh() * 4)])); // the bottles and cans of level 1, never our own
       else if (k == 'hantel' || k == 'kang' || k == 'trapkang') { toru(g, 0x8a8e94, 0, h / 2, 0, .02, .02, w).rotation.z = PI / 2; for (const x of [-1, 1]) toru(g, c, x * (w / 2 - .05), h / 2, 0, h / 2, h / 2, .1, 12).rotation.z = PI / 2; }
       else if (k == 'kivi' || k == 'lumi' || k == 'gloobus') { const m = new T.Mesh(geo('dod', () => new T.DodecahedronGeometry(1, 0)), mat(c)); m.scale.set(w / 2, h / 2, d / 2); m.position.y = h / 2; g.add(m); }
       else if (/kott|tynn|prygikast|rehvid|ketas|taldrik|kaablirull/.test(k)) toru(g, c, 0, h / 2, 0, w / 2, w / 2 * .92, h, 10);
@@ -59,13 +76,37 @@
     }
     // ---- the real ones: which triangles of a room are whose
     const veaks = e => G.viga('haara', e), box = a => [cos(a.a), sin(a.a)];
-    W.enneJooni = (f, g) => { try {
+    // ---- places that draw their own things: loose ones on their tables, counters and beds, a few on the floor, and level 1's drinks
+    const KODU = ['pudel', 'taldrik', 'klaas', 'tuhatoos', 'pult', 'padi', 'klaas', 'pudel', 'kauss', 'sai'], BAAR = ['pudel', 'klaas', 'pudel', 'tuhatoos', 'taldrik', 'klaas', 'vorst', 'pudel'];
+    const KOHAD = { alxkodu: [KODU, 'jalanoud kauss tool telekas pott'], torjakodu: [KODU, 'jalanoud kauss hantel pott kohver'], kakikodu: [KODU, 'jalanoud kauss kohver tool'], bogekodu: [KODU, 'jalanoud kauss tool taara pott'], kolmlovi: [BAAR, 'tool taburet taara prygikast'], kristiine: [BAAR, 'tool korv kast prygikast pott'],
+      hcgym: [['pudel', 'hantel', 'valgupurgid', 'lapid', 'klaas', 'hantel', 'valgupurgid'], 'hantel ketas ketas matt taburet hantel'], haigla: [['rohud', 'klaas', 'rohud', 'siiber', 'padi', 'sai'], 'kark tilguti tool siiber kark'], sikupilli: [['sai', 'piim', 'vorst', 'pudel', 'piim', 'sai', 'pudel'], 'kary korv kast kary taara korv'], kumu: [['vaas', 'byst', 'klaas', 'vaas', 'ajalehed'], 'vaas byst tool taburet pilt'] };
+    function lahtised(f, g) {
+      const K2 = KOHAD[f.koht]; if (!K2 || !('auk' in f) || f.lahtised) return; f.lahtised = []; const r = W.juhus(W.sona(f.koht + 'lahti' + f.tegud.length)), ray = new T.Raycaster(), v = V(), alla = V(0, -1, 0), M = [];
+      g.traverse(o => { if (o.isMesh && o.visible) M.push(o); });
+      const kastid = [...new Set([...f.kast.m?.values() || []].flat())].filter(b => !b.r), pind = (x, z, y) => { ray.set(v.set(x, y, z).applyMatrix4(g.matrixWorld), alla); ray.far = y + .5; const h = ray.intersectObjects(M, false)[0]; return h ? h.point.y - f.y : null; };
+      const vaba = (x, z, R) => !f.tegud.some(t => hyp(t.x - x, t.z - z) < R) && !f.uksed.some(u => hyp(u.x - x, u.z - z) < .9) && !f.lahtised.some(a => hyp(a.x - x, a.z - z) < .45) && !maas.some(q => q.f === f && hyp(q.lx - x, q.lz - z) < .45);
+      const porandal = (x, z, y) => { if (f.pind.m.size && !f.pind.at(x, z).some(s => x >= s.x0 && x <= s.x1 && z >= s.z0 && z <= s.z1 && (typeof s.y == 'function' ? s.y(x, z) : s.y) <= y + .5)) return null; const [X, Z] = W.linna(f, x, z); return G.support(X, Z, f.y + y, f) - f.y; }; // the walkable floor under a spot, null where there is none
+      const ligi = (x, z, y) => { for (let i = 0; i < 8; i++) { const a = i * PI / 4, u = x + sin(a) * .75, w = z + cos(a) * .75, g = porandal(u, w, y + .45); if (g === null || abs(g - y) > .35) continue; const [X, Z] = W.linna(f, u, w); if (!G.hits(X, f.y + g + .15, Z, .25, 1.5, f)) return true; } return false; };
+      const P3 = [], C3 = [], osad = [], lisa = (k, x, y, z) => { const a = r() * 6;
+        if (k == 'pudel') { const jook = ['beer', 'longero', 'laua', 'monster'][floor(r() * 4)], o = jooginou(jook); o.position.set(x, y, z); g.add(o); const [X, Z] = W.linna(f, x, z); maas.push({ k, jook, g: o, f, x: X, y: f.y + y, z: Z, lx: x, lz: z }); return; }
+        const o = kuju(k); o.position.set(x, y, z); o.rotation.y = a; o.updateMatrixWorld(true); const i0 = P3.length / 9;
+        o.traverse(c => { if (!c.isMesh) return; const q = c.geometry.index ? c.geometry.toNonIndexed() : c.geometry, p = q.attributes.position; for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(c.matrixWorld); P3.push(v.x, v.y, v.z); C3.push(c.material.color.r, c.material.color.g, c.material.color.b); } });
+        const e = { n: k, x, z, y, a, w: L[k].w, d: L[k].d, h: L[k].h, c: cos(a), s: sin(a), oma: 1 }; f.lahtised.push(e); osad.push([e, i0, P3.length / 9]); };
+      let n = 0; const [lauad, maha] = K2, tipud = kastid.filter(b => b.y1 > .35 && b.y1 < 1.2 && b.x1 - b.x0 > .25 && b.z1 - b.z0 > .25).map(b => ({ b, s: r() })).sort((a, b) => a.s - b.s);
+      for (const { b } of tipud) { if (n >= 16) break; const u = (r() - .5) * (b.x1 - b.x0) * .6, w = (r() - .5) * (b.z1 - b.z0) * .6, x = b.c === undefined ? (b.x0 + b.x1) / 2 + u : b.x + u * b.c + w * b.s, z = b.c === undefined ? (b.z0 + b.z1) / 2 + w : b.z - u * b.s + w * b.c, k = lauad[n % lauad.length]; if (!vaba(x, z, .3)) continue; const y = pind(x, z, b.y1 + .5), a0 = porandal(x, z, b.y1 - .3); if (y === null || y > b.y1 + .08 || y < b.y1 - .25 || a0 === null || y - a0 < .3 || y - a0 > 1.25 || !ligi(x, z, a0)) continue; lisa(k, x, y, z); n++; }
+      const l = maha.split(' '), kohad = [...f.istmed.map(s => ({ x: s.x, z: s.z, y: s.h - .45 })), ...f.uksed.map(u => ({ x: u.x + sin(u.a) * 1.2, z: u.z + cos(u.a) * 1.2, y: u.y || 0 })), ...f.uksed.map(u => ({ x: u.x - sin(u.a) * 1.2, z: u.z - cos(u.a) * 1.2, y: u.y || 0 })), ...kastid.map(b => ({ x: b.c === undefined ? (b.x0 + b.x1) / 2 : b.x, z: b.c === undefined ? (b.z0 + b.z1) / 2 : b.z, y: max(0, b.y0) }))]; if (!kohad.length) kohad.push({ x: 0, z: 2, y: 0 });
+      for (let i = 0, m = 0; i < 160 && m < l.length + max(0, 6 - n); i++) { const q = kohad[floor(r() * kohad.length)], u = r() * 6.3, d = .6 + r() * .9, x = q.x + sin(u) * d, z = q.z + cos(u) * d, k = l[m % l.length], R = max(L[k].w, L[k].d) / 2;
+        const a0 = porandal(x, z, q.y + .45); if (a0 === null || !vaba(x, z, .7) || f.kast.near(x, z, R + .1).some(b => b.y0 < a0 + 1 && b.y1 > a0 + .1 && (b.r ? hyp(b.x - x, b.z - z) < b.r + R : b.c !== undefined ? hyp(b.x - x, b.z - z) < .5 : x > b.x0 - R && x < b.x1 + R && z > b.z0 - R && z < b.z1 + R))) continue; const y = pind(x, z, a0 + 1.2); if (y === null || abs(y - a0) > .12 || !ligi(x, z, a0)) continue; lisa(k, x, y, z); m++; }
+      if (!osad.length) return; const q = new T.BufferGeometry(); q.setAttribute('position', new T.Float32BufferAttribute(P3, 3)); q.setAttribute('color', new T.Float32BufferAttribute(C3, 3)); q.computeVertexNormals(); const m = new T.Mesh(q, M0); m.name = 'haara'; g.add(m);
+      const I = new T.Matrix4(); for (const [e, i0, i1] of osad) e.tri = [{ o: m, ts: Array.from({ length: i1 - i0 }, (_, i) => i0 + i), n: P3.length / 9, P: q.attributes.position.array, C: q.attributes.color.array, col: null, I: null, M: I }];
+    }
+    W.enneJooni = (f, g) => { try { lahtised(f, g); } catch (e) { veaks(e); } try {
       const l = (f.asjad || []).filter(a => L[a.n] && !a.tri && a.h < 2.7); if (!l.length) return; const C = 1.5, ruut = new Map();
       for (const a of l) { a.tri = []; const [c, s] = box(a); a.c = c; a.s = s; const r = hyp(a.w, a.d) / 2 + .1; for (let i = floor((a.x - r) / C); i <= floor((a.x + r) / C); i++) for (let j = floor((a.z - r) / C); j <= floor((a.z + r) / C); j++) (ruut.get(i + ',' + j) || ruut.set(i + ',' + j, []).get(i + ',' + j)).push(a); }
       const inv = g.matrixWorld.clone().invert(), M = new T.Matrix4(), I = new T.Matrix4(), v = [V(), V(), V()];
       const sees = (a, p) => { const x = p.x - a.x, z = p.z - a.z; return abs(x * a.c - z * a.s) < a.w / 2 + .06 && abs(x * a.s + z * a.c) < a.d / 2 + .06 && p.y > a.y + .004 && p.y < a.y + a.h + .12; };
       g.traverse(o => {
-        const q = o.geometry, pa = q?.attributes.position; if (!o.isMesh || !pa?.array) return; M.multiplyMatrices(inv, o.matrixWorld);
+        const q = o.geometry, pa = q?.attributes.position; if (!o.isMesh || !pa?.array || o.name == 'haara') return; M.multiplyMatrices(inv, o.matrixWorld);
         if (o.isInstancedMesh) { for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, I); I.premultiply(M); const e = I.elements; for (const a of ruut.get(floor(e[12] / C) + ',' + floor(e[14] / C)) || []) if (abs(e[12] - a.x) < .02 && abs(e[14] - a.z) < .02 && abs(e[13] - a.y) < .02) { a.tri.push({ o, i, M: I.clone() }); break; } } return; }
         const ix = q.index?.array, n = (ix ? ix.length : pa.count) / 3, om = new Map(), P3 = pa.array, st = pa.itemSize, E = M.elements;
         for (let t = 0; t < n; t++) {
@@ -123,14 +164,14 @@
       killud.push({ l, t: 0, p: V(x, y, z), end: () => { if (!terveks) return; const q = jata(k, x, pind(x, z, y + .5), z, juh() * 6, f, o); G.puff(V(x, q.y + .3, z), 8, 0xffe27a, { sp: 1, up: 1, s: .04 }); utle(KOLKS); } });
     }
     function viska(alla) {
-      const k = kaes(); if (!k) return; const o = mudel(k); G.setHand(null); const a = G.cam ? G.cv.yaw : P.face; P.face = a; const g = new T.Group(); o.position.y = -L[k].h / 2; g.add(o); const y = P.p.y + (alla ? 1.2 : 1.9); g.position.set(P.p.x + sin(a) * .5, y, P.p.z + cos(a) * .5); scene.add(g);
-      const sp = alla ? 1 : L[k].k > 2 ? 7 : 11; lendab.push({ k, g, o, f: tuba(), v: V(sin(a) * sp, alla ? -3 : 3.2, cos(a) * sp), t: 0, tabas: new Set() }); sw = .6; swK = 'loob'; fx('swing'); if (juh() < .6) utle(VISE, 1.6);
+      const j = JOOK.includes(G.S.hand) && G.S.hand, k = j ? 'pudel' : kaes(); if (!k) return; const o = j ? jooginou(j) : mudel(k); G.setHand(null); const a = G.cam ? G.cv.yaw : P.face; P.face = a; const g = new T.Group(); o.position.y = -L[k].h / 2; g.add(o); const y = P.p.y + (alla ? 1.2 : 1.9); g.position.set(P.p.x + sin(a) * .5, y, P.p.z + cos(a) * .5); scene.add(g);
+      const sp = alla ? 1 : L[k].k > 2 ? 7 : 11; lendab.push({ k, g, o, f: tuba(), v: V(sin(a) * sp, alla ? -3 : 3.2, cos(a) * sp), t: 0, tabas: new Set(), jook: j }); sw = .6; swK = 'loob'; fx('swing'); if (juh() < .6) utle(VISE, 1.6);
     }
     function maandu(q, sein) {
       const p = q.g.position, { k } = q; q.g.removeFromParent(); q.o.position.y = 0; const y = pind(p.x, p.z, p.y);
       if (sein && !q.f && juh() < .6) { praod(p.x - sin(P.face) * .05, p.y, p.z - cos(P.face) * .05, P.face + PI); fx('smash'); G.puff(p.clone(), 18, 0xbfe0ee, { sp: 2.5, up: 2.5, s: .05 }); G.hiljem(.9, () => utle(AKEN, 3, { p: V(p.x, p.y + 1, p.z) })); if (juh() < .4) politsei(); }
       const c = G.autod.find(c => !q.f && c.g.visible && hyp(c.p.x - p.x, c.p.z - p.z) < 2.3); if (c) { for (let i = 0; i < 6; i++) G.hiljem(i * .5, () => fx('horn')); G.toast('auto signaal hakkas nutma', 'bad'); }
-      puruks(k, p.x - (sein ? sin(P.face) * .4 : 0), y, p.z - (sein ? cos(P.face) * .4 : 0), q.f, q.o);
+      puruks(k, p.x - (sein ? sin(P.face) * .4 : 0), y, p.z - (sein ? cos(P.face) * .4 : 0), q.f, q.o, q.jook ? 0 : 1); /* a smashed drink stays smashed */
     }
     // ---- what can be taken
     const vaikne = () => !!(G.varu.seltskond?.vaikne || G.varu.vaikus || W.ilm);
@@ -140,12 +181,13 @@
         if (!W.on(x, z) || hyp(x - P.p.x, z - P.p.z) < 4) continue; const y = W.ground(x, z); if (W.vees(x, y, z) || W.hoone(x, z) || W.hits(x, y + .2, z, .8, 1.5) || (W.mask?.(x, z) || 0) >= 20) { omad.set(n, { ara: 1 }); continue; } const g = kuju(k), a = r() * 6; g.position.set(x, y, z); g.rotation.y = a; if (k == 'pudel' || k == 'redel') { g.rotation.z = PI / 2; g.position.y += .06; } scene.add(g); omad.set(n, { k, g, x, y, z, a, f: null }); }
       for (const [n, q] of omad) if (!soov.has(n) && !(q.ara && !q.g)) { q.g?.removeFromParent(); omad.delete(n); }
     }
-    const omad = new Map();
+    const omad = new Map(), KRAAM = { purk: 'pudel', pudel: 'pudel', kruus: 'klaas', kast: 'kast', kott: 'taara', koonus: 'koonus', amber: 'lilleamber', suss: 'jalanoud', pall: null, kary: 'kary', leht: 'ajalehed' };
     function leia() {
       const fwd = P.face, mark = G.lugu1 && G.looMark(); let b = null, bs = 9;
       const vaata = (q, x, y, z, r, k) => { const dx = x - P.p.x, dz = z - P.p.z, d = hyp(dx, dz); if (d > .9 + r || abs(y - P.p.y) > 1.3) return; const a = d < .35 ? 0 : abs(wrap(atan2(dx, dz) - fwd)); if (a > 1.2) return; if (mark && hyp(x - mark[0], z - mark[2]) < 2.5) return; const s = d - r + a * .5; if (s < bs) { bs = s; b = { ...q, k, x, y, z }; } };
-      for (const f of P.f ? [P.f] : W.lahedal || []) { if (!P.f && hyp(P.p.x - f.x, P.p.z - f.z) > f.rad + 2) continue; for (const a of f.asjad || []) { if (a.ara || !a.tri?.length) continue; const [x, z] = W.linna(f, a.x, a.z), r = min(a.w, a.d) / 2; if (abs(x - P.p.x) > 3 || abs(z - P.p.z) > 3 || f.tegud.some(t => !t.sc && hyp(t.x - a.x, t.z - a.z) < max(a.w, a.d) / 2 + .15)) continue; /* the room itself needs that one */ vaata({ t: 'tuba', f, a }, x, f.y + a.y, z, max(r, .2), a.n); } }
+      for (const f of P.f ? [P.f] : W.lahedal || []) { if (!P.f && hyp(P.p.x - f.x, P.p.z - f.z) > f.rad + 2) continue; for (const a of [...f.asjad || [], ...f.lahtised || []]) { if (a.ara || !a.tri?.length) continue; const [x, z] = W.linna(f, a.x, a.z), r = min(a.w, a.d) / 2; if (abs(x - P.p.x) > 3 || abs(z - P.p.z) > 3 || !a.oma && f.tegud.some(t => !t.sc && hyp(t.x - a.x, t.z - a.z) < max(a.w, a.d) / 2 + .15)) continue; /* the room itself needs that one */ vaata({ t: 'tuba', f, a }, x, f.y + a.y, z, max(r, .2), a.n); } }
       if (!P.f) { for (const t of W.OSAD?.tanav?.loend().plaadid.values() || []) if (hyp(t.x + 128 - P.p.x, t.z + 128 - P.p.z) < 200) for (const q of t.tanav.l) { const k = TANAV[q.k.nimi]; if (k && abs(q.x - P.p.x) < 3 && abs(q.z - P.p.z) < 3) vaata({ t: 'tanav', q, tl: t }, q.x, q.y, q.z, k == 'pink' ? .6 : .3, k); } for (const q of omad.values()) if (q.g && !q.ara) vaata({ t: 'oma', q }, q.x, q.y, q.z, .3, q.k); }
+      for (const q of G.varu.kraam?.asjad || []) { const k = KRAAM[q.typ]; if (k && !q.lendab && abs(q.p.x - P.p.x) < 3 && abs(q.p.z - P.p.z) < 3) vaata({ t: 'kraam', q }, q.p.x, q.p.y, q.p.z, .1, k); }
       for (const q of maas) if (siin(q)) vaata({ t: 'maas', q }, q.x, q.y, q.z, min(L[q.k].w, .6) / 2, q.k);
       return b;
     }
@@ -155,10 +197,11 @@
     }
     function haara(s) {
       const { k } = s; let oma = null;
-      if (s.t == 'tuba') { const { a, f } = s; try { const o = koopia(a); if (o) hoitud[k] = o; peida(a, true); kastid(a, f, true); } catch (e) { veaks(e); } a.ara = 1; f.asjad.splice(f.asjad.indexOf(a), 1); oma = () => { a.ara = 0; f.asjad.push(a); peida(a, false); kastid(a, f, false); }; }
+      if (s.t == 'tuba') { const { a, f } = s; const l = a.oma ? f.lahtised : f.asjad; try { const o = koopia(a); if (o) hoitud[k] = o; peida(a, true); if (!a.oma) kastid(a, f, true); } catch (e) { veaks(e); } a.ara = 1; l.splice(l.indexOf(a), 1); oma = () => { a.ara = 0; l.push(a); peida(a, false); if (!a.oma) kastid(a, f, false); }; }
       else if (s.t == 'tanav') { delete hoitud[k]; const l = s.tl.tanav.l; l.splice(l.indexOf(s.q), 1); const lx = s.x - s.tl.x, lz = s.z - s.tl.z; for (const r of s.tl.rad?.near(lx, lz, 1.2) || []) if (hyp(r.x - lx, r.z - lz) < 1) { r.r = 0; r.h = -1e9; } const kes = W.OSAD.tanav.loend().kes; if (kes) kes[0] += 999; }
       else if (s.t == 'oma') { delete hoitud[k]; s.q.g.removeFromParent(); s.q.g = null; s.q.ara = 1; }
-      else if (s.t == 'maas') { s.q.g.removeFromParent(); maas.splice(maas.indexOf(s.q), 1); }
+      else if (s.t == 'kraam') { delete hoitud[k]; const l = G.varu.kraam.asjad, i = l.indexOf(s.q); if (i < 0) return; l.splice(i, 1); }
+      else if (s.t == 'maas') { if (s.q.jook) { G.take(s.q.jook); if (G.S.hand != s.q.jook) return; } s.q.g.removeFromParent(); maas.splice(maas.indexOf(s.q), 1); if (s.q.jook) { utle(HAARE, 2); piir.visible = false; siht = null; return; } }
       G.take('h_' + k); if (G.S.hand != 'h_' + k) return; fx('pick'); utle(L[k].k > 2 ? RASKE : HAARE, 2); G.S.haara.n++; G.add(3, null); piir.visible = false; siht = null;
       if (G.S.haara.n == 1) G.toast('Balti jaama ees ostab mees kõike');
       if (s.t == 'maas' || k == 'lumi') return;
@@ -176,6 +219,7 @@
       istu: ['Istu siiasamasse', () => { const k = kaes(), q = paneMaha(k); if (!q) return; const a = P.face + PI; q.g.rotation.y = q.f ? a - q.f.a : a; G.istu({ x: q.x, y: q.y, z: q.z, a, c: cos(a), s: sin(a) }, { x: 0, z: .02, a: 0, h: k == 'baaripukk' ? .75 : .45 }); utle(R('siin ma nüüd elan | keset teed on parim koht | tooge mulle menüü | ma olen siin juhataja'), 2.6); for (const p of inimesed(q.x, q.y, q.z, 9).slice(0, 2)) G.hiljem(1 + juh() * 2, () => utle(KUMMARDAB, 2, p)); }],
       pumpa: ['Pumpa', () => { liigu('pumpa', PUMP); G.S.drunk = max(0, G.S.drunk - .5); }], tants: ['Tantsi temaga', () => { liigu('tants', R('ta tantsib paremini kui mina | aeglane lugu, palun | me abiellume kevadel | ära astu mu varvastele')); fx('accordion'); }],
       nuusuta: ['Nuusuta', () => utle(NUUSK)], peks: ['Peksa seda', () => liigu('loob', PEKS)], loe: ['Uuri lähemalt', () => utle(LOE)], lemmik: ['Pane nimi', () => utle(LEMMIK)], tirin: ['Tee tirinat', () => { fx('ring'); utle(R('TIRRIN, eest | ratas ilma sõitmata, targem nii | see on nüüd jalutusratas')); }],
+      sook: ['Söö ära', () => { const k = kaes(); G.setHand(null); fx('gulp'); utle(k == 'rohud' ? R('võtsin kõik värvid korraga | arst ütles üks, mina ütlesin karp | maitseb nagu kriit ja lubadused') : R('saia | jorr, saia | kuskilt leitud maitseb parem | parim enne eile | kõht ütles aitäh, sooled vaidlevad'), 2.2); if (k != 'rohud') G.add(5, 'sõid võõra toidu'); }],
       puruks: ['Viska vastu maad', () => viska(true)], telekas: ['Vaata seda õues', () => { const q = paneMaha(); if (q) { utle(R('pilti pole, aga sisu on parem | saade: must ruut, hea näitleja | juhet pole, ikka huvitav'), 3); G.add(5, 'vaatasid telekat ilma voolita'); } }],
       istuta: ['Istuta märk siia', () => { const k = kaes(), q = paneMaha(k); if (!q) return; q.g.rotation.z = (juh() - .5) * .2; utle(R('siin on nüüd ringtee | parkimine keelatud, just siin | linnavalitsus tänab | 30, sest ma ütlen'), 3); G.add(15, 'uus liikluskorraldus'); if ((W.mask?.(q.x, q.z) || 0) >= 20) for (let i = 0; i < 3; i++) G.hiljem(1 + i, () => fx('horn')); politsei(); }],
       roni: ['Toeta redel ja roni', () => { const q = paneMaha(); if (!q) return; const x = P.p.x, y = P.p.y, z = P.p.z, a = P.face; q.g.position.x = q.f ? q.g.position.x : x + sin(a) * .55; q.g.position.z = q.f ? q.g.position.z : z + cos(a) * .55; q.g.rotation.x = .14; const ylem = P.f ? min(1.1, (P.f.K.h || 3) - 2) : 1.9; roni = { t: 0, x, y, z, ylem }; P.sc = { redel: 1, x, y, z, face: a, eye: 1.6, out: [x, y, z, a] }; utle(R('üks pulk, teine pulk, hirm | ema, vaata | siit paistab Soome v ei paista | redel on vanem kui mina'), 3); }],
@@ -230,7 +274,8 @@
           lisa('viska', 'Viska', () => viska()); lisa('maha', `Pane ${q.n} maha`, maha); if (ERI[q.eri]) lisa('eri', ERI[q.eri][0], ERI[q.eri][1]);
           const g = G.crew.filter(g => !g.own && !g.job && g.st != 'sees' && g.f === P.f && !sobral.some(s => s.g === g) && g.p.distanceTo(P.p) < 1.9)[0];
           if (g && q.k < 4) lisa('anna', 'Anna sõbrale', () => { const u = mudel(k); G.setHand(null); const big = q.k > 1, h = new T.Group(); h.add(u); if (big) { h.position.set(0, .15, .38); h.scale.setScalar(min(1, .7 / max(q.w, q.h, q.d))); g.m.torso.add(h); } else { g.m.hand.add(h); } sobral.push({ g, k, o: h, t: 40 }); fx('pick'); utle(SOBER, 2.6, g); });
-        } else if (siht) lisa('v', 'Haara ' + L[siht.k].n, () => { const s = leia(); if (s) haara(s); }, 1);
+        } else if (JOOK.includes(G.S.hand) && !P.drink) lisa('viska', 'Viska', () => viska());
+        else if (siht) lisa('v', 'Haara ' + L[siht.k].n, () => { const s = leia(); if (s) haara(s); }, 1);
         else if (!P.f && seis > 2.5 && !G.S.hand && !G.lugu1) lisa('lumi', 'Haara lund', () => { delete hoitud.lumi; G.take('h_lumi'); fx('pick'); utle(R('käed külmad, süda soe | ma teen kuuli | kollast lund ei võta'), 2); }, 2);
       },
       loend: () => ({ L, maas, omad, lendab, get siht() { return siht; }, leia, haara, viska })
