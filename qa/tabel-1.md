@@ -20,7 +20,7 @@ From the testers' notes; faults not yet checked a second time by the lead unless
 | hoovikaklus2 | yes (2 runs; 734x343 still to do) | Torja phone; Kerb pc; #test | taxi, 5 waves | yes, both | same HUD; continuing after all were down brings one beaten man back | 1c33eb0 |
 | hoovikaklus3 | yes (2 runs) | Torja phone; Kerb pc; #test | taxi, 5 waves | yes, both | same HUD | 1c33eb0 |
 | jaaauk | yes (1 of 2) | Torja, phone, #test | taxi, changing room, ladder, breathing game | not yet | one plugin error after the taxi from Lasnamäe (l4/osad/lennusulps.js:40) | 1c33eb0 |
-| jalutus | yes (3 runs) | Torja phone; Kerb pc; euro 734x343; all #test | lamp posts, kebab bin, poodle, bag | yes, all three | kebab: if it is not pulled away in time the ending repeats every frame (over +3000 points, stacked toasts), l4/lood/jalutus.js:17, reproduced twice; fix confirmed by hand on 0ae9b89; fix confirmed by hand on 0ae9b89 | ceb8935 |
+| jalutus | yes (3 runs) | Torja phone; Kerb pc; euro 734x343; all #test | lamp posts, kebab bin, poodle, bag | yes, all three | kebab: if it is not pulled away in time the ending repeats every frame (over +3000 points, stacked toasts), l4/lood/jalutus.js:17, reproduced twice; fix confirmed by hand on 0ae9b89 | ceb8935, 0ae9b89 |
 | juurutus | yes (1 of 2) | Torja, phone, plain page | pits, typing, phones, cables | yes, at typing | no arrow to the lift inside the office | 5b62aa8 |
 | kadunud | yes (2 runs) | Torja phone; Kerb pc; #test |  | yes, both |  | ceb8935 |
 | kakikvartal | yes (1 of 2) | Torja, pc, #test | 6 steps in the office | yes, after each step |  | 06233e7, 0ae9b89 |
