@@ -11,7 +11,7 @@ SHOT, empty places are allowed ("295,-1029,,,8"):
 --ise      bird's eye from so many metres above, north up, without fog      --ekraan   the whole page with buttons, not only the canvas
 --poisid   the company is in the picture too      --tyhi     without the player as well
 --op       press these actions before the picture      --step     seconds of game before the picture
---leht=eesti  level 5 instead of level 4
+--leht=eesti  level 5 instead of level 4, --andmed=l5/koik/ its whole-country data
 Files: OUT-PREFIX-1.png ... (with several views OUT-PREFIX-1-390x664.png). Exit code 1 when something went wrong. On the common machine always: $L/lukk.sh node tools/l4/pilt.js ...`;
 const KIND = 'korter eramu ridaelamu pood toit kontor hotell kool lasteaed kirik tervis kultuur sport avalik jaam toostus ladu garaaz kuur tankla parkla tehno muu ehitus'.split(' ');
 const STIIL = 'puit tallinnamaja vanalinn juugend funk stalin hrustsovka paneel9 paneel16 tellis eramu_vana eramu_nouk eramu_uus rida uuskorter klaas kontor_nouk kool_nouk avalik_vana kirik ostukeskus pood_vaike toostus ladu paekivi garaaz kuur tankla parkla tehno ehitus'.split(' ');
@@ -107,7 +107,7 @@ const lahti = (q, K) => { const l = q.split(':'), v = s => arvud(s || ''); switc
 (async () => {
   let M, viga = 0; const views = vaated(A.view); fs.mkdirSync(path.dirname(path.resolve(valja)), { recursive: true });
   try {
-    const K = kaart(A.root || ROOT), l = shotid.map(q => [q, lahti(q, K)]), o = { kell: A.kell ? +A.kell : 15, ise: A.ise ? +A.ise === 1 || A.ise === true ? 150 : +A.ise : 0, ekraan: !!A.ekraan, op: typeof A.op == 'string' ? A.op.split(',') : [], step: +A.step || 0, poisid: !!A.poisid, tyhi: !!A.tyhi }; M = await ava({ root: A.root, view: A.view, touch: !!A.touch, who: A.who || 'boge', url: A.leht ? A.leht + '.html#test' : undefined });
+    const K = kaart(A.root || ROOT), l = shotid.map(q => [q, lahti(q, K)]), o = { kell: A.kell ? +A.kell : 15, ise: A.ise ? +A.ise === 1 || A.ise === true ? 150 : +A.ise : 0, ekraan: !!A.ekraan, op: typeof A.op == 'string' ? A.op.split(',') : [], step: +A.step || 0, poisid: !!A.poisid, tyhi: !!A.tyhi }; M = await ava({ root: A.root, view: A.view, touch: !!A.touch, who: A.who || 'boge', url: A.leht ? A.leht + '.html' + (A.andmed ? '?andmed=' + A.andmed : '') + '#test' : undefined });
     for (const [vi, v] of views.entries()) { if (vi) { await M.p.setViewportSize(v); await M.p.waitForTimeout(150); }
       for (const [n, [q, s]] of l.entries()) { const f = `${path.resolve(valja)}-${n + 1}${views.length > 1 ? `-${v.width}x${v.height}` : ''}.png`; let r; try { r = await M.p.evaluate(TEE, { s, o }); } catch (e) { viga = 1; console.log(`FAILED  ${q}\n        ${e.message.split('\n').slice(0, 3).join(' ')}`); continue; }
         if (r.url) fs.writeFileSync(f, Buffer.from(r.url.split(',')[1], 'base64')); else await M.p.screenshot({ path: f }); const e = await M.vead(); if (e.length) viga = 1; console.log(`${f}\n        ${q}${s.nimi ? '  ' + s.nimi : ''}  ${v.width}x${v.height}  calls ${nr(r.m.calls)}  triangles ${nr(r.m.tris)}  drawing ${nr(r.m.ms)} ms, loading ${nr(r.ms)} ms${r.p ? `  at ${r.p.map(n => n.toFixed(1)).join(', ')}` : ''}\n        ${r.asjad ? Object.entries(r.asjad).map(([n, a]) => `${n} ${a.tris} triangles ${a.mats} materials`).join(', ') + '\n        ' : ''}game.vead: ${e.length ? '\n          ' + e.join('\n          ') : 'empty'}`); } }

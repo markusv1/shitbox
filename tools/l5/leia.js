@@ -5,6 +5,7 @@ const STIIL = 'puit tallinnamaja vanalinn juugend funk stalin hrustsovka paneel9
 global.window = global; global.matchMedia = () => ({ matches: false });
 global.fetch = async u => { try { const b = fs.readFileSync(path.join(root, u)); return { ok: true, status: 200, json: async () => JSON.parse(b), arrayBuffer: async () => b.buffer.slice(b.byteOffset, b.byteOffset + b.length) }; } catch { return { ok: false, status: 404 }; } };
 global.World = { toob: async u => JSON.parse(fs.readFileSync(path.join(root, u))) };
+global.location = { search: process.env.ANDMED ? '?andmed=' + process.env.ANDMED : '' };
 eval(fs.readFileSync(path.join(root, 'l5/allikas.js'), 'utf8'));
 async function ruudud(x, z, r) { // tiles around a place, decoded to metres
   const T = window.TASE, L = await T.linn(), out = [];
