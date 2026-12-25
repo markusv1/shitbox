@@ -39,7 +39,7 @@ jobs:
     needs: otsi
     if: needs.otsi.outputs.pr != ''
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
     permissions:
       contents: read
     steps:
