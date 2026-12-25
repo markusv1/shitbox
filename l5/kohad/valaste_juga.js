@@ -40,7 +40,6 @@
   Koht({
     id: 'valaste_juga', nimi: 'Valaste juga', x: OX, z: OZ, a: 0, r: 100, kaugus: 500, etak: [], takso: [147162, -6238, 0],
     valis(K) {
-      K.tick(() => { const f = World.kohtS.get('valaste_juga')?.f; if (f?.pinnad) f.pinnad = null; });
       pildid(K); const G = () => K.G, o = K.o, P = Pliiats(K), K2 = kalju(K, P, 1), yT = K2.top(10), yW = K2.top(-3), W = talv();
       K.pind(-66, -40, 66, 0, (x, z) => z < vahe(ZF, x) - .1 ? -1e9 : K2.Y(x, z));
       for (let x = -66; x < 66; x += 2) { const a = x, b = x + 2, za = vahe(ZF, a), zb = vahe(ZF, b), t = Math.min(K2.top(a), K2.top(b)), r = Math.atan2(-(zb - za), 2), L = Math.hypot(2, zb - za), zc = (za + zb) / 2, open = a >= 2 && a < 12;

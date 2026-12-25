@@ -18,8 +18,8 @@
     const mesh = (g, c, x, y, z, rx = 0, ry = 0) => { const m = K.mesh(g, M(c), x, y, z); m.rotation.set(rx, ry, 0, 'YXZ'); return m; };
     // the eatery front: sign, menu, two tables outside
     { const h = maa(0, 2); silt(K, 0, 0, h + 3, .92, 5, .62); silt(K, 1, 3.6, h + 1.7, .92, 2.6, .34);
-      for (const x of [-5.6, -2.8]) { const y = maa(x, 3); kast(x, y + .72, 3, 1.3, .07, .8, PU); kast(x, y, 3, .12, .72, .12, TU); for (const q of [-.65, .65]) { kast(x, y + .42, 3 + q, 1.3, .06, .28, PU); kast(x, y, 3 + q, .1, .42, .1, TU); } K.takista(x - .7, y, 2.2, x + .7, y + .75, 3.8); }
-      K.iste(-5.6, 3.65, PI, { h: .48, y: maa(-5.6, 3) }); }
+      for (const x of [4.2, 6.8]) { const y = maa(x, 3); kast(x, y + .72, 3, 1.3, .07, .8, PU); kast(x, y, 3, .12, .72, .12, TU); for (const q of [-.65, .65]) { kast(x, y + .42, 3 + q, 1.3, .06, .28, PU); kast(x, y, 3 + q, .1, .42, .1, TU); } K.takista(x - .65, y, 2.75, x + .65, y + .75, 3.25); }
+      K.iste(4.2, 3.65, PI, { h: .48, y: maa(4.2, 3) }); }
     LETID.forEach(([x, z, a, rida, v, nimi, look, jutt, [label, hind, utle, p, tegi, sooks]], i) => {
       const h = maa(x, z), c = Math.cos(a), s = Math.sin(a), at = (u, w) => [x + u * c + w * s, z - u * s + w * c];
       const k = (u, w, y, W, Y, D, col, solid) => kast(...(([X, Z]) => [X, h + y, Z])(at(u, w)), W, Y, D, col, a, solid);

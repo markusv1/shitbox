@@ -83,7 +83,7 @@
     id: 'laulasmaa_parti_keskus', nimi: 'Arvo Pärdi keskus', x: -28783, z: 4996, a: 0, r: 46, kaugus: 450, etak: [7530378, 7530380, 7530428], takso: [-28821.8, 5087.6, 2.74],
     valis(K) {
       const P = Pliiats(K), o = pehme(OUT, 4), h = pehme(HOOV, 2);
-      ring(P, o, 1, 1); ring(P, h, -1, 1); katus(P, o, h); torn(P, 1); kabel(P, -11, 8);
+      ring(P, o, 1, 1); ring(P, h, 1, 1); katus(P, o, h); torn(P, 1); kabel(P, -11, 8);
       // collisions: the wall in short pieces
       for (const [l, w] of [[o, .5], [h, .3]]) for (let i = 0; i < l.length; i++) { const [ax, az] = l[i], [bx, bz] = l[(i + 1) % l.length], n = Math.ceil(Math.hypot(bx - ax, bz - az) / .8); for (let j = 0; j <= n; j++) K.ring(ax + (bx - ax) * j / Math.max(1, n), az + (bz - az) * j / Math.max(1, n), w, -3, 6); }
       K.ring(TX, TZ, 2.7, -3, TY); K.ring(-11, 8, 2.35, -3, 5);
@@ -98,9 +98,15 @@
       const aednik = K.inimene({ x: 9, z: 26, a: .5, nimi: 'aednik Ilme', pose: 'seisab', jutt: ['siin räägitakse vaikselt', 'ukse juures on kohvik', 'torn on metsast kõrgem', 'ühtegi mändi ei võetud niisama maha', 'kuula, meri on seal'], look: { top: 0x47603a, hair: 0xc8c8c8, age: 59, female: 1 } });
       K.uks(TX, TZ - 2.75, PI, { to: 'torn', label: 'Mine torni', w: 1.6, y: 0 });
       K.tegu({ id: 'kabel', x: -11, z: 11.4, r: 1.8, label: 'Seisa vaikselt', fn() { ytle(K, null, '...', 3); heli(K, 'kell'); kord(K, 'kab', 80, 'seisid kabeli juures vaikselt'); } });
+      // a door through the wing into the courtyard, where the chapel is
+      { const maa = (x, z) => K.G?.W?.ground ? K.G.W.ground(...K.linna(x, z)) - K.g.position.y : 0;
+        for (const [id, x, z, a, tx, tz, ta, label] of [['hoovi', -3.78, 24.34, .95, -9.75, 10.8, -2.7, 'Mine hoovi'], ['hoovist', -9.6, 11.99, -3.02, -2.8, 25.05, .95, 'Mine hoovist välja']]) {
+          const c = Math.cos(a), s = Math.sin(a), y0 = maa(x, z), D = new T.Group(); D.position.set(x, y0, z); D.rotation.y = a;
+          for (const [w, h, m, d] of [[1.8, 2.75, TUME, .1], [1.5, 2.6, TAMM2, .13], [.1, .3, 0xd8d8d8, .16]]) { const q = K.mesh(new T.PlaneGeometry(w, h), K.mat(m), m == 0xd8d8d8 ? .5 : 0, m == 0xd8d8d8 ? 1.2 : h / 2, d, D); q.castShadow = false; } K.g.add(D);
+          K.tegu({ id, x: x + s * 1.1, z: z + c * 1.1, y: maa(x + s * 1.1, z + c * 1.1), r: 1.4, label, fn() { const g = K.G, [X, Z] = K.linna(tx, tz); g.P.p.set(X, K.g.position.y + maa(tx, tz) + .1, Z); g.P.v.set(0, 0, 0); g.P.face = g.cv.yaw = ta; heli(K, 'kolks'); } }); } }
       K.tegu({ id: 'manni', x: 6, z: 40, r: 3, label: 'Kuula metsa', fn() { heli(K, 'tihane'); ytle(K, null, jargmine(K, 'me', ['ainult männid ja mina', 'tihane hoiab rütmi', 'isegi Torja jääks vait'])); kord(K, 'met', 40, 'kuulasid metsa'); } });
     },
-    kauge(K) { const P = Pliiats(K); ring(P, OUT, 1, 0); ring(P, HOOV, -1, 0); torn(P, 0); P.lopp(); },
+    kauge(K) { const P = Pliiats(K); ring(P, OUT, 1, 0); ring(P, HOOV, 1, 0); torn(P, 0); P.lopp(); },
     sees: {
       fuajee: { h: 4.2, valgus: { taevas: 0xffffff, maa: 0x9a8a72 }, tee(K) {
         const P = Pliiats(K);

@@ -21,7 +21,6 @@
   Koht({
     id: 'rannapungerja_tuletorn', nimi: 'Rannapungerja tuletorn', x: OX, z: OZ, a: A, r: 22, kaugus: 900, takso: [140480, 45850, 1.5],
     valis(K) {
-      K.tick(() => { const f = World.kohtS.get('rannapungerja_tuletorn')?.f; if (f?.pinnad) f.pinnad = null; });
       const P = Pliiats(K), o = () => K.o, G = () => K.G, gy = (x, z) => World.ground(...K.linna(x, z)) - K.g.position.y;
       const ring = [...Array(8)].map((_, i) => [Math.sin(i / 8 * PI * 2) * 3.8, Math.cos(i / 8 * PI * 2) * 3.8]), lo = Math.min(0, ...ring.map(p => gy(...p))) - .4, d = Math.max(gy(0, 0), ...ring.map(p => gy(...p))) + .08;
       kere(P, lo);

@@ -53,7 +53,7 @@
   function tootuba(K) {
     const A = abi(K), { B, CY, SF, COG, silt, tegu, suits } = A, pyor = [];
     tuba(K, -3.5, -12, 3.5, -6, 0xd8c49a, 0x8a6a4a, { s: 3.5, e: 3 });
-    B(-.6, 0, -5.96, .6, 2.1, -5.9, 0x2a5a4a); K.uks(0, -6.1, PI, { to: null, label: 'Mine välja', w: 1.2 }); B(3.5, 0, -9.6, 3.56, 2.1, -8.4, SIN); K.uks(3.45, -9, -H2, { to: 'labor', label: 'Mine laborisse', w: 1.2 });
+    B(-.6, 0, -5.96, .6, 2.1, -5.9, 0x2a5a4a); K.uks(0, -6.1, PI, { to: null, label: 'Mine välja', w: 1.2 }); K.takista(-.62, 0, -5.94, .62, 2.1, -5.8); B(3.5, 0, -9.6, 3.56, 2.1, -8.4, SIN); K.uks(3.45, -9, -H2, { to: 'labor', label: 'Mine laborisse', w: 1.2 });
     // the sandwich machine
     B(-3.4, 0, -11.9, -.6, 1, -11, HALL, true); B(-3.1, 1, -11.85, -2.3, 1.9, -11.2, PUN); CY(-2.7, 1.9, -11.5, .35, .1, .4, KOLL); B(-2.3, 1.2, -11.5, -.9, 1.28, -11.25, TUME); for (let i = 0; i < 4; i++) B(-2 + i * .3, 1.28, -11.55, -1.85 + i * .3, 1.34, -11.2, i % 2 ? 0xe8c89a : 0xd86a5a); pyor.push([COG(-1.4, 1.75, -11.92, .35, KOLL), 1.5], [COG(-.75, 1.55, -11.92, .25, HALL), -2.1]); silt('VÕILEIVAMASIN', 1.8, .35, -2, .55, -10.98, 0);
     tegu('voileib', -2, -10.3, 'Telli võileib', ['võileib tuli lendavalt, püüdsin näoga', 'vorst oli all, leib peal. leiutaja ütleb et õige', 'masin küsis enne: kas soovid leiba v', 'kurk tuli eraldi postiga'], { fx: 'gulp', p: [20, 'sõid leiutatud võileiva'], tee: () => suits(-2.7, 2.4, -11.5, 8, 0xd8d4c8, { sp: .5, up: 1, s: .15 }) });

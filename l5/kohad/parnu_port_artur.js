@@ -2,7 +2,7 @@
 {
   const T = THREE, PI = Math.PI, H2 = PI / 2, VA = 0xe6e4de, KL = 0x4a7088, HA = 0x55595f, PU = 0x8a6038, LI = 0xc8323c;
   // outlines: the new one (4 floors, 18 m) and the old one (4 floors, 20 m)
-  const UUS = [[52.4, 0], [-52.4, 0], [-63, -51], [52.3, -51.2]], VANA = [[-92.7, 104.4], [-106.5, 107.4], [-115.3, 66.1], [-76.1, 57.9], [-76, 63.1], [-75.2, 72], [-73.3, 80.1], [-68.6, 93.5], [-94.1, 99.1]];
+  const UUS = [[52.4, 0], [-52.4, 0], [-63, -51], [16.6, -51.14], [16.6, -49.6], [19.8, -49.6], [19.8, -51.14], [52.3, -51.2]], VANA = [[-92.7, 104.4], [-106.5, 107.4], [-115.3, 66.1], [-76.1, 57.9], [-76, 63.1], [-75.2, 72], [-73.3, 80.1], [-68.6, 93.5], [-94.1, 99.1]];
   const silt = (K, s, w, h, x, y, z, a = 0, o) => { const m = K.silt(s, w, h, o); m.position.set(x, y, z); m.rotation.y = a; K.g.add(m); return m; };
   const sees = (P, x, z) => { let s = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [ax, az] = P[i], [bx, bz] = P[j]; if (az > z != bz > z && x < (bx - ax) * (z - az) / (bz - az) + ax) s = !s; } return s; };
   const maja = (K, P, H, sein, lahe) => {
@@ -39,6 +39,7 @@
     id: 'parnu_port_artur', nimi: 'Port Aadu kaubamaja', x: -12488.25, z: 116024.8, a: .0765, r: 140, kaugus: 420, etak: [5386386, 88197], takso: [-12486, 116036, 1.65],
     valis(K) {
       hoone(K, 1);
+      K.box(16.9, 0, -49.66, 19.5, 2.8, -49.6, K.mat(HA), false); // the loading bay where the yard road ends
       for (const x of [-1.6, .1]) K.box(x, 0, -.1, x + 1.5, 2.8, .08, K.mat(0x1d2a34), false);
       K.box(-3, 3.1, 0, 3, 3.3, 1.8, K.mat(LI), false);
       silt(K, 'PORT AADU', 14, 2.2, 0, 15.9, .2, 0, { bg: '#c8323c', fg: '#ffffff' }); silt(K, 'RIIDED · KINGAD', 6, .6, 0, 3.75, .14, 0, { bg: '#ffffff', fg: '#c8323c' }); silt(K, '-70% (mõnest asjast)', 8, 1, 18, 3.9, .14, 0, { bg: '#f4c430', fg: '#2a1c0c' });
