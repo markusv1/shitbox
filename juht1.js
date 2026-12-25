@@ -19,7 +19,7 @@ body:has(#suund:not([hidden])) #party{top:68px}#todoBox p[data-q]{pointer-events
     const lambad = () => { const l = G.flock.filter(s => !s.by && s.state != 'fly'), kuival = l.filter(s => !(G.W.lakeD(s.p.x, s.p.z) > 0)); const aedikus = kuival.filter(s => aias(s.p) || d2(s) < 6); return aedikus.length ? aedikus : kuival.length ? kuival : l; };
     const lammas = () => taiskaed() || lahim(lambad().map(s => samm(s.p, 'LAMMAS', touch ? 'jookse (pulk lõpuni), võta sülle' : 'võta lammas sülle')));
     function vota(k, t) {
-      if (G.have(k)) return null; if (P.sheep && k != 'milk' || P.carry) return siin('KÄED TÄIS', `pane ${P.sheep ? 'lammas' : P.carry.alias} maha`, { oota: true, jaa: true }); if (!G.canGet()) return taiskaed();
+      if (G.have(k)) return null; if (P.sheep && (k != 'milk' || G.loose.some(e => e.k == 'milk'))) return siin('KÄED TÄIS', 'vajuta Pane lammas maha', { kaes: true }); if (P.carry) return siin('KÄED TÄIS', `pane ${P.carry.alias} maha`, { oota: true, jaa: true }); if (!G.canGet()) return taiskaed();
       if (k == 'milk' && !G.loose.some(e => e.k == 'milk')) { if (P.sheep) return siin('LÜPSA', 'vajuta Lüpsa lammast', { kaes: true }); const q = lammas(); return q && { ...q, t: q.oota || q.nupp ? q.t : `${q.t} ja lüpsa` }; }
       const s = G.stock[k == 'raw' ? 'meat' : k]; return lahim([...G.loose.filter(e => e.k == k).map(e => samm(e.p, N(k), t || 'võta üles')), ...G.spin.filter(e => e.k == k && e.o.visible).map(e => samm(e.p, N(k), t || 'võta kaasa')), s > 0 && samm(G.F.pos, 'KÜLMIK', G.F.open ? `võta ${G.ITEM[k]}` : `tee külmik lahti, seal on ${G.ITEM[k]}`), k == 'monster' && G.carCan.visible && !car.gone && !car.sink && samm(car.p, 'AUTO KORV', 'võta Monster')]) || oota(`${G.ITEM[k]} on otsas, külmik täitub`, G.F.pos);
     }
@@ -66,7 +66,7 @@ body:has(#suund:not([hidden])) #party{top:68px}#todoBox p[data-q]{pointer-events
       blamb: () => tynnis() || (P.sheep ? samm(boge.p, 'BOGE', 'anna lammas talle', { kaes: true }) : lammas()),
       btynn: () => P.carry == boge ? samm(TUB, 'TÜNN', 'viska Boge tünni', { kaes: true }) : sylle(boge, 'võta Boge sülle'),
       bmons: () => tynnis() || (boge.st == 'mag' ? anna(boge, 'monster', 'anna talle monsut') : boge.st == 'paku' ? samm(boge.p, 'BOGE', 'võta ka lonks') : boge.st == 'run' ? samm(boge.p, 'BOGE', 'jookse talle järele') : boge.st ? oota('oota mis Boge teeb', boge.p) : samm(boge.p, 'BOGE', 'räägi temaga mitu korda')),
-      anaine: () => { const w = guests.find(g => g.o.woman && g.tub); if (w) return P.tub ? oota('tünnipidu käib', TUB) : samm(TUB, 'TÜNN', 'mine ise ka tünni'); if (P.carry?.o.woman) return samm(TUB, 'TÜNN', 'viska naine tünni', { kaes: true }); if (P.carry) return sylle(P.carry); const q = lahim(guests.filter(g => g.o.woman && G.canLift(g)).map(g => samm(g.p, 'NAINE', 'võta sülle'))); return q || oota('naised on hõivatud'); },
+      anaine: () => { const w = guests.find(g => g.o.woman && g.tub); if (w) return P.tub ? { ...oota('tünnipidu käib', TUB), jaa: true } : samm(TUB, 'TÜNN', 'mine ise ka tünni'); if (P.carry?.o.woman) return samm(TUB, 'TÜNN', 'viska naine tünni', { kaes: true }); if (P.carry) return sylle(P.carry); const q = lahim(guests.filter(g => g.o.woman && G.canLift(g)).map(g => samm(g.p, 'NAINE', 'võta sülle'))); return q || oota('naised on hõivatud'); },
       akatus: () => katus(`hoia hoogu ja hüppa järve`, serv),
       bkeris: () => samm(saun, 'SAUN', 'mine sauna ja vaata mis juhtub'),
       b112: () => !S().bp ? samm(G.HOOK, 'PÜKSID', 'telefon on taskus, pane jalga') : !G.wearing.legs ? siin('PÜKSID JALGA', 'vajuta Pane püksid jalga', { nupp: 1 }) : G.koneT() !== undefined ? oota('räägi ära') : siin('HELISTA', 'vajuta Kutsu kiirabi', { nupp: 1 }),
@@ -108,7 +108,7 @@ body:has(#suund:not([hidden])) #party{top:68px}#todoBox p[data-q]{pointer-events
     function enne(k) { if (D()[k]) return ''; if ((k == 'kamp' || k == 'laud') && G.noPits()) return 'too pitsid Raplast'; if (k == 'lend') return S().big > 0 || D().laud && S().prop ? '' : 'tee viis shotti'; const e = ENNE[k]; return e && !D()[e] && G.tekst(e) || ''; }
     const OMA = ['znero', 'zlaud', 'kamp', 'laud', 'vlaud', 'pkoju', 'lend'], sammOf = k => { let e = k; while (!D()[e] && ENNE[e] && !D()[ENNE[e]] && !OMA.includes(e)) e = ENNE[e]; return SAMM[e]?.() || null; };
     // the buttons of things and of what is in the hand are not there in the car, with someone in the arms or in the tub: that is said first
-    const teha = q => { if (!q || q.oota || q.auto) return q; if (P.car) return q.nupp || d2(q) < 5 || tasa(q.p) ? siin('TULE VÄLJA', 'vajuta Tule autost välja', { kaes: true }) : q; if (!q.nupp) return q; if (P.tub) return q.nupp == 'kasi' ? q : siin('TÜNN', 'vajuta Tule tünnist välja', { kaes: true }); if (P.sheep) return siin('KÄED TÄIS', 'vajuta Pane lammas maha', { kaes: true }); if (P.carry) return siin('KÄED TÄIS', `pane ${P.carry.alias} maha`, { oota: true }); if (P.box && q.nupp == 'kasi') return siin('KÄED TÄIS', 'vajuta Pane see maha', { kaes: true }); return q; };
+    const teha = q => { if (!q || q.oota || q.auto) return q; if (P.car) return q.nupp || d2(q) < 5 || tasa(q.p) ? siin('TULE VÄLJA', 'vajuta Tule autost välja', { kaes: true }) : q; if (P.tub) return q.nupp == 'kasi' || q.p === TUB ? q : siin('TÜNN', 'vajuta Tule tünnist välja', { kaes: true }); if (!q.nupp) return q; if (P.sheep) return siin('KÄED TÄIS', 'vajuta Pane lammas maha', { kaes: true }); if (P.carry) return siin('KÄED TÄIS', `pane ${P.carry.alias} maha`, { oota: true }); if (P.box && q.nupp == 'kasi') return siin('KÄED TÄIS', 'vajuta Pane see maha', { kaes: true }); return q; };
     const avatud = () => [...G.MAIN, ...G.SIDE].flatMap(([n, l]) => { const q = l.map(q => q[0]).filter(k => !D()[k]); return n == 'Hiis' || n == 'Viru Vägev' ? q.slice(0, 1) : q; });
     function kiire() {
       if (S().opel || G.rp.k) return 'opel';
@@ -188,7 +188,7 @@ body:has(#suund:not([hidden])) #party{top:68px}#todoBox p[data-q]{pointer-events
       if (!kava || kava.q.distanceTo(q) > 1 || kaugel(kava.viim) > 3 || kaugel(kava.l[0]) > kava.d + 2 || kaugel(kava.algus) > .15 && !trepil() && !kaib(kava.l[0], kava.l.length == 1 ? .8 : 0)) kava = { q: q.clone(), l: plaan(q), d: 1e9, algus: P.p.clone(), viim: P.p.clone() };
       kava.viim.copy(P.p);
       const l = kava.l; l[l.length - 1] = q;
-      while (l.length > 1 && (P.car ? kaugel(l[0]) < 2.5 : kaugel(l[0]) < .3 && Math.abs(l[0].y - P.p.y) < 1.2 || !trepil() && kaib(l[1], 0, false))) { l.shift(); kava.d = 1e9; }
+      while (l.length > 1 && (P.car ? kaugel(l[0]) < 2.5 : Math.abs(l[0].y - P.p.y) < 1.2 && (kaugel(l[0]) < .3 || kaugel(l[0]) < .9 && !trepil() && kaib(l[1])) || !trepil() && kaib(l[1], 0, false))) { l.shift(); kava.d = 1e9; }
       kava.d = Math.min(kava.d, kaugel(l[0]));
       let d = 0, x = P.p.x, z = P.p.z; for (const p of l) { d += Math.hypot(p.x - x, p.z - z); x = p.x; z = p.z; }
       return [l[0], d];
