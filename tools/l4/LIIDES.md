@@ -174,6 +174,9 @@ Estonian, casual and spoken: about 3 words, lower case, no full stop, "v" for a 
 - `W.labiUkse(f, x, y, z, t)`: the doorway of a room somebody has just walked through, or null (local metres, seconds).
 - `W.vaba(x, z, y)`: with the height he was at it also finds a place down in a tunnel.
 - `S.pagas`: keys of things (or their names) in the Opel; in the free city one takes them out at the back of the car. What a thing is called and whether one can drink it is kept in `S.vara`, so it is still in the hand after continuing.
+- A room may say how big a hole it needs in the city: `auk: [x0, z0, x1, z1]` in its own metres, or `auk: false` for none (a room high up that looks down on the ground). Without it the hole is as big as the room.
+- When the graphics chip loses the picture (`webglcontextlost`) the page saves, loads itself again and goes on; parts need not do anything.
+- A texture nobody has seen for 25 s may be freed on the graphics chip and is sent again from its canvas. Never draw several textures one after another on the same canvas, unless `userData.jaab = 1` keeps them.
 - Sitting down (`K.iste`) only the `sc: 1` actions within reach of the seat are offered; scenes with their own `P.sc` show all.
 - Buttons with `onclick` work for a second finger too (the core gives them the click), nothing to do in the parts.
 
