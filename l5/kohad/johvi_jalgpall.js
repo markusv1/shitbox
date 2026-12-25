@@ -10,7 +10,7 @@
     id: 'johvi_jalgpall', nimi: 'Jõhvi jalgpallimuuseum', x: 151558.6, z: 3135.9, a: -1.588, r: 26, kaugus: 300, etak: [298508], jata: true, takso: [151537, 3136, 0],
     valis(K) {
       const B = (x0, y0, z0, x1, y1, z1, c, s = false) => K.box(x0, y0, z0, x1, y1, z1, K.mat(c), s);
-      B(-6.5, 3.1, .05, 6.5, 4.2, .14, SIN); silt(K, 'JALGPALLIMUUSEUM', 11, .9, 0, 3.65, .16, 0, '#1f5fb0'); silt(K, 'МУЗЕЙ ФУТБОЛА', 4, .5, 0, 2.95, .2, 0, '#f1efe8', '#1f5fb0');
+      B(-6.5, 2.95, .05, 6.5, 4.35, .14, SIN); silt(K, 'JALGPALLIMUUSEUM', 11, .8, 0, 3.85, .16, 0, '#1f5fb0'); silt(K, 'МУЗЕЙ ФУТБОЛА', 4, .4, 0, 3.22, .16, 0, '#f1efe8', '#1f5fb0');
       for (let i = 0; i < 6; i++) sall(K, -9.5 + i * 3.8, 4.5, .12, 0, VARV[i], VARV[(i + 2) % 6], 2.6);
       B(-1.2, -.2, .02, 1.2, 2.55, .1, TUME); for (const e of [-.56, .56]) B(e - .5, .1, .1, e + .5, 2.4, .13, 0x9fc4d8);
       B(-3.6, 0, .6, -2.8, .6, 1.4, 0x8a867e, true); pall(K, -3.2, 1.2, 1, .6);
