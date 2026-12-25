@@ -32,3 +32,15 @@ From the testers' notes; faults not yet checked a second time by the lead unless
 | kiirabi | yes (2 runs) | Torja pc, #test; Kerb phone, plain page | taxi, wheelchair race | yes | double tap on the start button quits the mission ("Astu maha" lands under it) | 0ae9b89, c8bff00 |
 | koolatops | yes (2 runs) | Kerb phone; Boge pc; #test | Mäkk, pouring | yes | arrow to the 2nd floor: fixed, checked on 0ae9b89; "Lõpeta" at once completes with 0 cl | ceb8935, 1c33eb0, 0ae9b89 |
 | kulleriots | yes (2 runs) | Alx phone; Torja pc; #test | scooter, stolen car, 3 deliveries | yes, at order starts | PC: F is "Näksi kliendi toitu" at door and customer; arrow points back to the previous stairwell | c8bff00 |
+
+## Second round, versions 20 and 21 (by hand)
+
+| check | version | result | not tried |
+| --- | --- | --- | --- |
+| Kolm Lõvi, fresh and from nine version 18 saves | v20 | finished, no trap; phone about 17 min with all four fetched door by door, about 9 min on pc with every shortcut (script) | plain page |
+| Laudur teleport, levels 1-3 | v20 | no trap in any place tried; double tap jumps at once; closing mid-jump loses the bottle | L2 k5 and past k12, L3 mid-task, plain page |
+| kesjulgeb katus, saun, kell | v20 | finished; continuing mid-sauna leaves the player naked (l4/lood/kesjulgeb.js cont) | |
+| esmaspaev whole, and 12 closes after the start button | v20 | finished, mission never lost | |
+| buttons, repeated presses | e5c5bdb, v21 | no ending button under a repeated press in the missions tried; PC tram F is "Mine maha"; phone tram "Mine maha" comes under the finger | 734x343, most of them on pc |
+| kerbisuits after the freeze | v21 | tram to the end finished on phone | |
+| kulleriots F key | be5d57c | NOT cured: F is "Näksi kliendi toitu" on the walk, at the door and at the customer | phone |
