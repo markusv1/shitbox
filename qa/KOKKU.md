@@ -4,7 +4,7 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 
 ## Checked, open (newest look: 8c822b9)
 
-- **Q1-4 BLOCKS: about 2300 houses can never be entered, no "Mine sisse" at the main door.** 6514239, level4.js line 179: collect() looks for doors only in the tile the player stands in, but a door belongs to the tile of its house. 2324 of 56618 main doors open onto another tile. Repeated: Argentiina Restoran 593110 and Pizza 313 7131241, 12 spots each, never; a neighbour house of each, 12 of 12. Still so on 8c822b9.
+- **Q1-4 BLOCKS: about 2300 houses can never be entered, no "Mine sisse" at the main door.** 6514239, level4.js line 179: collect() looks for doors only in the tile the player stands in, but a door belongs to the tile of its house. 2324 of 56618 main doors open onto another tile. Repeated: Argentiina Restoran 593110 and Pizza 313 7131241, 12 spots each, never; a neighbour house of each, 12 of 12. Still so on 8c822b9. b7b1988 should cure it and is in l4 since b1e2fa2: being tested on 24 other houses, the big ones and the walls.
 - Q1-5 hurts, a lot: after every door the player is invisible and a friend fills the screen. Repeated at Graniidi 21: camera distance 0.63 after 6 s inside, 0.64 after 5 s outside, Kerb's face over the whole picture. Still so on 8c822b9, although 4302f33 (friends stand elsewhere) is in it: camera 0.63 and 0.64 as before.
 - Q3-3 hurts: a door button in raekoda shows program code. Checked in the code: level4.js uses u.label as it is, three places give a function. Code unchanged on 8c822b9.
 - Q3-2 hurts: dance / wave / pose buttons break. Checked in the code: G.cheer is a pose (m, t), nine buttons call it with the player or with nothing. Code unchanged on 8c822b9.
@@ -18,13 +18,14 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 - Q4-6 small: rows of a long list show under "Kinni". Seen in the tester's picture q4-lift; not repeated.
 - Q3-4 hurts: a two-line speech bubble covers its neighbour. Checked: two-line bubbles measure 44 px, level4.js stacks every bubble 28 px apart.
 - Q6-2 hurts: new blocks of flats stand as one-storey sheds, 43 houses at least 2 floors too low, 15 with one floor. Repeated on 8c822b9: Tõnismägi 11a (7513958) has one floor, the map data gives 3 m for Jalami 1 and Tammsaare tee 92 too. The cause in teisenda.py is the tester's reading.
+- Q8-2 small: four houses hang above the ground, 1.3 m at most (Pärnu mnt 62/1). Repeated with tools/l4/ohus.js on b1e2fa2, not looked at in a picture.
 - Q3-8 small: the taxi list has about 185 places and no search. Checked in the code: kaart.js has no search field. The map itself can be tapped.
 - Q4-8 small: the arrow label goes under Paus. Seen in the tester's picture q4-prisma-9-k12; not repeated.
 - Q4-9 small: under the scarf the stick and Hüppa show but do nothing. Seen in the tester's picture q4-side-3-k3; not repeated.
 
 ## Reported, not checked yet
 
-- Q6-5, Q8-1 = Q6-4, Q8-2, Q8-3
+- Q6-5, Q8-3
 
 ## Already fixed on l4
 
@@ -34,3 +35,4 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 - Q3-7: dbc2ee4. Repeated on d3adcbf: one pair of buttons.
 - Q6-3: kohad/margareeta.js and kolmode.js are in l4 since 86d4eaf. Picture on 8c822b9: round tower, seen from its door side.
 - Q6-1: black walls in Telliskivi. Not there on 8c822b9: loomehoov and fhoone looked at by day, walls are brick and dark grey. Which change cured it is not known; Q6 repeats it.
+- Q8-1 = Q6-4: street furniture stopped with an error. 599a27f, seen in the code only.
