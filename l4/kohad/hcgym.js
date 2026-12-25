@@ -1,6 +1,7 @@
 // HC Gym in Sikupilli. Frame: x to the right along the street front, +z out to Pallasti street, 0 = the middle of the front on the ground.
 (() => {
   const T = THREE, PI = Math.PI, H = PI / 2, V = (x, y, z) => new T.Vector3(x, y, z), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), ease = q => q * q * (3 - 2 * q);
+  const ilmaruum = () => typeof World == 'undefined' ? null : World;
   const F0 = 1.2, HY = .5, F1 = 4.35, TOP = 8, ID = 'hcgym', AX = -2.478, OX = 2565, OZ = 256.3; // floors: lobby, big hall, upstairs; roof
   const C = { raam: 0x2b2d32, raam2: 0x3b3e44, polster: 0x44474e, must: 0x1d1e21, kroom: 0xc3c9cf, teras: 0x8b9197, kollane: 0xf2c51d, punane: 0xc72a25, sinine: 0x2560ad, roheline: 0x35a043, tamm: 0xd5a767, valge: 0xeeeae2, hall: 0x8f9296, mets: 0x3f7d3b, nahk: 0x26262a, seinM: 0x47494f, seinV: 0xe9e5dc };
   const KG = { 25: C.punane, 20: C.sinine, 15: C.kollane, 10: C.roheline, 5: C.valge, 0: 0x26272b };
@@ -161,10 +162,10 @@
   const T1 = taga(-13, -1.75, 2.5), T2 = taga(-13, 1.75, 2.5), TK = taga(-13, 0, 2.5), AH = -H;
   const JOUD = {
     lamades: { nimi: 'lamades surumine', x: -4.2, z: -15.2, a: 0, w: 6.8, kohad: [[-5.9, -14.4, 0], [-2.5, -14.4, 0]], cam: [.75, .2, 3.4], eye: .95, dz: -.9, nupp: 'Suru', tee: 'Suru lamades', kg: { habe: 140, kerb: 90, euro: 60, vargas: 55, boge: 70 }, vaata: [[-7.6, -12, PI], [-4.2, -11.9, PI], [-1, -12, PI], [-9, -13.6, H]] },
-    trap: { nimi: 'trap baari jõutõmme', x: TK[0], z: TK[1], a: RN, w: 7, kohad: [[...T1, RN], [...T2, RN]], cam: [.6, .16, 3.6], eye: 1, dz: 0, nupp: 'Tõmba', tee: 'Tõmba trap baari', kg: { habe: 220, kerb: 160, euro: 110, vargas: 100, boge: 130 }, vaata: [[...taga(-13, -3, 5.4), RN + PI], [...taga(-13, 0, 5.8), RN + PI], [...taga(-13, 3, 5.4), RN + PI], [...taga(-13, 5, 4), RN - H]] },
+    trap: { nimi: 'trap baari jõutõmme', x: TK[0], z: TK[1], a: RN, w: 7, kohad: [[...T1, RN], [...T2, RN]], cam: [-.6, .16, 3.6], eye: 1, dz: 0, nupp: 'Tõmba', tee: 'Tõmba trap baari', kg: { habe: 220, kerb: 160, euro: 110, vargas: 100, boge: 130 }, vaata: [[...taga(-13, -3, 5.4), RN + PI], [...taga(-13, 0, 5.8), RN + PI], [...taga(-13, 3, 5.4), RN + PI], [...taga(-13, 5, 4), RN - H]] },
     louatomme: { nimi: 'lõuatõmme', x: 4, z: -16.9, a: AH, w: 4.4, kohad: [[4, -15.9, AH], [4, -17.9, AH]], cam: [.6, -.02, 3.7], eye: 1.75, dz: 0, nupp: 'Tõmba', tee: 'Tee lõuatõmbeid', kg: { habe: 0, kerb: 0, euro: 0, vargas: 0, boge: 0 }, vaata: [[1, -14.6, H], [.6, -16.4, H], [.6, -18.4, H], [1.2, -20, H]] },
     planche: { nimi: 'planche', x: 3.7, z: -24, a: AH, w: 4.6, kohad: [[4.5, -22.9, AH], [4.5, -25.1, AH]], cam: [1.3, .12, 3.5], eye: .8, dz: 1, nupp: 'Hoia', tee: 'Proovi planche\'i', kg: {}, vaata: [[.8, -22, H], [.4, -23.6, H], [.4, -25.4, H], [1.4, -20.4, 0]] },
-    biitseps: { nimi: 'biitseps', x: -23.4, z: -17.2, a: H, w: 4.8, kohad: [[-23.4, -16, H], [-23.4, -18.4, H]], cam: [.7, .1, 3], eye: 1.25, dz: 0, nupp: 'Kõverda', tee: 'Kõverda biitsepsit', kg: { habe: 55, kerb: 35, euro: 25, vargas: 25, boge: 30 }, vaata: [[-20.6, -15, -H], [-20.6, -17, -H], [-20.6, -19, -H], [-21.4, -13.6, PI]] }
+    biitseps: { nimi: 'biitseps', x: -23.4, z: -17.2, a: H, w: 4.8, kohad: [[-23.4, -16, H], [-23.4, -18.4, H]], cam: [-.7, .1, 3], eye: 1.25, dz: 0, nupp: 'Kõverda', tee: 'Kõverda biitsepsit', kg: { habe: 55, kerb: 35, euro: 25, vargas: 25, boge: 30 }, vaata: [[-20.6, -15, -H], [-20.6, -17, -H], [-20.6, -19, -H], [-21.4, -13.6, PI]] }
   };
   let K0 = null, koht = {}, H0 = null, rongas = null, kell = 0, poistel = 0, isik = {}, kottid = [], lint = null; const TREENIB = {};
   const G = () => K0.G, S = () => K0.o, pick = l => l[Math.random() * l.length | 0];
@@ -174,14 +175,16 @@
   const lahedal = () => { const p = G().P?.p; return p ? (G().crew || []).filter(g => g.p && Math.hypot(g.p.x - p.x, g.p.z - p.z) < 9 && Math.abs(g.p.y - p.y) < 2) : []; }, hyya = (s, t = 1.8) => { const l = lahedal(); l.length ? utle(pick(l), s, t) : G().toast?.(s); };
   const kg = id => { const j = JOUD[id]; return (j.kg[G().who] || 0) + (S().lisa?.[id] || 0); };
   const vaba = o => ({ sc: 1, ...o });
-  function kinni(id, i) { const j = JOUD[id], [x, z, a] = j.kohad[i], p = linna(x, HY, z, a), f = id == 'lamades' ? [x, z + .9] : [x + Math.sin(a) * 1.3, z + Math.cos(a) * 1.3], o = linna(f[0], HY, f[1], a + PI); return { p, out: [o.x, o.y, o.z, o.a], cam: [p.a + PI + j.cam[0], j.cam[1], j.cam[2]] }; }
+  function kinni(id, i) { const j = JOUD[id], [x, z, a] = j.kohad[i], p = linna(x, HY, z, a), f = id == 'lamades' ? [x, z + .9] : [x + Math.sin(a) * 1.3, z + Math.cos(a) * 1.3], o = linna(f[0], HY, f[1], a + PI); return { p, out: [o.x, o.y, o.z, o.a], cam: [p.a + PI + j.cam[0] * (i ? -1 : 1), j.cam[1], j.cam[2]] }; }
   function alusta(id) {
     const g = G(), j = JOUD[id]; if (!S().pilet) { utle(isik.leti, 'KLE, pilet enne', 2.4); g.toast('Osta letist päevapilet', 'bad'); return; } let i = koht[id].kes[0] ? 1 : 0; if (koht[id].kes[i]) { hyya('oota oma järjekorda'); return; } const q = kinni(id, i);
     H0 = { id, i, q: id == 'lamades' || id == 'planche' ? 1 : 0, st: 'oota', t: 0, n: 0, viga: 0, w: 0, kalle: 0, hoiab: 0, out: q.out }; koht[id].kes[i] = 'P'; if (g.S?.hand) g.setHand?.(null);
-    g.P.sc = { ...q.p, face: q.p.a, eye: j.eye, pose: (m, t) => H0 && KEHA[id](m, kell, H0.q, H0.w), cam: q.cam, out: q.out }; g.P.v?.set?.(0, 0, 0); g.fx?.('pick');
+    g.P.sc = { ...q.p, face: q.p.a, eye: j.eye, pose: (m, t) => H0 && KEHA[id](m, kell, H0.q, H0.w), cam: q.cam, out: q.out }; g.P.v?.set?.(0, 0, 0); g.fx?.('pick'); vaatama(id, i);
     utle(g.P, { lamades: 'nüüd läheb raskeks', trap: 'no tule siis üles', louatomme: 'gravitatsioon on valik', planche: 'hoidke mu õlut', biitseps: 'suvi tuleb' }[id], 2);
   }
-  function lopeta(tekst, p = 0) { const g = G(), h = H0; if (!h) return; H0 = null; if (h.id) koht[h.id].kes[h.i] = null; g.P.sc = null; if (h.out) { g.P.p.set(h.out[0], h.out[1] + .02, h.out[2]); g.P.face = h.out[3]; } if (tekst) p ? g.add(p, tekst) : g.toast(tekst, 'bad'); }
+  // whoever has nothing to do watches from the side where the camera is not
+  function vaatama(id, i) { const g = G(), j = JOUD[id], [x, z, a] = j.kohad[i], cx = x + Math.sin(a) * j.dz, cz = z + Math.cos(a) * j.dz, W = ilmaruum(), l = []; if (!g.crew || !g.go) return; for (const R of [2.3, 2.9]) for (let u of [.35, .95, 1.55, 2.1]) { u *= Math.sign(j.cam[0]) * (i ? 1 : -1); const p = linna(cx + Math.sin(a + u) * R, HY, cz + Math.cos(a + u) * R, a + u + PI); if (!W?.hits?.(p.x, p.y + .3, p.z, .3, 1.2, K0.raam)) l.push(p); } for (const c of g.crew) { if (c.own || c.job || TREENIB[c.id] || !l.length) continue; const p = l.shift(); g.go(c, p.x, p.z, { by: 'hcvaatab', face: p.a, sp: 3.4, tt: 5, pose: () => { if (!H0) g.vaba(c, 'hcvaatab'); } }); } }
+  function lopeta(tekst, p = 0) { const g = G(), h = H0; if (!h) return; H0 = null; for (const c of g.crew || []) g.vaba?.(c, 'hcvaatab'); if (h.id) koht[h.id].kes[h.i] = null; g.P.sc = null; if (h.out) { g.P.p.set(h.out[0], h.out[1] + .02, h.out[2]); g.P.face = h.out[3]; } if (tekst) p ? g.add(p, tekst) : g.toast(tekst, 'bad'); }
   function vajuta() { // the one button of a series: hit it when the ring closes
     const h = H0, g = G(); if (!h || h.st != 'alla') return; if (h.q > .24) { h.st = 'yles'; h.top = h.q + .1 > 1 ? 1 : 1; h.viga += .5; h.poolik = 1; hyya(pick(VARA)); g.fx?.('ow'); return; } h.st = 'yles'; h.puhas = h.q < .14; h.poolik = 0; g.fx?.('swing');
   }
@@ -197,11 +200,11 @@
 
   // the ring that closes on the yellow one, and the ticking of everything that moves
   function tiksu(dt) {
-    kell += dt; const g = G(), h = H0;
+    kell += dt; const g = G(); if (H0 && !g.P.sc) { if (H0.id && koht[H0.id]) koht[H0.id].kes[H0.i] = null; H0 = null; } const h = H0;
     if (h?.id == 'planche') planche(dt); else if (h?.id) sari(dt); else if (h?.lint) lindil(dt); else if (h?.kott) kotti(dt);
     for (const id in koht) { const o = koht[id]; if (!o.liigub) continue; for (let i = 0; i < 2; i++) { const kes = o.kes[i], n = o.liigub[i]; if (!n) continue; if (!kes) { n.position.set(...o.puhkab[i]); continue; } const q = kes == 'P' ? (H0?.id == id ? H0.q : 0) : ise(id, kes), [y, z] = TEE[id](q), [x, Z, a] = JOUD[id].kohad[i]; n.position.set(x + Math.sin(a) * z, HY + y, Z + Math.cos(a) * z); } }
-    for (const k of kottid) { k.v += (-k.a * 22 - k.v * 1.6) * dt; k.a += k.v * dt; k.g.rotation.x = k.a * Math.cos(k.r); k.g.rotation.z = k.a * Math.sin(k.r); }
-    if (rongas) { const on = !!H0?.id && H0.id != 'planche' && H0.st != 'yles'; rongas.g.visible = on; if (on) { const j = JOUD[H0.id], [x, z, a] = j.kohad[H0.i], y = H0.id == 'louatomme' ? 2.75 : H0.id == 'trap' ? 1.75 : H0.id == 'lamades' ? 1.75 : 1.95; rongas.g.position.set(x + Math.sin(a) * j.dz, HY + y, z + Math.cos(a) * j.dz); rongas.g.rotation.y = a + j.cam[0]; const q = H0.st == 'oota' ? 1 : H0.q; rongas.v.scale.setScalar(.5 + q * 1.3); rongas.v.material.color.set(q < .24 ? 0x4be06a : 0xf4f4ee); } }
+    for (const k of kottid) { k.v += (-k.a * 22 - k.v * 1.6) * dt; k.a = clamp(k.a + k.v * dt, -.7, .7); k.g.rotation.x = k.a * Math.cos(k.r); k.g.rotation.z = k.a * Math.sin(k.r); }
+    if (rongas) { const on = !!H0?.id && H0.id != 'planche' && H0.st != 'yles'; rongas.g.visible = on; if (on) { const j = JOUD[H0.id], [x, z, a] = j.kohad[H0.i], y = H0.id == 'louatomme' ? 2.75 : H0.id == 'trap' ? 1.75 : H0.id == 'lamades' ? 1.75 : 1.95; rongas.g.position.set(x + Math.sin(a) * j.dz, HY + y, z + Math.cos(a) * j.dz); rongas.g.rotation.y = a + j.cam[0] * (H0.i ? -1 : 1); const q = H0.st == 'oota' ? 1 : H0.q; rongas.v.scale.setScalar(.5 + q * 1.3); rongas.v.material.color.set(q < .24 ? 0x4be06a : 0xf4f4ee); } }
     if ((poistel -= dt) < 0) { poistel = 5; try { poisid(); } catch { } }
   }
   const ise = (id, g) => { const w = { habe: 2.6, kerb: 1.1, euro: 1.6, vargas: 1.9, boge: .8 }[g.id] || 1.5; if (id == 'planche') return 1; const s = .5 - .5 * Math.cos(kell * w); return g.id == 'boge' || g.id == 'kerb' ? s * .55 : s; };
@@ -209,7 +212,7 @@
   function poisid() {
     const g = G(); if (!g.crew || !g.go || g.P?.sc && !H0) return; const siin = g.crew.filter(c => c.p && (c.m?.g?.visible ?? true) && !c.own); for (const id in TREENIB) { const c = g.crew.find(c => c.id == id), o = TREENIB[id]; if (kell > o.kuni || !c || c.job?.by != ID) { if (koht[o.id]?.kes[o.i] === c) koht[o.id].kes[o.i] = null; if (c) g.vaba?.(c, ID); if (c && Math.random() < .6) utle(c, pick(POISID[id] || ['ma ei tule siia enam']), 2.6); delete TREENIB[id]; } }
     if (g.varuRahu || g.varu?.rahu || Object.keys(TREENIB).length >= 3 || !g.P?.p) return; const p = linna(0, HY, -18), P = g.P.p; if (Math.hypot(P.x - p.x, P.z - p.z) > 32 || Math.abs(P.y - p.y) > 2.5) return; const c = siin.filter(c => !TREENIB[c.id] && !c.job && POISID[c.id]).sort((a, b) => (b.id == 'habe') - (a.id == 'habe'))[0]; if (!c) return;
-    const kuhu = c.id == 'habe' ? ['lamades', 'trap', 'biitseps', 'louatomme'] : pick([['lamades', 'biitseps'], ['louatomme', 'trap'], ['biitseps', 'planche'], []]); for (const id of kuhu.sort(() => Math.random() - .5)) { if (koht[id].kes[1] || H0?.id == id && H0.i == 1) continue; const [x, z, a] = JOUD[id].kohad[1], q = linna(x, HY, z, a); TREENIB[c.id] = { id, i: 1, kuni: kell + (c.id == 'habe' ? 34 : 17) }; g.go(c, q.x, q.z, { by: ID, face: q.a, tt: 12, on: () => { if (TREENIB[c.id]?.id == id) koht[id].kes[1] = c; }, pose: (m, t) => { const u = g.kus?.sees; if (u !== undefined && (u?.id != ID || u.room != 'saal')) return g.vaba?.(c, ID); KEHA[id](m, kell + 1, ise(id, c), c.id == 'habe' ? 0 : .5); } }); return; }
+    const kuhu = c.id == 'habe' ? ['lamades', 'trap', 'biitseps', 'louatomme'] : pick([['lamades', 'biitseps'], ['louatomme', 'trap'], ['biitseps', 'planche'], []]); for (const id of kuhu.sort(() => Math.random() - .5)) { if (koht[id].kes[1] || H0?.id == id && H0.i == 1) continue; const [x, z, a] = JOUD[id].kohad[1], q = linna(x, HY, z, a); TREENIB[c.id] = { id, i: 1, kuni: kell + (c.id == 'habe' ? 34 : 17) }; g.go(c, q.x, q.z, { by: ID, face: q.a, tt: 12, on: () => { if (TREENIB[c.id]?.id == id && koht[id]) koht[id].kes[1] = c; }, pose: (m, t) => { const u = g.kus?.sees; if (u !== undefined && (u?.id != ID || u.room != 'saal')) return g.vaba?.(c, ID); KEHA[id](m, kell + 1, ise(id, c), c.id == 'habe' ? 0 : .5); } }); return; }
     if (Math.random() < .7) utle(c, pick(POISID[c.id]), 2.6);
   }
 
@@ -221,7 +224,7 @@
   function kotile(k) { if (!S().pilet) return pileta(); const g = G(), a = k.r, d = .78, q = linna(k.x - Math.sin(a) * d, k.y, k.z - Math.cos(a) * d, a); H0 = { kott: k, t: 0, n: 0, kasi: 0, w: 0, out: [q.x, q.y, q.z, q.a] }; g.P.sc = { ...q, face: q.a, eye: 1.4, cam: [q.a + .9, .1, 3], out: H0.out, pose: (m, t) => H0 && KEHA.kott(m, kell, H0.kasi, H0.w) }; }
   function kotti(dt) { H0.t += dt; H0.w = Math.max(0, H0.w - dt * 4.5); }
   const LOOGID = ['see oli selle eest et', 'maksuamet', 'ESMASPÄEV', 'eks', 'ülemus', 'ülemuse ülemus', 'parkimistrahv', 'elektriarve', 'kott ei teinud midagi', 'KOTT PALUB VABANDUST', 'see pole kott, see on Kak', 'nüüd on hea'];
-  function loo() { const h = H0, g = G(); if (!h?.kott || h.w > .45) return; h.kasi ^= 1; h.w = 1; h.kott.v += 3.4; g.fx?.('hit'); if (h.n % 2 == 0) utle(g.P, LOOGID[(h.n / 2 | 0) % LOOGID.length], 1.3); if (++h.n == 24) { S().kott = (S().kott || 0) + 1; lopeta(pick(['kott andis alla', 'kott läheb psühholoogi juurde']), 120); } }
+  function loo() { const h = H0, g = G(); if (!h?.kott || h.w > .45) return; h.kasi ^= 1; h.w = 1; h.kott.v += 1.7; g.fx?.('hit'); if (h.n % 2 == 0) utle(g.P, LOOGID[(h.n / 2 | 0) % LOOGID.length], 1.3); if (++h.n == 24) { S().kott = (S().kott || 0) + 1; lopeta(pick(['kott andis alla', 'kott läheb psühholoogi juurde']), 120); } }
 
   // ---------- the hall downstairs with the lobby, the changing room and the office
   const PR = [[-27, -9.5], [6, -9.5], [6, -29.7], [.2, -28], [-3.9, -39.2], [-27, -31]];
@@ -230,9 +233,10 @@
     const sein = (x0, z0, x1, z1, y0, y1, c, m = 'plokk', t = .2) => { const L = Math.hypot(x1 - x0, z1 - z0), a = Math.atan2(-(z1 - z0), x1 - x0); k.plokk((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2, L, y1 - y0, t, c, a, 0, 0, m); const n = Math.abs(x1 - x0) < .01 || Math.abs(z1 - z0) < .01 ? 1 : Math.ceil(L / .5), t2 = n > 1 ? .18 : t / 2; for (let i = 0; i < n; i++) { const p = [x0 + (x1 - x0) * i / n, z0 + (z1 - z0) * i / n], q = [x0 + (x1 - x0) * (i + 1) / n, z0 + (z1 - z0) * (i + 1) / n]; K.takista(Math.min(p[0], q[0]) - t2, y0, Math.min(p[1], q[1]) - t2, Math.max(p[0], q[0]) + t2, y1, Math.max(p[1], q[1]) + t2); } };
     const CE = 4.15, tk = (x0, z0, x1, z1, y = HY, h = 1.6) => K.takista(x0, y, z0, x1, y + h, z1);
     // floors and ceilings
-    k.tasa(PR, HY, 0x5b5d62, 'kummi'); K.pind(-27, -39.4, 6, -9.5, HY); k.tasa(PR, CE, 0x9fa1a1, 'hele', true); for (let x = -24; x < 6; x += 3) kast(x - .06, CE - .16, x > .2 ? -29 : -32 - (x + 27) * .28, x + .06, CE, -9.6, 0x8a8c8d, 'hele');
+    k.tasa(PR, HY, 0x5b5d62, 'kummi'); K.pind(-27, -39.4, 6, -9.5, (x, z) => x < -3.9 ? z > -31.3 - (x + 27) * .355 ? HY : -1e9 : z > (x < .2 ? -39.2 + (x + 3.9) * 2.73 : -27.9 - (x - .2) * .293) - .1 ? HY : -1e9); k.tasa(PR, CE, 0x9fa1a1, 'hele', true); for (let x = -24; x < 6; x += 3) kast(x - .06, CE - .16, x > .2 ? -29 : -32 - (x + 27) * .28, x + .06, CE, -9.6, 0x8a8c8d, 'hele');
     kast(-5, F0 - .06, -9.5, 7, F0, -3.1, 0x6a6c70, 'kummi'); K.pind(-5, -9.5, 7, -3.1, F0); k.tasa([[-5, -9.5], [7, -9.5], [7, -3.1], [-5, -3.1]], CE - .1, 0x2c2d31, 'hele', true);
     for (let i = 0; i < 4; i++) { const z = -9.5 - i * .38, y = F0 - (i + 1) * .175; if (i < 3) { kast(-.6, HY, z - .38, 3.4, y, z, 0x9b9a95); kast(-.6, y, z - .38, 3.4, y + .006, z - .32, C.kollane); } } kast(-.6, F0 - .04, -9.5, 3.4, F0 + .005, -9.44, C.kollane); K.pind(-.6, -10.75, 3.4, -9.4, (x, z) => clamp(F0 + (z + 9.5) * .175 / .38, HY, F0)); for (const x of [-.6, 3.4]) { k.toru([x, 1.35, -10.7], [x, 2.05, -9.6], .025, C.kollane); k.toru([x, HY, -10.7], [x, 1.35, -10.7], .025, C.kollane); K.takista(x - .05, HY, -10.75, x + .05, 2, -9.5); }
+    K.takista(-27, CE, -39.4, 6, CE + .4, -9.5); K.takista(-5, CE - .1, -9.5, 11, CE + .4, -3.1); K.takista(6, 3.6, -17.2, 17.4, 4, -9.7); K.takista(.6, F0, -3.06, 2.1, F0 + 3, -2.9); k.pilt('c', [320, 340, 416, 512], 1.26, 2.15, 1.35, F0 + 1.075, -3.08, PI);
     // walls of the hall
     sein(-27, -9.5, -.6, -9.5, HY, CE, C.seinM); sein(3.4, -9.5, 6, -9.5, HY, CE, C.seinM); kast(-.6, 3.3, -9.6, 3.4, CE, -9.4, C.seinM, 'plokk'); sein(-27, -31, -27, -9.5, HY, CE, C.seinV); sein(-27, -31, -3.9, -39.2, HY, CE, C.seinM); sein(-3.9, -39.2, .2, -28, HY, CE, C.seinV); sein(.2, -28, 6, -29.7, HY, CE, C.seinM);
     for (const [z0, z1] of [[-29.7, -14.05], [-12.95, -11.55], [-10.45, -9.5]]) sein(6, z0, 6, z1, HY, CE, C.seinM); for (const z of [-11, -13.5]) kast(5.9, HY + 2.1, z - .56, 6.1, CE, z + .56, C.seinM, 'plokk');
@@ -328,6 +332,7 @@
     K0 = K; const k = Kere(K), { kast, koht: at } = k, X0 = -26.6, X1 = -9, XM = -17.6, Z0 = -14, Z1 = -.35, CE = 7.2; koht = {}; kottid = []; H0 = null; rongas = null; isik = {};
     const sein = (x0, z0, x1, z1, y0 = F1, y1 = CE, c = 0x35363b, t = .16) => { kast(Math.min(x0, x1) - t / 2, y0, Math.min(z0, z1) - t / 2, Math.max(x0, x1) + t / 2, y1, Math.max(z0, z1) + t / 2, c); K.takista(Math.min(x0, x1) - t / 2, y0, Math.min(z0, z1) - t / 2, Math.max(x0, x1) + t / 2, y1, Math.max(z0, z1) + t / 2); };
     kast(X0, F1 - .06, Z0, X1, F1, Z1, 0x5d6066, 'kummi'); K.pind(X0, Z0, X1, Z1, F1); k.tasa([[X0, Z0], [X1, Z0], [X1, Z1], [X0, Z1]], CE, 0x232427, 'hele', true); for (let x = X0 + 1.6; x < X1; x += 2.6) for (let z = Z0 + 1.6; z < -1; z += 3) { kast(x - .3, CE - .02, z - .3, x + .3, CE - .01, z + .3, 0xf6fbff, 'hele'); }
+    K.takista(X0, CE, Z0, X1, CE + .4, Z1); K.takista(X1 + .06, F1, -6.6, X1 + .3, CE, -4.7); kast(X1 + .06, F1, -6.6, X1 + .1, CE, -4.7, 0x1d1e21);
     for (let x = X0; x < X1; x += 1.45) kast(x - .006, F1, Z0, x + .006, F1 + .004, Z1, 0x26272a); for (let z = Z0; z < Z1; z += 1.45) kast(X0, F1, z - .006, X1, F1 + .004, z + .006, 0x26272a);
     sein(X0, Z0, X0, Z1); sein(X0, Z0, X1, Z0); sein(X1, Z0, X1, -6.6); sein(X1, -4.7, X1, Z1); kast(X1 - .08, F1 + 2.2, -6.6, X1 + .08, CE, -4.7, 0x35363b); sein(XM, -7.6, XM, Z1); sein(X0, Z1, X1, Z1, F1, F1 + .85); sein(X0, Z1, X1, Z1, F1 + 1.85, CE); for (let x = X0; x <= X1 + .1; x += 2.2) kast(x - .06, F1 + .85, Z1 - .08, x + .06, F1 + 1.85, Z1 + .08, x % 3 > 1 ? C.valge : C.must); kast(X0, F1 + .82, Z1 - .2, X1, F1 + .87, Z1 + .05, C.valge); for (const x of [-22, -13.2]) { kast(x - 2.4, F1 + .2, Z1 - .2, x + 2.4, F1 + .65, Z1 - .12, C.must); for (let i = 0; i < 16; i++) kast(x - 2.3 + i * .3, F1 + .22, Z1 - .215, x - 2.2 + i * .3, F1 + .63, Z1 - .2, C.raam2); }
     for (let i = 0; i < 6; i++) { const x = X0 + 1.1 + i * 1.42; at(x, F1, -1.9, 0, () => A.jooksulint(k)); K.takista(x - .42, F1, -1.2, x + .42, F1 + 1.4, -.8); if (i != 3) K.takista(x - .42, F1, -2.9, x + .42, F1 + .5, -1.2); } lint = [X0 + 1.1 + 3 * 1.42, F1 + .215, -2.1];
@@ -342,7 +347,7 @@
   }
 
   // ---------- the house from outside
-  const maa = (x, z) => { const f = globalThis.World?.ground; if (!f) return 0; const c = Math.cos(AX), s = Math.sin(AX); try { return (f(OX + x * c + z * s, OZ - x * s + z * c) - f(OX, OZ)) || 0; } catch { return 0; } };
+  const maa = (x, z) => { const f = ilmaruum()?.ground; if (!f) return 0; const c = Math.cos(AX), s = Math.sin(AX); try { return (f(OX + x * c + z * s, OZ - x * s + z * c) - f(OX, OZ)) || 0; } catch { return 0; } };
   function valis(K) {
     K0 ??= K; const k = Kere(K), { kast, koht: at } = k, TUME = 0x4b4f57, HELE = 0xaab0b5, SOK = 0xb4b1a8, RU = [[28.2, 0], [10.9, -32.1], [.53, -28.42], [-3.48, -39.79], [-37.98, -27.54], [-28.2, 0]];
     const serv = (a, b, y0, y1, c, m = 'laine', t = .24) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), q = Math.atan2(-(b[1] - a[1]), b[0] - a[0]); k.plokk((a[0] + b[0]) / 2, (y0 + y1) / 2, (a[1] + b[1]) / 2, L, y1 - y0, t, c, q, 0, 0, m); };
@@ -364,10 +369,10 @@
     K.tris = k.valmis(K.g, 'valis_');
     // solid: strips a metre deep between the slanting sides
     const vas = z => -28.2 - 9.78 * z / -27.54, par = z => 28.2 - 17.3 * z / -32.1; K.takista(-28.3, -1, -3.2, -2.65, TOP, .15); K.takista(2.65, -1, -3.2, 28.2, TOP, .15); for (let z = -3.2; z > -39; z -= 1.2) { const m = z - .6, a = z - 1.2, l = m > -27.54 ? vas(m) : -37.98 + (m + 27.54) / -12.25 * 34.5; if (m > -28.42) K.takista(l, -1, a, m > -32.1 ? par(m) : 0, TOP, z); else { K.takista(l, -1, a, .53 + (m + 28.42) / -11.37 * -4.01, TOP, z); if (m > -32.1) K.takista(.53 + (m + 28.42) / -3.68 * 10.37, -1, a, par(m), TOP, z); } }
-    K.tick(() => { const oo = globalThis.World?.U?.uOo?.value; if (oo !== undefined) mats.c.emissiveIntensity = .22 + oo * .75; });
+    K.tick(() => { const oo = ilmaruum()?.U?.uOo?.value; if (oo !== undefined) mats.c.emissiveIntensity = .22 + oo * .75; });
     K.uks(1.35, -2.95, 0, { to: 'saal', label: 'Mine HC Gymi', w: 1.2, y: F0 }); K.tegu({ id: 'kalender', x: -26.4, z: 1.4, r: 1.6, label: 'Loe silti', fn: () => { const o = K.o; o.silt = (o.silt || 0) + 1; K.G.toast(['esimene korrus PEŽOO, teine korrus kahetsus', 'notar on kinni, ta tõstab', 'hambaravi soovitab: ära lase kangil näkku kukkuda'][(o.silt - 1) % 3]); } });
     K.inimene({ x: 4.6, z: 2.1, a: .3, pose: 'joob', nimi: 'Pausi-Peep', look: { top: 0x55575c, hair: 0x4a3626 }, jutt: ['ma teen pausi', 'paus algas märtsis', 'trenn on seal, suits on siin', 'ma soojendan kopse', 'mul on aastakaart, ma olen kaks korda ukseni jõudnud', 'trepp on ka jalapäev', 'küsi seest kas ma olen veel kirjas', 'ma tulin naise eest ära, tema tõstab all'] });
   }
 
-  Koht({ id: ID, nimi: 'HC Gym', x: OX, z: OZ, a: AX, r: 40, kaugus: 700, etak: [583090], jata: false, valis, sees: { saal: { valis: true, tee: saal }, yla: { valis: true, tee: yla } }, takso: [2555.8, 248.6, .934], tapp: ['jõud', 'gym', 'trenn'] });
+  Koht({ id: ID, nimi: 'HC Gym', x: OX, z: OZ, a: AX, r: 40, kaugus: 700, etak: [583090], jata: false, valis, sees: { saal: { valis: false, tee: saal }, yla: { valis: true, tee: yla } }, takso: [2555.8, 248.6, .934], tapp: ['jõud', 'gym', 'trenn'] });
 })();
