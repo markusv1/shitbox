@@ -7,7 +7,7 @@
 | puumaha_kopli | yes (replayed on c8bff00: yes, F1 gone, F23); replayed on version 21: yes, both screens, closed after every step, F23 gone | Kerb 390x664 (200/300), Torja computer (300/300) | taxi | yes, progress kept | F1 F4 | uks13 |
 | puumaha_lasna | yes (replayed on c8bff00: yes, F1 gone, F23); replayed on version 21: yes, both screens, closed after every step, F23 gone | Alx 390x664 (200/300), Boge computer (300/300) | taxi | yes, progress kept | F1 F4 | uks13 |
 | puumaha_nomme | yes (replayed on c8bff00: yes, F1 gone, F23); replayed on version 21: yes, both screens, closed after every step, F23 gone | Euro 390x664, Alx computer, Torja 734x343 | taxi | yes, progress kept | F1 F2 F4 | uks13 |
-| taararetk | yes (replayed on c8bff00: yes, F2 F3 gone); replayed on version 21: yes, both screens, closed after every step, also 734x343 | Euro 390x664, Kerb computer (not at 734x343) | taxi, stairwell, bottle machine | yes (at the machine "Sööda automaati" must be pressed again) | F2 F3 F5 | 5b62aa8 |
+| taararetk | yes (replayed on c8bff00: yes, F2 F3 gone); replayed on version 21: yes, both screens, closed after every step, also 734x343; replayed on a0f7276: yes, both screens, closed mid-talk and mid-action | Euro 390x664, Kerb computer (not at 734x343) | taxi, stairwell, bottle machine | yes (at the machine "Sööda automaati" must be pressed again) | F2 F3 F5 | 5b62aa8 |
 | lauatennis | yes | Kerb 390x664 (7:0), Torja computer (lost, revanche, 7:0) | taxi, door, lift | yes, score kept | none | uks13 |
 | maketitorn | yes (replayed on 06233e7: yes, F6 gone) | Boge 390x664, Alx computer | taxi, door | yes, tower kept | F6 | 5b62aa8 |
 | leiliproov | yes | Boge 390x664, Torja computer | taxi, door | yes | F7 F8 | uks13 |
@@ -27,7 +27,7 @@
 | ivitt | yes | Alx 390x664, Euro computer | taxi, iVitt shop, HC Gym | yes, after every step (390x664) | none | 436cd4a |
 | savisaar | yes; replayed on version 21: yes, both screens, closed after every step | Torja 390x664, Euro computer | bus driven with the Opel, taxi | yes | F20 | 6e9fbcb to 06233e7 |
 | pyyaalx | yes | Torja 390x664 and 734x343, Alx computer (also drunk) | harku first, drive to Harku | yes | F19 | 6e9fbcb |
-| lovi | yes; replayed on version 21: played to the end on both screens, but closing during three talks left it stuck (F34, F35; third fixed on 2eb7bb1) | Kerb 390x664, Torja computer (from a new game on 06233e7) | drives to 4 homes and the bar, taxi | yes, after all 9 steps | F22 | 06233e7 |
+| lovi | yes; replayed on version 21: played to the end on both screens, but closing during three talks left it stuck (F34, F35; third fixed on 2eb7bb1); replayed on a0f7276: yes, both screens, F34 and F35 gone, closed during talks and games | Kerb 390x664, Torja computer (from a new game on 06233e7) | drives to 4 homes and the bar, taxi | yes, after all 9 steps | F22 | 06233e7 |
 
 | rapiir | yes | Torja 390x664 and computer (Boge: not offered) | taxi, stairs, three vendors | yes, at every step (390x664) | F24 F26 | 06233e7, c8bff00 |
 
@@ -36,7 +36,7 @@
 
 | uksemees | yes; replayed on version 21: yes, both screens, closed after every step, F36 | Kerb 390x664, Boge computer | taxi, trail on foot, door bought and carried | yes, after every step | F29 | 06233e7 |
 
-Open: lovi and taararetk again on 2eb7bb1. Second runs of changed missions: all done. Rides, shops and bars are with another tester (QA 5).
+Open: mid-talk closes in savisaar, uksemees, ylemiste. Second runs of changed missions: all done. Rides, shops and bars are with another tester (QA 5).
 
 ## Faults (none blocks a mission)
 
@@ -92,3 +92,7 @@ Not covered: scooter and stranger's car were not taken from scratch at 1200x700;
 - F35 BLOCKS: lovi "ring", close during the talk after "Anna joogid laua peale": stuck (x.f 3, cont handles 2). Still on 2eb7bb1.
 - F36: uksemees, after the right answer on Alx's sole "Vaata Alxi talda" + "Klapib" stay usable while they talk; each repeat gives +120 again and restarts the wait.
 - F37 (fairly sure): lovi "korja", 0.5 m from the "UKS, SISSE" mark at Kolme Lõvi the enter button is not offered; it appears a bit further on.
+- F38: lovi, close during the last talk after "Vaata Galjale silma" and ask for the bill again: the wall photo is gone and the run counts twice (kordi 2); money once.
+- F39: lovi, redoing a part after closing pays its points again (arm wrestling, dance, hanging the lion, last-round game).
+- F40 (from code, seen once): lovi "ring", close during the first "Anna" talk: the phone photo "laud" is never taken and the drink step is skipped.
+- F41 (cosmetic): taararetk, close after "Võta kast" or during the chase: the old man does not come back; the mission still goes on.
