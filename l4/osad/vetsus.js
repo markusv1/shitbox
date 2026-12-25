@@ -1,0 +1,23 @@
+// In a room a friend goes to pee now and then: at a toilet, a bath, a washbasin or out of a window, with his back to the room. Nothing is shown but the back and a thin stream.
+// G.varu.vetsus = { kohad() the spots of this room [{ liik: 'pott' | 'vann' | 'kraanikauss' | 'aken', x, z, a (where he looks) }], saada(g, liik) sends him there, kes() who is at it }.
+Osa(G => {
+  const { P, W, V, rnd, pick, wrap } = G, H = Math.hypot; let oota = 25, kusi = null, nahtud = null, list = [];
+  const LIIK = { pott: 'pott', vann: 'vann', kraanikauss: 'kraanikauss', valamu: 'kraanikauss', dussikabiin: 'vann' }, SONA = { pott: ['ära vaata', 'pihta ei saanud', 'uks kinni', 'see läks kõrvale'], vann: ['vann on ka pott', 'keegi peseb end hiljem siin', 'mahub rohkem'], kraanikauss: ['ma pesen kohe käed ka', 'õige kõrgus', 'hambahari jäi alla'], aken: ['HOIA ALT', 'siit lendab kaugele', 'värske õhk', 'naabril on vihmavari'] };
+  function kohad() {
+    const f = P.f; if (!f) return []; if (nahtud === f && list.t > G.t - 6) return list; nahtud = f; const l = [], y0 = P.p.y - f.y, lisa = (liik, x, z, a, d) => { for (const e of [d, d + .15, d + .3, d + .5]) { const lx = x + Math.sin(a) * e, lz = z + Math.cos(a) * e, [X, Z] = W.linna(f, lx, lz); if (!f.r.b && W.porand(f, lx, lz, y0 + .3) === null || W.hits(X, P.p.y + .05, Z, .22, 1.5, f) || Math.abs(W.support(X, Z, P.p.y + .4, f) - P.p.y) > .25) continue; l.push({ liik, x: X, z: Z, a: f.a + a + Math.PI }); return; } };
+    for (const q of f.asjad || []) { const k = LIIK[q.n]; if (k && Math.abs((q.y || 0) - y0) < .8) lisa(k, q.x, q.z, q.a || 0, (q.d || .5) / 2 + .24); }
+    // the flats that are built by hand: their own buttons tell where things stand, the free side is found by trying
+    for (const q of f.tegud) { const n = String(q.id).split(':').pop(), k = /pott|kuse|wc/.test(n) ? 'pott' : /^vann/.test(n) ? 'vann' : /akna|aken/.test(n) ? 'aken' : null; if (!k || q.sc || Math.abs((q.y ?? y0) - y0) > .9 || l.some(o => o.liik == k)) continue; const [X, Z] = W.linna(f, q.x, q.z); if (k == 'aken') { /* he looks at the nearest wall */ let b = null; for (let i = 0; i < 8; i++) { const a = f.a + i * Math.PI / 4; for (let d = .3; d < 2; d += .15) if (W.hits(X + Math.sin(a) * d, P.p.y + .3, Z + Math.cos(a) * d, .1, .5, f)) { if (!b || d < b.d) b = { a, d }; break; } } if (b && !W.hits(X, P.p.y + .05, Z, .22, 1.5, f)) l.push({ liik: k, x: X, z: Z, a: b.a }); } else for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, n0 = l.length; lisa(k, q.x, q.z, a, .35); if (l.length > n0) break; } }
+    l.t = G.t; return list = l;
+  }
+  function saada(g, liik) { const f = P.f, l = kohad().filter(q => (!liik || q.liik == liik) && H(q.x - P.p.x, q.z - P.p.z) > .9 && !G.crew.some(o => o !== g && o.f === f && H(o.p.x - q.x, o.p.z - q.z) < .7)); if (!f || !l.length || kusi || g.own || g.job) return false; const q = pick(l), otse = (() => { const d = H(q.x - g.p.x, q.z - g.p.z), n = Math.ceil(d / .3); for (let i = 1; i < n; i++) if (W.hits(g.p.x + (q.x - g.p.x) * i / n, P.p.y + .1, g.p.z + (q.z - g.p.z) * i / n, .2, 1.4, f)) return false; return true; })(); g.kodu = { f, x: q.x, z: q.z, face: q.a, t: G.t, kaugT: -40, ligiT: -40, kus: 1, jal: 1, otse: otse ? 0 : 1 }; g.kinni = 0; kusi = { g, q, f, t: 0, k: g.kodu, s: 0, n: 0 }; return true; }
+  function lopp() { const k = kusi; kusi = null; if (k && k.g.kodu === k.k) k.g.kodu = null; }
+  G.varu.vetsus = { kohad, saada, kes: () => kusi?.g || null, lopp };
+  return {
+    id: 'vetsus', seesKa: 1, start() { kusi = null; nahtud = null; oota = 25; }, cont() { kusi = null; nahtud = null; oota = 25; },
+    tick(dt, t) {
+      const f = P.f; if (kusi) { const k = kusi, g = k.g; if (k.f !== f || g.own || g.job || g.kodu !== k.k || !G.crew.includes(g)) return lopp(); k.t += dt; const kohal = H(g.p.x - k.q.x, g.p.z - k.q.z) < .5; if (!kohal) { if (k.t > 14) lopp(); return; } if (!k.s) { k.s = .01; if (Math.random() < .7) G.say(g, pick(SONA[k.q.liik]), 2); } k.s += dt; if (k.s > .9 && k.s < 5.4) { const s = Math.sin(g.face), c = Math.cos(g.face); if ((k.n -= dt) < 0) { k.n = .05; G.puff(V(g.p.x + s * .2, g.p.y + .8, g.p.z + c * .2), 1, 0xe8d050, { sp: .06, up: .5, g: 8, s: .022, life: .42, v: V(s * 1.5, .2, c * 1.5) }); } if (!k.h) { k.h = 1; if (g.p.distanceTo(P.p) < 7) G.fx(k.q.liik == 'aken' ? 'susin' : 'splash'); } } if (k.s > 6) { if (k.q.liik == 'pott' && g.p.distanceTo(P.p) < 7) G.fx('splash'); lopp(); } return; }
+      if (!f || G.S.lugu || G.lugu1 || P.sc && !P.sc.iste || G.cine || !G.crew.length) return; if ((oota -= dt) > 0) return; oota = rnd(28, 55); const l = G.crew.filter(g => g.f === f && g.ootel !== f && !g.own && !g.job && !g.st && g.kodu); if (l.length) saada(pick(l));
+    }
+  };
+});

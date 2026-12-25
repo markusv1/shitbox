@@ -7,11 +7,11 @@ Osa(G => {
   const e = $('suund'), nool = e.querySelector('i'), txt = e.querySelector('span'); let oige = 0; // how far the arrow is turned
 
   // ---------- where to
-  let pakub = null, pakT = 0, siht = null, sihtK = '';
+  const eiPaku = () => !!G.varu.ala || !!G.S.telefon?.laisk || !!G.S.telefon?.ise; let pakub = null, pakT = 0, siht = null, sihtK = '';
   function kuhu() { // the step of the running mission first, then what was chosen
     if (W.ilm || G.jatkub) return null; /* his own mission is still on its way: no other one is offered */ const s = G.S.kaart?.siht, l = G.looMark?.(), u = s && String(s.id).startsWith('ules:') ? W.ules[String(s.id).slice(5)] : null;
     if (l && Number.isFinite(l[0]) && Number.isFinite(l[2])) return { id: 'lugu', nimi: String(l[3] || 'siia'), x: l[0], y: l[1], z: l[2], liik: 'lugu', ...(Number.isFinite(l[4]?.kork) ? { kork: l[4].kork } : {}) }; if (s && G.S.kaart.juhib === 0 && !G.lugu1) return null; /* put to sleep on the map */ if (s && G.S.kaart.juhib !== 0 && !(u && G.lugu1)) return { id: s.id, nimi: s.nimi, x: s.x, z: s.z, liik: 'siht', u, ...(s.uks ? { uks: s.uks } : {}) }; if (W.tuba || G.lugu1) return null;
-    return pakub && { id: 'ules:' + pakub.id, nimi: '★ ' + pakub.nimi, x: pakub.x, z: pakub.z, liik: 'pakub', u: W.ules[pakub.id] };
+    return pakub && !eiPaku() && { id: 'ules:' + pakub.id, nimi: '★ ' + pakub.nimi, x: pakub.x, z: pakub.z, liik: 'pakub', u: W.ules[pakub.id] };
   }
   // ---------- inside a house: { x, z } to walk to, siin: the goal itself is in this room, else tekst says which door, lift or stairs; null when nobody can tell
   let eelmine = '', kus1 = ''; let tabel = null; const uksed = new Map(), teab = k => uksed.get(k) || (([a, b]) => tabel?.[a]?.[b])(k.split(':')), /* what l4/andmed/uksed.json says of rooms he has not seen (tools/l4/uksed.js) */ VALJA = /õue|välja|tänavale|hoovi|alla/i; // the doors of the rooms seen so far: 'place:room' -> [to]
