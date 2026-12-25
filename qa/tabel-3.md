@@ -91,3 +91,19 @@ N.3 continuing restarts the current sub-step.
 | Stranger's car, police, Volvo, scooter, ferry | yes | phone, pc | partly | closing while arrested cancels the arrest |
 | Rubber boat | yes | pc | yes | |
 | Supermarkets, markets, kiosks, petrol, bars, cafes, buses, trains | not yet | | | |
+
+## Tallinn outside missions, final (release commit c8bff00 unless marked older)
+
+| place or ride | works | as whom, screen | commit | faults |
+|---|---|---|---|---|
+| Sikupilli Prisma (the only trolley shop) | yes | phone, pc | c8bff00 | |
+| Rimi T1, Kristiine, Järve, Nurmenuku, Mustamäe Keskus | yes | phone, pc | c8bff00 | |
+| Lasnamäe Centrum, Rocca | partly | phone or pc | mixed | Rocca pc not confirmed |
+| Generated Rimi, Selver, Coop | 32 of 41 per screen, rest not confirmed | phone, pc | older | some doors lead only to a stairwell or flat |
+| Kiosks and petrol stations | 34 of 58, rest not confirmed | pc | 06233e7 | |
+| Markets (7), alcohol shops (9) | yes | phone, pc | older | |
+| Burger King Balti jaam | yes (no order tried) | Torja phone | c8bff00 | |
+| Other burger places (35) | yes | Torja phone, pc | 1c33eb0 | |
+| Bars, cafes: 11 on c8bff00, 13 older | yes | Torja phone (older also pc) | mixed | the rest of 112 not verified |
+| Buses, one train | yes | Torja phone | c8bff00 | |
+| Trams, other bus and train lines, taxi | yes | Torja phone, pc, some side | older | no ticket button while standing |
