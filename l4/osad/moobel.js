@@ -129,7 +129,7 @@ else Osa(G => {
   const paiguta = (f, x, y, z, a, k, o = {}) => { const h = G.koht(f, x, z, a); oma = { k, t: G.t, ...o }; const d = Math.hypot(h.x - P.p.x, h.z - P.p.z), yaw = d > .2 ? Math.atan2(h.x - P.p.x, h.z - P.p.z) : cvYaw(); P.sc = { x: h.x, y: f.y + y, z: h.z, face: h.face, pose: asend, eye: k == 'pikali' ? .35 : k == 'hyppa' ? .9 : 1, cam: k == 'pikali' ? [yaw, .6, 2.2] : k == 'hyppa' ? [yaw, .28, 2.6] : k == 'kusi' ? [yaw + .7, .6, 2] : undefined, iste: 1, moobel: 1, out: [P.p.x, P.p.y, P.p.z, P.face] }; };
   const cvYaw = () => G.cv.yaw;
   const pysti = () => { if (P.sc?.moobel) G.pysti(); oma = null; };
-  const istuK = (f, q) => { const e = .02; return [q.x + Math.sin(q.a) * e, q.y + (q.o?.h && q.n == 'baaripukk' ? q.h : q.n == 'baaripukk' ? .75 : q.n == 'pink' ? .46 : .45), q.z + Math.cos(q.a) * e, q.a]; };
+  const istuK = (f, q) => { const e = .02; return [q.x + Math.sin(q.a) * e, q.y + (q.n == 'baaripukk' ? (q.h > .5 ? q.h : .75) : q.n == 'pink' ? .46 : .45), q.z + Math.cos(q.a) * e, q.a]; };
   // ---------- things that open: a moving leaf or drawer over the front, with what is inside, in the frame of the prop (front +z)
   const geo = l => { const P0 = [], N = [], C = [], c = new T.Color(); for (const [g0, col, x, y, z, rx = 0] of l) { const g = g0.toNonIndexed(); if (rx) g.rotateX(rx); g.translate(x, y, z); c.set(col); P0.push(...g.attributes.position.array); N.push(...g.attributes.normal.array); for (let i = 0; i < g.attributes.position.count; i++) C.push(c.r, c.g, c.b); g.dispose(); g0.dispose(); } const b = new T.BufferGeometry(); b.setAttribute('position', new T.Float32BufferAttribute(P0, 3)); b.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); b.setAttribute('color', new T.Float32BufferAttribute(C, 3)); return b; };
   const B = (w, h, d) => new T.BoxGeometry(w, h, d), Cy = (r, h, r1 = r) => new T.CylinderGeometry(r1, r, h, 10);
@@ -187,7 +187,7 @@ else Osa(G => {
   }
   const puhu = (f, q, h, c, n = 8, o) => { const [X, Z] = linn(f, q.x + Math.sin(q.a) * q.d * .3, q.z + Math.cos(q.a) * q.d * .3); G.puff(new T.Vector3(X, f.y + q.y + h, Z), n, c, o || { sp: .6, up: .8, g: .6, s: .07, life: 1.1, grow: 1.5 }); };
   const aur = (f, q, h) => puhu(f, q, h, 0xeeeeee, 14, { sp: .2, up: .7, g: -.4, s: .08, life: 1.6, grow: 2.5 });
-  const teleri = (f, q) => { const o = olek(q), v = q.o?.vana, s = q.o?.sein, m = new T.Mesh(new T.PlaneGeometry(v ? .5 : 1.2, v ? .41 : .68), new T.MeshBasicMaterial()), x = v ? -.06 : 0, z = v ? .216 : .031, c = Math.cos(q.a), n = Math.sin(q.a); m.position.set(q.x + x * c + z * n, q.y + (v ? .775 : s ? .36 : .83), q.z - x * n + z * c); m.rotation.y = q.a; f.K.g.add(m); return o.ekr = m; };
+  const teleri = (f, q) => { const o = olek(q), v = Math.abs(q.h - 1.249) < 1e-4, s = Math.abs(q.h - 1.248) < 1e-4, m = new T.Mesh(new T.PlaneGeometry(v ? .5 : 1.2, v ? .41 : .68), new T.MeshBasicMaterial()), x = v ? -.06 : 0, z = v ? .216 : .031, c = Math.cos(q.a), n = Math.sin(q.a); m.position.set(q.x + x * c + z * n, q.y + (v ? .775 : s ? .36 : .83), q.z - x * n + z * c); m.rotation.y = q.a; f.K.g.add(m); return o.ekr = m; };
   const VARV = [0x3a6ea8, 0x4a8a5a, 0x8a4a4a, 0x7a8aa0, 0xa8608a, 0x8a6a3a, 0x3aa0a0, 0x6a4a9a, 0xc8d0d4];
   function tegu(f, q, a) {
     const o = olek(q), h = Math.min(q.h, 1.8);
@@ -257,6 +257,7 @@ else Osa(G => {
   return {
     id: 'moobel', seesKa: 1, fresh: () => ({ vets: 0, dush: 0, und: 0, kapid: 0, vett: 0, sitt: 0, lilli: 0, mang: 0 }), start() { oma = null; sober = []; lahti.length = 0; mark(); }, cont() { oma = null; sober = []; lahti.length = 0; },
     tick(dt) {
+      const tv = W.asjad?.telekas; if (tv?.teeb && !tv.teeb.moob) { const t0 = tv.teeb, t1 = (g, A, o) => { const r = t0.call(tv, g, A, o); return o?.vana ? { h: 1.249 } : o?.sein ? { h: 1.248 } : r; }; t1.moob = 1; Object.assign(t1, { jook: t0.jook }); tv.teeb = t1; } // which telly it is, told by its height
       liiguta(dt); pagas(dt); if (oma && !P.sc?.moobel) { if (oma.k == 'pott' || oma.k == 'kusi') kinni(olek(oma.q).o); oma = null; } // got up by the button of the core
       if (oma) { const age = G.t - oma.t; if (oma.k == 'pott' && oma.punn > 0) { oma.punn -= dt; const m = G.ALL[G.who].m; m.torso.rotation.x = .35; }
         if (oma.k == 'kusi') { const { f, q } = oma, N0 = G.varu.nupud; if (!oma.kuiv) { if (N0) N0.kusi = Math.max(0, N0.kusi - dt * 30); const [X, Z] = linn(f, q.x + Math.sin(q.a) * .38, q.z + Math.cos(q.a) * .38), [X1, Z1] = linn(f, q.x + Math.sin(q.a) * .06, q.z + Math.cos(q.a) * .06); if (age < oma.kest - .2) G.puff(new T.Vector3(X, f.y + q.y + .82, Z), 2, 0xf6d93a, { sp: .03, up: .1, g: 5, s: .022, life: .4, v: new T.Vector3((X1 - X) * 2.6, .1, (Z1 - Z) * 2.6) }); } if (age > oma.kest) { const k = oma.kuiv; if (!k) tomba(); else kinni(olek(q).o); pysti(); } }
