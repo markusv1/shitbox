@@ -33,19 +33,19 @@ Tehtud käsitsi: klahvide või pulgaga, ainult ekraanil pakutud nupud, päris s�
 | barst | ütle kiirabile et oled arst | Boge | bpalja | jah | Boge: telefon, arvuti, külili | stress tappis ülesande lõpus | 35adb90c, 8b306bec |
 | jook | joo õlu ära | kõik |  | jah | Alx: telefon, arvuti, külili | - | - |
 | music | pane muss käima | kõik |  | jah | Alx: telefon, külili | - | - |
-| kott | otsi üles spordikott | kõik | | | | | |
-| nokk | löö keegi nokki | kõik | | | | | |
-| suva | peksa suvakaid | kõik | | | | | |
-| asc | press X to ascend | peale Alxi | | | | | |
+| kott | otsi üles spordikott | kõik |  | jah | Kak: telefon, arvuti, külili | nool saatis heinapallide ringile, kuigi kott oli mujal | 102bd20a |
+| nokk | löö keegi nokki | kõik |  | jah | Kak: telefon | - | - |
+| suva | peksa suvakaid | kõik |  | jah | Kak: telefon | peksus kukub elu kiiresti (mängu reegel, nii jäänud) | - |
+| asc | press X to ascend | peale Alxi |  | jah | Kak: telefon | tekst ütles "vajuta X", nupu peal on "Ascend" | 102bd20a |
 | tynn | viska keegi tünni | kõik |  | jah | Alx: telefon, külili | maja nurgast järve poolt ei saanud noole järgi mööda | e6dd5974 |
 | lend | lenda propelleriga üle maja | kõik | viis shotti | jah | Alx: külili | - | - |
 | roof | kuse katuselt tiiki | kõik |  | jah | Alx: külili | - | - |
-| car | sõida autoga tiiki | kõik | | | | | |
+| car | sõida autoga tiiki | kõik |  | jah | Kak: telefon, arvuti, külili | nool viis läbi lipuvarda | 102bd20a |
 | vihtS | vihtlema | kõik |  | jah | Alx: telefon, külili | täis kätega ei saanud vihta võtta | e6dd5974 |
 | sheep | vii lammas sauna | kõik |  | jah | Alx: külili | stress näitas jooma, lammas süles | e6dd5974 |
-| blackout | 3 Laudurit minuti jooksul | kõik | | | | | |
-| seen | söö seeni | kõik | | | | | |
-| clothes | leia kõik riided ja soengud | kõik | | | | | |
+| blackout | 3 Laudurit minuti jooksul | kõik |  | jah | Kak: telefon, arvuti | - | - |
+| seen | söö seeni | kõik |  | jah | Kak: telefon, arvuti | - | - |
+| clothes | leia kõik riided ja soengud | kõik |  | jah | Kak: telefon (11/11) | nool keerutas toas, trepi all ja redeli juures | 102bd20a |
 | blong | too Bogele longerot | peale Boge |  | jah | Torja: telefon, arvuti, külili | "siin" liiga vara; Boge tünnis ei öeldud, mida teha | e6dd5974 |
 | blaud | anna Bogele Laudurit | peale Boge |  | jah | Torja: telefon, arvuti | - | - |
 | blamb | too Bogele lammas | peale Boge |  | jah | Torja: telefon, arvuti | lambaaia juures jäi nool aia taha | e6dd5974 |
