@@ -10,7 +10,8 @@ All runs here "without a browser" up to 04:45 UTC did not draw, so they could no
 
 After the cure, at ba8a19be and 2a95c8d4 (the same code), with drawing:
 - first press on 126 doors of handmade places and 53 of ordinary houses: all lead in, no error;
-- real browser, 390x664, taps: 10 places (the four main ones, zoo, church, station, market...) and 3 houses: 13 of 13 in at the first tap, 13 out;
+- real browser, 390x664, taps: 10 places (Kolm Lõvi, Alx, Prisma Sikupilli, Viru, church, Kai, station, Raekoda, market, elephant house) and 3 houses: 13 of 13 in at the first tap, 13 out; then HC Gym, KUMU, T1, Linnahall, the zoo gate, the polar bears, Noblessner and Põhjala: 8 of 8 in at the first tap, 5 of 5 pressed ways out worked (three have names of their own, see the next line);
+- the way out of every room of every handmade place: 525 rooms, 383 have a door to the outside, all 383 lead out; none is without any door;
 - continuing in 318 rooms, all six sixths of the places: 317 in the same room on the same spot, 1 of them 2.2 m off (glehniloss:yla);
 - 180 times from one room to another right after continuing: all arrived.
 
