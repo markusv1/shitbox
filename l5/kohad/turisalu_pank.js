@@ -9,7 +9,7 @@
       let s = 23; const juh = () => (s = s * 16807 % 2147483647) / 2147483647;
       for (let x = -60; x <= 60; x += 4) AST.forEach((t, i) => {
         const a = serv(x, t - 4.5) - juh() * 1.2, b = Math.max(a + 1.8, serv(x, t)), y1 = t - abs + (i < AST.length - 1 ? juh() * .7 - .4 : 0), u = x + juh() * .6 - .3;
-        K.box(u - 2.1, y1 - 5.4, a + .25, u + 2.1, y1, b, M(VARV[i]));
+        K.box(u - 2.1, Math.min(y1 - 5.4, maa(u, a + .25) - .5), a + .25, u + 2.1, y1, b, M(VARV[i]));
         // thin beds of stone: grey limestone on top, greenish and brown lower down
         let y = y1; for (let k = 0; k < 5; k++) { const h = .35 + juh() * .7, d = juh() * .5 - (k ? .15 : .35), v = i > 2 ? [0xd2ccb8, 0xaca690, 0x918b78, 0xc0b89e, 0x777264] : i > 0 ? [0xa89a74, 0x8f8a70, 0xbab092, 0x7a6e54, 0xa39a84] : [0x6f7a5a, 0x7c7458, 0x8a8468, 0x5f6a50, 0x938a70]; K.box(u - 2 - juh() * .5, y - h, a - d, u + 2 + juh() * .5, y - .02, a + .4, M(v[(k * 2 + i + (juh() < .25)) % 5]), false); y -= h; }
       });

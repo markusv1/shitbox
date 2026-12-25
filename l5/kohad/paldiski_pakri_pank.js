@@ -16,7 +16,7 @@
       let s = 11; const juh = () => (s = s * 16807 % 2147483647) / 2147483647;
       for (let z = -66; z <= 66; z += 4) AST.forEach((t, i) => {
         const a = serv(z, t - 4.5) - juh() * 1.4, b = Math.max(a + 1.8, serv(z, t)), y1 = t - abs + (i < 4 ? juh() * .7 - .4 : 0), v = z + juh() * .6 - .3;
-        K.box(a + .25, y1 - 5.6, v - 2.1, b, y1, v + 2.1, M(VARV[i]));
+        K.box(a + .25, Math.min(y1 - 5.6, maa(a + .25, v) - .5), v - 2.1, b, y1, v + 2.1, M(VARV[i]));
         // thin beds of stone, each sticking out its own way
         let y = y1; for (let k = 0; k < 5; k++) { const h = .35 + juh() * .75, d = juh() * .5 - (k ? .15 : .35); K.box(a - d, y - h, v - 2 - juh() * .5, a + .4, y - .02, v + 2 + juh() * .5, M([0xc9c2ac, 0xa59e8a, 0x8a8474, 0xb8ae96, 0x6f6a5e][(i + k * 2 + (juh() < .25)) % 5]), false); y -= h; }
         if (i == 0) for (let k = 0; k < 2; k++) { const d = .6 + juh() * 1.6; K.kastR(a - 2 - juh() * 7, z - 2 + juh() * 4, juh() * 3, d / 2, d / 2, -abs - .5, -abs + d * .8, M(k % 2 ? 0x8a857a : 0x9d9788), false); }
