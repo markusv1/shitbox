@@ -6,6 +6,7 @@ const Models = (() => {
   const tones = [[232, 176, 142], [214, 150, 118], [245, 200, 170], [190, 128, 98], [225, 160, 140], [168, 112, 88]];
   function shimmer() { for (let i = 0; i < 36; i++) { const c = tones[Math.random() * tones.length | 0]; px.set([c[0], c[1], c[2], 255], i * 4); } mosaic.needsUpdate = true; } shimmer();
   const blurS = new T.SpriteMaterial({ map: mosaic }), blurM = new T.MeshBasicMaterial({ map: mosaic });
+  const puus = new T.Vector3(), silm = new T.Vector3(); function katab(r, s, cam) { puus.set(0, this.position.y, 0).applyMatrix4(this.parent.matrixWorld); const d = Math.hypot(this.position.x, this.position.z) * this.parent.matrixWorld.getMaxScaleOnAxis(); silm.setFromMatrixPosition(cam.matrixWorld).sub(puus).setLength(d).add(puus); this.matrixWorld.setPosition(silm); }
 
   function man({ skin = 0xe8b48e, hair = 0x5b3a22, hairStyle = 'short', belly = 1, stache = true, beard = false, height = 1, muscle = false, fit = false, longBeard = false, goatee = false, woman = false, suit = 0xc2413a, towel = false } = {}) {
     if (woman) { stache = beard = false; belly = -.6; }
@@ -27,7 +28,7 @@ const Models = (() => {
     if (fit) for (const a of [armL, armR]) mesh(sph(.1), S, 0, -.17, .025, a).scale.set(.95, 1.2, 1);
     for (const a of [armL, armR]) mesh(sph(.055, 7, 5), S, 0, -.33, 0, a.userData.k); for (const l of [legL, legR]) mesh(new T.BoxGeometry(.09, .06, .22), S, 0, -.42, .05, l.userData.k);
     const hand = new T.Group(); hand.position.set(0, -.34, .02); armR.userData.k.add(hand);
-    const blur = new T.Sprite(blurS); blur.position.set(0, .82, .2); blur.scale.set(.3, .3, 1); body.add(blur);
+    const blur = new T.Sprite(blurS); blur.position.set(0, .82, .2); blur.scale.set(.3, .3, 1); blur.onBeforeRender = katab; body.add(blur);
     World.bake(g); return { g, body, torso, head, hairG, armL, armR, legL, legR, hand, blur, beardG, fit, wear: {} };
   }
   function womanBody(t, S, C, towel) { // swimsuit or sauna towel, always covered
@@ -65,7 +66,7 @@ const Models = (() => {
     kirsad(a) { return [a.legL, a.legR].flatMap(p => [mesh(cyl(.108, .085, .36, 9), M.black, 0, -.2, 0, p.userData.k), mesh(new T.BoxGeometry(.13, .11, .28), M.black, 0, -.41, .05, p.userData.k)]); },
     pyksid(a) { const m = mat(0x4a5238), w = mesh(cyl(.225, .235, .2, 10), m, 0, -.03, 0, a.torso); w.scale.z = .92; return [w, ...[-1, 1].map(s => mesh(sph(.136), m, s * .085, -.05, -.092, a.torso)), ...[a.legL, a.legR].flatMap(p => [mesh(cyl(.12, .1, .42), m, 0, -.2, 0, p), mesh(sph(.1), m, 0, 0, 0, p.userData.k)])]; },
     mantel(a) { const c = new T.MeshLambertMaterial({ color: 0x24242b, side: T.DoubleSide }), e = mat(0x34343c), g = .34, open = (r1, r2, h, y, sz, gp) => { const k = mesh(new T.CylinderGeometry(r1, r2, h, 14, 1, true, gp, Math.PI * 2 - gp * 2), c, 0, y, 0, a.torso); k.scale.z = sz; return k; }; const out = [open(.27, .275, .5, .33, .84, .5), open(.274, .4, .84, -.32, .84, .5)]; const yk = mesh(sph(.268), c, 0, .55, -.022, a.torso); yk.scale.set(1.08, .42, .84); out.push(yk); for (const s of [-1, 1]) { const l = mesh(new T.BoxGeometry(.09, .34, .025), e, s * .13, .4, .222, a.torso); l.rotation.z = s * .22; out.push(l, mesh(sph(.105, 9, 7), c, s * .27, .5, 0, a.torso)); } const col = mesh(new T.CylinderGeometry(.17, .15, .12, 10, 1, true, .7, Math.PI * 2 - 1.4), c, 0, .63, -.01, a.torso); out.push(col); for (const p of [a.armL, a.armR]) out.push(mesh(cyl(.108, .112, .32, 8), c, 0, -.12, 0, p), mesh(cyl(.08, .088, .25, 8), c, 0, -.1, 0, p.userData.k)); return out; },
-    suits(a) { const g = new T.Group(); g.position.set(.035, .115, .17); g.rotation.set(-.12, .22, 0); a.head.add(g); const m = [mesh(cyl(.026, .026, .1, 9).rotateX(Math.PI / 2), mat(0xd9913f), 0, 0, .05, g), mesh(cyl(.026, .026, .26, 9).rotateX(Math.PI / 2), M.white, 0, 0, .23, g), mesh(cyl(.027, .025, .045, 9).rotateX(Math.PI / 2), mat(0x8f8f8f), 0, 0, .38, g), mesh(sph(.024, 7, 5), new T.MeshBasicMaterial({ color: 0xff6a1a }), 0, 0, .4, g)]; return m; },
+    suits(a) { const g = a.sigar = new T.Group(); g.position.set(.035, .115, .17); g.rotation.set(-.12, .22, 0); a.head.add(g); const m = [mesh(cyl(.026, .026, .1, 9).rotateX(Math.PI / 2), mat(0xd9913f), 0, 0, .05, g), mesh(cyl(.026, .026, .26, 9).rotateX(Math.PI / 2), M.white, 0, 0, .23, g), mesh(cyl(.027, .025, .045, 9).rotateX(Math.PI / 2), mat(0x8f8f8f), 0, 0, .38, g), mesh(sph(.024, 7, 5), new T.MeshBasicMaterial({ color: 0xff6a1a }), 0, 0, .4, g)]; return m; },
     slides(a) { return [a.legL, a.legR].flatMap(p => [mesh(new T.BoxGeometry(.12, .03, .27), M.white, 0, -.455, .05, p.userData.k), mesh(new T.BoxGeometry(.125, .05, .09), M.white, 0, -.4, .09, p.userData.k)]); }
   };
   function viht() { const o = new T.Group(), lf = mat(0x5d9a35), l2 = mat(0x7db648); mesh(cyl(.022, .026, .26, 6), M.wood, 0, .1, 0, o); for (let i = 0; i < 16; i++) { const a = i * 2.4, k = mesh(new T.OctahedronGeometry(.085, 0), i % 2 ? lf : l2, Math.cos(a) * (.03 + i * .005), .24 + i * .023, Math.sin(a) * (.03 + i * .005), o); k.scale.set(1, 1.5, .45); k.rotation.set(a, a * 2, 0); } return o; }
