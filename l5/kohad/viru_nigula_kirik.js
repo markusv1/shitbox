@@ -30,6 +30,7 @@
       P.kolm(VA, [-4.6, 4, 13.5], [.6, 4, 13.5], [-2, 6.2, 13.5]); const u = maa(-2, 14); aken(P, -2, Math.max(0, u), 13.5, 0, 1.9, 3.3, 0x5a3424);
       P.lopp();
       K.uks(-2, 13.6, 0, { to: 'kirik', label: 'Astu kirikusse', w: 1.8 });
+      K.tegu({ id: 'torniuks', x: -18.9, z: 0, y: maa(-18.9, 0), r: 1.3, label: 'Proovi torniust', fn: () => G().say(G().P, K.pick(['lukus. köstril on võti', 'sisse saab lõuna poolt']), 2.4) });
       { const h = maa(3, 15); K.inimene({ x: 3, z: 15, y: h, a: -.5, nimi: 'köster Aavo', pose: 'seisab', jutt: ['vanim kivikirik siinkandis', 'torn sai uue tipu, ilus v', 'kabel on üle põllu, ida pool', 'talvel peame teenistust väikses toas'], look: { age: 61, hair: 0xb8b4ac, top: 0x2a2a30 } }); }
     },
     sees: {

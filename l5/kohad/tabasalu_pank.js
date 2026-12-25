@@ -11,7 +11,7 @@
       let e = [-24, serv(-24) + .8];
       for (let x = -21; x <= 24; x += 3) { const q = [x, serv(x) + .8], n = 6; for (let i = 0; i < n; i++) { const a = e[0] + (q[0] - e[0]) * i / n, b = e[0] + (q[0] - e[0]) * (i + 1) / n, z = e[1] + (q[1] - e[1]) * (i + .5) / n, y = maa((a + b) / 2, z); K.takista(a, y - 1, z - .12, b, y + 1.1, z + .12); B(a, y + .95, z - .05, b, y + 1.05, z + .05, LAUD); B(a, y + .5, z - .03, b, y + .57, z + .03, LAUD); }
         const y = maa(e[0], e[1]); B(e[0] - .07, y - .4, e[1] - .07, e[0] + .07, y + 1.08, e[1] + .07, TU);
-        for (let k = 0; k < 3; k++) { const z = e[1] - 2.2 - k * 2.3, h = maa(e[0] + 1.5, z); const s = K.mesh(new T.BoxGeometry(2.4 + K.rnd() * 1.4, .7, 1.6), c([PAE, 0xb0a890, 0xd2ccb8][k]), e[0] + 1.5, h - .45, z); s.rotation.y = K.rnd() - .5; }
+        { const z = e[1] - 2.4, k = (x + 21) / 3 % 3, h = maa(e[0] + 1.5, z); const s = K.mesh(new T.BoxGeometry(2.4 + K.rnd() * 1.4, 1.1, 1.6), c([PAE, 0xb0a890, 0xd2ccb8][k]), e[0] + 1.5, h - .25, z); s.rotation.y = K.rnd() - .5; }
         e = q; }
       const y = maa(e[0], e[1]); B(e[0] - .07, y - .4, e[1] - .07, e[0] + .07, y + 1.08, e[1] + .07, TU);
       // telescope on the deck

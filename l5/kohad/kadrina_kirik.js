@@ -26,6 +26,7 @@
       K.takista(-4.2, -3, -8, 4.2, 24, 0); K.takista(-9.3, -3, -26, 9.3, 9, -1.5); K.takista(-5.2, -3, -36, 5.2, 8, -26); for (const s of [-1, 1]) K.takista(Math.min(s * 9, s * 11.6), -3, -17, Math.max(s * 9, s * 11.6), 4, -13);
       K.pind(-1.8, 0, 1.8, 1.6, .06); K.box(-1.8, -2, 0, 1.8, .06, 1.6, K.mat(NURK), false);
       K.uks(0, .1, 0, { to: 'kirik', label: 'Astu kirikusse', w: 2.4 });
+      for (const s of [-1, 1]) K.tegu({ id: 'kylguks' + (s + 1), x: s * 12.3, z: -15, r: 1.3, label: 'Proovi küljeust', fn: () => K.G.say(K.G.P, K.pick(['lukus. peauks on ees', 'siit käib ainult köster']), 2.4) });
     },
     kauge(K) { K.G?.W?.ground(79071, 7720); kere(K, 0); },
     sees: {

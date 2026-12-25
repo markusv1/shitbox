@@ -27,6 +27,7 @@
       const silt = (alu, x, y, z, w, h, a = 0) => { const g = new T.PlaneGeometry(w, h), uv = g.attributes.uv; for (let k = 0; k < uv.count; k++) uv.setY(k, uv.getY(k) / 2 + alu); K.mesh(g, M, x, y, z).rotation.y = a; };
       silt(0, 0, 3.4, 1.9, 3, .38); silt(.5, 0, 3.4, -10.2, 3.4, .42, PI);
       K.tegu({ id: 'uks', x: 0, z: 3, y: maa(0, 3), r: 1.2, label: 'Koputa muuseumisse', fn() { const g = G(); g.varu?.helid?.mangi('sammud', g.P.p.x, g.P.p.z, .8); g.say(g.P, K.pick(['KOP KOP', 'silt: tuleme kohe', 'keegi nohises sees']), 2.4); } });
+      K.tegu({ id: 'tagauks', x: 0, z: -10.7, y: maa(0, -11.6) + .25, r: 1, label: 'Katsu ust', fn() { const g = G(); g.fx?.('clank'); g.say(g.P, K.pick(['lukus. sisse käib teiselt poolt', 'link jäi pihku. pane tagasi', 'keegi on seest haagi ette pannud']), 2.4); } });
       // the platform between the house and the rails
       const py = maa(0, -11.6) + .25; B(-20, py - 1.2, -12.9, 20, py, -10.4, 0x97948d); K.pind(-20, -12.9, 20, -10.3, py); B(-20, py, -12.9, 20, py + .012, -12.7, 0xe6c22e);
       for (const x of [-7, 7]) { B(x - .9, py + .4, -10.95, x + .9, py + .47, -10.5, 0x2f4a30); B(x - .9, py + .6, -10.5, x + .9, py + .95, -10.44, 0x2f4a30); for (const d of [-.75, .7]) B(x + d, py, -10.9, x + d + .06, py + .4, -10.55, 0x33363b); K.takista(x - .9, py, -10.95, x + .9, py + .45, -10.44); K.iste(x, -10.75, PI, { h: .47, y: py }); }
