@@ -1,1 +1,1 @@
-Ules({ id: 'puumaha_nomme', nimi: 'Puu maha: Nõmme', lugu: 'puumaha', koht: [-3251.4, 0, 4714.8], r: 4.5, nupp: 'Võta puu maha', todo: 'kolm puud Nõmmel, kool kõrval vaatab, mööda kõigest mis katki läheb', korda: true });
+Ules({ id: 'puumaha_nomme', nimi: 'Puu maha: Nõmme', lugu: 'puumaha', koht: [-3247.4, 0, 4716.6], r: 4.5, nupp: 'Võta puu maha', todo: 'kolm puud Nõmmel, kool kõrval vaatab, mööda kõigest mis katki läheb', korda: true });

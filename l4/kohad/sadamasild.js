@@ -106,7 +106,7 @@
     // small helpers for things to do
     const pick = l => l[Math.random() * l.length | 0], suu = (K, x, y, z) => ({ p: K.g.localToWorld(new T.Vector3(x, y, z)) }), utle = (K, o, t, s = 2.4) => K.G.say(o, t, s), mina = (K, t, s = 2.4) => K.G.say(K.G.P, t, s);
     const kord = (K, k, l) => l[K.o[k] = ((K.o[k] ?? -1) + 1) % l.length]; // jokes in turn, none twice in a row
-    const joo = (K, n, txt, p = 40) => { const g = K.G; if (g.S) g.S.drunk = Math.min(70, Math.max(0, (g.S.drunk || 0) + n)); g.fx?.(n > 0 ? 'gulp' : 'pick'); g.add(p, txt); };
+    const joo = (K, n, txt, p = 40) => { const g = K.G; if (g.S) g.S.drunk = Math.min(100, Math.max(0, (g.S.drunk || 0) + n)); g.fx?.(n > 0 ? 'gulp' : 'pick'); g.add(p, txt); };
     const osta = (K, e, kes, fn) => { if (!K.G.maksa(e)) return utle(K, kes, kord(K, 'vaene', ['raha pole, sild ei liigu', 'su kaart vajus põhja', 'võlgu käib siin ainult kapten']), 2.6); K.G.fx?.('cash'); fn(); };
     const inim = (K, o) => { const p = K.inimene(o); return p?.p ? p : suu(K, o.x, o.y || 0, o.z); };
     const hoia = (K, [x, z, a, y], sek, pose, cam, parast) => { const g = K.G, q = g.koht?.(K, x, z, a); if (!q || g.P.sc) return; if (y != null) q.y = K.g.localToWorld(new T.Vector3(x, y, z)).y; const s = g.P.sc = { ...q, pose, cam, ...(cam[3] != null ? { eye: cam[3] } : {}), out: [q.x, q.y, q.z, q.face] }; g.hiljem(sek, () => { if (g.P.sc === s) g.P.sc = null; parast?.(); }); };

@@ -66,26 +66,19 @@ Kali Vana Hea;energia;0;1.4;0;kaine;naer;#4a2a10;#d8b060;p;vanaema lubab;mul on 
     g.beginPath(); if (i % 4 == 0) g.arc(32, 45, 6, 0, 7); else if (i % 4 == 1) { g.moveTo(24, 50); g.lineTo(32, 38); g.lineTo(40, 50); } else if (i % 4 == 2) g.rect(25, 41, 14, 8); else { g.ellipse(32, 45, 10, 4, 0, 0, 7); } g.fill();
     g.font = '9px sans-serif'; g.fillText(p.vol + '%', 32, 57); g.restore();
   }
-  const KUJU = { p: [.042, .17, .016, .08], l: [.05, .14, .016, .05], c: [.038, .15, .034, .006], v: [.04, .18, .014, .11], k: [.046, .15, .018, .06] }; // radius, body, neck radius, neck
-  const lisa = (B, geo, x, y, z, ry, col, cell) => { const c = geo.index ? geo.toNonIndexed() : geo, p = c.attributes.position, n = c.attributes.normal, u = c.attributes.uv, ca = Math.cos(ry), sa = Math.sin(ry); for (let i = 0; i < p.count; i++) { const X = p.getX(i), Z = p.getZ(i); B.p.push(x + X * ca + Z * sa, y + p.getY(i), z - X * sa + Z * ca); B.n.push(n.getX(i) * ca + n.getZ(i) * sa, n.getY(i), -n.getX(i) * sa + n.getZ(i) * ca); B.c.push(col.r, col.g, col.b); B.u.push(cell[0] + u.getX(i) * cell[2], cell[1] + u.getY(i) * cell[3]); } };
+  // the shapes are level 1's (pudelid.js): the favourites as they are there, our own brands in the same shapes with their own labels
+  const LEMMIK = { 'Laudur': 'laua', 'Viru Vägev': 'viru', 'Monster roheline': 'monster', 'Longero klassik': 'longero', 'Znero': 'znero' };
+  const vorm = p => p.liik == 'viin' ? p.kuju == 'l' ? 'viru' : 'laua' : p.liik == 'energia' ? p.kuju == 'c' ? 'monster' : 'laua' : p.liik == 'longero' || p.liik == 'siider' ? 'longero' : p.liik == 'olu' ? 'beer' : 'laua';
+  const jook = p => LEMMIK[p.nimi] || window.Pudelid.margi(p.k, { kuju: vorm(p), silt: (g, w, h) => sildiJoon(g, 0, 0, w, h, p), keha: p.keha, ...(vorm(p) == 'laua' && p.liik != 'viin' ? { klaas: p.keha } : {}) });
 
   Osa(G => {
-    const { T, P, W, say, toast, add, op, pick, clamp } = G, KAUP = TABEL, VALGE = [.5, 1 - 490 / 512, 0, 0], col = new T.Color(), leia = k => KAUP.find(p => p.k == k);
+    const { T, P, W, say, toast, add, op, pick, clamp } = G, KAUP = TABEL, leia = k => KAUP.find(p => p.k == k);
     const J = () => { const s = G.S.alko; if (!s || !s.kott) G.S.alko = { kott: [], paev: 1, kell: null, dok: 0, maits: 0, ostud: 0, kiire: 0, ...s }; return G.S.alko; };
-    const lahti = () => { const h = G.S.kell; return h >= 10 && h < 22; };
+    const oo = () => G.S.kell >= 22 || G.S.kell < 10, lahti = () => !oo() || G.S.lugu?.id != 'enne_kummet'; // only that mission has the shop closing at ten; otherwise they sell at night too, quietly
     let vii = {}; const jarg = (n, l) => { let i; do i = Math.random() * l.length | 0; while (l.length > 1 && i === vii[n]); vii[n] = i; return l[i]; };
 
     // ---------- the thing in the hand
-    const kehaG = new Map(), valmis = new Map(), yht = g => (g.userData.yhine = 1, g);
-    function mudel(p) {
-      if (p.nimi == 'Viru Vägev' && window.Models?.viru) { const o = window.Models.viru(), g = new T.Group(); o.scale.setScalar(.8); g.add(o); return g; }
-      if (p.nimi == 'Znero' && window.Models?.znero) { const o = window.Models.znero(), g = new T.Group(); o.scale.setScalar(.7); g.add(o); return g; }
-      let v = valmis.get(p.k); if (!v) {
-        const [r, h, kr, kh] = KUJU[p.kuju], c = document.createElement('canvas'); c.width = c.height = 128; sildiJoon(c.getContext('2d'), 0, 0, 128, 128, p); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace;
-        v = [yht(new T.CylinderGeometry(r, r, h, p.kuju == 'k' ? 4 : 12)), new T.MeshLambertMaterial({ color: p.keha, emissive: p.keha, emissiveIntensity: .12 }), yht(new T.CylinderGeometry(kr, p.kuju == 'c' ? r : kr * 1.1, kh, 8)), yht(new T.CylinderGeometry(r + .0015, r + .0015, h * .6, 12, 1, true, -1.2, 2.4)), new T.MeshLambertMaterial({ map: t }), r, h, kh]; valmis.set(p.k, v);
-      }
-      const [g1, m1, g2, g3, m3, r, h, kh] = v, g = new T.Group(), lisa1 = (a, b, y) => { const m = new T.Mesh(a, b); m.position.y = y; g.add(m); return m; }; const kere = lisa1(g1, m1, h / 2); if (p.kuju == 'k') kere.rotation.y = Math.PI / 4; lisa1(g2, m1, h + kh / 2); lisa1(g3, m3, h * .48); g.scale.setScalar(1.25); return g;
-    }
+    const mudel = p => window.Pudelid.uks(jook(p), p.nimi == 'Viru Vägev' || p.nimi == 'Znero' ? 1.2 : 1.5);
     for (const p of KAUP) G.item[p.k] = { n: p.nimi, joob: p.joob, make: () => mudel(p) };
 
     // ---------- what each does
@@ -95,7 +88,7 @@ Kali Vana Hea;energia;0;1.4;0;kaine;naer;#4a2a10;#d8b060;p;vanaema lubab;mul on 
       uni: () => { J().kiire = -20; P.kiirus = .8; say(P, 'ma haigutan nii et Kopli kuuleb', 2.6); },
       kaine: () => { G.S.drunk = Math.max(0, G.S.drunk - 12); toast('natuke selgem, kahjuks', ''); },
       raha: () => { if (Math.random() < .4) { const n = pick([1, 2, 5]); G.eur = G.S.eur + n; add(30, `taskust tuli ${n} €, kallis jook toob raha`); } else say(P, 'rikas olla on imelik, väsitab', 2.6); },
-      mall: () => { if (G.S.drunk > 30 && Math.random() < .35) G.hiljem(1.2, () => G.varu.jook?.mall?.()); },
+      mall: () => { if (G.S.drunk > 30 && Math.random() < .35) G.hiljem(1.7, () => G.varu.jook?.mall?.()); },
       kroox: () => G.hiljem(.8, () => G.fx('kroox')),
       soe: () => say(P, jarg('soe', ['jalad lähevad Kanaaridele', 'seest on juuli', 'võtan jope ära, väljas on miinus viis']), 2.6),
       laul: () => G.hiljem(1.4, () => say(G.crew.find(g => g.id == 'kerb' && g.p.distanceTo(P.p) < 12) || P, jarg('laul', ['laulan nüüd kõigi eest', 'oi ma olen purjus, la la', 'see on hümn, püsti']), 2.8)),
@@ -112,13 +105,13 @@ Kali Vana Hea;energia;0;1.4;0;kaine;naer;#4a2a10;#d8b060;p;vanaema lubab;mul on 
     const paneKotti = k => { if (pudeleid() >= KOTT) { toast('kott on täis, sangad nutavad', 'bad'); return false; } J().kott.push(k); G.fx('clank'); return true; };
     function votaKotist(k) { const s = J(), i = s.kott.indexOf(k); if (i < 0) return; s.kott.splice(i, 1); const h = G.S.hand; if (h && leia(h)) s.kott.push(h); G.take(k); }
     function kottLeht() { const m = new Map(); for (const k of J().kott) m.set(k, (m.get(k) || 0) + 1); G.vali(`Kott, ${pudeleid()} / ${KOTT}`, [...m].map(([k, n]) => ({ label: leia(k).nimi + (n > 1 ? ` (${n})` : ''), fn: () => votaKotist(k) }))); }
-    let kott = null, kottW = null; function kotiMudel() { const on = pudeleid() > 0 && !P.car && !G.S.alasti, m = G.ALL[G.who]?.m; if (!on) { if (kott) kott.visible = false; return; } if (!kott) { kott = new T.Group(); const a = G.mat(0x2f7a4a), b = G.mat(0xe8e0c8); G.mesh(new T.BoxGeometry(.2, .24, .1), a, 0, -.14, 0, kott); G.mesh(new T.BoxGeometry(.12, .05, .02), b, 0, .01, 0, kott); for (const [x, c] of [[-.05, 0xdfeff2], [.05, 0x7cc4e4]]) G.mesh(new T.CylinderGeometry(.025, .025, .1, 6), G.mat(c), x, .02, 0, kott); } if (kottW !== m) { kottW = m; (m.armL.userData.k || m.armL).add(kott); kott.position.set(0, -.34, .02); } kott.visible = true; }
+    let kott = null, kottW = null; function kotiMudel() { const on = pudeleid() > 0 && !P.car && !G.S.alasti, m = G.ALL[G.who]?.m; if (!on) { if (kott) kott.visible = false; return; } if (!kott) { kott = new T.Group(); const a = G.mat(0x2f7a4a), b = G.mat(0xe8e0c8); G.mesh(new T.BoxGeometry(.2, .24, .1), a, 0, -.14, 0, kott); G.mesh(new T.BoxGeometry(.12, .05, .02), b, 0, .01, 0, kott); window.Pudelid.kogu().pane('laua', -.05, -.1, 0, 0, .8).pane('beer', .05, -.05, 0).valmis(kott); } if (kottW !== m) { kottW = m; (m.armL.userData.k || m.armL).add(kott); kott.position.set(0, -.34, .02); } kott.visible = true; }
 
     // ---------- the look at one bottle
     function paneel(p, c) { // c: { pood, muuja, sama: [products of this shelf], osta(p), suletud() }
       const l = c.sama || KAUP, i = l.indexOf(p), h = c.hind(p), mis = [];
       if (c.korv) mis.push({ label: `Pane korvi, ${eur(h)}`, fn: () => c.korv(p) });
-      else if (lahti() || c.alati?.()) mis.push({ label: `Osta, ${eur(h)}`, fn: () => c.osta(p) });
+      else if (lahti() || c.alati?.()) mis.push({ label: `${oo() ? 'Osta öösel' : 'Osta'}, ${eur(h)}`, fn: () => c.osta(p) });
       else mis.push({ label: 'Palu ikka', fn: () => c.suletud() });
       if (l.length > 1) mis.push({ label: 'Järgmine pudel', fn: () => paneel(l[(i + 1) % l.length], c) }, { label: 'Eelmine pudel', fn: () => paneel(l[(i + l.length - 1) % l.length], c) });
       G.vali(p.nimi, mis); const e = document.getElementById('inv'), q = document.createElement('p'), cv = document.createElement('canvas'), t = document.createElement('span'); cv.width = cv.height = 160; sildiJoon(cv.getContext('2d'), 0, 0, 160, 160, p); cv.style.cssText = `float:left;width:84px;height:84px;margin:0 10px 2px 0;border-radius:4px;box-shadow:0 0 0 5px ${p.keha}`; t.textContent = `${p.vol}% · ${eur(h)}${h < p.hind ? ' (PÄEVA PAKKUMINE, muidu ' + eur(p.hind) + ')' : ''}. ${p.nali}`; q.style.cssText = 'overflow:hidden;margin:0;color:#fff6df;line-height:1.3;padding:5px'; q.append(cv, t); e.children[0].after(q);
@@ -139,8 +132,9 @@ Kali Vana Hea;energia;0;1.4;0;kaine;naer;#4a2a10;#d8b060;p;vanaema lubab;mul on 
       const silt = (s, w, h, x, y, z, a, bg = '#1a1410', fg = '#ffe14a') => { const m = K.silt(s, w, h, { bg, fg }); m.position.set(x, y, z); m.rotation.y = a; K.g.add(m); return m; };
       silt(pd.nimi, 3, .5, -2.6, 2.65, Z1 - .02, Math.PI, '#' + (pd.varv || 0x1f7a3c).toString(16).padStart(6, '0'), '#ffe14a'); silt('ALLA 18 EI MÜÜ. ÜLE 18 KA VAHEL MITTE', 3, .34, -2.6, 2.15, Z1 - .02, Math.PI, '#f4f0e6', '#111');
       // shelves and what stands on them
-      const atlas = K.tex(512, 512, g => { g.fillStyle = '#fff'; g.fillRect(0, 0, 512, 512); KAUP.forEach((p, i) => sildiJoon(g, i % 8 * 64, (i / 8 | 0) * 64, 64, 64, p)); }).map, B = { p: [], n: [], c: [], u: [] }, G4 = {}, ctx = { pd, hind: p => p === pakkumine(pd.id) ? Math.round(p.hind * 70) / 100 : p.hind };
-      const geo = (p) => G4[p.kuju] ||= (([r, h, kr, kh]) => [new T2.CylinderGeometry(r, r, h, p.kuju == 'k' ? 4 : 7).translate(0, h / 2, 0), new T2.CylinderGeometry(kr, p.kuju == 'c' ? r : kr, kh, 5).translate(0, h + kh / 2, 0), new T2.CylinderGeometry(r + .002, r + .002, h * .65, 4, 1, true, -1.1, 2.2).translate(0, h * .48, 0), r])(KUJU[p.kuju]);
+      const PK = window.Pudelid.kogu(), ctx = { pd, hind: p => p === pakkumine(pd.id) ? Math.round(p.hind * 70) / 100 : p.hind };
+      // the bottom row is mostly the favourites
+      const LEMB = { viin: ['laua', 'viru', 'laua'], olu: ['beer', 'longero'], longero: ['longero', 'beer'], energia: ['monster'], liker: ['laua', 'viru'], vein: ['laua', 'viru'], siider: ['longero', 'beer'] };
       const vore = new T2.Group(); K.g.add(vore); K.lahti(vore); const vm = K.mat(0x55585e);
       for (const [l, a, b, q] of SEKT) {
         const L = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / L, uz = (b[1] - a[1]) / L, nx = Math.sin(q), nz = Math.cos(q), samm = L / l.length, cx = (a[0] + b[0]) / 2, cz = (a[1] + b[1]) / 2, kast = (u0, u1, v0, v1, y0, y1, m, s) => { const P2 = (u, v) => [cx + ux * u - nx * v, cz + uz * u - nz * v], [x0, z0] = P2(u0, v0), [x1, z1] = P2(u1, v1); K.box(Math.min(x0, x1), y0, Math.min(z0, z1), Math.max(x0, x1), y1, Math.max(z0, z1), m, s); };
@@ -148,14 +142,14 @@ Kali Vana Hea;energia;0;1.4;0;kaine;naer;#4a2a10;#d8b060;p;vanaema lubab;mul on 
         const nimed = [...new Set(l.map(p => LIIK[p.liik]))].join(' · '); silt(nimed, Math.min(L, 3.4), .26, cx + nx * .02, 2.3, cz + nz * .02, q);
         for (let u = -L / 2 + .2; u < L / 2; u += .42) { const m = new T2.Mesh(new T2.BoxGeometry(.015, 1.8, .015), vm); m.position.set(cx + ux * u + nx * .04, 1.15, cz + uz * u + nz * .04); vore.add(m); }
         l.forEach((p, i) => {
-          const u = -L / 2 + samm * (i + .5), x = cx + ux * u - nx * .1, z = cz + uz * u - nz * .1, [k, kael, sl, r] = geo(p), n = KAUP.indexOf(p), cell = [n % 8 / 8 + .004, 1 - ((n / 8 | 0) + 1) / 8 + .004, .117, .117]; col.set(p.keha);
-          for (const y of [.34, .84, 1.34]) for (let e = 0; e < Math.max(1, Math.floor((samm - .04) / (r * 2.3))) && e < 3; e++) { const m = Math.min(3, Math.floor((samm - .04) / (r * 2.3)) || 1), d = (e - (m - 1) / 2) * r * 2.3, X = x + ux * d, Z = z + uz * d; lisa(B, k, X, y, Z, q, col, VALGE); if (p.kuju != 'c') lisa(B, kael, X, y, Z, q, col, VALGE); lisa(B, sl, X, y, Z, q, { r: 1, g: 1, b: 1 }, cell); }
+          const u = -L / 2 + samm * (i + .5), x = cx + ux * u - nx * .1, z = cz + uz * u - nz * .1;
+          for (const y of [.34, .84, 1.34]) { const k = y == .34 ? LEMB[p.liik][i % LEMB[p.liik].length] : jook(p), r = { viru: .08, laua: .047 }[window.Pudelid.alus(k)] || .042, m = Math.min(3, Math.floor((samm - .04) / (r * 2)) || 1); for (let e = 0; e < m; e++) { const d = (e - (m - 1) / 2) * r * 2; PK.pane(k, x + ux * d, y, z + uz * d, q, /viru|znero/.test(window.Pudelid.alus(k)) ? 1.1 : 1.25); } }
           const h = ctx.hind(p); if (h < p.hind) silt('PAKKUMINE ' + eur(h), samm * 1.3, .13, x + nx * .13, 1.72, z + nz * .13, q, '#d6342c', '#fff');
           K.tegu({ id: 'pudel_' + p.k, x: cx + ux * u + nx * .45, z: cz + uz * u + nz * .45, r: Math.min(.55, samm), label: () => `Vaata: ${p.nimi}`, fn: () => paneel(p, { ...ctx, ...ost, sama: l, korv: korv() }) });
         });
         silt(l.map(p => eur(ctx.hind(p))).join('   '), L - .1, .07, cx + nx * .03, .27, cz + nz * .03, q, '#ffe14a', '#111');
       }
-      const bg = new T2.BufferGeometry(); for (const [n, c, s] of [['position', 'p', 3], ['normal', 'n', 3], ['color', 'c', 3], ['uv', 'u', 2]]) bg.setAttribute(n, new T2.Float32BufferAttribute(B[c], s)); const bm = new T2.MeshLambertMaterial({ map: atlas, vertexColors: true, emissive: 0x1a1a1a }); bm.userData.oma = 1; K.lahti(K.mesh(bg, bm, 0, 0, 0));
+      for (const m of PK.valmis(K.g)) K.lahti(m);
       // the best shelf
       const px = .3, pz = -7.8, vv = KAUP[1], zn = KAUP.find(p => p.nimi == 'Znero'); K.box(px - .55, 0, pz - .4, px + .55, .9, pz + .4, K.mat(0x3a1a10)); K.box(px - .6, .9, pz - .45, px + .6, .97, pz + .45, kuld, false); for (const [p, dx, s] of [[vv, -.2, 1.5], [zn, .25, 1.1]]) { const o = mudel(p); o.scale.setScalar(s); o.position.set(px + dx, .97, pz); K.g.add(o); K.lahti(o); } silt('PARIM RIIUL', 1.2, .24, px, .62, pz + .41, 0, '#c9a63c', '#111'); silt('PARIM RIIUL', 1.2, .24, px, .62, pz - .41, Math.PI, '#c9a63c', '#111'); K.valgus(px, 2, pz, 0xffd880, 4, 4);
       for (const [p, z] of [[vv, pz + .8], [zn, pz - .8]]) K.tegu({ id: 'pudel_' + p.k, x: px, z, r: .7, label: `Vaata: ${p.nimi}`, fn: () => paneel(p, { ...ctx, ...ost, sama: [vv, zn], korv: korv() }) });
@@ -180,10 +174,10 @@ Kali Vana Hea;energia;0;1.4;0;kaine;naer;#4a2a10;#d8b060;p;vanaema lubab;mul on 
         { label: 'Laula talle', fn: () => { mina('õõõ viinake mu viinake', 2.6); if (G.who == 'kerb' || Math.random() < .2) { J().luba = G.S.t + 45; G.hiljem(2.8, () => ut('lõpeta, ainult lõpeta. minut aega', 3)); } else G.hiljem(2.8, () => ut('nüüd on kaks põhjust kinni olla', 3)); } },
         { label: G.S.hand == 'berry' ? 'Anna talle mustikaid' : 'Paku midagi vastu', fn: () => { if (G.S.hand == 'berry') { G.setHand(null); J().luba = G.S.t + 90; ut('mustikad. keegi pole mulle ammu midagi korjanud. kiiresti', 3.4); } else ut('mul on kodus kõike peale mustikate', 3); } }];
         G.vali('KINNI', l.slice(G.S.hand == 'berry' ? 1 : 0)); }
-      K.tegu({ id: 'muuja', x: .95, z: -3.5, r: 1.1, label: () => G.varu.alko.korv && pd.id == 'cityalko' ? 'Maksa korv' : lahti() ? `Küsi ${M.nimi} käest` : 'Kell on läbi?', fn: () => { if (G.varu.alko.korv && pd.id == 'cityalko') return vanus(() => G.varu.alko.maksa(ut)); if (!lahti() && !(J().luba > G.S.t)) return suletud(); const p = pakkumine(pd.id); ut(jarg(pd.id + 'n', [...M.jutt, `täna soovitan ${p.nimi}, muidu läheb aegunuks`]), 3.4); } });
+      K.tegu({ id: 'muuja', x: .95, z: -3.5, r: 1.1, label: () => G.varu.alko.korv && pd.id == 'cityalko' ? 'Maksa korv' : lahti() ? `Küsi ${M.nimi} käest` : 'Kell on läbi?', fn: () => { if (G.varu.alko.korv && pd.id == 'cityalko') return vanus(() => G.varu.alko.maksa(ut)); if (!lahti() && !(J().luba > G.S.t)) return suletud(); const p = pakkumine(pd.id); ut(oo() && Math.random() < .6 ? jarg('oomyyk', ['kell on kümme läbi, kella ma ei näe', 'öösel müün. päeval kahetsen', 'vaikselt, seadus magab', 'pane pudel põue ja ära kõlista']) : jarg(pd.id + 'n', [...M.jutt, `täna soovitan ${p.nimi}, muidu läheb aegunuks`]), 3.4); } });
       // the tasting table
       const tx = -4.2, tz = -2.2; K.box(tx - .6, .72, tz - .35, tx + .6, .78, tz + .35, K.mat(0x8a5a2a), false); for (const x of [tx - .55, tx + .5]) K.box(x, 0, tz - .3, x + .05, .72, tz + .3, tume, false); K.takista(tx - .6, 0, tz - .35, tx + .6, .8, tz + .35); for (let i = 0; i < 6; i++) K.box(tx - .5 + i * .18, .78, tz - .03, tx - .44 + i * .18, .85, tz + .03, K.mat([0xdfeff2, 0xc02050, 0xc9a63c, 0x3d4f9e, 0x7dd03a, 0x5a2a10][i]), false); silt('PROOVI TASUTA\n(kolm korda, loeme)', 1, .4, tx, 1.25, tz, 0, '#f4f0e6', '#111');
-      K.tegu({ id: 'maitse', x: tx, z: tz - .8, r: .9, label: 'Proovi lonksu', fn: () => { const s = J(); if (!lahti()) return suletud(); if (s.maitsPaev !== s.paev) { s.maitsPaev = s.paev; s.maits = 0; } if (s.maits >= 3) return ut(jarg('laud', ['laud on kinni, sa ei ole ostja, sa oled külaline', 'neljas on juba lõunasöök', 'ma nägin kuidas sa vuntsid ette panid']), 3); s.maits++; const p = pick(KAUP.filter(p => p.joob > 0 && p.liik != 'olu')); G.fx('gulp'); G.S.drunk = clamp(G.S.drunk + 4, 0, 70); toast(`lonks: ${p.nimi}`, ''); mina(p.maitse, 2.8); G.hiljem(2.9, () => ut(jarg('maits', ['noh, võtad v ainult vahid', 'see oli pool lonksu, ära esine', 'see seisab lahti jõuludest saati']), 2.8)); } });
+      K.tegu({ id: 'maitse', x: tx, z: tz - .8, r: .9, label: 'Proovi lonksu', fn: () => { const s = J(); if (!lahti()) return suletud(); if (s.maitsPaev !== s.paev) { s.maitsPaev = s.paev; s.maits = 0; } if (s.maits >= 3) return ut(jarg('laud', ['laud on kinni, sa ei ole ostja, sa oled külaline', 'neljas on juba lõunasöök', 'ma nägin kuidas sa vuntsid ette panid']), 3); s.maits++; const p = pick(KAUP.filter(p => p.joob > 0 && p.liik != 'olu')); G.fx('gulp'); G.S.drunk = clamp(G.S.drunk + 4, 0, 100); toast(`lonks: ${p.nimi}`, ''); mina(p.maitse, 2.8); G.hiljem(2.9, () => ut(jarg('maits', ['noh, võtad v ainult vahid', 'see oli pool lonksu, ära esine', 'see seisab lahti jõuludest saati']), 2.8)); } });
       let oli = null; K.tick(() => { const k = !lahti() && !(J().luba > G.S.t); if (k !== oli) { oli = k; vore.visible = k; } });
       pd.lisa?.(K, { muuja, ut, mina });
     }

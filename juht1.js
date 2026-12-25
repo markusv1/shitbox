@@ -165,7 +165,8 @@ body:has(#suund:not([hidden])) #party{top:68px}#todoBox p[data-q]{pointer-events
     }
     function tee(q) {
       if (q === redel && !katusel() && Math.abs(P.p.z) < .5 && P.p.x > -8.2 && P.p.x < -5.5) return [V(-4.5, 0, 0), kaugel(redel)];
-      if (!kava || kava.q.distanceTo(q) > 1 || kaugel(kava.l[0]) > kava.d + 2 || kaugel(kava.algus) > .15 && !trepil() && !kaib(kava.l[0], kava.l.length == 1 ? .8 : 0)) kava = { q: q.clone(), l: plaan(q), d: 1e9, algus: P.p.clone() };
+      if (!kava || kava.q.distanceTo(q) > 1 || kaugel(kava.viim) > 3 || kaugel(kava.l[0]) > kava.d + 2 || kaugel(kava.algus) > .15 && !trepil() && !kaib(kava.l[0], kava.l.length == 1 ? .8 : 0)) kava = { q: q.clone(), l: plaan(q), d: 1e9, algus: P.p.clone(), viim: P.p.clone() };
+      kava.viim.copy(P.p);
       const l = kava.l; l[l.length - 1] = q;
       while (l.length > 1 && (P.car ? kaugel(l[0]) < 2.5 : kaugel(l[0]) < .3 && Math.abs(l[0].y - P.p.y) < 1.2 || !trepil() && kaib(l[1], 0, false))) { l.shift(); kava.d = 1e9; }
       kava.d = Math.min(kava.d, kaugel(l[0]));
