@@ -2,7 +2,7 @@
 {
   const T = THREE, PI = Math.PI, H2 = PI / 2;
   const PUU = 0x8a6a48, HELE = 0xb09068, TU = 0x3e2e20, VA = 0xe4e2da, KALA = 0xc08a30, TE = 0x4a5a5e, PUN = 0xa83a2e, KOL = 0x7a2e24, MU = 0x1e2024;
-  const D = .8, VESI = -.1;
+  const D = .2, VESI = -.16;
   const abi = K => {
     const M = c => K.mat(c), G = () => K.G;
     const B = (x0, y0, z0, x1, y1, z1, c, s = false) => K.box(x0, y0, z0, x1, y1, z1, M(c), s);
@@ -18,9 +18,9 @@
     id: 'rannu_joesuu', nimi: 'Rannu-Jõesuu sadam', x: 82862, z: 114482, a: -H2, r: 30, kaugus: 350, takso: [82897, 114482, 0.37],
     valis(K) {
       const { M, G, B, pane, silt, tegu, heli, kala, vork } = abi(K), W = K.G?.W, maa = (x, z) => W?.ground ? W.ground(...K.linna(x, z)) - K.g.position.y : 0, o = K.o;
-      { const h = maa(0, -7); K.pind(-1.4, -7, 1.4, -3, (x, z) => h + (D - h) * Math.max(0, Math.min(1, (z + 7) / 4))); for (let i = 0; i < 10; i++) { const z = -7 + i * .4; B(-1.4, -.6, z, 1.4, h + (D - h) * (i + .7) / 10, z + .38, i % 2 ? PUU : HELE); } }
-      K.pind(-1.4, -3.05, 1.4, 16, D); K.pind(-8, 15.9, 8, 19, D);
-      for (let z = -3; z < 16; z += .42) B(-1.4, D - .1, z, 1.4, D, z + .39, Math.round(z / .42) % 3 ? PUU : HELE);
+      { const h = maa(0, -7); K.pind(-1.4, -7, 1.4, -1, (x, z) => h + (D - h) * Math.max(0, Math.min(1, (z + 7) / 6))); for (let i = 0; i < 15; i++) { const z = -7 + i * .4; B(-1.4, -.6, z, 1.4, h + (D - h) * (i + .7) / 15, z + .38, i % 2 ? PUU : HELE); } }
+      K.pind(-1.4, -1.05, 1.4, 16, D); K.pind(-8, 15.9, 8, 19, D);
+      for (let z = -1; z < 16; z += .42) B(-1.4, D - .1, z, 1.4, D, z + .39, Math.round(z / .42) % 3 ? PUU : HELE);
       for (let x = -8; x < 8; x += .42) B(x, D - .1, 16, x + .39, D, 19, Math.round(x / .42) % 3 ? PUU : HELE);
       for (let z = -1; z < 16; z += 3) for (const x of [-1.35, 1.35]) pane(new T.CylinderGeometry(.12, .12, 3, 7), TU, x, D - 1.45, z);
       for (let x = -7.8; x < 8; x += 2.6) for (const z of [16.15, 18.85]) pane(new T.CylinderGeometry(.13, .13, 3.5, 7), TU, x, D - 1.2, z);
