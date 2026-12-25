@@ -26,7 +26,7 @@ const Inglid = G => {
   }
   const home = () => { for (const g of Object.values(G.ALL)) if (g !== G.ALL[G.who]) G.dress(g, false); };
   return {
-    id: 'inglid', fresh: () => ({ ok: 0, k: 0, l: 0, koht: '' }), todo() { const s = st(); return s.k == 0 ? 'kutsu kõik sauna' : s.k == 1 ? `viska leili, veel ${3 - s.l}` : s.k == 2 ? 'jookse otse lumme' : 'ära esimesena tõuse'; },
+    id: 'inglid', fresh: () => ({ ok: 0, k: 0, l: 0, koht: '' }), todo() { const s = st(); return s.k == 0 ? 'kutsu kõik sauna' : s.k == 1 ? ready() ? `viska leili, veel ${3 - s.l}` : 'oota kuni kõik on laval' : s.k == 2 ? 'jookse otse lumme' : 'ära esimesena tõuse'; },
     mark() { const s = st(); return s.k < 2 ? [4.6, 2.4, W.room(P.p.x, P.p.z) == 'out' ? 4.6 : -1, 'SAUN'] : [SLOT[ME][0], 1.6, SLOT[ME][1], 'LUMI']; },
     cont() { const s = st(); cool = u = 0; order = []; G.S.kylm = 0; G.kylm.hidden = true; prints.forEach(o => o.visible = s.k == 4); W.stove.fire.visible = true; L = []; if (s.k == 1) { s.k = s.l = 0; } if (s.k == 2 || s.k == 3) { s.k = 2; G.dress(P, true); L = free(); L.forEach((g, i) => { g.koht = i < ME ? i : i + 1; g.uus = 0; G.dress(g, true); lie(g, g.koht); }); } },
     opts(o) {
