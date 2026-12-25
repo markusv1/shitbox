@@ -18,13 +18,15 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 - Q3-4 hurts: a two-line speech bubble covers its neighbour. Checked: two-line bubbles measure 44 px, level4.js stacks every bubble 28 px apart.
 - Q6-2 hurts: new blocks of flats stand as one-storey sheds, 43 houses at least 2 floors too low, 15 with one floor. Repeated on 8c822b9: Tõnismägi 11a (7513958) has one floor, the map data gives 3 m for Jalami 1 and Tammsaare tee 92 too. The cause in teisenda.py is the tester's reading.
 - Q8-2 small: four houses hang above the ground, 1.3 m at most (Pärnu mnt 62/1). Repeated with tools/l4/ohus.js on b1e2fa2, not looked at in a picture.
+- Q6-6 hurts, high up in the list because it is Raekoja plats: a big house by Saiakang has a bare wall towards the square, no windows, no door, a gap under the roof. l4/kohad/raekoja.js. Seen in the tester's picture from 3c13b1d.
+- Q6-3 hurts: the Estonia ferry memorial (Katkenud liin, 600, -1638) is an ordinary bronze man on a pedestal. Checked in the code: osad/tanav.js line 159 gives every statue it does not know one of three figures. The friends are already quiet there (seltskond.js). Paks Margareeta and Kolm Õde are right.
 - Q3-8 small: the taxi list has about 185 places and no search. Checked in the code: kaart.js has no search field. The map itself can be tapped.
 - Q4-8 small: the arrow label goes under Paus. Seen in the tester's picture q4-prisma-9-k12; not repeated.
 - Q4-9 small: under the scarf the stick and Hüppa show but do nothing. Seen in the tester's picture q4-side-3-k3; not repeated.
 
 ## Reported, not checked yet
 
-- Q4-11 (results board at Shitbox hard to read), Q4-12 (police lamps on long street names), Q6-5, Q6-6 (house without windows on Raekoja plats), Q6-7 (streets that end at a house), Q6-8 (camera in a tree at Kalma saun), Q8-3
+- Q4-11 (results board at Shitbox hard to read), Q4-12 (police lamps on long street names), Q6-7 (streets that end at a house), Q6-8 (camera in a tree at Kalma saun), Q6-9 (three taxi stops inside a parked car), Q8-3
 
 ## Already fixed on l4
 
@@ -32,10 +34,11 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 - Q10-1: v6 is merged, no commit of it is missing on 8c822b9.
 - Q10-2, Q10-3, Q10-4: 9e8f77c. Seen in the code only on 8c822b9, Q10 repeats them with real taps.
 - Q3-7: dbc2ee4. Repeated on d3adcbf: one pair of buttons.
-- Q6-3: kohad/margareeta.js and kolmode.js are in l4 since 86d4eaf. Picture on 8c822b9: round tower, seen from its door side.
+- Q6-3, first half: kohad/margareeta.js and kolmode.js are in l4 since 86d4eaf. Picture on 8c822b9: round tower, seen from its door side.
 - Q6-1: black walls in Telliskivi. Not there on 8c822b9: loomehoov and fhoone looked at by day, walls are brick and dark grey. Which change cured it is not known; Q6 repeats it.
 - Q8-1 = Q6-4: street furniture stopped with an error. 599a27f, seen in the code only.
 - Q1-4 (was "blocks"): houses whose door stands outside their map tile could not be entered. b7b1988. Repeated in the game on b1e2fa2: 24 other houses, Depo, 593110 and 7131241: button, in, out, free space in front, all good. Own doors of Linnahall (4), Ülemiste (3) and T1 (4) on 0bf6445: all good. Nobody gets stuck inside 30 such houses (kinni.js). Walls of Depo, Nautica and Balbiino: 109 of 567 spots could be walked through on 8c822b9, none on b1e2fa2.
+- Q6-5: errors when entering factories and one house. Gone on 8c822b9 by the tester; none in 120 floors of toostus.js here.
 
 ## For the owner to decide
 
