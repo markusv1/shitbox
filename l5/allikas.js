@@ -79,6 +79,6 @@ window.TASE = (() => {
   }
   const tallinnas = (x, z) => tln.has(tk(Math.floor(x / 256), Math.floor(z / 256)));
   const stiilid = 'rehi palk saun laut silo alevi mois moisa_abi kultuurimaja suvila_vana aiamaja peipsi tuletorn tuulik veetorn maakirik vare'.split(' ');
-  return { get katki() { return katki; }, lvl: 5, nimi: 'Eesti', stiilid, kaugeR: 14000, olemas, tallinnas, linn: tabelid, ruut, kauge, kaart, nimekiri: 'l5/nimekiri.json', algus: [3660, 46798, 3.14], volvo: [3636, 46796, 1.57],
+  return { get katki() { return katki; }, get koridor() { return AND == SIIN || !!meta?.koridor; }, lvl: 5, nimi: 'Eesti', stiilid, kaugeR: 14000, olemas, tallinnas, linn: tabelid, ruut, kauge, kaart, nimekiri: 'l5/nimekiri.json', algus: [3660, 46798, 3.14], volvo: [3636, 46796, 1.57],
     sonad: { tere: ['nonii, rapla', 'kirik on alles, hea küll'], teine: ['kus siin alko on', 'sõidame kuhugi', 'eesti on suur, bensiin ka'], suur: 'RAPLA', kinni: 'kiriku juures pole keegi kinni jäänud. hea küll, on', serv: 'maa saab siin otsa', laen: 'Eestit' } };
 })();

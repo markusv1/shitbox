@@ -6,6 +6,7 @@ const Models = (() => {
   const tones = [[232, 176, 142], [214, 150, 118], [245, 200, 170], [190, 128, 98], [225, 160, 140], [168, 112, 88]];
   function shimmer() { for (let i = 0; i < 36; i++) { const c = tones[Math.random() * tones.length | 0]; px.set([c[0], c[1], c[2], 255], i * 4); } mosaic.needsUpdate = true; } shimmer();
   const blurS = new T.SpriteMaterial({ map: mosaic }), blurM = new T.MeshBasicMaterial({ map: mosaic });
+  const puus = new T.Vector3(), silm = new T.Vector3(); function katab(r, s, cam) { puus.set(0, this.position.y, 0).applyMatrix4(this.parent.matrixWorld); const d = Math.hypot(this.position.x, this.position.z) * this.parent.matrixWorld.getMaxScaleOnAxis(); silm.setFromMatrixPosition(cam.matrixWorld).sub(puus).setLength(d).add(puus); this.matrixWorld.setPosition(silm); }
 
   function man({ skin = 0xe8b48e, hair = 0x5b3a22, hairStyle = 'short', belly = 1, stache = true, beard = false, height = 1, muscle = false, fit = false, longBeard = false, goatee = false, woman = false, suit = 0xc2413a, towel = false } = {}) {
     if (woman) { stache = beard = false; belly = -.6; }
@@ -27,7 +28,7 @@ const Models = (() => {
     if (fit) for (const a of [armL, armR]) mesh(sph(.1), S, 0, -.17, .025, a).scale.set(.95, 1.2, 1);
     for (const a of [armL, armR]) mesh(sph(.055, 7, 5), S, 0, -.33, 0, a.userData.k); for (const l of [legL, legR]) mesh(new T.BoxGeometry(.09, .06, .22), S, 0, -.42, .05, l.userData.k);
     const hand = new T.Group(); hand.position.set(0, -.34, .02); armR.userData.k.add(hand);
-    const blur = new T.Sprite(blurS); blur.position.set(0, .82, .2); blur.scale.set(.3, .3, 1); body.add(blur);
+    const blur = new T.Sprite(blurS); blur.position.set(0, .82, .2); blur.scale.set(.3, .3, 1); blur.onBeforeRender = katab; body.add(blur);
     World.bake(g); return { g, body, torso, head, hairG, armL, armR, legL, legR, hand, blur, beardG, fit, wear: {} };
   }
   function womanBody(t, S, C, towel) { // swimsuit or sauna towel, always covered
