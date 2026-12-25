@@ -191,6 +191,7 @@ What the core really does where the text above leaves room. Nothing above is tak
 - `W.liikuv.add({ p, face, w, l, pauk(speed) })` (half sizes): something moving that stops the Opel and pushes people. Take it out with `delete`.
 - `W.vmat({ color, vertexColors, map }, { auk: 1 })`: cheap material with the light of the city, day and night, headlights. Use it for everything in `t.g`; `auk: 1` for things lying on the ground. Shared: never dispose it. `W.joonG(P, C, material, group)`, `W.riba(t, pts, width, colour, P, C, lift, off)`: strips on the ground.
 - Geometry in `t.g` is disposed with the tile. A geometry used many times: `geometry.userData.yhine = 1`. Materials of your own: `material.userData.oma = 1` when they should go too.
+- `W.saast` 0..4: the load governor. When a picture goes over 150 calls or 300 000 triangles the core hides what the parts put into far tiles (from 260 m, 150, 60, then all but the tile you are in), then shortens sight and the circle of full houses. Parts with things of their own in the scene (crowd, traffic) should draw about a quarter less per step. `mesh.userData.kaugelt = 1`: never hidden this way (towers, bridges).
 - `tick` sleeps inside houses unless the part has `seesKa: 1`. More hooks: `sisse(where)`, `valja()`, `tuut()` (horn), `karje()` (swearing), `klahv(code)`.
 - `G.teeAar(x, z, 1)`: nearest road, `{ x, z, a, d, w, street }`, by the kerb.
 

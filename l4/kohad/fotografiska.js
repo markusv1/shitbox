@@ -104,7 +104,7 @@ globalThis.TLK ??= (() => {
     const aknad = (f, n) => { for (let i = 0; i < n; i++) { const s = f.L * (i + .5) / n; for (const y of [13.6, 10.1]) { f.pilt('tume', s, y, 2.7, 1.9, .03); f.kast(s, y - .16, 3, .14, .18, 0x83402a); f.kast(s, y + 1.9, 3, .2, .1, 0x93402a); } for (const [u, v, w, h] of [[0, 6, 2.6, .1], [0, 8, 2.6, .1], [-1.3, 6, .1, 2.1], [1.3, 6, .1, 2.1]]) f.kast(s + u, v, w, h, .07, 0xa84a2c); } };
     aknad(laas, 3); aknad(idu, 4); aknad(louna, 5); if (kinni) for (const f of [louna, laas, pohi]) f.kinni(9); return idu;
   }
-  Koht({ id: 'fotografiska', nimi: 'Fotografiska', x: KO.x, z: KO.z, a: KO.a, r: 24, kaugus: 420, etak: [7241088], jata: false, takso: [-634, -1137.4, 2.02], tapp: [],
+  Koht({ id: 'fotografiska', nimi: 'Fotografiska', x: KO.x, z: KO.z, a: KO.a, r: 24, kaugus: 420, etak: [7241088], jata: false, takso: [-637, -1134.5, -1.21], tapp: [],
     valis(K) {
       const E = kuju(K), A = TLK.abi(K), idu = kere(E, true); E.seinad(PTS); K.takista(-11.9, 0, 16.2, 1.9, 9, 16.5); K.takista(4.1, 0, 16.2, 11, 9, 16.5);
       // the slanted stair: a glass box that climbs over the red wall from the low house up to the roof
