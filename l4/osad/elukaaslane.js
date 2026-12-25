@@ -59,7 +59,7 @@
       for (const s of f.istmed || []) if (Math.abs(s.x + 3.95) < .1 && !Object.getOwnPropertyDescriptor(s, 'jrk')) Object.defineProperty(s, 'jrk', { configurable: true, get: () => e && f && e.st == 'istub' ? -2 : undefined });
       siin = true; for (const o of [e.m, ...kassid]) o.g.visible = true;
     }
-    function valja() { if (!siin) return; siin = false; rahulik(false); if (pai && P.sc === pai.sc) P.sc = null; pai = null; kast?.g.removeFromParent(); kast = null; for (const o of [e.m, ...kassid]) o.g.visible = false; e.n = 0; for (const k of kassid) k.n = 0; f = null; }
+    function valja() { if (!siin) return; siin = false; rahulik(false); if (pai && P.sc === pai.sc) P.sc = null; pai = null; kast?.g.removeFromParent(); kast = null; for (const o of [e.m, ...kassid]) o.g.visible = false; e.n = 0; e.p.y = -999; for (const k of kassid) { k.n = 0; if (k.p) k.p.y = -999; } f = null; }
 
     // ---------- walking along the ways of the flat (l4/lood/alxkodu.js)
     const teele = (q, x, z) => { q.tee = varu()?.tee(q.x, q.z, x, z) || [[x, z]]; }, astu = (q, dt, v) => { const w = q.tee[0]; if (!w) return true; const dx = w[0] - q.x, dz = w[1] - q.z, d = Math.hypot(dx, dz); if (d > .01) q.a += wrap(Math.atan2(dx, dz) - q.a) * Math.min(1, dt * 7); if (d <= v * dt) { [q.x, q.z] = w; q.tee.shift(); } else { q.x += dx / d * v * dt; q.z += dz / d * v * dt; } return !q.tee.length; };

@@ -1,17 +1,59 @@
 {
-  "nimi": "Alxi kodu ja telefon",
-  "sissejuhatus": "See on testversioon, mitte päris mäng. Kaart on 1 km ringis ümber Alxi kodu. Mängid Kakina.",
-  "uus": [
-    ["Telefon", "Nupp Telefon (arvutis T). Seal on ülesanded, kaart, autod, kontaktid ja see nimekiri."],
-    ["Mine poinssile külla", "Telefon, vali ülesanne, Mine poinssile külla. Vali ise, kas nool juhatab või leiad ise üles."],
-    ["Elukaaslane ja kassid", "Alxi korteris: Elukaaslane, Kapten Moki, kast õlut, paks Kanss 1 ja väike Kanss 2. Räägi, istu diivanile, joo, silita."],
-    ["Kerbi Sivik", "Telefon, kutsu auto, Sivik. Lendav taldrik toob ta kohale. Sõidab külg ees ja jätab neoonraja."],
-    ["Sivik lendab", "Autos nupp LENDA. Arvutis Shift üles, Ctrl või Z alla, W gaas. Telefonis kang paremal. Kiirus kuni 2500 km/h."],
-    ["Hiigelkäsi", "Lenda Sivikuga üle 500 meetri ja oota. Pärast seda lenda 15 km põhja."],
-    ["Kutsu Opel", "Telefon, kutsu auto, Opel. Hüppab batuutidel kohale."],
-    ["Kontaktid", "Poisid lähevad koju, kui seisad tänaval 25 sekundit niisama. Tagasi saad ainult helistades. Majas küsitakse, kuhu täpselt tulla, ja siis heliseb uksekell."],
-    ["Poisid tubades", "Seisavad nüüd rahulikult eemal, jalutavad vahel ringi ja käivad vetsus, vannis, kraanikausis või aknast välja kusel."],
-    ["Nupud autos", "Välju autost ja raadio on nüüd üleval Telefoni kõrval, mitte pöidla all."]
+ "nimi": "Alxi kodu, telefon ja Kerbi Lada",
+ "sissejuhatus": "See on testversioon, mitte päris mäng. Kaarte on kaks: 1 km ringis ümber Alxi kodu ja Kerbi kant Mustamäel. Mängid Kakina.",
+ "uus": [
+  [
+   "Telefon",
+   "Nupp Telefon (arvutis T). Seal on ülesanded, kaart, autod, kontaktid ja see nimekiri."
   ],
-  "tagasiside": "Mis on katki, imelik või igav, ütle sellele, kes sulle selle lingi andis."
+  [
+   "Mine poinssile külla",
+   "Telefon, vali ülesanne, Mine poinssile külla. Vali ise, kas nool juhatab või leiad ise üles."
+  ],
+  [
+   "Elukaaslane ja kassid",
+   "Alxi korteris: Elukaaslane, Kapten Moki, kast õlut, paks Kanss 1 ja väike Kanss 2. Räägi, istu diivanile, joo, silita."
+  ],
+  [
+   "Kerbi Lada",
+   "Telefon, vali ülesanne, Istu Kerbi Ladasse, vii mind kohe sinna. Istu sisse ja ära puuduta midagi. Kui ta katki läheb, vala bensiiniauku 5 Laudurit (kollane nool näitab)."
+  ],
+  [
+   "Kerbi õu",
+   "Parkla, liivakast, hekid, puud ja autod on nüüd õhupildi järgi. Lada ja Sivik seisavad oma kohtadel."
+  ],
+  [
+   "Kerbi Sivik",
+   "Telefon, kutsu auto, Sivik. Lendav taldrik toob ta kohale. Sõidab külg ees ja jätab neoonraja."
+  ],
+  [
+   "Sivik lendab",
+   "Autos nupp LENDA. Arvutis Shift üles, Ctrl või Z alla, W gaas. Telefonis kang paremal. Kiirus kuni 2500 km/h."
+  ],
+  [
+   "Hiigelkäsi",
+   "Lenda Sivikuga üle 500 meetri ja oota. Pärast seda lenda 15 km põhja."
+  ],
+  [
+   "Kutsu Opel",
+   "Telefon, kutsu auto, Opel. Hüppab batuutidel kohale."
+  ],
+  [
+   "Kontaktid",
+   "Poisid lähevad koju, kui seisad tänaval 25 sekundit niisama. Tagasi saad ainult helistades. Majas küsitakse, kuhu täpselt tulla, ja siis heliseb uksekell."
+  ],
+  [
+   "Poisid tubades",
+   "Seisavad nüüd rahulikult eemal, jalutavad vahel ringi ja käivad vetsus, vannis, kraanikausis või aknast välja kusel."
+  ],
+  [
+   "Nupud autos",
+   "Välju autost ja raadio on nüüd üleval Telefoni kõrval, mitte pöidla all."
+  ],
+  [
+   "Kerb mängijana",
+   "Kerbil tõusevad kusi ja stress 3 korda aeglasemalt. Ropendamise asemel on nupp „tee suizo“ (arvutis N), see võtab stressi maha. Tegelast vahetad: Paus, Kes mängib."
+  ]
+ ],
+ "tagasiside": "Mis on katki, imelik või igav, ütle sellele, kes sulle selle lingi andis."
 }
