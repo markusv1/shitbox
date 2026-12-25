@@ -61,7 +61,7 @@
     function pakub(g) { const k = G.S.hand, n = g.id ? GA[g.id] : null; if (varu.jook?.pits && /^laua/.test(k || '')) return void varu.jook.pits(g, g.id ? NIMI[g.id] : g.nimi); if (item[k]?.joob !== undefined && varu.jook?.anna) return void varu.jook.anna(g); say(P, 'võtaks ühe v', 1.8); G.hiljem(1.9, () => say(g, g.id ? uus(g.id + 'tahab1', SONA[g.id].tahab[1]) : 'aga kus see üks on', 2.6)); if (n) E(g).tah ||= 90; }
 
     // ---------- the lists
-    const haiget = (n, why) => varu.valus?.(n, why);
+    const haiget = (n, why) => varu.elu?.viga(n, why);
     const mina = (s, siis, t = 2) => { say(P, s, 1.9); G.hiljem(t, siis); };
     function muusi(k, vastu) { say(P, uus('musi', MINA.musi), 1.8); G.fx('pick'); const g = k; if (k.id && !k.job && !k.own) { G.go(k, k.p.x, k.p.z, { by: 'l1', tt: 3, face: atan2(P.p.x - k.p.x, P.p.z - k.p.z), pose: m => kaed(m, [0, .1, -.2], [-1.45, -.1, -.15]) }); G.hiljem(1.8, () => G.vaba(g, 'l1')); } ohk.push({ t: .9, m: 'musi' }); G.hiljem(.7, () => { G.fx('hit'); G.puff(V((P.p.x + k.p.x) / 2, P.p.y + 1.35, (P.p.z + k.p.z) / 2), 8, 0xe8506a, { sp: .7, up: 1.2, g: 1, s: .04, life: .8 }); say(k, vastu, 2.6); G.add(15, k.id ? `musi rusikale: ${NIMI[k.id]}` : 'võõras rusikas sai musi'); }); }
     const EMAD = typeof Ema == 'object' ? Ema : null;
@@ -159,6 +159,7 @@
       tick(dt, t) {
         aeg += dt; if (S0 !== G.S) { S0 = G.S; puhas(); } const nu = varu.nupud; if (nu && !nu.l1) { nu.l1 = 1; const v = nu.poos; nu.poos = (m, t) => { v(m, t); poos(m, t); }; } const s = S(), h = G.S.hand || null; for (const g of G.crew) { hoiab(g, dt); const e = E(g); if (e.tah > 0 && (e.tah -= dt) <= 0) { if (kaug(g.p) < 14 && !lugu() && !g.own && !vaga()) solvu(g); else e.tah = 0; } if (e.solv > 0) e.solv -= dt; if (g.joob && !joobN.get(g)) { joobN.set(g, 1); if (vHand && (h !== vHand || h == 'laua')) sai(g, vHand); } else if (!g.joob) joobN.delete(g); }
         if (vHand !== h) { if ((vHand == 'l1_lammas' || vHand == 'l1_kolar') && !G.siire) paneMaha(vHand.slice(3)); vHand = h; } maas(); karjamaa(dt, t); tikub(dt, t);
+        if (L && (P.lend !== L || P.sc || P.f || P.car || L.v && kaug(L.v) > 6)) { L = null; if (P.lend?.ujub) P.lend = null; for (const g of G.crew) if (g.job?.by == 'l1kallas') G.vaba(g, 'l1kallas'); } else if (L) L.v = { x: P.p.x, z: P.p.z };
         if (saadik) { if (!sees(saadik.g) || lugu()) { saadik.t = min(saadik.t, 1); } if ((saadik.t -= dt) <= 0) tuleb(); }
         if (laulab) { const q = laulab; if (q.g !== P && (q.g.job?.by != 'l1laul' && !q.g.st || lugu() || kaug(q.g.p) > 25)) laulLopp(0); else if ((q.t -= dt) <= 0) { const r = q.l.shift(); if (r) { say(q.g, r, 3); q.t = max(2.4, .9 + r.length * .06); } else laulLopp(1); } }
         if (otsib && (otsib.t -= dt) <= 0) { otsib = null; leid(); } for (let i = ohk.length - 1; i >= 0; i--) if ((ohk[i].t -= dt) <= 0) ohk.splice(i, 1);
