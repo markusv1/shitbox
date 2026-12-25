@@ -42,7 +42,7 @@
     const { G, maa, box, cyl, say, punkt, jutt, silt, aken, katus, uks2 } = abi(K, SILT), H = 6.8;
     // the two wings
     for (const [x0, z0, x1, z1] of [[-18.4, -6.6, 18.1, 7], [-18.4, -26, -5.6, -6.6]]) { box(OK, x0, -2, z0, x1, H, z1, true); box(PA, x0 - .08, -2, z0 - .08, x1 + .08, .7, z1 + .08); box(VA, x0 - .12, 3.45, z0 - .12, x1 + .12, 3.65, z1 + .12); box(VA, x0 - .2, H - .25, z0 - .2, x1 + .2, H, z1 + .2); }
-    katus(-18.4, -6.6, 18.1, 7, H, 3.8, KA, OK, true); katus(-18.4, -26, -5.6, -.2, H, 3.6, KA, OK, false);
+    katus(-18.4, -6.6, 18.1, 7, H, 3.8, KA, OK, true); katus(-18, -26, -5.6, -.2, H, 3.6, KA, OK, false);
     for (const y of [2.1, 5.1]) {
       for (const x of [-15.5, -12, -8.5, -5, -1.5, 5.5, 9, 12.5, 15.8]) if (y > 3 || Math.abs(x - 9) > 1) aken(x, y, 7, 0, 1.2, 1.7);
       for (const x of [-1.5, 3, 7.5, 12, 16]) aken(x, y, -6.6, PI, 1.1, 1.6);
