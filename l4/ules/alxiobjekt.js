@@ -1,0 +1,1 @@
+Ules({ id: 'alxiobjekt', nimi: 'Alxi objekt', lugu: 'alxiobjekt', koht: [-658, 0, -1614], r: 9, nupp: 'Aja Alx objektile', todo: 'Volvoga Koplisse, üks puu maha ja boss ei tohi midagi teada', tasu: 90, korda: true });

@@ -1,0 +1,1 @@
+Ules({ id: 'bogevalve', nimi: 'Boge valves', lugu: 'bogevalve', koht: [1115.6, 0, -494.5], r: 5, nupp: 'Aja Boge tööle', todo: 'kittel selga ja haiglasse, valve algab kell kaheksa', tasu: 60, korda: true });
