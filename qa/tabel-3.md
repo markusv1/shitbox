@@ -140,7 +140,7 @@ N.3 continuing restarts the current sub-step.
 | Menu button 5, find the car, drive inside Rapla, shop, petrol station | yes | upright, sideways | "Maksa (0 €)" stays after paying |
 | Swim, forest walk, corridor edge turns back, close and continue | yes | upright, sideways | |
 | Two villages | reached by teleport only | upright | very dark and bare at night |
-| Whole drive Rapla and Tallinn, either way | not done yet | | |
+| Whole drive Rapla to Tallinn and back (ffbcf261, first 14 km on 5acdedf) | yes | upright | street map data has holes between the towns; long drive very punishing |
 | Failed data block | no | sideways | empty grey world, no message |
 | Map sheet for a spot with many missions | no | sideways | taller than the screen, × unreachable |
 | Arrow guide | once led in circles at Uusküla | upright | text cut off on 390 px |
