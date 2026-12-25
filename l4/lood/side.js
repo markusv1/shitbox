@@ -111,7 +111,7 @@ Samm.side = G => {
   function koristus() { if (el) { el.remove(); el = null; koht = {}; } kell.length = 0; Heli.kinni(); removeEventListener('pointerdown', argas); removeEventListener('keydown', argas); }
 
   // ---------- into the world and out of it
-  async function ava() { if (tuleb) return; tuleb = true; const q = o(), nr = ++kord, S0 = G.S; kate(); must(1); pragu(1.4); Heli.init(); addEventListener('pointerdown', argas); addEventListener('keydown', argas); kohad(); pidu()?.rahu?.(true); let i = null; try { if (G.kus?.maailm != 'tee') await G.maailm('tee', {}); i = G.ilm; } catch (e) { console.warn('tee', e.message); } if (nr != kord) return; tuleb = false; if (G.S !== S0) return koristus(); /* the menu came in between */ if (q.k > 3) return koristus(); if (!i?.rada) { toast('Tee on kinni, läksime ringiga', 'huge'); koristus(); q.k = 4; return; } W = i; W.lahkub.fn = () => { kord++; lase(); koristus(); W = null; }; W.sees?.(G.scene); autosse(); if (q.k == 1) pime0(); else rool0(q.k == 3); }
+  async function ava() { if (tuleb) return; tuleb = true; const q = o(), nr = ++kord, S0 = G.S; kate(); must(1); pragu(1.4); Heli.init(); addEventListener('pointerdown', argas); addEventListener('keydown', argas); kohad(); pidu()?.rahu?.(true); if (G.car.id != 'opel' && !G.kus?.maailm) G.asemele?.('opel'); let i = null; try { if (G.kus?.maailm != 'tee') await G.maailm('tee', {}); i = G.ilm; } catch (e) { console.warn('tee', e.message); } if (nr != kord) return; tuleb = false; if (G.S !== S0) return koristus(); /* the menu came in between */ if (q.k > 3) return koristus(); if (!i?.rada) { toast('Tee on kinni, läksime ringiga', 'huge'); koristus(); q.k = 4; return; } W = i; W.lahkub.fn = () => { kord++; lase(); koristus(); W = null; }; W.sees?.(G.scene); autosse(); if (q.k == 1) pime0(); else rool0(q.k == 3); }
   function lopeta() { if (W?.lahkub) W.lahkub.fn = null; lase(); koristus(); W = null; const q = o(); q.k = 4; if (pidu()?.s) pidu().s.arvas = q.arvas || 0; }
 
   // ---------- 1: under the scarf
@@ -235,7 +235,7 @@ Samm.side = G => {
   return {
     id: 'side', todo() { const q = o(); return ['lase poistel silmad kinni siduda, Opeli juures', `kuula ja arva, kus sa oled (${q.arvas || 0}/5)`, `sõida metsa, veel ${(Math.max(0, 3960 - (q.z || 0)) / 1000).toFixed(1).replace('.', ',')} km`, 'mine autost välja, pole valikut', ''][q.k]; },
     mark() { return o().k ? null : [G.car.p.x, G.car.p.y + 2.2, G.car.p.z, 'POISID OOTAVAD']; },
-    start() { kohad(); b = { ooteaeg: 0 }; kell.length = 0; pidu()?.rahu?.(true); siis(1.2, () => ytle('kutse')); siis(4.2, () => raagi('P', 'miks teil sall kaasas on')); siis(6.8, () => ytle('kutse')); },
+    start() { kohad(); if (G.car.id != 'opel' && G.asemele?.('opel')) siis(.3, () => G.toast('kraam tõsteti Opelisse ümber')); b = { ooteaeg: 0 }; kell.length = 0; pidu()?.rahu?.(true); siis(1.2, () => ytle('kutse')); siis(4.2, () => raagi('P', 'miks teil sall kaasas on')); siis(6.8, () => ytle('kutse')); },
     cont() { const q = o(); kohad(); koristus(); W = null; tuleb = false; kord++; b = { ooteaeg: 0 }; if (q.k >= 1 && q.k < 4) ava(); },
     tick(dt, t) { const q = o(); if (q.k == 0) { b.ooteaeg = (b.ooteaeg || 0) + dt; kellad(dt); } else if (q.k < 4 && on()) aste(dt, t); },
     opts(l) {
