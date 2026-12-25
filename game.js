@@ -127,7 +127,7 @@
   function hideLoot() { const far = [0, 1, 2, 3, 4, 5, 7], kott = pick(far), rest = ['laua', 'monster', 'euro', 'longero', 'sokk', 'siil', 'raw', 'beer'].sort(() => Math.random() - .5); HIDE.forEach((h, i) => { h.done = 0; h.loot = i == kott ? 'kott' : rest.pop() || 'pask'; }); }
   function reveal(h) {
     h.done = S.t + 100; const k = h.loot || pick(['pask', 'pask', 'beer', 'euro', 'sokk', 'siil', 'longero']); h.loot = null;
-    if (k == 'kott') { S.kott = true; gear.visible = gear.userData.strap.visible = true; add(400, 'leidsid spordikoti'); did('kott'); toast(touch ? 'SPORDIKOTT! Vajuta nuppu Kott' : 'SPORDIKOTT! I teeb koti lahti', 'huge'); }
+    if (k == 'kott') { S.kott = true; gear.visible = gear.userData.strap.visible = true; add(400, 'leidsid spordikoti'); did('kott'); toast(touch ? 'SPORDIKOTT! Vajuta nuppu Vaata kotti' : 'SPORDIKOTT! I teeb koti lahti', 'huge'); }
     else if (k == 'euro') { S.euro += 5; add(80, 'leidsid viieka'); say(P, 'oo viiekas'); } else if (k == 'siil') { hurt(5, 'Siil tappis su ära'); add(60, 'leidsid siili'); Sound.fx('ow'); say(P, 'AI PUTSI SIIL'); }
     else if (k == 'pask') { say(P, pick(['siin pole midagi krt', 'tühi töö', 'ainult hein', 'raisk, tühi'])); } else { add(40, 'Leidsid: ' + ITEM[k]); if (!canGet() || !get(k)) addLoose(k, P.p.x + .5, P.p.y, P.p.z); }
   }
@@ -421,7 +421,7 @@
       after = () => { if (g.sing > 0) { const w = .22 + Math.sin(t * 4) * .1; lots.set(w); for (const [a, s] of [[m.armL, 1], [m.armR, -1]]) { a.rotation.set(-.75, 0, s * (w * 1.5)); a.userData.k.rotation.x = -.9; } m.body.rotation.z = Math.sin(t * 4) * .06; } else { m.body.rotation.z = 0; m.armR.rotation.x = Math.sin(t * .5) > .3 ? -1.5 : -.2; m.armR.userData.k.rotation.x = Math.sin(t * .5) > .3 ? -1.5 : -.3; } };
     } else {
       const L0 = lvl(), drunk = Math.min(1, L0 / 4.5), cd = Math.hypot(car.p.x - g.p.x, car.p.z - g.p.z);
-      cheeks.visible = L0 >= 1.6; halo.visible = ray1.visible = g.st == 'up'; g.askT = Math.max(0, g.askT - dt); if ((g.st == '' || g.st == 'calm') && L0 + (g.st == 'calm' ? 1 : 0) > 0 && near && (g.at -= dt) < 0) { g.at = 45; g.askT = 9; say(g, 'press X to ascend', 6); toast(touch ? 'Vajuta X nuppu' : 'Vajuta X', 'huge'); Sound.fx('pick'); }
+      cheeks.visible = L0 >= 1.6; halo.visible = ray1.visible = g.st == 'up'; g.askT = Math.max(0, g.askT - dt); if ((g.st == '' || g.st == 'calm') && L0 + (g.st == 'calm' ? 1 : 0) > 0 && near && (g.at -= dt) < 0) { g.at = 45; g.askT = 9; say(g, 'press X to ascend', 6); toast(touch ? 'Vajuta Ascend nuppu' : 'Vajuta X', 'huge'); Sound.fx('pick'); }
       if (L0 >= 1 && !['up', 'gone', 'drop'].includes(g.st) && Math.random() < dt * .3 * drunk) { puff(V(g.p.x + Math.sin(g.face) * .2, g.p.y + 1.6, g.p.z + Math.cos(g.face) * .2), 4, 0xb9d86a, { sp: .3, up: .7, g: -.4, s: .045, life: 1.2 }); amb(g, pick(['mok', 'jorrr', 'hik... hups']), 1.4); }
       if (g.st == 'up') { g.up = Math.min(7, g.up + dt * 1.1); g.p.y += g.up * dt; ray1.position.set(g.p.x, 28, g.p.z); if (Math.random() < dt * 30) puff(g.p.clone().add(V(rnd(-1, 1), rnd(0, 2), rnd(-1, 1))), 1, 0xfff2b0, { sp: .3, up: .5, g: -.6, s: .07, life: 1.6 }); if (g.tm <= 0) { g.st = 'gone'; g.tm = 9; } }
       else if (g.st == 'gone') { m.g.visible = false; if (g.tm <= 0) { g.st = 'drop'; g.p.set(g.home.x - 2.5, 45, g.home.z - 1); g.v.set(0, 0, 0); g.ground = g.wasG = false; say(g, 'AAAAAAAAA', 3); } }
