@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="et"><head><meta charset="utf-8"><title>Shitbox</title>
 <meta name="claude:search" content="Shitbox on totter 3D brauserimäng Eesti saunapeost. Mängija jookseb ümber palksauna ja järve, otsib metsast Viru Vägevat, kogub sõbrad Poinssi, Farja, Kaki ja Kerbi laua taha, grillib, lüpsab lammast, sõidab autoga järve ja kogub hommikuni punkte. Silly low-poly Estonian sauna party game, in Estonian, for keyboard and mouse.">
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#33261b">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=PT+Sans:wght@400;700&display=swap">
 <style>
@@ -43,6 +43,14 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:1
 @media(orientation:landscape) and (max-height:500px){#inv{grid-template-columns:1fr 1fr;width:min(74vw,560px);padding:12px}#inv>b,#inv p,#inv .kinni{grid-column:1/-1;margin:0}}
 @media(max-width:700px) and (orientation:portrait){.touch #toasts{max-width:44vw;font-size:14px}.touch #toasts div{white-space:normal}.touch #toasts .huge{font-size:16px}}
 #jatka{background:#2f7a3f!important;box-shadow:0 4px 0 #17401f!important}#jatka[hidden]{display:none}.row:has(>#jatka[hidden]){display:none}
+/* phones: nothing over anything else, a computer never gets these */
+.touch #fx{line-height:1.2}.touch #use:has(button:nth-child(7)){gap:5px}.touch #use:has(button:nth-child(7)) button{min-height:38px;padding:3px 9px;font-size:14px}.touch #lend .kk,#lend .kt{display:none}.touch #lend .kt{display:block}
+@media(max-width:700px) and (orientation:portrait){.touch #fx{font-size:12px;height:44px;max-width:47vw}.touch #toasts{top:125px}.touch #toasts .huge{line-height:1.2}.touch #party{left:auto;right:14px;top:190px;transform:none;width:184px;text-align:right;font-size:14px;line-height:1.2}.touch #partyN{font-size:22px}.touch #partyB{font-size:26px}.touch #partyX{font-size:13px}.touch #kainus{left:auto;right:14px;top:190px;transform:none;font-size:20px;white-space:nowrap}.touch #party:not([hidden])~#kainus{top:272px}.touch #bAsc{position:fixed;right:14px;top:300px}.touch #lend{top:222px}}
+@media(orientation:landscape) and (max-height:500px){.touch #fx{font-size:12px;height:44px;max-width:236px}.touch #toasts{top:132px}.touch #toasts .huge{font-size:17px;line-height:1.15}.touch #party{left:428px;top:8px;transform:none;width:142px;font-size:13px;line-height:1.2}.touch #partyN{font-size:19px}.touch #partyB{font-size:21px}.touch #partyX{font-size:12px}.touch #kainus{top:55px}.touch #party:not([hidden])~#kainus{top:67px}.touch #todoBox{max-height:calc(100dvh - 62px)}.touch #lend{right:196px;top:128px;font-size:13px;padding:7px 11px}.touch #lend div{margin-top:3px}}
+/* the notch and the home bar: --nv left, --np right, --ny top, --na bottom, what the usual margins do not cover yet. All of it is 0 on a screen without them */
+:root{--nv:max(0px,calc(env(safe-area-inset-left,0px) - 10px));--np:max(0px,calc(env(safe-area-inset-right,0px) - 10px));--ny:max(0px,calc(env(safe-area-inset-top,0px) - 6px));--na:max(0px,calc(env(safe-area-inset-bottom,0px) - 8px))}#says{padding:var(--ny) var(--np) var(--na) var(--nv)}.panel{border:0 solid #0000;border-width:var(--ny) var(--np) var(--na) var(--nv)}#top{right:calc(16px + var(--np));top:calc(10px + var(--ny))}#todo{translate:0 var(--ny)}#inv{max-height:calc(100dvh - 24px - 2*max(var(--ny),var(--na)))}
+#use{translate:0 calc(-1*var(--na))}#joy{translate:var(--nv) calc(-1*var(--na))}#pad{translate:calc(-1*var(--np)) calc(-1*var(--na))}@media(max-width:1000px){.touch #todo{left:calc(12px + var(--nv));right:calc(12px + var(--np))}}@media(orientation:landscape) and (max-height:500px){.touch #use{width:calc(100vw - 350px - var(--nv) - var(--np))}}
+#bars,#fx,#toasts,#jook{translate:var(--nv) var(--ny)}#party,#kainus{translate:0 var(--ny)}#lend{translate:calc(-1*var(--np)) var(--ny)}@media(orientation:landscape) and (max-height:500px){.touch #party{left:calc(50vw + 61px)}}@media(max-width:700px) and (orientation:portrait){.touch #bAsc{top:calc(300px + var(--ny))}#jook{translate:var(--nv) calc(var(--ny) - var(--na))}}
 </style></head>
 <body>
 <div id="load">Kütan sauna...</div>
@@ -52,7 +60,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:1
 <div id="jook" class="hud"><i id="promB"><i id="prom"></i></i><span id="promT"></span></div>
 <div id="party" class="hud" hidden>Viinavõtjate arv: <span id="partyN">1</span><div id="partyB"></div><div id="partyX"></div></div>
 <div id="kainus" class="hud" hidden>KAINUS ON HAIGUS</div>
-<div id="lend" class="hud" hidden><b>Lendamise õpetus</b> <span id="lendT"></span><div><kbd>Space</kbd> hoia all: üles</div><div><kbd>lase lahti</kbd> vajud alla</div><div><kbd>C</kbd> hoia all: kiiresti alla</div><div><kbd>W A S D</kbd> liigud</div><div><kbd>Hiir</kbd> keerad</div><div><kbd>Shift</kbd> kiiremini</div></div>
+<div id="lend" class="hud" hidden><b>Lendamise õpetus</b> <span id="lendT"></span><div class="kk"><kbd>Space</kbd> hoia all: üles</div><div class="kk"><kbd>lase lahti</kbd> vajud alla</div><div class="kk"><kbd>C</kbd> hoia all: kiiresti alla</div><div class="kk"><kbd>W A S D</kbd> liigud</div><div class="kk"><kbd>Hiir</kbd> keerad</div><div class="kk"><kbd>Shift</kbd> kiiremini</div><div class="kt"><kbd>Hüppa</kbd> hoia all: üles</div><div class="kt"><kbd>lase lahti</kbd> vajud alla</div><div class="kt"><kbd>Pulk</kbd> liigud</div><div class="kt"><kbd>Libista</kbd> keerad</div></div>
 <div id="inv" class="hud" hidden></div>
 <div id="top" class="hud"><div id="score">0</div><div id="clock">22:00</div><div id="tools"><button id="bAsc" hidden>Ascend</button><button id="mute">Tahan kurt olla</button><button id="pauseB">Paus</button></div></div>
 <div id="todo" class="hud"><button id="todoB">Ülesanded <span id="todoN"></span></button><div id="todoBox"><ul id="todoList"></ul><ul id="todoMain"></ul><ul id="todoBoys"></ul><ul id="todoSide"></ul></div></div>
@@ -66,5 +74,5 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:1
 <dl class="kt"><dt>Vasak pulk</dt><dd>Kõnni, lõpuni lükates jooksed</dd><dt>Libista ekraani</dt><dd>Vaata ringi</dd><dt>Nupud</dt><dd>Hüppa, löö, kuse, ropenda</dd><dt>Kastid all ääres</dt><dd>Tulevad ise kui midagi on lähedal: võta, joo, anna, räägi</dd></dl></div></section>
 <section id="paused" class="screen" hidden><div class="panel"><h2 id="pausH">paus</h2><p style="opacity:.7;font-size:14px">Shitbox versioon <span class="ver"></span></p><div class="row"><button id="resume">Tagasi peole</button><button id="quit">Aitab tänaseks</button></div><p id="salvP" hidden>Mäng on salvestatud. Võid lehe kinni panna ja hiljem menüüst jätkata.</p></div></section>
 <section id="end" class="screen" hidden><div class="panel"><h2 id="endH">Päike on üleval</h2><div id="endScore">0</div><p id="endMsg"></p><ul id="endStats"></ul><div class="row"><button id="again">Veel üks öö</button><button id="toMenu">Menüü</button></div></div></section>
-<script src="three.min.js"></script><script src="drinks.js"></script><script src="world.js"></script><script src="people.js"></script><script src="sound.js"></script><script src="lae.js"></script><script src="salv.js"></script><script src="game.js"></script>
+<script src="three.min.js"></script><script src="drinks.js"></script><script src="world.js"></script><script src="people.js"></script><script src="sound.js"></script><script src="lae.js"></script><script src="salv.js"></script><script src="rapla.js"></script><script src="pits.js"></script><script src="ema.js"></script><script src="game.js"></script>
 </body></html>

@@ -1,0 +1,149 @@
+{
+ "maha": {
+  "Põhja-Tallinn": {
+   "foundation only": 36
+  },
+  "Linna taga": {
+   "foundation only": 63
+  },
+  "Kesklinn": {
+   "foundation only": 23
+  },
+  "Nõmme": {
+   "foundation only": 73
+  },
+  "Haabersti": {
+   "foundation only": 38
+  },
+  "Mustamäe": {
+   "foundation only": 6
+  },
+  "Pirita": {
+   "foundation only": 45
+  },
+  "Kristiine": {
+   "foundation only": 24
+  },
+  "Lasnamäe": {
+   "foundation only": 22
+  }
+ },
+ "par": {
+  "Põhja-Tallinn": {
+   "courtyard opened with a gateway": 10,
+   "light shaft filled": 1,
+   "height guessed": 296,
+   "shed too high, lowered": 105,
+   "floors cut to fit the height": 3,
+   "measured while being built, height from the register": 9,
+   "laser hit a tower, trees or the next house, lowered": 31,
+   "kind from the name": 17,
+   "filler year taken out": 359,
+   "door from OSM": 244
+  },
+  "Linna taga": {
+   "light shaft filled": 2,
+   "courtyard opened with a gateway": 14,
+   "shed too high, lowered": 143,
+   "height guessed": 420,
+   "measured while being built, height from the register": 9,
+   "floors cut to fit the height": 1,
+   "laser hit a tower, trees or the next house, lowered": 2,
+   "filler year taken out": 12,
+   "kind from the name": 7,
+   "door from OSM": 32
+  },
+  "Lasnamäe": {
+   "courtyard opened with a gateway": 11,
+   "shed too high, lowered": 87,
+   "height guessed": 205,
+   "measured while being built, height from the register": 11,
+   "floors cut to fit the height": 7,
+   "laser hit a tower, trees or the next house, lowered": 24,
+   "filler year taken out": 52,
+   "kind from the name": 10,
+   "door from OSM": 100
+  },
+  "Kesklinn": {
+   "courtyard opened with a gateway": 52,
+   "light shaft filled": 21,
+   "shed too high, lowered": 209,
+   "height guessed": 272,
+   "floors cut to fit the height": 4,
+   "measured while being built, height from the register": 23,
+   "laser hit a tower, trees or the next house, lowered": 104,
+   "filler year taken out": 67,
+   "kind from the name": 39,
+   "year from the city inventory": 72,
+   "door from OSM": 278
+  },
+  "Nõmme": {
+   "courtyard opened with a gateway": 1,
+   "light shaft filled": 1,
+   "shed too high, lowered": 713,
+   "height guessed": 1319,
+   "measured while being built, height from the register": 5,
+   "floors cut to fit the height": 6,
+   "laser hit a tower, trees or the next house, lowered": 30,
+   "filler year taken out": 1403,
+   "kind from the name": 9,
+   "year from the city inventory": 2,
+   "door from OSM": 121
+  },
+  "Kristiine": {
+   "courtyard opened with a gateway": 11,
+   "light shaft filled": 2,
+   "shed too high, lowered": 255,
+   "height guessed": 212,
+   "floors cut to fit the height": 9,
+   "measured while being built, height from the register": 5,
+   "laser hit a tower, trees or the next house, lowered": 23,
+   "filler year taken out": 151,
+   "kind from the name": 7,
+   "door from OSM": 142
+  },
+  "Mustamäe": {
+   "courtyard opened with a gateway": 9,
+   "shed too high, lowered": 25,
+   "height guessed": 87,
+   "floors cut to fit the height": 7,
+   "measured while being built, height from the register": 5,
+   "laser hit a tower, trees or the next house, lowered": 18,
+   "kind from the name": 6,
+   "filler year taken out": 12,
+   "door from OSM": 456
+  },
+  "Pirita": {
+   "courtyard opened with a gateway": 4,
+   "light shaft filled": 12,
+   "shed too high, lowered": 181,
+   "height guessed": 422,
+   "measured while being built, height from the register": 6,
+   "floors cut to fit the height": 4,
+   "laser hit a tower, trees or the next house, lowered": 11,
+   "kind from the name": 7,
+   "filler year taken out": 1,
+   "door from OSM": 16,
+   "no free wall, door on the least covered one": 1
+  },
+  "Haabersti": {
+   "courtyard opened with a gateway": 1,
+   "height guessed": 448,
+   "shed too high, lowered": 266,
+   "floors cut to fit the height": 3,
+   "measured while being built, height from the register": 15,
+   "laser hit a tower, trees or the next house, lowered": 10,
+   "filler year taken out": 48,
+   "kind from the name": 10,
+   "door from OSM": 318
+  }
+ },
+ "muu": {
+  "crossings of water made bridges": 29,
+  "trees taken out by hand": 6,
+  "double trees left out": 1867,
+  "trees in a wall, road or water left out": 1494,
+  "quay points held up": 45,
+  "ground points by hand": 44
+ }
+}

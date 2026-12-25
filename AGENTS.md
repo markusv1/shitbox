@@ -1,7 +1,8 @@
 # Shitbox, notes for Claude
 
 - Static site, no build step, no npm. Plain scripts share globals: `THREE`, `World`, `Models`, `Drinks`, `Sound`, `Salv`, `Lae`.
-- `world.js` (level 1) and `road.js` (level 2) both define `World`, so the levels are separate pages.
+- `world.js` (level 1), `road.js` (level 2) and `linn.js` (level 4) all define `World`, so the levels are separate pages.
+- Level 4 (Tallinn) is made of plug-in files in `l4/`; read `tools/l4/LIIDES.md` before touching them, run `node tools/l4/nimekiri.js` after adding or removing one, and check it with `node tools/l4/kontroll4.js FILE`. They share one global scope: wrap a file in `{ }` or a function.
 - Game texts are casual spoken Estonian. The owner's own lines are final: fix only õ/ä/ö/ü and plain typos.
 - It must run on a computer and on an iPhone, upright and sideways. Check both sizes (390x664, 734x343) after changing the screen layout.
 - Opening a page with `#test` stops the clock and exposes `window.game` (`step(seconds)`, `op(id)`, `S`, `P`) for scripted tests.
@@ -11,4 +12,5 @@
 - In somebody's fork: its `main` is that person's own test version (GitHub Pages), so push there when they ask. They send the change to `markusv1/shitbox` themselves with GitHub's Contribute button, and it is merged by itself after the check if their username is in `.github/sobrad.txt` and nothing in `.github` changes; otherwise the owner merges it. Add names to that list only when the owner asks.
 - Friends work in their fork, mostly cannot code, and should only have to say what they want. Do the technical steps for them: first bring in the newest `main` of `https://github.com/markusv1/shitbox` (if that fails, ask them to press **Sync fork**), make the change, run the check, show a screenshot, push to their `main` and give their test link `https://NAME.github.io/shitbox/` (`level2.html` for level 2; it needs Settings, Pages, Branch `main` switched on once). When they say it is good, give them `https://github.com/markusv1/shitbox/compare/main...NAME:shitbox:main?expand=1` and tell them to press **Create pull request**. NAME is the owner of the fork. If you cannot push to their `main` yourself (Codex on the web makes a pull request instead), tell them to press **Create PR** and then **Merge** in their own fork first; the test link shows it a few minutes later. If you have no browser or network to run `test/kontroll.js`, run `node --check` on the changed files and say plainly that the game itself was not tried; the check on GitHub runs it before anything goes in.
 - The version number the players see is `VERSIOON` in `salv.js`. Raise it by one with every change to the game itself.
+- `node test/salvestus.js` closes the page at every step of the story and continues from the save (one part: `node test/salvestus.js "1 opel"`). Add new steps to `OSAD` there.
 - Run `node test/kontroll.js` before pushing. Extend it when a new level or main mission is added.
