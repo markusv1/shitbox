@@ -68,6 +68,9 @@ async function ava({ root = ROOT, view = '734x343', touch = false, who = 'boge',
     const c = await b.newContext({ viewport: v, ...(touch ? { hasTouch: true, isMobile: true } : {}) }), p = await c.newPage(); p.setDefaultTimeout(60000); p.setDefaultNavigationTimeout(90000);
     p.on('pageerror', e => bad.push('page error: ' + String(e.stack || e.message).split('\n').slice(0, 3).join(' | ').replaceAll(U, ''))); p.on('console', m => m.type() == 'error' && !/Failed to load resource|favicon/.test(m.text()) && bad.push('console: ' + m.text().slice(0, 300))); p.on('response', r => r.status() > 399 && !r.url().includes('favicon') && r.url().startsWith(U) && bad.push('missing file: ' + decodeURIComponent(r.url().slice(U.length))));
     await p.goto(U + url); try { await p.waitForFunction(() => window.game && !document.getElementById('load'), null, { timeout: 60000 }); } catch { throw Error('the level does not open in 60 s' + (bad.length ? ': ' + [...new Set(bad)].join('; ') : '')); }
+    // a house in a tile that is not loaded: travel there first
+    let K0 = null; await p.exposeFunction('majaKoht', id => { const b = (K0 ??= kaart(root))?.id(+id); return b ? [b.x, b.z] : null; });
+    await p.evaluate(() => { const f = game.sisse; game.sisse = async function (id, o) { if (typeof id == 'number' && !World.leiaMaja(id)) { const q = await majaKoht(id); if (q) await this.mine(q[0], q[1], 0); } return f.call(this, id, o); }; });
     if (start) await p.evaluate(async w => { game.setWho(w); game.reset(); game.S.mode = 'play'; }, who); await p.evaluate(ABI);
     return { p, U, bad, sulge, root, vead: async () => [...new Set([...bad, ...await p.evaluate(() => (game.vead || []).map(v => 'plugin: ' + (typeof v == 'string' ? v : v.message || JSON.stringify(v)))).catch(e => ['game.vead cannot be read: ' + e.message.split('\n')[0]])])] };
   } catch (e) { await sulge(); throw e; }
