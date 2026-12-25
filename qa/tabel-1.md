@@ -14,7 +14,7 @@ From the testers' notes; faults not yet checked a second time by the lead unless
 | enne_kummet | yes (2 runs) | Alx phone, plain page; Kerb pc, #test | shop, till, ID check, delivery | yes | after "uuesti" the list does not open by itself | 1c33eb0 |
 | esmaspaev | yes (1 of 2) | Boge, phone, #test | 4 woken, 4 items, deliveries by car, police, drive to hospital | yes |  | 5b62aa8 |
 | faktmaksud | yes (2 runs) | Alx phone; Kerb pc; #test | taxi, through the castle on foot | yes, after every step |  | 06233e7, 0ae9b89 |
-| grillpidu | yes (1 of 2; phone run under way) | Boge, pc, #test | shop, berries, grill | yes, after every step | berry blocker fixed: the stuck save heals on c8bff00; fresh snake-last try still to do | c8bff00 |
+| grillpidu | yes (2 runs) | Boge pc, #test; phone, plain page | shop, berries, grill | yes, after every step | berry blocker fixed; snake-last retried by hand, bushes grow back | c8bff00 |
 | harku | yes (2 runs) | Torja phone, plain page; Alx pc, #test | taxi, about 1-2 km driven, rest "Sõida kohe kohale" | yes, after each step on pc | buoy lean buttons reversed; "Sõida kohe kohale" lands on F; Alx second chase has no time limit; police stars under the arrow pill | 06233e7, c8bff00 |
 | hoovikaklus | yes (2 runs) | Torja phone; Kerb pc; #test | taxi, 5 waves | yes, both | fight HUD covers the Kusi/promille bar at 390 wide (l4/lood/lasna_kaklus.js:50) | 1c33eb0 |
 | hoovikaklus2 | yes (2 runs; 734x343 still to do) | Torja phone; Kerb pc; #test | taxi, 5 waves | yes, both | same HUD; continuing after all were down brings one beaten man back | 1c33eb0 |
@@ -23,12 +23,12 @@ From the testers' notes; faults not yet checked a second time by the lead unless
 | jalutus | yes (3 runs) | Torja phone; Kerb pc; euro 734x343; all #test | lamp posts, kebab bin, poodle, bag | yes, all three | kebab: if it is not pulled away in time the ending repeats every frame (over +3000 points, stacked toasts), l4/lood/jalutus.js:17, reproduced twice; fix confirmed by hand on 0ae9b89 | ceb8935, 0ae9b89 |
 | juurutus | yes (2 runs) | Torja phone, plain page; vargas pc, #test | taxi, lifts, phones walked in town | yes, after each step on pc | no arrow to the lift inside the office | 5b62aa8, 0ae9b89 |
 | kadunud | yes (2 runs) | Torja phone; Kerb pc; #test | taxi, lift, walking | yes, both |  | ceb8935 |
-| kakikvartal | yes (1 of 2) | Torja, pc, #test | 6 steps in the office | yes, after each step |  | 06233e7, 0ae9b89 |
-| kakiohtu | yes (2 runs; 734x343 still to do) | Kerb phone; Torja pc; #test |  | yes, after each step on pc | fridge through the wall: fixed in v18 | ceb8935, 06233e7 |
-| kaklasna | yes (1 of 2) | Torja, pc, #test | call, taxi, house, floor, cups, robot | yes, after each step |  | 0ae9b89 |
+| kakikvartal | yes (2 runs) | Torja pc, #test; Kerb phone, plain page | taxi, office chair | yes, after each step |  | 06233e7, 0ae9b89, c8bff00 |
+| kakiohtu | yes (3 sizes) | Kerb phone; Torja pc; Boge 734x343; #test | taxi | yes, after each step on pc and 734x343 | neighbour countdown bar over Elu/Stress/Kusi at 734x343 | ceb8935, 06233e7, c8bff00 |
+| kaklasna | yes (2 runs) | Torja pc, #test; Kerb phone, plain page | taxis | yes, after each step | after a cups round "Mine alla" takes the "Vasak" spot (seen from positions only) | 0ae9b89, c8bff00 |
 | kerbimaja | yes (3 sizes) | phone, pc, 734x343 | see tester notes | yes, at every step | small faults to come in the final report | c8bff00 |
-| kerbisuits | no | not started |  |  |  |  |
+| kerbisuits | yes (2 runs) | phone, plain page; pc | tram, train | see tester notes | tram: "Tukasta" (skips the ride) lands on F; "välju" names the boarding stop; arrow 11 m off the Kopli stop | c8bff00 |
 | kesjulgeb | yes (2 runs) | Kerb phone; Boge pc | dares: greeting, stone, pier; leg, pier | yes | phone: the dare meter is drawn over the Elu/Stress bars | ceb8935 |
-| kiirabi | yes (1 of 2) | Torja, pc, #test | wheelchair race | yes |  | 0ae9b89 |
+| kiirabi | yes (2 runs) | Torja pc, #test; Kerb phone, plain page | taxi, wheelchair race | yes | double tap on the start button quits the mission ("Astu maha" lands under it) | 0ae9b89, c8bff00 |
 | koolatops | yes (2 runs) | Kerb phone; Boge pc; #test | Mäkk, pouring | yes | arrow to the 2nd floor: fixed, checked on 0ae9b89; "Lõpeta" at once completes with 0 cl | ceb8935, 1c33eb0, 0ae9b89 |
-| kulleriots | no | not started |  |  |  |  |
+| kulleriots | yes (1 run; pc under way) | phone | 3 orders | see tester notes | to come in the final report | c8bff00 |
