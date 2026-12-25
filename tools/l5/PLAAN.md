@@ -101,7 +101,7 @@ Agents so far (measured): research 5 agents, about 1 million tokens; 3 builders,
 - The land between the towns counts as much as the towns: roads in their true course, width and surface with signs, water where it is and as it is, forests, fields and bogs in their borders, real heights, power lines, masts, wind farms, life on the long drives, and an accuracy check against about 50 known points per region (deviation in metres written here).
 - Wall and roof material per house from the register, for true colours.
 
-## Where each part stands (25.12. 20:00 UTC)
+## Where each part stands (25.12. 23:00 UTC)
 | Part | State |
 | --- | --- |
 | Pilot (Rapla, Alu, Hagudi) | done, checked |
@@ -110,7 +110,7 @@ Agents so far (measured): research 5 agents, about 1 million tokens; 3 builders,
 | Whole-country conversion | final (3 012 blocks, 824 831 houses, 122 MB, in `l5/koik/`, not committed) |
 | Materials, water, forest, power lines, heights | done: swimming and level water, real hill heights, house colours where OSM knows them, forest type and power lines in the data but not drawn yet |
 | Data repo (retardi-o/shitbox-2) | `v2/` holds the Tallinn-Rapla stretch (48 blocks, 6.6 MB); GitHub Pages waits for the owner to switch it on |
-| Release as version 21 | prepared on `eesti`: level 5 button and line in the menu, turned round at the edge of the open stretch. The release drops `vercel.json`. Draw calls: Tallinn view 144, Rapla church view up to 156 (limit 150) |
+| First release, version 23 | prepared on `eesti`: level 5 button and line in the menu, turned round at the edge of the open stretch, an easy drive (bumps only slow, no fines for driving, the arrow follows the road). Draw calls: Tallinn view 144, Rapla church view up to 156 (limit 150) |
 | Roads | driven by script: all main routes, ferries, Tallinn-Rapla on the final data clean. Left: a few spots that stop the car elsewhere (rerun `tools/l5/sõida.js` on the final data) |
 | Handmade places | 787 places: the whole list (`kohad.json`) in every county, ranks 1 to 3, less a few dropped as gone or private. Independent walk-through done for ranks 1 and 2 and for rank 3 in Ida-Viru and Tartu; being done elsewhere |
 
@@ -121,4 +121,6 @@ Agents so far (measured): research 5 agents, about 1 million tokens; 3 builders,
 - Rapla church view: up to 161 draw calls (limit 150): level 4's car and loose street junk.
 - Village spots are very dark and bare at night.
 - Not tried on a real iPhone.
+- The whole-country street map (`teisenda.py`, far streets) has holes, so the arrow would fail on it; the open stretch is rebuilt with `tools/l5/teedekaart.js`. Fix the converter before the whole country goes up.
+- A car that meets a stopped car head on has to be steered round it by hand.
 

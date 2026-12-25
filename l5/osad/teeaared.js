@@ -73,7 +73,7 @@ Osa(G => {
   function lahim() { let b = null, bd = P.car ? 9 : 3.6; for (const e of asjad.values()) { if (!e.g.visible) continue; const d = Math.hypot(e.x - P.p.x, e.z - P.p.z); if (d < bd) { bd = d; b = e; } } return b; }
   function tick1(e, dt) {
     const d = Math.hypot(e.x - P.p.x, e.z - P.p.z); e.aeg -= dt;
-    if (e.liik == 'kaamera' && P.car && d < 11 && Math.abs(G.car.s) > 14 && e.aeg < 0) { e.aeg = 30; plaksta(); const v = Math.round(Math.abs(G.car.s) * 3.6); G.toast(G.maksa(5) ? `-5 €  kiiruskaamera: ${v} km/h` : `${v} km/h, trahv jäi võlgu`, 'bad'); G.hiljem(.8, () => utle(pick(['sa jäid pildile, suu lahti', 'see oli minu parem külg', 'saada mulle ka koopia', 'ma ütlesin PIDUR']))); }
+    const lubatud = (e.t.b?.length || 0) > 15 ? 50 : 90; if (e.liik == 'kaamera' && P.car && d < 11 && Math.abs(G.car.s) * 3.6 > lubatud + 3 && e.aeg < 0) { e.aeg = 30; plaksta(); const v = Math.round(Math.abs(G.car.s) * 3.6); G.toast(`kiiruskaamera: ${v} km/h, lubatud ${lubatud}. ${pick(['pilt läks emale', 'trahv kadus postis ära', 'kaamera naeris', 'järgmine kord naerata'])}`, 'bad'); G.hiljem(.8, () => utle(pick(['sa jäid pildile, suu lahti', 'see oli minu parem külg', 'saada mulle ka koopia', 'ma ütlesin PIDUR']))); }
     if (e.liik == 'saag' && d < 60 && e.aeg < 0) { e.aeg = rnd(5, 11); G.varu.helid?.mangi('saag', e.x, e.z, .7); }
     if (e.liik == 'saag' && e.inim && d < 80) e.inim.g.position.y = W.ground(e.ip.x, e.ip.z) + Math.sin(T1 * 9) * .008;
     if (e.liik == 'traktor' && (tuulT -= dt) < 0 && d < 70) { tuulT = e.tossab > 0 ? .25 : .9; G.puff(new T.Vector3(e.x + Math.cos(e.a) * .1, e.y + 2.5, e.z - Math.sin(e.a) * .1), e.tossab > 0 ? 5 : 2, 0x55555a, { sp: .5, up: 1.6, s: .12 }); } if (e.tossab > 0) e.tossab -= dt;

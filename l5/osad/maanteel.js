@@ -55,10 +55,10 @@ Osa(G => {
     if (G.car.g.visible) vaata(G.car.p.x, G.car.p.z, 1.4, 1); if (!P.car) vaata(P.p.x, P.p.z, .5, 1); for (const m of W.liikuv) if (!c.k.includes(m) && m.w > 0 && m !== G.car.lk) vaata(m.p.x, m.p.z, Math.max(m.w, .5)); return d;
   }
   function kude(alg) {
-    const liik = !autod.some(c => c.liik == 'traktor') ? 'traktor' : !autod.some(c => c.liik == 'veok') ? 'veok' : null; if (!liik) return;
+    let liik = !autod.some(c => c.liik == 'traktor') ? 'traktor' : !autod.some(c => c.liik == 'veok') ? 'veok' : null; if (!liik) return;
     const kand = []; for (const [t, r] of teed()) { if ((t.b?.length || 0) > 40 || window.TASE?.tallinnas(t.x + 128, t.z + 128)) continue; for (let i = 1; i < r.pts.length; i++) { const x = t.x + r.pts[i][0], z = t.z + r.pts[i][1], D = Math.hypot(x - P.p.x, z - P.p.z); if (D > (alg ? 35 : 120) && D < (alg ? 160 : 230)) kand.push([t, r, i, x, z]); } }
     if (!kand.length) return; const [t, r, i, x, z] = pick(kand), a = jada(t, r, i, 1), b = jada(t, r, i, -1), kuhu = l => l.length > 1 ? Math.hypot(l[l.length - 1][0] - P.p.x, l[l.length - 1][1] - P.p.z) : 1e9;
-    let tee = kuhu(a) < kuhu(b) ? a : b; if (tee.length < 2) tee = a.length > 1 ? a : b; if (tee.length < 2) return; loo(liik, tee);
+    let tee = kuhu(a) < kuhu(b) ? a : b; if (tee.length < 2) tee = a.length > 1 ? a : b; if (tee.length < 2) return; if (liik == 'traktor' && r.c == 0) { if (autod.some(c => c.liik == 'veok')) return; liik = 'veok'; } /* the tractor keeps to the side roads, on the main one a lorry goes at road speed */ const c = loo(liik, tee); if (r.c == 0) { c.L = { ...c.L, v: 21 }; c.v = 21; }
   }
   G.varu.maanteel = { traktor, lame, loo }; // the models and a test hook
   return {
