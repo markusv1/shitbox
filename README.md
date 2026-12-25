@@ -38,6 +38,7 @@ Oma arvutis proovimiseks: `python3 -m http.server 8000` ja ava http://localhost:
 | `l4/` | level 4 osad, igaüks omas failis: `kohad` (Kolm Lõvi, HC Gym, Alxi juures, Prisma, kirikud, keskused), `fassaad` (majad väljast), `sees` (majad seest), `asjad` (mööbel), `osad` (inimesed, liiklus, helid), `lood` ja `maailmad` (poissmeesteõhtu), `andmed` (linna kaart) |
 | `l4/nimekiri.json` | l4 failide nimekiri, teeb `node tools/l4/nimekiri.js`, käsitsi ära muuda |
 | `tools/l4/` | level 4 tööriistad: `LIIDES.md` ütleb, kuidas osad kokku käivad, `pilt.js` teeb pilte, `kontroll4.js` ja `kinni.js` kontrollivad, `leia.js` leiab maja aadressi järgi. Mäng neid ei lae |
+| `juht1.js` | level 1 nool: näitab ülesande järgmise sammu juurde tee, ka trepist ja ustest |
 | `people.js` | tegelased, riided, asjad, Opel |
 | `drinks.js`, `labels/` | joogid ja sildid |
 | `sound.js` | helid ja muusika |
