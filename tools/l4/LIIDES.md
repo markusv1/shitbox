@@ -145,6 +145,8 @@ As in level 3 where the names are the same: `T, W, V, M, mat, mesh, cyl, sph, sc
 - `G.pood = { register(shop, [{ item, x, z, hind }]) }`: shelves of Prisma that really can be bought from. `G.korv`: the trolley, `G.pagas`: what is in the car, both lists of item names, saved.
 - `G.maailm(name)`: leaves the city for another world file `l4/maailmad/<name>.js` and comes back; the tiles, the parts and the places sleep meanwhile.
 - `G.varu.kolmlovi`, `G.varu.alxkodu`: empty objects the places fill with what a story may need (places to sit, the door, the tap, `kass`...).
+- `G.varu` is also where parts lend each other things, always checked with `?.`: `G.varu.teed` lane graph of the traffic (nearest lane, way from A to B), `G.varu.rahvas.kuju({ age, skin, clothes })` the cheap person model that `K.inimene`, traffic and police share, `G.varu.rahu = true` calms police, crowd and random happenings while a story needs it.
+- `Samm`: an empty global object. A story step in a file of its own puts `Samm.<id> = G => ({ ...one entry of sammud })` there; `l4/lood/<story>.js` strings them together.
 
 ## Saving
 
