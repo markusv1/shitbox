@@ -122,8 +122,10 @@
  },
  "muu": {
   "crossings of water made bridges": 29,
+  "trees taken out by hand": 6,
   "double trees left out": 1867,
   "trees in a wall, road or water left out": 1494,
-  "quay points held up": 45
+  "quay points held up": 45,
+  "ground points by hand": 44
  }
 }
