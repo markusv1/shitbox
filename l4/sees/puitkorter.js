@@ -203,7 +203,7 @@
     const vaip = (r, w, d, vana) => { const [x, z] = kesk(r), i = r.i, W = Math.min(w, i.x1 - i.x0 - .7) / 2, D = Math.min(d, i.z1 - i.z0 - .7) / 2; if (W < .5 || D < .4) return; K.asi('vaip', x, z, 0, { y: .016, w: W * 2, d: D * 2, v: vana ? 0 : pk(F, [1, 2]) });};
     const pildid = (r, m, v) => { for (let i = 0; i < m; i++) { const k = pk(F, v ? ['meri', 'onu', 'onu', 'syda', 'meri'] : ['skandi', 'plakat', 'meri', 'skandi']), w = k == 'syda' ? .5 : .42 + F() * .2, h = k == 'syda' ? .36 : w * 1.33, p = Q.sein(r, w + .08, 1.35 + F() * .2, h); if (!p) return; const A = p.at(-w / 2 - .03, -.03, .001), B = p.at(w / 2 + .03, h + .03, .012); X.kast(Math.min(A[0], B[0]), A[1], Math.min(A[2], B[2]), Math.max(A[0], B[0]), B[1], Math.max(A[2], B[2]), v ? 0x8a6a2c : 0x1f1f22); X.pilt((u, y) => p.at(u, y, .018), w, h, k, p.n); } };
     const iste = (p, h, low) => p && !ISTE.has(p.nimi) && ootel.push({ iste: 1, x: p.x, z: p.z, a: p.a, h, low, r: 1.4 });
-    const pudel = (x, y, z, c) => { X.toru(x, y, z, .035, .035, .17, c, 5); X.toru(x, y + .17, z, .035, .013, .05, c, 5); X.toru(x, y + .22, z, .013, .013, .06, c, 5); };
+    const pudel = (x, y, z, c) => window.Pudelid.ruumi(K).pane(['laua', 'viru', 'beer', 'longero', 'monster'][(c >> 3) % 5], x, y, z, x * 7 % 1 - .5);
     const vo = (th, o = {}) => ({ ...(th.v ? { vana: 1 } : {}), ...o });
 
     // ---- furniture of a room, by what it is

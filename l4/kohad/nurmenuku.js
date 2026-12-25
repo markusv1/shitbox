@@ -4,7 +4,7 @@
   const T = THREE, PI = Math.PI, wc = new T.Color(), pick = l => l[Math.random() * l.length | 0], VALGE = [2, 2, 12, 12]; let PA, PL, PO;
   function pildid(K) {
     if (PA) return; PA = K.tex(512, 512, g => { const F = (c, x, y, w, h) => { g.fillStyle = c; g.fillRect(x, y, w, h); }; F('#fff', 0, 0, 512, 512); g.save(); joonista(g, F, (t, [x, y, w, h], bg, fg, f = h * .62) => { F(bg, x, y, w, h); g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `${f}px "Lilita One","Arial Black",sans-serif`; g.fillText(t, x + w / 2, y + h / 2 + f * .05, w - 8); }); g.restore(); F('#fff', 0, 0, 16, 16); });
-    PA.vertexColors = true; PA.emissiveMap = null; PA.emissive.setHex(0); PA.needsUpdate = true; const o = { vertexColors: true, map: PA.map }; PL = new T.MeshBasicMaterial(o); PO = new T.MeshBasicMaterial({ ...o, color: 0xffcf8a, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+    PA.vertexColors = true; PA.emissiveMap = null; window.Pudelid.riiulisse(PA, 408, 16, 104, 96, 3); PA.emissive.setHex(0); PA.needsUpdate = true; const o = { vertexColors: true, map: PA.map }; PL = new T.MeshBasicMaterial(o); PO = new T.MeshBasicMaterial({ ...o, color: 0xffcf8a, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
   }
   function Pliiats(K) {
     pildid(K); const kiht = () => ({ p: [], n: [], u: [], c: [] }), A = kiht(), L = kiht(), O = kiht(), ruv = ([x, y, w, h]) => [[x + 1, y + h - 1], [x + w - 1, y + h - 1], [x + w - 1, y + 1], [x + 1, y + 1]].map(([a, b]) => [a / 512, 1 - b / 512]), VUV = ruv(VALGE);
