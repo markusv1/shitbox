@@ -67,7 +67,7 @@
         if (s.t < 0) { s.viivis -= dt; if (s.viivis < 0 && !ees) { s.t = 0; if (Math.hypot(px, pz) < 90) q.fx?.('horn'); } return; }
         if (kb) { const ara = s.kus > .4; kb.y0 = ara ? 90 : -.5; kb.y1 = ara ? 91 : 4.2; }
         if (ees) { if ((s.tuut -= dt) < 0) { s.tuut = 3.2; q.fx?.('horn'); q.say({ p: new T.Vector3(...linna(X4 - s.kus > px ? X4 - s.kus - LR : X4 - s.kus, 2.6, Z4)) }, ['KAO RÖÖBASTELT', 'MUL ON GRAAFIK', 'TUUT KURAT'][n++ % 3], 2.2); } return; }
-        s.t += dt; s.kus = ette(s.t); R4.position.x = X4 - s.kus; if (sj) { vii(); const l = JUTUD[sj.kus], i = Math.floor((s.t - 2.2) / 5); if (sj && i >= sj.i && l[i]) { sj.i = i + 1; const suur = l[i] == l[i].toUpperCase(); suur && i ? q.toast(l[i]) : q.say(q.P, l[i], 3); } }
+        s.t += dt; s.kus = ette(s.t); R4.position.x = X4 - s.kus; if (sj) vii(); if (sj) { const l = JUTUD[sj.kus], i = Math.floor((s.t - 2.2) / 5); if (sj && i >= sj.i && l[i]) { sj.i = i + 1; const suur = l[i] == l[i].toUpperCase(); suur && i ? q.toast(l[i]) : q.say(q.P, l[i], 3); } }
         if (s.t > 38) { s.t = -1; s.kus = 0; s.viivis = 75; if (kb) { kb.y0 = -.5; kb.y1 = 4.2; } if (sj) maas(); if (K.o.munt == 1) { K.o.munt = 2; if (Math.hypot(px, pz) < 90) q.toast('Rong sõitis mündist üle'); } }
       });
       // the steam engine on its piece of track between the hotel and the railway office
