@@ -53,7 +53,7 @@
       lahku() { B.vait(); if (!B.kaib) return; B.kaib = 0; for (const k of ['side', 'prisma']) Samm[k]?.vana?.(); V.voistlus?.kao?.(); }, // no story any more, by its end or through the menu: the steps take away what they left on the screen
       kontrolli() { const q = G.ALL[G.who], on = B.paljas; if (q && on != (!!q.m && q.m === ihu[G.who])) B.alasti(on); },
       // what a step should have left behind, for jumps and for steps that are not there yet
-      taida(id) { const s = B.s; if (id == 'joud' && !s.punktid) { s.punktid = Object.fromEntries(VIIS.map(k => [k, 22 + Math.random() * 60 | 0])); } if (id == 'joud' && !s.voit) s.voit = VIIS.reduce((a, b) => (s.punktid[b] || 0) > (s.punktid[a] || 0) ? b : a); if (id == 'prisma') { if (!G.pagas?.length) { G.pagas ||= []; G.pagas.push(...OST); } s.arve ??= 87; } if (id == 'side') s.arvas ??= 0; if (id == 'mets') { s.metsas ??= 960; s.kaod ??= []; s.riie ??= 0; } }
+      taida(id) { const s = B.s; if (id == 'joud' && !s.punktid) { s.punktid = Object.fromEntries(VIIS.map(k => { const j = G.jaks(k); return [k, (j.raud * 3 + j.keha * 2) * 4 + Math.random() * 4 | 0]; })); } if (id == 'joud' && !s.voit) s.voit = VIIS.reduce((a, b) => (s.punktid[b] || 0) > (s.punktid[a] || 0) ? b : a); if (id == 'prisma') { if (!G.pagas?.length) { G.pagas ||= []; G.pagas.push(...OST); } s.arve ??= 87; } if (id == 'side') s.arvas ??= 0; if (id == 'mets') { s.metsas ??= 960; s.kaod ??= []; s.riie ??= 0; } }
     };
     return B;
   }
@@ -165,8 +165,10 @@
   }
   const NEED = ['algus', 'joud', 'prisma', 'side', 'mets', 'lopp'];
   Lugu(G => ({ id: 'poissmees', nimi: 'Poissmeesteõhtu', sammud: NEED.map(id => samm(G, id)),
+    jata() { const c = G.autod[0]; if (!G.S.pidu && c) G.varu.kaart?.siht({ id: 'pidu', nimi: 'Opel, uus pidu', x: c.p.x, z: c.p.z }); }, // the party starts again at the car
     // no story on: the boys at the Opel in Kalamaja wait for the word
     algus: G => { let jt = 14, n = 0; const B = pidu(G), siin = () => !G.kus?.sees && !G.kus?.maailm && G.car && !G.P.drink && (G.P.car || G.autod.some(c => c.g.visible && Math.hypot(G.P.p.x - c.p.x, G.P.p.z - c.p.z) < 9)) && !G.S.politsei?.taga;
       const M = [[[0, 'kle Torja, sa abiellud laupäeval'], ['T', 'ma tean'], [1, 'ja mis enne pulmi on'], ['T', 'uni']], [[2, 'pagasnik on tühi ja see on märk'], ['T', 'mille märk'], [2, 'et viin on otsas']], [[1, 'kui keegi pidu ei alusta, alustab Greg'], ['geg', 'mina ei alusta midagi']], [[0, 'Torja, mul on sinu jaoks sall'], ['T', 'miks'], [0, 'niisama']], [[1, 'kõik on valmis, ainult peigmees on puudu'], ['T', 'ma olen siin'], [1, 'vaimselt puudu']]];
-      return { opts(o) { if (siin() && !G.P.sc) o.push(G.op('pidu', G.S.pidu ? 'Tee uus poissmeesteõhtu' : G.who == 'habe' ? 'Alusta pidu' : 'Alusta Torja pidu', () => { B.vait(); G.lugu('poissmees'); })); }, tick(dt) { if (B.kaib) B.lahku(); B.tick(dt); B.kontrolli(); B.selga(0); B.tagasi(); if (!G.S.pidu && siin() && !B.raagib && (jt -= dt) < 0) { jt = 30 + Math.random() * 25; B.jutt(M[n++ % M.length]); } } }; } }));
+      const tahab = () => { const S = G.S; if (S.kaart?.siht?.id == 'pidu') S.peoSoov = 1; return !!(S.pidu || S.peoSoov || S.t > 600 || Object.keys(S.tehtud || {}).length); }; // not in his face in the first ten minutes
+      return { opts(o) { if (siin() && !G.P.sc && tahab()) o.push(G.op('pidu', G.S.pidu ? 'Tee uus poissmeesteõhtu' : G.who == 'habe' ? 'Alusta pidu' : 'Alusta Torja pidu', () => { B.vait(); G.lugu('poissmees'); })); }, tick(dt) { if (B.kaib) B.lahku(); B.tick(dt); B.kontrolli(); B.selga(0); B.tagasi(); if (!G.S.pidu && siin() && !B.raagib && (jt -= dt) < 0) { jt = 30 + Math.random() * 25; B.jutt(M[n++ % M.length]); } } }; } }));
 }

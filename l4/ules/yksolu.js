@@ -1,1 +1,1 @@
-Ules({ id: 'yksolu', nimi: 'Üks õlu', lugu: 'lovi_yks', koht: [-340.2, 0, -1560.4], toas: 'kolmlovi:saal', ruumis: [2.9, -5.6], r: 2.6, nupp: 'Võta ainult üks', todo: 'üks ja siis kohe koju', tasu: 12, korda: true });
+Ules({ id: 'yksolu', nimi: 'Üks õlu', lugu: 'lovi_yks', koht: [-340.2, 0, -1560.4], toas: 'kolmlovi:saal', ruumis: [2.9, -5.6], r: 2.6, nupp: 'Võta ainult üks', todo: 'üks ja siis kohe koju', tasu: 12, korda: true, kui: G => !!G.S.tehtud.lovi || G.tuba?.r?.id == 'kolmlovi' });
