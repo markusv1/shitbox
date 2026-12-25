@@ -32,7 +32,7 @@ Osa(G => {
     for (let i = 0; i < 60; i++) { const d0 = kaugel(c); if (c === lopp || !lopp && d0 < 250) break; if (lopp && H(c.x - lopp.x, c.z - lopp.z) < 700) { l.push(lopp); break; } let b = null; for (const [R0, R1] of [[220, 700], [100, 1600], [100, 6000]]) { for (const q of pe) { if (on.has(q.n)) continue; const d = H(q.x - c.x, q.z - c.z); if (d < R0 || d > R1) continue; const edu = d0 - H(q.x - h[1], q.z - h[2]); if (edu < d * .5) continue; const s = Math.abs(d - 420) + (d - edu) * 2; if (!b || s < b.s) b = { s, q }; } if (b) break; } if (!b) break; c = b.q; on.add(c.n); l.push(c); }
     return l;
   }
-  const siht = () => { const m = G.varu.juht?.siht; if (m) return [m.x, m.z]; const u = G.S.lugu && W.ules[G.S.lugu.ules || G.S.lugu.id]; if (u?.koht) return [u.koht[0], u.koht[2]]; const s = G.S.kaart?.siht; return s ? [s.x, s.z] : null; };
+  const siht = () => { const m = G.varu.juht?.siht; if (m) return [m.x, m.z]; const q = G.S.lugu && G.looMark?.(); if (q && W.on(q[0], q[2])) return [q[0], q[2]]; const u = G.S.lugu && W.ules[G.S.lugu.ules || G.S.lugu.id]; if (u?.koht) return [u.koht[0], u.koht[2]]; const s = G.S.kaart?.siht; return s ? [s.x, s.z] : null; };
   // a list of stops { n, x, z, asum, fn }: the one nearest to where one has to go gets a star
   function nimekiri(pealkiri, l, lisa = []) { const s = siht(); let b = null; if (s) for (const q of l) { const d = H(q.x - s[0], q.z - s[1]); if (!b || d < b.d) b = { d, q }; } G.vali(pealkiri, [...l.map(q => ({ label: `${b?.q === q ? '★ siit lähim: ' : ''}${q.n}${q.asum ? ' · ' + q.asum : ''}`, fn: q.fn })), ...lisa]); }
   const asumis = (x, z) => ligi(x, z, 300)[0]?.q.asum || '';
