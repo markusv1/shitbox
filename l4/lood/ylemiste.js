@@ -42,7 +42,7 @@ Lugu(G => {
   // ---------- along the shore past the watchman: who stands still is a bush
   const vahi = { s: -14, d: -1, a: 0, k: 0, seis: 0 }; let hyppe = 0, tugev = .5, puhk = 0;
   const vahiPilt = (dt, t) => { const q = L.mees('valvur'), [x, z] = R(vahi.s, -8.1); q.p.set(x, maa(x, z), z); q.v = vahi.seis > 0 || puhk > 0 ? 0 : 1; q.face = q.v ? L.PIKI + (vahi.d < 0 ? PI : 0) : vahi.a; q.poos = puhk > 0 ? 'istub' : 'osutab'; L.mehePilt(q, t); lamp.visible = puhk <= 0; lamp.position.set(x, q.p.y + .12, z); lamp.rotation.y = vahi.a; return q; };
-  const kallas = { id: 'kallas', todo: () => o().k == 'hoog' ? 'hüppa kui riba on punases' : o().k == 'hype' ? 'lenda' : 'hiili silla otsa. valguses seisa paigal, oled põõsas', mark: () => { const [x, z] = R(...SILD); return [x, 40, z, 'SILD']; },
+  const kallas = { id: 'kallas', todo: () => o().k == 'hoog' ? 'hüppa kui riba on punases' : o().k == 'hype' ? 'lenda' : 'hiili silla otsa. valguses seisa paigal, oled põõsas', mark: () => { const [x, z] = R(...SILD); return [x, 40, z, 'SILD', { kork: 37.83 }]; },
     start() { const s = o(); s.k = 'hiili'; s.kukkus = 0; lava('auto'); lahti(KIVIS, aed(KIVIS) + 1.5, L.PIKI); say(P, uus('PYKSATA'), 2.8); rida([['euro', J.SOBER[0]], ['kerb', J.SOBER[1]], ['habe', J.SOBER[2]], ['boge', J.SOBER[2]]].slice(0, 3), 2.4); this.kulisid(); }, cont() { lava('auto'); if (o().k != 'hiili') { o().k = 'hiili'; lahti(0, 6, L.JARVE); } this.kulisid(); },
     kulisid() { lamp ||= L.viht(12, .36); L.mees('valvur'); L.hanidM(); vahi.s = -9; vahi.k = 0; puhk = 0; hyppe = 0; }, 
     tick(dt, t) {
