@@ -5,12 +5,12 @@ Tehtud käsitsi: klahvide või pulgaga, ainult ekraanil pakutud nupud, päris s�
 
 | ülesanne | tekst | kellel | enne | võimalik | mängitud | mis oli segane | parandatud |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| leia | mine hiiele | kõik | | | | | |
-| ohver | too hiiele ohvriand | kõik | leia | | | | |
-| hiis | tee mis Taara tahab | kõik | ohver | | | | |
-| kutsu | summmoni Kalevipoeg | kõik | hiis | | | | |
-| kalev | otsi üles Kalevipoja asjad | kõik | kutsu | | | | |
-| planks | vii Kalevipojale lauad | kõik | kalev | | | | |
+| leia | mine hiiele | kõik |  | jah | Kerb: telefon, arvuti, külili | külili jäi nool aia ja peldiku taha | e6dd5974 |
+| ohver | too hiiele ohvriand | kõik | leia | jah | Kerb: telefon, arvuti, külili | "trepist" metsas | 8b306bec |
+| hiis | tee mis Taara tahab | kõik | ohver | jah | Kerb: telefon, arvuti | vihtlemise soovil pidi näoga mehe poole olema, nool ütles ainult "klõpsa" | e6dd5974 |
+| kutsu | summoni Kalevipoeg | kõik | hiis | jah | Kerb: telefon, arvuti | trükiviga "summmoni" | e6dd5974 |
+| kalev | otsi üles Kalevipoja asjad | kõik | kutsu | jah | Kerb: telefon, arvuti | nool läbi tugitooli, laua ja aia; sihtmärk vahetus edasi-tagasi; täis kätega ei saanud mõdu võtta | e6dd5974 |
+| planks | vii Kalevipojale lauad | kõik | kalev | jah | Kerb: telefon, arvuti | pärast Kalevi asju hüppas nool mujale; maha kukkunud laudadel vale tekst | e6dd5974 |
 | pickle | otsi metsast Viru Vägevat | kõik | | jah | Boge: telefon, arvuti | esimesed 40 s ainult vihje, siis nool viis kohale (nii mõeldud) | - |
 | vlaud | pane Vägev lauale | kõik | pickle | jah | Boge: telefon, arvuti | nool hüppas haige peale; "trepist" õues | 8b306bec |
 | znero | too magamistoast pealekas | kõik | vlaud | jah | Boge: telefon, arvuti | nool hüppas haige peale | 8b306bec |
@@ -19,41 +19,41 @@ Tehtud käsitsi: klahvide või pulgaga, ainult ekraanil pakutud nupud, päris s�
 | laud | shot o clock | kõik | kamp | jah | Boge: telefon, arvuti | - | - |
 | prapla | sõida Rapla poodi | Boge, Torja | | jah | Boge: telefon, arvuti | nool kordas "(enne: too pitsid)"; poes noolt pole, ainult nupud | 8b306bec |
 | pkoju | too pitsid lauale | Boge, Torja | prapla | jah | Boge: telefon, arvuti | sama korduv "enne" tekst | 8b306bec |
-| calm | vii Poinssile õllekast | peale Alxi | | | | | |
-| sein | anna Poinssile 3 Laudurit | peale Alxi | | | | | |
-| habe | vii Farjale marju, piima ja liha | peale Torja | | | | | |
-| euro | vii Kakile 5 Laudurit | peale Kaki | | | | | |
-| laul | vii Kerbile õlu | peale Kerbi | | | | | |
-| bauto | pane Boge autokasti ja sõida tiiki | peale Boge | | | | | |
-| anaine | viska naine tünni ja mine järele | Alx | | | | | |
-| akatus | hüppa katuselt järve | Alx | | | | | |
+| calm | vii Poinssile õllekast | peale Alxi |  | jah | Kerb: telefon, arvuti, külili | - | - |
+| sein | anna Poinssile 3 Laudurit | peale Alxi |  | jah | Kerb: telefon, arvuti | nool vahetas külmiku ja pudeli vahel | e6dd5974 |
+| habe | vii Farjale marju, piima ja liha | peale Torja |  | jah | Kerb: telefon, arvuti | - | - |
+| euro | vii Kakile 5 Laudurit | peale Kaki |  | jah | Kerb: telefon, arvuti | nool vahetas külmiku ja pudeli vahel | e6dd5974 |
+| laul | vii Kerbile õlu | peale Kerbi |  | jah | Torja: telefon, arvuti, külili | - | - |
+| bauto | pane Boge autokasti ja sõida tiiki | peale Boge |  | jah | Torja: telefon, arvuti | TIIK näitas kuivale maale | e6dd5974 |
+| anaine | viska naine tünni ja mine järele | Alx |  | jah | Alx: telefon, külili | arvuti tekst telefonis | e6dd5974 |
+| akatus | hüppa katuselt järve | Alx |  | jah | Alx: külili | "siin" redeli juures liiga vara | e6dd5974 |
 | bkeris | mine sauna ja vaata mis juhtub | Boge | | jah | Boge: telefon, arvuti, külili | - | - |
 | b112 | kutsu kiirabi | Boge | bkeris | jah | Boge: telefon, arvuti, külili | "trepist" pükste juures samal korrusel | 8b306bec |
 | bpalja | võta püksid jalast | Boge | b112 | jah | Boge: telefon, arvuti, külili | - | - |
 | barst | ütle kiirabile et oled arst | Boge | bpalja | jah | Boge: telefon, arvuti, külili | stress tappis ülesande lõpus | 35adb90c, 8b306bec |
-| jook | joo õlu ära | kõik | | | | | |
-| music | pane muss käima | kõik | | | | | |
+| jook | joo õlu ära | kõik |  | jah | Alx: telefon, arvuti, külili | - | - |
+| music | pane muss käima | kõik |  | jah | Alx: telefon, külili | - | - |
 | kott | otsi üles spordikott | kõik | | | | | |
 | nokk | löö keegi nokki | kõik | | | | | |
 | suva | peksa suvakaid | kõik | | | | | |
 | asc | press X to ascend | peale Alxi | | | | | |
-| tynn | viska keegi tünni | kõik | | | | | |
-| lend | lenda propelleriga üle maja | kõik | viis shotti | | | | |
-| roof | kuse katuselt tiiki | kõik | | | | | |
+| tynn | viska keegi tünni | kõik |  | jah | Alx: telefon, külili | maja nurgast järve poolt ei saanud noole järgi mööda | e6dd5974 |
+| lend | lenda propelleriga üle maja | kõik | viis shotti | jah | Alx: külili | - | - |
+| roof | kuse katuselt tiiki | kõik |  | jah | Alx: külili | - | - |
 | car | sõida autoga tiiki | kõik | | | | | |
-| vihtS | vihtlema | kõik | | | | | |
-| sheep | vii lammas sauna | kõik | | | | | |
+| vihtS | vihtlema | kõik |  | jah | Alx: telefon, külili | täis kätega ei saanud vihta võtta | e6dd5974 |
+| sheep | vii lammas sauna | kõik |  | jah | Alx: külili | stress näitas jooma, lammas süles | e6dd5974 |
 | blackout | 3 Laudurit minuti jooksul | kõik | | | | | |
 | seen | söö seeni | kõik | | | | | |
 | clothes | leia kõik riided ja soengud | kõik | | | | | |
-| blong | too Bogele longerot | peale Boge | | | | | |
-| blaud | anna Bogele Laudurit | peale Boge | | | | | |
-| blamb | too Bogele lammas | peale Boge | | | | | |
-| btynn | pane Boge tünnisauna | peale Boge | | | | | |
-| bmons | räägi Bogega ja vaata mis juhtub | peale Boge | | | | | |
-| liha | ära kõrveta liha ära | kõik | | | | | |
-| lihaj | jaga liha rahvale | kõik | | | | | |
-| grill | grilli šašlõkki | kõik | | | | | |
-| lihat | kustuta grill ära | kõik | | | | | |
+| blong | too Bogele longerot | peale Boge |  | jah | Torja: telefon, arvuti, külili | "siin" liiga vara; Boge tünnis ei öeldud, mida teha | e6dd5974 |
+| blaud | anna Bogele Laudurit | peale Boge |  | jah | Torja: telefon, arvuti | - | - |
+| blamb | too Bogele lammas | peale Boge |  | jah | Torja: telefon, arvuti | lambaaia juures jäi nool aia taha | e6dd5974 |
+| btynn | pane Boge tünnisauna | peale Boge |  | jah | Torja: telefon, arvuti | - | - |
+| bmons | räägi Bogega ja vaata mis juhtub | peale Boge |  | jah | Torja: telefon, arvuti | kui Boge oli tünnis, oli ummik | e6dd5974 |
+| liha | ära kõrveta liha ära | kõik |  | jah | Torja: telefon, arvuti, külili | küpsemise ajal jättis nool grilli sinnapaika | e6dd5974 |
+| lihaj | jaga liha rahvale | kõik |  | jah | Torja: telefon, arvuti | - | - |
+| grill | grilli šašlõkki | kõik |  | jah | Torja: telefon, arvuti, külili | - | - |
+| lihat | kustuta grill ära | kõik |  | jah | Torja: telefon, arvuti | - | - |
 | opel | sõida Opel järve, too välja, sõida level 2 | kõik | kõik põhiülesanded | | | | |
-| Kiire öö | 10 minuti mäng, lõpuekraan kell 6 | kõik | | | | | |
+| Kiire öö | 10 minuti mäng, lõpuekraan kell 6 | kõik |  | jah | Alx: telefon | - | - |

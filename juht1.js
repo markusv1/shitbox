@@ -98,12 +98,10 @@ body:has(#suund:not([hidden])) #party{top:68px}#todoBox p[data-q]{pointer-events
         if (S().opel < 2) return oota('keegi tuleb', car.p); const l = crew.filter(g => !g.pt && !g.fly && !g.held); if (l.length) return lahim(l.map(g => samm(g.p, nameOf(g).toUpperCase(), 'kutsu Opelisse'))); if (crew.some(g => g.pt != 'sees')) return samm(car.p, 'OPEL', 'oota poisse auto juures'); return P.car ? samm(jarv, 'JÄRV', 'sõida auto järve') : samm(car.p, 'OPEL', 'istu rooli');
       }
     };
-    // what has to be done before: the task that is in the way
     const ENNE = { ohver: 'leia', vlaud: 'pickle', znero: 'vlaud', zlaud: 'znero', kamp: 'zlaud', laud: 'kamp', hiis: 'ohver', kutsu: 'hiis', kalev: 'kutsu', planks: 'kalev', b112: 'bkeris', bpalja: 'b112', barst: 'bpalja', pkoju: 'prapla', lend: 'laud' };
     function enne(k) { if (D()[k]) return ''; if ((k == 'kamp' || k == 'laud') && G.noPits()) return 'too pitsid Raplast'; if (k == 'lend') return S().big > 0 || D().laud && S().prop ? '' : 'tee viis shotti'; const e = ENNE[k]; return e && !D()[e] && G.tekst(e) || ''; }
     const sammOf = k => { const e = !D()[k] && ENNE[k] && !D()[ENNE[k]] && k != 'lend' && !['znero', 'zlaud', 'kamp', 'laud', 'vlaud', 'pkoju'].includes(k) ? ENNE[k] : k; return SAMM[e]?.() || null; };
     const avatud = () => [...G.MAIN, ...G.SIDE].flatMap(([n, l]) => { const q = l.map(q => q[0]).filter(k => !D()[k]); return n == 'Hiis' || n == 'Viru Vägev' ? q.slice(0, 1) : q; });
-    // things that cannot wait
     function kiire() {
       if (S().opel || G.rp.k) return 'opel';
       if (G.li.fire > 0) return 'lihat';
@@ -112,7 +110,6 @@ body:has(#suund:not([hidden])) #party{top:68px}#todoBox p[data-q]{pointer-events
     }
     const patsient = () => G.who == 'boge' && D().barst && S().ars && !S().ars.ok && S().ars.g >= 0 && samm(guests[S().ars.g].p, 'HAIGE', 'mine ravi ära');
     SAMM.ravi = () => patsient() || null;
-    // a drink before the stress kills
     const joogile = () => { if (S().stress <= 85 || G.onRoof()) return null; if (P.sheep || P.carry) return siin('STRESS', 'pane sülest maha ja joo, muidu kärvad', { oota: true }); if (G.S.hand == 'beer' || G.S.hand == 'longero') return siin('STRESS', 'joo ära, muidu kärvad', { kaes: true }); const q = lahim([vota('beer'), vota('longero')].filter(q => q && !q.oota)); return q && { ...q, n: 'STRESS', t: 'võta juua, muidu kärvad' }; };
     let M = null, viim = '';
     const jaotis = k => G.MAIN.find(c => c[1].some(t => t[0] == k)), hind = (k, jatk) => { const q = sammOf(k), c = jaotis(k); return q && d2(q) + (q.otsi ? 45 : 0) + (q.oota ? 200 : 0) - (q.kaes ? 45 : 0) + (c ? 0 : 12) + (['hiis', 'sein', 'lend', 'clothes', 'blackout', 'bmons'].includes(k) ? 30 : 0) - (c && c[0] === jatk ? 60 : 0); };
@@ -128,7 +125,6 @@ body:has(#suund:not([hidden])) #party{top:68px}#todoBox p[data-q]{pointer-events
     // ---------- the way there: through the doors and up the stairs of the house, around it from outside
     const tasa = p => p.y > 2.6 && p.y < 5.9 && Math.abs(p.z) < 4.6 && p.x > -6.1 && p.x < 8.1 ? 2 : G.inHouse(p) ? 1 : 0, NURK = [[-7.8, -5.8], [7.3, -5.8], [7.3, 5.8], [-7.8, 5.8]];
     const MAJA = [0, 0, 6.1, 4.6], labi = (ax, az, bx, bz, [cx, cz, rx, rz]) => { let t0 = 0, t1 = 1; for (const [a, d, r] of [[ax - cx, bx - ax, rx], [az - cz, bz - az, rz]]) { if (Math.abs(d) < 1e-6) { if (Math.abs(a) > r) return false; continue; } const u = (-r - a) / d, v = (r - a) / d; t0 = Math.max(t0, Math.min(u, v)); t1 = Math.min(t1, Math.max(u, v)); } return t0 < t1 - 1e-4; };
-    // RIIN: the porch railing closes the strip between the house and the lake off from the south
     const RIIN = [8.1, 4.7, 2, .12];
     function umber(a, b, alad = [MAJA, RIIN], nurk = NURK) {
       const ees = (x, z, u, v) => alad.some(q => labi(x, z, u, v, q)); if (!ees(a.x, a.z, b.x, b.z)) return []; let parim = [], pl = 1e9;
@@ -138,9 +134,7 @@ body:has(#suund:not([hidden])) #party{top:68px}#todoBox p[data-q]{pointer-events
     const UKS = V(-1, .2, 5.6), punktid = l => l.length > 1 ? l.map(([x, z, y]) => V(x, y ?? .2, z)) : [];
     const ALL = V(-5.05, .2, -3.8), YLAL = V(-.4, 3.2, -3.8), trepil = () => P.p.x > -4.75 && P.p.x < (P.p.y > 2 ? -.3 : -1) && P.p.z < -3.15 && P.p.z > -4.45 && P.p.y < 3.4 && G.inHouse(P.p);
     const korrus = p => tasa(p) == 2, vesi = (x, z) => G.W.lakeD(x, z) > 0 && G.W.ground(x, z) < -1 && !G.hits(x, -.05, z, .1, .2), puu = (x, z, r) => G.W.circles.some(c => Math.hypot(x - c.x, z - c.z) < c.r + r), kuiv = q => P.p.y > -.5 && !(G.W.lakeD(q.x, q.z) > 0);
-    // would walking straight at it get there, sliding along what is in the way as the player does
     const kaib = (q, lopp = 0, kaugele = true) => { if (korrus(q) != korrus(P.p) || Math.abs(q.y - P.p.y) > 4) return false; const k = kuiv(q), y = P.p.y + .452, ees = (x, z) => G.hits(x, y, z, P.r, 1.2) || puu(x, z, .28); let x = P.p.x, z = P.p.z; for (let n = 0; n < 120; n++) { const dx = q.x - x, dz = q.z - z, d = Math.hypot(dx, dz); if (d < lopp + .15) return true; const m = Math.min(.1, d) / d, ox = x, oz = z; if (!ees(x + dx * m, z)) x += dx * m; if (!ees(x, z + dz * m)) z += dz * m; if (Math.hypot(x - ox, z - oz) < .03 || k && vesi(x, z)) return false; } return kaugele; };
-    // the way round on one floor, over a coarse grid; what is solid there is remembered
     const RUUT = .4, tais = new Map();
     function kinni(i, j, y) { const k = `${i},${j},${Math.round(y)}`; let v = tais.get(k); if (v === undefined) tais.set(k, v = !!G.hits(i * RUUT, y + .452, j * RUUT, .31, 1.2) || puu(i * RUUT, j * RUUT, .3)); return v; }
     function ringi(q) {
@@ -152,11 +146,9 @@ body:has(#suund:not([hidden])) #party{top:68px}#todoBox p[data-q]{pointer-events
       const l = []; for (let v = parim; tulek.has(v); v = tulek.get(v)) l.unshift(V((Math.floor(v / 1200) - 600) * RUUT, y, (v % 1200 - 600) * RUUT));
       return l;
     }
-    // the sheep pen is gone round, its gate is in the east side
     const AED = [-23, -3.5, 7.1, 6.6], NURGAD = [[-31, -11], [-15, -11], [-15, 4], [-31, 4]], VALJA = V(-15, 0, -3.5), SISSE = V(-17, 0, -3.5), aias = p => p.x > -30 && p.x < -16 && p.z > -10 && p.z < 3;
     const aed = (a, b) => aias(a) && aias(b) ? [] : aias(a) ? [SISSE, VALJA, ...umber(VALJA, b, [AED], NURGAD)] : aias(b) ? [...umber(a, VALJA, [AED], NURGAD), VALJA, SISSE] : umber(a, b, [AED], NURGAD);
     function rada(o, q) { const a = tasa(o), b = tasa(q); return !a && !b ? G.onRoof() ? [] : umber(o, q) : !a ? [...umber(o, UKS), UKS, ...punktid(G.route(UKS, q))] : !b ? [...punktid(G.route(o, UKS)), UKS, ...umber(UKS, q)] : punktid(G.route(o, q)); }
-    // the way is planned once and kept to, so that the arrow does not swing from one side of a thing to the other
     let kava = null;
     const kaugel = p => Math.hypot(p.x - P.p.x, p.z - P.p.z);
     function plaan(q) {
