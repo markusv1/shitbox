@@ -1,0 +1,116 @@
+{
+ "maha": {
+  "Põhja-Tallinn": {
+   "foundation only": 36
+  },
+  "Linna taga": {
+   "foundation only": 63
+  },
+  "Kesklinn": {
+   "foundation only": 23
+  },
+  "Nõmme": {
+   "foundation only": 73
+  },
+  "Haabersti": {
+   "foundation only": 38
+  },
+  "Mustamäe": {
+   "foundation only": 6
+  },
+  "Pirita": {
+   "foundation only": 45
+  },
+  "Kristiine": {
+   "foundation only": 24
+  },
+  "Lasnamäe": {
+   "foundation only": 22
+  }
+ },
+ "par": {
+  "Põhja-Tallinn": {
+   "courtyard opened with a gateway": 10,
+   "light shaft filled": 1,
+   "height guessed": 296,
+   "shed too high, lowered": 105,
+   "floors cut to fit the height": 6,
+   "door from OSM": 244,
+   "no free wall, door on the least covered one": 1
+  },
+  "Linna taga": {
+   "light shaft filled": 2,
+   "courtyard opened with a gateway": 14,
+   "shed too high, lowered": 143,
+   "height guessed": 420,
+   "floors cut to fit the height": 2,
+   "door from OSM": 32,
+   "no free wall, door on the least covered one": 56
+  },
+  "Lasnamäe": {
+   "courtyard opened with a gateway": 11,
+   "shed too high, lowered": 87,
+   "height guessed": 205,
+   "floors cut to fit the height": 11,
+   "door from OSM": 100,
+   "no free wall, door on the least covered one": 2
+  },
+  "Kesklinn": {
+   "courtyard opened with a gateway": 52,
+   "light shaft filled": 21,
+   "shed too high, lowered": 209,
+   "height guessed": 272,
+   "floors cut to fit the height": 14,
+   "door from OSM": 278,
+   "no free wall, door on the least covered one": 1
+  },
+  "Nõmme": {
+   "courtyard opened with a gateway": 1,
+   "light shaft filled": 1,
+   "shed too high, lowered": 713,
+   "height guessed": 1319,
+   "floors cut to fit the height": 7,
+   "door from OSM": 121,
+   "no free wall, door on the least covered one": 21
+  },
+  "Kristiine": {
+   "courtyard opened with a gateway": 11,
+   "light shaft filled": 2,
+   "shed too high, lowered": 255,
+   "height guessed": 212,
+   "floors cut to fit the height": 10,
+   "door from OSM": 142,
+   "no free wall, door on the least covered one": 5
+  },
+  "Mustamäe": {
+   "courtyard opened with a gateway": 9,
+   "shed too high, lowered": 25,
+   "height guessed": 87,
+   "floors cut to fit the height": 11,
+   "door from OSM": 456,
+   "no free wall, door on the least covered one": 4
+  },
+  "Pirita": {
+   "courtyard opened with a gateway": 4,
+   "light shaft filled": 12,
+   "shed too high, lowered": 181,
+   "height guessed": 422,
+   "floors cut to fit the height": 4,
+   "no free wall, door on the least covered one": 20,
+   "door from OSM": 16
+  },
+  "Haabersti": {
+   "courtyard opened with a gateway": 1,
+   "height guessed": 448,
+   "shed too high, lowered": 265,
+   "floors cut to fit the height": 10,
+   "door from OSM": 318,
+   "no free wall, door on the least covered one": 37
+  }
+ },
+ "muu": {
+  "double trees left out": 1814,
+  "trees in a wall, road or water left out": 5007,
+  "quay points held up": 47
+ }
+}
