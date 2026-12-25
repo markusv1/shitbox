@@ -225,7 +225,7 @@ Samm.side = G => {
     b.mv = clamp((b.mv ?? 1) + (b.valge && !b.must ? -dt * 1.6 : dt * 2.2), 0, 1); must(b.mv); if (q.k != 1) { b.kald = 0; b.lai = Math.min(130, (b.lai || 2) + dt * 90); pragu(b.lai); } koht.km.textContent = q.k == 2 && b.mv < .5 ? `${Math.round(kmh())} km/h` : ''; katab(dt);
   }
   function varukaamera() { // for a core that does not know P.sc.vaade: the camera is set right before the picture is drawn
-    if (votme) return; let l = 0, viim = 0; votme = { vana: G.scene.onBeforeRender }; G.scene.onBeforeRender = (r, s, cam) => { if (!on() || !G.P.sc || !cam.isPerspectiveCamera) return; if ((b.nyyd || 0) != viim) { viim = b.nyyd || 0; return; } const n = performance.now() / 1000; vaade(cam, Math.min(.05, n - l), n); l = n; viim = b.nyyd; cam.updateMatrixWorld(true); };
+    if (votme) return; let l = 0, viim = 0; votme = { vana: G.scene.onBeforeRender }; G.scene.onBeforeRender = (r, s, cam, ...q) => { votme?.vana?.call(G.scene, r, s, cam, ...q); if (!on() || !G.P.sc || !cam.isPerspectiveCamera) return; if ((b.nyyd || 0) != viim) { viim = b.nyyd || 0; return; } const n = performance.now() / 1000; vaade(cam, Math.min(.05, n - l), n); l = n; viim = b.nyyd; cam.updateMatrixWorld(true); };
   }
 
   // ---------- 0: by the Opel
