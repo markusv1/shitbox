@@ -144,3 +144,13 @@ N.3 continuing restarts the current sub-step.
 | Failed data block | no | sideways | empty grey world, no message |
 | Map sheet for a spot with many missions | no | sideways | taller than the screen, × unreachable |
 | Arrow guide | once led in circles at Uusküla | upright | text cut off on 390 px |
+
+## Level 5 on 38501e9c
+
+| part | result |
+|---|---|
+| Drive Rapla to Tallinn, phone sideways | yes (stopped 75 m short of the stop); arrow line missing ~600 m at Luige |
+| Survival on the drive | no damage, arrest or death; speed cameras, window-peeing police, slow trucks, bladder annoy |
+| Retest: map sheet, menu line, arrow wrap, corridor taps | fixed |
+| Retest: "Maksa (0 €)" | fixed by code reading only |
+| Retest: failed map file | partly: still an empty world after ~45 s |
