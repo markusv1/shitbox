@@ -42,7 +42,7 @@
   };
   const SEPP = [[-54.6, -8.2], [-60.6, 17.1], [-30.8, 2.1]], KE = [-48.7, 3.7];
   const sepikoda = (P, lahe) => { for (let i = 0; i < 3; i++) { const [ax, az] = SEPP[i], [bx, bz] = SEPP[(i + 1) % 3], o = k => [KE[0] + (k[0] - KE[0]) * 1.1, 2.9, KE[1] + (k[1] - KE[1]) * 1.1]; sein(P, ax, az, bx, bz, -1.8, 3, lahe ? LAUD : PU); P.kolm(KAT, o(SEPP[i]), o(SEPP[(i + 1) % 3]), [KE[0], 5.4, KE[1]]); if (lahe) { const x = (ax + bx) / 2, z = (az + bz) / 2, nx = -(bz - az), nz = bx - ax, L = Math.hypot(nx, nz), d = .04, ux = (bx - ax) / L * 1.1, uz = (bz - az) / L * 1.1; P.nel(i == 1 ? 0xffb45a : KLAAS, [x - ux + nx / L * d, .7, z - uz + nz / L * d], [x + ux + nx / L * d, .7, z + uz + nz / L * d], [x + ux + nx / L * d, 2.3, z + uz + nz / L * d], [x - ux + nx / L * d, 2.3, z - uz + nz / L * d]); } } P.kast(0x8a4a36, -50.4, 3.5, 1.6, -49.4, 6.6, 2.6); P.kast(TORV, -50.55, 6.6, 1.45, -49.25, 6.8, 2.75); };
-  const BX = -15, BZ = 44, DY = -1.7;
+  const BX = -15, BZ = 44, DY = -3.1;
   const lodi = (P, lahe) => {
     const N = [[-10, 0, DY + 1.3], [-8, 1.7, DY + .55], [-5, 2.7, DY], [5, 2.7, DY], [8, 1.9, DY + .45], [10.2, 0, DY + 1.6]];
     for (let i = 0; i < 5; i++) for (const s of [-1, 1]) {
@@ -52,12 +52,12 @@
       P.tala(TORV, p, q, .2); const c = [BX + a, h, BZ], d = [BX + b, j, BZ], e = [BX + b, j, BZ + s * v], f = [BX + a, h, BZ + s * w];
       s > 0 ? P.nel(VAL, c, f, e, d) : P.nel(VAL, c, d, e, f);
     }
-    P.tala(HELE, [BX, DY, BZ], [BX, 10.5, BZ], .34); P.tala(HELE, [BX, 9.4, BZ - 4], [BX, 9.4, BZ + 4], .2); P.tala(HELE, [BX, 2.1, BZ - 4.2], [BX, 2.1, BZ + 4.2], .16);
-    for (let i = 0; i < 6; i++) { const a = -3.9 + i * 1.3, b = a + 1.3, bul = z => .9 * (1 - (z / 4) * (z / 4)), m = i == 1 || i == 4 ? PUN : PURI, p = [BX + bul(a), 2.15, BZ + a], q = [BX + bul(b), 2.15, BZ + b], r = [BX + bul(b), 9.3, BZ + b], t = [BX + bul(a), 9.3, BZ + a]; P.nel(m, p, q, r, t); P.nel(m, q, p, t, r); }
+    P.tala(HELE, [BX, DY, BZ], [BX, 10.5, BZ], .34); P.tala(HELE, [BX, 9.4, BZ - 4], [BX, 9.4, BZ + 4], .2); P.tala(HELE, [BX, .7, BZ - 4.2], [BX, .7, BZ + 4.2], .16);
+    for (let i = 0; i < 6; i++) { const a = -3.9 + i * 1.3, b = a + 1.3, bul = z => .9 * (1 - (z / 4) * (z / 4)), m = i == 1 || i == 4 ? PUN : PURI, p = [BX + bul(a), .75, BZ + a], q = [BX + bul(b), .75, BZ + b], r = [BX + bul(b), 9.3, BZ + b], t = [BX + bul(a), 9.3, BZ + a]; P.nel(m, p, q, r, t); P.nel(m, q, p, t, r); }
     if (!lahe) return;
     P.tala(TORV, [BX, 10.4, BZ], [BX + 10.2, DY + 1.6, BZ], .05); P.tala(TORV, [BX, 10.4, BZ], [BX - 10, DY + 1.3, BZ], .05);
     P.kast(PU, BX - 7.6, DY, BZ - 1.2, BX - 5.6, DY + 1.6, BZ + 1.2); P.kast(PUN, BX - 7.8, DY + 1.6, BZ - 1.4, BX - 5.4, DY + 1.85, BZ + 1.4);
-    P.tala(TORV, [BX - 8.5, DY + 1.1, BZ], [BX - 12.5, -3, BZ + .8], .18); P.kast(PUN, BX, 10.5, BZ, BX + .05, 11, BZ + 1.2);
+    P.tala(TORV, [BX - 8.5, DY + 1.1, BZ], [BX - 12.5, -4.2, BZ + .8], .18); P.kast(PUN, BX, 10.5, BZ, BX + .05, 11, BZ + 1.2);
   };
   const tee = (K, o, i) => { const g = K.G, n = o[i] = (o[i] || 0) + 1; return { g, n }; };
   Koht({
@@ -70,7 +70,7 @@
       for (const [x, z, r] of [[-53, -1, 4], [-48, 3, 5.5], [-55, 9, 5], [-39, 3, 3], [-56, 14, 2]]) K.ring(x, z, r, -3, 5);
       K.uks(0, .3, 0, { to: 'hall', label: 'Astu lodjakotta', w: 4 });
       const sild = (x, z) => z < 24 ? maa(BX, 24) : z < 31 ? maa(BX, 24) + (DY - maa(BX, 24)) * (z - 24) / 7 : DY;
-      for (let i = 0; i < 18; i++) { const z = 24 + i; if (z > 40.6) break; const y = sild(BX, z), y2 = sild(BX, z + 1); P.nel(LAUD, [BX - 1.1, y + .04, z], [BX - 1.1, y2 + .04, z + 1], [BX + 1.1, y2 + .04, z + 1], [BX + 1.1, y + .04, z], [[0, z / 3], [0, (z + 1) / 3], [.7, (z + 1) / 3], [.7, z / 3]]); if (i % 3 == 0) for (const s of [-1.1, 1.1]) P.kast(TORV, BX + s - .12, -4.6, z - .12, BX + s + .12, y + .5, z + .12); }
+      for (let i = 0; i < 18; i++) { const z = 24 + i; if (z > 40.6) break; const y = sild(BX, z), y2 = sild(BX, z + 1); P.nel(LAUD, [BX - 1.1, y + .04, z], [BX - 1.1, y2 + .04, z + 1], [BX + 1.1, y2 + .04, z + 1], [BX + 1.1, y + .04, z], [[0, z / 3], [0, (z + 1) / 3], [.7, (z + 1) / 3], [.7, z / 3]]); if (i % 3 == 0) for (const s of [-1.1, 1.1]) P.kast(TORV, BX + s - .12, -5.2, z - .12, BX + s + .12, y + .5, z + .12); }
       K.pind(BX - 1.1, 24, BX + 1.1, 41.4, (x, z) => sild(x, z)); K.pind(BX - 5.2, 41.4, BX + 6, 46.5, DY);
       for (const [a, b] of [[-5.2, -1.2], [1.2, 6]]) K.takista(BX + a, DY, BZ - 2.9, BX + b, DY + 1, BZ - 2.6); K.takista(BX - 5.4, DY, BZ + 2.6, BX + 6, DY + 1, BZ + 2.9); K.takista(BX - 7.6, DY, BZ - 2.7, BX - 5.2, DY + 1.8, BZ + 2.7); K.takista(BX + 6, DY, BZ - 2.7, BX + 6.4, DY + 1, BZ + 2.7); K.ring(BX, BZ, .3, DY, 9);
       for (let i = 0; i < 14; i++) { const x = 13 + (i % 4) * .45, y = (i >> 2) * .18; P.kast(i % 3 ? VAL : HELE, x, y, 4 + (i % 2) * .2, x + .38, y + .15, 9.5); } K.takista(13, -1, 4, 14.8, .8, 9.7);

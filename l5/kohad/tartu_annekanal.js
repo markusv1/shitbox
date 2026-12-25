@@ -30,8 +30,7 @@
   };
   const katus = (P, J, y, m) => { for (const t of T.ShapeUtils.triangulateShape(J.map(p => new T.Vector2(p[0], p[1])), [])) { let [a, b, c] = t.map(i => [J[i][0], y, J[i][1]]); if ((b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]) < 0) [b, c] = [c, b]; P.kolm(m, a, b, c); } };
   const maapind = (K, x, z) => World.ground(...K.linna(x, z)) - K.g.position.y;
-  const VESI = -1.1;
-  let MT;
+    let MT;
   const pildid = K => MT ||= atlas(K, (g, F, t) => {
     F('#1f6fa8', 0, 0, 512, 128); t(256, 50, 490, 'ANNE KANAL', 62, '#fff'); t(256, 102, 490, 'supluskoht', 32, '#c8ecff');
     F('#f4f0e6', 0, 128, 256, 128); t(128, 154, 240, 'KORD RANNAS', 28, '#b3222c'); ['ära uju purjus', 'ära topi sõpra vee alla', 'jää on õhuke, eriti juulis'].forEach((q, i) => t(128, 188 + i * 26, 244, q, 18, '#223'));
@@ -66,7 +65,7 @@
       for (const [x, z, c, d] of [[-1, 4.5, 0xd8383c, 0xf4d040], [2.4, 5.2, 0x2a6ab0, 0xf4f4f0], [9, 3, 0x3a9a6a, 0xf08030]]) { const y = Y(x, z) + .05, y1 = Y(x, z + 1.8) + .05; for (let i = 0; i < 4; i++) { const f = i / 4, g = (i + 1) / 4; P.nel(i % 2 ? d : c, [x - .55, y + (y1 - y) * g, z + 1.8 * g], [x + .55, y + (y1 - y) * g, z + 1.8 * g], [x + .55, y + (y1 - y) * f, z + 1.8 * f], [x - .55, y + (y1 - y) * f, z + 1.8 * f]); } }
       K.inimene({ x: 2.4, z: 5.3, y: Y(2.4, 6) - .02, a: 0, nimi: 'päevitaja', pose: 'magab', jutt: ['sa varjad päikest', 'keera mind kümne minuti pärast', 'olen juba nagu vorst', 'detsembris on jume raske'], look: { age: 45, belly: 1.4, top: 0xe0b090 } });
       K.tegu({ id: 'rand', x: -1, z: 4, y: Y(-1, 4), r: 1.3, on: () => !K.G.P.sc, label: 'Viska pikali', fn: () => { const y = Y(-1, 5.4) + .08; if (s(8, () => [-1, y, 5.4, PI], m => { m.body.rotation.x = -H2; m.body.position.set(0, .16, .85); }, () => { punkt(K, 30, 'peesitasid rannas'); mine(K, 'selg on liivane'); })) mine(K, 'siit ma ei tõuse', 3); } });
-      const pz0 = 12, pz1 = 29, vk = (x, z) => Y(x, z) + 1.4, tekk = (x, z, z0, a) => Math.max(a, Y(x, z) + Math.min(1.65, .05 + Math.max(0, z - z0) * .2)), ph = z => tekk(14, z, pz0, -9), py = ph(pz1 - .8);
+      const pz0 = 12, pz1 = 29, V = (w => w == null ? -1.2 : w - K.g.position.y)(World.vesi?.(...K.linna(14, 34))), vk = () => V, ph = z => Math.max(Y(14, z) + .05, V + .5), py = ph(pz1 - .8);
       K.pind(12.8, pz0, 15.2, pz1, (x, z) => ph(z));
       for (let z = pz0; z < pz1; z += 1) { const h = ph(z + .5); P.kast(z % 2 ? 0x9a6a3a : 0xa87844, 12.8, h - .12, z + .04, 15.2, h, z + .98); }
       for (let z = pz0 + 2; z <= pz1; z += 3.75) for (const x of [12.9, 15.1]) P.toru(0x6a4a28, x, Y(x, z) - .3, z, .1, .1, ph(z) - Y(x, z) + .6, 6);
@@ -81,10 +80,10 @@
       { const x = 17, z = -3, y = Y(x, z); P.kast(0xf4f0e6, x - 1.2, y, z - .8, x + 1.2, y + 1, z + .6); P.kast(0x2a7a9a, x - 1.3, y + 1, z + .6, x + 1.3, y + 1.08, z + .85); for (const dx of [-1.15, 1.15]) P.kast(0xc4ccd2, x + dx - .04, y + 1, z - .7, x + dx + .04, y + 2.3, z - .62); for (let i = 0; i < 8; i++) P.nel(i % 2 ? 0xf4f4f0 : 0xd8383c, [x - 1.4 + i * .35, y + 2.2, z + 1], [x - 1.05 + i * .35, y + 2.2, z + 1], [x - 1.05 + i * .35, y + 2.6, z - .8], [x - 1.4 + i * .35, y + 2.6, z - .8]); P.silt(MT, x, y + .25, z + .62, 2, .5, 0, U.jaatis); K.takista(x - 1.2, y - 1, z - .8, x + 1.2, y + 1.3, z + .65);
         K.inimene({ x: 17, z: -3.95, y, a: 0, nimi: 'jäätisemees', pose: 'seisab', jutt: ['talvel müün ka, keegi ei osta', 'vaniljet ja veel vaniljet', 'sulamine on sinu mure'], look: { age: 58, top: 0xf4f4f0 } });
         K.tegu({ id: 'jaatis', x: 17, z: -1.4, y, label: 'Osta jäätis, 2 €', fn: () => { if (!K.G.maksa(2)) return mine(K, 'lakun niisama õhku'); heli(K, 'cash'); heli(K, 'gulp'); punkt(K, 15, 'sõid rannas jäätist'); mine(K, 'ajukülm, tasus ära'); } }); }
-      const iy = -.92, iv = [[-10, 31], [-4.5, 30.2], [-1.5, 34], [-2.5, 40], [-7, 42.5], [-12, 39], [-12.5, 34]];
-      katus(P, iv, iy, 0xe4f2f8); for (let i = 0; i < iv.length; i++) { const a = iv[i], b = iv[(i + 1) % iv.length]; P.sein(0xb8d4e0, ...b, ...a, VESI - .1, iy); P.sein(0xb8d4e0, ...a, ...b, VESI - .1, iy); }
+      const iy = V + .12, iv = [[-10, 31], [-4.5, 30.2], [-1.5, 34], [-2.5, 40], [-7, 42.5], [-12, 39], [-12.5, 34]];
+      katus(P, iv, iy, 0xe4f2f8); for (let i = 0; i < iv.length; i++) { const a = iv[i], b = iv[(i + 1) % iv.length]; P.sein(0xb8d4e0, ...b, ...a, V - .1, iy); P.sein(0xb8d4e0, ...a, ...b, V - .1, iy); }
       K.pind(-11.5, 31.2, -2.6, 40.5, iy);
-      const sh = z => z > 30 ? iy : tekk(-7, z, 13, iy);
+      const sh = z => z > 30 ? iy : Math.max(Y(-7, z) + .05, iy);
       K.pind(-8, 13, -6, 31.3, (x, z) => sh(z));
       for (let z = 13; z < 31; z += .8) { const h = sh(z + .4); P.kast(0x9a6a3a, -8, h - .1, z, -6, h, z + .7); }
       for (const [x, z] of [[-9, 36], [-4.5, 37.5], [-6, 33]]) { P.toru(0x0c3048, x, iy, z, .32, .32, .012, 10); }

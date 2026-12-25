@@ -32,12 +32,14 @@
     };
 
     // ---------- 2: pile it up. a piece goes to and fro, one press lets it fall
+    // where the next piece may land so that the whole pile stays up, every joint counted, not only the top one
+    function vahemik(l) { let a = -9, b = 9, s = 0; for (let i = l.length - 1; i >= 0; i--) { const m = l.length - i, h = KK().LIIK[l[i][0]].w / 2; a = Math.max(a, m * (l[i][1] - h) - s); b = Math.min(b, m * (l[i][1] + h) - s); s += l[i][1]; } return !l.length ? null : a < b ? [a, b] : [l.at(-1)[1], l.at(-1)[1]]; }
     function pane() { if (!mang) return; const k = PLAAN[tk().length]; if (!k) return; const x = Math.round((mang.r.v - .5) * LAI * 100) / 100, uus = [...tk(), [k, x]]; if (KK().seisab(uus)) { const all = tk().at(-1), tapne = all && Math.abs(x - all[1]) < .06; tk().push([k, x]); G.fx(tapne ? 'pick' : 'clank'); if (tapne) G.add(20, 'sirge. kogemata'); if (tk().length < PLAAN.length) G.say(kerb(), pick(['ilus', 'see on tiib', 'nii oligi plaanis', 'mõnus kõver', 'ära hinga']), 1.4); } else { G.fx('bad'); G.toast(pick(KUKKUS), 'bad'); G.say(kerb(), pick(['Kurat, suits kukkus maha', 'see oli mu lemmiktiib', 'uuesti. klient ei näinud']), 1.8); } }
     const ehita = {
       id: 'ehita', todo: () => tagasi() || (mang ? 'Pane jupp õigel ajal peale' : 'Mine laua juurde ja ehita maja'), mark: () => M(0, -4.6, 1.7, 'laud'), start: algus, cont: algus,
       tick(dt) {
         if (!sees()) { if (mang) lopeta(); return; } rahvas(-2.7, -6.4, .9); const l = tk(), k = PLAAN[l.length];
-        if (mang) { const r = mang.r, all = l.at(-1); r.kiirus = .55 + l.length * .07; r.koht = .5 + (all ? all[1] / LAI : 0); r.laius = (all ? KK().LIIK[all[0]].w * .8 : .4) / LAI; if (k) KO().naita(`<h3>MAJA: ${l.length + 1}/${PLAAN.length}</h3><p>${KK().LIIK[k].n}</p>${r.html}`); r.tick(dt); KK().virn(l, k ? [k, (r.v - .5) * LAI] : null); }
+        if (mang) { const r = mang.r, all = l.at(-1); r.kiirus = .55 + l.length * .07; const v = vahemik(l); r.koht = .5 + (v ? (v[0] + v[1]) / 2 / LAI : 0); r.laius = (v ? (v[1] - v[0]) * .8 : .4) / LAI; if (k) KO().naita(`<h3>MAJA: ${l.length + 1}/${PLAAN.length}</h3><p>${KK().LIIK[k].n}</p>${r.html}`); r.tick(dt); KK().virn(l, k ? [k, (r.v - .5) * LAI] : null); }
         else KK().virn(l);
       },
       opts(l) { if (!sees()) return; if (mang) { l.push(op('pane', 'PANE', pane, 1), op('seis', 'Puhka käsi', lopeta, 1)); } else if (kaug(0, -4.6) < 2.6) l.push(op('ehita', 'Hakka ehitama', () => { laua(); if (mang) mang.vajuta = pane; })); },

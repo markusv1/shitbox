@@ -191,7 +191,7 @@
     tele.nulli(); S = fresh(); cine = null; later.length = 0; if (P.drink) { P.drink.m.removeFromParent(); P.drink = null; } P.sc = null; says.forEach(s => s.el.remove()); says.length = 0; parts.length = 0; $('toasts').replaceChildren(); $('fade').style.opacity = $('uni').style.opacity = 0; $('kylm').hidden = true; if (!boxes.includes(carB)) boxes.push(carB);
     for (const g of Object.values(ALL)) { dress(g, false); Object.assign(g, { job: null, own: null, spot: null, at: false, tm: 0, side: 0, lumiT: 0, uus: 1, sy: 0, vait: 0 }); P.vait = 0; if (g.joob) { g.joob.m.removeFromParent(); g.joob = null; } pakT = 25; if (g.lumi) g.lumi.visible = false; g.v.set(0, 0, 0); g.m.g.scale.setScalar(1); } dress(P, false); setHand(null); P.p.set(9.4, .05, 12.2); P.v.set(0, 0, 0); P.face = cv.yaw = -2.62; cv.pitch = .16; cv.cur = 4; car.p.set(W.car.x, 0, W.car.z); car.face = W.car.f; car.hop = 0; carAt(); OSAD.forEach(q => q.cont()); drawTodo();
   }
-  let savT = 4; function save() { if (S.mode != 'play' && S.mode != 'pause' || S.kala.k >= 3) return; const { mode, kylm, ...q } = S; Salv.set({ lvl: 3, who, eur: eur(), S: q, p: P.sc?.out || [P.p.x, P.p.y, P.p.z, P.face] }); }
+  let savT = 4; function save() { if (S.mode != 'play' && S.mode != 'pause' || S.kala.k >= 3 || tele.kaib || P.drink) return; const { mode, kylm, ...q } = S; Salv.set({ lvl: 3, who, eur: eur(), S: q, p: P.sc?.out || [P.p.x, P.p.y, P.p.z, P.face] }); }
   const eur = () => +(window.EDASI?.get('eur') || Salv.get()?.eur || 0) || 0;
   function cont() {
     const d = Salv.get(); if (!d || Salv.mujale(3)) return; setWho(d.who); window.EDASI?.set('eur', d.eur); start(); $('toasts').replaceChildren(); later.length = 0; if (!d.S) return;

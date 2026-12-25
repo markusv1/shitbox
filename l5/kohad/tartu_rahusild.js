@@ -1,6 +1,6 @@
 // Tartu Rahu sild (1957): the wide concrete road bridge over the Emajõgi between Riia street and Narva road, pale balustrades, lamps, four obelisks at the ends and coloured lights under the edge. The deck itself is the core's. Frame: the middle of the bridge, +z towards the Riia street end.
 {
-  const T = THREE, PI = Math.PI, H2 = PI / 2, L = 26, W = 7.12, VA = 0xddd8ca, KI = 0xb9b3a4, TU = 0x3a3e42;
+  const T = THREE, PI = Math.PI, H2 = PI / 2, L = 26, W = 7.12, DEKK = 6.1, VA = 0xddd8ca, KI = 0xb9b3a4, TU = 0x3a3e42;
   const VARV = [0x9a5ad8, 0x3a8ae0, 0x30b890, 0xe0a030, 0xd85a80];
   const Pliiats = K => {
     const B = new Map(), M = m => typeof m == 'number' ? K.mat(m) : m;
@@ -11,21 +11,20 @@
     return { kolm, nel, tala, koonus, lopp() { for (const [m, p] of B) { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.computeVertexNormals(); K.mesh(g, m); } } };
   };
   const obelisk = (P, x, y, z, lahe) => {
-    P.koonus(KI, x, y - 3, z, .75, .75, 3.9); if (lahe) P.koonus(VA, x, y + .9, z, .85, .85, .25);
+    P.koonus(KI, x, y - 7, z, .75, .75, 7.9); if (lahe) P.koonus(VA, x, y + .9, z, .85, .85, .25);
     P.koonus(VA, x, y + 1.15, z, .5, .3, 4.6); P.koonus(VA, x, y + 5.75, z, .3, 0, .55);
     if (lahe) { P.koonus(0xc9a03a, x, y + 6.25, z, .12, .12, .2); P.koonus(KI, x, y + 2.2, z, .53, .52, .12); }
   };
 
   Koht({
     id: 'tartu_rahusild', nimi: 'Tartu Rahu sild', x: 117694.5, z: 113766, a: -.0958, r: 40, kaugus: 280, etak: [], takso: [117689.6, 113806, 3.02],
-    kauge(K) { World.ground(117694.5, 113766); const P = Pliiats(K); for (const s of [-1, 1]) for (const z of [-27.5, 27.5]) obelisk(P, s * 8.2, 1.9, z, 0); P.lopp(); },
+    kauge(K) { World.ground(117694.5, 113766); const P = Pliiats(K); for (const s of [-1, 1]) for (const z of [-27.5, 27.5]) obelisk(P, s * 8.2, DEKK, z, 0); P.lopp(); },
     valis(K) {
       const G = () => K.G, o = K.o, maa = (x, z) => World.ground(...K.linna(x, z)) - K.g.position.y;
-      const a = maa(0, -L), b = maa(0, L), tekk = z => Math.max(a + (b - a) * (Math.max(-L, Math.min(L, z)) + L) / (2 * L), maa(0, z)) + .03, kuiv = z => Math.max(tekk(z), ...[-6.9, -3.5, 0, 3.5, 6.9].map(x => maa(x, z) + .92));
-      const y = z => { const q = Math.abs(z); if (q <= 23) return kuiv(z); if (q >= 27) return tekk(z); const e = Math.sign(z) * 23; return tekk(z) + (kuiv(e) - tekk(e)) * (27 - q) / 4; };
+      const y = z => Math.max(DEKK, maa(0, z));
       const P = Pliiats(K), tuli = new T.MeshBasicMaterial({ color: VARV[(o.varv || 0) % VARV.length] }), lamp = K.mat(0xfff2c0, { emissive: 0xffe9a0 }), N = 13, sz = 2 * L / N;
       K.pind(-W + .1, -27, W - .1, 27, (x, z) => y(z));
-      for (let z = -27; z < 26.9; z += 1) { const q = y(z), r = y(z + 1); for (const [x0, x1, c] of [[-W + .1, -4.6, KI], [-4.6, 4.6, 0x4a4c50], [4.6, W - .1, KI]]) P.nel(c, [x0, q + .02, z], [x0, r + .02, z + 1], [x1, r + .02, z + 1], [x1, q + .02, z]); if (z % 6 > -3 && z % 6 < 3) P.nel(0xd8d6cc, [-.07, q + .04, z], [-.07, r + .04, z + 1], [.07, r + .04, z + 1], [.07, q + .04, z]); }
+      for (let z = -27; z < 26.9; z += 1) { const q = y(z), r = y(z + 1); for (const [x0, x1, c] of [[-W + .1, -4.6, KI], [-4.6, 4.6, 0x4a4c50], [4.6, W - .1, KI]]) P.nel(c, [x0, q + .05, z], [x0, r + .05, z + 1], [x1, r + .05, z + 1], [x1, q + .05, z]); if (z % 6 > -3 && z % 6 < 3) P.nel(0xd8d6cc, [-.07, q + .07, z], [-.07, r + .07, z + 1], [.07, r + .07, z + 1], [.07, q + .07, z]); }
       for (const s of [-1, 1]) {
         const x = s * W;
         for (let i = 0; i < N; i++) {
@@ -49,7 +48,7 @@
       const taat = K.inimene({ x: -6.45, z: 4, y: y(4), a: -H2, nimi: 'sillavaht Elmar', pose: 'seisab', jutt: ['neli sammast, loe üle', 'sild sai uue nime, mina vana mitte', 'autod sõidavad, jõgi ootab', 'suvel on siit hea ujujaid vaadata', 'kaarsild on seal, see siin on töömees'], look: { age: 71, top: 0x2e3a4a, hair: 0xc4c4c0 } });
       K.inimene({ x: 6.45, z: -11, y: y(-11), a: H2, nimi: 'tüdruk kohviga', pose: 'seisab', jutt: ['öösel on sild lilla, ilus', 'tuul viib mütsi, hoia kinni', 'ma ootan bussi. vales kohas'], look: { age: 24, woman: 1, top: 0x8a3a5a } });
       K.tegu({ id: 'sambad', x: -5.6, z: 23.5, y: y(23.5), r: 1.6, label: 'Loe obeliske', fn() { const n = o.loe = (o.loe || 0) + 1; G().say(G().P, ['üks, kaks, kolm, neli', 'ikka neli', 'viis. ei, see oli post'][(n - 1) % 3], 2.4); if (n == 1) G().add(40, 'lugesid sillasambad üle'); } });
-      K.tegu({ id: 'munt', x: 5.9, z: 2, y: y(2), r: 1.6, label: 'Viska münt jõkke (1 €)', fn() { const g = G(); if (!g.maksa(1)) return g.say(g.P, 'pole isegi sente', 2); g.fx?.('splash'); g.puff?.(K.g.localToWorld(new T.Vector3(9.5, -.2, 2)), 10, 0xcfe8f4, { sp: 1.6, up: 2, g: 7, s: .12 }); const n = o.münt = (o.münt || 0) + 1; g.say(g.P, ['soov: opel peab vastu', 'part vaatas mind halvasti', 'raha voolab, sõna otseses mõttes'][(n - 1) % 3], 2.4); if (n == 1) g.add(30, 'viskasid Emajõkke mündi'); } });
+      K.tegu({ id: 'munt', x: 5.9, z: 2, y: y(2), r: 1.6, label: 'Viska münt jõkke (1 €)', fn() { const g = G(); if (!g.maksa(1)) return g.say(g.P, 'pole isegi sente', 2); g.fx?.('splash'); g.puff?.(K.g.localToWorld(new T.Vector3(9.5, 1.5, 2)), 10, 0xcfe8f4, { sp: 1.6, up: 2, g: 7, s: .12 }); const n = o.münt = (o.münt || 0) + 1; g.say(g.P, ['soov: opel peab vastu', 'part vaatas mind halvasti', 'raha voolab, sõna otseses mõttes'][(n - 1) % 3], 2.4); if (n == 1) g.add(30, 'viskasid Emajõkke mündi'); } });
       K.tegu({ id: 'tuled', x: -5.6, z: -3, y: y(-3), r: 1.6, label: 'Vaheta silla värvi', fn() { const g = G(), n = o.varv = (o.varv || 0) + 1; tuli.color.set(VARV[n % VARV.length]); g.fx?.('clank'); g.say(g.P, K.pick(['nüüd on peene', 'linn ei pane tähele', 'see nupp polnud vist minu']), 2.2); if (n == 5) g.add(60, 'keerasid sillale vikerkaare'); } });
       K.tegu({ id: 'vaht', x: -6, z: 5.2, y: y(5), r: 1.2, label: 'Küsi kalu', fn() { G().say(taat, K.pick(['haug käib samba juures', 'kala näeb sind enne', 'eile ujus siit saabas']), 2.4); } });
     },
