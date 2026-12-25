@@ -53,7 +53,7 @@ window.TASE = (() => {
   }
   // the tile (i, j), or a rejection with ei: true when the map has none there
   async function ruut(i, j, n = 6, aeg = 15) {
-    if (tln.has(tk(i, j))) return window.World.toob(`${TLN}t/${i}_${j}.json`, n, aeg);
+    if (tln.has(tk(i, j))) return World.toob(`${TLN}t/${i}_${j}.json`, n, aeg);
     const bi = Math.floor(i / R), bj = Math.floor(j / R); if (!bitt(i, j)) throw Object.assign(Error('pole ruutu ' + i + '_' + j), { ei: true });
     const q = await too(bi, bj), p = q.t.get((i - bi * R) + (j - bj * R) * R); if (p === undefined) throw Object.assign(Error('pole ruutu ' + i + '_' + j), { ei: true }); return ruudust(q, p);
   }
