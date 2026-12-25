@@ -11,7 +11,7 @@ No open "blocks" fault is known. Four were found and are repaired: the streets w
 ## Open, by weight
 
 Clearly noticed:
-1. Q13-9 Kolm Lõvi: at the bar the mirror ball fills a corner of the screen, glaring white, sideways the score lies on it. Tester, seen on versions before 2a95c8d.
+1. Q13-9 Kolm Lõvi: when you stand at the bar the mirror ball hangs right before the camera and fills a corner of the screen, glaring white; sideways the score and the money lie on it. `pall` in l4/kohad/kolmlovi.js. Tester, 2a95c8d, picture seen by the running session.
 2. Q11-2 T1, bowling: from the second throw on the friends can stand in front of the lens and hide lane and pins. Tester, bd4ff43; not looked at later.
 3. Q11-3 Kaubamaja, "Mine trepist alla": the player is not seen on the landing until he has walked about 4 m. Tester, 42809fb.
 
@@ -23,7 +23,7 @@ Small:
 8. K-2 two buttons outdoors cannot be reached: "Tee valvurile kalli" at Toompea and one at Viru Keskus (-14, 64.9 of the place). Checked with kinni.js on 01400cd.
 9. K-3 the friends stand inside each other for a moment at 2 of 11 taxi stops and in 2 of 8 small hallways. Checked on 01400cd. Q1-5, the rest: rarely a friend or a house corner fills the view after a door.
 10. Q11-1 T1: who closes the page in a bumper car stands in the arena afterwards without a button; the way out on foot is open. Checked on 42809fb. Q11-4 a wrong picture for a quarter of a second at three crossings, Q11-5 Hotell Viru changes colour at about 400 m and has no VIRU letters from afar.
-11. Kolm Lõvi: Q13-6 white messages on the lit bottles, Q13-10 a sitting lad cannot be offered a beer, Q13-11 Torja at the table is only offered beer. Tester.
+11. Kolm Lõvi: Q13-10 a sitting lad cannot be offered a beer, Q13-11 Torja at the table is only offered beer, which he refuses. Tester, 2a95c8d.
 12. Q3-10, Q3-12, Q3-13 names on names, a long name in the hand under the score, bubbles over the stick (touches go through). Q4-12 police lamps on very long street names. Q4-14 the skip button of Greg's drive puts the Opel back, Q4-15 a tap on "Aitab küll" ends the boat trip and the 5 euros are gone, Q4-16 the rickshaw is no ride, one just arrives. Testers.
 13. Q8-5 the upper half of Oleviste hangs in the sky from high roofs by Viru, Q8-6 snow cut off at a tile edge in Õismäe, Q8-8 two-box cars behind City Plaza, Q8-9 lawn between the houses of the Old Town, Q8-10 the airport car park is one grey area, Q6-9 three taxi stops inside a parked car. Testers.
 14. Q1-11 the player speaks of himself by name in about 12 places (one line checked in the code), Q1-12 all players say the same at the gym. Tester.
@@ -45,7 +45,7 @@ Stays on purpose: the Opel stops at a tunnel mouth on Jõesaare tn (9664, -1812)
 - Doors in the plain page with real taps on 2a95c8d: 11 of 11 ordinary houses beside handmade places, 11 of 11 elsewhere, 25 of 25 own doors of ten handmade places.
 - Saving: KUMU and 17 other raised floors in the plain page (19d50df), 19 saves on roofs and towers (Q12), Viru, the bridge, T1's roof (Q11), five moments of an evening in Kolm Lõvi at both sizes (Q13), 11 kinds of factories and garages.
 - Phone, touch, 390x664 and 734x343: menus, stick with a second finger, map, taxi, tram, boat, police, all steps of the bachelor party (parts moved along by script), the five lifts.
-- Kolm Lõvi: a whole evening at both sizes, all five songs, all games, the round as Torja.
+- Kolm Lõvi on 2a95c8d: a whole evening at both sizes, all five songs, all games, the round as Torja; 302 buttons pressed by chance as four characters with 46 closings of the page, the room, the hand and the money the same every time (#test, drawn while stepped).
 - Looks: about 530 pictures by Q8, day and evening, a flicker test in 16 places, 95 000 trees against the roads.
 - Driving: 554 drives over 141 bridges (the builder's check), the Old Town, 65 drives at the walls round Viru.
 - Levels 1 and 2: kontroll.js and salvestus.js, 175 save steps, menus between all levels (Q10, 7a60c60 and 3c13b1d). The repo: no foreign pictures, no model names, no open pull requests.
@@ -61,7 +61,7 @@ Stays on purpose: the Opel stops at a tunnel mouth on Jõesaare tn (9664, -1812)
 ## Repaired and repeated
 
 - Q11-6 (was "blocks"): the first tap did not open many doors, since 9e179ae. Repaired in 2a95c8d. In the plain page on 01400cd 5 of 11 ordinary houses beside handmade places, CityAlko and the hotel's passage to Viru Keskus stayed shut, now all 47 doors open at the first tap. #test draws nothing before a door is used, that is why no check saw it.
-- Kolm Lõvi, Q13-1 to Q13-5, Q13-7, Q13-8: 0ca9727. Repeated by Q13 on 2a95c8d at both sizes.
+- Kolm Lõvi, Q13-1 to Q13-8: 0ca9727. Repeated by Q13 with real taps on 2a95c8d at both sizes (Q13-2 upright only; of Q13-6 the messages, not the yellow money on the yellow wall).
 - Q4-13: viewport-fit=cover and insets on all four sides in index, level2 and level4. Read in the code of 2a95c8d, to be looked at on a phone.
 - Q10-5: level 2's menu shows the save of every level. Read in the code of 2a95c8d.
 - Q3-9: messages on pale walls, 7fc5fe6. Not repeated.
