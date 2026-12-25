@@ -27,7 +27,14 @@ Osa(G => {
   const rada = new WeakMap(), tykk = t => { let q = rada.get(t); if (!q) { q = { m: new Path2D(), r: new Path2D() }; for (const b of t.b) joon(q.m, b.pts.flatMap(([x, z]) => [x + t.x, z + t.z]), 1); for (const r of t.r) if (r.c > 1 && r.c < 5 && r.lvl >= 0) joon(q.r, r.pts.flatMap(([x, z]) => [x + t.x, z + t.z])); rada.set(t, q); } return q; };
 
   // ---------- where one is: street, district, places found
-  const Z = () => G.S.kaart, lyhi = n => n.split(',')[0], km = d => d > 950 ? (d / 1000).toFixed(1).replace('.', ',') + ' km' : Math.round(d / 10) * 10 + ' m', KOHAD = () => W.meta.kohad.filter(k => k.nimi && !W.puudub(k.x, k.z) && (!k.takso || !W.puudub(k.takso[0], k.takso[1]))), kaugus = q => H(q.x - P.p.x, q.z - P.p.z);
+  // On the map and in the taxi's list are only the places a mission happens in or sends one to, and those to eat, drink or have a sauna in (the owner's wish). The others stand in the city as before, without a mark. A new mission in a new place: add the id here.
+  const NAHA = new Set([
+    ...'kolmlovi hcgym sikupilli alxkodu bogekodu kakikodu torjakodu kakikontor torjakontor kerbikontor revalsport lennusulps toompea harkurand ylemistejarv stroomi pirita_rand itk cityalko mc_viru he_viru bk_viru'.split(' '),
+    ...'kalma noblessner pohjala schnelli pelguranna koplitramm trammidepoo laevatehas veetorn depoo kalmistupark maiasmokk jaamaturg baltijaam perroonid nommejaam nommeturg kiirestikuulja jaahall lasnaturg lindakivi szolnok mustakivi'.split(' '),
+    ...'bussijaam kristiine mustamaekeskus kannukukk haigla kaja nurmenuku oismae rocca loomaaed glehniloss suusahypped jarve tondi kopli virukeskus dterminal kadriorg laululava teletorn ylemiste lennujaam lasnacentrum priisle'.split(' '),
+    ...'rauasaun iglupark ringspaa kolukorts fhoone radisson raekoja virutanav laev'.split(' ')
+  ]), naha = id => NAHA.has(id) || /^(alko|mc|he|bk)_/.test(id); // homes, work and the mission places; lovi, ylevaatus, savisaar, meekook, kerbisuits, kaklasna, taararetk; where the clients of taksojuht go; saunas and drinking places. All drink shops and burger places too
+  const Z = () => G.S.kaart, lyhi = n => n.split(',')[0], km = d => d > 950 ? (d / 1000).toFixed(1).replace('.', ',') + ' km' : Math.round(d / 10) * 10 + ' m', KOHAD = () => W.meta.kohad.filter(k => k.nimi && naha(k.id) && !W.puudub(k.x, k.z) && (!k.takso || !W.puudub(k.takso[0], k.takso[1]))), kaugus = q => H(q.x - P.p.x, q.z - P.p.z);
   let tanav = '', asum = '', osa = '', uusA = '', uusN = 0, otsT = 0, leidT = 2, olin = {}, kell = 0;
   function loe() {
     const t = W.tile(P.p.x, P.p.z); if (!t?.h) return; const x = P.p.x - t.x, z = P.p.z - t.z; let b = null, vana = 1e9; for (const r of t.r) if (r.street && r.c < 5) for (let i = 1; i < r.pts.length; i++) { const [ax, az] = r.pts[i - 1], [bx, bz] = r.pts[i], l = (bx - ax) ** 2 + (bz - az) ** 2 || 1, u = clamp(((x - ax) * (bx - ax) + (z - az) * (bz - az)) / l, 0, 1), d = H(ax + (bx - ax) * u - x, az + (bz - az) * u - z) - r.w / 2 + (r.c > 2 ? 3 : 0); if (r.street == tanav && d < vana) vana = d; if (!b || d < b.d) b = { d, n: r.street }; } if (!(vana < 25 && b && vana < b.d + 4)) tanav = b && b.d < 45 ? b.n : '';
@@ -149,7 +156,7 @@ Osa(G => {
   const algab = () => { asum = tanav = osa = uusA = ''; uusN = 0; olin = {}; kell = 0; otsT = 0; siltT = 0; leidT = 3; soit = jargmine = null; lahti = false; kast.hidden = true; G.varu.kaartLahti = false; lae(); };
   G.varu.kaart = { hind, saab: id => saabTakso() && !!koht(id), ava, kinni, telli, siht: s => { Z().siht = s; }, get lahti() { return lahti; }, get soit() { return !!soit; }, get vaade() { return { ...v }; }, joonista() { a.s = 0; maali(); }, vaata(x, z, s = v.s) { Object.assign(v, { x, z, s }); uus(); } };
   return {
-    id: 'kaart', seesKa: 1, fresh: () => ({ leitud: {}, kaidud: {}, siht: null, soit: null, takso: 0 }), start: algab, cont() { algab(); jargmine = Z().soit; }, quiet: () => !!soit,
+    id: 'kaart', seesKa: 1, fresh: () => ({ leitud: {}, kaidud: {}, siht: null, soit: null, takso: 0 }), start: algab, cont() { algab(); const s = Z().siht; if (s && !naha(s.id) && W.meta.kohad.some(k => k.id == s.id)) Z().siht = null; /* an old arrow to a place that is off the map */ jargmine = Z().soit; }, quiet: () => !!soit,
     klahv(c) { if (c == 'KeyK') ava(); }, mark() { const s = Z().siht; if (!s || W.tuba || kaugus(s) > 450) return; return [s.x, W.ground(s.x, s.z) + 4, s.z, s.nimi]; },
     tick(dt) { kell += dt; if (soit) return soidab(dt); if (jargmine) { const k = koht(jargmine); jargmine = null; if (k && saabTakso() && !G.siire) return alusta(k); Z().soit = null; } if ((otsT -= dt) < 0) { otsT = .4; if (!W.tuba) loe(); } if ((leidT -= dt) < 0) { leidT = 2.5; leia(); } sildid(dt); }
   };
