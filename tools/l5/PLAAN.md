@@ -101,7 +101,7 @@ Agents so far (measured): research 5 agents, about 1 million tokens; 3 builders,
 - The land between the towns counts as much as the towns: roads in their true course, width and surface with signs, water where it is and as it is, forests, fields and bogs in their borders, real heights, power lines, masts, wind farms, life on the long drives, and an accuracy check against about 50 known points per region (deviation in metres written here).
 - Wall and roof material per house from the register, for true colours.
 
-## Where each part stands (25.12. 17:40 UTC)
+## Where each part stands (25.12. 17:55 UTC)
 | Part | State |
 | --- | --- |
 | Pilot (Rapla, Alu, Hagudi) | done, checked |
@@ -110,4 +110,4 @@ Agents so far (measured): research 5 agents, about 1 million tokens; 3 builders,
 | Whole-country conversion | works (about 3 000 blocks, 116 MB, about 825 000 houses outside Tallinn); not committed: materials, roads, water and forest are being added first |
 | Materials, roads, water, forest, signs and power lines | in progress (converter, road drive test, water and terrain) |
 | Traffic and life between towns, accuracy | animals, field machines, roadside stops done; accuracy measured (below) |
-| Handmade places | 364 places merged and pushed: rank 1 in every county, rank 2 too except the last ones in the west and north. Rank 3 waits until those are all in |
+| Handmade places | 375 places merged and pushed: ranks 1 and 2 in every county (the west finishes its last rank 2). Now: an independent walk-through of what is built, then rank 3, at most 6 builders per area |
