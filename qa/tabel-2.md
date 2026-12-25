@@ -34,7 +34,9 @@
 | ylevaatus | **no** (stopped by B2) | Torja computer | drive there, horn, lights, brake test | after steps 0-2, then B2 | B2 | 06233e7 |
 | taksojuht | **no** as a whole: the end screen is reached, but no shift with every customer delivered (the tester script crashed the car) | Boge, Euro, Torja | taxi shifts, two customers delivered and paid | yes, after every step | F28 | 5b62aa8 to 06233e7 |
 
-Open: uksemees taksojuht ylevaatus. Second runs of changed missions: all done. Rides, shops and bars are with another tester (QA 5).
+| uksemees | yes | Kerb 390x664, Boge computer | taxi, trail on foot, door bought and carried | yes, after every step | F29 | 06233e7 |
+
+Open: taksojuht ylevaatus. Second runs of changed missions: all done. Rides, shops and bars are with another tester (QA 5).
 
 ## Faults (none blocks a mission)
 
@@ -68,3 +70,4 @@ Open: uksemees taksojuht ylevaatus. Second runs of changed missions: all done. R
 - F27 (minor): tooliralli panel covers the bars at 734x343 (l4/osad/kontorid.js `#tk`); rapiir errand has no arrow indoors upstairs.
 - **B2 (BLOCKS, freezes the game):** continue a save made while in the Volvo, drive: car.s becomes NaN, `frame()` throws, `loop()` (level4.js:476) stops. l4/asjad/volvo.js is not loaded after continue; l4/osad/volvo.js:61 `arvud()`. Checked twice, version 19.
 - F28: taksojuht counts as done with nothing delivered (0 €, all four jumped out), maybe intended; "kassa" label over the arrow on computer.
+- F29: uksemees trail step starts inside Alx's house with no arrow and no exit button at that spot (uksemees.js `rada.mark`); while carrying the door "Telli takso" is offered and may skip the carry (not pressed).
