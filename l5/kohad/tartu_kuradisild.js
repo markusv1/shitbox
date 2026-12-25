@@ -6,7 +6,7 @@
     id: 'tartu_kuradisild', nimi: 'Kuradisild', x: X0, z: Z0, a: 1.116, r: 22, kaugus: 250, etak: [], takso: [116864, 113810, -.5],
     valis(K) {
       const o = K.o, G = () => K.G, maa = (x, z) => { const [X, Z] = K.linna(x, z); return World.ground(X, Z) - K.raam.y; };
-      const A = -17, B = 18, V = 6.6, D = Math.max(maa(0, -V), maa(0, V), maa(0, 0)) + 4.2, gA = maa(0, A), gB = maa(0, B);
+      const A = -17, B = 18, V = 6.6, D = Math.max(maa(0, -V), maa(0, V), maa(0, 0)) + 4.2, gA = 1.15, gB = 1.3;
       const Y = z => z < -V ? gA + (D - gA) * Math.max(0, z - A) / (-V - A) : z > V ? gB + (D - gB) * Math.max(0, B - z) / (B - V) : D;
       const Q = new Map();
       const kolm = (c, a, b, d) => { let q = Q.get(c); if (!q) Q.set(c, q = []); q.push(...a, ...b, ...d); }, nel = (c, a, b, d, e) => { kolm(c, a, b, d); kolm(c, a, d, e); };
@@ -43,6 +43,10 @@
       const m = K.mesh(new T.CylinderGeometry(.75, .75, .14, 20), K.mat(PR), -2.66, D + .2, 0); m.rotation.z = H2;
       const pea = K.mesh(new T.SphereGeometry(.34, 10, 8), K.mat(0x8a9a76), -2.74, D + .34, 0); pea.scale.x = .45;
       K.box(-2.82, D - .3, -.34, -2.72, D + .08, .34, K.mat(0x8a9a76), false);
+      K.tick(() => { for (const t of World.tiles.values()) { if (t.st != 2 || t.kuradisild) continue; t.kuradisild = 1; const koht = ([x, z]) => World.kohalik(K.raam, t.x + x, t.z + z); let muutus = 0;
+        for (const r of t.r) { if (!(r.lvl > 0 && r.c == 3 && r.ys)) continue; const p = r.pts.map((q, i) => [q, r.ys[i], koht(q)]), ots = q => Math.hypot(...q[2]) < 1; if (!ots(p[0])) p.reverse(); if (!ots(p[0])) continue; const s = Math.sign(p[1][2][1]), piir = s < 0 ? -A - .3 : B - .3, i = p.findIndex(q => q[2][1] * s > piir); if (i < 1) continue;
+          const [a, ya, ka] = p[i - 1], [b, yb, kb] = p[i], u = (piir - ka[1] * s) / (kb[1] * s - ka[1] * s), uus = [[a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u], ya + (yb - ya) * u], alles = [uus, ...p.slice(i)]; for (const q of new Set([...t.tekid.m.values()].flat())) if (r.pts.some((v, k) => k && q.w == r.w / 2 && q.x0 == r.pts[k - 1][0] && q.z0 == r.pts[k - 1][1])) q.w = -1; r.pts = alles.map(q => q[0]); r.ys = alles.map(q => q[1]); r.pts.forEach((v, k) => k && t.tekk(...r.pts[k - 1], ...v, r.w, r.ys[k - 1], r.ys[k])); muutus = 1; }
+        if (!muutus) continue; const s = World.OSAD.sillad; if (s) { s.tileOff(t); t.osad.sillad = s.tile(t); } } });
       K.tegu({ id: 'vile', x: 0, z: 0, y: D, r: 2, label: 'Vilista', fn: () => { const g = G(), n = o.vile = (o.vile || 0) + 1; g.say(g.P, 'vuu-vüüt', 1.4); g.hiljem(1.3, () => g.toast(['silla alt: kes kutsus', 'silla alt: jälle sina', 'silla alt: mul on lõuna'][Math.min(2, n - 1)])); if (n == 1) g.add(50, 'kutsusid kuradit'); } });
       K.tegu({ id: 'alla', x: 0, z: 1.6, y: D, r: 1.8, label: 'Vaata alla', fn: () => G().say(G().P, K.pick(['autod sõidavad kuradile', 'pea käib ringi', 'sealt all ma just tulin']), 2.4) });
       K.tegu({ id: 'vits', x: 1.6, z: -1, y: D, r: 1.8, label: 'Uuri pärga', fn: () => G().say(G().P, K.pick(['kaks aastaarvu, kolmsada vahet', 'keegi pidas juubelit', 'betoon peab, mina vaevu']), 2.6) });
