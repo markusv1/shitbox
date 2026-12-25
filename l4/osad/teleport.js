@@ -21,7 +21,7 @@
     // ---------- the screen: the picture blurs, grows and turns slowly, then dark with a few words
     function ekraan(k, must, txt) {
       const c = $('c'); if (!el) { if (!k && !must) return; el = document.createElement('div'); el.id = 'tpM'; el.style.cssText = 'position:fixed;inset:0;z-index:6;display:grid;place-content:center;gap:12px;text-align:center;padding:0 20px;background:#0b0a10;color:#fff6df;opacity:0;pointer-events:none;touch-action:none'; el.innerHTML = '<b style="font:400 clamp(34px,8vw,84px)/1 \'Lilita One\',\'Arial Black\',sans-serif">LAUDUR<br>TELEPORT</b><span style="font:700 clamp(17px,2.2vw,26px) PT Sans,Arial,sans-serif;color:#ffe39a"></span>'; $('tags').before(el); }
-      c.style.filter = k > .01 ? `blur(${(k * 9).toFixed(1)}px)` : ''; c.style.transform = k > .01 && !tasane ? `rotate(${(sin(ease(k) * PI / 2) * (s?.osa == 'arka' ? -14 : 14)).toFixed(2)}deg) scale(${(1 + k * .5).toFixed(3)})` : ''; el.style.opacity = clamp(must, 0, 1); el.style.pointerEvents = must > .5 ? 'auto' : 'none'; if (txt !== undefined) el.lastChild.textContent = txt;
+      c.style.filter = k > .01 ? `blur(${(k * 9).toFixed(1)}px)` : ''; const nurk = k > .01 && !tasane ? sin(ease(k) * PI / 2) * (s?.osa == 'arka' ? -14 : 14) : 0, a = abs(nurk) * PI / 180; c.style.transform = k > .01 ? `rotate(${nurk.toFixed(2)}deg) scale(${(cos(a) + sin(a) * max(innerWidth / innerHeight, innerHeight / innerWidth) + k * .14).toFixed(3)})` : ''; /* the corners never show */ el.style.opacity = clamp(must, 0, 1); el.style.pointerEvents = must > .5 ? 'auto' : 'none'; if (txt !== undefined) el.lastChild.textContent = txt;
     }
     const puhas = () => { s?.pudel?.removeFromParent(); s = null; if (el) ekraan(0, 0, ''); poosas?.g.removeFromParent(); poosas = null; };
 
@@ -101,7 +101,7 @@
         dt = min(dt, .1); const h = G.S.hand; if (W.ilm && h == 'laua' && eelK != 'laua' && ilmK !== W.ilm) { ilmK = W.ilm; G.hiljem(2.4, () => W.ilm && !G.cine && say(P, uus(G.S.ilm == 'mets' ? METS : ILM), 3)); } if (!W.ilm) ilmK = null; eelK = h;
         if (s && s.S !== G.S) puhas(); if (s) samm(dt); if (poosas && !s) { const d = kaugus(poosas.g.position); if ((poosas.t += dt) > 60 && d > 8 || d > 40 || P.f) { poosas.g.removeFromParent(); poosas = null; } }
       },
-      opts(o) { if (G.S.hand != 'laua' || s || W.ilm || P.car || P.drink || P.lend || P.sc && !P.sc.iste || varu.taskus?.kaib) return; o.push({ ...op('tp_teleport', 'LAUDUR TELEPORT', nimekiri), jrk: 1.05, ...P.sc ? { sc: 1 } : {} }); }
+      opts(o) { if (G.S.hand != 'laua' || s || W.ilm || P.car || P.drink || P.lend || P.sc && !P.sc.iste || varu.taskus?.kaib) return; o.push({ ...op('tp_teleport', 'LAUDUR TELEPORT', nimekiri), jrk: .45, ...P.sc ? { sc: 1 } : {} }); }
     };
   });
 }
