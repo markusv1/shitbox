@@ -106,7 +106,7 @@
   const age = c => { const m = (v, b) => Math.round((v * .68 + b * .32) * .82); return m(c >> 16, 176) << 16 | m(c >> 8 & 255, 150) << 8 | m(c & 255, 112); };
   function build(o, A, x, fn) {
     const T = A.T || THREE, ms = kit(T), D = [0, 1, 2].map(() => ({ p: [], n: [], u: [] })), v = new T.Vector3(), e1 = new T.Vector3(), e2 = new T.Vector3(); let m = null;
-    const opt = {}, r = A.rnd || Math.random; for (const s of [o.userData?.o, A, A.o, A.opt, x]) if (s) for (const k of KEYS) if (s[k] != null) opt[k] = s[k];
+    const opt = {}, r = A.rnd || Math.random; for (const s of [o.userData?.o, A.o ? null : A, A.o, A.opt, x]) if (s) for (const k of KEYS) if (s[k] != null) opt[k] = s[k];
     const uv = q => { if (typeof q == 'number') { if (opt.vana) q = age(q); const k = q >> 8 & 255, l = Math.round(k / 10.2), i = [l + Math.round(((q >> 16) - k) / 10.2), l, l + Math.round(((q & 255) - k) / 10.2)].reduce((a, v) => a * 26 + Math.min(25, Math.max(0, v)), 0), a = (i % 512 * 2 + 1) / S, b = 1 - ((i >> 9) * 2 + 1) / S; return [a, b, a, b]; } const [n, a = 0, b = 0, c = 1, d = 1] = Array.isArray(q) ? q : [q], [X, Y, w, h] = cells[n] || cells.papp; return [(X + .6 + (w - 1.2) * a) / S, 1 - (Y + h - .6 - (h - 1.2) * b) / S, (X + .6 + (w - 1.2) * c) / S, 1 - (Y + h - .6 - (h - 1.2) * d) / S]; };
     const put = (c, p, n, U, V) => { v.set(...p); if (m) v.applyMatrix4(m); D[c].p.push(v.x, v.y, v.z); v.set(...n); if (m) v.transformDirection(m); D[c].n.push(v.x, v.y, v.z); D[c].u.push(U, V); };
     const B = {
@@ -130,9 +130,9 @@
       strip(x0, x1, y, z, h = .04, ch = 0) { const n = Math.max(1, Math.round((x1 - x0) / .8)), w = (x1 - x0) / n; for (let i = 0; i < n; i++) B.quad([x0 + i * w, y, z], [x0 + i * w + w, y, z], [x0 + i * w + w, y + h, z], [x0 + i * w, y + h, z], 'hinnad', ch); }
     };
     fn(B, opt);
-    D.forEach((d, i) => { if (!d.p.length) return; const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(d.p, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(d.n, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(d.u, 2)); const k = new T.Mesh(g, ms[i]); k.castShadow = !i; k.receiveShadow = !i; if (i == 2) k.renderOrder = 2; o.add(k); });
+    D.forEach((d, i) => { if (!d.p.length) return; const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(d.p, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(d.n, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(d.u, 2)); const k = new T.Mesh(g, ms[i]); k.castShadow = !i; k.receiveShadow = !i; o.add(k); });
   }
-  const P = {}, add = (n, w, d, h, fn, more = {}) => P[n] = { w, d, h, ...more, teeb(o, A, x) { build(o, A || {}, typeof x == 'object' ? x : {}, (B, q) => fn(B, q.w || (q.n && more.nw ? q.n * more.nw : w), q)); } };
+  const P = {}, add = (n, w, d, h, fn, more = {}) => P[n] = { w, d, h, ...more, teeb(o, A, x) { let W = w; build(o, A || {}, typeof x == 'object' ? x : {}, (B, q) => fn(B, W = q.w || (q.n && more.nw ? q.n * more.nw : w), q)); return { w: W }; } };
   const goods = (q, d) => L[q.vana && !q.t ? 'vana' : q.t] || L[d], WHITE = 0xe8e6e0, DARK = 0x33343a, STEEL = 0xaab0b6;
 
   // one thing you can hold or put on a table
@@ -149,7 +149,7 @@
     else if (g) { const k = +g.n2 || 1, W = g.w / k / 2, q = [t, 0, 0, 1 / k, 1]; B.box(-W, 0, -.05, W, g.h, .05, { f: q, k: q, c: g.c }); }
     else B.box(-.12, 0, -.08, .12, .16, .08, 'papp');
   }
-  add('toode', .27, .18, .3, (B, w, q) => thing(B, q.t || 'krops', q.n));
+  add('toode', .27, .18, .3, (B, w, q) => thing(B, q.t || 'krops', q.n), { kova: false });
 
   const shelf = (B, w, q, h, d, ys, list, o = {}) => {
     const c = q.col ?? (q.vana ? 0x9aa08c : WHITE), X = w / 2, Z = d / 2; B.box(-X, 0, -Z, X, h, -Z + .03, { c: q.vana ? 0x8f8a78 : 0xd8d6d0, k: c }); for (const s of [-1, 1]) B.box(s * X - (s > 0 ? .03 : 0), 0, -Z + .03, s * X + (s > 0 ? 0 : .03), h, Z - .06, c, 'bk'); B.box(-X, 0, -Z, X, .11, Z - .03, { c: DARK, t: c }, 'bklr');
