@@ -193,7 +193,7 @@
         const vaik = uksel() && !lugu() && !S().suits && (kerbina() || !!N.kerb); if (vaik != !!minuVaikus) { minuVaikus = vaik ? 1 : 0; G.varu.vaikus = !!vaik; }
       },
       opts(o) {
-        if (st) return o.push(G.opS('kk_jata', 'Jäta vahele', () => { if (st) lopeta(); })); if (klaver) return o.push(G.opS('kk_lopp', 'Lõpeta mängimine', klaverist), G.opS('kk_lugu', 'Mängi Kerbi lemmikut', () => { klaver.lugu = { i: 0, t: 0 }; })); if (P.sc || P.car) return;
+        if (st) return; /* the owner wants no skip button here */ if (klaver) return o.push(G.opS('kk_lopp', 'Lõpeta mängimine', klaverist), G.opS('kk_lugu', 'Mängi Kerbi lemmikut', () => { klaver.lugu = { i: 0, t: 0 }; })); if (P.sc || P.car) return;
         if (minuVaikus) return o.push(G.op('kk_uks', 'Mine Kerbi trepikotta', suur)); const r = sees(); if (r != 'yla') return; const [x, , z] = kohal();
         if (!S().uks && Math.hypot(x - 4.12, z + 6.3) < 1.3) o.push(G.op('kk_puna', 'Mine Kerbi korterisse', () => { S().uks = 1; G.fx('open'); if (elu) kerb('jalad võta ära. või jäta, vahet pole', 2.6); }));
         if (kutse?.kes == G.who && elu) o.push(G.op('kk_peks', 'ANNA KERBILE PEKSA', () => peks(G.who)));
