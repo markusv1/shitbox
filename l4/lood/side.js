@@ -236,7 +236,7 @@ Samm.side = G => {
         if (b.pulm > z && !b.kysi) { if (!b.p1) P('ptuut', 'Tuututa vastu', () => { b.p1 = 1; fx('horn'); Heli.sarv(0); siis(.7, () => Heli.sarv(-.6)); add(30, 'tuututasid pulmale üle istme'); juht('KES MU ROOLI NÄPIB'); }); if (!b.p2) P('karju', 'Karju peiule JOOKSE', () => { b.p2 = 1; raagi('P', 'JOOKSE'); fx('swear'); add(70, 'andsid peiule nõu'); siis(1.2, () => haal('VÕTKE MIND KAASA', -1)); }); return maga(); }
         if (z > 600 && z < W.KAAM - 6 && !f.naer) P('naer', 'Naerata kaamerale', () => { f.naer = 1; raagi('P', 'kummal pool'); });
         if (b.kysi) b.kysi.v.forEach((v, i) => P('arva' + (v.ok ? 'oige' : i), 'Arva: ' + v.x, () => vasta(v))); if (!(b.piilub > 0)) P('piilu', 'Piilu salli alt', piilu); if (b.kysi) return;
-        if (b.kasi) { P('ava', b.kasi[1], () => { const k = b.kasi; b.kasi = null; k[2](); }); if (b.asjad.length) P('edasi', 'Koba edasi', koba); } else if ((q.jooke || 0) < 3) P('koba', 'Koba jalge ees', koba); if ((q.kus || 0) < 3 && !kell.length && l.length < 4) P('kus', 'Küsi kus me oleme', kusMe); if (q.t > 30) P('maga', 'Jää magama', magama);
+        if (b.kasi) { P('ava', b.kasi[1], () => { const k = b.kasi; b.kasi = null; k[2](); }); if (b.asjad.length) P('edasi', 'Koba edasi', koba); } else if ((q.jooke || 0) < 3) P('koba', 'Koba jalge ees', koba); if ((q.kus || 0) < 3 && l.length < 4) l.push(G.jahe(kell.length, op('kus', 'Küsi kus me oleme', kusMe))); if (q.t > 30) P('maga', 'Jää magama', magama);
       } else if (q.k == 3 && b.t3 > 3 && !b.must) P('valja', 'Tule autost välja', () => { vaikus(); b.must = 1; lahkus(0); });
     },
     ok: () => o().k == 4, quiet: () => o().k > 0 && o().k < 4,
