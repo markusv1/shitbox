@@ -55,6 +55,7 @@
     const uus = l => { let v = paevas.get(l); if (!v?.length) { v = [...l].sort(() => Math.random() - .5); paevas.set(l, v); } return v.pop(); }; // every line comes before one comes twice
     let aeg = 0, st = '', stT = 0, sc = null, kadT = 0, algT = 0, vabaT = 6, saadaT = 0, jalaT = 8, autoT = 2, raagT = 9, uksel = 0, nahtud = null, kinnipidaja = null, valis = null, kutse = null, must = null, oma = null, arve = 0, proovis = 0, kaasas = null, kambris = null, loend = 0, eel = 0, pihta = 0, rada = [], radaT = 0, uni = 0, puhas = 0, dom = null, seeT = 0, kyyd = null, poisT = 0, volT = 0;
     const oues = [0, 0], autod = [], mehed = [], cd = {}, nurgad = [[0, 0]];
+    const lahke = kind => window.TASE && (P.car && LAHKE.test(kind) || kind == 'pissimine' && (W.tile(P.p.x, P.p.z)?.b?.length || 0) <= 15); /* outside the towns nobody cares where he waters */
     const rahu = () => !!varu.rahu && varu.rahu != 'pidu', /* 'pidu': a story where they come only for what is done on foot, and let go for a fine */ sees = () => !!G.kus?.sees, ilmas = () => !!G.kus?.maailm, lugu = () => !!G.S.lugu, paljas = () => !!(G.S.alasti || G.S.lugu?.s?.paljas), taga = () => S().taga > 0, tase = () => taga() ? clamp(Math.floor(S().tase), 1, 3) : 0, pd = (x, z) => hyp(P.p.x - x, P.p.z - z), kahju = () => sees() || ilmas() || rahu() || st && st != 'kuseb' || P.sc && P.sc !== sc && !P.sc.iste || G.siire || G.cine;
     const pime0 = () => { const f = W.tuba || G.tuba; return !!f && (f.r?.koht ? !f.valis : !!f.K?.kinni); }; // a room from which the street is not seen
     const vaates = (x, y, z) => { const c = G.cam; if (hyp(c.position.x - x, c.position.z - z) > 170) return false; const v = V(x, y + 1, z).project(c); return v.z < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.2; }, heli = (n, x, z, v = .5) => { try { varu.helid?.mangi ? varu.helid.mangi(n, x, z, v) : n == 'sireen' && G.fx('siren'); } catch { } }, fx = n => { try { G.fx(n); } catch { } };
@@ -174,12 +175,12 @@
 
     // ---- somebody does something
     function teade(kind, x = P.p.x, z = P.p.z, ainult = false) { // ainult: only what they see themselves, nobody phones
-      if (!PATT[kind] || kahju() || window.TASE && P.car && LAHKE.test(kind) || vabaT > 0 || hyp(x - P.p.x, z - P.p.z) > 45 || cd[kind] > aeg) return false; cd[kind] = aeg + (kind == 'kaklus' ? 2.2 : 4); puhas = 0;
+      if (!PATT[kind] || kahju() || lahke(kind) || vabaT > 0 || hyp(x - P.p.x, z - P.p.z) > 45 || cd[kind] > aeg) return false; cd[kind] = aeg + (kind == 'kaklus' ? 2.2 : 4); puhas = 0;
       let w = null, b = 1e9; for (const q of [...mehed, ...autod]) { if (q.st == 'puhkab' || q.st == 'seisab' && q.mehi === 0) continue; const d = pd(q.p.x, q.p.z); if (d < b && d < 65 && (q.naeb || naeb(q.p.x, q.p.y, q.p.z, 55))) { b = d; w = q; } } if (w) { margatud(kind, w); return true; }
       if (ainult || kind == 'kiirus' || kind == 'vastassuund' || kind == 'punane' || kutse) return false; const l = varu.rahvas?.lahedal?.(x, z, 20)?.filter(q => q.st != 'maas' && q.st != 'lend') || []; if (l.length ? Math.random() < .75 : kind == 'avarii' && Math.random() < .35) { const o = l[Math.random() * l.length | 0]; kutse = { t: rnd(6, 10), kind }; if (o) G.hiljem(1.4, () => varu.rahvas?.ytle ? varu.rahvas.ytle(o, uus(HELISTAB), 3) : G.say(o, uus(HELISTAB), 3)); return true; } return false;
     }
     function margatud(kind, w, k = 1) {
-      if (window.TASE && P.car && LAHKE.test(kind)) return; const s = S(), oli = taga(); s.patud[kind] = (s.patud[kind] || 0) + 1; s.tase = clamp(s.tase + KAAL[kind] * k * (oli ? .5 : 1), 0, 3); puhas = 0; if (oli) { nahtud = [P.p.x, P.p.z]; return; }
+      if (lahke(kind)) return; const s = S(), oli = taga(); s.patud[kind] = (s.patud[kind] || 0) + 1; s.tase = clamp(s.tase + KAAL[kind] * k * (oli ? .5 : 1), 0, 3); puhas = 0; if (oli) { nahtud = [P.p.x, P.p.z]; return; }
       if (s.tase < 1) { if (w.ty) { w.vana = w.st == 'vaatab' ? w.vana : w.st; w.st = 'vaatab'; w.t = 0; w.sayT = 0; korras(w, uus(UELD[kind]), 3.2); if (w.juht) w.juht.seis = 3; } else { w.vilk = 3; w.sayT = 0; korras(w, uus(UELD[kind]), 3.4); heli('sireen', w.p.x, w.p.z, .25); } if (!s.kordi && !s.hoiatus) G.toast('ment hoiatas', 'bad'); s.hoiatus = (s.hoiatus || 0) + 1; return; }
       alga(w, kind);
     }
