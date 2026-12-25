@@ -4,7 +4,7 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 
 ## Checked, open (newest look: 8c822b9)
 
-- Q1-5 hurts, a lot: after every door the player is invisible and a friend fills the screen. Repeated at Graniidi 21: camera distance 0.63 after 6 s inside, 0.64 after 5 s outside, Kerb's face over the whole picture. Still so on 8c822b9, although 4302f33 (friends stand elsewhere) is in it: camera 0.63 and 0.64 as before. In pictures of 19 houses on b1e2fa2 one or two friends fill the view in most of them. After Q1-4 this is what a player on a phone notices most.
+- Q1-5, what is left, small: coming out of Kalda tn 7c/1 Kerb still stands in front of the camera, at P. Pinna 12 a corner of the house covers half the view. One and one of 16 pictures on 5d2f6ec.
 - Q1-8 hurts: the game stands still for seconds: puff(p, number, colour) called with the two the wrong way round. Checked in the code on 3c13b1d: perroonid.js 82 (steam whistle, 5 x 14 million rounds), virukeskus.js 155 and 211, kaubamaja.js 140; level4.js line 77 has no upper limit. Tester measured about 7 s for the whistle on this computer. Still so on 5d2f6ec: "Kõnni moelaval" stands still for 1.6 s in the game now that its pose works; the whistle is being timed.
 - Q4-5 small: no horn on a phone. Checked in the code: only key H calls it.
 - Q4-2 = Q3-6 hurts: Paus does nothing while the left thumb holds the stick. Repeated with two fingers: not held it opens, held it does not. The code has the same onclick on Kaart, Ülesanded, sound and raadio. Not tried on a real iPhone. Still so on 8c822b9.
@@ -39,6 +39,7 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 - Q8-1 = Q6-4: street furniture stopped with an error. 599a27f, seen in the code only.
 - Q1-4 (was "blocks"): houses whose door stands outside their map tile could not be entered. b7b1988. Repeated in the game on b1e2fa2: 24 other houses, Depo, 593110 and 7131241: button, in, out, free space in front, all good. Own doors of Linnahall (4), Ülemiste (3) and T1 (4) on 0bf6445: all good. Nobody gets stuck inside 30 such houses (kinni.js). Walls of Depo, Nautica and Balbiino: 109 of 567 spots could be walked through on 8c822b9, none on b1e2fa2.
 - Q1-2: Torja and the tap beer of Kolm Lõvi. 1933e38. Repeated on 5d2f6ec: he keeps the glass and does not get drunk, "teeme parem shotte" is in the code for him and for beer offered to him.
+- Q1-5: the player could not be seen after a door. 1933e38. Repeated on 5d2f6ec with eight houses, in and out: he is seen in 14 of 16 pictures, friends stand beside him.
 - Q1-3: things bought beyond the first come out of the Opel again. 1933e38. Repeated on 5d2f6ec: three things taken, two paid, "Võta Opelist vaas" by the Opel gives the vase, what was in the hand goes in.
 - Q3-3: door buttons that showed program code. 1933e38. Repeated on 5d2f6ec: 41 buttons in raekoda, raekoja and suurhall, none with code.
 - Q1-7 = Q3-2: pose buttons. 1933e38. Repeated on 5d2f6ec: six of them give points, a pose, and let go again. "Kõnni moelaval" now meets Q1-8.
