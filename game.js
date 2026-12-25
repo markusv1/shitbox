@@ -40,7 +40,8 @@
     vargas: ['Alx', [['anaine', 'viska naine tünni ja mine ise järele'], ['akatus', 'hüppa katuselt järve']], 2],
     boge: ['Boge', [['bkeris', 'mine sauna ja vaata mis juhtub'], ['b112', 'kutsu kiirabi, telefon on pükste taskus'], ['bpalja', 'võta püksid jalast, palav on'], ['barst', 'ütle kiirabile et oled ise arst']], 1]
   }, more = {}; // more: what the tests may use from the sections below
-  let MAIN, SIDE, TODO; function setTodo() { const f = c => c.filter(q => q[2] != who).map(([n, t]) => [n, t.filter(q => q[2] != who)]); MAIN = f(MAIN0); if (OWN0[who]) MAIN.splice(2, 0, OWN0[who]); SIDE = f(SIDE0); TODO = [...MAIN, ...SIDE].flatMap(c => c[1]).concat([['opel', 'sõida Opel järve']]); } setTodo();
+  const PITSID = ['Pitsid', [['prapla', 'pitsid ununesid, sõida Rapla poodi'], ['pkoju', 'too pitsid koju lauale']], 1], OWN1 = { boge: PITSID, habe: PITSID }; // the two who drove to Rapla
+  let MAIN, SIDE, TODO; function setTodo() { const f = c => c.filter(q => q[2] != who).map(([n, t]) => [n, t.filter(q => q[2] != who)]); MAIN = f(MAIN0); MAIN.splice(2, 0, ...[OWN0[who], OWN1[who]].filter(Boolean)); SIDE = f(SIDE0); TODO = [...MAIN, ...SIDE].flatMap(c => c[1]).concat([['opel', 'sõida Opel järve']]); } setTodo();
   const doneN = () => TODO.filter(([k]) => S.done[k]).length, pct = () => Math.round(doneN() / TODO.length * 100), mainDone = () => MAIN.every(c => c[1].every(([k]) => S.done[k]));
   const LIVE = { sein: () => ` (${thief.ld || 0}/3)`, euro: () => ` (${euro.n || 0}/5)`, habe: () => habe.want.length < 3 ? ` (veel ${wants()})` : '' }, opelTxt = () => S.opel < 2 ? 'oota, keegi tuleb' : crew.some(g => g.pt != 'sees') ? `kutsu kõik autosse (${crew.filter(g => g.pt == 'sees').length}/${crew.length})` : P.car ? 'sõida auto järve' : 'istu rooli';
   function drawTodo() {
@@ -52,7 +53,7 @@
   function did(k) { const q = TODO.find(t => t[0] == k); if (S.done[k] || !q) return; S.done[k] = 1; drawTodo(); add(250, 'tehtud: ' + q[1]); Sound.fx('big'); toast(pct() == 100 ? '100%, KÕIK ON TEHTUD!' : `Mängust tehtud ${pct()}%`, pct() == 100 ? 'huge' : ''); if (!S.opel && !S.opelT && mainDone()) S.opelT = 5; }
   let ambT = 0; const says = [], slur = x => S.drunk < 35 || Math.random() < .3 ? x : x.replace(/s(?=[aeiouõäöü])/g, 'sh').replace(/r/, 'rrr') + (Math.random() < S.drunk / 160 ? pick([' jorrr', ' hik', '... eksole', ' krt']) : '');
   const amb = (o, txt, t = 2.6, y) => { if (says.length || ambT > 0 || S.mode != 'play') return; ambT = 7; say(o, txt, t, y); }; // small talk: one bubble at a time
-  function say(o, txt, t = 2.2, y = 2.05) { if (S.mode == 'menu') return; if (o === P) txt = slur(txt); t = Math.max(t, 1.2 + txt.length * .05); const old = says.find(s => s.o === o); if (old) { old.el.remove(); says.splice(says.indexOf(old), 1); } const el = document.createElement('div'); el.textContent = txt; $('says').append(el); says.push({ o, el, t, y }); }
+  function say(o, txt, t = 2.2, y = 2.05) { if (S.mode == 'menu') return; txt = ema.said(o, txt); if (o === P) txt = slur(txt); t = Math.max(t, 1.2 + txt.length * .05); const old = says.find(s => s.o === o); if (old) { old.el.remove(); says.splice(says.indexOf(old), 1); } const el = document.createElement('div'); el.textContent = txt; $('says').append(el); says.push({ o, el, t, y }); }
 
   // ---------- collision
   const hits = (x, y, z, r, h) => { for (const b of boxes) if (x + r > b.x0 && x - r < b.x1 && z + r > b.z0 && z - r < b.z1 && y + h > b.y0 && y < b.y1) return b; return null; };
@@ -275,9 +276,18 @@
     if (near) face(); if ((g.wt = (g.wt || 0) - dt) < 0 && near) { g.wt = 10; amb(g, pick(['valuvaigistit tahad v', 'longerot on?', 'too mulle lammas']), 3); } return [0, 0, petS ? () => { m.armL.rotation.set(-1.05, 0, -.35); m.armR.rotation.set(-1.05, 0, .35); m.armL.userData.k.rotation.x = m.armR.userData.k.rotation.x = -.8; } : null];
   }
   const SONG = ['Oi seda ööd, kus kadus mu king,', 'lammas jooksis ümber maja mitu ringi!', 'Saun läks kuumaks, õlu läks soojaks,', 'Poinss sõitis järve, oleme loojas', 'Too mulle õlu ja too veel üks,', 'hommikul otsin kus on mu püks!'];
+  // ---------- "su ema": Alx and his mother jokes, all lines are in ema.js
+  const ema = Ema.make({
+    say, me: () => who == 'vargas', alx: () => who == 'vargas' ? P : thief.off || thief.ko > 0 || thief.fly || thief.burn || !thief.m.g.visible || thief.p.distanceTo(P.p) > 11 || thief.pt == 'zz' || ['gone', 'pass', 'kast', 'up', 'drop'].includes(thief.st) ? null : thief,
+    boys: () => guests.filter(g => g !== thief && !g.off && !(g.ko > 0) && !g.fly && g.pt != 'zz' && !['sleep', 'mag'].includes(g.st) && g.p.distanceTo(P.p) < 9 && (g.npc || g.o.woman)).map(g => [g.npc || 'naine', g]),
+    free: o => !says.some(s => s.o === o) && o.p.distanceTo(P.p) < 11, drunk: () => who == 'vargas' ? S.drunk > 45 : lvl() > 1.7, quiet: () => S.mode != 'play' || rp.k == 7 || rp.k == 9,
+    place() { const p = (who == 'vargas' ? P : thief).p, by = (q, r) => Math.hypot(p.x - q.x, p.z - q.z) < r; if (says.length || who != 'vargas' && thief.st && thief.st != 'calm') return null; return P.tub || thief.tub && who != 'vargas' ? 'tynn' : P.car && (who == 'vargas' || thief.pt == 'opel') ? 'soit' : inSauna(p) ? 'saun' : by(F.pos, 2.6) ? 'kylmik' : by(G.pos, 3.4) ? 'grill' : flock.some(s => by(s.p, 2.4)) ? 'lammas' : !P.car && by(car.p, 3.2) ? 'auto' : Math.random() < .25 ? 'suva' : null; }
+  });
+  Object.assign(more, { ema });
+
   // ---------- the table: Viru Vägev, Znero and drinking company
   const TB = V(3.3, .84, 6.65), vB = Models.viru(), zB = Models.znero(); vB.position.set(3.1, .84, 6.6); zB.position.set(3.55, .84, 6.75); vB.scale.setScalar(1.15); vB.visible = zB.visible = false; scene.add(vB, zB); const cups = new T.Group(); for (let i = 0; i < 5; i++) W.mesh(W.cyl(.035, .028, .07, 8), W.M.white, 2.3 + i * .5, .875, 6.5 + i % 2 * .35, cups); cups.visible = false; scene.add(cups);
-  const SEAT = [[2, 5.68], [3.1, 5.68], [4.2, 5.68], [5.1, 5.68]], party = () => crew.filter(g => g.pt == 'seat').length, drinkers = () => 1 + party() + shotN(), ready = () => S.laud.viru && S.laud.znero;
+  const SEAT = [[2, 5.68], [3.1, 5.68], [4.2, 5.68], [5.1, 5.68]], party = () => crew.filter(g => g.pt == 'seat').length, drinkers = () => 1 + party() + shotN(), ready = () => S.laud.viru && S.laud.znero && !noPits();
   const znE = { p: V(5.55, 3.2, -1.5), o: Models.znero() }; znE.o.position.copy(znE.p); znE.o.visible = false; scene.add(znE.o);
   function invite(g) {
     say(P, 'SHOT O CLOCK!', 2.5); Sound.fx('open'); if (g === kerb && !g.no) { g.no = 1; setTimeout(() => S.mode == 'play' && say(kerb, 'Kle ära suru peale, ma joon omas tempos', 4), 900); return; }
@@ -418,7 +428,73 @@
   }
 
   // ---------- Alx's own missions: a woman in the tub with him, and from the roof into the lake
-  function tickAlx(dt, t) { if (who != 'vargas' || S.mode != 'play') return; } function alxReset() { }
+  // One scene in the tub at a time (A.sc) and one jump at a time (A.fl). Nothing here is saved: both simply start again, only the best mark (S.hype) is kept
+  const A = { sc: null, fl: null, marks: [], w: null, said: {}, hintT: 0, prop: 0, reg: 0, cool: 0 }, ALXB = [0, 1].map(() => { const m = Drinks.make('beer', 1.5); m.position.set(0, -.12, .03); m.rotation.y = Math.PI; return m; });
+  const RING3 = [0, 1, 2].map(() => { const m = new T.Mesh(new T.RingGeometry(.9, 1, 36).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: 0xe8f8ff, transparent: true, depthWrite: false })); m.visible = false; scene.add(m); return m; }); let ringT = 9;
+  const TJ = {
+    alx: ['kle kelle supp see on', 'tra mul on sokid jalas', 'kas see on bassein v', 'ma ujusin siia järvest', 'kus siin baar on'], naine: ['HAHAHA loll oled v', 'HAHAHA mida sa ajad', 'HAHA sa oled täitsa puntsis'], terv: ['TERVISEKS RSK', 'PÕHJANI', 'TERVITUSED EMALE'], vastu: ['HAHA terviseks', 'terviseks loll', 'vala mulle ka'],
+    poisid: { habe: ['ALX KEEB SUPIS', 'tünnis valku pole'], euro: ['tünn maksab viieka', 'Laudurit ka v'], kerb: ['ÄRA KUSE SINNA', 'JORRR ALX'], boge: ['vesi on 40 kraadi nagu viin', 'noggeet tünnis'] },
+    hinne: { habe: ['liiga vähe valku', 'jalad olid kõverad', 'puhas jõud'], euro: ['maksa juurde', 'odav hüpe', 'müün pileteid'], kerb: ['suits läks märjaks', 'JORRR', 'ma ei näinud'], boge: ['selg jäi katusele', 'võta tablett', 'arst ütleb et elab'] },
+    lend: ['KURAAAAT', 'VAATA EMA', 'MA OLEN LIND', 'YEEEET'], muru: ['tra see oli muru', 'kus järv on', 'kes muru siia pani'], sild: ['tra see oli sild', 'kes silla siia pani'], madal: ['siin on põlvini vett', 'tra põhi tuli vastu'], kat: ['jäin poolele teele', 'vale korrus']
+  };
+  const onRoof = () => P.ground && P.p.y > 5 && Math.abs(P.p.x) < 6.8 && Math.abs(P.p.z) < 5.4; // the hills far away are as high as the roof
+  const naised = () => guests.filter(g => g.o.woman && !g.npc), boys = () => crew.filter(g => !g.off && !(g.ko > 0) && !g.held && !g.fly && g.st != 'sleep' && g.m.g.visible);
+  function tubStop() { A.sc = null; ALXB.forEach(m => m.removeFromParent()); }
+  function propBack() { if (!A.prop) return; S.big = S.prop ? 1e9 : A.prop; A.prop = 0; blurV(); }
+  function alxReset() { tubStop(); Object.assign(A, { fl: null, marks: [], w: null, said: {}, hintT: 0, prop: 0, cool: 0 }); ringT = 9; RING3.forEach(m => m.visible = false); }
+  const once = (k, txt) => { if (A.said[k]) return; A.said[k] = 1; toast(txt, 'huge'); };
+  // the todo line says what comes next
+  LIVE.anaine = () => A.w ? ' (ta ootab tünnis)' : ''; LIVE.akatus = () => ' (redel on maja küljel)';
+  // slow motion while he is over the edge and really going to hit the water
+  const alxSlow = () => A.fl?.lake ? .5 : 1;
+  function tickAlx(dt, t) {
+    if (ringT < 3) { ringT += dt; RING3.forEach((m, i) => { const k = ringT - i * .35; m.visible = k > 0 && k < 1.9; m.scale.setScalar(.5 + k * 3.2); m.material.opacity = clamp(.8 - k * .42, 0, 1); }); }
+    if (who != 'vargas' || S.mode != 'play') { A.fl = null; if (S.mode != 'pause') tubStop(); return; }
+    if (!A.reg) { A.reg = 1; thing(P.p, 2, () => who != 'vargas' || !onRoof() ? [] : S.big > 0 ? [op('aprop', 'Pane propeller kinni', () => { A.prop = S.big; S.big = 0; blurV(); Sound.fx('clank'); toast('Propeller on kinni, hüppa'); })] : A.prop ? [op('aprop', 'Pane propeller tööle', propBack)] : []); }
+    tickTubi(dt, t); tickHype(dt, t);
+  }
+  function tickTubi(dt, t) {
+    const w = naised().filter(g => g.tub).sort((a, b) => (b === A.sc?.w) - (a === A.sc?.w))[0] || null; if (w !== A.w) { A.w = w; A.hintT = 1.2; drawTodo(); }
+    if (P.carry && P.carry.o.woman && !S.done.anaine) once('vii', 'Vii ta tünni');
+    if (w && !P.tub && !S.done.anaine && !P.carry && (A.hintT -= dt) < 0) { A.hintT = 14; toast('Mine ise ka tünni', 'huge'); if (P.p.distanceTo(TUB) < 16) say(w, pick(['vesi on soe tule ka', 'kus sa jääd', 'too õlut ka']), 3); }
+    const s = A.sc; if (s && (!P.tub || s.w !== w)) { tubStop(); A.cool = 1; if (w) say(w, 'juba lähed v', 2.5); return; } A.cool -= dt;
+    if (!s) {
+      if (!w || !P.tub || S.done.anaine || P.drink || A.cool > 0) return; const q = { w, t: 0, n: 0, boys: boys().sort((a, b) => a.p.distanceTo(TUB) - b.p.distanceTo(TUB)) };
+      let far = P.tub, b = 0; for (let i = 1; i <= SEATS; i++) { if (i != P.tub && guests.some(g => g.tub == i || g.fly?.seat == i)) continue; let d = Math.abs(i - w.tub); d = Math.min(d, SEATS - d); if (d > b) { b = d; far = i; } } P.tub = far; // the seat across, so the two face each other
+      const [x, y] = [far, w.tub].map(i => seatP(i)[0]), a = Math.atan2(y.x - x.x, y.z - x.z) + Math.PI / 2; q.yaw = Math.sin(a) < 0 ? a : a + Math.PI; A.sc = q; return; // seen from the side, never through the chimney
+    }
+    s.t += dt; const step = (n, at) => s.n == n && s.t >= at && ++s.n, up = s.t > 5.4, boy = (g, d) => g && say(g, pick(TJ.poisid[g.npc]), 1.6);
+    if (s.t < 1.2 && !drag) { let q = s.yaw - cv.yaw; q = Math.atan2(Math.sin(q), Math.cos(q)); cv.yaw += q * Math.min(1, dt * 6); cv.pitch += (.42 - cv.pitch) * Math.min(1, dt * 4); } if (touch) cv.free = .5;
+    if (step(0, 0)) { S.drunk = Math.max(S.drunk, 12); toast('TÜNNIPIDU', 'huge'); Sound.fx('splash'); puff(V(TUB.x, 1.05, TUB.z), 60, 0xd6f0ff, { sp: 2.6, up: 6, s: .1 }); }
+    if (step(1, .7)) say(P, pick(TJ.alx), 2.4); if (step(2, 2.6)) { say(s.w, pick(TJ.naine), 2.6); Sound.fx('pick'); } if (step(3, 3.4)) boy(s.boys[0]);
+    if (step(4, 5.4)) { me.hand.add(ALXB[0]); s.w.m.hand.add(ALXB[1]); Sound.fx('open'); say(P, pick(TJ.terv), 2.6); } if (step(5, 6.4)) { Sound.fx('clank'); puff(V(TUB.x, 1.9, TUB.z), 14, 0xffe9a8, { sp: 1.2, up: 2.5, s: .05 }); say(s.w, pick(TJ.vastu), 2.4); } if (step(6, 7.4)) { boy(s.boys[1]); Sound.fx('gulp'); }
+    hold.visible = hold.visible && !up; const m = s.w.m, la = s.t > 2.5 && s.t < 4.6; if (la) { m.head.rotation.x = -.4 + Math.sin(t * 16) * .08; m.torso.rotation.x = Math.sin(t * 16) * .05; }
+    if (up) for (const b of [me, m]) { const k = clamp((s.t - 5.4) * 3, 0, 1), dr = s.t > 7; b.armR.rotation.set(dr ? -1.75 : -2.3 * k, 0, dr ? .5 : 0); b.armR.userData.k.rotation.x = dr ? -1.35 : -.2; if (dr) b.head.rotation.x = -.42; }
+    if (s.t > 9) { tubStop(); S.drunk = Math.min(75, S.drunk + 6); Sound.fx('burp'); add(500, 'jõid tünnis naisega õlut'); did('anaine'); }
+  }
+  function tickHype(dt, t) {
+    // the boys hold up their marks one after another
+    if (A.marks.length && (A.marks[0].t -= dt) < 0) { const q = A.marks.shift(); if (q.g) say(q.g, `${q.m}/10 ${pick(TJ.hinne[q.g.npc])}`, 3); else { const best = !S.hype || q.m > S.hype; if (best) S.hype = q.m; toast(`HINNE ${q.m}/10`, 'huge'); add(q.m * 5, best && !q.first ? 'uus hüpperekord' : 'poisid andsid hinde'); Sound.fx(q.m > 6 ? 'cash' : 'bad'); } }
+    if (P.lad || P.car) { A.fl = null; } const roof = onRoof();
+    if (!S.done.akatus && P.p.y < 1 && Math.hypot(P.p.x + 7, P.p.z) < 4) once('redel', 'Redel viib katusele');
+    if (roof) { if (!S.done.akatus) once('katus', S.big > 0 ? 'Pane propeller kinni ja hüppa järve' : S.done.roof ? 'Võta hoogu ja hüppa järve' : 'Kuse ära ja hüppa järve'); A.fl = { y: P.p.y, t: 0, x: P.p.x, z: P.p.z }; return; }
+    const f = A.fl; if (f && S.big > 0) { f.big = 1; f.lake = false; } if (P.ground || P.swim) propBack(); if (!f) return;
+    const lake = lakeD(P.p.x, P.p.z) > 0, wet = P.swim || P.ground && lake && P.p.y < WY - .75;
+    if (!wet && !P.ground) { // in the air: a full somersault that ends when he gets there
+      if (!f.t) S.health = Math.max(S.health, 45); f.t += dt; if (f.big) return; const left = (P.v.y + Math.sqrt(P.v.y ** 2 + 36 * Math.max(0, P.p.y - WY + 1))) / 18, ex = P.p.x + P.v.x * left, ez = P.p.z + P.v.z * left, out = Math.abs(P.p.x) > 6.7 || P.p.z > 5.3 || P.p.z < -5.2;
+      f.lake = out && lakeD(ex, ez) > .05 && P.p.y > WY; if (out && !f.yell) { f.yell = 1; f.t0 = f.t; say(P, pick(TJ.lend), 2); if (f.lake) Sound.fx('swing'); }
+      if (f.lake) { const k = clamp((f.t - f.t0) / (f.t - f.t0 + left), 0, 1), a = k * k * (3 - 2 * k) * Math.PI * 2, g = me.g; g.rotation.order = 'YXZ'; g.rotation.x = a; g.position.set(P.p.x - Math.sin(P.face) * Math.sin(a) * .9, P.p.y + .9 - Math.cos(a) * .9, P.p.z - Math.cos(P.face) * Math.sin(a) * .9); }
+      return;
+    }
+    A.fl = null; if (wet) {
+      if (f.big) return S.done.akatus || toast('Propelleriga ei loe', 'bad'); const d = Math.hypot(P.p.x - f.x, P.p.z - f.z), first = !S.done.akatus;
+      splash(P.p.x, P.p.z, 70); puff(V(P.p.x, WY, P.p.z), 50, 0xffffff, { sp: 1.2, up: 11, s: .1, life: 1.3 }); RING3.forEach(m => m.position.set(P.p.x, WY + .09, P.p.z)); ringT = 0; if (first) { add(600, 'hüppasid katuselt järve'); did('akatus'); toast('ALX LENDAS JÄRVE', 'huge'); say(P, 'KÕHT PÕLEB', 2.5); } else { add(30, 'jälle katuselt järve'); say(P, pick(['külm raisk', 'veel üks kord', 'püksid jäid katusele', 'kõht põleb']), 2.5); }
+      const b = clamp(d * .62 + rnd(-1, 1.5), 2, 9), l = boys().slice(0, 4).map((g, i) => ({ g, t: i ? .9 : 1.1, m: Math.round(clamp(b + rnd(-2, 2) - (g === euro ? 2 : 0), 1, 10)) })); if (l.length) A.marks = [...l, { t: 1.3, first, m: Math.round(l.reduce((n, q) => n + q.m, 0) / l.length) }]; return;
+    }
+    if (f.big || !f.yell) return; P.limp = Math.min(P.limp || 0, 3); const y = P.p.y, k = y > 1.5 ? 'kat' : lake || P.p.x > 8 && P.p.y < -.3 ? y > -.2 ? 'sild' : 'madal' : 'muru'; say(P, pick(TJ[k]), 3);
+    if (!S.done.akatus) toast(k == 'madal' || k == 'kat' ? 'Võta rohkem hoogu' : k == 'sild' ? 'Hüppa sillast mööda' : 'Järv on rõdu pool', 'huge');
+  }
+  Object.assign(more, { A, get alxSlow() { return alxSlow(); } });
 
   // ---------- kiddie car
   const car = { ...Models.car(), home: V(-10, 0, 21), p: V(-10, 0, 21), v: V(), r: .62, h: 1.1, face: 2.4, s: 0, sink: 0, gone: 0, npc: false, ai: null }; npcReset(); scene.add(car.g); const carCan = Drinks.make('monster', 1.6); carCan.position.set(.1, .6, -1.2); car.g.add(carCan); let carCanT = 0;
@@ -453,6 +529,9 @@
     car.g.position.copy(car.p); car.g.rotation.set(car.tilt, car.face, -st * spd * .012, 'YXZ'); car.wheels.forEach(w => w.rotation.x += car.s * dt * 4); car.sw.rotation.z = st;
     if (!carCan.visible && (carCanT -= dt) < 0) carCan.visible = true;
   }
+
+  // ---------- the shot glasses were forgotten: Boge or Torja drives to the shop in Rapla and back. noPits() is true while they are missing
+  function noPits() { return false; } function tickPits(dt, t) { } function pitsReset() { } const pitsSave = () => null; function pitsCont(d) { }
 
   // ---------- loose things to knock around
   const props = []; for (const [k, x, y, z] of [['chair', 2.4, .2, 1.8], ['chair', 1.6, 3.2, 1.2], ['crate', -7.6, 0, 9.4]]) {
@@ -583,7 +662,7 @@
   const tubOpts = () => [op('untub', 'Tule tünnist välja', leaveTub), ...handOpts().filter(o => o.id == 'drink' || o.id == 'eat')], manOpts = () => [...(cartOk() ? [op('cart', 'Pane autokasti', intoCart)] : []), ...(nearTub() < 3.4 && freeSeat() ? [op('intub', 'Viska tünni', () => throwMan(freeSeat()))] : []), ...kerisOpts(), op('mandown', `Pane ${P.carry.alias} maha`, putMan)];
   const act = i => { if (S.mode != 'play' || P.fallT > 0 || P.search) return; if (S.inv) { const o = invOpts()[i]; return o ? o.fn() : void 0; } if (P.car) { if (i == 0) leaveCar(); return; } if (P.sheep) return sheepOpts()[i]?.fn(); if (P.carry) return manOpts()[i]?.fn(); if (P.tub) return tubOpts()[i]?.fn(); opts[i]?.fn(); };
   function strike() { if (S.mode != 'play' || P.swing > 0 || P.car || P.tub || P.drink || P.search) return; if (P.sheep) return putSheep(true); if (P.carry) return throwMan(); if (P.box) return dropBox(); P.swing = .38; P.struck = false; Sound.fx('swing'); }
-  let swT = 0; function swear() { if (S.mode != 'play' || swT > 0) return; swT = .8; say(P, pick(['KURAT!', 'PERSSE!', 'KURADI KURAT!', 'NO MIDA!', 'nahher', 'RAISK!', 'nahhuj', 'PUTSIS!', 'Ime pihku!', 'Pane pihku!', 'Võta suhu!', 'Tao lahti!', 'Ime tala!', 'KAK!', 'BOG!', 'Munnis!', 'TRA!', 'FAKKK!', 'Mentit on kukkeet!']), 1.4); Sound.fx('swear'); S.stress = Math.max(0, S.stress - 3); }
+  let swT = 0; function swear() { if (S.mode != 'play' || swT > 0) return; swT = .8; say(P, ema.swear(['KURAT!', 'PERSSE!', 'KURADI KURAT!', 'NO MIDA!', 'nahher', 'RAISK!', 'nahhuj', 'PUTSIS!', 'Ime pihku!', 'Pane pihku!', 'Võta suhu!', 'Tao lahti!', 'Ime tala!', 'KAK!', 'BOG!', 'Munnis!', 'TRA!', 'FAKKK!', 'Mentit on kukkeet!']), 1.4); Sound.fx('swear'); S.stress = Math.max(0, S.stress - 3); }
   addEventListener('keydown', e => { if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Tab'].includes(e.code) && S.mode != 'menu' && S.mode != 'end' && S.mode != 'pause') e.preventDefault(); if (e.repeat) return; key[e.code] = true; if (e.code == 'KeyF' || e.code == 'KeyE') act(0); if (/^Digit[1-8]$/.test(e.code)) act(+e.code[5] - 1); if (e.code == 'KeyG') strike(); if (e.code == 'KeyN' || e.code == 'KeyR') swear(); if (e.code == 'KeyM') mute(); if (e.code == 'KeyT') todo(); if (e.code == 'KeyI' || e.code == 'Tab') inv(); if (e.code == 'KeyX') ascend(); if (e.code == 'KeyC' && !(S.big > 0 && !P.ground)) dropHand(); if (e.code == 'Escape' && !locked) S.mode == 'play' ? pause() : S.mode == 'pause' && resume(); });
   addEventListener('keyup', e => key[e.code] = false); addEventListener('blur', () => { for (const k in key) key[k] = false; });
   const cvs = $('c'), lock = () => { if (touch) return; try { const p = cvs.requestPointerLock?.(); p?.catch?.(() => {}); } catch { } }; document.addEventListener('pointerlockchange', () => { const l = document.pointerLockElement === cvs; if (locked && !l && S.mode == 'play') pause(); locked = l; });
@@ -649,7 +728,7 @@
   // ---------- camera
   const eye = V(), tgt = V(); function camera(dt, t) {
     if (S.mode == 'menu') { const a = t * .06 + .55; cam.position.set(Math.sin(a) * 19 + 2, 5.5, Math.cos(a) * 9 + 15); cam.lookAt(1.5, 3.2, 1); cam.rotation.z = 0; return; }
-    const d = P.car ? S.opel ? 8 : 5.6 : cv.dist; if (P.car && !drag && !locked) { let q = car.face - cv.yaw; q = Math.atan2(Math.sin(q), Math.cos(q)); cv.yaw += q * Math.min(1, dt * (touch ? 5 : 2.5)); } if (touch && !P.car) { cv.free = drag ? .8 : Math.max(0, (cv.free || 0) - dt); if (!cv.free) { let q = P.face - cv.yaw; q = Math.atan2(Math.sin(q), Math.cos(q)); if (Math.hypot(P.v.x, P.v.z) < .4 || P.tub) cv.yaw += q * Math.min(1, dt * 4); } } tgt.copy(P.p); tgt.y += P.car ? 1.5 : P.swim ? 1.6 : 1.5; const cp = Math.cos(cv.pitch), dx = -Math.sin(cv.yaw) * cp, dy = Math.sin(cv.pitch), dz = -Math.cos(cv.yaw) * cp; let ok = d;
+    const d = P.car ? S.opel ? 8 : 5.6 : cv.dist; if (P.car && !drag && !locked) { let q = car.face - cv.yaw; q = Math.atan2(Math.sin(q), Math.cos(q)); cv.yaw += q * Math.min(1, dt * (touch ? 5 : 2.5)); } if (touch && !P.car) { cv.free = drag ? .8 : Math.max(0, (cv.free || 0) - dt); if (!cv.free) { let q = P.face - cv.yaw; q = Math.atan2(Math.sin(q), Math.cos(q)); if (Math.hypot(P.v.x, P.v.z) < .4 || P.tub) cv.yaw += q * Math.min(1, dt * 4); } } tgt.copy(A.sc ? TUB : P.p); tgt.y += P.car ? 1.5 : P.swim ? 1.6 : 1.5; const cp = Math.cos(cv.pitch), dx = -Math.sin(cv.yaw) * cp, dy = Math.sin(cv.pitch), dz = -Math.cos(cv.yaw) * cp; let ok = d;
     for (let i = 1; i <= 26; i++) { const l = d * i / 26, x = tgt.x + dx * l, y = tgt.y + dy * l, z = tgt.z + dz * l; let bad = !!hits(x, y - .12, z, .14, .24) || y < Math.max(ground(x, z), lakeD(x, z) > 0 ? WY : -9) + .15; if (!bad) for (const f of surfaces) if (x > f.x0 && x < f.x1 && z > f.z0 && z < f.z1) { const q = f.y(x, z), up = tgt.y > (f.y(clamp(tgt.x, f.x0, f.x1), clamp(tgt.z, f.z0, f.z1))); if (up ? y < q + .15 : y > q - .3) bad = true; } if (!bad) for (const c of circles) if (c.oak && Math.hypot(c.x - x, c.z - z) < .75 && y < ground(c.x, c.z) + 3.6) bad = true; if (bad) { ok = Math.max(.5, l - d / 26 - .05); break; } }
     cv.cur += (ok - cv.cur) * (ok < cv.cur ? 1 : Math.min(1, dt * 5)); eye.set(tgt.x + dx * cv.cur, tgt.y + dy * cv.cur, tgt.z + dz * cv.cur); cam.position.copy(eye); cam.lookAt(tgt); const dr = S.drunk / 100; cam.rotateZ(Math.sin(t * .9) * dr * .16); cam.rotateY(Math.sin(t * .7) * dr * .05); const f = (cam.aspect < 1 ? 78 : 66) + Math.sin(t * 1.1) * dr * 7 + (S.monster > 0 ? 6 : 0); if (Math.abs(f - cam.fov) > .1) { cam.fov += (f - cam.fov) * Math.min(1, dt * 4); cam.updateProjectionMatrix(); } me.g.visible = cv.cur > .75;
   }
@@ -688,13 +767,13 @@
   }
   $('who').innerHTML = ['habe', 'kerb', 'euro', 'vargas', 'boge'].map(id => `<button data-w="${id}"><img alt="">${WHO[id][0]}</button>`).join(''); $('who').onclick = e => { const b = e.target.closest('button'); if (b) setWho(b.dataset.w); };
   function start(endless) {
-    setTimeout(() => S.mode == 'play' && !S.done.leia && !S.opel && toast('Mine hiiele, rada algab maja tagant', 'huge'), 3500); Sound.init(); Sound.resume(); Sound.stop(); drop(); for (const k in wearing) unwear(k); found.clear(); opelOff(); resOff(); S = fresh(); S.endless = endless; S.mode = 'play'; P.p.set(-1, .05, 13.5); P.v.set(0, 0, 0); P.face = cv.yaw = Math.PI; cv.pitch = .16; P.fallT = 0; P.flat = 0; while (loose.length) rmLoose(loose[0]); setHand(null); gear.visible = gear.userData.strap.visible = false; hideLoot(); S.laud = { viru: 0, znero: 0 }; znE.o.visible = false; says.forEach(q => q.el.remove()); says.length = 0; $('mall').hidden = true; vihtW.visible = true; if (!$('i_beer').src) { icons(); setTimeout(icons, 4000); } blurV(); car.gone = .01; Object.assign(stock, cap); F2(); F.open = false; G.slots.forEach((s, i) => { if (s) G.o.remove(s.g); G.slots[i] = null; }); guests.forEach(g => { g.ko = g.mad = g.back = 0; g.hp = 5; g.w.visible = false; g.p.copy(g.home); g.v.set(0, 0, 0); g.face = g.f; }); flock.forEach(s => { s.saved = false; s.milk = 0; }); npcReset(); shotReset(); alxReset(); arstReset(); lihaReset(); kalReset(); taT = Math.min(taT, .01); props.forEach(q => { q.p.copy(q.home); q.o.rotation.set(0, 0, 0); q.rest = true; }); spin.forEach(e => { e.t = 0; e.o.visible = true; }); jarT = 0; placeJar(); parts.length = 0; drawTodo(); $('fade').style.opacity = 0; show(''); lock(); toast('Õlu on külmikus, külmik on toas');
+    setTimeout(() => S.mode == 'play' && !S.done.leia && !S.opel && toast('Mine hiiele, rada algab maja tagant', 'huge'), 3500); Sound.init(); Sound.resume(); Sound.stop(); drop(); for (const k in wearing) unwear(k); found.clear(); opelOff(); resOff(); S = fresh(); S.endless = endless; S.mode = 'play'; P.p.set(-1, .05, 13.5); P.v.set(0, 0, 0); P.face = cv.yaw = Math.PI; cv.pitch = .16; P.fallT = 0; P.flat = 0; while (loose.length) rmLoose(loose[0]); setHand(null); gear.visible = gear.userData.strap.visible = false; hideLoot(); S.laud = { viru: 0, znero: 0 }; znE.o.visible = false; says.forEach(q => q.el.remove()); says.length = 0; $('mall').hidden = true; vihtW.visible = true; if (!$('i_beer').src) { icons(); setTimeout(icons, 4000); } blurV(); car.gone = .01; Object.assign(stock, cap); F2(); F.open = false; G.slots.forEach((s, i) => { if (s) G.o.remove(s.g); G.slots[i] = null; }); guests.forEach(g => { g.ko = g.mad = g.back = 0; g.hp = 5; g.w.visible = false; g.p.copy(g.home); g.v.set(0, 0, 0); g.face = g.f; }); flock.forEach(s => { s.saved = false; s.milk = 0; }); npcReset(); shotReset(); alxReset(); arstReset(); lihaReset(); pitsReset(); kalReset(); taT = Math.min(taT, .01); props.forEach(q => { q.p.copy(q.home); q.o.rotation.set(0, 0, 0); q.rest = true; }); spin.forEach(e => { e.t = 0; e.o.visible = true; }); jarT = 0; placeJar(); parts.length = 0; drawTodo(); $('fade').style.opacity = 0; show(''); lock(); toast('Õlu on külmikus, külmik on toas');
   }
   // ---------- saving. Tasks, things and people's wishes are kept; whatever somebody was in the middle of starts again from his own place.
   let savT = 5; function save() {
     if (S.mode != 'play' && S.mode != 'pause' || rp.k == 9) return; const { mode, ...q } = S, k = rp.k;
     Salv.set({ lvl: 1, who, pct: pct(), S: { ...q, inv: false, euro: S.euro + coins.length * 5 }, p: [P.p.x, P.p.y, P.p.z, P.face], lk: P.limp || 0, npc: { want: habe.want, hits: habe.hits, n: euro.n, free: euro.free, ld: thief.ld, soft: thief.soft, hard: thief.hard }, seat: crew.filter(g => g.pt == 'seat').map(g => g.npc), sees: crew.filter(g => g.pt == 'sees').map(g => g.npc), koos: crew.filter(g => g.rs == 'kohal' || g.rs == 'appi').map(g => g.npc),
-      hide: HIDE.map(h => [h.done, h.loot]), found: [...found], wear: Object.values(wearing).map(w => w.e.id), stock: { ...stock }, zn: znE.o.visible, jar: jar.visible, jarT, loose: loose.filter(e => e.k != 'noor').map(e => [e.k, e.p.x, e.p.y, e.p.z]), kal: { on: kal.on && kal.st != 'walk', epic: kal.epic, got: kal.got, took: relics.filter(r => r.took).map(r => r.k) }, rp: k, car: [car.p.x, car.p.y, car.p.z, car.face], rope: ropeO.position.toArray(), kyla: shotSave(), arst: arstSave(), liha: lihaSave() });
+      hide: HIDE.map(h => [h.done, h.loot]), found: [...found], wear: Object.values(wearing).map(w => w.e.id), stock: { ...stock }, zn: znE.o.visible, jar: jar.visible, jarT, loose: loose.filter(e => e.k != 'noor').map(e => [e.k, e.p.x, e.p.y, e.p.z]), kal: { on: kal.on && kal.st != 'walk', epic: kal.epic, got: kal.got, took: relics.filter(r => r.took).map(r => r.k) }, rp: k, car: [car.p.x, car.p.y, car.p.z, car.face], rope: ropeO.position.toArray(), kyla: shotSave(), arst: arstSave(), liha: lihaSave(), pits: pitsSave() });
   }
   function cont() {
     const d = Salv.get(); if (!d) return; if (d.lvl == 2) { location.href = 'level2.html?jatka=1'; return; }
@@ -702,7 +781,7 @@
     const [x, y, z, a] = d.p; P.p.set(x, Math.min(y, support(x, z, y)[0] + .05), z); if (lakeD(x, z) > 0 && y < .05) P.p.y = Math.max(y, WY - 1); P.face = cv.yaw = a; P.limp = d.lk;
     Object.assign(habe, { want: d.npc.want, hits: d.npc.hits }); Object.assign(euro, { n: d.npc.n >= 5 ? 0 : d.npc.n, free: d.npc.free }); Object.assign(thief, { ld: d.npc.ld >= 3 ? 0 : d.npc.ld, soft: d.npc.soft, hard: d.npc.hard }); if (S.kast && !S.opel && !thief.off) { box.owner = thief; thief.st = 'calm'; thief.wt = 0; }
     HIDE.forEach((h, i) => { [h.done, h.loot] = d.hide[i] || [0, null]; }); d.found.forEach(i => found.add(i)); items.filter(e => d.wear.includes(e.id)).forEach(e => wear(e, true)); if (S.prop) S.big = 1e9; blurV(); gear.visible = gear.userData.strap.visible = !!S.kott; setHand(S.hand); vihtW.visible = S.hand != 'viht'; Object.assign(stock, d.stock); F2(); znE.o.visible = d.zn; jar.visible = d.jar; jarT = d.jarT; for (const [k, ...q] of d.loose) addLoose(k, ...q);
-    Object.assign(kal, { on: d.kal.on, epic: d.kal.epic, got: d.kal.got }); kal.m.form(kal.epic); relics.forEach(r => { r.took = d.kal.took.includes(r.k); r.o.visible = kal.on && !kal.epic && !r.took; }); if (kal.on && !kal.epic && !kalNeed().length) kal.grow = 3; crew.forEach(g => { if (d.seat.includes(g.npc)) g.pt = 'seat'; }); shotCont(d.kyla); arstCont(d.arst); lihaCont(d.liha);
+    Object.assign(kal, { on: d.kal.on, epic: d.kal.epic, got: d.kal.got }); kal.m.form(kal.epic); relics.forEach(r => { r.took = d.kal.took.includes(r.k); r.o.visible = kal.on && !kal.epic && !r.took; }); if (kal.on && !kal.epic && !kalNeed().length) kal.grow = 3; crew.forEach(g => { if (d.seat.includes(g.npc)) g.pt = 'seat'; }); shotCont(d.kyla); arstCont(d.arst); lihaCont(d.liha); pitsCont(d.pits);
     if (S.opel) { const wasRope = S.hand == 'noor'; opelCome(); S.opel = 2; S.opelT = 0; car.wp = 0; crew.forEach(g => g.pt = ''); const park = () => { car.p.set(OWAY[3][0], 0, OWAY[3][1]); car.face = Math.PI / 2; };
       if (!d.rp) { park(); crew.forEach(g => { if (d.sees.includes(g.npc)) g.pt = 'sees'; }); }
       else if (d.rp >= 8) { S.done.opel = 1; car.p.copy(LAND); car.face = -Math.PI / 2; crew.forEach(g => g.pt = 'sees'); resStep(8); }
@@ -821,7 +900,7 @@ vec3 old=texture2D(b,(u-.5)*(1.-.012*k)+.5).rgb;gl_FragColor=vec4(mix(c,old,.72*
   // ---------- main loop
   let last = performance.now(), T0 = 0, shimT = 0, steamT = 0, heatT = 0, hb = 0, glT = 0;
   function frame(dt) {
-    T0 += dt; const t = T0, run = S.mode != 'pause'; if (!run) { draw(T0); return; }
+    dt *= alxSlow(); T0 += dt; const t = T0, run = S.mode != 'pause'; if (!run) { draw(T0); return; }
     if ((shimT -= dt) < 0) { shimT = .14; Models.shimmer(); }
     if (S.mode == 'play') {
       S.t += dt; if (S.trip > 0 && (S.trip -= dt) <= 0) { S.trip = 0; toast('Kärbseseen läks üle'); } if (!S.endless && !S.opel && !S.opelT && S.t >= NIGHT) { Salv.del(); end(); } if (S.opelT > 0 && (S.opelT -= dt) <= 0) { S.opelT = 0; opelCome(); } if (S.opel && !rp.k && car.sink > 2.2) resStart(); if (S.opel == 2 && P.car && !S.done.opel && (S.on = (S.on || 0) - dt) < 0) { S.on = 9; toast('SÕIDA AUTO JÄRVE', 'huge'); } S.monster = Math.max(0, S.monster - dt); S.lendT = Math.max(0, (S.lendT || 0) - dt); if (S.big > 0) { S.big -= dt; if (S.big <= 0) { S.big = 0; blurV(); toast('Propeller jäi seisma'); } } const was = S.kain; S.kain = S.drunk < .5; if (S.kain) { if (!was) { say(P, 'krt ma olen täitsa kaine', 4); Sound.fx('bad'); } S.stress = Math.max(S.stress, clamp(S.stress + dt * .5, 0, 99)); if (Math.random() < dt * .1) say(P, pick(['homme peab tööle minema', 'krdi kaja kallas võtab raha ära mult', 'käed värisevad', 'miks ma alasti olen', 'krt kontol pole raha', 'andke õlut palun']), 3); } if (S.mallT > 0 && (S.mallT -= dt) <= 0) toMall(); shotT -= dt; ambT -= dt; S.drunk = Math.max(0, S.drunk - dt * .3); S.stress = clamp(S.stress + dt * .42 + (S.urine > 90 ? dt * 1.5 : 0), 0, 100); if (S.stress >= 100) passOut('Stress tappis ära'); if (S.urine >= 100 && Math.random() < dt * .2) say(P, 'TAHAN KUSELE'); if (S.drunk >= 100) hurt(dt * 3, 'Liiga palju viina');
@@ -830,7 +909,7 @@ vec3 old=texture2D(b,(u-.5)*(1.-.012*k)+.5).rgb;gl_FragColor=vec4(mix(c,old,.72*
       if (S.laudur.length == 2 && (hb -= dt) < 0) { hb = 1; Sound.fx('heart'); }
       if ((restock += dt) > 22) { restock = 0; for (const k in stock) stock[k] = Math.min(cap[k], stock[k] + 1); F2(); } if (jarT > 0 && (jarT -= dt) <= 0) { placeJar(); toast('Metsas on uus Viru Vägev'); } if (pissT > 0 && (pissT -= dt) <= 0) { add(pissAcc, pissTag); pissAcc = 0; }
     } else if (S.mode == 'blackout' || S.mode == 'faint') { const b = S.bt, D = S.mode == 'faint' ? 5 : 7.4; if (S.mode == 'blackout' && $('ark')) { const q = clamp(Math.ceil(D - .9 - b), 1, 5), x = `ärkamiseni ${q}`; if ($('ark').textContent != x) { $('ark').textContent = x; if (q < 5) Sound.fx('heart'); } } S.bt += dt; $('fade').style.opacity = b < 1.6 ? clamp(b / 1.4, 0, 1) : clamp((D - b) / 1.2, 0, 1); $('mall').style.opacity = clamp(b - .4, 0, 1) * clamp((D - b) / 1.2, 0, 1); if (b < 1.7 && S.bt >= 1.7) { if (S.mode == 'blackout') { const [x, z, n] = pick(SPOTS); P.p.set(x, Math.max(ground(x, z), n == 'silla peal' ? .1 : -9) + .1, z); S.wake = n; S.drunk = 45; S.t += 6; const free = items.filter(i => i.holder.visible && (S.mall ? i.slot != 'legs' : i.slot == 'head' || i.slot == 'hair')); for (let i = 0; i < (S.mall ? 3 : 1); i++) { const f = free.filter(i => i.holder.visible); if (f.length) wear(pick(f), true); } } else { P.p.set(3, .25, -1.2); S.health = 60; S.stress = 25; S.drunk = Math.min(S.drunk, 40); add(-Math.round(S.score * .1), S.why); } P.v.set(0, 0, 0); } if (S.bt > D) { const bl = S.mode == 'blackout'; S.mode = 'play'; $('fade').style.opacity = 0; if (S.mall) { S.mall = false; $('mall').hidden = true; toast('Ärkasid ' + S.wake, 'huge'); say(P, 'kelle riided need on', 4); clearTable(); propeller(); } else if (S.asleep) { S.asleep = false; $('mall').hidden = true; toast('Ärkasid ' + S.wake, 'huge'); say(P, 'ma ei maganud', 4); } else if (bl) { $('mall').hidden = true; add(1500, 'JÕID MÄLLI RSK. Ärkasid ' + S.wake); did('blackout'); say(P, 'tra kus ma olen?'); } else { $('mall').hidden = true; toast('Ärkasid saunas üles'); say(guests[0], 'Näe, elab'); } } }
-    if (S.mode != 'menu' && S.mode != 'end') { tickPlayer(dt, t); tickCar(dt, t, inp); } animPlayer(dt, t); tickGuests(dt, t); tickBox(); if (S.mode != 'menu') { tickHiis(dt, t); tickKal(dt, t); tickRes(dt, t); tickAlx(dt, t); tickArst(dt, t); tickLiha(dt, t); } tickSheep(dt, t); tickProps(dt); tickParts(dt);
+    if (S.mode != 'menu' && S.mode != 'end') { tickPlayer(dt, t); tickCar(dt, t, inp); } animPlayer(dt, t); tickGuests(dt, t); tickBox(); if (S.mode != 'menu') { tickHiis(dt, t); tickKal(dt, t); tickRes(dt, t); tickAlx(dt, t); tickArst(dt, t); tickLiha(dt, t); tickPits(dt, t); ema.tick(dt); } tickSheep(dt, t); tickProps(dt); tickParts(dt);
     for (const e of spin) if (!e.o.visible && (e.t -= dt) <= 0) e.o.visible = true; tickCoins(dt, t);
     for (const e of loose) if (e.g.position.y > e.y) { e.vy -= 16 * dt; e.g.position.y += e.vy * dt; if (e.g.position.y <= e.y) { e.g.position.y = e.y; if (e.vy < -4) { e.vy *= -.3; e.g.position.y += .01; Sound.fx(e.clank ? 'clank' : 'hit'); if (e.clank) puff(e.p, 8, 0xffffff, { sp: 1, up: 2, s: .035 }); } } }
     tickGlow(t); vB.visible = !!S.laud.viru; zB.visible = !!S.laud.znero; cups.visible = !!ready(); if ((glT -= dt) < 0) { glT = .16; const gl = (o, y, r) => { if (o.visible && o.position.distanceTo(P.p) < r) puff(V(o.position.x + rnd(-.4, .4), o.position.y + rnd(.1, y), o.position.z + rnd(-.4, .4)), 1, 0xffe58a, { sp: .1, up: .5, g: -.3, s: .028, life: 1 }); }; relics.forEach(r => gl(r.o, 1.2, 22)); gl(jar, .9, 15); gl(znE.o, .6, 9); if (kerb.p.distanceTo(P.p) < 45) { const q = kerb.m.head.localToWorld(V(.12, .16, .56)); puff(q, 1, 0xe4e4e4, { sp: .05, up: .45, g: -.15, s: .035, life: 1.8, grow: 3 }); } if (!S.opel && kerb.p.distanceTo(P.p) < 45) puff(V(kerb.p.x + rnd(.1, .9), kerb.p.y + rnd(1.3, 2.1), kerb.p.z + rnd(-.5, .5)), 2, pick([0xc9c9c9, 0xb5b5b5, 0xdedede]), { sp: .13, up: .32, g: -.05, s: .17, life: 3.6, grow: 1.6 }); }
