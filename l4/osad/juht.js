@@ -74,7 +74,7 @@ Osa(G => {
   function tanavail(v, x, z, hoia) { const D = H(v.x - x, v.z - z), k = x + '|' + z; let b = hoia && kohtades.get(k); if (b === undefined || b === false) { b = vork.lahim(x, z, 420); if (hoia) kohtades.set(k, b); } if (!v.a || !b) return D; const L = H(b.p.x - b.q.x, b.p.z - b.q.z), a = v.a, s = Math.min((v.g.get(b.p) ?? 1e9) + b.u * L, (v.g.get(b.q) ?? 1e9) + (1 - b.u) * L, a.p === b.p && a.q === b.q ? Math.abs(a.u - b.u) * L : 1e9); return s > 1e8 ? D : Math.max(D, s + a.D + b.D); }
   let algne = null, noolM = null, olen = [1e9, 0]; // the goal as the map names it, the metres the arrow shows for it, the point the lists measure from
   function maa(q) { // metres to { x, z }
-    if (!q) return 0; if (algne && !W.tuba && noolM !== null && H(algne.x - q.x, algne.z - q.z) < 2) return noolM; const [x, z] = kust(), D = H(q.x - x, q.z - z); if (!vork || W.ilm) return D; if (algne && H(algne.x - q.x, algne.z - q.z) < 2) return tanavail(vali1(algne.x, algne.z), x, z); if (H(olen[0] - x, olen[1] - z) > 8) olen = [x, z]; return D < 60 ? D : tanavail(vali1(...olen), q.x, q.z, 1);
+    if (!q) return 0; if (W.tuba) { const d = H(q.x - P.p.x, q.z - P.p.z); if (d < 60) return d; } if (algne && !W.tuba && noolM !== null && H(algne.x - q.x, algne.z - q.z) < 2) return noolM; const [x, z] = kust(), D = H(q.x - x, q.z - z); if (!vork || W.ilm) return D; if (algne && H(algne.x - q.x, algne.z - q.z) < 2) return tanavail(vali1(algne.x, algne.z), x, z); if (H(olen[0] - x, olen[1] - z) > 8) olen = [x, z]; return D < 60 ? D : tanavail(vali1(...olen), q.x, q.z, 1);
   }
   const kust = () => [P.p.x, P.p.z];
   function kaugelt(x0, z0, x1, z1) { // corners from here to there
