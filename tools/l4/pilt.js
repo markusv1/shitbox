@@ -50,6 +50,8 @@ const PROOV = `Maailm({ id: 'a3_proov', maa: () => 0, tee(K) { if (window.PROOVK
 
 // what all tools need in the page: into a house wherever it stands, outside a handmade place, a spot in the metres of a room
 const ABI = () => {
+  // a shader that does not compile draws nothing and says so only to the console: into the list of faults, with the key of its material
+  const R = game.R; if (R && !R.debug.onShaderError) R.debug.onShaderError = (gl, p, v, f) => { const q = R.info.programs.find(q => q.program === p), s = [v, f].map(s => (gl.getShaderInfoLog(s) || '').trim()).filter(Boolean).join(' ') || gl.getProgramInfoLog(p), t = `shader ${q ? `${q.name || q.type || ''} "${String(q.cacheKey).slice(-40)}"` : ''} does not compile: ${String(s).replace(/\s+/g, ' ').slice(0, 300)}`; if (!game.vead.includes(t)) game.vead.push(t); };
   const W = World, P = game.P, A3 = window.A3 = {}; A3.vaata = v => { if (v.pitch !== undefined) game.cv.pitch = v.pitch; if (v.dist !== undefined) game.cv.dist = game.cv.cur = v.dist; if (v.kell !== undefined) { game.S.kell = v.kell; W.paev(v.kell); } };
   A3.sisse = async (id, x, z, uks = 0, n = 0) => { let b = W.leiaMaja(id); if (!b) { await game.mine(x, z, 0, { near: true }); b = W.leiaMaja(id); } if (!b) throw Error('the house is not in its tile'); if (b.koht?.sees) { const e = Error('this house is the handmade place ' + b.koht.id); e.koht = b.koht.id; throw e; } await game.sisse(id, { uks, n }); };
   A3.paika = (x, z, a) => { const f = P.f; if (!f) return; const [X, Z] = W.linna(f, x, z); P.p.set(X, W.support(X, Z, P.p.y + .5, f), Z); P.v.set(0, 0, 0); P.face = game.cv.yaw = f.a + a; };
