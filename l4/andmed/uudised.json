@@ -44,7 +44,7 @@
   ],
   [
    "Kontaktid",
-   "Poisid lähevad koju, kui seisad tänaval 25 sekundit niisama. Tagasi saad ainult helistades. Majas küsitakse, kuhu täpselt tulla, ja siis heliseb uksekell."
+   "Kui seisad tänaval niisama, haihtuvad poisid ükshaaval: esimene 10 sekundi pärast, ülejäänud üha kiiremini. Tagasi saad ainult helistades. Majas küsitakse, kuhu täpselt tulla, ja siis heliseb uksekell."
   ],
   [
    "Poisid tubades",
@@ -69,6 +69,10 @@
   [
    "Oma punkt kaardile",
    "Kaardil all nupp „pane punkt kus sa võid putsi käia“, siis vajuta kaardile. Nool juhatab kohale."
+  ],
+  [
+   "Valged nupud",
+   "Valge on ainult kõige tähtsam nupp. Räägi poistega ja muud on väiksed ja tumedad."
   ]
  ],
  "tagasiside": "Mis on katki, imelik või igav, ütle sellele, kes sulle selle lingi andis."
