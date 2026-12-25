@@ -7,6 +7,7 @@
 - It must run on a computer and on an iPhone, upright and sideways. Check both sizes (390x664, 734x343) after changing the screen layout.
 - Opening a page with `#test` stops the clock and exposes `window.game` (`step(seconds)`, `op(id)`, `S`, `P`) for scripted tests.
 - Progress is saved in `localStorage` (`shitbox.save`). New progress state in level 1 must be added to `save()` and `cont()` in `game.js`, in level 2 to the same functions in `level2.js`. In level 3 every task (`greg.js` to `kala.js`) keeps its state in `S[id]`, starts it in `fresh()` and puts its things back in `cont()`; the top of `level3.js` says what a task file gives. Plain values put on `S` are saved by themselves; `S` must stay JSON-safe.
+- The menu of every page has buttons to start from any level. They come from `Salv.LEVELID` in `salv.js`: when a level is added, add its page there; its script must start by itself on `?edasi=1&eur=69&kes=kerb` and have a `#go` button in `#menu`. `test/kontroll.js` fails when a `levelN.html` is missing from the list.
 - A saved game of another level opens in its own page (`Salv.mujale`), so "Jätka mängu" works from every menu.
 - Torja (`habe`) never takes beer, only vodka shots. The name of the wooden fish is written once, in `KALA` in `kala.js`. The neighbours in level 3 are made up; nobody gets hurt there and the dog can never be hurt.
 - Nudity is only a joke: nothing modelled, pixel mosaic over it. Flashing effects stay slow (under 3 Hz).
