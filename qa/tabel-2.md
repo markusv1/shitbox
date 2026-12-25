@@ -4,10 +4,10 @@
 
 | id | played to the end | as whom, which screen | drives, shops, rides | closed and continued | faults | commit |
 |---|---|---|---|---|---|---|
-| puumaha_kopli | yes (replayed on c8bff00: yes, F1 gone, F23) | Kerb 390x664 (200/300), Torja computer (300/300) | taxi | yes, progress kept | F1 F4 | uks13 |
-| puumaha_lasna | yes (replayed on c8bff00: yes, F1 gone, F23) | Alx 390x664 (200/300), Boge computer (300/300) | taxi | yes, progress kept | F1 F4 | uks13 |
-| puumaha_nomme | yes (replayed on c8bff00: yes, F1 gone, F23) | Euro 390x664, Alx computer, Torja 734x343 | taxi | yes, progress kept | F1 F2 F4 | uks13 |
-| taararetk | yes (replayed on c8bff00: yes, F2 F3 gone) | Euro 390x664, Kerb computer (not at 734x343) | taxi, stairwell, bottle machine | yes (at the machine "Sööda automaati" must be pressed again) | F2 F3 F5 | 5b62aa8 |
+| puumaha_kopli | yes (replayed on c8bff00: yes, F1 gone, F23); replayed on version 21: yes, both screens, closed after every step, F23 gone | Kerb 390x664 (200/300), Torja computer (300/300) | taxi | yes, progress kept | F1 F4 | uks13 |
+| puumaha_lasna | yes (replayed on c8bff00: yes, F1 gone, F23); replayed on version 21: yes, both screens, closed after every step, F23 gone | Alx 390x664 (200/300), Boge computer (300/300) | taxi | yes, progress kept | F1 F4 | uks13 |
+| puumaha_nomme | yes (replayed on c8bff00: yes, F1 gone, F23); replayed on version 21: yes, both screens, closed after every step, F23 gone | Euro 390x664, Alx computer, Torja 734x343 | taxi | yes, progress kept | F1 F2 F4 | uks13 |
+| taararetk | yes (replayed on c8bff00: yes, F2 F3 gone); replayed on version 21: yes, both screens, closed after every step, also 734x343 | Euro 390x664, Kerb computer (not at 734x343) | taxi, stairwell, bottle machine | yes (at the machine "Sööda automaati" must be pressed again) | F2 F3 F5 | 5b62aa8 |
 | lauatennis | yes | Kerb 390x664 (7:0), Torja computer (lost, revanche, 7:0) | taxi, door, lift | yes, score kept | none | uks13 |
 | maketitorn | yes (replayed on 06233e7: yes, F6 gone) | Boge 390x664, Alx computer | taxi, door | yes, tower kept | F6 | 5b62aa8 |
 | leiliproov | yes | Boge 390x664, Torja computer | taxi, door | yes | F7 F8 | uks13 |
@@ -16,7 +16,7 @@
 | peidus | yes | Kerb 390x664, Boge computer; re-run on c8bff00: yes | walk to the pier | yes | F10 (gone) | 5b62aa8 |
 | pommihype | yes | Boge 390x664, Torja computer, Kerb 734x343 | on foot | yes, count kept | F8 | uks13 |
 | leiljaja | yes | Boge 390x664, Torja computer | taxi, box paid, Opel drive home | yes | F11 | 5b62aa8, 6e9fbcb |
-| talisuplus | yes (re-run on 436cd4a: yes) | Boge 390x664, Torja computer | taxi | yes, the round restarts | F11 | 5b62aa8, 6e9fbcb |
+| talisuplus | yes (re-run on 436cd4a: yes); replayed on version 21: yes, both screens, closed after every step, also 734x343 | Boge 390x664, Torja computer | taxi | yes, the round restarts | F11 | 5b62aa8, 6e9fbcb |
 | maksuamet | yes (replayed on c8bff00: yes, F12 line gone) | Boge 390x664, Torja computer, Kerb 734x343 | taxi, castle doors and stairs | yes | F12 | uks13 |
 | lasnaohtu | yes (replayed on 06233e7: yes, F13 gone) | Boge 390x664, Euro computer | taxi, stairwell, bridge run | yes, at every step | F13 F14 | 6e9fbcb |
 | yksolu | yes (re-run on 436cd4a: yes, Torja 390x664) | Kerb 390x664, Kak computer | bar door, walk home | yes | none | uks13, 6e9fbcb |
@@ -36,7 +36,7 @@
 
 | uksemees | yes | Kerb 390x664, Boge computer | taxi, trail on foot, door bought and carried | yes, after every step | F29 | 06233e7 |
 
-Open: taksojuht (replay on 2e9e4dea), and replays of changed stories: puumaha x3, taararetk, talisuplus, lovi, savisaar, uksemees, ylemiste. Second runs of changed missions: all done. Rides, shops and bars are with another tester (QA 5).
+Open: taksojuht (replay on 2e9e4dea), and replays of changed stories: lovi, savisaar, uksemees, ylemiste. Second runs of changed missions: all done. Rides, shops and bars are with another tester (QA 5).
 
 ## Faults (none blocks a mission)
 
@@ -86,3 +86,4 @@ No freeze or blocker after continue. No page errors, no `game.vead`, speed staye
 Not covered: scooter and stranger's car were not taken from scratch at 1200x700; the scooter was not saved farther than ~300 m.
 - F30: ylevaatus, a part held in the hand is lost on close and continue (hand empty, part back where it was; can be taken again). Likely level4.js setHand(S.hand) running before the story file defines the v1 items.
 - F31: taksojuht, computer: the meters can be drawn over the police badge under the top arrow (minor, one screenshot).
+- F32 (cosmetic): taararetk 390x664 at the machine, the arrow label breaks "TAARAAUTOMA/AT" and the "käru" meter is drawn over it.
