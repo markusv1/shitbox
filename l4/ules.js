@@ -6,7 +6,7 @@ Ules({ id: 'bogelift', nimi: 'Lift on kinni', koht: [1112.5, 0, -487.8], r: 7, t
 Ules({ id: 'bogevalve', nimi: 'Boge valves', lugu: 'bogevalve', koht: [1115.6, 0, -494.5], r: 5, nupp: 'Aja Boge tööle', todo: 'kittel selga ja haiglasse, valve algab kell kaheksa', tasu: 60, korda: true });
 Ules({ id: 'burksiring', nimi: 'Suur burksiring', koht: [541.8, 0, -984.6], r: 3, nupp: 'Alusta burksiringi', todo: 'Mäkk, Hess ja King ühe õhtuga, tops ei tohi tühjaks saada', tasu: 45, korda: true });
 Ules({ id: 'enne_kummet', nimi: 'Enne kümmet', koht: [-330, 0, -1560], r: 6, nupp: 'Enne kümmet', todo: 'kell on 21:52, too poistele juua', tasu: 25, korda: true });
-Ules({ id: 'esmaspaev', nimi: 'Esmaspäev', koht: [-333, 0, -1553], r: 5, nupp: 'Aja kõik tööle', todo: 'hommik Kolme Lõvi ees, kõik täis, kõik peavad üheksaks tööl olema', tasu: 150, korda: true });
+Ules({ id: 'esmaspaev', nimi: 'Esmaspäev', koht: [-333, 0, -1553], r: 5, nupp: 'Aja kõik tööle', todo: 'hommik Kolme Lõvi ees, kõik täis, kõik peavad üheksaks tööl olema', tasu: 150, korda: true, kui: G => { const S = G.S; if (S.kaart?.siht?.id == 'ules:esmaspaev') S.esm = 1; return !!(S.esm || S.t > 600 || Object.keys(S.tehtud).length); } });
 Ules({ id: 'faktmaksud', nimi: 'Fakk maksud', koht: [-104, 0, -885.1], r: 4.5, nupp: 'Mine Riigikokku karjuma', todo: 'viin varrukasse, seadus läbi, Kajaga pitsid', tasu: 22, korda: true });
 Ules({ id: 'grillpidu', nimi: 'Grillpidu Pirital', koht: [5190, 0, -4944], r: 6, nupp: 'Hakka grillima', todo: 'liha, tuli, liiv ja üks kajakas', tasu: 35, korda: true });
 Ules({ id: 'harku', nimi: 'Harku regatt', koht: [-489, 0, 24], r: 4.5, nupp: 'Võta kummipaat keldrist', todo: 'Alx kaotas suvel järve midagi', tasu: 40 });
@@ -52,7 +52,7 @@ Ules({ id: 'tooliralli', nimi: 'Tooliralli', koht: [861.8, 0, -1397], toas: 'kak
 Ules({ id: 'trenn', nimi: 'Trenn HC Gymis', koht: [2577, 0, 264], toas: 'hcgym:saal', nupp: 'Alusta trenni', todo: 'Torja ajab poisid higistama, poisid ajavad vastu', tasu: 50, korda: true });
 Ules({ id: 'uksemees', nimi: 'Kes ukse sisse lõi', lugu: 'uksemees', koht: [-652.6, 13, -1617.3], toas: 'alxkodu:maja', ruumis: [-5.2, -3.2], r: 3.4, nupp: 'Uuri, kes ukse sisse lõi', todo: 'Alxi uks on jälle maas', tasu: 40, korda: false });
 Ules({ id: 'voidusoit', nimi: 'Volvo vs Opel', lugu: 'voidusoit', koht: [-262, 0, -1535], r: 14, nupp: 'Sõida võidu', todo: 'kolm teed, kaks autot, null mõtet', tasu: 25, korda: true, autos: true });
-Ules({ id: 'yksolu', nimi: 'Üks õlu', lugu: 'lovi_yks', koht: [-340.2, 0, -1560.4], toas: 'kolmlovi:saal', ruumis: [2.9, -5.6], r: 2.6, nupp: 'Võta ainult üks', todo: 'üks ja siis kohe koju', tasu: 12, korda: true });
+Ules({ id: 'yksolu', nimi: 'Üks õlu', lugu: 'lovi_yks', koht: [-340.2, 0, -1560.4], toas: 'kolmlovi:saal', ruumis: [2.9, -5.6], r: 2.6, nupp: 'Võta ainult üks', todo: 'üks ja siis kohe koju', tasu: 12, korda: true, kui: G => !!G.S.tehtud.lovi || G.tuba?.r?.id == 'kolmlovi' });
 // Alx climbs over the fence to the closed lake for a bet: l4/lood/ylemiste.js. Whoever is played becomes him until the end.
 Ules({ id: 'ylemiste', nimi: 'Ülemiste', koht: [2835.5, 0, 832.6], r: 7, nupp: 'Mine kihlveole', todo: 'üle aia, järve ja mendi eest peitu', tasu: 0, korda: true });
 Ules({ id: 'ylevaatus', nimi: 'Volvo ülevaatus', lugu: 'ylevaatus', koht: [-655.5, 0, -1617.5], r: 7, nupp: 'Vii Volvo ülevaatusele', todo: 'ülevaatus sai läbi märtsis, aasta pole teada', tasu: 60, korda: false, autos: true });
