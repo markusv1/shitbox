@@ -13,6 +13,7 @@ Ules({ id: 'harku', nimi: 'Harku regatt', koht: [-489, 0, 24], r: 4.5, nupp: 'V�
 Ules({ id: 'hoovikaklus', nimi: 'Hoovikaklus: Laagna', lugu: 'lasna', koht: [5314, 0, -1524], r: 4, nupp: 'Kutsu hoov välja', todo: 'viis lainet dressimehi, rekord ripub trepikojas', korda: true, kui: G => !!G.S.tehtud.lasnaohtu });
 Ules({ id: 'hoovikaklus2', nimi: 'Hoovikaklus: Mahtra', lugu: 'lasna', koht: [7386, 0, -1477], r: 4, nupp: 'Kutsu hoov välja', todo: 'kuusnurkne hoov, nurka ei jää kuhu peitu minna', korda: true });
 Ules({ id: 'hoovikaklus3', nimi: 'Hoovikaklus: Raadiku', lugu: 'lasna', koht: [7824, 0, -1517], r: 4, nupp: 'Kutsu hoov välja', todo: 'kõige kurjemad kükid Lasnamäel', korda: true });
+Ules({ id: 'ivitt', nimi: 'Enne trenni', koht: [1849, 0, -232.3], nupp: null, todo: 'iVittis: maitse, osta õige pulber ja tee HC Gymis üks tõste', tasu: 20, korda: true });
 Ules({ id: 'jaaauk', nimi: 'Jääauk', koht: [-166.6, 2.34, -2810.4], r: 2.2, nupp: 'Mine jääauku aja peale', todo: 'pea jäävees vastu kauem kui eelmine kord', tasu: 5, korda: true });
 Ules({ id: 'jalutus', nimi: 'Virsiku jalutus', koht: [-496.3, 0, 22.6], r: 1.7, toas: 'torjakodu:kodu', ruumis: [-2.4, -2.6], nupp: 'Vii Virsik välja', todo: 'koer tahab õue. eile ka tahtis', tasu: 0, korda: true, kui: G => !!G.varu.virsik && G.varu.virsik.s.st != 'kadunud' });
 Ules({ id: 'juurutus', nimi: 'Reedene juurutus', koht: [789.4, 0, -1065], toas: 'torjakontor:kontor', ruumis: [-4.5, -5.25], r: 3.2, nupp: 'Alusta reedest juurutust', todo: 'Onnofi kontoris: uus kood üles, reedel, pärast pitse', tasu: 300 });
