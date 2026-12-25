@@ -101,6 +101,9 @@ const WHO = ['habe', 'kerb', 'euro', 'vargas', 'boge'], bad = [];
     var prillid = G.items.find(e => e.id == 'shades').holder.position; P.p.set(-2.5, .2, -1.2); P.v.set(0, 0, 0); G.step(.3);
     for (var m = 0; m < 900 && Math.hypot(prillid.x - P.p.x, (prillid.y - .4 - P.p.y) * .8, prillid.z - P.p.z) > 1.8; m++) { var [k] = G.juht.tee(G.juht.sammOf('clothes').p); G.cv.yaw = Math.atan2(k.x - P.p.x, k.z - P.p.z); K.KeyW = true; G.S.health = 100; G.S.stress = 5; G.step(.1); }
     K.KeyW = false; if (m == 900) return `katusele prillideni ei jõua, seisab ${P.p.x.toFixed(1)} ${P.p.y.toFixed(1)} ${P.p.z.toFixed(1)}`;
+    P.p.set(-1.4, 9, .4); P.v.set(0, 0, 0); G.step(.6); G.S.health = 100; var kapp = P.p.clone().set(-5, 1.1, 2.5);
+    for (var o = 0; o < 900 && !(Math.hypot(-5 - P.p.x, 2.5 - P.p.z) < 1.6 && P.p.y < 1); o++) { var [a] = G.juht.tee(kapp); G.cv.yaw = Math.atan2(a.x - P.p.x, a.z - P.p.z); K.KeyW = true; G.S.stress = 5; G.step(.1); }
+    K.KeyW = false; if (o == 900 || G.S.health < 100) return `katuselt alla: ${P.p.x.toFixed(1)} ${P.p.y.toFixed(1)} ${P.p.z.toFixed(1)} elu ${G.S.health.toFixed(0)}`;
     G.car.p.set(-10, 0, 21); P.car = true; P.p.copy(G.car.p); var [j] = G.juht.tee(P.p.clone().set(14, 0, 9)), dx = j.x - P.p.x, dz = j.z - P.p.z, vahe = Math.abs((7.5 - P.p.x) * dz - (12 - P.p.z) * dx) / Math.hypot(dx, dz); P.car = false;
     return vahe > 1 || 'auto nool viib läbi lipuvarda ' + vahe.toFixed(2);
   }); must(r === true, r); }, false);
