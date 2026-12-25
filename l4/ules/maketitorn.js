@@ -1,0 +1,1 @@
+Ules({ id: 'maketitorn', nimi: 'Maketitorn', koht: [-633.2, 0, -1450.8], toas: 'kerbikontor:buroo', ruumis: [0, -3.2], r: 2.2, nupp: 'Ehita maketitorn', todo: 'lao torn nii kõrgeks kui julged', tasu: 0, korda: true });
