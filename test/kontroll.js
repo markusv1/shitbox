@@ -63,9 +63,9 @@ const WHO = ['habe', 'kerb', 'euro', 'vargas', 'boge'], bad = [];
     again(); if (!G.P.car) return false; G.act(0); if (G.P.car) return false; G.S.laud = { viru: 1, znero: 1 }; G.P.p.set(3.3, .05, 8); G.step(.3); G.op('topsid'); G.step(.3); return G.S.done.prapla && G.S.done.pkoju && !G.pits.need(); }, w), 'Rapla sõit ei tule välja: ' + w); }, false);
   // the way to Rapla is found without knowing about the sign: an arrow points to the car and the sign, and the button is there at the edge of the map too
   await run('level 1 Raplasse kaardi servalt', '#test', async p => { var r = await p.evaluate(() => {
-    var G = game, c = G.car, K = G.key, nool = () => { var e = document.getElementById('hiisM'); return e.hidden ? '' : e.textContent; };
-    G.setWho('boge'); G.start(true); G.step(.2); G.S.laud = { viru: 1, znero: 1 }; G.step(.3); if (!/AUTOGA RAPLASSE/.test(nool())) return 'jala pole noolt: ' + nool();
-    c.p.set(60, G.W.ground(60, 26.5) + .1, 26.5); c.face = Math.PI / 2; G.P.p.set(60, c.p.y, 24.6); G.step(.3); G.op('car'); G.step(.3); if (!/RAPLA SILT/.test(nool())) return 'autos pole noolt: ' + nool();
+    var G = game, c = G.car, K = G.key, nool = () => { var e = document.getElementById('suund'); return e.hidden ? '' : e.textContent; };
+    G.setWho('boge'); G.start(true); G.step(.2); G.S.laud = { viru: 1, znero: 1 }; G.step(1); if (!/AUTO.*pitsid on Raplas/.test(nool())) return 'jala pole noolt: ' + nool();
+    c.p.set(60, G.W.ground(60, 26.5) + .1, 26.5); c.face = Math.PI / 2; G.P.p.set(60, c.p.y, 24.6); G.step(.3); G.op('car'); G.step(1); if (!/RAPLA SILT/.test(nool())) return 'autos pole noolt: ' + nool();
     K.KeyW = true; for (var n = 0; n < 300 && !(Math.hypot(c.p.x, c.p.z) > 104 && document.getElementById('use').textContent.includes('Sõida Raplasse')); n++) G.step(.1); K.KeyW = false; if (n == 300) return 'serval nuppu pole ' + c.p.x; G.act(1); G.step(.3); return G.pits.on || 'sõit ei alga';
   }); must(r === true, r); }, false);
   // peeing anywhere near and roughly towards a fire puts it out, and an empty bladder says what else helps
@@ -78,9 +78,19 @@ const WHO = ['habe', 'kerb', 'euro', 'vargas', 'boge'], bad = [];
   // "1/6" on the Vägev was read as one bottle of six, and a bottle dropped in the lake was gone for good
   await run('level 1 Viru Vägev ei kao', '#test', async p => { var r = await p.evaluate(() => {
     var G = game, vees = k => { G.P.p.set(20, -1.5, 0); G.P.v.set(0, 0, 0); G.step(.2); G.dropHand(); G.step(.3); }, korja = k => { var e = G.loose.find(e => e.k == k); if (!e || e.p.y < -.3) return false; G.P.p.set(e.p.x, e.p.y + .05, e.p.z); G.P.v.set(0, 0, 0); G.step(.3); G.op('take:' + k); return G.S.hand == k; }, at = (x, z, y) => { G.P.p.set(x, y ?? .05, z); G.P.v.set(0, 0, 0); G.step(.3); };
-    G.setWho('kerb'); G.start(true); G.step(.2); at(G.jarP.x + 1, G.jarP.z, G.jarP.y); G.op('take:viru'); G.step(.2); if (!/samm 2\/6/.test(document.getElementById('todoMain').textContent)) return 'päis: ' + document.getElementById('todoMain').textContent; if (!/LAUD/.test(document.getElementById('hiisM').textContent)) return 'lauale pole noolt';
+    G.setWho('kerb'); G.start(true); G.step(.2); at(G.jarP.x + 1, G.jarP.z, G.jarP.y); G.op('take:viru'); G.step(.2); if (!/samm 2\/6/.test(document.getElementById('todoMain').textContent)) return 'päis: ' + document.getElementById('todoMain').textContent; G.step(.6); if (!/LAUD/.test(document.getElementById('suund').textContent)) return 'lauale pole noolt: ' + document.getElementById('suund').textContent;
     vees('viru'); if (!korja('viru')) return 'Vägev jäi järve'; G.save(); var d = JSON.parse(localStorage.getItem('shitbox.save')); d.S.hand = null; d.loose = [['viru', 20, -3.4, 0]]; localStorage.setItem('shitbox.save', JSON.stringify(d)); G.S.mode = 'menu'; G.cont(); G.step(.3); if (!korja('viru')) return 'vanas salvestuses jäi Vägev järve';
     at(3.2, 8.2); G.op('viru'); at(4.6, -1.4, 3.25); G.op('take:znero'); vees('znero'); if (!korja('znero')) return 'pealekas jäi järve'; at(3.2, 8.2); G.op('znero'); return !!G.S.done.zlaud || 'pealekas ei jõua lauale';
+  }); must(r === true, r); }, false);
+  // the arrow of the tasks: every task of every character has something to say, and walking where it points gets there, through the doors and up the stairs
+  await run('level 1 nool igale ülesandele', '#test', async p => { for (var w of WHO) { var r = await p.evaluate(w => {
+    var G = game, halb = []; G.S.mode = 'menu'; G.setWho(w); G.start(true); G.step(.5);
+    for (var [k] of G.TODO) { if (G.S.done[k]) continue; G.juht.votta(k); G.step(.6); var e = document.getElementById('suund'); if (k != 'opel' && (e.hidden || !e.textContent || /undefined|NaN/.test(e.textContent))) halb.push(k + ' ' + (e.hidden ? 'noolt pole' : e.textContent)); if (!document.querySelector(`#todoBox [data-q="${k}"].siht`) && k != 'opel') halb.push(k + ' pole nimekirjas märgitud'); }
+    return halb.join('; ');
+  }, w); must(!r, w + ': ' + r); } }, false);
+  await run('level 1 nool viib kohale', '#test', async p => { var r = await p.evaluate(() => {
+    var G = game, P = G.P, K = G.key, jargi = (x, y, z, ulatus = 1.5) => { var q = P.p.clone().set(x, y, z); for (var n = 0; n < 900; n++) { if (Math.hypot(x - P.p.x, z - P.p.z) < ulatus && Math.abs(y - P.p.y) < 1.6) { K.KeyW = false; return true; } var [s] = G.juht.tee(q), a = Math.atan2(s.x - P.p.x, s.z - P.p.z), ox = P.p.x, oz = P.p.z; G.cv.yaw = a; K.KeyW = true; G.S.health = 100; G.S.stress = 5; G.step(.1); if (Math.hypot(P.p.x - ox, P.p.z - oz) < .1) { G.cv.yaw = a + (n % 200 < 100 ? 1.6 : -1.6); G.step(.6); } } K.KeyW = false; return false; };
+    G.setWho('kerb'); G.start(true); G.step(.3); for (var [nimi, x, y, z, u] of [['külmik', -5, .2, 2.5], ['pealekas', 5.3, 3.2, -1.5], ['laud', 3.3, .84, 6.65, 2.9], ['saun', 3, .25, -2.6], ['õu', -1, .05, 13.5], ['hiis', G.HS.x, G.HS.y, G.HS.z + 2], ['lammas', -18, 0, -3], ['tünn', -5, .05, 16.3], ['püksid', 1.4, .25, -3.6], ['rõdu', 7, 3.2, 0], ['redel', -7.4, 0, 0]]) if (!jargi(x, y, z, u)) return `${nimi} ei jõua, seisab ${P.p.x.toFixed(1)} ${P.p.y.toFixed(1)} ${P.p.z.toFixed(1)}`; return true;
   }); must(r === true, r); }, false);
   await run('level 2 Geg ja Kalevipoeg', 'level2.html#test', async p => { must(await p.evaluate(() => {
     const G = game, c = G.car, until = (f, n) => { while (!f() && n-- > 0) G.step(.1); return f(); }; G.start(); G.S.k = 11; G.S.fix = 7; c.live = 1; c.p.set(G.W.cx(3240) - 1.8, 0, 3240); G.P.car = false; G.P.p.copy(G.loc(1.9, .3)); G.step(.1); G.op('rooli'); G.skip(); c.p.set(G.W.cx(G.geg.p.z) - 2, 0, G.geg.p.z + 9); G.step(.2); if (G.S.k != 14) return false;

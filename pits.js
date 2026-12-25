@@ -104,16 +104,14 @@ const Pits = {
         if (!reg) { reg = true; G.thing(SIGN, 3, () => sgn?.visible && !P.car ? [op('silt', 'Loe silti', () => { say(P, 'jala ma sinna ei lähe', 3); toast('Tule siia autoga', 'huge'); })] : []);
           G.thing(G.TB, 2.6, () => !need() ? [] : S0().k == 4 ? [op('topsid', S0().left ? 'Pane pitsid lauale' : 'Pane proovitopsid lauale', () => { const n = S0().left; S0().k = 5; fx('clank'); did('pkoju'); setCups(); add(250, n ? n == NEED ? 'laual on kuus pitsi, terved' : `laual on ${n} ${n > 1 ? 'pitsi' : 'pits'}, juuakse kordamööda` : 'laual on proovitopsid, need on pestud'); say(P, n ? 'kes need täis valab' : 'sildid ärge vaadake', 3); if (ready()) toast('Kutsu poisid jooma', 'huge'); })] : ready() ? [op('nopits', 'Otsi pitse', nag)] : []); }
         if (go && ready() && S.mode == 'play' && !S.pitsN) { S.pitsN = 1; nag(); }
-        if (need() && S.mode == 'play' && (S0().k == 4 || ready())) way();
       },
       reset() { off(); if (st() && st().k < 5) G.S.pits = null; if (sgn) sgn.visible = false; setCups(); },
       cont() { let s = st(); if (s) { const n = (v, a, b, d) => Number.isFinite(v) ? clamp(v, a, b) : d; s = G.S.pits = s.k > 0 ? { k: n(s.k, 1, 5, 1) | 0, n: n(s.n, 0, SHOP.length - 1, 0) | 0, z: n(s.z, R.Z0, R.Z1, 0), left: n(s.left, 0, NEED, NEED) | 0, kain: !!s.kain, car: Salv.nums(s.car, 3) ? s.car.slice(0, 3) : [SIGN.x - 6, 0, 26] } : null; } setCups(); if (!need()) return; G.crew.forEach(g => { if (g.pt == 'seat') g.pt = ''; }); if (s && s.k > 0 && s.k < 4) { P.p.set(...s.car); begin(true); } },
       live: k => k == 'prapla' ? on ? '' : ' (istu autosse, RAPLA silt on tee ääres järve taga)' : st() && st().k > 2 ? st().left ? ` (terveid ${st().left}/${NEED})` : ' (Boge proovitopsid)' : ''
     };
-    function way() { const [p, y, txt] = S0().k == 4 ? [G.TB, 1.4, 'PITSID LAUALE'] : P.car ? [SIGN, 3, 'RAPLA SILT'] : [car.p, 1.8, 'AUTOGA RAPLASSE']; if ((S0().k == 4 || !car.sink && !(car.gone > 0)) && Math.hypot(p.x - P.p.x, p.z - P.p.z) > 4) G.mark(p, y, txt); }
     // on foot with the glasses: a little board of them in the hand
     function inHand() { const on4 = need() && st()?.k == 4 && st().left > 0 && !P.car && !G.S.hand && !P.drink && !P.sheep && !P.box && !P.carry && !P.tub && !P.swim && !P.pissing && !(P.swing > 0); if (!on4) { if (hand) hand.visible = false; return; }
       if (!hand) { hand = new T.Group(); W.mesh(new T.BoxGeometry(.36, .02, .26), W.M.wood, 0, 0, 0, hand); for (let i = 0; i < NEED; i++) { const c = R.glass(); c.scale.setScalar(1.2); c.position.set((i % 3 - 1) * .115, .012, (i / 3 | 0) * .12 - .06); hand.add(c); } } const m = G.me; if (hand.parent !== m.hand) m.hand.add(hand); hand.visible = true; hand.children.forEach((c, i) => c.visible = i <= st().left); m.armR.rotation.set(-.35, 0, .05); m.armR.userData.k.rotation.x = -1.1; hand.rotation.x = 1.45; hand.position.set(0, -.08, .06); }
-    function S0() { return st() || { k: 0 }; } function ready() { return G.S.laud.viru && G.S.laud.znero; } function nag() { say(P, 'tra pitsid jäid ostmata', 3); toast('PITSID ON RAPLAS', 'huge'); toast('Istu autosse ja sõida sildi juurde, see on tee ääres. Nool näitab'); }
+    function S0() { return st() || { k: 0 }; } function ready() { return G.S.laud.viru && G.S.laud.znero; } function nag() { G.S.siht = 'prapla'; G.S.kasi = 0; say(P, 'tra pitsid jäid ostmata', 3); toast('PITSID ON RAPLAS', 'huge'); toast('Istu autosse ja sõida sildi juurde, see on tee ääres. Nool näitab'); }
   }
 };
