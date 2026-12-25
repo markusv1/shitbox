@@ -78,7 +78,7 @@
     const kinni = {}, vota = (e, t, w, f) => (kinni[e.i + '_' + f] ??= []).push([t - w / 2, t + w / 2]), vaba = (e, t, w, f) => !(kinni[e.i + '_' + f] || []).some(q => t + w / 2 > q[0] - .12 && t - w / 2 < q[1] + .12);
     const sees = (x, z) => { let c = false; for (let i = 0, j = n - 1; i < n; j = i++) { const [a, d] = b.pts[i], [k, l] = b.pts[j]; if (d > z != l > z && x < (k - a) * (z - d) / (l - d) + a) c = !c; } return c; };
 
-    const maas = (e, t) => E.kork ? E.kork(e.x0 + e.ux * t + e.nx * .3, e.z0 + e.uz * t + e.nz * .3) : -1, alus = e => E.kork ? Math.min(-.5, E.kork(e.x0, e.z0) - .3, E.kork(e.x1, e.z1) - .3) : -1.5, korgem = (e, y) => e.shared?.h > 0 && e.shared.y + e.shared.h * .9 > (b.y || 0) + y;
+    const maas = (e, t) => E.kork ? E.kork(e.x0 + e.ux * t + e.nx * .3, e.z0 + e.uz * t + e.nz * .3) : -1, alus = e => { if (e.alus !== undefined) return e.alus; if (!E.kork) return e.alus = -1.5; let y = -.5; const n = Math.max(1, Math.ceil(e.len / 2.5)), yle = v => v < 0 || v > 256; for (let i = 0; i <= n; i++) y = Math.min(y, E.kork(e.x0 + e.ux * e.len * i / n, e.z0 + e.uz * e.len * i / n) - .3); return e.alus = yle(e.x0) || yle(e.x1) || yle(e.z0) || yle(e.z1) ? y - 8 : y; }, korgem = (e, y) => e.shared?.h > 0 && e.shared.y + e.shared.h * .9 > (b.y || 0) + y;
     // walls
     for (const e of eds) { if (e.len < .05) continue; const y0 = alus(e); if (korgem(e, eave)) continue; if (!e.shared && alt != col) { lapp(e, 0, e.len, y0, Y + gh, 0, alt); lapp(e, 0, e.len, Y + gh, Y + eave, 0, col); } else lapp(e, 0, e.len, y0, Y + eave, 0, e.shared ? 0xc9c1b2 : col); }
     // roofs, wing by wing
