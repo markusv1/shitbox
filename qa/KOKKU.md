@@ -59,3 +59,7 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 - kinni.js: nobody gets stuck in 80 such houses (93 floors and rooms).
 - Real game at 390x664, 11 houses, every kind at least once, 4 garages: 66 of 68 buttons pressed with real taps, all work (two in the factory left out by a limit of the script); one save and continue inside each, back at the same spot every time; no error noted.
 - Dark strips in garage 481751: not found. Looked at it by day and at 21:00, from the middle and from the door in all directions, and at garages 5711765, 494833, 5714276 and 590777. Whoever saw them: please give the picture command, it may have been an older version. Seen instead, tiny: thin vertical lines in the wall above the door, in 481751 and 5714276. Which file draws them is not looked up.
+
+## Katariina käik, on 230d2ab
+
+Measured at 54 spots within 50 m, 8 directions, both phone sizes, 864 views, 15:00: the heaviest draws 210 886 triangles with 93 calls (734x343, from 519, -1136 at 315 degrees), the most calls in one view are 100, the middle one 170 967 and 88. Nothing over the limits. The picture with 307 043 did not come back.
