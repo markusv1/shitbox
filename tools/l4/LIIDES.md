@@ -324,6 +324,12 @@ Names stay as above: `maa` (not ground), `piir: { x0, z0, x1, z1 }`, `udu: [colo
 - **Sitting**: `G.sit` puts the hips .10 above `P.sc.y`, so `y` = floor + top of the seat, 5 cm less when it is soft. Feet reach the floor from seats of .40 to .48 (Torja .46 to .52); lower seats `G.sitLow` (legs forward, .12 to .38), higher ones (bar stool .7 to .8) let the feet hang on the ring. The middle of the seat is where the hips are, knees .36 in front, the back needs .12 behind. Eyes about .70 above the seat, `eye: .75`.
 - **Lying**: `m.body.rotation.x = -PI / 2; m.body.position.set(0, .16, .85)` with `P.sc.y` = top of the mattress: he lies on his back, head towards minus `face`, from .73 in front of the point (feet) to .92 behind it (head), Torja 1.03. A bed of 1.9 m is long enough for everybody: the point is the middle of the bed, .1 towards the feet. Width .5 (Torja .8), two in a bed .45 to each side.
 - **Standing at things**: worktop, basin, bar .85 to 1.05, hands reach .55 in front of the shoulder and up to 1.75 (Torja 1.95); a man needs .6 of free width to pass, Torja .8.
+- **Camera in rooms**: up to 4.1 m behind him, never nearer than 2.5 (upright) or 2.3; the wall, wardrobe or door frame in between is cut away along its own face (`cv.loik = [nx, nz, d]`, `loika` in level4.js, laid into the near plane by `W.loika` just before the near scene). Nothing to do for a room; a scene with its own `P.sc.vaade` has no cut.
+- **Friends in rooms** stand 1.5 to 2.6 m off, by the walls, never in a doorway or on stairs. In a small handmade room (bounding box under 26 m2) two come in, in a generated one a man for every 14 m2; the others wait at the door and now and then say a line from there. While a story runs all come into handmade rooms.
+- `node tools/l4/ruum.js --n=40 --kind=eramu` or `ruum.js kakikodu:kodu`: width of every room, and where furniture leaves less than about .85 m to walk.
+
+## Food (sook)
+- An item with `sook: 1` is food: `G.drink(k)` eats it ("... söödud"), it counts in `S.soodud`, never in `S.joodud`, makes nobody drunk and fills no bladder.
 
 ## Bars, hitting and peeing (N1)
 - `S.health`, `S.stress` (0..100), the bladder `varu.nupud.kusi`, `S.drunk`. Change them through `G.varu.elu?.viga(n, why)` (hurts), `.ravi(n)`, `.pinge(n)` (stress up), `.lahe(n)` (stress down), `.soo(hp, bad)` (food). `G.fx('gulp')` alone counts as a bite: +7 Elu, -5 Stress; so call it when something is eaten.

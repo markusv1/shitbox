@@ -254,7 +254,7 @@
       const m = G.ALL[G.who].m, on = J().kott.length > 0 && !P.car; if (!kott) kott = new T.Mesh(liida([[S(.14, 8, 6), 0xf0f0ea, 0, -.14, 0, 0, 0, 0, 1, .95, .7], [To(.055, .006), 0xf0f0ea, 0, .0, 0], [B(.09, .07, .2), 0xf2c832, 0, -.13, 0]]), materjal()); if (kottM !== m.armL) { kottM = m.armL; m.armL.userData.k.add(kott); kott.position.set(0, -.37, .02); } kott.visible = on;
     }
 
-    const api = { tabel: T5, anna: k => saa(k.startsWith('k_') ? k : KEY(k)), on: k => kaasas(k.startsWith('k_') ? k : KEY(k)), votaUks: k => votaUks(k.startsWith('k_') ? k : KEY(k)), mudel: k => mudel(k), soob: g => alxSoob(g), kerjab: () => jarg('kerjab', KERJAB), loe: loeMeek };
+    const api = { tabel: T5, anna: k => saa(k.startsWith('k_') ? k : KEY(k)), on: k => kaasas(k.startsWith('k_') ? k : KEY(k)), votaUks: k => votaUks(k.startsWith('k_') ? k : KEY(k)), mudel: k => T5[k.replace(/^k_/, '')] ? mudel(k) : null /* not one of these goods */, soob: g => alxSoob(g), kerjab: () => jarg('kerjab', KERJAB), loe: loeMeek };
     G.varu.kaubad = api;
     const reis = () => { eelmine = G.S.hand; pagasN = loePagas(G.S.hand); koristaja = ''; lend?.m.removeFromParent(); lend = null; napp = 0; haistab = 4; for (const v of kantud.values()) for (const o of v.o) o.removeFromParent(); kantud.clear(); };
     let t5 = 0;
