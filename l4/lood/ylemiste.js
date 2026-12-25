@@ -88,7 +88,7 @@ Lugu(G => {
       if (kaes) { if (m.t < vahim && (s.libe || 0) < 3) { s.libe = (s.libe || 0) + 1; G.fx('splash'); G.puff(V(P.p.x, L.WL(), P.p.z), 24, 0xd6e6ec, { sp: 3, up: 3, s: .08 }); if (!mang() && (s.riie || 0) < 2) { s.riie = 2; L.riie(2); say(P, uus('LIBE'), 2.6); G.hiljem(1.8, () => say(L.mehed.R, J.LIBEM[0], 3)); } else say(P, uus('LIBE2', ['LIBE NAGU KALA', 'said ainult vett', 'MA OLEN SEEP']), 2.4); const b = L.paat, a = Math.hypot(u.s - b.s, u.v - b.v) || 1; u.s = clamp(u.s + (u.s - b.s) / a * 8, -90, 90); u.v = clamp(u.v + (u.v - b.v) / a * 5 + 3, 4, 70); b.segi = 6; m.siht = null; m.taga = 0; m.k = 0; u.ohk = 1; } else saak(); } else if (m.t > (mang() ? 900 : 175)) saak('vanake');
     },
     opts(l) { const s = o(); if (s.k == 'saak') { l.push(G.opS('edasi', 'Edasi', () => { aeg = 0; })); return; } if (s.k != 'ment') return; L.nupud(l); if (!u.sukel && !(u.narT > G.t)) l.push(G.opS('narri', 'Narri mente', () => { u.narT = G.t + 7; say(P, uus('NARRIB'), 2.2); G.fx('karje'); G.add(40, 'narrisid riiki'); m.k = min(1, m.k + (u.peidus ? .22 : .38)); m.siht ||= [u.s + rnd(-9, 9), u.v + rnd(-9, 9)]; m.taga = max(m.taga, 4); })); if (m.t > max(vahim, 20)) l.push(G.opS('annab', 'Anna alla', () => saak())); },
-    ok: () => o().k == 'labi', skip() { const s = o(); s.sek ??= 45; s.riie = mang() ? 0 : 2; } });
+    ok: () => o().k == 'labi', skip() { const s = o(); s.sek ??= 60; s.riie = mang() ? 0 : 2; } });
 
   // ---------- the shouting match
   let voor = null, ph = 0; const RING = 8, hing = () => .5 + sin(ph) * .5;
@@ -120,7 +120,7 @@ Lugu(G => {
 
   // ---------- "Peidus" alone
   const pHype = { ...kallas, id: 'p_hype', todo: () => o().k == 'hype' ? 'lenda' : 'hüppa kui riba on punases', mark: () => null, start() { lava('auto'); lahti(0, 7.4, L.JARVE); hoog(); }, cont() { this.start(); }, ok: () => o().k == 'hype' && hyppe > 1.25, skip() { } }, pLopp = { id: 'p_lopp', todo: () => 'kuiva', start() { lava('auto'); kaldal(1.4); const s = o(); s.k = 'kuiv'; s.n = 0; lahti(-1.4, -17.2, L.JARVE + PI); const n = s.sek || 0, v = s.vana || 0; G.toast(n > v ? `UUS REKORD, ${n} SEKUNDIT` : `${n} s, parim on ${v} s`, 'huge'); if (n > v) G.fx('yay'); const e = Math.floor(n / 15); if (e) { G.eur = G.S.eur + e; G.toast(`poisid panid mängu ${e} €`); } }, cont() { lava('auto'); kaldal(1.4); }, tick(dt, t) { uinu(); L.pilt(dt, t, 1); L.koerPilt(t); if (stseen([['A', uus('PSAAK')], ['B', uus('UUEST')]], dt)) o().k = 'labi'; }, ok: () => o().k == 'labi' };
-  const PIKK = [kihl, aiast, kallas, vanake, hunt('peidus', 45), karjub, valja], LYHI = [pHype, hunt('p_peidus', 8), pLopp];
+  const PIKK = [kihl, aiast, kallas, vanake, hunt('peidus', 60), karjub, valja], LYHI = [pHype, hunt('p_peidus', 8), pLopp];
   return {
     id: 'ylemiste', get nimi() { return mang() ? 'Peidus' : 'Ülemiste'; }, get sammud() { return mang() ? LYHI : PIKK; },
     lopp() { // everything back: props, clothes, the man he was, and nobody is left in the lake
