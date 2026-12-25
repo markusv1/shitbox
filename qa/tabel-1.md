@@ -4,7 +4,7 @@ From the testers' notes; faults not yet checked a second time by the lead unless
 
 | id | played to the end by hand | as whom, which screen | drives, shops, rides | closed and continued | faults | commit |
 | --- | --- | --- | --- | --- | --- | --- |
-| bachelor party (poissmees) | yes (1 of 2 runs) | Torja, phone, #test | run 2 (734x343) under way | not noted yet | none reported yet | cdbb013 (v14) |
+| bachelor party (poissmees) | yes (2 runs + a boot pass) | Torja phone, #test; Boge 734x343, plain page | gym, Prisma, boot, ride with and without sleeping, forest, finale | yes, many steps, mid-ride too | closing at the gym final count skips the medals and bonus; arrow says "Üks õlu" for a few seconds after "Jätka"; two buttons to put the lighter fluid back; "?" boxes on the yard table; "SUITS" mark hidden at 734x343 | cdbb013, 1c33eb0 |
 | alxiobjekt | no | not started |  |  |  |  |
 | bogekapp | yes (1 of 2+) | Boge, phone | taxi, 8 floors of stairs, carry | yes, mid-carry |  | ceb8935 |
 | bogelennuk | yes (1 of 2) | Boge, phone | 3 throws | yes, after throw 1 | paper plane hard to see in flight | ceb8935 |
