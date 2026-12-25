@@ -5,7 +5,7 @@ Samm.side = G => {
   const T = THREE, $ = i => document.getElementById(i), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.random() * a.length | 0], wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), ease = q => { q = clamp(q, 0, 1); return q * q * (3 - 2 * q); }, fx = n => Sound.fx(n);
   const BOYS = ['habe', 'kerb', 'euro', 'vargas', 'boge'], NIMI = { habe: 'Torja', kerb: 'Kerb', euro: 'Kak', vargas: 'Alx', boge: 'Boge', geg: 'Greg' }, KELEL = { habe: 'Torjal', kerb: 'Kerbil', euro: 'Kakil', vargas: 'Alxil', boge: 'Bogel' }, KELE = { habe: 'Torja', kerb: 'Kerbi', euro: 'Kaki', vargas: 'Alxi', boge: 'Boge' };
   const pidu = () => G.varu?.pidu, o = () => { const q = pidu()?.o ? pidu().o('side') : (G.S.side ??= {}); q.f ??= {}; q.k ??= 0; return q; }, on = () => !!W && G.kus?.maailm == 'tee', touch = () => G.touch ?? matchMedia('(pointer:coarse)').matches, op = (id, label, fn) => ({ ...G.op('side:' + id, label, fn), sc: 1 }), add = (n, x) => G.add(n, x), toast = (x, c) => G.toast(x, c);
-  let kord = 0, W = null, b = {}, el = null, koht = {}, tuleb = false, sall = null, votme = null;
+  let kord = 0, W = null, b = {}, el = null, koht = {}, tuleb = false, sall = null;
 
   // ---------- all lines. A line belongs to somebody; whoever is the groom today does not say his
   const L = {
@@ -20,12 +20,12 @@ Samm.side = G => {
     kruus: { habe: 'raputab nagu vibroplaat, trenn käib', kerb: 'tuhk läks sulle krae vahele', euro: 'opel kaotas just poole väärtusest', vargas: 'su ema hoov on ka selline', boge: 'kes hammast otsib, see on siin' },
     lehm: { habe: 'kuulen valku', kerb: 'aa, naabrimees', euro: 'pulliturg. ma ütlesin et tuleb', vargas: 'oi, tere su ema', boge: 'see hääl on ainult su peas' },
     oige: { habe: 'KES TALLE ÜTLES', kerb: 'raisk, sall on õhuke', euro: 'ta teab liiga palju', vargas: 'küsis oma emalt', boge: 'silmad on kinni aga aju töötab, haruldane' },
-    vale: { habe: 'jaa jaa, täpselt see', kerb: 'õige, ära sellele rohkem mõtle', euro: 'ma panin viieka et ta eksib', vargas: 'su ema oleks teadnud', boge: 'patsient on segaduses, kõik on korras' },
+    vale: { habe: 'jaa jaa, täpselt see', kerb: 'õige, ära sellele rohkem mõtle', euro: 'vale vastus on kaks eurot, sularahas', vargas: 'su ema oleks teadnud', boge: 'patsient on segaduses, kõik on korras' },
     hilja: { habe: 'magad v', kerb: 'liiga hilja, see on juba läinud', euro: 'aeg on raha, sul pole kumbagi', vargas: 'halloo, su ema küsis', boge: 'reaktsioon nagu surnul' },
     vahel: { habe: 'ma näen su nina liikumas', kerb: 'sina ei piilu, mina ei suitseta', euro: 'piilumine maksab viieka', vargas: 'mis piilud, siin on ainult mehed', boge: 'silmale on see halb. mulle ka' },
     kurv: { habe: 'mu habe jäi su alla', kerb: 'istu oma koha peal, ma põlen siin', euro: 'see on minu põlv, tasuline', vargas: 'jää siia, siin on soe', boge: 'peapõrutus, tasuta' },
     joob: { habe: 'KUST SA SELLE SAID', kerb: 'jäta mulle ka lonks', euro: 'see läheb arvele', vargas: 'kuulsin krõksu, andke siia', boge: 'joo, siis on pehmem kukkuda' },
-    niisama: { habe: ['ära nõjatu, ma pumpan', 'mu habe jäi ukse vahele', 'kes mu valku joob', 'kas sa higistad või see olen mina'], kerb: ['ma ei suitseta, ma hoian seda', 'kus tuhatoos on. aa, su kapuuts', 'ma jätsin täna kolm korda maha', 'kaabu istub, sina hoia kinni'], euro: ['müüsin su telefoni, kurss oli hea', 'see sall on mu rahakott', 'kas keegi näeb mu teist kinga', 'panin viieka et sa nutad'], vargas: ['siin taga on pime ja lihal on külm', 'ma magan šašlõki peal, väga pehme', 'su ema tahtis ka tulla aga auto oli täis', 'mis see on. aa, mu käsi'], boge: ['andsin gregile tableti, ta näeb kahte teed', 'pulss on. kelle oma see on', 'kui valutab siis see on veel küljes', 'ära sure, mul on täna vaba päev'] },
+    niisama: { habe: ['ära nõjatu, ma pumpan', 'mu habe jäi ukse vahele', 'kes mu valku joob', 'kas sa higistad või see olen mina'], kerb: ['ma ei suitseta, ma hoian seda', 'kus tuhatoos on. aa, su kapuuts', 'ma jätsin täna kolm korda maha', 'kaabu istub, sina hoia kinni'], euro: ['müüsin su telefoni, kurss oli hea', 'see sall on mu rahakott', 'kas keegi näeb mu teist kinga', 'kui sa mind ei näe, siis pole ma võlgu'], vargas: ['siin taga on pime ja lihal on külm', 'ma magan šašlõki peal, väga pehme', 'su ema tahtis ka tulla aga auto oli täis', 'mis see on. aa, mu käsi'], boge: ['andsin gregile tableti, ta näeb kahte teed', 'pulss on. kelle oma see on', 'kui valutab siis see on veel küljes', 'ära sure, mul on täna vaba päev'] },
     geg: ['kas keegi ütleb kuhu ma sõidan', 'ma olen greg, me oleme kolm aastat tuttavad', 'mul on ka täna sünnipäev', 'ma ei joonud, keegi ei pakkunud'], gegv: { habe: 'sõida, gergor', kerb: 'vait, gregg', euro: 'kes see on', vargas: 'opel oskab rääkida', boge: 'gergo, rahu' },
     linn: { habe: 'edasi pole ühtegi jõusaali, ma juba kahanen', kerb: 'head aega, tuhatoosid', euro: 'siit edasi maksavad nad munades', vargas: 'nüüd tulevad minu inimesed', boge: 'lähim haigla olen nüüd mina' },
     pilt: { habe: 'oleks teadnud, oleks pingutanud', kerb: 'suits jäi pildile, ema näeb', euro: 'küsi kas nad raami ka panevad', vargas: 'neil on minust juba album', boge: 'salliga mees taga, väga normaalne pilt' },
@@ -106,7 +106,7 @@ Samm.side = G => {
   function sc() { const c = G.car; G.P.sc = { x: c.p.x, y: 0, z: c.p.z, face: c.face, eye: 1.5, cam: [c.face, .2, 6.5], out: [c.p.x, 0, c.p.z, c.face], pose: (m, t) => { if (m.keha && on()) istu(m, 'mina', t); else m.g.visible = false; }, vaade }; }
   function lase() { nukuks(0); G.car.oma = false; G.car.s = 0; for (const id of [...BOYS, 'geg']) { const g = G.ALL[id]; if (!g) continue; if (id != G.who) g.own = null; g.m.g.scale.setScalar(1); jalad(g.m, 1); g.m.legL.visible = g.m.legR.visible = g.m.g.visible = true; } G.P.sc = null; Heli.mootor(0); }
   Samm.side.vana = () => { kord++; koristus(); W = null; };
-  function koristus() { if (el) { el.remove(); el = null; koht = {}; } kell.length = 0; Heli.kinni(); removeEventListener('pointerdown', argas); removeEventListener('keydown', argas); if (votme) { G.scene.onBeforeRender = votme.vana; votme = null; } }
+  function koristus() { if (el) { el.remove(); el = null; koht = {}; } kell.length = 0; Heli.kinni(); removeEventListener('pointerdown', argas); removeEventListener('keydown', argas); }
 
   // ---------- into the world and out of it
   async function ava() { if (tuleb) return; tuleb = true; const q = o(), nr = ++kord; kate(); must(1); pragu(1.4); Heli.init(); addEventListener('pointerdown', argas); addEventListener('keydown', argas); kohad(); pidu()?.rahu?.(true); let i = null; try { if (G.kus?.maailm != 'tee') await G.maailm('tee', {}); i = G.ilm; } catch (e) { console.warn('tee', e.message); } if (nr != kord) return; tuleb = false; if (q.k > 3) return koristus(); if (!i?.rada) { toast('Tee on kinni, läksime ringiga', 'huge'); koristus(); q.k = 4; return; } W = i; W.sees?.(G.scene); autosse(); if (q.k == 1) pime0(); else rool0(q.k == 3); }
@@ -217,15 +217,12 @@ Samm.side = G => {
     const c = G.car, q = o(); if (!on()) return; let fov;
     if (q.k == 1) { V1.set(0, 1.24, -.62); cam.position.copy(c.g.localToWorld(V1)); V2.set(Math.sin(t * .6) * .25 - (b.kylg || 0) * .5, 1.12 + c.hop * .3, 6); cam.lookAt(c.g.localToWorld(V2)); cam.rotateZ((b.kylg || 0) * .2 + Math.sin(t * 1.1) * (G.S.drunk || 0) * .0012); fov = 66; }
     else { const up = cam.aspect < 1; b.yaw = (b.yaw ?? c.face) + wrap(c.face - (b.yaw ?? c.face)) * Math.min(1, dt * 3.4); let a = b.yaw, d = up ? 7.4 : 6.6, h = up ? 3.2 : 2.7; b.kr = (b.kr || 0) + ((b.hada?.valjas && !b.hada.maha ? -.6 : 0) - (b.kr || 0)) * Math.min(1, dt * 2); a += b.kr; if (q.k == 3) { a += b.t3 * .16; d = 7 - Math.min(1.5, b.t3 * .1); h = 2.2; } const s = Math.sin(a), k = Math.cos(a); cam.position.set(c.p.x - s * d, h, c.p.z - k * d); if (q.k == 3) V2.set(c.p.x, 1.1, c.p.z); else V2.set(c.p.x + s * 3, up ? 1.5 : 1.25, c.p.z + k * 3); cam.lookAt(V2); cam.rotateZ(Math.sin(t * .9) * (G.S.drunk || 0) * .0008); fov = (up ? 78 : 64) + Math.min(8, Math.abs(c.s) * .25); }
-    if (Math.abs(fov - cam.fov) > .1) { cam.fov += (fov - cam.fov) * Math.min(1, dt * 5); cam.updateProjectionMatrix(); } b.nyyd = (b.nyyd || 0) + 1; W.valgus(c.p.z, cam.position, c);
+    if (Math.abs(fov - cam.fov) > .1) { cam.fov += (fov - cam.fov) * Math.min(1, dt * 5); cam.updateProjectionMatrix(); } W.hamardu(c.p.z, cam.position, c);
   }
   function aste(dt, t) {
     const q = o(), c = G.car; kellad(dt); if (!W) return; if (q.k == 1) pime(dt, t); else if (q.k == 2) roolis(dt, t); else if (q.k == 3) metsas(dt, t); if (!W || q.k > 3) return; auto(dt, t); W.vaata(c.p.z);
     if (G.P.sc?.vaade !== vaade) sc(); Object.assign(G.P.sc, { x: c.p.x, y: 0, z: c.p.z, face: c.face, out: [c.p.x, 0, c.p.z, c.face] }); G.P.sc.cam[0] = c.face;
     b.mv = clamp((b.mv ?? 1) + (b.valge && !b.must ? -dt * 1.6 : dt * 2.2), 0, 1); must(b.mv); if (q.k != 1) { b.kald = 0; b.lai = Math.min(130, (b.lai || 2) + dt * 90); pragu(b.lai); } koht.km.textContent = q.k == 2 && b.mv < .5 ? `${Math.round(kmh())} km/h` : ''; katab(dt);
-  }
-  function varukaamera() { // for a core that does not know P.sc.vaade: the camera is set right before the picture is drawn
-    if (votme) return; let l = 0, viim = 0; votme = { vana: G.scene.onBeforeRender }; G.scene.onBeforeRender = (r, s, cam) => { if (!on() || !G.P.sc || !cam.isPerspectiveCamera) return; if ((b.nyyd || 0) != viim) { viim = b.nyyd || 0; return; } const n = performance.now() / 1000; vaade(cam, Math.min(.05, n - l), n); l = n; viim = b.nyyd; cam.updateMatrixWorld(true); };
   }
 
   // ---------- 0: by the Opel
@@ -237,7 +234,7 @@ Samm.side = G => {
     mark() { return o().k ? null : [G.car.p.x, G.car.p.y + 2.2, G.car.p.z, 'POISID OOTAVAD']; },
     start() { kohad(); b = { ooteaeg: 0 }; kell.length = 0; pidu()?.rahu?.(true); siis(1.2, () => ytle('kutse')); siis(4.2, () => raagi('P', 'miks teil sall kaasas on')); siis(6.8, () => ytle('kutse')); },
     cont() { const q = o(); kohad(); koristus(); W = null; tuleb = false; kord++; b = { ooteaeg: 0 }; if (q.k >= 1 && q.k < 4) ava(); },
-    tick(dt, t) { const q = o(); if (q.k == 0) { b.ooteaeg = (b.ooteaeg || 0) + dt; kellad(dt); } else if (q.k < 4 && on()) { varukaamera(); aste(dt, t); } },
+    tick(dt, t) { const q = o(); if (q.k == 0) { b.ooteaeg = (b.ooteaeg || 0) + dt; kellad(dt); } else if (q.k < 4 && on()) aste(dt, t); },
     opts(l) {
       const q = o(), P = (...a) => l.push(op(...a)); if (q.k == 0) { if (!b.jooksis && kasil()) { P('seo', 'Lase silmad kinni siduda', seome); P('jookse', 'Jookse minema', jookse); } return; } if (!on() || tuleb) return;
       if (q.k == 1) {
