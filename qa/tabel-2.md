@@ -29,7 +29,9 @@
 | pyyaalx | yes | Torja 390x664 and 734x343, Alx computer (also drunk) | harku first, drive to Harku | yes | F19 | 6e9fbcb |
 | lovi | yes | Kerb 390x664, Torja computer (from a new game on 06233e7) | drives to 4 homes and the bar, taxi | yes, after all 9 steps | F22 | 06233e7 |
 
-Open: uksemees rapiir taksojuht ylevaatus. Second runs of changed missions: all done. Rides, shops and bars are with another tester (QA 5).
+| rapiir | yes | Torja 390x664 and computer (Boge: not offered) | taxi, stairs, three vendors | yes, at every step (390x664) | F24 F26 | 06233e7, c8bff00 |
+
+Open: uksemees taksojuht ylevaatus. Second runs of changed missions: all done. Rides, shops and bars are with another tester (QA 5).
 
 ## Faults (none blocks a mission)
 
@@ -57,3 +59,7 @@ Open: uksemees rapiir taksojuht ylevaatus. Second runs of changed missions: all 
 - F21 (not one of my missions): from Harku, the task list offers "Telli takso, 6 €" for "Üks õlu" which cannot start; pressing does nothing, no message. level4.js `ulesUks()`, l4/osad/kaart.js `telli()`.
 - F22 (minor): Üks õlu, "Telli üks õlu" and "Telli õlu (3 €)" side by side.
 - F23: puu maha pays twice: close during the 2 s "puhu püksid puhtaks" step, continue, the reward is paid again (64 -> 84 -> 104 €). l4/lood/puumaha.js step `lopp` pays in `start()` with no `cont()`.
+- F24 (computer): rapiir duel, at 2 points "Lase tal võita" is added, the row shifts and it lands where "Tõrju" was; a repeated click throws the duel. l4/lood/rapiir.js:124.
+- F25 (computer): maketitorn, after piece 1 "Jäta seisma" lands where "PANE" was; clicking the same spot ends the tower. l4/lood/maketitorn.js:16.
+- F26: as Boge, "Telli takso" for Rapiir in the task list does nothing (same kind as F21). level4.js `ulesUks()`.
+- F27 (minor): tooliralli panel covers the bars at 734x343 (l4/osad/kontorid.js `#tk`); rapiir errand has no arrow indoors upstairs.
