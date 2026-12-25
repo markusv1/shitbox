@@ -1,6 +1,6 @@
 // Graves and memorials count as burial ground (mask 9): no gags, small talk, hitting, litter or climbing there. PAIGAD: x, z, radius; places are found by their name
 {
-  const PAIGAD = [[22365, -1695, 60]], NIMI = /kalm|surnuaed|mausoleum|memoriaal|mälestus/i;
+  const PAIGAD = [[22365, -1695, 60], [-144906, 139275, 25]], NIMI = /kalm|surnuaed|mausoleum|memoriaal|mälestus/i;
   Osa(G => {
     let l = null;
     return {
