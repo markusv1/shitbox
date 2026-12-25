@@ -44,7 +44,7 @@
       karje() { hiljem('kukk', .9, .35, 6); },
       opts(o) {
         if (!K || G.S.mode != 'play' || P.car || P.drink || P.sc && !P.sc.iste || o.length > 2) return; const sc = P.sc?.iste ? { sc: 1 } : {};
-        for (let n = 0; n < 2; n++) { const v = VASTUSED[(K.i + n) % 4]; o.push({ ...op('pihku' + n, v[0], () => { const q = K; if (!q) return; K = null; say(P, v[1], 2); G.hiljem(1.6, () => say(q.g, q.k[2], 2.8)); }), ...sc }); }
+        for (let n = 0; n < 2; n++) { const v = VASTUSED[(K.i + n) % 4]; o.push({ ...op('pihku' + n, v[0], () => { const q = K; if (!q) return; K = null; say(P, v[1], 2); G.hiljem(1.6, () => say(q.g, q.k[2], 2.8)); }), ...sc, taga: 1 }); }
       },
       tick(dt) {
         aeg += dt; const S = G.S, teh = Object.values(S.tehtud || {}).reduce((a, b) => a + b, 0), lugu = S.lugu?.id || null;
