@@ -82,7 +82,7 @@
   function takistus(K, a, b, h = 6, t = .5) { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.ceil(l / 1.1)), y = Math.min(maa(...a), maa(...b)) - 2; for (let i = 0; i < n; i++) { const p = [0, 1].map(k => lerp(a[k], b[k], i / n)), q = [0, 1].map(k => lerp(a[k], b[k], (i + 1) / n)); K.takista(Math.min(p[0], q[0]) - t / 2, y, Math.min(p[1], q[1]) - t / 2, Math.max(p[0], q[0]) + t / 2, y + 2 + h, Math.max(p[1], q[1]) + t / 2); } }
   // ---------- small helpers for things to do
   const suu = (K, x, y, z) => ({ p: K.g.localToWorld(new T.Vector3(x, y, z)) }), G = K => K.G, utle = (K, o, t, s) => G(K).say(o, t, s), mina = (K, t, s) => G(K).say(G(K).P, t, s), pick = l => l[Math.random() * l.length | 0];
-  const joo = (K, n, txt, p = 40) => { const g = G(K); if (g.S) g.S.drunk = clamp((g.S.drunk || 0) + n, 0, 70); g.fx?.('gulp'); g.add(p, txt); };
+  const joo = (K, n, txt, p = 40) => { const g = G(K); if (g.S) g.S.drunk = clamp((g.S.drunk || 0) + n, 0, 100); g.fx?.('gulp'); g.add(p, txt); };
   const osta = (K, e, kes, fn) => { if (!G(K).maksa(e)) return utle(K, kes, pick(['raha pole, häbipost on vaba', 'võlgu sai viimati Rootsi kuningas', 'kaarti ei tunne, too lehm']), 2.6); G(K).fx?.('pick'); fn(); };
   const torja = K => G(K).who == 'habe'; // no beer for him
   const hoia = (K, x, z, a, sek, pose, cam, parast) => { const g = G(K), q = g.koht?.(K, x, z, a) || { ...linn(x, z) }; if (g.P.sc) return; g.P.sc = { ...q, pose, cam, out: [q.x, q.y, q.z, q.face] }; g.hiljem(sek, () => { g.P.sc = null; parast?.(); }); };

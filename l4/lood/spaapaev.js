@@ -2,7 +2,7 @@
 // The warnings only ever come close to three. S.lugu.o: h the highest warning, one small object per step (a.. in the order of the steps). The games themselves are in spaapaev_mangud.js.
 Lugu(G => {
   const { T, W, P, V, clamp, rnd } = G, PI = Math.PI, H = PI / 2, A = Samm.rvabi(G), o = () => G.S.lugu.o, pick = A.pick, UKS = [585, -1435.9], op = A.op, so = k => o()[k] ||= {};
-  const juua = n => { G.S.drunk = clamp(G.S.drunk + n, 0, 70); }, LETT = [-3.6, 3];
+  const juua = n => { G.S.drunk = clamp(G.S.drunk + n, 0, 100); }, LETT = [-3.6, 3];
   // who plays which part; the player himself is never one of them
   const jooksja = () => A.osa('euro', 'vargas'), soudja = () => A.osa('boge', 'kerb'), pallur = () => A.osa('vargas', 'euro'), suits = () => A.osa('kerb', 'vargas'), norskaja = () => A.osa('boge', 'euro');
   // the way to a room: the first door of the shortest way
