@@ -17,6 +17,10 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 - Q12-2 small: on the Harju rink the skating buttons are gone after most runs, one has to walk 5 m back to the middle. Not repeated.
 - K-2 small: two buttons outdoors cannot be reached, by kinni.js on 01400cd: toompea "l03vile" at (5.9, 7) of the place, the nearest spot is 2.8 m away, and one at virukeskus (-14, 64.9), where nobody can stand.
 - K-3 small: the friends stand inside each other for a moment after the start and at 2 of 11 taxi stops (Patkuli, Kadriorg), 3 s later no more; in 2 of 8 small hallways two of them still do after 3 s. Measured on 01400cd.
+- **Q11-6, "blocks" for a release: the first tap on many doors does not let one in, on 01400cd, since 9e179ae.** A short black, still outside; the second tap works, in some rooms at the wrong door. linn.js peidaSees() (line 457) reads shapes that line 432 throws away after drawing. #test does not draw before the door, so no check saw it. Both places checked in the code; being repeated in the plain page.
+- Q11-2 hurts: T1 bowling, from the second throw on the friends stand in front of the lens (bd4ff43, not looked at on 42809fb). Not repeated.
+- Q11-3 hurts: Kaubamaja, "Mine trepist alla": the player cannot be seen on the landing until he has walked 4 m (42809fb). Not repeated.
+- Q11-4, Q11-5 small: a wrong picture for a quarter of a second at three crossings; Hotell Viru changes colour at 400 m and has no VIRU letters from afar.
 - Q4-13 hurts on an iPhone, read from the code only: level4.html, level2.html and index.html have no viewport-fit=cover, so every env(safe-area-inset-*) in them is 0. Safari then leaves a stripe beside the notch sideways, and the home bar may lie over the lower edge of the buttons. Adding cover needs the insets for the stick, street name and score at the same time. To be looked at on the owner's phone.
 - Q6-7 small: some streets end at a house that stands over them on the map. Repeated on 3c13b1d for Tatari tn (215, 340); Pagari is not clear in my picture. Whether they are open in reality is not checked.
 
