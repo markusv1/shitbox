@@ -41,3 +41,4 @@ Being played: savisaar uksemees tooliralli rapiir lovi trenn pyyaalx taksojuht v
 - F13: lasnaohtu, on a phone the fight header covers Elu/Stress/Kusi. l4/lood/lasna_kaklus.js:50.
 - F14: lasnaohtu, peace step: buttons only within 3.4 m of the box, the arrow is hidden within 7 m of Suur Triip, so one can stand with neither. l4/lood/lasna.js step 'rahu'.
 - F15: meekook, at the bench two identical "Söö meekook ära" buttons; one finishes, the other just eats the cake (10 € for a new one). l4/lood/meekook.js.
+- **B1 (BLOCKS trenn):** close and continue during "leia poisid üles": Kak is under the floor (y 0.5, hall 37.8), no model, no button. l4/lood/trenn.js `peita()` / level4.js:141 `put`. Checked twice on 436cd4a.
