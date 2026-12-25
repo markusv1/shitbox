@@ -16,7 +16,7 @@ Level 5 (`eesti.html`) is level 4 with the whole country around Tallinn: the sam
 
 ## Where the houses are
     node tools/l5/leia.js "3660,46798,150"      houses, roads and water within 150 m of a place in the map data: ETAK id, kind, style, floors, height, outline
-A handmade place that replaces a real house lists its id in `etak` and builds its walls on the real outline (collisions come from what you build). `y = 0` of the place is the ground at its x, z; the ground around can differ, see `G.W.ground` in LIIDES.md.
+A handmade place that replaces a real house lists its id in `etak` and builds its walls on the real outline (collisions come from what you build). With `jata: true` and `sees` the house stays and its doors are still painted on it, but they get no button: put your `K.uks` on the house's own door. `y = 0` of the place is the ground at its x, z; the ground around can differ, see `G.W.ground` in LIIDES.md.
 
 A house of your style: `node tools/l5/leia.js "x,z,3000" | grep " rehi "`. The pilot area is Rapla (about x 3660, z 46800), Alu (2100, 44900), Hagudi (4570, 40300). The whole country is converted for trying out into `l5/koik/` (not in git): add `ANDMED=l5/koik/` before `leia.js` and `--andmed=l5/koik/` to `pilt.js`. Tartu 117210,113699; Narva 196047,-1572; Pärnu -12923,116232; Kuressaare -129863,130663; Võru 135797,172158; Setomaa 169002,175956; Mustvee 128358,61289.
 
