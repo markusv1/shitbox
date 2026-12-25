@@ -79,7 +79,10 @@ def ruut(x, z): return math.floor(x / S), math.floor(z / S)
 def sees(g): return LAIEM.intersects(g)
 
 # corrections by hand: maa [grid x, grid z (16 m steps), old, new] in decimetres, puud boxes without map trees, sillutis points in ponds that are really paving
-KASI = json.load(open(SIIN + '/kasitsi.json'))
+# nimetud: houses, nimetud_kohad: places [x, z] whose name is or holds a private person's name or an event. Only ids here, never the names. New OSM data brings new names: read them all again
+KASI = json.load(open(SIIN + '/kasitsi.json')); NIMETUD = set(KASI['nimetud'])
+KEELATUD = re.compile(r'''www\.|https?:|@|\w\.(ee|com|org|net|eu|lv|fi|ru|app|io)\b|\d[\d ]{5,}\d|\bFIE\b|\b(dr|prof)\.? |notar|advokaa|vandetõlk|loomaarst|permanently closed|\|''', re.I)
+def avalik(n): return 0 if not n or KEELATUD.search(n) else n
 
 # ---------- water
 print('water')
@@ -182,12 +185,17 @@ print('kinds')
 def arv(v):
     try: return float(v)
     except (TypeError, ValueError): return 0
+osad = C.Counter()
+for b in B: osad[(b['e'].get('ehr_gid') or str(b['id'])).split('-')[0]] += b['A']
 for b in B:
     p, e, A = b['p'], b['e'], b['A']; H = arv(p['korgus_m']); H2 = arv(e.get('korgus')); f = int(arv(e.get('max_korruste_arv'))); o = b.get('osm', {}); of = int(arv(o.get('building:levels')))
     kood = (e.get('kaos_kood_peamine') or '')[:5]; nim = (e.get('nimetus') or '').lower(); ty = p['tyyp_tekst']
     if not H and 2 < H2 < 130: H = H2
     if not H and arv(o.get('height')): H = arv(o['height'])
     if abs(H2 - H) < 1.2 and H2: H = H2
+    gid = (e.get('ehr_gid') or '').split('-')[0]; yy = arv(e.get('esmane_kasutus')); net = arv(e.get('suletud_netopind')); b['reg'] = (f, H2, net)
+    if H and liiga_madal(yy, not yy and (gid >= '1208' or e.get('seisund') == 'Püstitamisel'), f, H, H2, net, A, osad[gid]): PAR[b['lo']]['measured while being built, height from the register'] += 1; H = H2; b['fix'] = 'madal'; b.update({'Y': 2022} if not yy and b['id'] > 7000000 else {})
+    elif H and not f and of >= 3 and A > 100 and H < of * 2.2 - 1.5: PAR[b['lo']]['measured while being built, height from OSM floors'] += 1; H = of * 3 + 1; b['fix'] = 'osm'
     b['a'] = asum(b['x'], b['z']); small = ty.startswith('Kõrval') or ty == 'Vare'
     if not f: f = of
     if H and f and f > 1 and f * 2.2 > H + 1.5: PAR[b['lo']]['floors cut to fit the height'] += 1; f = max(1, int(H / 2.7))
@@ -196,13 +204,20 @@ for b in B:
     if ty == 'Vare': f = max(1, round(H / 5)); H = min(H, 25)
     H = max(H, 2.2); b['on'].sort(); a = next((q[3] for q in b['on'] if q[3] and (q[0] < 2 or len(b['on']) < 4)), None)
     b['k'] = KASITSI.get(b['id']) or kind(kood, nim, ty, A, f, H, o.get('building'), a if a else o.get('amenity'), ASUMID[b['a']][0])
-    if b['k'] in ELU and H / f > 6: f = max(1, round((H - 2) / 3))
+    if b['k'] in ELU and H / f > 6: f = max(1, min(round((H - 2) / 3), b['reg'][0] + 1 if b['reg'][0] else 99))      # high roofs and half cellars: never more than one floor over the register
     if b['k'] == 'garaaz' and A < 60 or b['k'] == 'kuur': f = min(f, 2)
     if b['k'] == 'kuur' and H > (6.5 if A > 40 else 4.5): H = 4.5 if A > 40 else 3.2; PAR[b['lo']]['shed too high, lowered'] += 1
     if b['k'] == 'garaaz' and A < 130 and H > 6.5: H = 5
     if ASUMID[b['a']][0] == 'Vanalinn' and b['k'] == 'muu' and f == 1: f = max(1, round((H - 2) / 3.4))
     b.update(f=min(f, 60), H=H, y=int(arv(e.get('esmane_kasutus'))))
     if not 1200 < b['y'] < 2028: b['y'] = 0
+vl = [b for b in B if ASUMID[b['a']][0] == 'Vanalinn' and b['A'] > 60]; vt = STRtree([Point(b['x'], b['z']) for b in vl]); korg = [b['H'] for b in vl]
+for b in B:
+    v = ASUMID[b['a']][0] == 'Vanalinn'; n = [korg[i] for i in vt.query(Point(b['x'], b['z']).buffer(45)) if vl[i] is not b] if v else []; n = float(np.median(n)) if len(n) > 2 else 0; (f, H2, net) = b['reg']
+    if b['p']['tyyp_tekst'] == 'Vare' or 'fix' in b: continue
+    h = liiga_korge(b['k'], f, b['H'], H2, net, b['A'], v, n)
+    if not f and v and b['k'] not in KORGE_OK and b['A'] < 120 and n and b['H'] > max(20, n * 1.7): f = min(b['f'], 2); h = f * 3.2 + 2
+    if h and h < b['H'] - 1: b['H'] = h; b['f'] = f; b['fix'] = 'korge'; PAR[b['lo']]['laser hit a tower, trees or the next house, lowered'] += 1
 for grp in ({'korter'}, {'eramu', 'ridaelamu'}, None):
     q = [b for b in B if grp is None or b['k'] in grp]; w = [b for b in q if b['y']]
     if not w: continue
@@ -221,12 +236,13 @@ for b in B:
     if y != b['Y'] and b['y']: b['y'] = 0; PAR[b['lo']]['filler year taken out'] += 1
     nm = next((q[2] for q in b['on'] if not (q[4] == 'office' and b['k'] not in ('kontor', 'avalik'))), 0)
     if nm and len(set(q[2] for q in b['on'])) > 6 and b['on'][0][0] == 2: nm = 0
-    uus, valjast = nimest(b['k'], NIMI.get(b['id'], nm) or '', b['f'], b['A']) if b['id'] not in KASITSI else (b['k'], False); enne = b['k']
+    uus, valjast = nimest(b['k'], NIMI.get(b['id'], nm) or '', b['f'], b['A']) if b['id'] not in KASITSI else (b['k'], False); enne = b['k']; uus = LIIK_KASITSI.get(b['id'], uus)
     if uus != enne: PAR[b['lo']]['kind from the name'] += 1; b['k'] = uus
     b['Y'] = y; S_ = lambda k: stiil(k, b['Y'], b['f'], b['A'], ASUMID[b['a']][0], b['H'], (b['e'].get('nimetus') or '').lower(), kivine(b), b['p']['tyyp_tekst'], b['L'], LINNAOSAD[b['lo']]); b['s'] = S_(enne)
     if valjast and b['s'] != 'paekivi': b['s'] = S_(uus)
+    b['s0'] = b['s']; b['s'] = STIIL_KASITSI.get(b['id'], b['s'])        # s0: the doors stay where they were
     b['st'], b['nr'] = aadress(b['p']['ads_lahiaadress'] or (b['e'].get('taisaadress') or '').split(', ')[-1] if b['p']['ads_lahiaadress'] else '')
-    b['n'] = NIMI.get(b['id'], nm); m = (b['p']['ads_lahiaadress'] or '').split('//')[1:]; b['muu'] = ', '.join(' '.join(map(str, aadress(q))) for q in m[:3])
+    b['n'] = NIMI.get(b['id'], 0 if b['id'] in NIMETUD else avalik(nm)); m = (b['p']['ads_lahiaadress'] or '').split('//')[1:]; b['muu'] = ', '.join(' '.join(map(str, a)) for a in map(aadress, m[:3]) if a[1])
 
 # ---------- roads
 print('roads')
@@ -316,7 +332,7 @@ def uksed(i, b):
         if best and all(math.dist(best[1:3], q[:2]) > 2 for q in out): out.append(best[1:])
     if out: PAR[b['lo']]['door from OSM'] += 1; return out
     q = Point(b['x'], b['z']); g, te = lahim(q, b['st'])
-    tk = b['k'] == 'korter' and b['s'] in ('hrustsovka', 'paneel9', 'paneel16', 'tellis', 'uuskorter', 'stalin') and b['L'] > 24
+    tk = b['k'] == 'korter' and b['s0'] in ('hrustsovka', 'paneel9', 'paneel16', 'tellis', 'uuskorter', 'stalin') and b['L'] > 24
     if tk:                                                       # staircases open to the yard road of the block
         y = [TEED[k] for k in teet.query(b['g'].buffer(28)) if TEED[k][0] == 2 and not TEED[k][2] and TEED[k][4].distance(b['g']) < 28]
         if y: te = min(y, key=lambda t: t[4].distance(b['g'])); g = te[4]
@@ -339,7 +355,7 @@ def uksed(i, b):
         e = best[5]; vs = (best[1], best[2]); D = []             # all walls that look the same way as the chosen one
         for f in E:
             if f[5] * e[5] + f[6] * e[6] > .97 and f[4] > 2.5: D.append(f)
-        D = D or [e]; ax, az = -e[6], e[5]; pr = lambda x, z: x * ax + z * az; lo = min(min(pr(f[0], f[1]), pr(f[2], f[3])) for f in D); hi = max(max(pr(f[0], f[1]), pr(f[2], f[3])) for f in D); n = max(1, round((hi - lo) / (15.5 if b['f'] == 5 and b['s'] == 'paneel9' else TREPIKODA.get(b['s'], 14)))); o = []
+        D = D or [e]; ax, az = -e[6], e[5]; pr = lambda x, z: x * ax + z * az; lo = min(min(pr(f[0], f[1]), pr(f[2], f[3])) for f in D); hi = max(max(pr(f[0], f[1]), pr(f[2], f[3])) for f in D); n = max(1, round((hi - lo) / (15.5 if b['f'] == 5 and b['s0'] == 'paneel9' else TREPIKODA.get(b['s0'], 14)))); o = []
         for k in range(n):
             at = lo + (hi - lo) * (k + .5) / n; bst = None
             for f in D:
@@ -416,6 +432,7 @@ if PUUD:                                                         # not in walls,
     PUUD = ok
 ASJAD = []
 def asi(t, x, z, a=None, n=0, *m):
+    if isinstance(n, str): n = 0 if any(math.hypot(x - u, z - v) < .3 for u, v in KASI['nimetud_kohad']) else avalik(n)
     if not ALA.contains(Point(x, z)): return
     if a is None:                                                # turned to the nearest road
         q = Point(x, z); g, te = lahim(q, '', 40); a = 0
@@ -463,11 +480,16 @@ TANAVAD = {}
 def tan(n):
     if not n: return -1
     return TANAVAD.setdefault(n, len(TANAVAD))
+TALUD = set(); teenimed = {t[3] for t in TEED}
+def majatan(b):                                                  # an address without a number that is no road is the name of a farm or plot: not shown, its place in the list stays empty
+    i = tan(b['st'])
+    if i >= 0 and not b['nr'] and b['st'] not in teenimed: TALUD.add(b['st']); return -1
+    return i
 KAST = {t: box(t[0] * S, t[1] * S, t[0] * S + S, t[1] * S + S) for t in VALIK}; kt = list(KAST); kp = STRtree([KAST[t] for t in kt])
 W = {t: dict(h=[], b=[], r=[], a=[], t=[], o=[], p=[]) for t in VALIK}
 def rel(t, q): return [round((v - t[k % 2] * S) * 10) for p in q for k, v in enumerate(p)]
 for b in B:
-    t = b['t']; W[t]['b'].append([b['id'], K[b['k']], ST[b['s']], b['f'], round(b['H'] * 10), b['y'], tan(b['st']), b['nr'], b['n'], [v for x, z, nx, nz in b['u'] for v in (*rel(t, [(x, z)]), round(math.degrees(math.atan2(nx, nz))) % 360)], rel(t, list(b['g'].exterior.coords)[:-1]), b['a'], *([b['muu']] if b['muu'] else [])])
+    t = b['t']; W[t]['b'].append([b['id'], K[b['k']], ST[b['s']], b['f'], round(b['H'] * 10), b['y'], majatan(b), b['nr'], b['n'], [v for x, z, nx, nz in b['u'] for v in (*rel(t, [(x, z)]), round(math.degrees(math.atan2(nx, nz))) % 360)], rel(t, list(b['g'].exterior.coords)[:-1]), b['a'], *([b['muu']] if b['muu'] else [])])
 # roads: pieces of the same kind glued together between junctions, cut at the tile borders; bridges and tunnels stay whole
 grp = C.defaultdict(list); solm = C.Counter()
 for c, w, l, n, g in TEED:
@@ -547,7 +569,7 @@ for t, w in W.items():
     suur[t] = kiri(f't/{t[0]}_{t[1]}.json', w)
 tl = C.Counter(b['lo'] for b in B)
 KOKKU = {n: dict(allikas=ALLIKAS[i], tiles=tl[i]) for i, n in enumerate(LINNAOSAD)}
-kiri('linn.json', dict(v=1, tanavad=list(TANAVAD), linnaosad=LINNAOSAD, asumid=ASUMID, tiles=sorted([t[0], t[1], len(W[t]['b'])] for t in VALIK), kokku=KOKKU))
+kiri('linn.json', dict(v=1, tanavad=['' if n in TALUD else n for n in TANAVAD], linnaosad=LINNAOSAD, asumid=ASUMID, tiles=sorted([t[0], t[1], len(W[t]['b'])] for t in VALIK), kokku=KOKKU))
 json.dump(dict(maha={LINNAOSAD[k]: v for k, v in MAHA.items()}, par={LINNAOSAD[k]: v for k, v in PAR.items()}, muu=P2), open(SIIN + '/aruanne.json', 'w'), ensure_ascii=False, indent=1)
 
 # ---------- far skyline: high houses one by one, the rest melted into blocks of a third of a tile
