@@ -11,14 +11,14 @@ Tehtud käsitsi: klahvide või pulgaga, ainult ekraanil pakutud nupud, päris s�
 | kutsu | summmoni Kalevipoeg | kõik | hiis | | | | |
 | kalev | otsi üles Kalevipoja asjad | kõik | kutsu | | | | |
 | planks | vii Kalevipojale lauad | kõik | kalev | | | | |
-| pickle | otsi metsast Viru Vägevat | kõik | | | | | |
-| vlaud | pane Vägev lauale | kõik | pickle | | | | |
-| znero | too magamistoast pealekas | kõik | vlaud | | | | |
-| zlaud | pane pealekas lauale | kõik | znero | | | | |
-| kamp | kutsu poisid jooma | kõik | zlaud, Bogel ja Torjal pitsid | | | | |
-| laud | shot o clock | kõik | kamp | | | | |
-| prapla | sõida Rapla poodi | Boge, Torja | | | | | |
-| pkoju | too pitsid lauale | Boge, Torja | prapla | | | | |
+| pickle | otsi metsast Viru Vägevat | kõik | | jah | Boge: telefon, arvuti | esimesed 40 s ainult vihje, siis nool viis kohale (nii mõeldud) | - |
+| vlaud | pane Vägev lauale | kõik | pickle | jah | Boge: telefon, arvuti | nool hüppas haige peale; "trepist" õues | 8b306bec |
+| znero | too magamistoast pealekas | kõik | vlaud | jah | Boge: telefon, arvuti | nool hüppas haige peale | 8b306bec |
+| zlaud | pane pealekas lauale | kõik | znero | jah | Boge: telefon, arvuti | trepist alla jäi kinni; nool hüppas haige peale | b363b108, 8b306bec |
+| kamp | kutsu poisid jooma | kõik | zlaud, Bogel ja Torjal pitsid | jah | Boge: telefon, arvuti | stress tappis poisse otsides | 35adb90c, 8b306bec |
+| laud | shot o clock | kõik | kamp | jah | Boge: telefon, arvuti | - | - |
+| prapla | sõida Rapla poodi | Boge, Torja | | jah | Boge: telefon, arvuti | nool kordas "(enne: too pitsid)"; poes noolt pole, ainult nupud | 8b306bec |
+| pkoju | too pitsid lauale | Boge, Torja | prapla | jah | Boge: telefon, arvuti | sama korduv "enne" tekst | 8b306bec |
 | calm | vii Poinssile õllekast | peale Alxi | | | | | |
 | sein | anna Poinssile 3 Laudurit | peale Alxi | | | | | |
 | habe | vii Farjale marju, piima ja liha | peale Torja | | | | | |
@@ -27,10 +27,10 @@ Tehtud käsitsi: klahvide või pulgaga, ainult ekraanil pakutud nupud, päris s�
 | bauto | pane Boge autokasti ja sõida tiiki | peale Boge | | | | | |
 | anaine | viska naine tünni ja mine järele | Alx | | | | | |
 | akatus | hüppa katuselt järve | Alx | | | | | |
-| bkeris | mine sauna ja vaata mis juhtub | Boge | | | | | |
-| b112 | kutsu kiirabi | Boge | bkeris | | | | |
-| bpalja | võta püksid jalast | Boge | b112 | | | | |
-| barst | ütle kiirabile et oled arst | Boge | bpalja | | | | |
+| bkeris | mine sauna ja vaata mis juhtub | Boge | | jah | Boge: telefon, arvuti, külili | - | - |
+| b112 | kutsu kiirabi | Boge | bkeris | jah | Boge: telefon, arvuti, külili | "trepist" pükste juures samal korrusel | 8b306bec |
+| bpalja | võta püksid jalast | Boge | b112 | jah | Boge: telefon, arvuti, külili | - | - |
+| barst | ütle kiirabile et oled arst | Boge | bpalja | jah | Boge: telefon, arvuti, külili | stress tappis ülesande lõpus | 35adb90c, 8b306bec |
 | jook | joo õlu ära | kõik | | | | | |
 | music | pane muss käima | kõik | | | | | |
 | kott | otsi üles spordikott | kõik | | | | | |
