@@ -74,13 +74,13 @@ const Pits = {
     function roll(dt) { // no brakes: straight into the shop
       const c = car, x = c.p.x - R.X; c.s = Math.max(c.s, 7); c.face = clamp((1.2 - x) * .25, -.6, .6); c.p.x += (R.X + 1.2 - c.p.x) * Math.min(1, dt * 3); c.p.z += c.s * dt; c.p.y = R.Y + .05; c.tilt *= 1 - Math.min(1, dt * 5); if (c.p.z > b.zc - 3.9) { fx('smash'); bang(V(R.X, R.Y + .8, b.zc - 1.6), 30); for (let i = 0; i < 24; i++) puff(V(R.X + rnd(-4, 4), R.Y + rnd(1, 3), b.zc + 3.6), 1, pick([0xd6342c, 0xf3c22b, 0x1f6fc4]), { sp: 1.4, up: 2, s: .09 }); toast('RAPLA POOD', 'huge'); add(200, 'parkisid poodi sisse'); enter(2); fade = 0; shake = .5; }
     }
-    function step(n) { const s = st(); s.n = n; sT = 0; li = 0; if (n <= 3) { gr.o.visible = true; gr.v = 0; gr.p.set(R.X + 2.5, R.Y, b.zc - 1.3); } else gr.o.visible = false; b.lone.visible = n >= 5; flask.visible = n >= 5 && n <= 7; if (n == 3) add(20, 'mummo sai kommi'); }
+    function step(n) { const s = st(); s.n = n; sT = 0; li = 0; if (n <= 3) { gr.o.visible = true; gr.v = 0; gr.p.set(R.X + 2.5, R.Y, b.zc - 1.3); } else gr.o.visible = false; b.lone.visible = n >= 5; flask.visible = n >= 5 && n <= 7; }
     function shop(dt, t) { const s = st(), l = SHOP[s.n][0]; sT += dt; while (li < l.length && sT >= l[li][0]) { const [, w, x] = l[li++]; say(who(w), x, 2.2); if (s.n == 4 && li == 3) { b.lone.visible = true; fx('clank'); } if (/klõmm|teine|viies/.test(x)) { fx('gulp'); ev.sip = 1.3; } } if (s.n == 3 && sT > 1.6) { gr.p.z -= 7 * dt; gr.v = 1; if (!ev.bell) { ev.bell = 1; fx('ring'); } } ev.sip = Math.max(0, (ev.sip || 0) - dt); }
     const wait = () => { const [l] = SHOP[st().n]; return sT > l[l.length - 1][0] + 1; };
     function opts() {
       const s = st(); if (s?.k != 2 || ev.roll || !wait()) return []; const n = s.n, next = f => () => { f?.(); fx('pick'); step(n + 1); };
       if (n == 9) return [op('laota', SHOP[9][1], () => { fx('clank'); did('prapla'); enter(3, R.Z1 - 14); toast('KOJU, ära auku sõida', 'huge'); say(pal(), 'ma hoian pitse', 3); })];
-      return [op('pood', SHOP[n][1], next(n == 8 ? () => add(150, 'said pitsid tasuta') : null))];
+      return [op('pood', SHOP[n][1], next(n == 8 ? () => add(150, 'said pitsid tasuta') : n == 2 ? () => add(20, 'mummo sai kommi') : null))];
     }
     function pose(t) { // bodies, car and the rest of the scenery
       const s = st(), g = pal(), m = g.m, inS = s.k == 2 && !ev.roll; car.g.position.copy(car.p); car.g.rotation.set(car.tilt, car.face, 0, 'YXZ'); car.wheels.forEach(w => w.rotation.x += car.s * .066); car.sw.rotation.z = -G.stick()[0]; P.p.copy(car.p); P.face = car.face; m.g.visible = G.me.g.visible = true;
@@ -106,7 +106,7 @@ const Pits = {
         if (go && ready() && S.mode == 'play' && !S.pitsN) { S.pitsN = 1; nag(); }
       },
       reset() { off(); if (st() && st().k < 5) G.S.pits = null; if (sgn) sgn.visible = false; setCups(); },
-      cont() { const s = st(); setCups(); if (!need()) return; G.crew.forEach(g => { if (g.pt == 'seat') g.pt = ''; }); if (s && s.k > 0 && s.k < 4) { P.p.set(...s.car); begin(true); } },
+      cont() { let s = st(); if (s) { const n = (v, a, b, d) => Number.isFinite(v) ? clamp(v, a, b) : d; s = G.S.pits = s.k > 0 ? { k: n(s.k, 1, 5, 1) | 0, n: n(s.n, 0, SHOP.length - 1, 0) | 0, z: n(s.z, R.Z0, R.Z1, 0), left: n(s.left, 0, NEED, NEED) | 0, kain: !!s.kain, car: Salv.nums(s.car, 3) ? s.car.slice(0, 3) : [SIGN.x - 6, 0, 26] } : null; } setCups(); if (!need()) return; G.crew.forEach(g => { if (g.pt == 'seat') g.pt = ''; }); if (s && s.k > 0 && s.k < 4) { P.p.set(...s.car); begin(true); } },
       live: k => k == 'prapla' ? on ? '' : ' (silt on tee ääres järve taga)' : st() && st().k > 2 ? st().left ? ` (terveid ${st().left}/${NEED})` : ' (Boge proovitopsid)' : ''
     };
     // on foot with the glasses: a little board of them in the hand

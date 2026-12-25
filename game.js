@@ -605,7 +605,7 @@
     take(g) { const c = cargo(), s = petS; if (c) { c.held = 0; c.p.copy(c.home); landMan(c); } if (g === boge) { dress(true); if (s) { s.p.copy(g.p); s.state = 'fly'; } } Object.assign(g, { held: 0, fly: 0, tub: 0, ko: 0, hk: 0, pt: '', st: '', tm: 0, flex: 0, cheer: 0, limp: 0, side: 0, jt: 0 }); g.v.set(0, 0, 0); g.m.torso.scale.z = 1; } }); // the friend, whatever he was doing
   function noPits() { return pits.need(); } function tickPits(dt, t) { pits.tick(dt, t); } function pitsReset() { pits.reset(); } const pitsSave = () => null; function pitsCont(d) { pits.cont(); } // S.pits is saved with S
   LIVE.prapla = () => pits.live('prapla'); LIVE.pkoju = () => pits.live('pkoju');
-  function pitsFrame(dt, t) { if (S.mode == 'play') { P.cheer = Math.max(0, (P.cheer || 0) - dt); pits.frame(dt, t); if (!pits.on) return; if ((savT -= dt) < 0) { savT = 5; save(); } } tickParts(dt); W.setTime(S.endless ? S.t % NIGHT / NIGHT : S.t / NIGHT, P.p); pits.camera(dt, t); Sound.update(.3, true); Sound.loops(false, S.mode == 'play' ? car.s : null, 0); hud(dt); R.setRenderTarget(null); R.render(scene, cam); }
+  function pitsFrame(dt, t) { if (S.mode == 'play') { P.cheer = Math.max(0, (P.cheer || 0) - dt); pits.frame(dt, t); if (!pits.on) return; if ((savT -= dt) < (S.score == savN ? 0 : 4.6)) save(); } tickParts(dt); W.setTime(S.endless ? S.t % NIGHT / NIGHT : S.t / NIGHT, P.p); pits.camera(dt, t); Sound.update(.3, true); Sound.loops(false, S.mode == 'play' ? car.s : null, 0); hud(dt); R.setRenderTarget(null); R.render(scene, cam); }
   const carOpts = () => [op('out', 'Tule autost välja', leaveCar), ...pits.carOpts()]; Object.assign(more, { pits, carOpts });
 
   // ---------- loose things to knock around
