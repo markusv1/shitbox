@@ -53,7 +53,7 @@
       lahku() { B.vait(); if (!B.kaib) return; B.kaib = 0; for (const k of ['side', 'prisma']) Samm[k]?.vana?.(); V.voistlus?.kao?.(); }, // no story any more, by its end or through the menu: the steps take away what they left on the screen
       kontrolli() { const q = G.ALL[G.who], on = B.paljas; if (q && on != (!!q.m && q.m === ihu[G.who])) B.alasti(on); },
       // what a step should have left behind, for jumps and for steps that are not there yet
-      taida(id) { const s = B.s; if (id == 'joud' && !s.punktid) { s.punktid = Object.fromEntries(VIIS.map(k => [k, 22 + Math.random() * 60 | 0])); } if (id == 'joud' && !s.voit) s.voit = VIIS.reduce((a, b) => (s.punktid[b] || 0) > (s.punktid[a] || 0) ? b : a); if (id == 'prisma') { if (!G.pagas?.length) { G.pagas ||= []; G.pagas.push(...OST); } s.arve ??= 87; } if (id == 'side') s.arvas ??= 0; if (id == 'mets') { s.metsas ??= 960; s.kaod ??= []; s.riie ??= 0; } }
+      taida(id) { const s = B.s; if (id == 'joud' && !s.punktid) { s.punktid = Object.fromEntries(VIIS.map(k => { const j = G.jaks(k); return [k, (j.raud * 3 + j.keha * 2) * 4 + Math.random() * 4 | 0]; })); } if (id == 'joud' && !s.voit) s.voit = VIIS.reduce((a, b) => (s.punktid[b] || 0) > (s.punktid[a] || 0) ? b : a); if (id == 'prisma') { if (!G.pagas?.length) { G.pagas ||= []; G.pagas.push(...OST); } s.arve ??= 87; } if (id == 'side') s.arvas ??= 0; if (id == 'mets') { s.metsas ??= 960; s.kaod ??= []; s.riie ??= 0; } }
     };
     return B;
   }
