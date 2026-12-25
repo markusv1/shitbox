@@ -54,6 +54,19 @@ def nimest(k, nimi, f, A):                                       # -> kind, and 
         if k in vana and f <= fm and A <= Am and re.search(w, nimi.lower()): return uus, k in ('garaaz', 'kuur', 'ladu', 'tehno', 'toostus') or uus in ('tankla', 'jaam', 'tehno') or uus == 'pood' and A > 2200
     return k, False
 
+# Laser height against the building register. f: floors of the register (0 none), H: laser, H2: height in the register (0 none), net: net floor area, A: footprint, Ap: footprint of all parts of the same building
+def liiga_madal(y, uus, f, H, H2, net, A, Ap):                   # measured while the house was still being built
+    if f < 2 or not (y >= 2017 or uus) or not f * 2.4 <= H2 <= f * 5.5 or H > H2 * .75: return False
+    return Ap * f * .8 <= net * 1.15 if Ap > A * 1.05 else net >= A * f * .55 or H <= 5 and H2 >= 9
+KORGE_OK = {'kirik', 'kultuur'}; HALL = {'toostus', 'ladu', 'sport', 'jaam', 'avalik', 'tehno', 'ehitus', 'parkla', 'muu_vare'}
+def liiga_korge(k, f, H, H2, net, A, vanalinn, naabrid):          # the laser hit a tower, trees or the next house. naabrid: median height within 45 m, only in the Old Town. -> the right height or 0
+    if not f or k in KORGE_OK: return 0
+    if H2 > 2.5: return H2 if f * 2.2 <= H2 and H > H2 + 5 and H > H2 * 1.5 else 0
+    if k in HALL or net and net > A * f * 1.3: return 0
+    uus = f * 3.2 + (4 if vanalinn or k in ('eramu', 'korter', 'ridaelamu') else 1.5)
+    if H > f * 4.5 + 9 or k in ('eramu', 'korter', 'ridaelamu') and not vanalinn and H > f * 3.6 + 8 or naabrid and H > naabrid * 1.5 and H > f * 3.6 + 7: return uus
+    return 0
+
 ELU = {'korter', 'eramu', 'ridaelamu'}
 PUIDUALA = {'Kalamaja', 'Pelgulinn', 'Kopli', 'Karjamaa', 'Sitsi', 'Kassisaba', 'Kelmiküla', 'Uus Maailm', 'Kitseküla', 'Luite', 'Tatari', 'Veerenni', 'Juhkentali', 'Keldrimäe', 'Kadriorg', 'Raua', 'Torupilli', 'Kompassi', 'Sibulaküla', 'Tõnismäe', 'Lilleküla', 'Tondi', 'Sikupilli', 'Kurepõllu', 'Uuslinn', 'Paljassaare', 'Merimetsa', 'Pelguranna', 'Mõigu', 'Sadama', 'Nõmme', 'Hiiu', 'Kivimäe', 'Pääsküla', 'Rahumäe', 'Järve', 'Männiku', 'Liiva'}
 VANAD_KESKLINNAD = {'Vanalinn', 'Südalinn', 'Tõnismäe', 'Kompassi', 'Raua', 'Kadriorg', 'Tatari', 'Sibulaküla', 'Maakri', 'Sadama', 'Keldrimäe', 'Torupilli', 'Uus Maailm', 'Kassisaba', 'Kelmiküla', 'Kalamaja'}
