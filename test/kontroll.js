@@ -92,6 +92,12 @@ const WHO = ['habe', 'kerb', 'euro', 'vargas', 'boge'], bad = [];
     for (var [nimi, x, y, z] of [['sillal', 13.6, .12, 7.4], ['ülakorrusel', 1.8, 3.25, -1.4], ['rõdul', 7, 3.25, 0], ['trepil', -2.8, 2, -3.8], ['õues', -1, .05, 13.5]]) { G.P.p.set(x, y, z); G.P.v.set(0, 0, 0); G.step(.5); var enne = G.P.p.y; G.save(); uuesti(); if (Math.abs(G.P.p.y - enne) > .3) return `${nimi}: enne ${enne.toFixed(2)}, pärast ${G.P.p.y.toFixed(2)}`; }
     G.save(); var d = JSON.parse(localStorage.getItem('shitbox.save')); d.p = [13.6, -1.82, 7.4, 0]; localStorage.setItem('shitbox.save', JSON.stringify(d)); uuesti(); return G.P.p.y > 0 || 'jäi silla alla ' + G.P.p.y;
   }); must(r === true, r); }, false);
+  // down the stairs in short steps: the floor beside the stair hole used to catch the head and hold him there
+  await run('level 1 trepist alla lühikeste sammudega', '#test', async p => { var r = await p.evaluate(() => {
+    var G = game, P = G.P, K = G.key; G.setWho('kerb'); G.start(true); G.step(.3);
+    for (var z of [-4.05, -3.8]) for (var x = -3.38; x < -3; x += .07) { G.S.stress = 5; P.p.set(x, 1.7, z); P.v.set(0, 0, 0); G.cv.yaw = -Math.PI / 2; G.step(.5); for (var n = 0; n < 60 && P.p.x > -4.9; n++) { K.KeyW = true; G.step(.07); K.KeyW = false; G.step(.2); } if (P.p.x > -4.9) return `jäi kinni: ${P.p.x.toFixed(2)} ${P.p.y.toFixed(2)}`; }
+    return true;
+  }); must(r === true, r); }, false);
   await run('level 2 Geg ja Kalevipoeg', 'level2.html#test', async p => { must(await p.evaluate(() => {
     const G = game, c = G.car, until = (f, n) => { while (!f() && n-- > 0) G.step(.1); return f(); }; G.start(); G.S.k = 11; G.S.fix = 7; c.live = 1; c.p.set(G.W.cx(3240) - 1.8, 0, 3240); G.P.car = false; G.P.p.copy(G.loc(1.9, .3)); G.step(.1); G.op('rooli'); G.skip(); c.p.set(G.W.cx(G.geg.p.z) - 2, 0, G.geg.p.z + 9); G.step(.2); if (G.S.k != 14) return false;
     c.p.z -= 13; c.s = 0; G.step(.1); G.op('geg'); if (!until(() => G.S.k == 16, 200)) return false; c.p.set(G.W.cx(G.W.tz + G.PAST + 2) - 1.8, 0, G.W.tz + G.PAST + 2); G.step(.1); if (G.S.k != 17 || !until(() => G.kal.st == 'jookseb' && G.kal.t > 2.2, 300)) return false; G.op('kiirem'); G.step(.3); G.op('kiirem'); if (!until(() => G.S.k == 16 && G.S.kal, 800)) return false;
