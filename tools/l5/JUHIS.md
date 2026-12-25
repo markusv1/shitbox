@@ -9,12 +9,15 @@ Level 5 (`eesti.html`) is level 4 with the whole country around Tallinn: the sam
 
 ## Files
 - A handmade place: `l5/kohad/<id>.js`, one `Koht({...})`. The whole file inside `{ }`. Ids start with the town (`rapla_kirik`) so they never collide with Tallinn's.
+- Styles of houses: facades `l5/fassaad/<name>.js`, insides `l5/sees/<name>.js`, props `l5/asjad/<name>.js`, living parts `l5/osad/<name>.js`, all as in LIIDES.md. The styles level 4 does not have are listed in `l5/allikas.js` (`stiilid`); the converter already gives them to houses, and until somebody draws them they are plain boxes. Texture layers: at most 5 a file, their names begin with the file's name.
 - Only your own new files. Never edit `linn.js`, `level4.js`, `l4/`, somebody else's file or a list made by a script. Something missing in the engine: work around it in your file and say so in your report.
 - **No git commands at all.** The lead commits.
 
 ## Where the houses are
     node tools/l5/leia.js "3660,46798,150"      houses, roads and water within 150 m of a place in the map data: ETAK id, kind, style, floors, height, outline
 A handmade place that replaces a real house lists its id in `etak` and builds its walls on the real outline (collisions come from what you build). `y = 0` of the place is the ground at its x, z; the ground around can differ, see `G.W.ground` in LIIDES.md.
+
+A house of your style: `node tools/l5/leia.js "x,z,3000" | grep " rehi "`. The pilot area is Rapla (about x 3660, z 46800), Alu (2100, 44900), Hagudi (4570, 40300). The whole country is converted for trying out into `l5/koik/` (not in git): add `ANDMED=l5/koik/` before `leia.js` and `--andmed=l5/koik/` to `pilt.js`. Tartu 117210,113699; Narva 196047,-1572; Pärnu -12923,116232; Kuressaare -129863,130663; Võru 135797,172158; Setomaa 169002,175956; Mustvee 128358,61289.
 
 ## Test on the screen
     node tools/l4/nimekiri.js l5                 after adding a file: remakes l5/nimekiri.json
