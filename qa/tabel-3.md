@@ -132,3 +132,15 @@ N.3 continuing restarts the current sub-step.
 | Bachelor step at Prisma and the ride | yes (start reached by skip) | phone | |
 | Full screen button, four levels | yes | phone, sideways, pc | not tried on a real iPhone |
 | Level 1 one night by the arrow only | yes | phone | arrow can ask for a button that isn't there |
+
+## Level 5, Tallinn to Rapla (eesti 5acdedf, full data served locally)
+
+| part | works | screen | faults |
+|---|---|---|---|
+| Menu button 5, find the car, drive inside Rapla, shop, petrol station | yes | upright, sideways | "Maksa (0 €)" stays after paying |
+| Swim, forest walk, corridor edge turns back, close and continue | yes | upright, sideways | |
+| Two villages | reached by teleport only | upright | very dark and bare at night |
+| Whole drive Rapla and Tallinn, either way | not done yet | | |
+| Failed data block | no | sideways | empty grey world, no message |
+| Map sheet for a spot with many missions | no | sideways | taller than the screen, × unreachable |
+| Arrow guide | once led in circles at Uusküla | upright | text cut off on 390 px |
