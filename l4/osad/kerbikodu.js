@@ -43,7 +43,7 @@
       return n;
     }
     const asend = n => { const p = L(n.x, n.y, n.z); Object.assign(n.sc, { x: p.x, y: p.y, z: p.z, face: n.a + PI }); };
-    function vaba(id, jaa) { const n = N[id]; if (!n) return; delete N[id]; const m = mudel(id); sirgu(m); m.sigar?.scale.setScalar(1); m.g.rotation.set(0, n.a + PI, 0); if (id == G.who) { if (P.sc === n.sc) P.sc = null; const p = L(n.x, n.y, n.z); P.p.set(p.x, p.y + .02, p.z); P.v.set(0, 0, 0); P.wasG = true; P.face = n.a + PI; } else if (G.ALL[id].own === n.own) { const g = G.ALL[id]; g.own = null; g.f = P.f; if (!jaa) g.uus = 1; m.g.visible = true; } }
+    function vaba(id, jaa) { const n = N[id]; if (!n) return; delete N[id]; const m = mudel(id); sirgu(m); m.sigar?.scale.setScalar(1); m.g.rotation.set(0, n.a + PI, 0); if (id == G.who) { if (P.sc !== n.sc) return; P.sc = null; const p = L(n.x, n.y, n.z); P.p.set(p.x, p.y + .02, p.z); P.v.set(0, 0, 0); P.wasG = true; P.face = n.a + PI; } else if (G.ALL[id].own === n.own) { const g = G.ALL[id]; g.own = null; g.f = P.f; if (!jaa) g.uus = 1; m.g.visible = true; } }
     const koik = () => G.crew.map(g => g.id).filter(id => id != 'kerb'), lahti = jaa => { for (const id of Object.keys(N)) vaba(id, jaa); };
     // the camera: a place looked at, how much of the width and the height must be seen, and from where. It fits every screen
     const kaader = (c, hw, hh, d, kiir = 3) => { kaam = { c, hw, hh, d: V(-d[0], d[1], -d[2]).normalize(), kiir, uus: !kaam || kiir > 90 }; }, kp = V(), kt = V(), kc = V(); let raputa = 0;
