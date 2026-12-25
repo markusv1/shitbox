@@ -10,7 +10,7 @@ const World = (() => {
 
   // ---------- materials. Plain mat() colours are glued together with vertex colours, so a hundred colours are one draw call
   const cache = {}, C1 = new T.Color(), mat = (c, o = {}) => { const col = new T.Color(c), k = col.getHexString() + JSON.stringify(o); if (cache[k]) return cache[k]; const m = cache[k] = new T.MeshLambertMaterial({ color: col, flatShading: true, ...o }); m.userData.yhine = 1; return m; };
-  const VS = new T.MeshLambertMaterial({ vertexColors: true }); VS.userData.yhine = 1; const skip = new Set(), keep = o => (skip.add(o), o);
+  const VS = new T.MeshLambertMaterial({ vertexColors: true }); VS.userData.yhine = 1; const skip = new WeakSet() /* weak: a mark must not keep a whole room alive after it is gone */, keep = o => (skip.add(o), o);
   // glue all plain meshes that sit directly in a group and share a material into one mesh (as in the other levels, people.js needs it)
   function bake(g, deep = true) { if (W.pakiEi) return g;
     if (deep) [...g.children].forEach(c => !c.isMesh && !c.isSprite && bake(c)); const sets = new Map();
