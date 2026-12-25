@@ -8,7 +8,7 @@ One list per tester next to this file. This page is written by the running sessi
 
 ## Open, hurts, seen by the tester only unless it says otherwise
 
-- **Q5-S0 the Opel cannot get onto two viaducts on main roads**: checked at 038b8cd without a browser. Kadaka pst southwards stops dead at -5673 4892, Endla tn eastwards at -832 -42; the other way both can be crossed. `l4/osad/sillad.js`: the box under the end of the deck stands up to 0.5 m over the ramp. All bridges are being driven by Q5.
+- **Q5-S0 the Opel stops dead at the foot of three bridges on main roads**: Kadaka pst southwards (-5673 4892), Endla tn eastwards (-832 -42), checked at 038b8cd, and Narva mnt northwards (9120 -3505), checked at 9e85b81, all without a browser. `l4/osad/sillad.js`. Q5 drove all 103 bridge pieces both ways at e023b89: all others are good.
 - Q5-S1 streets that end at a house or a bridge foot for the Opel, 14 places, list in q5.md (Q5, 578f675).
 - Q2-5 on foot on a bridge over water, continuing puts one on the bank, 1 to 9 m away (Q2, 016c2e7): `vaba()` in linn.js.
 - **Q7 textures of visited places stay for good**: all 218 places leave 319 MB on the graphics card and 217 MB of canvases in the page (Q7, 3c13b1d); a normal 5 minute drive ends at 135 MB. With the core builder. The biggest open one for an iPhone.
@@ -26,9 +26,10 @@ One list per tester next to this file. This page is written by the running sessi
 
 - Q5-N2 the room net threw one out when walking past a door: rule changed in 016c2e7, Q5 repeated rooms from A to K, none thrown out; the rest is running.
 
-- Q5-K1 the Opel stuck at the harbour quays: patch taken into l4 (2c46f50). Checked at 038b8cd without a browser: 126 drives at the five places, none stuck.
+- Q5-K1 the Opel stuck at the harbour quays: patch taken into l4 (2c46f50). Checked at 038b8cd without a browser: 126 drives at the five places, none stuck; Q5 at e023b89: 300 drives, none stuck.
 - Balti jaam, the error after the menu in the train: patch taken into l4 (71393d8).
-- Q5-T1 jumping out of a tunnel and Q7-3 the map request that hangs: changed in 1933e38 by its message, not repeated yet.
+- Q5-T1 jumping out of a tunnel: Q5 repeated it at e023b89, 72 jumps in 6 tunnels, nobody comes out.
+- Q7-3 the map request that hangs, Q2-2 to Q2-4 (slow net, tram friends and ticket) and the textures: changed in 1933e38 and b23467c by their messages, being repeated.
 - Q7-1 graphics buffers and shader programs leaking while driving: cured in 229d538, raw numbers read by the running session (buffers 843, 834, 811 over 3 rounds, 76 programs after each).
 
 ## Balti jaam (baltijaam, perroonid, jaamaturg), done by the running session at 7a60c60
