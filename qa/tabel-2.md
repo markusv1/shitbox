@@ -12,7 +12,7 @@
 | maketitorn | yes (replayed on 06233e7: yes, F6 gone) | Boge 390x664, Alx computer | taxi, door | yes, tower kept | F6 | 5b62aa8 |
 | leiliproov | yes | Boge 390x664, Torja computer | taxi, door | yes | F7 F8 | uks13 |
 | spaapaev | yes (replayed on 06233e7: yes, Torja computer, closed at all 8 steps, F8 gone) | Boge 390x664, Torja computer | on foot, all 8 steps | yes | F7 F8 F9 | uks13, 6e9fbcb |
-| ylemiste | yes | Kerb 390x664, Boge computer; re-run on version 18, closed after all 7 steps: yes | taxi | yes | F10 (gone) | uks13 |
+| ylemiste | yes; replayed on version 21: yes, three screens, closed after every step | Kerb 390x664, Boge computer; re-run on version 18, closed after all 7 steps: yes | taxi | yes | F10 (gone) | uks13 |
 | peidus | yes | Kerb 390x664, Boge computer; re-run on c8bff00: yes | walk to the pier | yes | F10 (gone) | 5b62aa8 |
 | pommihype | yes | Boge 390x664, Torja computer, Kerb 734x343 | on foot | yes, count kept | F8 | uks13 |
 | leiljaja | yes | Boge 390x664, Torja computer | taxi, box paid, Opel drive home | yes | F11 | 5b62aa8, 6e9fbcb |
@@ -25,18 +25,18 @@
 | trenn | yes (replayed on 06233e7, closed after all 6 steps: B1 gone) | Torja 390x664, Kerb computer | taxi, door | yes, except hide and seek (B1) | B1 F18 | 436cd4a |
 | voidusoit | yes (replayed on c8bff00: yes) | Torja 390x664, Kerb computer | taxi, race round 3 km | yes, during the countdown | none | 436cd4a |
 | ivitt | yes | Alx 390x664, Euro computer | taxi, iVitt shop, HC Gym | yes, after every step (390x664) | none | 436cd4a |
-| savisaar | yes | Torja 390x664, Euro computer | bus driven with the Opel, taxi | yes | F20 | 6e9fbcb to 06233e7 |
+| savisaar | yes; replayed on version 21: yes, both screens, closed after every step | Torja 390x664, Euro computer | bus driven with the Opel, taxi | yes | F20 | 6e9fbcb to 06233e7 |
 | pyyaalx | yes | Torja 390x664 and 734x343, Alx computer (also drunk) | harku first, drive to Harku | yes | F19 | 6e9fbcb |
-| lovi | yes | Kerb 390x664, Torja computer (from a new game on 06233e7) | drives to 4 homes and the bar, taxi | yes, after all 9 steps | F22 | 06233e7 |
+| lovi | yes; replayed on version 21: played to the end on both screens, but closing during three talks left it stuck (F34, F35; third fixed on 2eb7bb1) | Kerb 390x664, Torja computer (from a new game on 06233e7) | drives to 4 homes and the bar, taxi | yes, after all 9 steps | F22 | 06233e7 |
 
 | rapiir | yes | Torja 390x664 and computer (Boge: not offered) | taxi, stairs, three vendors | yes, at every step (390x664) | F24 F26 | 06233e7, c8bff00 |
 
 | ylevaatus | **yes** (on version 21; sticker, +60 €) | Torja 390x664, Kerb computer, Vargas 734x343 | Volvo drives, 4 parts into the boot, return drive, inspector | yes, at every step and while in the Volvo | F30, F31 | 2e9e4dea |
 | taksojuht | **yes** (on version 21; all 4 customers delivered and paid, 44,70 and 45,90 €) | Boge 390x664, Euro computer | two full taxi shifts | yes, during a ride | F31 F33 | 2e9e4dea |
 
-| uksemees | yes | Kerb 390x664, Boge computer | taxi, trail on foot, door bought and carried | yes, after every step | F29 | 06233e7 |
+| uksemees | yes; replayed on version 21: yes, both screens, closed after every step, F36 | Kerb 390x664, Boge computer | taxi, trail on foot, door bought and carried | yes, after every step | F29 | 06233e7 |
 
-Open: replays of changed stories: lovi, savisaar, uksemees, ylemiste. Second runs of changed missions: all done. Rides, shops and bars are with another tester (QA 5).
+Open: lovi and taararetk again on 2eb7bb1. Second runs of changed missions: all done. Rides, shops and bars are with another tester (QA 5).
 
 ## Faults (none blocks a mission)
 
@@ -88,3 +88,7 @@ Not covered: scooter and stranger's car were not taken from scratch at 1200x700;
 - F31: taksojuht, computer: the meters can be drawn over the police badge under the top arrow (minor, one screenshot).
 - F32 (cosmetic): taararetk 390x664 at the machine, the arrow label breaks "TAARAAUTOMA/AT" and the "käru" meter is drawn over it.
 - F33: taksojuht arrow says "keera ringi" for a long stretch on the way from D-terminal to Kristiine (about x 1480 to 1200, Uus-Sadama) while driving the right way; obeying it can loop. Checked twice. Probably juht.js:103, not proven.
+- F34 BLOCKS: lovi "jaljed", close while Greg talks after "Tee pagasnik lahti": stuck (x.f 3.5, cont handles 2 and 3). Still on 2eb7bb1.
+- F35 BLOCKS: lovi "ring", close during the talk after "Anna joogid laua peale": stuck (x.f 3, cont handles 2). Still on 2eb7bb1.
+- F36: uksemees, after the right answer on Alx's sole "Vaata Alxi talda" + "Klapib" stay usable while they talk; each repeat gives +120 again and restarts the wait.
+- F37 (fairly sure): lovi "korja", 0.5 m from the "UKS, SISSE" mark at Kolme Lõvi the enter button is not offered; it appears a bit further on.
