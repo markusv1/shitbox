@@ -30,7 +30,7 @@ body:has(#suund:not([hidden])) #party{top:68px}#todoBox p[data-q]{pointer-events
     const sylle = (g, t) => P.carry ? siin('KÄED TÄIS', `pane ${P.carry.alias} maha`, { oota: true }) : G.canLift(g) ? samm(g.p, nameOf(g).toUpperCase(), t) : oota(`${nameOf(g)} on hõivatud`, g.p);
     function kutsu() {
       if (crew.some(g => g.pt == 'follow')) return samm(TB, 'LAUD', `mine laua juurde, poiss tuleb järele (${G.drinkers()}/4)`);
-      return lahim([...crew.filter(g => !g.pt && ['', 'calm'].includes(g.st) && !(g.ko > 0) && !(g.pk > 0) && !g.held && !g.burn).map(g => samm(g.p, nameOf(g).toUpperCase(), `ütle Shot o clock (lauas ${G.drinkers()}/4)`)), ...G.EXTRA.filter(G.fine).map(g => samm(g.p, g.alias.toUpperCase(), `ütle Shot o clock (lauas ${G.drinkers()}/4)`))]) || oota('keegi pole praegu vaba', TB);
+      const t = `ütle Shot o clock (lauas ${G.drinkers()}/4)`; return lahim(crew.filter(g => !g.pt && ['', 'calm'].includes(g.st) && !(g.ko > 0) && !(g.pk > 0) && !g.held && !g.burn).map(g => samm(g.p, nameOf(g).toUpperCase(), t))) || lahim(G.EXTRA.filter(G.fine).map(g => samm(g.p, g.alias.toUpperCase(), t))) || oota('keegi pole praegu vaba', TB);
     }
     const loom = k => lahim(G.loose.filter(e => e.k == k).map(e => samm(e.p, N(k), 'võta üles')));
     const SAMM = {
@@ -63,7 +63,7 @@ body:has(#suund:not([hidden])) #party{top:68px}#todoBox p[data-q]{pointer-events
       b112: () => !G.wearing.legs ? S().bp ? siin('PÜKSID JALGA', 'vajuta Pane püksid jalga') : samm(G.HOOK, 'PÜKSID', 'telefon on taskus, pane jalga') : G.koneT() !== undefined ? oota('räägi ära') : siin('HELISTA', 'vajuta Kutsu kiirabi'),
       bpalja: () => G.wearing.legs ? siin('PALAV ON', 'vajuta Võta püksid jalast') : oota('niigi paljas'),
       barst: () => G.AMB.k != 'ootab' ? oota(G.AMB.k ? 'kiirabi on siin, vaata mis nad teevad' : 'kiirabi on teel') : !G.wearing.legs ? siin('PÜKSID JALGA', 'palja arstiga nad ei räägi') : samm(G.meds[0].p, 'KIIRABI', 'ütle et oled ise arst'),
-      prapla: () => G.pitsK() == 4 ? SAMM.pkoju() : P.car ? samm(G.SIGN, 'RAPLA SILT', 'sõida sildi juurde ja vajuta Sõida Raplasse') : car.gone > 0 || car.sink > 0 || car.npc ? oota('autot pole praegu') : samm(car.p, 'AUTO', 'istu autosse, pitsid on Raplas'),
+      prapla: () => G.pitsK() == 4 ? SAMM.pkoju() : P.car ? G.pits.carOpts().length ? siin('RAPLASSE', 'vajuta Sõida Raplasse') : samm(G.SIGN, 'RAPLA SILT', 'sõida sildi juurde ja vajuta Sõida Raplasse') : car.gone > 0 || car.sink > 0 || car.npc ? oota('autot pole praegu') : samm(car.p, 'AUTO', 'istu autosse, pitsid on Raplas'),
       pkoju: () => G.pitsK() == 4 ? samm(TB, 'LAUD', 'pane pitsid lauale', { kaes: true }) : SAMM.prapla(),
       jook: () => Object.keys(G.INFO).some(k => G.S.hand == k) ? siin('JOO ÄRA', 'vajuta Joo', { kaes: true }) : vota('beer'),
       music: () => lahim(G.W.speakers.map(s => samm(s.pos, 'KÕLAR', 'pane muss käima'))),
