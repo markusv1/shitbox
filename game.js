@@ -67,6 +67,7 @@
     if (b) { if (e.v.y <= 0 && was >= b.y1 - .12) { e.impact = e.v.y; e.p.y = b.y1; e.v.y = 0; e.ground = true; } else if (e.v.y > 0 && was + e.h <= b.y0 + .1) { e.p.y = b.y0 - e.h; e.v.y = 0; } else if (was < b.y1 - .12 && e.v.y <= 0) { e.p.y = was; e.v.y = 0; if (hits(e.p.x, was, e.p.z, e.r - .02, e.h)) e.p.y = b.y1; e.ground = true; } }
     const [g, s] = support(e.p.x, e.p.z, was); e.surf = null; if (e.v.y <= 0 && (e.p.y <= g || e.wasG && e.p.y - g < .3 && !b)) { if (e.p.y <= g) e.impact = Math.min(e.impact || 0, e.v.y); e.p.y = g; e.v.y = 0; e.ground = true; e.surf = s; }
     if (Math.abs(e.p.x) < 5.8 && Math.abs(e.p.z) < 4.3 && e.p.y > 6.03) { const q = W.roofY(e.p.x, e.p.z); if (e.p.y < q - .6) e.p.y = q; } // never stuck in the attic
+    if (e.r < .5 && e.p.y < -.6) { const d = hits(e.p.x, -.05, e.p.z, .05, .1); if (d && d.y1 < .2) { e.p.y = d.y1; e.v.y = 0; e.ground = true; } }
     e.wasG = e.ground;
   }
   const inSauna = p => p.x > 2 && p.x < 5.95 && p.z > -4.45 && p.z < 0 && p.y < 2.9 && p.y > -.1, inHouse = p => Math.abs(p.x) < 6 && Math.abs(p.z) < 4.5 && p.y < 5.9;

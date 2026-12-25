@@ -110,6 +110,12 @@ const WHO = ['habe', 'kerb', 'euro', 'vargas', 'boge'], bad = [];
     for (var [nimi, x, y, z] of [['sillal', 13.6, .12, 7.4], ['ülakorrusel', 1.8, 3.25, -1.4], ['rõdul', 7, 3.25, 0], ['trepil', -2.8, 2, -3.8], ['õues', -1, .05, 13.5]]) { G.P.p.set(x, y, z); G.P.v.set(0, 0, 0); G.step(.5); var enne = G.P.p.y; G.save(); uuesti(); if (Math.abs(G.P.p.y - enne) > .3) return `${nimi}: enne ${enne.toFixed(2)}, pärast ${G.P.p.y.toFixed(2)}`; }
     G.save(); var d = JSON.parse(localStorage.getItem('shitbox.save')); d.p = [13.6, -1.82, 7.4, 0]; localStorage.setItem('shitbox.save', JSON.stringify(d)); uuesti(); return G.P.p.y > 0 || 'jäi silla alla ' + G.P.p.y;
   }); must(r === true, r); }, false);
+  // whoever ends up on the lake bed under the jetty, with his head against the planks, is put on top of it
+  await run('level 1 silla alt saab välja', '#test', async p => { var r = await p.evaluate(() => {
+    var G = game, P = G.P; G.setWho('kerb'); G.start(true); G.step(.3); var f = G.MEN.filter(g => !g.off)[0];
+    P.p.set(13.3, -1.82, 7.4); P.v.set(0, 0, 0); f.pt = 'follow'; f.p.set(12.6, -1.82, 7.4); G.step(1);
+    return P.p.y > 0 && f.p.y > 0 || `all: mina ${P.p.y.toFixed(2)}, sõber ${f.p.y.toFixed(2)}`;
+  }); must(r === true, r); }, false);
   // down the stairs in short steps: the floor beside the stair hole used to catch the head and hold him there
   await run('level 1 trepist alla lühikeste sammudega', '#test', async p => { var r = await p.evaluate(() => {
     var G = game, P = G.P, K = G.key; G.setWho('kerb'); G.start(true); G.step(.3);
