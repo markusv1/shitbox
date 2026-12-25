@@ -97,10 +97,10 @@ Lugu(G => {
     ok: () => k()?.f == 'valmis' && jt <= 0
   });
   return {
-    id: 'taksojuht', nimi: 'Taksojuht',
+    id: 'taksojuht', auto: 1, nimi: 'Taksojuht',
     sammud: [
       { id: 'rool', todo: () => 'istu rooli taha', mark: () => P.car ? null : [car().p.x, car().p.y + 2.2, car().p.z, car().nimi || 'AUTO'], start() { Object.assign(o(), { kokku: 0, tahti: 0, n: 0, olnud: [], kaidud: [], k: null }); if (vahe(car().p.x, car().p.z) > 40) G.kutsu?.(car().id || 'opel', P.p.x, P.p.z); const p = G.S.parim?.taksojuht; A.jutt([[G.crew[0], uus('algus', ['takso. meie. mis saab valesti minna', 'pane silt katusele. see on pitsakarp', 'mina olen dispetšer, sina oled süüdi'])], ['P', p ? `eelmine rekord oli ${A.eurot(p)}, siis läks istmekate` : 'mul on load. kuskil']]); }, cont() { },
-        tick() { if (!P.car) A.sammas(car().p.x, car().p.z, 2.4); }, opts(l) { if (!P.car && G.autod?.length > 1) for (const c of G.autod) if (vahe(c.p.x, c.p.z) > 25) l.push(G.op('kutsu_' + c.id, `Kutsu ${c.nimi || c.id}`, () => { G.kutsu(c.id, P.p.x, P.p.z); G.fx('horn'); })); }, ok: () => P.car },
+        tick() { if (!P.car) A.sammas(car().p.x, car().p.z, 2.4); }, opts(l) { if (!P.car && G.autod?.length > 1) for (const c of G.autod) if (!c.liik && vahe(c.p.x, c.p.z) > 25) l.push(G.op('kutsu_' + c.id, `Kutsu ${c.nimi || c.id}`, () => { G.kutsu(c.id, P.p.x, P.p.z); G.fx('horn'); })); }, ok: () => P.car },
       klient(0), klient(1), klient(2), klient(3),
       { id: 'arve', todo: () => 'loe raha', start() { const s = o(), n = (s.tahti / Math.max(1, s.n)).toFixed(1).replace('.', ','), rek = A.parim('taksojuht', s.kokku); s.t = 8; G.toast(`${n} tärni. ${rek ? 'UUS REKORD' : 'kassas ' + A.eurot(s.kokku)}`, 'huge'); G.fx('big'); A.jutt([[G.crew[0], s.tahti >= 16 ? 'head hinded. kellegi teise omad v' : s.tahti >= 9 ? 'keegi ei surnud, see on juba teenindus' : 'äpp blokeeris meid ära. kõik äpid'], [G.ALL.geg, uus('gregl', ['ma olin pagasnikus kogu aeg. üks tärn', 'mina ka maksin. kaks korda', 'saag on ikka veel siin'])], ['P', uus('lopp', ['nüüd lähme joome selle taksomeetri maha', 'ma ei sõiduta enam kunagi inimesi. või kalu', 'bensiini läks rohkem kui raha tuli, puhas äri'])]]); }, cont() { }, tick(dt, t) { A.sammas(); A.naita([], `vahetus läbi: ${A.eurot(o().kokku)}`); if (q) { q.sp = 0; q.pilt(t); } o().t -= dt; }, ok: () => o().t <= 0 }
     ],
