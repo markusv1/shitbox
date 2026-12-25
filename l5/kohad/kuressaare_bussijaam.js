@@ -99,7 +99,7 @@
     K.tegu({ id: 'graafik', x: -4, z: -6.6, r: 1.4, label: 'Loe sõiduplaani', fn: () => { G().say(G().P, kord(K, 'graaf', ['Tallinn kell 14. kell on juba', 'Leisi buss läks eile', 'mandrile. miks']), 2.6); uks1(K, 'luges', 20, 'lugesid sõiduplaani läbi'); } });
     // the pie counter
     P.kast(PUU, 1.2, 0, -5.6, 5.2, 1.05, -5); P.kast(VA, 1.1, 1.05, -5.7, 5.3, 1.12, -4.9); for (let i = 0; i < 6; i++) P.toru(0xc8893a, 2 + i * .32, 1.12, -5.3, .13, .08, .09, 7); pilt(P, C.saiad, 3.2, 2.2, Z0, 0, 2, 1.2, .04); K.takista(1.1, 0, -8, 5.3, 1.2, -4.9);
-    const malle = K.inimene({ x: 3.6, z: -6.4, a: 0, nimi: 'puhvetitädi Malle', pose: 'seisab', jutt: ['pirukas on soe. eilsest saati', 'kohv on kange, ära nuta', 'bussi oodates sööb igaüks kaks'], look: { woman: true, top: 0xd8d4c8, hair: 0x9a9a9a, age: 66 } });
+    const malle = K.inimene({ x: 3.6, z: -6.1, a: 0, nimi: 'puhvetitädi Malle', pose: 'seisab', jutt: ['pirukas on soe. eilsest saati', 'kohv on kange, ära nuta', 'bussi oodates sööb igaüks kaks'], look: { woman: true, top: 0xd8d4c8, hair: 0x9a9a9a, age: 66 } });
     K.tegu({ id: 'pirukas', x: 3.2, z: -4, r: 1.4, label: 'Osta pirukas, 2 €', fn: () => { const g = G(); if (!g.maksa?.(2)) return g.say(malle, 'ilma rahata ainult lõhn', 2.2); g.take?.('kuressaare_pirukas'); g.say(malle, K.pick(['võta, kapsaga', 'ära küsi mis sees on']), 2.2); uks1(K, 'soi', 20, 'ostsid jaamapiruka'); } });
     // benches, the sleeper, somebody's suitcases, a machine that keeps the coin
     for (const z of [-1.4, 2.6]) for (const x of [-11, 1]) { K.asi('rongipink', x, z, 0, { w: 3.4 }); K.iste(x - .8, z, 0, { h: .46 }); K.iste(x + .8, z, 0, { h: .46 }); }

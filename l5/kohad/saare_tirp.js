@@ -27,7 +27,7 @@
       });
       K.tegu({ id: 'tipp', x: -.5, z: .4, y: Y, r: 2.4, label: 'Seisa tipus', fn: () => { heli('kajakas'); say(K.pick(['kolmest küljest meri', 'siit edasi ainult märjalt', 'Kalevipoeg olevat siit silda teinud', 'terve maa jäi selja taha'])); if (!o.tipp) { o.tipp = 1; K.G.toast('JÕUDSID TIPPU', 'huge'); K.G.add(300, 'käisid Sääre Tirbi tipus'); } } });
       K.tegu({ id: 'kivi', x: .8, z: -.2, y: Y, r: 1.4, label: 'Pane kivi hunnikusse', on: () => (o.kivid || 0) < uued.length, fn: () => { o.kivid = (o.kivid || 0) + 1; uued[o.kivid - 1].visible = true; heli('kolks', .5); say(['üks minu poolt', 'see on Boge eest', 'Torja oma on suurem', 'Kerb pani kindla käega', 'hunnik kasvab', 'kõrgemale enam ei julge'][o.kivid - 1]); if (o.kivid == 1) K.G.add(60, 'panid kivi hunnikusse'); } });
-      K.tegu({ id: 'luts', x: -1.4, z: -.4, y: Y, r: 1.6, label: 'Viska lutsu', on: () => !len, fn: () => { len = { t: 0, n: 1 + Math.floor(Math.random() * 8) }; heli('vile', .2); } });
+      K.tegu({ id: 'luts', x: -1.4, z: -.4, y: Y, r: 1.6, label: 'Viska lutsu tipust', on: () => !len, fn: () => { len = { t: 0, n: 1 + Math.floor(Math.random() * 8) }; heli('vile', .2); } });
       K.tegu({ id: 'meri', x: 1.2, z: -1.4, y: Y, r: 1.4, label: 'Istu palgile ja vaata merd', fn: () => { if (!L.vaata(K, 1.3, -2.15, -2.2, { y: Y, h: .42, yles: .05 })) return; heli('kajakas'); K.G.hiljem(3, () => say('lained. muud midagi')); K.G.hiljem(9, () => say(K.pick(['jalad puhkavad', 'tagasi on sama pikk maa', 'keegi võiks õlut tuua']))); if (!o.meri) { o.meri = 1; K.G.add(50, 'vaatasid merd'); } } });
       K.tegu({ id: 'pysti', x: 1.3, z: -2.1, y: Y, r: 9, sc: 1, on: () => !!K.G.P.sc?.lopp, label: 'Tõuse püsti', fn: () => K.G.P.sc?.lopp?.() });
     }
