@@ -56,4 +56,4 @@ Tehtud käsitsi: klahvide või pulgaga, ainult ekraanil pakutud nupud, päris s�
 | grill | grilli šašlõkki | kõik |  | jah | Torja: telefon, arvuti, külili | - | - |
 | lihat | kustuta grill ära | kõik |  | jah | Torja: telefon, arvuti | - | - |
 | opel | sõida Opel järve, too välja, sõida level 2 | kõik | kõik põhiülesanded | jah | Kak: telefon (kogu mäng uuest mängust level 2-ni) | poolelt tõmbamiselt laadimine alustab tõmbamist uuesti (nii jäänud) | - |
-| Kiire öö | 10 minuti mäng, lõpuekraan kell 6 | kõik |  | jah | Alx: telefon | - | - |
+| Kiire öö | 10 minuti mäng, lõpuekraan umbes kell 4 | kõik |  | jah | Alx: telefon | - | - |

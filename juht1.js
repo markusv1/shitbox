@@ -170,7 +170,7 @@ body:has(#suund:not([hidden])) #party{top:68px}#todoBox p[data-q]{pointer-events
     const AED = [-23, -3.5, 7.1, 6.6], NURGAD = [[-31, -11], [-15, -11], [-15, 4], [-31, 4]], VALJA = V(-15, 0, -3.5), SISSE = V(-17, 0, -3.5), aias = p => p.x > -30 && p.x < -16 && p.z > -10 && p.z < 3;
     const aed = (a, b) => aias(a) && aias(b) ? [] : aias(a) ? [SISSE, VALJA, ...umber(VALJA, b, [AED], NURGAD)] : aias(b) ? [...umber(a, VALJA, [AED], NURGAD), VALJA, SISSE] : umber(a, b, [AED], NURGAD);
     function rada(o, q) { const a = tasa(o), b = tasa(q); return !a && !b ? katusel() ? [] : umber(o, q) : !a ? [...umber(o, UKS), UKS, ...punktid(G.route(UKS, q))] : !b ? [...punktid(G.route(o, UKS)), UKS, ...umber(UKS, q)] : punktid(G.route(o, q)); }
-    let kava = null;
+    let kava = null, maha = null;
     const kaugel = p => Math.hypot(p.x - P.p.x, p.z - P.p.z);
     function plaan(q) {
       const yles = tasa(q) == 2, l = trepil() ? yles ? [YLAL, ...rada(YLAL, q)] : [ALL, ...rada(ALL, q)] : rada(P.p, q); l.push(q);
@@ -184,7 +184,8 @@ body:has(#suund:not([hidden])) #party{top:68px}#todoBox p[data-q]{pointer-events
     }
     function tee(q) {
       if ((q === redel || q.y > 5.5) && !katusel() && Math.abs(P.p.z) < (P.lad ? 1 : .5) && P.p.x > -8.2 && P.p.x < -5.5) return [V(-4.5, 0, 0), kaugel(redel)];
-      if (alla(q)) { const x = P.p.x < 0 ? -5.8 : 5.8, serval = Math.abs(P.p.x + (x - P.p.x) * (5.3 - P.p.z) / (6.5 - P.p.z)) >= 4.6; const v = Math.max(-5.8, Math.min(9.5, P.p.x)); return [veranda() ? V(v > -5.3 && v < -1.9 ? -1.4 : v, P.p.y, 9.8) : serval ? V(x, P.p.y, 6.5) : V(x, P.p.y, Math.min(P.p.z, 2)), kaugel(q)]; }
+      if (maha !== null) { if (P.ground || P.swim) maha = null; else if (!P.lad) { kava = null; return [V(maha, P.p.y, P.p.z + 2), kaugel(q)]; } }
+      if (alla(q)) { kava = null; const x = P.p.x < 0 ? -5.8 : 5.8, serval = Math.abs(P.p.x + (x - P.p.x) * (5.3 - P.p.z) / (6.5 - P.p.z)) >= 4.6; const v = Math.max(-5.8, Math.min(9.5, P.p.x)); maha = veranda() ? v > -5.3 && v < -1.9 ? -1.4 : v : x; return [veranda() ? V(v > -5.3 && v < -1.9 ? -1.4 : v, P.p.y, 9.8) : serval ? V(x, P.p.y, 6.5) : V(x, P.p.y, Math.min(P.p.z, 2)), kaugel(q)]; }
       if (!kava || kava.q.distanceTo(q) > 1 || kaugel(kava.viim) > 3 || kaugel(kava.l[0]) > kava.d + 2 || kaugel(kava.algus) > .15 && !trepil() && !kaib(kava.l[0], kava.l.length == 1 ? .8 : 0)) kava = { q: q.clone(), l: plaan(q), d: 1e9, algus: P.p.clone(), viim: P.p.clone() };
       kava.viim.copy(P.p);
       const l = kava.l; l[l.length - 1] = q;
