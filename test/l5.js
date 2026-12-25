@@ -1,6 +1,7 @@
 // The missions of level 5 (l5/ules/) played from start to end by their own buttons, closed and continued in the middle of every step. How each one is played is in test/l5/<id>.js:
 // module.exports = { who: 'kerb', mang: () => ({ <stepId>: async (T, G) => { ... } }) }. A step's player is interrupted after a few presses and run again after continuing, so it plays on from wherever the step is.
-// node test/kontroll.js "missioon parnu_pakime"   one mission. The country's data is taken from l5/koik/ when that folder is there.
+// node test/kontroll.js "missioon parnu_pakime"   one mission. The missions need the whole country's map: it is taken from l5/koik/ (not in git) or from the address in ANDMED.
+// Without it they are skipped and said so, and only every step's mark, words and buttons are tried.
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process'), root = path.join(__dirname, '..');
 
 // what a player of a step can do, in the page
@@ -25,9 +26,11 @@ const ABI = () => {
 
 module.exports = (run, U, must) => {
   const D = path.join(root, 'l5', 'ules'), M = path.join(__dirname, 'l5'); if (!fs.existsSync(D)) return;
-  const andmed = fs.existsSync(path.join(root, 'l5', 'koik', 'indeks.json')) ? '?andmed=l5/koik/' : '', leht = U + 'eesti.html' + andmed + '#test';
+  const andmed = process.env.ANDMED || (fs.existsSync(path.join(root, 'l5', 'koik', 'indeks.json')) ? 'l5/koik/' : ''), leht = U + 'eesti.html' + (andmed ? '?andmed=' + andmed : '') + '#test', koik = fs.readdirSync(D).filter(f => f.endsWith('.js')).map(f => f.slice(0, -3)).sort();
   execFileSync(process.execPath, [path.join(root, 'tools', 'l4', 'nimekiri.js'), 'l5'], { stdio: 'pipe' });
-  for (const id of fs.readdirSync(D).filter(f => f.endsWith('.js')).map(f => f.slice(0, -3)).sort()) run('level 5 missioon ' + id, '', async p => {
+  run('level 5 iga sammu märk', '', async p => { await p.goto(leht); await p.waitForSelector('#load', { state: 'detached', timeout: 90000 }); await p.waitForFunction(() => window.game); const r = await p.evaluate(async koik => { const G = game, o = []; G.setWho('habe'); await G.start(); G.step(.5); for (const id of koik) { const u = G.W.ules[id]; if (!u) { o.push(id + ' ei registreeru'); continue; } try { const d = await G.alustaLugu(u.lugu || u.id, 0, false, u.id); for (let i = 0; i < d.sammud.length; i++) { G.S.lugu.i = i; const q = d.sammud[i]; for (const f of ['mark', 'todo', 'opts']) try { q[f]?.(f == 'opts' ? [] : undefined); } catch (e) { if (e instanceof ReferenceError) o.push(`${id} ${q.id} ${f}: ${e.message}`); } } } catch (e) { o.push(`${id} alustus: ${e.message.slice(0, 80)}`); } try { await G.G.ules.jata(); } catch { } G.S.lugu = null; G.lugu.def = null; } return o.join('; '); }, koik); must(!r, r); }, false);
+  if (!andmed) { if (koik.length) console.log(`vahele jäetud: ${koik.length} level 5 ülesannet, riigi kaarti pole (l5/koik või ANDMED)`); return; }
+  for (const id of koik) run('level 5 missioon ' + id, '', async p => {
     must(fs.existsSync(path.join(M, id + '.js')), `pole faili test/l5/${id}.js`); const K = require(path.join(M, id + '.js'));
     const ava = async () => { await p.goto('about:blank'); await p.goto(leht); await p.waitForSelector('#load', { state: 'detached', timeout: 90000 }); await p.waitForFunction(() => window.game); await p.evaluate(ABI); await p.evaluate(`window.MANG = (${K.mang.toString()})()`); };
     const jatka = async () => { await p.evaluate(() => game.save()); await ava(); await p.evaluate(async () => { await document.getElementById('jatka').onclick(); await T.oota(4); }); };
