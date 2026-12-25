@@ -40,7 +40,7 @@
     const seeme = s => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; }, liik = b => typeof b.k == 'number' ? W.KIND[b.k] : b.k;
     const vaikne = () => !!(G.varu.vaikus || G.varu.seltskond?.vaikne || P.car || P.drink || P.lend || W.ilm || G.cine || G.siire);
     // a story or a mission leads here: then nothing of ours, the door is as it always was
-    const lugu = (x, z, id) => { const m = G.lugu1 && G.looMark?.(); if (m && hyp(m[0] - x, m[2] - z) < 22) return true; return (G.ules?.koik?.() || []).some(u => String(u.toas || '').startsWith(id + ':') || !u.toas && u.koht && hyp(u.koht[0] - x, u.koht[2] - z) < 8); };
+    const lugu = (x, z, id) => { const m = G.lugu1 && G.looMark?.(); if (m && hyp(m[0] - x, m[2] - z) < 22) return true; return Object.values(W.ules || {}).some(u => String(u.toas || '').startsWith(id + ':') || !u.toas && u.koht && hyp(u.koht[0] - x, u.koht[2] - z) < 8); };
 
     // ---- the doors
     function lahim() { // the street door of a home he stands at
