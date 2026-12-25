@@ -80,9 +80,10 @@
       for (let i = 0; i < 8; i++) { const a = i / 8 * PI, b = (i + 1) / 8 * PI, q = (r, t, z) => [6.4 - Math.cos(t) * r, u + 3.4 + Math.sin(t) * r, z]; P.nel(0xd8d0c0, q(2, a, 17.3), q(2, b, 17.3), q(2.8, b, 17.3), q(2.8, a, 17.3)); }
       P.silt(MT, 6.4, u, 16.68, 4, 5, 0, U.uks); P.silt(MT, 6.4, u + 6.4, 17.34, 5, 1.25, 0, U.silt);
       for (let i = 0; i < 2; i++) P.kast(0xb8b0a4, 2.8, u - .5, 16.6, 10, u + .16 - i * .08, 18.2 + i * .5);
-      P.silt(MT, TX, u, 30.07, 2.6, 4, 0, U.uks);
+      P.silt(MT, TX, maapind(K, TX, 30.8), 30.07, 2.6, 4, 0, U.uks);
       P.lopp();
       K.uks(6.4, 17, 0, { to: 'saal', label: 'Mine kirikusse', y: u, w: 3.6 });
+      K.uks(TX, 30.2, 0, { to: 'torn', label: 'Mine torni', y: maapind(K, TX, 30.8), w: 2.6 });
       K.inimene({ x: 12, z: 20, y: maapind(K, 12, 20), a: -.5, nimi: 'kellamees', pose: 'seisab', jutt: ['torni trepp on pikk', 'kell käib õigesti, peaaegu', 'punane tellis, sada aastat', 'tasa, palve käib'], look: { top: 0x3a3f46, age: 63 } });
       K.tegu({ id: 'torn_vaata', x: -13, z: 33, y: maapind(K, -13, 33), r: 2, label: 'Vaata torni', fn: () => { mine(K, K.pick(['kael jääb kangeks', 'päris kõrge poiss', 'vask läigib kenasti'])); if (!K.o.torn) { K.o.torn = 1; punkt(K, 15, 'vahtisid Pauluse torni'); } } });
     },

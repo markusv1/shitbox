@@ -148,13 +148,13 @@
         const P = Pliiats(K), o = K.o, G = () => K.G, SE = K.mat(0xd2c8b2), KD = K.mat(KU, { emissive: 0x4a3608 });
         const ik = K.tex(256, 128, g => { g.fillStyle = '#6a4418'; g.fillRect(0, 0, 256, 128); for (let i = 0; i < 4; i++) { const x = i * 64; g.fillStyle = '#d8ac3c'; g.fillRect(x + 4, 4, 56, 120); g.fillStyle = ['#6e2a2a', '#24466e', '#2e5a3c', '#5a2a5a'][i]; g.fillRect(x + 10, 10, 44, 108); g.fillStyle = '#f0cc60'; g.beginPath(); g.arc(x + 32, 42, 17, 0, 7); g.fill(); g.fillStyle = '#d8a880'; g.beginPath(); g.arc(x + 32, 44, 10, 0, 7); g.fill(); g.fillStyle = ['#c8a050', '#a83a3a', '#d8d0b8', '#3a6a9a'][i]; g.beginPath(); g.moveTo(x + 18, 112); g.quadraticCurveTo(x + 20, 56, x + 32, 55); g.quadraticCurveTo(x + 44, 56, x + 46, 112); g.fill(); g.fillStyle = '#3a2410'; g.fillRect(x + 27, 41, 3, 2); g.fillRect(x + 35, 41, 3, 2); } });
         const ikoon = (i, x, y, z, a, w, h) => { const c = Math.cos(a), s = Math.sin(a), q = (u, v) => [x + u * c, y + v, z - u * s], U = i / 4; P.nel(ik, q(-w / 2, 0), q(w / 2, 0), q(w / 2, h), q(-w / 2, h), [[U, 0], [U + .25, 0], [U + .25, 1], [U, 1]]); };
-        K.pind(-8.6, -29.4, 8.6, -.4, 0); K.pind(-4.8, -7.5, 4.8, -.2, 0);
+        K.pind(-9, -29.4, 9, -.4, 0); K.pind(-5, -8, 5, 0, 0);
         for (let i = 0; i < 10; i++) for (let j = 0; j < 14; j++) { const x = -9 + i * 1.8, z = -2 * j; P.nel((i + j) % 2 ? 0x9a7048 : 0x86603e, [x, 0, z], [x + 1.8, 0, z], [x + 1.8, 0, z - 2], [x, 0, z - 2]); }
         P.nel(0x8a2c2c, [-1, .012, -.5], [1, .012, -.5], [1, .012, -27], [-1, .012, -27]);
-        sein(P, SE, [-9, -8], [-9, -28], 0, 11); sein(P, SE, [9, -28], [9, -8], 0, 11); sein(P, SE, [-5, -8], [-9, -8], 0, 11); K.takista(-9.4, -1, -28, -9, 8, -8); K.takista(9, -1, -28, 9.4, 8, -8);
+        sein(P, SE, [-9, -8], [-9, -28.2], 0, 11); sein(P, SE, [9, -28.2], [9, -8], 0, 11); sein(P, SE, [-5, -8], [-9, -8], 0, 11); K.takista(-9.4, -1, -28, -9, 8, -8); K.takista(9, -1, -28, 9.4, 8, -8);
         sein(P, SE, [-5, 0], [-5, -8], 0, 7); sein(P, SE, [5, -8], [5, 0], 0, 7); sein(P, SE, [5, 0], [-5, 0], 0, 7); K.takista(-5.4, -1, -8, -5, 8, 0); K.takista(5, -1, -8, 5.4, 8, 0); K.takista(-9, -1, -8.3, -5, 8, -8); K.takista(5, -1, -8.3, 9, 8, -8); K.takista(-5, -1, 0, 5, 8, .4);
         sein(P, SE, [9, -8], [5, -8], 0, 11); sein(P, SE, [5, -8], [-5, -8], 7, 11);
-        P.nel(SE, [-5, 7, -8], [5, 7, -8], [5, 7, 0], [-5, 7, 0]); P.nel(SE, [-9, 11, -28], [9, 11, -28], [9, 11, -8], [-9, 11, -8]);
+        P.nel(SE, [-5, 7, -8], [5, 7, -8], [5, 7, 0], [-5, 7, 0]); P.nel(SE, [-9, 11, -28.2], [9, 11, -28.2], [9, 11, -8], [-9, 11, -8]);
         P.toru(0x3a5a8a, 0, 10.98, -18, 4.2, 0, -.05, 12); P.toru(KD, 0, 10.9, -18, 1.3, 0, -.05, 12);
         for (const x of [-4.6, 4.6]) for (const z of [-12.5, -22]) { P.toru(SE, x, 0, z, .65, .65, 11, 8); P.toru(KD, x, 3.2, z, .68, .68, .12, 8); ikoon(x < 0 ? 1 : 2, x, 1.6, z + .68, 0, .8, 1.4); K.ring(x, z, .7, -1, 9); }
         for (const s of [-1, 1]) for (const [i, z] of [[0, -11], [1, -17], [2, -23]]) { const a = -s * PI / 2; kaar(P, KD, s * 9, 1, z, a, 1.9, 3.4, .04); ikoon((i + (s > 0 ? 1 : 0)) % 4, s * 8.9, 1.4, z, a, 1.3, 2.4); kaar(P, 0xbcd4e8, s * 9, 6, z, a, 1.3, 3.4, .03); }

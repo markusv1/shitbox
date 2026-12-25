@@ -53,7 +53,7 @@
           K.uks(1, 13.7, PI, { to: null, label: 'Mine õue' }); kuju(1, 0, 13.78, PI, 2.2, 3.3, PUU);
           K.uks(-2.7, 8.5, H2, { to: 'saal', label: 'Mine suurde saali' }); kuju(-2.78, 0, 8.5, H2, 1.8, 3, PUU);
           K.uks(6.3, 2.6, -H2, { to: 'klass', label: 'Mine klassi', y: 4 }); kuju(6.38, 4, 2.6, -H2, 1.4, 2.7, PUU);
-          for (let i = 0; i < 20; i++) { const z = 11.5 - i * .35, y = (i + 1) * .2; B(3.5, y - .2, z - .35, 6.4, y, z, 0xd8ccb4); B(4.2, y, z - .34, 5.7, y + .006, z - .01, 0x8a2a28); B(3.4, 0, z - .35, 3.52, y, z, 0xe8dcc4, true); B(3.42, y, z - .22, 3.5, y + .9, z - .14, PUU); K.kastR(3.46, z - .175, 0, .07, .18, y + .9, y + 1, K.mat(PUU), false); }
+          for (let i = 0; i < 20; i++) { const z = 11.5 - i * .35, y = (i + 1) * .2; B(3.5, y - .2, z - .35, 6.4, y, z, 0xd8ccb4); if (i > 2) { B(3.52, 0, z - .35, 6.4, y - .2, z, 0xe8dcc4); K.takista(3.52, 0, z - .35, 6.4, y - .6, z); } B(4.2, y, z - .34, 5.7, y + .006, z - .01, 0x8a2a28); B(3.4, 0, z - .35, 3.52, y, z, 0xe8dcc4, i > 2); B(3.42, y, z - .22, 3.5, y + .9, z - .14, PUU); K.kastR(3.46, z - .175, 0, .07, .18, y + .9, y + 1, K.mat(PUU), false); }
           K.pind(3.4, 4.5, 6.4, 11.5, (x, z) => 4 * Math.max(0, Math.min(1, (11.5 - z) / 7)));
           B(-2.8, 3.78, 1, 6.4, 4, 4.5, 0xd8ccb4); K.pind(-2.8, 1, 6.4, 4.5, 4);
           for (let x = -2.7; x < 3.4; x += .4) B(x, 4, 4.4, x + .09, 4.9, 4.48, PUU); B(-2.8, 4.9, 4.38, 3.5, 5, 4.5, PUU); K.takista(-2.8, 4, 4.4, 3.45, 5.2, 4.5);
@@ -96,7 +96,7 @@
           K.asi('tahvel', 19.85, 1.5, -H2, { w: 3.6, y: 4 });
           for (const x of [10, 12.6, 15.2]) for (const z of [-3.4, -.4, 4, 7]) K.asi('koolipink', x, z, H2, { y: 4 });
           for (const [x, z] of [[10, -.4], [12.6, 4], [15.2, -.4]]) K.iste(x - .45, z, H2, { h: .46, y: 4 });
-          K.asi('kirjutuslaud', 17.8, 5, -H2, { y: 4 });
+          K.asi('kirjutuslaud', 17.8, 5, -H2, { y: 4 }); for (const q of K.raam.asjad) if (q.n == 'koolipink' || q.n == 'kirjutuslaud') q.h = 1.3;
           for (const z of [1.5, 6]) K.valgus(13.5, 7, z, 0xfff0d8, 7, 12);
           const op = K.inimene({ x: 18.4, z: -1, y: 4, a: -1.8, pose: 'seisab', nimi: 'õpetaja Kadri', look: { age: 36, woman: true, hair: 0xb8883a, top: 0x8a2a30, skin: 0xf0c8a8 }, jutt: ['istuge. tagumine pink ka', 'kodutöö oli eilseks', 'telefon sahtlisse', 'selles majas ei karjuta, siin kajab'] });
           K.tegu({ id: 'vasta', x: 17.6, z: 1.5, y: 4, r: 1.5, label: 'Vasta tahvli ees', fn() { const g = G(), s = o(); s.vs = (s.vs || 0) + 1; g.say(g.P, K.pick(['seitse korda kaheksa on reede', 'Puurman oli... mees', 'ma õppisin, aga teist asja']), 2.4); g.hiljem?.(2.2, () => g.say(op, K.pick(['kaks. ilus kaks', 'istu, kolm miinus armust']), 2.4)); if (s.vs == 1) g.add(30, 'käisid tahvli ees'); } });

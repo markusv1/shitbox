@@ -56,7 +56,7 @@
   };
   const silt = (K, t, w, h, x, y, z, a, o) => { const m = K.silt(t, w, h, o); m.position.set(x, y, z); m.rotation.y = a; return m; };
   Koht({
-    id: 'narva_bastion', nimi: 'Victoria bastion', x: OX, z: OZ, a: 0, r: 100, kaugus: 700, takso: [196756, -2045, 0],
+    id: 'narva_bastion', nimi: 'Victoria bastion', x: OX, z: OZ, a: 0, r: 135, kaugus: 700, takso: [196756, -2045, 0],
     valis(K) {
       pildid(K); const Q = Pliiats(K), H = KORG - y0(), osad = myyr(K, Q), U = uksA(), [dx, dz] = U.n; lagi(K, Q);
       for (const v of osad) if ((v.i == 2 || v.i == 3) && v.j % 2 && Math.hypot(v.x - U.w[0], v.z - U.w[1]) > 6) { const { p, q, n } = v, base = (p.base + q.base) / 2, top = (p.top + q.top) / 2, o = (p.o + q.o) / 2, y = base + 2.6; if (top - y < 4) continue; const e = o + (.15 - o) * ((y + 1.1 - base) / (top - 1.1 - base)) + .25; kaar(Q, 0xe0d8c4, v.x + n[0] * e, y - .25, v.z + n[1] * e, ...n, 1.7, 2); kaar(Q, 0x17150f, v.x + n[0] * (e + .03), y, v.z + n[1] * (e + .03), ...n, 1.15, 1.55); }

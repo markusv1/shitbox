@@ -11,7 +11,7 @@
   };
 
   Koht({
-    id: 'narva_pohjaou', nimi: 'Põhjaõu', x: X0, z: Z0, a: A, r: 40, kaugus: 350, takso: [196746, -1475, PI],
+    id: 'narva_pohjaou', nimi: 'Põhjaõu', x: X0, z: Z0, a: A, r: 40, kaugus: 350, takso: [196662, -1459, 1.8],
     valis(K) {
       const P = Pliiats(K), G = () => K.G, o = K.o, y0 = World.ground(X0, Z0), yc = World.ground(196693, -1421);
       const h = (x, z) => Math.max(World.ground(...K.linna(x, z)) + .22, yc - 3) - y0;

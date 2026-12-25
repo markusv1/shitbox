@@ -62,7 +62,9 @@
       box(dx + .14, 1.05, .45, dx + .22, 1.2, .6, 0xc9a03a, false);
       for (const z of [-1.7, 1.7]) { tala(K, [dx + 1.5, g0, z], [dx + 1.5, 3.1, z], .14, PALK, 7); K.ring(dx + 1.5, z, .16, -1, 3); }
       { const q = K.mesh(new T.ConeGeometry(2.6, 1.3, 7), K.mat(0x66702f), dx + .7, 3.7, 0); q.scale.set(.7, 1, 1); }
-      K.pind(dx - .4, -1.6, dx + 1.8, 1.6, (x, z) => Math.max(.04, maa(x, z) + .02));
+      { const a = dx + 1.2, b = a + 2.6, k = x => Math.min(1, Math.max(0, (x - a) / (b - a))), h = (x, z) => Math.max(maa(x, z) + .02, .04 + (maa(b, 0) + .02 - .04) * k(x));
+        K.pind(dx - .4, -1.6, b, 1.6, h); box(dx, g0, -1.6, a, .04, 1.6, PUIT, false);
+        for (let i = 0; i < 8; i++) { const x = a + i * (b - a) / 8, y = h(x + (b - a) / 16, 0); box(x, Math.min(y, maa(x + .2, 0)) - .3, -1.6, x + (b - a) / 8, y, 1.6, i % 2 ? PUIT : PALK, false); } }
       silt(K, 'POKUKODA', 2, .45, dx + 1.75, 2.85, 0, PI / 2);
       K.uks(AX + AR + .3, 0, PI / 2, { to: 'saal', label: 'Astu pokukotta', w: 1.7 });
       { const y = maa(19, 7); box(18.94, y - .5, 6.34, 19.06, y + 1.6, 6.46, TUME); box(18.94, y - .5, 7.84, 19.06, y + 1.6, 7.96, TUME); box(18.95, y + .8, 6.2, 19.03, y + 1.8, 8.1, PUIT, false); silt(K, 'POKUMAA\nmetsas tasa', 1.7, .85, 19.05, y + 1.3, 7.15, PI / 2);

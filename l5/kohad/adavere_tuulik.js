@@ -122,7 +122,7 @@
         vaata('tiib', -H2 * .5, 'Lehvita rekkale', ['lasi signaali', 'ei näinud. häbi', 'lehvitas vastu kahe käega. roolita'], 40, 'lehvitasid rekkamehele');
         K.asi('tugitool', CX - 7.6, CZ, H2, { y }); K.iste(CX - 7.6, CZ, H2, { h: .42, y });
         K.inimene({ x: CX - 5.5, z: CZ + 5.5, y, a: -H2 / 2, nimi: 'mölder Juhan', pose: 'seisab', jutt: ['tiib käib, pea alla', 'tuul on tasuta, remont mitte', 'kuus korrust. põlved teavad', 'vanasti jahvatas, nüüd poseerib'], look: { top: 0xd8d0c0, hair: 0xe0e0e0, age: 73 } });
-        K.uks(CX + 8.4, CZ, -H2, { to: null, label: 'Mine alla', w: 1.2, y });
+        K.uks(CX + RO * AP, CZ, H2, { to: null, label: 'Mine alla', w: 1.3, y });
       } }
     }
   });

@@ -84,7 +84,7 @@
   const modu = K => K.G.item.modu ||= { n: 'mõdukann', joob: 1, make() { const g = new T.Group(); World.mesh(new T.CylinderGeometry(.07, .06, .16, 10), K.mat(0x8a5a2a), 0, .08, 0, g); World.mesh(new T.TorusGeometry(.05, .012, 4, 10), K.mat(0x8a5a2a), .08, .08, 0, g); World.mesh(new T.CylinderGeometry(.065, .065, .02, 10), K.mat(0xf2e8c0), 0, .165, 0, g); return g; } };
 
   Koht({
-    id: 'narva_linnus', nimi: 'Narva linnus', x: X0, z: Z0, a: A, r: 95, kaugus: 700, etak: [635013], takso: [196743, -1437, -1.8],
+    id: 'narva_linnus', nimi: 'Narva linnus', x: X0, z: Z0, a: A, r: 95, kaugus: 700, etak: [635013], takso: [196662, -1459, 1.8],
     valis(K) {
       pildid(K); const P = Pliiats(K), y0 = World.ground(X0, Z0), F = porand(y0), G = () => K.G, o = K.o; kere(P, 1);
       laam(P, F, -8.5, -14, 13, 2.5); laam(P, F, -16, -79.8, 18, -14, 3.5); laam(P, F, -25, -34, -16, -30);
@@ -136,7 +136,7 @@
         K.pind(Tx - R, Tz - R, Tx + R, Tz + R, 0);
         K.pind(Tx - R, Tz - R, Tx + R, Tz + R, (x, z) => { const a = ring(x, z); return a === null ? -1e9 : a / TAU * V; });
         K.pind(Tx - R, Tz - R, Tx + R, Tz + R, (x, z) => { const a = ring(x, z); return a === null || a > PI + .5 ? -1e9 : V + Math.min(a, PI) / TAU * V; });
-        for (let i = 0; i < 16; i++) { const a = i / 16 * TAU, b = (i + 1) / 16 * TAU, m = (a + b) / 2, l = R * Math.sin(PI / 16); P.nel(MK, pt(b, R, 0), pt(a, R, 0), pt(a, R, 13), pt(b, R, 13), [[0, 0], [.4, 0], [.4, 2.6], [0, 2.6]]); K.kastR(Tx + Math.sin(m) * (R + .25), Tz + Math.cos(m) * (R + .25), m, l, .25, 0, 13, K.mat(KA), false); K.ring(Tx + Math.sin(m) * (R + .75), Tz + Math.cos(m) * (R + .75), .85, 0, 13); P.kolm(0x6e665a, pt(a, R, 0), pt(b, R, 0), [Tx, 0, Tz]); P.kolm(0x4a3a2a, pt(b, R, 13), pt(a, R, 13), [Tx, 13, Tz]); }
+        for (let i = 0; i < 16; i++) { const a = i / 16 * TAU, b = (i + 1) / 16 * TAU, m = (a + b) / 2, l = R * Math.sin(PI / 16); P.nel(MK, pt(b, R, 0), pt(a, R, 0), pt(a, R, 13), pt(b, R, 13), [[0, 0], [.4, 0], [.4, 2.6], [0, 2.6]]); K.kastR(Tx + Math.sin(m) * (R + .25), Tz + Math.cos(m) * (R + .25), m, l, .25, 0, 13, K.mat(KA), false); for (const t of [a, m]) K.ring(Tx + Math.sin(t) * (R + .6), Tz + Math.cos(t) * (R + .6), .65, 0, 13); P.kolm(0x6e665a, pt(a, R, 0), pt(b, R, 0), [Tx, 0, Tz]); P.kolm(0x4a3a2a, pt(b, R, 13), pt(a, R, 13), [Tx, 13, Tz]); }
         const N = 48; for (let i = 0; i < N * 1.5 + 4; i++) { const a = i / N * TAU, b = (i + 1) / N * TAU, y = Math.min(9, (i + 1) / N * V), p = (i < 72 ? y - V / N : 8.8), m = i % 2 ? 0xb0a690 : 0xa29882; P.nel(m, pt(a, 1.2, y), pt(a, R, y), pt(b, R, y), pt(b, 1.2, y)); P.nel(0x7a7262, pt(a, 1.2, p), pt(a, R, p), pt(a, R, y), pt(a, 1.2, y)); P.nel(0x5e574a, pt(b, 1.2, p - .1), pt(b, R, p - .1), pt(a, R, p - .1), pt(a, 1.2, p - .1)); }
         P.toru(MK, Tx, 0, Tz, 1.2, 1.2, 11.5, 12); K.ring(Tx, Tz, 1.25, 0, 13);
         for (const [a, y] of [[1.6, 2.6], [3.5, 4.6], [5.4, 6.4], [.9, 8], [2.6, 10.4]]) pilt(P, C.pilu, ...pt(a, R - .12, y), a + PI, .55, 1.7, 0);

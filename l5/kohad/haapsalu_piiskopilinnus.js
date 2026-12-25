@@ -181,7 +181,7 @@
       kirik: { h: 17, valgus: { taevas: 0xfff8ea, maa: 0x8a7e6a }, tee(K) {
         pildid(K); MA.emissiveIntensity = .6; const P = Pliiats(K), G = () => K.G, o = K.o, SE = K.mat(0xf0ecdf, { emissive: 0x2e2c27 }), x0 = -20, x1 = 19, z0 = 14.6, z1 = 30.5, H = 10, cz = (z0 + z1) / 2;
         const tk = (a, b, c, d, y1 = H) => K.takista(a, 0, b, c, y1, d), nel = (m, a, b, c, d, u) => P.nel(m, a, b, c, d, u);
-        K.pind(x0, z0, x1, z1, 0); K.pind(.5, z1 - .2, 9.5, 39.6, 0);
+        K.pind(x0, z0, x1, z1, 0); K.pind(0, z1 - .2, 10, 40, 0);
         tk(x0 - .5, z0 - .5, x1 + .5, z0); tk(x0 - .5, z0, x0, z1); tk(x1, z0, x1 + .5, z1); tk(x0 - .5, z1, 3, z1 + .5); tk(7, z1, x1 + .5, z1 + .5);
         for (let i = 0; i < 13; i++) { const x = x0 + i * 3; nel(i % 2 ? 0x9a917e : 0x8a8270, [x, 0, z1], [x + 3, 0, z1], [x + 3, 0, z0], [x, 0, z0]); }
         nel(0x8f2e2c, [x0 + 1, .012, cz + .9], [15, .012, cz + .9], [15, .012, cz - .9], [x0 + 1, .012, cz - .9]);

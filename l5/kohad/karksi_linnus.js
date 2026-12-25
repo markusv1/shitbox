@@ -89,6 +89,8 @@
       P.lopp();
       K.takista(-3.4, -2, -6.6, 3.4, 16, 0); K.takista(-7.3, -2, -34.6, 7.9, 9, -6.6); K.takista(-5.4, -2, -42.5, 2.4, 6, -34);
       K.uks(0, .45, 0, { to: 'kirik', label: 'Astu kirikusse', w: 2.2 });
+      K.uks(8.15, -16, H2, { to: 'kirik', label: 'Astu kõrvaluksest', w: 1.6, y: maa(8.4, -16) });
+      K.uks(-7.55, -24, -H2, { to: 'kirik', label: 'Astu kõrvaluksest', w: 1.6, y: maa(-7.8, -24) });
       const gh = maa(-57, -55), giid = K.inimene({ x: -57, z: -55, y: gh, a: .7, nimi: 'giid Riina', pose: 'seisab', jutt: ['ordu ehitas, sõda lammutas, meie vaatame', 'telliskivi vahel on põllukivi, nagu sinu plaanid', 'kirik tehti linnuse kividest. taaskasutus', 'all on ürgorg. ära veere sinna', 'torn on viltu. ei, sa ei ole purjus'], look: { top: 0x7a3a2c, hair: 0x9a7a4a, female: 1, age: 45 } });
       const th = maa(5, 6), taat = K.inimene({ x: 5, z: 6, y: th, a: -.6, nimi: 'kellamees Jüri', pose: 'seisab', jutt: ['torn kaldub lääne poole. seal on õhtusöök', 'vaiad pandi alla, enam ei vaju. vist', 'ma seisan ka viltu, siis paistab sirge'], look: { top: 0x3a3a44, hair: 0xd0d0d0, age: 70 } });
       const tegu = (id, x, z, label, fn, rr = 1.8) => K.tegu({ id, x, z, y: maa(x, z), r: rr, label, fn });

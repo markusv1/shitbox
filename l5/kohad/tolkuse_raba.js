@@ -33,7 +33,7 @@
   }
   function laudtee(K) {
     const { B, CY, maa } = abi(K);
-    for (let i = 0; i < TEE.length - 1; i++) { const [ax, az] = TEE[i], [bx, bz] = TEE[i + 1], L = Math.hypot(bx - ax, bz - az), a = Math.atan2(bx - ax, bz - az), n = Math.ceil(L / .9); for (let j = 0; j <= n; j++) { const x = ax + (bx - ax) * j / n, z = az + (bz - az) * j / n, y = maa(x, z); const m = K.mesh(new T.BoxGeometry(1.5, .08, .82), K.mat(j % 7 == 3 ? 0x8a6a48 : LAUD), x, y + .08, z); m.rotation.y = a; if (j % 8 == 0) { const p = K.mesh(new T.BoxGeometry(.1, .5, .1), K.mat(TUME), x + Math.cos(a) * .82, y + .1, z - Math.sin(a) * .82); p.rotation.y = a; } } }
+    for (let i = 0; i < TEE.length - 1; i++) { const [ax, az] = TEE[i], [bx, bz] = TEE[i + 1], L = Math.hypot(bx - ax, bz - az), a = Math.atan2(bx - ax, bz - az), n = Math.ceil(L / .9); for (let j = 0; j <= n; j++) { const x = ax + (bx - ax) * j / n, z = az + (bz - az) * j / n, y = maa(x, z) + luide(x, z); const m = K.mesh(new T.BoxGeometry(1.5, .08, .82), K.mat(j % 7 == 3 ? 0x8a6a48 : LAUD), x, y + .08, z); m.rotation.y = a; if (j % 8 == 0) { const p = K.mesh(new T.BoxGeometry(.1, .5, .1), K.mat(TUME), x + Math.cos(a) * .82, y + .1, z - Math.sin(a) * .82); p.rotation.y = a; } } }
     let s = 31; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
     for (let i = 0; i < TEE.length - 1; i++) for (let j = 0; j < 14; j++) { const [ax, az] = TEE[i], [bx, bz] = TEE[i + 1], t = r(), side = r() < .5 ? -1 : 1, d = 2.5 + r() * 9, a = Math.atan2(bx - ax, bz - az), x = ax + (bx - ax) * t + Math.cos(a) * d * side, z = az + (bz - az) * t - Math.sin(a) * d * side, y = maa(x, z), h = .9 + r() * 1.8; CY(x, y, z, .03, .09, h, 0x6a5a48, 5); K.mesh(new T.ConeGeometry(.3 + r() * .4, h * .8, 6), K.mat(0x52663a), x, y + h, z); const m = K.mesh(new T.SphereGeometry(.5 + r() * .6, 6, 4), K.mat(r() < .5 ? 0xa0603a : 0x8a8a3a), x + 1.4, y - .05, z + .7); m.scale.y = .28; }
     // the viewing deck at the pool
@@ -43,11 +43,11 @@
     const A = abi(K), { B, CY, tegu, maa } = A;
     maastik(K); torn(K); laudtee(K);
     K.pind(-R1, -R1, R1, R1, (x, z) => Math.hypot(x, z) < R1 ? luide(x, z) : -1e9);
-    for (const s of [-1, 1]) for (const t of [-1, 1]) K.takista(s * 3.4 - .25, LAE - 1, t * 3.4 - .25, s * 3.4 + .25, LAE + 3, t * 3.4 + .25);
+    for (const s of [-1, 1]) for (const t of [-1, 1]) K.takista(s * 3.4 - .25, LAE - 1, t * 3.4 - .25, s * 3.4 + .25, H, t * 3.4 + .25);
     K.uks(-1.6, 1.4, 0, { to: 'tipp', label: 'Roni torni, 18 m', y: LAE, w: 1.2 });
     const silt = (t, w, h, x, y, z, a, o) => { const m = K.silt(t, w, h, o); m.position.set(x, y, z); m.rotation.y = a; B(x - .06, y - 1.6, z - .1, x + .06, y - h / 2, z - .02, TUME); };
     silt('RANNAMETSA VAATETORN\nTOLKUSE RABA 2,2 km', 2.6, .8, 3.4, LAE + 1.6, 5.2, -.2, { bg: '#4a3a2a', fg: '#f0ead8' });
-    { const [x, z] = TEE[0], y = maa(x, z); silt('LAUKA PEALE\n250 m', 1.5, .7, x + 1.2, y + 1.6, z + 1.6, H2, { bg: '#2f4a2a', fg: '#f0ead8' }); tegu('silt', x + 1.6, z + .8, 'Loe silti', ['karu eest vastutust ei võeta', 'ära astu kõrvale, raba võtab saapa', 'laudtee on libe, eriti kainelt'], { y }); }
+    { const [x, z] = TEE[0], y = maa(x, z) + luide(x + 1.2, z + 1.6); silt('LAUKA PEALE\n250 m', 1.5, .7, x + 1.2, y + 1.6, z + 1.6, H2, { bg: '#2f4a2a', fg: '#f0ead8' }); tegu('silt', x + 1.6, z + .8, 'Loe silti', ['karu eest vastutust ei võeta', 'ära astu kõrvale, raba võtab saapa', 'laudtee on libe, eriti kainelt'], { y: maa(x + 1.6, z + .8) + luide(x + 1.6, z + .8) }); }
     { const [x, z] = TEE[1], y = maa(x, z); tegu('joh', x, z, 'Korja jõhvikaid', ['hapu, nägu läks sõlme', 'peotäis. pool läks taskusse, pool maha', 'see polnud jõhvikas'], { y, fx: 'gulp', p: [20, 'korjasid jõhvikaid'] }); }
     { const [x, z] = TEE[2], y = maa(x, z); CY(x + 1.4, y, z, .5, .6, .3, 0x5a7a3a); K.mesh(new T.SphereGeometry(.18, 8, 6), K.mat(0x6a9a3a), x + 1.4, y + .42, z); for (const s of [-.08, .08]) K.mesh(new T.SphereGeometry(.05, 6, 5), K.mat(0xe8d84a), x + 1.4 + s, y + .57, z - .08); tegu('konn', x, z, 'Räägi konnaga', ['konn ütles krooks ja mõtles seda', 'ta pole prints, küsisin', 'vaatas mind nagu maksuametnik'], { y, p: [10, 'ajasid konnaga juttu'] }); }
     { const [x, z] = TEE[3], y = maa(x, z); tegu('vaikus', x, z, 'Kuula vaikust', ['nii vaikne, et kuulen oma pohmelli', 'üks sääsk, aga väga veendunud', 'keegi mulksatas soos. mitte mina'], { y }); }
