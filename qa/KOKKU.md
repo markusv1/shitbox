@@ -9,7 +9,7 @@ One list per tester next to this file. This page is written by the running sessi
 ## Open, hurts, seen by the tester only unless it says otherwise
 
 - **Q5-S0 the Opel stops dead at the foot of three bridges on main roads**: Kadaka pst southwards (-5673 4892), Endla tn eastwards (-832 -42), checked at 038b8cd, and Narva mnt northwards (9120 -3505), checked at 9e85b81, all without a browser. `l4/osad/sillad.js`. Q5 drove all 103 bridge pieces both ways at e023b89: all others are good.
-- Q5-S1 streets that end at a house or a bridge foot for the Opel, 14 places, list in q5.md (Q5, 578f675).
+- **Q5-S1 streets that end for the Opel**, complete list in q5.md: 12 places made by `osad/sillad.js`, 25 where a house of the map stands over the street, 5 things of handmade places. Q5 measured all streets and drove 300 at e023b89. Sample of ten of all three kinds driven by the running session at 9d3ed14c, without a browser: all ten stop the Opel from at least one side.
 - Q2-5 on foot on a bridge over water, continuing puts one on the bank, 1 to 9 m away (Q2, 016c2e7): `vaba()` in linn.js.
 - **Q7 textures of visited places stay for good**: all 218 places leave 319 MB on the graphics card and 217 MB of canvases in the page (Q7, 3c13b1d); a normal 5 minute drive ends at 135 MB. With the core builder. The biggest open one for an iPhone.
 - Q2-2 slow net: continuing in a room, an autosave before the room is there puts one outside for good (Q2, 016c2e7, 4 of 4). With the core builder.
