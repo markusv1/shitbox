@@ -38,7 +38,7 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 - Q1-8: standstill from swapped puff arguments. 18b817c, never more than 60 puffs now. Repeated on bd4ff43: the steam whistle of Balti jaam costs 0.24 s in 2 s of game, before 6.5 s. No swapped call is left in l4/.
 - Q6-3: the Estonia ferry memorial has its own black arc (kohad/katkenudliin.js). Seen on bd4ff43.
 - Q8-3, Q6-8: at Kalma saun the green tree before the door is gone, the others are bare. Seen on bd4ff43 there only; Pirita, Patkuli, the library and Glehn castle not looked at again.
-- Q8-4: trees in the lanes. 840a3c3. Repeated on 38fc957: nothing solid on the road part of Pronksi (x 1396 to 1408) and Mere pst (752 to 764), in the pictures the trees stand on the pavement and at the edge. The same search on the old version is still running, as a proof that it finds trees at all.
+- Q8-4: trees in the lanes. 840a3c3. Repeated on 38fc957: nothing solid on the road part of Pronksi (x 1396 to 1408) and Mere pst (752 to 764), in the pictures the trees stand on the pavement and at the edge. The same search on the old 5d2f6ec finds 10 and 8 trees there, so it does find them.
 - Q3-7: dbc2ee4. Repeated on d3adcbf: one pair of buttons.
 - Q6-3, first half: kohad/margareeta.js and kolmode.js are in l4 since 86d4eaf. Picture on 8c822b9: round tower, seen from its door side.
 - Q6-1: black walls in Telliskivi. Not there on 8c822b9: loomehoov and fhoone looked at by day, walls are brick and dark grey. Which change cured it is not known; Q6 repeats it.
