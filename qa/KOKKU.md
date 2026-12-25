@@ -4,7 +4,17 @@ One list per tester next to this file. This page is written by the running sessi
 
 ## Open, blocks
 
-- Q5-2 St Catherine's church (`l4/kohad/katariina.js`) and Q5-3 Iglupark sauna (`l4/kohad/iglupark.js`): the door inside the room looks the wrong way, so one lands behind the wall and nothing in the room can be reached. Checked at 85c031d: `node tools/l4/kinni.js katariina iglupark` gives 13 faults. Cure tried in a copy, 0 faults: `K.uks(x0 + .35, -14.4, H2, { to: null` (now -H2) and `K.uks(XS, z0 + .1, 0, { to: null` (now PI).
+All checked by the running session in the browser at 0a69237, 390x664 with touch, unless it says otherwise.
+
+- **Kai bar and gallery, Põhjala taproom and factory, Noblessner Proto and hall** (Q5-4; `l4/kohad/kai.js` 122, `pohjala.js` 123 and 149, `noblessner.js` 193 and 232): the room door looks the wrong way, one starts outside the room, falls (Kai and Noblessner about 40 m) and has no button at all. `await game.koht('kai','baar'); game.step(6); game.opts()` = []. The same for `'pohjala','tupp'` and `'noblessner','proto'`. Gallery, factory and hall: only from `kinni.js`. Turning the angles is not enough: `kinni.js` still walks out into the void afterwards, so the rooms have gaps too (tried in a copy). Picture `kokku/kai-noblessner-pohjala.jpg`.
+- **Elephant house** (Q5-5, `l4/kohad/elevandid.js`): walk straight ahead from the door for 5 s and one goes through and falls 20 m, no button. `await game.koht('elevandid','maja'); game.step(.3); game.cv.yaw = game.P.f.a; game.key.KeyW = true; game.step(5); game.key.KeyW = false; [game.P.p.y, game.opts()]` = -9, []. `kinni.js` calls this room fine. Way out according to Q5: map taxi or continuing the save.
+- **Outside Põhjala**: the door to the factory at -39.2, 0.1 cannot be reached (21 m), `node tools/l4/kinni.js pohjala`. Only from `kinni.js`.
+
+One net in the core would catch all of these, also the ones nobody has found yet: a player inside who is a few metres under the floor of the room, or outside its outline, is put back to the door (`valja`).
+
+## Being fixed (branch l4-l02 at 4c2d7e7, by word of the coordinating session, not checked yet)
+
+- Q5-2 St Catherine's church, Q5-3 Iglupark sauna, Viru keskus (`viru:all`), Müürivahe cafe, the shop and karaoke in Viru street: the same reversed door. Seen in the browser at 0a69237: viru:all, muurivahe:kohvik and virutanav:pood start behind the wall in the dark, with "Mine välja"; church and sauna proven with `kinni.js`.
 
 ## Fixed on l4
 
