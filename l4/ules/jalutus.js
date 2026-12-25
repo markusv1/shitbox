@@ -1,0 +1,1 @@
+Ules({ id: 'jalutus', nimi: 'Virsiku jalutus', koht: [-496.3, 0, 22.6], r: 1.7, toas: 'torjakodu:kodu', ruumis: [-2.4, -2.6], nupp: 'Vii Virsik välja', todo: 'koer tahab õue. eile ka tahtis', tasu: 0, korda: true, kui: G => !!G.varu.virsik && G.varu.virsik.s.st != 'kadunud' });
