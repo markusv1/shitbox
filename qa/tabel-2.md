@@ -17,19 +17,19 @@
 | pommihype | yes | Boge 390x664, Torja computer, Kerb 734x343 | on foot | yes, count kept | F8 | uks13 |
 | leiljaja | yes | Boge 390x664, Torja computer | taxi, box paid, Opel drive home | yes | F11 | 5b62aa8, 6e9fbcb |
 | talisuplus | yes (re-run on 436cd4a: yes) | Boge 390x664, Torja computer | taxi | yes, the round restarts | F11 | 5b62aa8, 6e9fbcb |
-| maksuamet | yes | Boge 390x664, Torja computer, Kerb 734x343 | taxi, castle doors and stairs | yes | F12 | uks13 |
+| maksuamet | yes (replayed on c8bff00: yes, F12 line gone) | Boge 390x664, Torja computer, Kerb 734x343 | taxi, castle doors and stairs | yes | F12 | uks13 |
 | lasnaohtu | yes (replayed on 06233e7: yes, F13 gone) | Boge 390x664, Euro computer | taxi, stairwell, bridge run | yes, at every step | F13 F14 | 6e9fbcb |
 | yksolu | yes (re-run on 436cd4a: yes, Torja 390x664) | Kerb 390x664, Kak computer | bar door, walk home | yes | none | uks13, 6e9fbcb |
 | meekook | yes | Kerb 390x664, Boge computer, Alx 734x343 | taxi, three booths, swap, race, begging paths | yes (not on 734x343) | F15 | 6e9fbcb |
 | tooliralli | yes | Euro 390x664, Alx computer, Boge 734x343 | taxi, door, lift | yes, the race restarts at the grid | none | 436cd4a |
 | trenn | yes (replayed on 06233e7, closed after all 6 steps: B1 gone) | Torja 390x664, Kerb computer | taxi, door | yes, except hide and seek (B1) | B1 F18 | 436cd4a |
-| voidusoit | yes | Torja 390x664, Kerb computer | taxi, race round 3 km | yes, during the countdown | none | 436cd4a |
+| voidusoit | yes (replayed on c8bff00: yes) | Torja 390x664, Kerb computer | taxi, race round 3 km | yes, during the countdown | none | 436cd4a |
 | ivitt | yes | Alx 390x664, Euro computer | taxi, iVitt shop, HC Gym | yes, after every step (390x664) | none | 436cd4a |
 | savisaar | yes | Torja 390x664, Euro computer | bus driven with the Opel, taxi | yes | F20 | 6e9fbcb to 06233e7 |
 | pyyaalx | yes | Torja 390x664 and 734x343, Alx computer (also drunk) | harku first, drive to Harku | yes | F19 | 6e9fbcb |
 | lovi | yes | Kerb 390x664, Torja computer (from a new game on 06233e7) | drives to 4 homes and the bar, taxi | yes, after all 9 steps | F22 | 06233e7 |
 
-Open: uksemees rapiir taksojuht ylevaatus. Second runs left: voidusoit, maksuamet. Rides, shops and bars are with another tester (QA 5).
+Open: uksemees rapiir taksojuht ylevaatus. Second runs of changed missions: all done. Rides, shops and bars are with another tester (QA 5).
 
 ## Faults (none blocks a mission)
 
