@@ -4,10 +4,10 @@
 
 | id | played to the end | as whom, which screen | drives, shops, rides | closed and continued | faults | commit |
 |---|---|---|---|---|---|---|
-| puumaha_kopli | yes | Kerb 390x664 (200/300), Torja computer (300/300) | taxi | yes, progress kept | F1 F4 | uks13 |
-| puumaha_lasna | yes | Alx 390x664 (200/300), Boge computer (300/300) | taxi | yes, progress kept | F1 F4 | uks13 |
-| puumaha_nomme | yes | Euro 390x664, Alx computer, Torja 734x343 | taxi | yes, progress kept | F1 F2 F4 | uks13 |
-| taararetk | yes (re-run on 436cd4a: yes, Torja computer) | Euro 390x664, Kerb computer (not at 734x343) | taxi, stairwell, bottle machine | yes (at the machine "Sööda automaati" must be pressed again) | F2 F3 F5 | 5b62aa8 |
+| puumaha_kopli | yes (replayed on c8bff00: yes, F1 gone, F23) | Kerb 390x664 (200/300), Torja computer (300/300) | taxi | yes, progress kept | F1 F4 | uks13 |
+| puumaha_lasna | yes (replayed on c8bff00: yes, F1 gone, F23) | Alx 390x664 (200/300), Boge computer (300/300) | taxi | yes, progress kept | F1 F4 | uks13 |
+| puumaha_nomme | yes (replayed on c8bff00: yes, F1 gone, F23) | Euro 390x664, Alx computer, Torja 734x343 | taxi | yes, progress kept | F1 F2 F4 | uks13 |
+| taararetk | yes (replayed on c8bff00: yes, F2 F3 gone) | Euro 390x664, Kerb computer (not at 734x343) | taxi, stairwell, bottle machine | yes (at the machine "Sööda automaati" must be pressed again) | F2 F3 F5 | 5b62aa8 |
 | lauatennis | yes | Kerb 390x664 (7:0), Torja computer (lost, revanche, 7:0) | taxi, door, lift | yes, score kept | none | uks13 |
 | maketitorn | yes (replayed on 06233e7: yes, F6 gone) | Boge 390x664, Alx computer | taxi, door | yes, tower kept | F6 | 5b62aa8 |
 | leiliproov | yes | Boge 390x664, Torja computer | taxi, door | yes | F7 F8 | uks13 |
@@ -29,7 +29,7 @@
 | pyyaalx | yes | Torja 390x664 and 734x343, Alx computer (also drunk) | harku first, drive to Harku | yes | F19 | 6e9fbcb |
 | lovi | yes | Kerb 390x664, Torja computer (from a new game on 06233e7) | drives to 4 homes and the bar, taxi | yes, after all 9 steps | F22 | 06233e7 |
 
-Open: uksemees rapiir taksojuht ylevaatus. Second runs left: taararetk, puumaha x3, voidusoit, maksuamet. Rides, shops and bars are with another tester (QA 5).
+Open: uksemees rapiir taksojuht ylevaatus. Second runs left: voidusoit, maksuamet. Rides, shops and bars are with another tester (QA 5).
 
 ## Faults (none blocks a mission)
 
@@ -56,3 +56,4 @@ Open: uksemees rapiir taksojuht ylevaatus. Second runs left: taararetk, puumaha 
 - F20: savisaar, after "volikiri" a whistled Opel lands in the castle yard and the arrow leads at the yard wall; the gate must be found by oneself. level4.js:63 `kutsu`, l4/osad/juht.js.
 - F21 (not one of my missions): from Harku, the task list offers "Telli takso, 6 €" for "Üks õlu" which cannot start; pressing does nothing, no message. level4.js `ulesUks()`, l4/osad/kaart.js `telli()`.
 - F22 (minor): Üks õlu, "Telli üks õlu" and "Telli õlu (3 €)" side by side.
+- F23: puu maha pays twice: close during the 2 s "puhu püksid puhtaks" step, continue, the reward is paid again (64 -> 84 -> 104 €). l4/lood/puumaha.js step `lopp` pays in `start()` with no `cont()`.
