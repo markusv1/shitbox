@@ -92,7 +92,7 @@ anna('kassa letid vastuvott baarilett', tee('Helista kella', 'tuli', { fx: 'ring
 anna('kastivirn kaubaalus riiul_ladu tynn tynnid tsement lapid', tee('Uuri kaste', 'kast', { fx: 'hit', tolm: 1 })); anna('puuriit saekaater aiatooriistad tooriist', tee('Näpi', 'halg', { fx: 'hit' })); anna('riiul_pood leivariiul lihalett puuviljalett kylmlett vitriin karyrida', tee('Näpi kaupa', 'pood', { fx: 'pick' })); anna('kary korv', tee('Sõida käruga', 'kary', { fx: 'clank' })); anna('turvavarav', tee('Astu väravast', 'turva', { fx: 'siren' })); anna('tulekustuti', tee('Näpi kustutit', 'kustu', { fx: 'click' })); anna('skelett', tee('Suru kätt', 'luu', { fx: 'clank' })); anna('tahvel menyytahvel valgustahvel stend', tee('Kritselda', 'tahvel', { fx: 'click' })); anna('kaal', tee('Astu kaalule', 'kaal', { fx: 'clank' })); anna('silmatabel tilgajalg gloobus', tee('Uuri', 'silm')); anna('altar kantsel sammas', tee('Palveta', 'pyha')); anna('radiaator', tee('Soojenda selga', 'soe')); anna('pesurest', tee('Katsu pesu', 'kuivab')); anna('vaip', tee('Vaata vaiba alla', 'vaip', { fx: 'pick', tolm: 1 })); anna('postkastid', tee('Sobra postkastis', 'koht', { fx: 'clank' })); anna('prygikast prygikonteiner suitsunurk keris', tee('Vaata sisse', 'prygi', { fx: 'hit' }));
 L.sokk2 = R('patjade vahel münt, rikas | pult. vale teleka oma | krõps aastast teadmata | kamm, hambad puudu');
 const LAMED = { voodi: [.55, 0], nari: [.47, 0], haiglavoodi: [.66, 0], diivan: [.47, Math.PI / 2], sektsioon: [.47, Math.PI / 2] };
-const KODU = /^(kakikodu|bogekodu|alxkodu)$|^6097170:/, ELU = /^(korter|eramu|ridaelamu|hotell)$/;
+const KODU = /^(kakikodu|bogekodu|alxkodu|torjakodu)$/, ELU = /^(korter|eramu|ridaelamu|hotell)$/;
 
 if (typeof module != 'undefined') module.exports = { K };
 else Osa(G => {
@@ -103,7 +103,7 @@ else Osa(G => {
   // somebody in the room minds
   const nurin = (f, k = 'muu') => { if (G.t < rT) return; const i = elus(f).filter(i => i.p.distanceTo(P.p) < 9).sort((a, b) => a.p.distanceTo(P.p) - b.p.distanceTo(P.p))[0]; if (!i || Math.random() > .75) return; rT = G.t + 6; G.hiljem(.9, () => { const l = INIM[k] || INIM.muu; G.say(i, l[jarg++ % l.length], 2.8); }); };
   // has the room something of its own right here
-  const hoivatud = (f, q) => { const c = Math.cos(q.a), s = Math.sin(q.a); return f.tegud.some(u => { if (/:jutt/.test(u.id) || u.sc || Math.abs((u.y || 0) - q.y) > 1.6) return false; const dx = u.x - q.x, dz = u.z - q.z; return Math.abs(dx * c - dz * s) < q.w / 2 + .35 && Math.abs(dx * s + dz * c) < q.d / 2 + .35; }); };
+  const hoivatud = (f, q) => { const c = Math.cos(q.a), s = Math.sin(q.a); return f.tegud.some(u => { if (/:jutt/.test(u.id) || u.sc || Math.abs((u.y || 0) - q.y) > 1.6) return false; const dx = u.x - q.x, dz = u.z - q.z; return Math.abs(dx * c - dz * s) < q.w / 2 + .7 && Math.abs(dx * s + dz * c) < q.d / 2 + .7; }); };
   const keegi = (f, q, r = .2) => f.inimesed.some(i => Math.hypot(i.x - q.x, i.z - q.z) < Math.max(q.w, q.d) / 2 + r && Math.abs((i.y || 0) - q.y) < 1);
   // the nearest thing in front of him
   function leia() {
@@ -155,7 +155,7 @@ else Osa(G => {
   }
   // ---------- sleeping
   function maga() {
-    const f = oma.f, q = oma.q, kodu = KODU.test(f.r?.b ? f.r.id + ':' + f.r.n : f.koht), b = f.r?.b, inim = elus(f);
+    const f = oma.f, q = oma.q, kodu = KODU.test(f.koht), b = f.r?.b, inim = elus(f);
     if (!kodu && (inim.length || !b || !ELU.test(b.k))) { // somebody else's bed: the owner comes
       let i = inim[0]; if (!i) { const u = f.uksed[0], x = u ? u.x + Math.sin(u.a) * 1.1 : .5, z = u ? u.z + Math.cos(u.a) * 1.1 : 1.1; try { i = f.K.inimene({ x, z, y: 60, a: Math.atan2(q.x - x, q.z - z), look: { top: 0x5a6a7a } }); i.y = q.y; i.p.y = f.y + q.y; } catch (e) { G.viga('moobel', e); } }
       G.fx('karje'); if (i) G.say(i, vali('omanik'), 3.4); else G.toast(vali('omanik')); G.hiljem(1.2, () => { pysti(); G.say(P, pick(['ma juba lähen', 'vale uks, vale voodi', 'ma olen nägemus, maga edasi']), 2.4); }); return;
@@ -172,7 +172,7 @@ else Osa(G => {
     const [px, pz] = W.kohalik(f, sc.x, sc.z), y = sc.y - f.y, kohad = f.istmed.filter(s => Math.abs(s.h - y) < .7).map(s => ({ x: s.x, z: s.z, h: s.h, a: s.a }));
     for (const q of f.asjad || []) if (LAMED[q.n]) kohad.push({ x: q.x + Math.cos(q.a) * (q.w > 1.2 ? q.w * .3 : 0), z: q.z - Math.sin(q.a) * (q.w > 1.2 ? q.w * .3 : 0), h: q.y + LAMED[q.n][0], a: q.a + LAMED[q.n][1], lamab: 1 });
     const vabad = G.vabad().filter(g => Math.hypot(g.p.x - P.p.x, g.p.z - P.p.z) < 9), l = kohad.map(s => ({ ...s, d: Math.hypot(s.x - px, s.z - pz) })).filter(s => s.d > .45 && s.d < 4 && !keegi(f, { x: s.x, z: s.z, y: 0, w: .3, d: .3 }, 0)).sort((a, b) => a.d - b.d);
-    for (const s of l) { if (sober.length >= Math.min(3, vabad.length)) break; if (l.slice(0, l.indexOf(s)).some(o => o.v && Math.hypot(o.x - s.x, o.z - s.z) < .5)) continue; s.v = 1; const g = vabad[sober.length], h = G.koht(f, s.x, s.z, s.a), ees = G.koht(f, s.x + Math.sin(s.a) * .55, s.z + Math.cos(s.a) * .55); G.go(g, ees.x, ees.z, { by: 'moobel', face: h.face, pose: s.lamab && oma?.k == 'pikali' ? lamab : G.sit, seat: [h.x, f.y + s.h, h.z], tt: 8, sp: 2.4 }); sober.push(g); }
+    for (const s of l) { if (sober.length >= Math.min(3, vabad.length)) break; if (l.slice(0, l.indexOf(s)).some(o => o.v && Math.hypot(o.x - s.x, o.z - s.z) < .5)) continue; const g = vabad[sober.length], h = G.koht(f, s.x, s.z, s.a), ees = [[0, .55], [.9, 0], [-.9, 0], [0, 1.2], [1.3, 0], [-1.3, 0]].map(([u, v]) => G.koht(f, s.x + u * Math.cos(s.a) + v * Math.sin(s.a), s.z - u * Math.sin(s.a) + v * Math.cos(s.a))).find(q => !W.hits(q.x, f.y + .15, q.z, .25, 1.2, f)); if (!ees) continue; s.v = 1; G.go(g, ees.x, ees.z, { by: 'moobel', face: h.face, pose: s.lamab && oma?.k == 'pikali' ? lamab : G.sit, seat: [h.x, f.y + s.h, h.z], tt: 3.5, sp: 2.4 }); sober.push(g); }
   }
   const lamab = m => { m.body.rotation.x = -Math.PI / 2; m.body.position.set(0, .16, .85); m.armL.rotation.set(-.3, 0, .6); m.armR.rotation.set(-.3, 0, -.6); };
   // ---------- the dot above the thing that can be used
