@@ -1,0 +1,1 @@
+Ules({ id: 'kiirabi', nimi: 'Kiirabi ukse taga', lugu: 'kiirabi', koht: [918, 0, 67.6], toas: 'itk:saal', ruumis: [23, 25.4], r: 3.2, nupp: 'Sõida ratastooliga võidu', todo: 'ratastooliga WC juurde ja sööklasse, aja peale', korda: true });
