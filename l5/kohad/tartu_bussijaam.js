@@ -17,7 +17,7 @@
   const pildid = K => PILT ||= K.tex(512, 512, g => {
     const F = (c, x, y, w, h) => { g.fillStyle = c; g.fillRect(x, y, w, h); }, t = (q, x, y, px, c, w = 500) => { g.fillStyle = c; g.font = `${px}px "Lilita One","Arial Black",sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(q, x, y, w); };
     F('#4a6b80', 0, 0, 128, 128); F('#7fa4b8', 0, 0, 128, 40); F('#dfe2e4', 0, 108, 128, 20); for (let x = 0; x < 128; x += 32) F('#c8ccd0', x, 0, 3, 108); F('#c8ccd0', 0, 66, 128, 2);
-    F('#2a2c30', 128, 0, 256, 128); F('#a8c8d4', 134, 14, 244, 114); for (let x = 134; x < 380; x += 61) F('#2a2c30', x, 14, 5, 114); ['#c4262c', '#2e6a3a', '#d8a020', '#6a2a5a'].forEach((c, i) => { F(c, 148 + i * 61, 82, 34, 46); F('#fff', 148 + i * 61, 28, 34, 14); });
+    F('#2a2c30', 128, 0, 256, 128); F('#a8c8d4', 134, 14, 244, 114); for (let x = 134; x < 380; x += 61) F('#2a2c30', x, 14, 5, 114); ['#c4262c', '#2e6a3a', '#d8a020', '#6a2a5a'].forEach((c, i) => { F(c, 146 + i * 61, 80, 38, 22); F('#fff', 148 + i * 61, 28, 34, 14); });
     F('#2a2c30', 384, 0, 128, 128); F('#9fc4d8', 390, 8, 116, 120); F('#2a2c30', 446, 8, 4, 120); F('#eee', 436, 66, 6, 24); F('#eee', 454, 66, 6, 24);
     F('#14324e', 0, 128, 512, 64); t('TARTU BUSSIJAAM', 256, 162, 44, '#fff', 490);
     F('#f2b822', 0, 192, 512, 96); t('PÜKSITASKU', 256, 243, 62, '#22262c', 480);

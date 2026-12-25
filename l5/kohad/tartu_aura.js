@@ -105,6 +105,7 @@
         for (const [a, b, c, d] of [[bx0, bz0, bx1, bz0], [bx0, bz1, bx0, bz0], [bx1, bz0, bx1, bz1]]) sein(P, 0x2a86a8, a, b, c, d, D, 0);
         for (const x of [-2.5, 1, 4.5]) { P.kast(0x1c4a6a, x - .12, D + .01, bz0 + 1, x + .12, D + .02, bz1 - 5); for (let z = bz0 + .4; z < bz1 - 4; z += .9) P.kast((z / .9 | 0) % 2 ? 0xd03028 : 0xf4f4f2, x + 1.63, V - .03, z, x + 1.87, V + .08, z + .5); }
         for (const [a, b, c, d] of [[bx0 - .3, bz0 - .3, bx1 + .3, bz0], [bx0 - .3, bz0, bx0, bz1], [bx1, bz0, bx1 + .3, bz1]]) P.kast(0xf4f4f2, a, 0, b, c, .05, d);
+        for (const [a, b, c, d] of [[bx0 - .3, bz0 - .3, bx1 + .3, bz0], [bx0 - .3, bz0, bx0, bz1], [bx1, bz0, bx1 + .3, bz1]]) K.takista(a, D, b, c, -.05, d);
         const vesi = K.lahti(K.mesh(new T.PlaneGeometry(bx1 - bx0, bz1 - bz0 - .7, 1, 1).rotateX(-H2), new T.MeshBasicMaterial({ color: 0x40c0e8, transparent: true, opacity: .42, depthWrite: false }), (bx0 + bx1) / 2, V, (bz0 + bz1 - .7) / 2)); K.tick((dt, t) => { vesi.position.y = V + Math.sin(t * 1.4) * .025; });
         const plärts = (x, z, n = 30) => { heli(K, 'splash'); puh(K, x, V, z, n, 0xd8f4ff, { sp: 3, up: 4, s: .12 }); };
         sein(P, MT, x1 - .03, 32, x1 - .03, 36, 0, 3, U.uks); K.uks(19, 34, -H2, { to: 'kassa', label: 'Mine riietusruumi', w: 2.4 });
@@ -150,7 +151,7 @@
         K.valgus(29.6, 1.3, 16.5, 0xff6a20, 6, 6);
         let kuum = 0;
         K.tegu({ id: 'leil', x: 29.6, z: 17.6, label: 'Viska leili', fn: () => { const n = o.leil = (o.leil || 0) + 1; heli(K, 'splash'); puh(K, 29.6, 1.2, 15.9, 40, 0xf0f0f0, { sp: 1.5, up: 2.5, s: .2 }); kuum++; mine(K, ['tsssss', 'kõrvad põlevad', 'kes veel viskab, see saab', 'AITAB, keegi sulab'][Math.min(3, (n - 1) % 4)]); if (kuum == 3) punkt(K, 80, 'viskasid kolm korda leili'); } });
-        paljas(K, { x: 24.6, z: 15.9, y: .68, a: 0, nimi: 'saunaonu', pose: 'istub', jutt: ['uks kinni, soe läheb välja', 'see on alles eelsoojendus', 'naine arvab, et olen trennis', 'viska veel, ma veel tunnen jalgu'], look: { age: 66, belly: 1.4 } }, 0x2a3a5a);
+        paljas(K, { x: 24.6, z: 16.1, y: .68, a: 0, nimi: 'saunaonu', pose: 'istub', jutt: ['uks kinni, soe läheb välja', 'see on alles eelsoojendus', 'naine arvab, et olen trennis', 'viska veel, ma veel tunnen jalgu'], look: { age: 66, belly: 1.4 } }, 0x2a3a5a);
         P.kast(0x6a4222, 31, 0, 19, 33.6, .7, 23); P.kast(0x70b8c8, 31.2, .7, 19.2, 33.4, .72, 22.8); K.takista(31, 0, 19, 33.6, 1.1, 23);
         K.tegu({ id: 'jaapan', x: 30.2, z: 21, label: 'Mine jaapani vanni', on: () => !K.G.P.sc, fn: () => { if (!s(8, () => [32.2, .3, 21, -H2], (m, t) => { K.G.sit?.(m, t, 1); m.armL.rotation.set(-.3, 0, 1.2); m.armR.rotation.set(-.3, 0, -1.2); }, () => { punkt(K, 60, 'keetsid ennast 40 kraadi juures'); mine(K, 'olen nüüd supikana'); })) return; mine(K, 'kuum kuum kuum... hea', 2.6); } });
         P.toru(0x8a5a32, 21, 0, 23.5, .8, .8, 1.15, 12); P.toru(0x5a9ac8, 21, 1.15, 23.5, .68, .68, .03, 12); for (const y of [.2, .85]) P.toru(0x3a3632, 21, y, 23.5, .83, .83, .1, 12); K.ring(21, 23.5, .85, 0, 1.7);
