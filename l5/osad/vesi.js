@@ -11,7 +11,7 @@
     }).catch(e => console.warn('l5/vesi.json', e));
     // a tile of open water where the map has none: one sheet over a flat bed, so nothing ends at the middle of a lake
     const has = T5.olemas.has.bind(T5.olemas), ruut = T5.ruut; T5.olemas.has = k => has(k) || ruudud.has(k);
-    T5.ruut = async (i, j, ...q) => { await valmis; const y = ruudud.get(tk(i, j)); if (y === undefined || has(tk(i, j))) return voodi(i, j, await ruut(i, j, ...q)); const meri = y == -999; return { h: Array(289).fill(meri ? -20 : y - 15), b: [], r: [], a: [[meri ? 0 : 1, [0, 0, 2560, 0, 2560, 2560, 0, 2560]]], t: [], o: [] }; };
+    T5.ruut = async (i, j, ...q) => { const kohe = has(tk(i, j)) ? ruut(i, j, ...q) : null; kohe?.catch(() => { }); /* a tile of the map is asked for at once, beside the levels */ await valmis; const y = ruudud.get(tk(i, j)); if (y === undefined || has(tk(i, j))) return voodi(i, j, await (kohe || ruut(i, j, ...q))); const meri = y == -999; return { h: Array(289).fill(meri ? -20 : y - 15), b: [], r: [], a: [[meri ? 0 : 1, [0, 0, 2560, 0, 2560, 2560, 0, 2560]]], t: [], o: [] }; };
     // along a named river the bed is dug 1.5 m under its profile: the terrain model keeps bridge ramps that would dam the river
     const voodi = (i, j, d) => {
       const X = i * 256, Z = j * 256;
