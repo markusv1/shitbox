@@ -75,6 +75,14 @@ The register also has wall and roof material per house (one request per house; t
 
 Rank 2 (about 225 more places) would take about as many builders again.
 
+## Accuracy (measured 25.12., `node tools/l5/tapsus.js`, 275 points from OpenStreetMap and Wikidata, before the heights and lighthouses were improved)
+| Metres off, median / 95 % / worst | north | west and islands | south | east |
+| --- | --- | --- | --- | --- |
+| all positions (236) | 0.6 / 18 / 168 | 0.5 / 12 / 56 | 0.5 / 28 / 65 | 0.7 / 22 / 111 |
+| hill heights (39), size of error median / worst | 1.9 / 7.1 | 1.5 / 2.6 | 1.9 / 6.2 | 1.4 / 18 |
+
+Bridges and churches 0 to 2 m. Worst: lighthouses (no type for them in the topographic database), a few manor houses drawn as something else, hill tops cut by the coarse height grid.
+
 ## Order
 0. **Pilot, done:** Rapla, Alu and the road to Hagudi, every house enterable, the church, station with the train to Tallinn, market and village shop.
 1. **The whole country, generated** (mostly scripts, about 6 agents): data for all counties, the data repo, far view and map per region, travel between towns, the rural and small-town styles above. After this one can drive anywhere and go into any house. This should go live first.

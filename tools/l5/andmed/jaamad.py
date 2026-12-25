@@ -58,6 +58,7 @@ def main():
         if not l and linn in KESKUS and linn in rjaam: l = [(0, 0, 0, koht(rjaam[linn]))]                                 # not mapped there: the bus stops by the railway station
         if not l: puudu.append(linn); continue
         x, z = l[0][3]
+        x, z = {'Narva': (196700, -660)}.get(linn, (x, z))             # the map has Narva's bus station at the railway one: the pavilion stands across the square
         jaamad.append({'id': 'b_' + lyhike(linn), 'n': linn, 'x': x, 'z': z, 'k': 'buss', **({'suur': 1} if linn in KESKUS else {})})
     ids = {j['n']: j['id'] for j in jaamad if j['k'] == 'rong'}; ids['Tallinn'] = 'r_tallinn'
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../l5/andmed/jaamad.json')
