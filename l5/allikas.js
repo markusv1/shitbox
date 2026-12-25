@@ -1,0 +1,69 @@
+// Level 5: all of Estonia on the same metres as Tallinn. Tallinn's own tiles come from l4/andmed, the rest of the country from l5/andmed: blocks of
+// 16 x 16 tiles, one gzipped file each (tools/l5/andmed/VORMING.md). Loaded before linn.js, which reads window.TASE.
+window.TASE = (() => {
+  const AND = 'l5/andmed/', TLN = 'l4/andmed/', R = 16, PLOKKE = matchMedia('(pointer:coarse)').matches ? 6 : 16;
+  const tln = new Set(), plokid = new Map(), laetud = new Map(), nimed = new Map(), tk = (i, j) => i * 4096 + j;
+  let linn = null, meta = null, asum0 = 0;
+  const bitt = (i, j) => { const bi = Math.floor(i / R), bj = Math.floor(j / R), q = plokid.get(bi + '_' + bj); if (!q) return false; const n = (i - bi * R) + (j - bj * R) * R; return !!(q[n >> 3] >> (n & 7) & 1); };
+  const olemas = { get size() { return tln.size + 1; }, set() { }, has(k) { const j = ((k + 2048) % 4096 + 4096) % 4096 - 2048, i = (k - j) / 4096; return tln.has(k) || bitt(i, j); } };
+  const json = async (u, n = 3) => { for (let k = 0; ; k++) try { const r = await fetch(u); if (!r.ok) throw Error(r.status + ' ' + u); return await r.json(); } catch (e) { if (k >= n) throw e; await new Promise(ok => setTimeout(ok, 600 * (k + 1))); } };
+
+  async function tabelid() {
+    const [a, b] = await Promise.all([json(TLN + 'linn.json'), json(AND + 'indeks.json')]); meta = b; asum0 = a.asumid.length;
+    for (const [i, j] of a.tiles) tln.add(tk(i, j));
+    for (const [bi, bj, m] of b.plokid) plokid.set(bi + '_' + bj, Uint8Array.from(atob(m), c => c.charCodeAt(0)));
+    linn = { v: a.v, tanavad: a.tanavad.slice(), linnaosad: [...a.linnaosad, ...b.linnaosad], asumid: a.asumid.concat(b.asumid.map(([n, v]) => [n, v + a.linnaosad.length])), tiles: [], kokku: a.kokku };
+    a.tanavad.forEach((n, i) => nimed.set(n, i)); return linn;
+  }
+  const tanav = n => { let i = nimed.get(n); if (i === undefined) { i = linn.tanavad.push(n) - 1; nimed.set(n, i); } return i; };
+
+  async function paki(u) { let b = new Uint8Array(u); if (b[0] == 31 && b[1] == 139) b = new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); return b; }
+  function lugeja(b, p = 0) {
+    const L = { b, get p() { return p; }, set p(v) { p = v; }, u8: () => b[p++], uv() { let v = 0, m = 1, c; do { c = b[p++]; v += (c & 127) * m; m *= 128; } while (c & 128); return v; }, zz() { const v = L.uv(); return v % 2 ? -(v + 1) / 2 : v / 2; },
+      punktid(n, k) { const o = []; let x = 0, z = 0; for (let i = 0; i < n; i++) { x += L.zz(); z += L.zz(); o.push(Math.round(x * k), Math.round(z * k)); } return o; } };
+    return L;
+  }
+  function plokk(b) { // the string table and where every tile begins
+    const L = lugeja(b, 3), s = [], t = new Map(), D = new TextDecoder(); if (b[0] != 69 || b[1] != 53 || b[2] != 1) throw Error('tundmatu kaardifail');
+    for (let n = L.uv(); n > 0; n--) { const l = L.uv(); s.push(D.decode(b.subarray(L.p, L.p + l))); L.p += l; }
+    for (let n = L.uv(); n > 0; n--) { const i = L.u8(), l = L.uv(); t.set(i, L.p); L.p += l; }
+    return { b, s, t };
+  }
+  // one tile in the same shape as the files of level 4 have: decimetres from its corner
+  function ruudust(q, p) {
+    const L = lugeja(q.b, p), n = L.u8(), H = []; let v = 0; for (let i = 0; i < n * n; i++) H.push(v += L.zz());
+    const h = []; for (let z = 0; z < 17; z++) for (let x = 0; x < 17; x++) { const u = x * (n - 1) / 16, w = z * (n - 1) / 16, i = Math.min(n - 2, Math.floor(u)), j = Math.min(n - 2, Math.floor(w)), a = u - i, b = w - j, k = j * n + i; h.push(Math.round((H[k] * (1 - a) + H[k + 1] * a) * (1 - b) + (H[k + n] * (1 - a) + H[k + n + 1] * a) * b)); }
+    const s = () => q.s[L.uv()], d = { h, b: [], r: [], a: [], t: null, o: [] }; let id = 0;
+    for (let m = L.uv(); m > 0; m--) {
+      id += L.zz(); const k = L.u8(), st = L.u8(), f = L.u8(), ht = L.uv(), y = L.uv(), fl = L.u8(), tn = fl & 1 ? tanav(s()) : -1, nr = fl & 2 ? s() : 0, nimi = fl & 4 ? s() : 0, as = asum0 + L.uv(), pts = L.punktid(L.uv(), 2.5), N = pts.length / 2, uks = [];
+      for (let u = L.u8(); u > 0; u--) { const e = L.uv() % N, f_ = L.u8() / 255, x0 = pts[e * 2], z0 = pts[e * 2 + 1], x1 = pts[(e + 1) % N * 2], z1 = pts[(e + 1) % N * 2 + 1]; uks.push(Math.round(x0 + (x1 - x0) * f_), Math.round(z0 + (z1 - z0) * f_), (Math.round(Math.atan2(z1 - z0, x0 - x1) * 180 / Math.PI) + 360) % 360); }
+      d.b.push([id, k, st, f, ht, y, tn, nr, nimi, uks, pts, as]);
+    }
+    for (let m = L.uv(); m > 0; m--) { const c = L.u8(), w = L.uv(), lvl = L.zz(), nm = L.uv(), pts = L.punktid(L.uv(), 10); d.r.push([c, w, lvl, nm ? tanav(q.s[nm - 1]) : -1, pts]); }
+    for (let m = L.uv(); m > 0; m--) { const t = L.u8(), rings = []; for (let r = L.uv(); r > 0; r--) rings.push(L.punktid(L.uv(), 10)); d.a.push(rings.length > 1 ? [t, rings[0], rings.slice(1)] : [t, rings[0]]); }
+    d.t = L.punktid(L.uv(), 10);
+    for (let m = L.uv(); m > 0; m--) { const t = L.u8(), x = L.zz(), z = L.zz(), a = L.uv(), f = L.u8(); d.o.push([t, x, z, a, f == 1 ? s() : f == 2 ? L.uv() : 0]); }
+    return d;
+  }
+  function too(bi, bj) {
+    const k = bi + '_' + bj; let q = laetud.get(k);
+    if (q) { laetud.delete(k); laetud.set(k, q); return q; }
+    q = (async () => { const r = await fetch(`${AND}b/${bi}/${bj}.bin`); if (!r.ok) throw Object.assign(Error(r.status + ' ' + k), { ei: r.status == 404 }); return plokk(await paki(await r.arrayBuffer())); })();
+    q.catch(() => laetud.delete(k)); laetud.set(k, q); while (laetud.size > PLOKKE) laetud.delete(laetud.keys().next().value); return q;
+  }
+  // the tile (i, j), or a rejection with ei: true when the map has none there
+  async function ruut(i, j, n = 6, aeg = 15) {
+    if (tln.has(tk(i, j))) return window.World.toob(`${TLN}t/${i}_${j}.json`, n, aeg);
+    const bi = Math.floor(i / R), bj = Math.floor(j / R); if (!bitt(i, j)) throw Object.assign(Error('pole ruutu ' + i + '_' + j), { ei: true });
+    const q = await too(bi, bj), p = q.t.get((i - bi * R) + (j - bj * R) * R); if (p === undefined) throw Object.assign(Error('pole ruutu ' + i + '_' + j), { ei: true }); return ruudust(q, p);
+  }
+  async function kauge() { const [a, b] = await Promise.all([json(TLN + 'kauge.json'), json(AND + 'kauge.json')]); return a.concat(b); }
+  // the map screen and the arrow: Tallinn's picture and the country's in one
+  async function kaart() {
+    const [a, b] = await Promise.all([json(TLN + 'kaart.json'), json(AND + 'kaart.json')]), teed = a.teed.concat(b.teed.map(([c, s, p]) => [c, s < 0 ? -1 : tanav(b.tanavad[s]), p]));
+    const x0 = Math.min(-11264, b.piir[0]), z0 = Math.min(-18688, b.piir[1]), x1 = Math.max(11008, b.piir[0] + b.piir[2]), z1 = Math.max(8960, b.piir[1] + b.piir[3]);
+    return { piir: [x0, z0, x1 - x0, z1 - z0], meri: a.meri.concat(b.meri), vesi: a.vesi.concat(b.vesi), mets: a.mets.concat(b.mets), park: a.park, teed, linnaosad: a.linnaosad, asumid: a.asumid.concat(b.asumid) };
+  }
+  return { lvl: 5, nimi: 'Eesti', olemas, linn: tabelid, ruut, kauge, kaart, nimekiri: 'l5/nimekiri.json', algus: [3660, 46798, 3.14], volvo: [3636, 46796, 1.57],
+    sonad: { tere: ['nonii, rapla', 'kirik on alles, hea küll'], teine: ['kus siin alko on', 'sõidame kuhugi', 'eesti on suur, bensiin ka'], suur: 'RAPLA', kinni: 'kiriku juures pole keegi kinni jäänud. hea küll, on', serv: 'maa saab siin otsa', laen: 'Eestit' } };
+})();
