@@ -18,7 +18,7 @@
     const pudel = () => { const g = new T.Group(), v = [[0, -.17], [.05, -.17], [.054, -.155], [.054, .035], [.05, .06], [.026, .095], [.0175, .115], [.0165, .17], [.02, .172], [.02, .18]].map(q => new T.Vector2(...q)); g.add(new T.Mesh(new T.LatheGeometry(v, 14), mat(0xb9803c, { flatShading: false }))); const s = new T.Mesh(new T.CylinderGeometry(.0553, .0553, .13, 16, 1, true, 0, PI * 2), silt()); s.position.y = -.07; s.rotation.y = PI; g.add(s); mesh(cyl(.021, .021, .032, 10), mat(0x2a1712), 0, .185, 0, g); mesh(cyl(.0195, .024, .03, 10), mat(0x7c1f1a), 0, .115, 0, g); return g; };
 
     // ---------- Elukaaslane
-    const mees = () => G.build({ skin: 0xe6b690, hair: 0x4a3524, hairStyle: 'mullet', belly: -.3, height: 1.19, stache: true, goatee: true }, m => {
+    const mees = () => G.build({ skin: 0xe6b690, hair: 0x4a3524, hairStyle: 'short', belly: -.3, height: 1.34, stache: false }, m => {
       const sark = mat(0xc9a23a), teksa = mat(0x2c4a78), oml = mat(0x223a60), nahk = mat(0xe6b690), sp = (r, k, x, y, z, a, b, c, p = m.torso) => mesh(new T.SphereGeometry(r, 14, 10), k, x, y, z, p).scale.set(a, b, c); G.top(m, 0xc9a23a);
       // the belly: a ball in front of a thin man, the shirt ends too early
       sp(.27, sark, 0, .16, .17, .93, .98, 1.06); sp(.262, nahk, 0, .115, .17, .92, .98, 1.06); mesh(sph(.017, 6, 5), mat(0xa9694c), 0, .055, .443, m.torso); mesh(box(.15, .025, .01), mat(0x6a4a1c), 0, .235, .444, m.torso).rotation.x = -.25;
@@ -28,7 +28,7 @@
     });
 
     // the arm that drinks: k 0 the bottle upright at the belly, 1 its mouth at his mouth
-    const JOOB = [[-1.64, -.22, .91, -.98, .15, -.54], [-1.4, -.31, 1.12, -1.06, .02, -.4]], KOHUL = [-.5, 0, -.12, -1.05, 1.5, 0], kasi = (m, k, o, olu) => { const q = KOHUL.map((v, i) => v + (JOOB[+!!olu][i] - v) * k); m.armR.rotation.set(q[0], q[1], q[2]); m.armR.userData.k.rotation.x = q[3]; o.position.set(0, olu ? -.1 : -.03, .04); o.rotation.set(q[4], 0, q[5]); };
+    const JOOB = [[-1.92, -.03, .66, -.95, .29, -.53], [-1.63, -.13, .8, -1.07, .23, -.51]], KOHUL = [-.5, 0, -.12, -1.05, 1.5, 0], kasi = (m, k, o, olu) => { const q = KOHUL.map((v, i) => v + (JOOB[+!!olu][i] - v) * k); m.armR.rotation.set(q[0], q[1], q[2]); m.armR.userData.k.rotation.x = q[3]; o.position.set(0, olu ? -.1 : -.03, .04); o.rotation.set(q[4], 0, q[5]); };
 
     // ---------- the cats, each one skin over bones. Kanss 1 is wider than long
     function kass(o) {
@@ -55,7 +55,7 @@
     function sisse(r) {
       f = r; if (!e) { const m = mees(), pd = pudel(), ol = Drinks.make('beer', 1.5); pd.rotation.set(0, 0, 0); m.hand.add(pd); ol.position.set(0, -.12, .03); ol.visible = false; m.hand.add(ol); e = { nimi: 'Elukaaslane', m, pd, ol, p: V(), h: 2, sy: 0, n: 0 }; kassid = KASSID(); }
       if (!sildid) { sildid = 1; G.tagOf(e, 'Elukaaslane'); for (const k of kassid) G.tagOf(k, k.nimi); }
-      Object.assign(e, { x: SEIS[0], z: SEIS[1], a: -.95, st: 'seis', tee: [], t: rnd(0, 2), rt: 0, lt: rnd(5, 9), n: 1.98 }); Object.assign(kassid[0], { x: -2.6, z: -8.6, a: -2, st: 'istub', t: 5, tee: [], n: 1 }); Object.assign(kassid[1], { x: -4.3, z: -5.6, a: .4, st: 'istub', t: 2, tee: [], n: .46 }); for (const s of f.istmed || []) if (Math.abs(s.x + 3.95) < .1 && Math.abs(s.z - IST[1]) < .1 && !s.elukas) { const v = s.kinni; s.elukas = 1; const oma = () => e && f && e.st != 'seis' && e.st != 'tagasi'; Object.defineProperty(s, 'kinni', { configurable: true, get: () => () => oma() || !!s.muu?.(), set: q => { s.muu = q; } }); s.muu = v; }
+      Object.assign(e, { x: SEIS[0], z: SEIS[1], a: -.95, st: 'seis', tee: [], t: rnd(0, 2), rt: 0, lt: rnd(5, 9), n: 2.2 }); Object.assign(kassid[0], { x: -2.6, z: -8.6, a: -2, st: 'istub', t: 5, tee: [], n: 1 }); Object.assign(kassid[1], { x: -4.3, z: -5.6, a: .4, st: 'istub', t: 2, tee: [], n: .46 }); for (const s of f.istmed || []) if (Math.abs(s.x + 3.95) < .1 && Math.abs(s.z - IST[1]) < .1 && !s.elukas) { const v = s.kinni; s.elukas = 1; const oma = () => e && f && e.st != 'seis' && e.st != 'tagasi'; Object.defineProperty(s, 'kinni', { configurable: true, get: () => () => oma() || !!s.muu?.(), set: q => { s.muu = q; } }); s.muu = v; }
       for (const s of f.istmed || []) if (Math.abs(s.x + 3.95) < .1 && !Object.getOwnPropertyDescriptor(s, 'jrk')) Object.defineProperty(s, 'jrk', { configurable: true, get: () => e && f && e.st == 'istub' ? -2 : undefined });
       siin = true; for (const o of [e.m, ...kassid]) o.g.visible = true;
     }
