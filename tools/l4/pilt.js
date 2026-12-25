@@ -73,7 +73,7 @@ async function ava({ root = ROOT, view = '734x343', touch = false, who = 'boge',
     // a house in a tile that is not loaded: travel there first
     let K0 = null; await p.exposeFunction('majaKoht', id => { const b = (K0 ??= kaart(root))?.id(+id); return b ? [b.x, b.z] : null; });
     await p.evaluate(() => { const f = game.sisse; game.sisse = async function (id, o) { if (typeof id == 'number' && !World.leiaMaja(id)) { const q = await majaKoht(id); if (q) await this.mine(q[0], q[1], 0); } return f.call(this, id, o); }; });
-    if (start) await p.evaluate(async w => { game.setWho(w); game.reset(); game.S.mode = 'play'; }, who); await p.evaluate(ABI);
+    if (start) await p.evaluate(async w => { game.setWho(w); game.reset(); game.S.mode = 'play'; document.getElementById('menu').hidden = true; document.body.classList.add('playing'); }, who); await p.evaluate(ABI);
     return { p, U, bad, sulge, root, vead: async () => [...new Set([...bad, ...await p.evaluate(() => (game.vead || []).map(v => 'plugin: ' + (typeof v == 'string' ? v : v.message || JSON.stringify(v)))).catch(e => ['game.vead cannot be read: ' + e.message.split('\n')[0]])])] };
   } catch (e) { await sulge(); throw e; }
 }
