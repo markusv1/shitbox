@@ -6,7 +6,7 @@
   // pieces of the atlas: u0, v0, u1, v1
   const LP = 'toostus_lapid', GAR = [.004, .504, .496, .996], GRAF = [.504, .504, .996, .996], SEG = [.004, .254, .496, .496], AKEN = [.004, .004, .496, .246], HV = [.504, .004, .746, .496], LUUK = [.754, .004, .996, .496];
   const jrk = (r, l) => l[r() * l.length | 0], tumm = (c, f) => { const k = i => clampv(round((c >> i & 255) * f), 0, 255) << i; return k(16) | k(8) | k(0); };
-  const sari = (p, q) => { const dx = q[0] - p[0], dz = q[1] - p[1], len = hypot(dx, dz) || .01; return { x0: p[0], z0: p[1], x1: q[0], z1: q[1], len, nx: dz / len, nz: -dx / len }; };
+  const sari = (p, q) => { const dx = q[0] - p[0], dz = q[1] - p[1], len = hypot(dx, dz) || .01; return { i: 0, x0: p[0], z0: p[1], x1: q[0], z1: q[1], len, nx: dz / len, nz: -dx / len }; };
   const nimi = (v, l) => typeof v == 'number' ? World[l][v] : v;
   // t metres from the left end as seen from the street
   const pt = (e, t, y, o = 0) => { const a = t / e.len; return [e.x1 + (e.x0 - e.x1) * a + e.nx * o, y, e.z1 + (e.z0 - e.z1) * a + e.nz * o]; };
