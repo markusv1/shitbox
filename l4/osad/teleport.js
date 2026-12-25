@@ -11,7 +11,7 @@
     METS = R('Laudur ei tööta siin, metsas pole levi | jõin ära ja ikka mets | puud hoiavad kinni, teleport ei hammusta'), ILM = R('Laudur ei tööta siin, siin pole isegi levi | siit saab ainult jalgsi, pudel vabandas'), KEELAB = R('praegu ei saa, tööd on vaja kainelt valetada | Laudur ootab, see siin ei oota'), KASI = R('käed on kinni, pudel ootab'), VESI = R('Laudur ei oska ujuda | seal on ainult vesi, viina ei ole');
   // the best known ones after the homes, in this order
   const KODU = ['torjakodu', 'bogekodu', 'kakikodu', 'alxkodu'], TUTTAV = ['kolmlovi', 'hcgym', 'sikupilli', 'raekoja', 'baltijaam', 'toompea', 'pirita_rand', 'teletorn', 'loomaaed', 'lennujaam'], NIMI = { sikupilli: 'Prisma', hcgym: 'HC Gym', pirita_rand: 'Pirita rand', loomaaed: 'Loomaaed', toompea: 'Toompea' };
-  const VAIKNE = /^(maarjamem|kalmistupark|metsakalmistu|lindakivi|hirvepark|russalka|vabaduse|pagari|katkenudliin|aegna.*|naissaar|kalevipoeg)$/, KAEVUD = [[320.1, -825.1], [2566.6, -1054.1], [676.4, -977], [-432.8, -545.3]], KATUSED = [[-900, -1500], [540, -990], [2300, 200], [-3562, 2650], [5159, -1540], [-500, -400], [1300, -700]], TEE = [20, 21, 25, 26];
+  const VAIKNE = /^(maarjamem|kalmistupark|metsakalmistu|lindakivi|hirvepark|russalka|vabaduse|pagari|katkenudliin|aegna.*|naissaar|kalevipoeg)$/, KAEVUD = [[320.1, -825.1], [2566.6, -1054.1], [676.4, -977], [-432.8, -545.3]], KATUSED = [[-1200, -1400], [4200, -900], [2300, 200], [-3562, 2650], [5159, -1540], [-500, -400], [1300, -700]], TEE = [20, 21, 25, 26];
 
   Osa(G => {
     const { P, W, V, say, toast, op } = G, varu = G.varu, $ = i => document.getElementById(i), S = () => G.S.teleport, K = () => varu.kaart, kott = {}, uus = (l, k = l[0]) => { const v = kott[k] ||= []; if (!v.length) v.push(...l.slice().sort(() => juh() - .5)); return v.pop(); }, lugu = () => !!G.S.lugu, tasane = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -53,7 +53,7 @@
     }
     function leia(q) {
       const [tx, tz, ta = 0] = q.takso || [q.x, q.z, q.a]; if (q.laad == 'katus') return katusele(q.x, q.z) || (q.laad = '', tavaline(q)); if (q.laad == 'kaev') return ring(q.x, q.z, 0, 16); if (q.laad == 'kallas') { const vesi = (x, z) => [0, 1, 2, 3, 4, 5, 6, 7].some(i => W.vesi(x + sin(i * .785) * 2.6, z + cos(i * .785) * 2.6) !== null); return ring(q.x, q.z, 0, 70, 0, vesi) || pind(K().maandu(tx, tz, ta)); } return tavaline(q);
-      function tavaline() { if (q.id == 'lugu') return ring(q.x, q.z, 1.2, 6) || uks(q.x, q.z) || ring(q.x, q.z, 6, 40) || pind(K().maandu(q.x, q.z, 0)); if (/^(vaba|iga|peatus:)/.test(q.id || 'vaba')) return ring(q.x, q.z, 0, 14) || pind(K().maandu(q.x, q.z, 0)) || ring(q.x, q.z, 14, 90); return pind(K().juurde(q.id, [tx, tz])) || ring(tx, tz, 0, 12, ta) || pind(K().maandu(tx, tz, ta)); }
+      function tavaline() { if (q.id == 'patkuli') { const w = ring(51, -1178, 0, 8); if (w) return w; } /* at the foot of the way up, not between the walls of the platform */ if (q.id == 'lugu') return ring(q.x, q.z, 1.2, 6) || uks(q.x, q.z) || ring(q.x, q.z, 6, 40) || pind(K().maandu(q.x, q.z, 0)); if (/^(vaba|iga|peatus:)/.test(q.id || 'vaba')) return ring(q.x, q.z, 0, 14) || pind(K().maandu(q.x, q.z, 0)) || ring(q.x, q.z, 14, 90); return pind(K().juurde(q.id, [tx, tz])) || ring(tx, tz, 0, 12, ta) || pind(K().maandu(tx, tz, ta)); }
     }
     // missed by a bit: some 12 to 30 m off, on open ground and with a free way straight to the right place, so he never wakes in a walled yard
     function sirge(q, x, z) { const l = hyp(x - q[0], z - q[1]), n = Math.ceil(l / .35); let y = q[3]; for (let i = 1; i <= n; i++) { const X = q[0] + (x - q[0]) * i / n, Z = q[1] + (z - q[1]) * i / n, g = W.support(X, Z, y + .4); if (abs(g - y) > .42 || W.hits(X, g + .05, Z, .34, 1.6)) return false; y = g; } return true; }
@@ -77,8 +77,8 @@
       if (s.osa == 'joo') { ekraan(ease((s.t - 1.1) / 1.6) * .6, 0); if (s.t > 1.75) { kaob(); osa('kustub'); } }
       else if (s.osa == 'kustub') { ekraan(.6 + ease(s.t / 1.1) * .4, ease((s.t - .2) / .9), s.n ? undefined : (s.n = 1, uus(TUMEDAS))); if (s.t > 1.1) osa('valja'); }
       else if (s.osa == 'valja') { ekraan(1, 1); if (G.siire) return; if (W.tuba) { P.sc = null; G.valja(); return; } const out = s.sc === P.sc && P.sc ? P.sc.out : [P.p.x, P.p.y, P.p.z, P.face], [x, z, a = 0] = s.siht.takso || [s.siht.x, s.siht.z, s.siht.a]; s.out = out; G.tele(x, z, a); hoia(x, z, a, out); s.p = P.p.clone(); osa('laeb'); }
-      else if (s.osa == 'laeb') { ekraan(1, 1, s.t > s.n * 2.6 ? (s.n++, uus(TUMEDAS)) : undefined); const k = W.kohtS.get(s.siht.id); if (W.koik(s.p, true) && W.on(s.p.x, s.p.z) && (!meta(s.siht.id) || k?.st > 1 || s.t > 14)) { if (s.t > .5) kohal(); } else if (s.t > 2.5 && !s.ootab) { s.ootab = 1; const c = s; W.oota(s.p, true).then(on => { c.ootab = 0; c.katki = !on; }); } if (s?.osa == 'laeb' && (s.katki || s.t > 50)) tagasi('Laudur eksis ära, sama koht'); }
-      else if (s.osa == 'tagasi') { ekraan(1, 1); if (W.koik(P.p, true) && W.on(P.p.x, P.p.z) || s.t > 40) { const [x, y, z, a] = s.out, t = s.txt; G.tele(x, z, a); if (abs(W.support(x, z, y + .5) - y) < 1) P.p.set(x, y, z); puhas(); toast(t, 'bad'); } }
+      else if (s.osa == 'laeb') { ekraan(1, 1, s.t > s.n * 2.6 ? (s.n++, uus(TUMEDAS)) : undefined); const k = W.kohtS.get(s.siht.id); if (W.koik(s.p, true) && W.on(s.p.x, s.p.z) && (!meta(s.siht.id) || k?.st > 1 || s.t > 9)) { if (s.t > .5) kohal(); } else if (s.t > 2.5 && !s.ootab) { s.ootab = 1; const c = s; W.oota(s.p, true).then(on => { c.ootab = 0; c.katki = !on; }); } if (s?.osa == 'laeb' && (s.katki || s.t > 12)) tagasi( /* no map from the net: not a minute of black screen */'Laudur eksis ära, sama koht'); }
+      else if (s.osa == 'tagasi') { ekraan(1, 1); if (W.koik(P.p, true) && W.on(P.p.x, P.p.z) || s.t > 4) { const [x, y, z, a] = s.out, t = s.txt; G.tele(x, z, a); if (abs(W.support(x, z, y + .5) - y) < 1) P.p.set(x, y, z); puhas(); toast(t, 'bad'); } }
       else if (s.osa == 'arka') { const k = 1 - ease((s.t - .2) / 2); ekraan(k * .9, 1 - ease(s.t / .9)); if (s.t > 2.3 || s.lase || s.t > 1.1 && hyp(G.inp.x, G.inp.y) > .3) { const [x, z, , y] = s.koht; if (P.sc === s.sc) { P.sc = null; P.p.set(x, y, z); P.v.set(0, 0, 0); P.wasG = true; } for (const g of G.crew) G.vaba(g, 'tele'); poosas && (poosas.t = 0); const c = s; puhas1(); G.save(); jutt(c); } }
     }
     const puhas1 = () => { const p = poosas; poosas = null; puhas(); poosas = p; };
@@ -102,7 +102,7 @@
         dt = min(dt, .1); const h = G.S.hand; if (W.ilm && h == 'laua' && eelK != 'laua' && ilmK !== W.ilm) { ilmK = W.ilm; G.hiljem(2.4, () => W.ilm && !G.cine && say(P, uus(G.S.ilm == 'mets' ? METS : ILM), 3)); } if (!W.ilm) ilmK = null; eelK = h;
         if (s && s.S !== G.S) puhas(); if (s) samm(dt); if (poosas && !s) { const d = kaugus(poosas.g.position); if ((poosas.t += dt) > 60 && d > 8 || d > 40 || P.f) { poosas.g.removeFromParent(); poosas = null; } }
       },
-      opts(o) { if (G.S.hand != 'laua' || s || W.ilm || P.car || P.drink || P.lend || P.sc && !P.sc.iste || varu.taskus?.kaib) return; o.push({ ...op('tp_teleport', 'LAUDUR TELEPORT', nimekiri), jrk: .45, ...P.sc ? { sc: 1 } : {} }); }
+      opts(o) { if (G.S.hand != 'laua' || s || W.ilm || P.car || P.drink || P.lend || P.sc && !P.sc.iste || varu.taskus?.kaib) return; o.push({ ...op('tp_teleport', 'LAUDUR TELEPORT', nimekiri), jrk: G.S.lugu ? .05 : -.8, ...P.sc ? { sc: 1 } : {} }); }
     };
   });
 }

@@ -96,7 +96,7 @@ Samm.lovi_mang = G => G.varu.lovimang ||= (() => {
       // the picture closes in and the stick pulls to one side, slowly
       const d = clamp((G.S.drunk - 26) / 44, 0, 1); udu ||= el('div', 'lmX'); udu.style.opacity = (d * .85).toFixed(2); if (d) udu.style.transform = `translate(${(Math.sin(t * .41) * 5 * d).toFixed(1)}%,${(Math.cos(t * .53) * 3 * d).toFixed(1)}%) scale(${(1.12 - d * .16 + Math.sin(t * .6) * .05 * d).toFixed(3)})`; if (d > .1 && !P.sc && !P.car && Math.hypot(P.v.x, P.v.z) > 1) G.cv.yaw += Math.sin(t * .47) * d * .3 * dt;
     },
-    opts(o) { if (!nyyd) return false; nyyd.nupud().forEach(([l, fn], i) => o.push(M.op('g' + i, l, fn))); return true; },
+    opts(o) { if (!nyyd) return false; nyyd.nupud().forEach(([l, fn, kahvatu], i) => o.push(G.jahe(kahvatu, M.op('g' + i, l, fn)))); return true; },
     // everything away: the end, "Jäta pooleli", the menu
     kinni() { M.lopp(); aeg = []; rida = null; M.rahvasAra(); M.lase(); M.sokk(0); mustS = mustV = 0; if (must) must.style.opacity = 0; if (udu) udu.style.opacity = 0; P.kiirus = 1; for (const g of Object.values(G.ALL)) M.vabaks(g); }
   };

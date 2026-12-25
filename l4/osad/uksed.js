@@ -211,6 +211,9 @@
       if (!d.kodu && !kellad) lisa('kellad', 'Lase kõiki kelli', () => helista(d));
     }
     const reset = () => { if (A) kinni(); lopetaPeremees(); kellad = null; oliF = undefined; oliKell = null; hud(''); };
-    return { id: 'uksed', seesKa: 1, fresh: () => ({ d: {}, paev: 0, jooks: 0, sisse: 0 }), start() { reset(); }, cont() { reset(); }, tick, opts, klahv() { } };
+    // a shop behind the door of a block of flats (W.poeks) has its name over every door of it
+    const nimed = {}, geo = new T.PlaneGeometry(2.4, .5), sildiMat = nimi => nimed[nimi] ||= W.label(256, 64, g => { g.fillStyle = '#1f6a3a'; g.fillRect(0, 0, 256, 64); g.fillStyle = '#fff'; g.fillRect(4, 4, 248, 2); g.fillRect(4, 58, 248, 2); g.font = '34px "Lilita One",sans-serif'; g.textBaseline = 'middle'; g.fillText(nimi.toUpperCase(), 128, 34, 236); });
+    const tile = t => { for (const b of t.b || []) { if (W.poeks(b, 0) === b) continue; const m = sildiMat(b.name); for (const d of b.doors) { const o = new T.Mesh(geo, m), x = d.x + sin(d.a) * .14, z = d.z + cos(d.a) * .14; o.position.set(x, W.ground(t.x + x, t.z + z) + 3.55, z); /* above the little roofs over doors */ o.rotation.y = d.a; t.g.add(o); } } };
+    return { id: 'uksed', tile, seesKa: 1, fresh: () => ({ d: {}, paev: 0, jooks: 0, sisse: 0 }), start() { reset(); }, cont() { reset(); }, tick, opts, klahv() { } };
   });
 }
