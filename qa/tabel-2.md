@@ -27,8 +27,9 @@
 | ivitt | yes | Alx 390x664, Euro computer | taxi, iVitt shop, HC Gym | yes, after every step (390x664) | none | 436cd4a |
 | savisaar | yes | Torja 390x664, Euro computer | bus driven with the Opel, taxi | yes | F20 | 6e9fbcb to 06233e7 |
 | pyyaalx | yes | Torja 390x664 and 734x343, Alx computer (also drunk) | harku first, drive to Harku | yes | F19 | 6e9fbcb |
+| lovi | yes | Kerb 390x664, Torja computer (from a new game on 06233e7) | drives to 4 homes and the bar, taxi | yes, after all 9 steps | F22 | 06233e7 |
 
-Open: uksemees rapiir lovi taksojuht ylevaatus. Second runs of changed missions on c8bff00 under way. Rides, shops and bars are with another tester (QA 5).
+Open: uksemees rapiir taksojuht ylevaatus. Second runs left: taararetk, puumaha x3, voidusoit, maksuamet. Rides, shops and bars are with another tester (QA 5).
 
 ## Faults (none blocks a mission)
 
@@ -54,3 +55,4 @@ Open: uksemees rapiir lovi taksojuht ylevaatus. Second runs of changed missions 
 - F19 (not rechecked): harku boat tilt, "PAAT VAJUB VASAKULE" needs "Kalluta vasakule"; the counter-lean fills the boat. l4/lood/harku.js `kaldu()`.
 - F20: savisaar, after "volikiri" a whistled Opel lands in the castle yard and the arrow leads at the yard wall; the gate must be found by oneself. level4.js:63 `kutsu`, l4/osad/juht.js.
 - F21 (not one of my missions): from Harku, the task list offers "Telli takso, 6 €" for "Üks õlu" which cannot start; pressing does nothing, no message. level4.js `ulesUks()`, l4/osad/kaart.js `telli()`.
+- F22 (minor): Üks õlu, "Telli üks õlu" and "Telli õlu (3 €)" side by side.
