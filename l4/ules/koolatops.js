@@ -1,0 +1,1 @@
+Ules({ id: 'koolatops', nimi: 'Koolatops', koht: [541.7, 0, -984], toas: 'mc_viru:saal', ruumis: [0, -1.6], r: 2.2, nupp: 'Mängi koolatopsi', todo: 'peida topsi nii palju kui mahub, keegi ei tohi näha', korda: true });
