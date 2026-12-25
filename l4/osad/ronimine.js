@@ -90,7 +90,7 @@ Osa(G => {
     // the boxes of a place do not count for who is on its roof
     peal: (f, y) => lipp && K0?.f === f && y > f.y + 2,
     asjal(e, y) { if (e !== P) return -1e9; if (y < maa(P.p.x, P.p.z) + .3) { peal = null; return -1e9; } const a = asjal(P.p.x, P.p.z, y); peal = a; return a ? a.y1 : -1e9; },
-    autol(e, c) { if (e !== P || W.ilm) return false; const y = c.p.y || 0; if (e.p.y < y + .4) return false; const x = e.p.x - c.p.x, z = e.p.z - c.p.z, v = x * Math.sin(c.face) + z * Math.cos(c.face), h = c.liik == 'tramm' ? 3.35 : profiil(c.h > 1 ? c.h : 1.42, c.l, clamp(v, -c.l, c.l), c.box); return e.p.y > y + h - .48; },
+    autol(e, c) { if (e !== P || W.ilm) return false; const y = c.p.y || 0; if (e.p.y < y + .4) return false; const x = e.p.x - c.p.x, z = e.p.z - c.p.z, v = x * Math.sin(c.face) + z * Math.cos(c.face), h = c.liik == 'tramm' ? 3.35 : profiil(c.h > 1 ? c.h : 1.42, c.l, clamp(v, -c.l, c.l), c.box); return e.p.y > y + h - .48; }, korgel: () => !!K0 || !!P.sc?.roni,
     nupud
   };
 
