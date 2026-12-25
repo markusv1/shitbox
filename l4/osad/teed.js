@@ -1,8 +1,8 @@
 // Streets: asphalt, setts and field stones of the Old Town, pavements, kerbs, junction corners, lane lines, crossings, car parks with bays, paved squares, steps, tram and railway beds; street names and house numbers near the player.
 // Everything on the ground is one mesh around the player, painted in layers over the ground without writing depth: the order in the index decides, so nothing flickers. Stones are pictures, not geometry. Far away the core's painted ground is enough.
-// Lent to others: t.osad.teed.parkla = [[x, z, a], ...] free bays of a tile (tile-local), t.osad.teed.sebrad = [{ x, z, a, w, r }] crossings; G.varu.marg = 0..1 makes the streets wet.
+// Lent to others: t.osad.teed.parkla = [[x, z, a], ...] free bays of a tile (tile-local), t.osad.teed.sebrad = [{ x, z, a, w, r }] crossings. Rain and snow on the streets come from taevas.js by themselves.
 Osa(G => {
-  const { T, W } = G, touch = W.touch, RU = W.RUUT, R = touch ? 85 : 105, C = 32, CN = RU / C, KIHTE = 7, clamp = W.clamp, inPoly = W.inPoly, uR = { value: R }, uMarg = { value: 0 }, uT = { value: null };
+  const { T, W } = G, touch = W.touch, RU = W.RUUT, R = touch ? 85 : 105, C = 32, CN = RU / C, KIHTE = 7, clamp = W.clamp, inPoly = W.inPoly, uR = { value: R }, uT = { value: null };
   const lin = c => { const q = new T.Color(c); return [q.r * 255, q.g * 255, q.b * 255, 255].map(Math.round); }, V = { pea: lin('#55565a'), tanav: lin('#5d5e61'), hoov: lin('#6a6866'), rada: lin('#8c867c'), kruus: lin('#8a7f6c'), plaat: lin('#9b968c'), parkla: lin('#67676a'), aar: lin('#b3afa6'), aarV: lin('#8b867d'), graniit: lin('#8f8a82'), kivi: lin('#69635e'), muna: lin('#645a57'), aste: lin('#a09a90'), roobas: lin('#77736c'), raud: lin('#7a6f63') };
 
   // ---------- pictures of the surfaces, each about as bright as #bfbfbf on average
@@ -21,10 +21,10 @@ Osa(G => {
     const t = new T.DataArrayTexture(data, N, N, D); t.format = T.RGBAFormat; t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = touch ? 4 : 8; t.needsUpdate = true; uT.value = t; W.R?.initTexture(t);
   }
   // tee: for a surface u, v, number of the picture, place across the strip -1..1; for paint metres along the stripes, metres across, 8 + painted share, length of one stripe (colour r = half width / 4 m)
-  const teeM = W.vmat({ vertexColors: true }, { auk: 1, key: 'osateed', u: { uTeed: uT, uTR: uR, uMarg }, vp: 'attribute vec4 tee; varying vec4 vTee; flat varying float vPilt;', v: 'vTee = tee; vPilt = tee.z;\n', fp: 'varying vec4 vTee; flat varying float vPilt; uniform highp sampler2DArray uTeed; uniform float uTR, uMarg;',
+  const teeM = W.vmat({ vertexColors: true }, { auk: 1, key: 'osateed', u: { uTeed: uT, uTR: uR }, vp: 'attribute vec4 tee; varying vec4 vTee; flat varying float vPilt;', v: 'vTee = tee; vPilt = tee.z;\n', fp: 'varying vec4 vTee; flat varying float vPilt; uniform highp sampler2DArray uTeed; uniform float uTR;',
     f: `bool varv = vPilt > 7.5; vec4 tx = texture(uTeed, vec3(varv ? vWp.xz * .4 : vTee.xy, varv ? 0. : floor(vPilt + .5))); float laik = texture(uTeed, vec3(vWp.xz * .017, 4.)).r * .5 + .74, kd = distance(cameraPosition.xz, vWp.xz), fs = max(fwidth(vTee.x), 1e-4), fy = max(fwidth(vTee.y), 1e-4);
 if (varv) { float osa = min(1., vPilt - 8.), s = vTee.x / vTee.w, aa = fs / vTee.w, hw = vColor.r * 4., c = osa > .99 ? 1. : clamp((osa * .5 - abs(fract(s) - .5)) / aa + .5, 0., 1.) * min(1., osa / aa); c = mix(c, osa, smoothstep(.5, 1.2, aa)); c *= clamp((hw - abs(vTee.y)) / fy + .5, 0., 1.) * min(1., 2. * hw / fy); diffuseColor = vec4(vec3(.66, .66, .64) * valgus, c * vColor.a * smoothstep(.12, .5, tx.r + .12)); }
-else { float r = abs(vTee.w); diffuseColor.rgb *= valgus * tx.rgb * 1.95 * laik * (1. - .3 * smoothstep(.9, 1., r) * step(vPilt, .5)); diffuseColor.a *= tx.a * (abs(vPilt - 4.) < .5 || abs(vPilt - 6.) < .5 ? 1. - smoothstep(.72, 1., r + (tx.r - .5) * .3) : 1.); diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * .5 + valgus * vec3(.05, .06, .07), uMarg); }
+else { float r = abs(vTee.w); diffuseColor.rgb *= valgus * tx.rgb * 1.95 * laik * (1. - .3 * smoothstep(.9, 1., r) * step(vPilt, .5)); diffuseColor.a *= tx.a * (abs(vPilt - 4.) < .5 || abs(vPilt - 6.) < .5 ? 1. - smoothstep(.72, 1., r + (tx.r - .5) * .3) : 1.); }
 diffuseColor.a *= 1. - smoothstep(uTR * .72, uTR, kd);` });
   { const f = teeM.onBeforeCompile; teeM.onBeforeCompile = s => { f(s); s.vertexShader = s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\ngl_Position.z += projectionMatrix[3][2] * .06;'); }; teeM.onBeforeCompile.oma = 1; } // for the depth test 6% nearer: only the ground is there yet, so small folds of it never cut the streets
   Object.assign(teeM, { depthWrite: false, blending: T.CustomBlending, blendSrc: T.SrcAlphaFactor, blendDst: T.OneMinusSrcAlphaFactor, blendSrcAlpha: T.ZeroFactor, blendDstAlpha: T.OneFactor });
@@ -129,7 +129,7 @@ diffuseColor.a *= 1. - smoothstep(uTR * .72, uTR, kd);` });
     tile(t) { const d = { t, c: Array(CN * CN), sildid: [], parkla: [], sebrad: [], valmis: false, tee: ehita() }; osad.add(d); return d; },
     tileOff(t) { osad.delete(t.osad.teed); if (mesh?.parent === t.g) mesh.removeFromParent(); if (sm?.parent === t.g) sm.removeFromParent(); if (koht?.o === t) koht = null; if (sKoht?.o === t) sKoht = null; },
     tick() {
-      if (!uT.value) pildidTee(); uMarg.value = clamp(+G.varu?.marg || 0, 0, 1); const p = G.P.p; let b = null; for (let n = 0; n < 40; n++) { b = null; let bs = R + 45; for (const d of osad) if (!d.valmis) { const k = kaug(d, p); if (k < bs) { bs = k; b = d; } } if (!b) break; const kohe = bs < 60 && (!koht || Math.hypot(p.x - koht.x, p.z - koht.z) > 40); too(b, kohe ? 60 : 1.5); if (!kohe) break; } // just arrived: at once, otherwise a bit in every frame
+      if (!uT.value) pildidTee(); const p = G.P.p; let b = null; for (let n = 0; n < 40; n++) { b = null; let bs = R + 45; for (const d of osad) if (!d.valmis) { const k = kaug(d, p); if (k < bs) { bs = k; b = d; } } if (!b) break; const kohe = bs < 60 && (!koht || Math.hypot(p.x - koht.x, p.z - koht.z) > 40); too(b, kohe ? 60 : 1.5); if (!kohe) break; } // just arrived: at once, otherwise a bit in every frame
       const o = W.tile(p.x, p.z); if (!koht || koht.o !== o || uus && !b || Math.hypot(p.x - koht.x, p.z - koht.z) > 12) kokku(p); else if (!sKoht || sKoht.o !== o || Math.hypot(p.x - sKoht.x, p.z - sKoht.z) > 7) sildid(p);
     }
   };
