@@ -47,6 +47,7 @@ def main():
     jaamad = []
     for n in sorted({n for l in liinid.values() for n in l}):
         x, z = koht(rjaam[n])
+        x, z = {'Elva': (100275, 131712)}.get(n, (x, z))                 # the button at the station house
         jaamad.append({'id': 'r_' + lyhike(n), 'n': 'Balti jaam' if n == 'Tallinn' else n, 'x': x, 'z': z, 'k': 'rong', 'l': sorted(r for r, l in liinid.items() if n in l)})
     linnad = {T(e)['name']: (koht(e), int(T(e).get('population', 0) or 0)) for e in P if T(e).get('place') in ('city', 'town') and 'name' in T(e)}
     bussid = [(koht(e), T(e).get('name', ''), 0) for e in P if T(e).get('amenity') == 'bus_station'] + [(koht(e), T(e).get('name', ''), 1) for e in B]
@@ -58,6 +59,7 @@ def main():
         if not l and linn in KESKUS and linn in rjaam: l = [(0, 0, 0, koht(rjaam[linn]))]                                 # not mapped there: the bus stops by the railway station
         if not l: puudu.append(linn); continue
         x, z = l[0][3]
+        x, z = {'Narva': (196700, -660)}.get(linn, (x, z))             # the map has Narva's bus station at the railway one: the pavilion stands across the square
         jaamad.append({'id': 'b_' + lyhike(linn), 'n': linn, 'x': x, 'z': z, 'k': 'buss', **({'suur': 1} if linn in KESKUS else {})})
     ids = {j['n']: j['id'] for j in jaamad if j['k'] == 'rong'}; ids['Tallinn'] = 'r_tallinn'
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../l5/andmed/jaamad.json')
