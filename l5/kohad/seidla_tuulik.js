@@ -124,7 +124,7 @@
     redel(K, 1.8, 2.4, PI * .75, 1); K.uks(1.65, 2.25, -PI * .75, { to: 'yles', label: 'Roni alla' });
   }
   Koht({
-    id: 'seidla_tuulik', nimi: 'Seidla tuuleveski', x: 54878.5, z: 35972.2, a: 2.27, r: 24, kaugus: 450, etak: [5744974], takso: [-6, 12, .6],
+    id: 'seidla_tuulik', nimi: 'Seidla tuuleveski', x: 54878.5, z: 35972.2, a: 2.27, r: 24, kaugus: 450, etak: [5744974], takso: [54891, 35969.6, -1.37],
     valis, kauge, sees: { all: { h: 3.4, tee: all }, yles: { h: 3.2, tee: yles }, kork: { h: 2.9, tee: kork } }, tapp: []
   });
 }

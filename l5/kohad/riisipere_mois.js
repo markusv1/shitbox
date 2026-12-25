@@ -105,7 +105,7 @@
     K.uks(.5, 8.3, 0, { to: 'saal', label: 'Astu tühja majja', y: y + .36 });
   }
   const kulunud = (K, P, w, d, h, n, c) => { const S = KYLG(w, d); for (let i = 0; i < n; i++) { const [p, q] = S['NEWS'[i % 4]], W = lai(P, p, q), t = .7 + K.rnd() * (W.L - 1.4), y = 1.2 + K.rnd() * (h - 2.2), a = .15 + K.rnd() * .45; W.r(c[i % c.length], t - a, t + a * .6, y, y + a * .8, .011 + i % 4 * .001); } };
-  Koht({ id: 'riisipere_mois', nimi: 'Riisipere mõis', x: -25788, z: 34883, a: 3.68, r: 45, kaugus: 450, etak: [517882], takso: [.3, 16.3, 0],
+  Koht({ id: 'riisipere_mois', nimi: 'Riisipere mõis', x: -25788, z: 34883, a: 3.68, r: 45, kaugus: 450, etak: [517882], takso: [-25796.4, 34869.5, 0.56],
     valis(K) { maja(K); },
     sees: {
       saal: { h: 5.5, tee(K) {

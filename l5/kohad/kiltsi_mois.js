@@ -115,7 +115,7 @@
     for (let i = 0; i < n; i++) { const a = i / n * PI * 2, b = (i + 1) / n * PI * 2, R = r + .35; P.f(i % 2 ? KATUS : KATUS2, [x + sin(a) * R, 11, z + cos(a) * R], [x + sin(b) * R, 11, z + cos(b) * R], [x, 15.6, z]); } kera(K, x, 15.8, z, .2, KU); sil(K, x, 15.8, z, .03, .03, 1, 0x22262a, 5); };
   const AK = [[1.6, 2.2, 1.15, false], [5.6, 2.3, 1.15, true]];
   Koht({
-    id: 'kiltsi_mois', nimi: 'Kiltsi mõis', x: 83780, z: 37198, a: 1.705, r: 70, kaugus: 450, etak: [490600], takso: [1, 36, 0],
+    id: 'kiltsi_mois', nimi: 'Kiltsi mõis', x: 83780, z: 37198, a: 1.705, r: 70, kaugus: 450, etak: [490600], takso: [83799.1, 37194.1, -1.37],
     valis(K) {
       const P = Pliiats(K), maa = maapind(K), fz = 15.3, fx0 = 1.05;
       seinad(K, P, PEA, { y1: 9, c: SEIN, sokkel: [1.1, KIVI], karniis: VA, pil: VA, samm: 2.7, aknad: AK, vahele: p => p[2] > 14 && abs(p[0] - fx0) < 1.7 });

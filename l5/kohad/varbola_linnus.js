@@ -104,5 +104,5 @@
     for (const [t0, t1] of LOIGUD) for (let i = 0; i < 16; i++) { const a = t0 + (t1 - t0) * i / 16, b = t0 + (t1 - t0) * (i + 1) / 16, P3 = (t, o, h) => { const [x, z] = pt(t, o); return [x, maa(x, z) + h, z]; }; P.nel(K2, P3(b, 3, -1), P3(a, 3, -1), P3(a, 1.6, HM), P3(b, 1.6, HM)); P.nel(RO, P3(a, -5, -.5), P3(b, -5, -.5), P3(b, 1.6, HM), P3(a, 1.6, HM)); }
     P.lopp();
   }
-  Koht({ id: 'varbola_linnus', nimi: 'Varbola Jaanilinn', x: -12700, z: 43340, a: 0, r: 108, kaugus: 450, etak: [], jata: true, takso: [-78, 0, H2], valis, kauge, tapp: [] });
+  Koht({ id: 'varbola_linnus', nimi: 'Varbola Jaanilinn', x: -12700, z: 43340, a: 0, r: 108, kaugus: 450, etak: [], jata: true, takso: [-12852.6, 43246.7, 1.02], valis, kauge, tapp: [] });
 }

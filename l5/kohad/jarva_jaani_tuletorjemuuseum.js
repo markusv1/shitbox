@@ -122,7 +122,7 @@
     K.valgus(0, 2.6, 0, 0xfff0d0, 9, 11);
   }
   Koht({
-    id: 'jarva_jaani_tuletorjemuuseum', nimi: 'Eesti tuletõrjemuuseum', x: 66255, z: 41444, a: 1.414, r: 30, kaugus: 450, etak: [520187], takso: [2, 17, -H2],
+    id: 'jarva_jaani_tuletorjemuuseum', nimi: 'Eesti tuletõrjemuuseum', x: 66255, z: 41444, a: 1.414, r: 30, kaugus: 450, etak: [520187], takso: [66267.4, 41443.9, -1.56],
     valis, sees: { garaaz: { h: 4.2, tee: garaaz }, tuba: { h: 3, tee: tuba_ } }, tapp: []
   });
 }

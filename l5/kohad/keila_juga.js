@@ -19,7 +19,7 @@
   };
 
   Koht({
-    id: 'keila_juga', nimi: 'Keila juga', x: OX, z: OZ, a: 0, r: 60, kaugus: 450, etak: [], jata: true, takso: [68, -40, -1.57],
+    id: 'keila_juga', nimi: 'Keila juga', x: OX, z: OZ, a: 0, r: 60, kaugus: 450, etak: [], jata: true, takso: [-25191.7, 3760, -1],
     valis(K) {
       const P = Pliiats(K), o = K.o, Y0 = K.g.position.y, Y = h => h - Y0, maa = (x, z) => (K.G?.W?.ground ? K.G.W.ground(OX + x, OZ + z) : Y0) - Y0;
       const ylal = Y(TOP), alla = Y(ALL), KIVI = [0x8f877a, 0x9d9484, 0x7c756a, 0xa8a090];

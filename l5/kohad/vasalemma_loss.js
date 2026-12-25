@@ -130,7 +130,7 @@
     { const g = maa(21, -4); sil(K, 21, g, -4, .05, .09, 9, VALGE, 6); kast(K, 21.75, g + 8, -4, 1.4, .27, .03, 0x3a6ac0); kast(K, 21.75, g + 7.73, -4, 1.4, .27, .03, MUST); kast(K, 21.75, g + 7.46, -4, 1.4, .27, .03, VALGE); K.ring(21, -4, .1, g, g + 3); const h = maa(0, 21); kast(K, 0, h - .1, 21, 5, .25, 1.6, 0x4a3a2a); for (let i = 0; i < 16; i++) kera(K, -2.2 + i * .3, h + .28, 21 + sin(i * 2.3) * .5, .13, [0xc83a4a, 0xe8b040, 0xf0f0f0, 0x8a4ab0][i % 4]); K.iste(3.4, 21, PI, { h: .45, y: h }); pink(K, 4.4, 21, PI, 1.8, PU, h); }
     P.lopp();
   }
-  Koht({ id: 'vasalemma_loss', nimi: 'Vasalemma mõisa loss', x: -27625, z: 22196, a: -.03, r: 40, kaugus: 450, etak: [495966], takso: [17.2, -16.2, 0],
+  Koht({ id: 'vasalemma_loss', nimi: 'Vasalemma mõisa loss', x: -27625, z: 22196, a: -.03, r: 40, kaugus: 450, etak: [495966], takso: [-27607.4, 22179.1, -0.81],
     valis(K) { maja(K); },
     sees: {
       aula: { h: 4.8, tee(K) {

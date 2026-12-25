@@ -80,7 +80,7 @@
   const klaver = (K, P, x, z) => { const MU = 0x17171b; P.kast(MU, x - 1.1, .75, z - .8, x + 1.1, 1.05, z + .7); P.kast(MU, x - 1.1, .75, z - 1.6, x - .1, 1.05, z - .8); P.kast(0xf4f0e4, x - 1, .92, z + .7, x + 1, .97, z + .95); for (let i = 0; i < 9; i++) P.kast(MU, x - .9 + i * .21, .97, z + .7, x - .82 + i * .21, 1, z + .85); for (const [u, v] of [[-.95, .55], [.95, .55], [-.9, -1.4]]) P.toru(MU, x + u, 0, z + v, .06, .09, .75, 6); P.kast(TUME, x - .4, .42, z + 1.25, x + .4, .52, z + 1.65); for (const u of [-.34, .28]) P.kast(TUME, x + u, 0, z + 1.4, x + u + .06, .42, z + 1.5); K.takista(x - 1.1, 0, z - 1.6, x + 1.1, 1.1, z + .95); };
 
   Koht({
-    id: 'laulasmaa_parti_keskus', nimi: 'Arvo Pärdi keskus', x: -28783, z: 4996, a: 0, r: 46, kaugus: 450, etak: [7530378, 7530380, 7530428], takso: [-24, 72, 0],
+    id: 'laulasmaa_parti_keskus', nimi: 'Arvo Pärdi keskus', x: -28783, z: 4996, a: 0, r: 46, kaugus: 450, etak: [7530378, 7530380, 7530428], takso: [-28821.8, 5087.6, 2.74],
     valis(K) {
       const P = Pliiats(K), o = pehme(OUT, 4), h = pehme(HOOV, 2);
       ring(P, o, 1, 1); ring(P, h, -1, 1); katus(P, o, h); torn(P, 1); kabel(P, -11, 8);

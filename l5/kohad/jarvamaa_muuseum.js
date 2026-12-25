@@ -101,7 +101,7 @@
     K.valgus(0, 2.7, -1, 0xfff0c8, 10, 11);
   }
   Koht({
-    id: 'jarvamaa_muuseum', nimi: 'Järvamaa muuseum', x: 48058.4, z: 59301.6, a: .715, r: 26, kaugus: 350, etak: [432746], takso: [-24, 14, H2],
+    id: 'jarvamaa_muuseum', nimi: 'Järvamaa muuseum', x: 48058.4, z: 59301.6, a: .715, r: 26, kaugus: 350, etak: [432746], takso: [48034, 59306, 1.75],
     valis, sees: { ajalugu: { h: 3.3, tee: ajalugu }, apteek: { h: 3.2, tee: apteek } }, tapp: []
   });
 }

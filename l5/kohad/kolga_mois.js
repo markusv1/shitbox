@@ -110,7 +110,7 @@
     K.uks(.85, z0 + .1, 0, { to: 'korts', label: 'Astu kõrtsi', y });
   }
   const laigud = (K, P, w, d, h, n) => { const S = KYLG(w, d); for (let i = 0; i < n; i++) { const [p, q] = S['NEW'[i % 3]], W = lai(P, p, q), t = .8 + K.rnd() * (W.L - 1.6), y = 1.2 + K.rnd() * (h - 2.4), a = .2 + K.rnd() * .5, c = [0xa89878, 0x8a7458, 0xded4bc, 0x9a5a48][i % 4]; W.r(c, t - a, t + a * .5, y, y + a * .9, .014 + i % 4 * .001); W.r(c, t - a * .4, t + a, y - a * .5, y + a * .3, .019); } };
-  Koht({ id: 'kolga_mois', nimi: 'Kolga mõis', x: 49278, z: -8011, a: -1.10, r: 50, kaugus: 450, etak: [546990], takso: [.9, 15.9, 0],
+  Koht({ id: 'kolga_mois', nimi: 'Kolga mõis', x: 49278, z: -8011, a: -1.10, r: 50, kaugus: 450, etak: [546990], takso: [49264.5, -8003.1, 2.1],
     valis(K) { maja(K); },
     sees: {
       korts: { h: 3.3, tee(K) {

@@ -93,5 +93,5 @@
     jutt(K, 'wc', -12.4, 4.2, 'Proovi WC ust', ['kinni', 'seest öeldi: KINNI', 'võti on kassas. kassa on lõunal'], 1.1, () => heli(K, 'kolks'));
     P.lopp(); K.valgus(-9.2, 2.9, .8, 0xfff2d8, 10, 12);
   }
-  Koht({ id: 'rapla_bussijaam', nimi: 'Rapla bussijaam', x: 3692, z: 46539, a: -2.356, r: 30, kaugus: 350, etak: [5766039], takso: [-2, 22, 0], valis, sees: { sees: { h: 3.3, valis: true, tee } }, tapp: [] });
+  Koht({ id: 'rapla_bussijaam', nimi: 'Rapla bussijaam', x: 3692, z: 46539, a: -2.356, r: 30, kaugus: 350, etak: [5766039], takso: [3661.8, 46548.9, 1.89], valis, sees: { sees: { h: 3.3, valis: true, tee } }, tapp: [] });
 }

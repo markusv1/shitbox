@@ -105,7 +105,7 @@
     for (const [a, b] of [[[x0 - .5, y], [m, t]], [[m, t], [x1 + .5, y]]]) P.f(VA, [a[0], a[1] - .25, z + .42], [b[0], b[1] - .25, z + .42], [b[0], b[1] + .05, z + .42], [a[0], a[1] + .05, z + .42]); P.f(VA, [x0 - .4, y - .1, z + .3], [x1 + .4, y - .1, z + .3], [x1 + .4, y + .2, z + .3], [x0 - .4, y + .2, z + .3]);
     for (let i = 0; i < 12; i++) { const a = i / 12 * PI * 2, b = (i + 1) / 12 * PI * 2, c = (r, a) => [m + cos(a) * r, 7.9 + sin(a) * r, z + .05 + (.8 - r) * .1]; P.f(VA, [m, 7.9, z + .05], c(.75, a), c(.75, b)); P.f(KLAAS, [m, 7.9, z + .09], c(.55, a), c(.55, b)); } };
   Koht({
-    id: 'albu_mois', nimi: 'Albu mõis', x: 52930, z: 29625, a: -.675, r: 40, kaugus: 450, etak: [47187], takso: [-8, 27, 0],
+    id: 'albu_mois', nimi: 'Albu mõis', x: 52930, z: 29625, a: -.675, r: 40, kaugus: 450, etak: [47187], takso: [52906.5, 29642.2, 2.2],
     valis(K) {
       const P = Pliiats(K), maa = maapind(K), o = K.o;
       seinad(K, P, RING, { y1: 6.4, c: KOL, sokkel: [1.6, KIVI], karniis: VA, pil: VA, samm: 2.7, aknad: [[.45, .65, .8], [2.3, 2.5, 1.15, true]], vahele: p => p[2] > 17.5 && abs(p[0] - .1) < 2.6 });

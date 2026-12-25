@@ -92,7 +92,7 @@
     K.valgus(-3, 2.8, 0, 0xfff0d0, 9, 11); K.valgus(3, 2.8, 0, 0xfff0d0, 9, 11);
   }
   Koht({
-    id: 'paide_bussijaam', nimi: 'Paide bussijaam', x: 47690, z: 59720, a: 3.56, r: 30, kaugus: 300, etak: [258926], takso: [-22, 14, H2],
+    id: 'paide_bussijaam', nimi: 'Paide bussijaam', x: 47690, z: 59720, a: 3.56, r: 30, kaugus: 300, etak: [258926], takso: [47704.5, 59697.9, -0.58],
     valis, sees: { saal: { h: 3.3, tee: saal } }, tapp: []
   });
 }

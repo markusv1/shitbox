@@ -98,7 +98,7 @@
   const hobune = (K, x, z, a, c) => { const at = (u, v) => [x + u * cos(a) + v * sin(a), z - u * sin(a) + v * cos(a)], k = (u, y, v, w, h, d, q) => { const [X, Z] = at(u, v); kast(K, X, y, Z, w, h, d, q, false, a); }; for (const i of [-.22, .22]) for (const j of [-.6, .6]) k(i, 0, j, .15, .9, .15, 0x3a2414); k(0, .85, 0, .65, .65, 1.6, c); k(0, 1.35, .85, .32, .75, .36, c); k(0, 1.85, 1.12, .32, .34, .68, c); for (const i of [-.1, .1]) { k(i, 2.19, .9, .07, .18, .07, 0x2a1a0c); k(i * 1.7, 2.02, 1.18, .02, .07, .07, 0x0a0806); } k(0, 1.5, .66, .08, .7, .2, 0x1a100a); k(0, .7, -.86, .14, .75, .13, 0x1a100a); K.takista(...(abs(sin(a)) > .7 ? [x - 1.2, 0, z - .45, x + 1.5, 2, z + .45] : [x - .45, 0, z - 1.1, x + .45, 2, z + 1.4])); };
   const soojus = (K, x, z, y) => { const m = K.mat(0xff8a20, { emissive: 0xc04808 }); for (const [dx, s] of [[-.25, 1], [0, 1.7], [.25, 1.2]]) kera(K, x + dx, y, z, .11, m, 1, s * 1.4, 1); };
   Koht({
-    id: 'viitna_korts', nimi: 'Viitna kõrts', x: 72117, z: -4675, a: -.175, r: 35, kaugus: 350, etak: [556605], takso: [0, 20, 0],
+    id: 'viitna_korts', nimi: 'Viitna kõrts', x: 72117, z: -4675, a: -.175, r: 35, kaugus: 350, etak: [556605], takso: [72113.6, -4655.7, 2.97],
     valis(K) {
       const W = K.G?.W, maa = (x, z) => W?.ground ? W.ground(...K.linna(x, z)) - K.g.position.y : 0;
       maja(K);

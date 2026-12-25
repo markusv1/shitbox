@@ -108,7 +108,7 @@
   const kuusk = (K, x, z, h = 2.4) => { sil(K, x, 0, z, .08, .1, .4, 0x5a3a22, 6); for (let i = 0; i < 4; i++) sil(K, x, .4 + i * h * .2, z, .02, .6 - i * .1, h * .32, i % 2 ? 0x2f5a30 : 0x38683a, 8); K.ring(x, z, .4); };
   const seen = (K, x, z, c, s = 1, y = 0) => { sil(K, x, y, z, .05 * s, .07 * s, .18 * s, 0xf0e8d8, 6); kera(K, x, y + .2 * s, z, .15 * s, c, 1, .55, 1); };
   Koht({
-    id: 'sagadi_mois', nimi: 'Sagadi mõis', x: 75897, z: -13751, a: 2.915, r: 40, kaugus: 450, etak: [317096, 314109], takso: [-12, 135, 0],
+    id: 'sagadi_mois', nimi: 'Sagadi mõis', x: 75897, z: -13751, a: 2.915, r: 40, kaugus: 450, etak: [317096, 314109], takso: [75938.6, -13877.6, -0.32],
     valis(K) {
       const W = K.G?.W, maa = (x, z) => W?.ground ? W.ground(...K.linna(x, z)) - K.g.position.y : 0;
       maja(K);

@@ -77,7 +77,7 @@
     K.tegu({ id: 'hinnang', x: 2, z: -.2, y: maa(2, -.2), r: 1.1, taga: 1, label: 'Küsi hinnangut', fn: () => { const n = (K.o.aed || []).length; say(n >= 6 ? 'KÜMME PUNKTI' : n ? n + ' lille. tubli, aga vähe' : 'null lille, null punkti', zyrii); } });
   }
   Koht({
-    id: 'tyri_keskus', nimi: 'Türi keskväljak', x: 40606, z: 68345, a: 0, r: 26, kaugus: 250, etak: [], jata: true, takso: [-28, 0, 0],
+    id: 'tyri_keskus', nimi: 'Türi keskväljak', x: 40606, z: 68345, a: 0, r: 26, kaugus: 250, etak: [], jata: true, takso: [40564.2, 68343.2, 1.53],
     valis, tapp: []
   });
 }

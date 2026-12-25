@@ -133,7 +133,7 @@
     P.lopp();
     nali(K, 'kaev', 14, -2.6, 'Vaata kaevu', ['all on pime', 'kaja ütles sinu nime', 'münt kukkus. kaks sekundit', 'seal on keegi... konn'], 'kaev', 40, 'vaatasid lossikaevu', 'gulp', { y: maa(14, -2.6) });
   }
-  Koht({ id: 'laitse_loss', nimi: 'Laitse loss', x: -19855, z: 25925, a: 2.84, r: 40, kaugus: 450, etak: [625238], takso: [-15, 20, 0],
+  Koht({ id: 'laitse_loss', nimi: 'Laitse loss', x: -19855, z: 25925, a: 2.84, r: 40, kaugus: 450, etak: [625238], takso: [-19833.6, 25907.6, -0.89],
     valis(K) { maja(K); },
     sees: {
       kohvik: { h: 4.2, tee(K) {

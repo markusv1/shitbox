@@ -105,7 +105,7 @@
   const ARK = { y1: 3.7, c: MORT, sokkel: [.5, 0x7a766c], samm: 3.4, aknad: [[1.1, 1.4, 1.2, true]], raam: TEL, vahele: p => p[2] > 7 && p[2] < 8.6 && (abs(p[0]) < 2.6 || abs(p[0] + 14) < 2.4 || abs(p[0] - 14) < 2.4) };
   const katused = P => { viil(P, -36.9, -11, -22.8, 11, 3.7, 5.2, false); viil(P, 22.7, -10.2, 36.4, 11, 3.7, 5, false); viil(P, -23, -7.2, 22.8, 7.9, 3.7, 4.8, true); };
   Koht({
-    id: 'jaaneda_musta_taevaluuk', nimi: 'Jäneda Musta Taevaluugi kõrts', x: 54230, z: 19406, a: .467, r: 44, kaugus: 350, etak: [556353], takso: [0, 17, 0],
+    id: 'jaaneda_musta_taevaluuk', nimi: 'Jäneda Musta Taevaluugi kõrts', x: 54230, z: 19406, a: .467, r: 44, kaugus: 350, etak: [556353], takso: [54237.4, 19420.7, -2.68],
     valis(K) {
       const P = Pliiats(K), maa = maapind(K);
       seinad(K, P, hulk, { ...ARK, ots: W => kivid(K, P, W, .5, 3.55) });

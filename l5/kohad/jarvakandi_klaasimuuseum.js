@@ -98,7 +98,7 @@
     P.lopp(); for (const x of [-4, 4]) K.valgus(x, 3.2, 0, 0xfff0d8, 9, 12);
   }
   Koht({
-    id: 'jarvakandi_klaasimuuseum', nimi: 'Järvakandi klaasimuuseum', x: 5354, z: 72369.3, a: -.078, r: 34, kaugus: 400, etak: [137372, 6134799, 6134798], takso: [-6, -13, 0],
+    id: 'jarvakandi_klaasimuuseum', nimi: 'Järvakandi klaasimuuseum', x: 5354, z: 72369.3, a: -.078, r: 34, kaugus: 400, etak: [137372, 6134799, 6134798], takso: [5349.6, 72351.8, 0.25],
     valis, sees: { sees: { h: 3.6, valis: true, tee } }, tapp: []
   });
 }

@@ -113,7 +113,7 @@
   };
   const plaadid = (K, x, z, y, n) => { for (let i = 0; i < n; i++) kast(K, x + (i % 2 ? .12 : -.08), y + i * .2, z + (i % 3) * .06, 1.3 - i * .08, .19, .9 - i * .05, PAAS[i % 4], false, i * .25); K.ring(x, z, .7, y, y + n * .2); };
   Koht({
-    id: 'porkuni_linnus', nimi: 'Porkuni väravatorn', x: 83485.2, z: 24934.4, a: -1.107, r: 30, kaugus: 450, etak: [6678755], takso: [3, 21, 0],
+    id: 'porkuni_linnus', nimi: 'Porkuni väravatorn', x: 83485.2, z: 24934.4, a: -1.107, r: 30, kaugus: 450, etak: [6678755], takso: [83479.3, 24940, 2.33],
     valis(K) {
       const P = Pliiats(K), maa = maapind(K), fz = R + .15;
       torn(K, P, true);

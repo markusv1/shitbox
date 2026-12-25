@@ -112,7 +112,7 @@
     sil(K, TX, TOP + .3, TZ, 2.1, 2.1, 1.5, TEL2, 12); kera(K, TX, TOP + 1.8, TZ, 2.1, 0x55707a, 1, .7, 1); kast(K, TX, TOP + 2.2, TZ + 1.6, .5, 1, .5, 0x22262a); sil(K, TX, TOP + 3.2, TZ, .04, .04, 2, 0x22262a, 4);
     for (const s of [[x0, z0], [x1, z0], [x0, z1], [x1, z1]]) { kast(K, s[0], TOP - 2, s[1], .9, 3.4, .9, TEL2); sil(K, s[0], TOP + 1.4, s[1], 0, .6, 1.2, KATUS2, 8); } };
   Koht({
-    id: 'jaaneda_mois', nimi: 'Jäneda mõis', x: 54031, z: 19522, a: 2.1, r: 36, kaugus: 600, etak: [7104758], takso: [3, 27, 0],
+    id: 'jaaneda_mois', nimi: 'Jäneda mõis', x: 54031, z: 19522, a: 2.1, r: 36, kaugus: 600, etak: [7104758], takso: [54052.1, 19506.1, -0.93],
     valis(K) {
       const P = Pliiats(K), maa = maapind(K);
       seinad(K, P, hulk, { y1: 10, c: TEL, sokkel: [1.6, KIVI], karniis: KV, samm: 2.5, aknad: AK, raam: KV, vahele: p => p[0] > TX - TW - .8 && p[0] < TX + TW + .8 && p[2] > 0 });

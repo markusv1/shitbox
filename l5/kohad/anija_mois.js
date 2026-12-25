@@ -110,7 +110,7 @@
     P.lopp();
     K.uks(-4.5, 5, 0, { to: 'saal', label: 'Astu mõisa', y });
   }
-  Koht({ id: 'anija_mois', nimi: 'Anija mõis', x: 31929, z: 4655, a: .47, r: 45, kaugus: 450, etak: [556464], takso: [21.6, 26.9, 0],
+  Koht({ id: 'anija_mois', nimi: 'Anija mõis', x: 31929, z: 4655, a: .47, r: 45, kaugus: 450, etak: [556464], takso: [31960.3, 4669.3, -2],
     valis(K) { maja(K); },
     sees: {
       saal: { h: 4.2, tee(K) {

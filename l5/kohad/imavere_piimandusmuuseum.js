@@ -122,7 +122,7 @@
     K.valgus(0, 2.5, -1, 0xfff0d0, 9, 11);
   }
   Koht({
-    id: 'imavere_piimandusmuuseum', nimi: 'Eesti piimandusmuuseum', x: 60300, z: 76214, a: 3.0, r: 30, kaugus: 400, etak: [261615], takso: [-6, 30, -.3],
+    id: 'imavere_piimandusmuuseum', nimi: 'Eesti piimandusmuuseum', x: 60300, z: 76214, a: 3.0, r: 30, kaugus: 400, etak: [261615], takso: [60307.4, 76190.8, -0.31],
     valis, sees: { saal: { h: 3.3, tee: saal }, koda: { h: 3, tee: koda } }, tapp: []
   });
 }

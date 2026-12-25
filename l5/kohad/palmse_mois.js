@@ -94,7 +94,7 @@
     P.lopp();
   }
   Koht({
-    id: 'palmse_mois', nimi: 'Palmse mõis', x: 68747, z: -10853, a: -.628, r: 45, kaugus: 450, etak: [548207], takso: [-31, 61, 0],
+    id: 'palmse_mois', nimi: 'Palmse mõis', x: 68747, z: -10853, a: -.628, r: 45, kaugus: 450, etak: [548207], takso: [68674.6, -10806.3, 2.14],
     valis(K) {
       const g = () => K.G, W = K.G?.W, maa = (x, z) => W?.ground ? W.ground(...K.linna(x, z)) - K.g.position.y : 0;
       maja(K);

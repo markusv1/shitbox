@@ -109,7 +109,7 @@
     P.lopp();
     K.uks(0, 10.05, 0, { to: 'saal', label: 'Astu peole', y: Y1 });
   }
-  Koht({ id: 'saku_mois', nimi: 'Saku mõis', x: -4018, z: 14390, a: .70, r: 40, kaugus: 450, etak: [555726], takso: [0, 24, 0],
+  Koht({ id: 'saku_mois', nimi: 'Saku mõis', x: -4018, z: 14390, a: .70, r: 40, kaugus: 450, etak: [555726], takso: [-4003.5, 14407.3, -2.44],
     valis(K) { maja(K); },
     sees: {
       saal: { h: 4.8, tee(K) {

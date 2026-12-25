@@ -118,7 +118,7 @@
     P.lopp(); for (const [x, p] of [[-7.5, 9], [.2, 9], [8, 9]]) K.valgus(x, 2.3, 0, 0xffcf90, p, 11);
   }
   Koht({
-    id: 'mahtra_muuseum', nimi: 'Mahtra talurahvamuuseum', x: 13829.6, z: 41106.5, a: -.512, r: 24, kaugus: 400, etak: [26800], takso: [-4, 12, PI],
+    id: 'mahtra_muuseum', nimi: 'Mahtra talurahvamuuseum', x: 13829.6, z: 41106.5, a: -.512, r: 24, kaugus: 400, etak: [26800], takso: [13819.4, 41117.1, 2.38],
     valis, sees: { sees: { h: 2.75, valis: true, tee } }, tapp: []
   });
 }
