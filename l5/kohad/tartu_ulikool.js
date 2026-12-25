@@ -82,7 +82,7 @@
       for (let i = 0; i < pealt.length; i++) { const [ax, az] = pealt[i], [bx, bz] = pealt[(i + 1) % pealt.length], L = Math.hypot(bx - ax, bz - az), a = Math.atan2(-(bz - az), bx - ax); if (L > .05) K.kastR((ax + bx) / 2 + Math.sin(a) * .25, (az + bz) / 2 + Math.cos(a) * .25, a, L / 2, .25, -4, 14, null); }
       K.pind(-12.6, -3, 12.6, .65, .2); K.pind(-12.2, -3, 12.2, .2, .4);
       for (const x of [-10.7, -6.5, -2.4, 2.4, 6.5, 10.7]) K.ring(x, -.65, .78, -1, 12);
-      K.uks(0, -2.7, 0, { to: 'fuajee', label: 'Astu ülikooli', w: 2.4, y: .4 });
+      for (const x of [0, -4.4, 4.4]) K.uks(x, -2.7, 0, { to: 'fuajee', label: 'Astu ülikooli', w: 2.4, y: .4 });
       const tudeng = K.inimene({ x: 8, z: 3.2, a: -.6, nimi: 'igavene tudeng', pose: 'seisab', jutt: ['üheteistkümnes aasta, peaaegu lõpp', 'loeng algas, ma ootan järgmist', 'sammaste vahelt leiab alati sõbra', 'kuus sammast, ma kontrollin igal hommikul', 'kartser on üleval, soovitan'], look: { top: 0x2f4a3a, hair: 0x5a3a20, age: 33 } });
       K.tegu({ id: 'sambad', x: -8, z: 3.5, r: 2.2, label: 'Loe sambaid', fn: () => { const n = K.o.sambad = (K.o.sambad || 0) + 1; K.G.say(K.G.P, ['kuus tükki', 'ikka kuus', 'kui näed kaksteist, mine koju'][Math.min(2, n - 1)], 2.2); if (n == 3) { K.G.say(tudeng, 'minu rekord on üheksa', 2.4); K.G.add(30, 'lugesid sambad üle'); } } });
     },
