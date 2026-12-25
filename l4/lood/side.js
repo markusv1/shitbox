@@ -217,7 +217,7 @@ Samm.side = G => {
     const c = G.car, q = o(); if (!on()) return; let fov;
     if (q.k == 1) { V1.set(0, 1.24, -.62); cam.position.copy(c.g.localToWorld(V1)); V2.set(Math.sin(t * .6) * .25 - (b.kylg || 0) * .5, 1.12 + c.hop * .3, 6); cam.lookAt(c.g.localToWorld(V2)); cam.rotateZ((b.kylg || 0) * .2 + Math.sin(t * 1.1) * (G.S.drunk || 0) * .0012); fov = 66; }
     else { const up = cam.aspect < 1; b.yaw = (b.yaw ?? c.face) + wrap(c.face - (b.yaw ?? c.face)) * Math.min(1, dt * 3.4); let a = b.yaw, d = up ? 7.4 : 6.6, h = up ? 3.2 : 2.7; b.kr = (b.kr || 0) + ((b.hada?.valjas && !b.hada.maha ? -.6 : 0) - (b.kr || 0)) * Math.min(1, dt * 2); a += b.kr; if (q.k == 3) { a += b.t3 * .16; d = 7 - Math.min(1.5, b.t3 * .1); h = 2.2; } const s = Math.sin(a), k = Math.cos(a); cam.position.set(c.p.x - s * d, h, c.p.z - k * d); if (q.k == 3) V2.set(c.p.x, 1.1, c.p.z); else V2.set(c.p.x + s * 3, up ? 1.5 : 1.25, c.p.z + k * 3); cam.lookAt(V2); cam.rotateZ(Math.sin(t * .9) * (G.S.drunk || 0) * .0008); fov = (up ? 78 : 64) + Math.min(8, Math.abs(c.s) * .25); }
-    if (Math.abs(fov - cam.fov) > .1) { cam.fov += (fov - cam.fov) * Math.min(1, dt * 5); cam.updateProjectionMatrix(); } W.valgus(c.p.z, cam.position, c);
+    if (Math.abs(fov - cam.fov) > .1) { cam.fov += (fov - cam.fov) * Math.min(1, dt * 5); cam.updateProjectionMatrix(); } W.hamardu(c.p.z, cam.position, c);
   }
   function aste(dt, t) {
     const q = o(), c = G.car; kellad(dt); if (!W) return; if (q.k == 1) pime(dt, t); else if (q.k == 2) roolis(dt, t); else if (q.k == 3) metsas(dt, t); if (!W || q.k > 3) return; auto(dt, t); W.vaata(c.p.z);
