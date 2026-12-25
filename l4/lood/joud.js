@@ -8,7 +8,7 @@ Samm.joud = G => {
 
   // ---------- the five lifts. off: how far each lifter stands from the middle, tul: what each of them can do, vastas: who lifts beside Torja
   const ALAD = [
-    { id: 'louatomme', nimi: 'Lõuatõmbed', yh: 'korda', off: .82, kg: [0, 10, 25], max: 12, vastas: 'boge', torja: .82, tul: { boge: 10, euro: 9, vargas: 7, kerb: 5, habe: 4 }, juht: 'vajuta kui täpp on rohelises', nupp: ['TÕMBA'] },
+    { id: 'louatomme', nimi: 'Lõuatõmbed', yh: 'korda', off: .82, kg: [0, 10, 25], max: 12, vastas: 'boge', torja: .7, tul: { boge: 10, euro: 9, vargas: 7, kerb: 5, habe: 4 }, juht: 'vajuta kui täpp on rohelises', nupp: ['TÕMBA'] },
     { id: 'lamades', nimi: 'Lamades surumine', yh: 'kg', off: 1.22, kg: [80, 120, 160], max: 160, vastas: 'euro', torja: 1.25, tul: { habe: 160, euro: 120, kerb: 120, boge: 80, vargas: 0 }, juht: 'hoia mõlemat, lase lahti see pool mis on kõrgemal', nupp: ['VASAK', 'PAREM'] },
     { id: 'trap', nimi: 'Trap bar jõutõmme', yh: 'kg', off: 1.15, kg: [140, 200, 260], max: 260, vastas: 'kerb', torja: 1.1, tul: { kerb: 260, habe: 200, boge: 200, euro: 140, vargas: 140 }, juht: 'hoia all, lase lahti rohelises. siis oota kohtunikku', nupp: ['PINGUTA'] },
     { id: 'planche', nimi: 'Planche', yh: 's', off: 1.05, kg: [5, 5, 5], max: 15, vastas: 'vargas', torja: .92, tul: { vargas: 12, euro: 9, boge: 7, habe: 3, kerb: 2 }, juht: 'väiksed vajutused, hoia täpp keskel', nupp: ['TAHA', 'ETTE'] },
