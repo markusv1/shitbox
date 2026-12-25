@@ -51,7 +51,7 @@
     return { b, E, R, Y, k: nimi(b.k, 'KIND'), H: b.h, A, c, S, pikk, lai: q, old, uus, pohi: b.linnaosa?.startsWith('Põhja'), M: Y + b.h };
   };
   // foundation down the slope and the metal edge of the roof
-  const sokkel = (h, col = 0x8d8a84) => { const all = min(-1.2, (h.b.all || 0) - .3); for (const { e } of h.S) if (e.len > .3 && !e.shared) ruut(h.E, e, 0, e.len, all, h.Y + .02, .03, 0, null, col); };
+  const sokkel = (h, col = 0x8d8a84) => { const all = (h.b.all || 0) - 2.1; for (const { e } of h.S) if (e.len > .02 && !varjus(h.E, e, h.M)) ruut(h.E, e, 0, e.len, all, h.Y + .02, .03, 0, null, col); };
   const serv = (h, y, col, t = .28, o = .1) => { if (h.S.length < 40) for (const { e } of h.S) if (!e.shared) h.E.nelik(pt(e, -o, y - t, o), pt(e, e.len + o, y - t, o), pt(e, e.len + o, y + .03, o), pt(e, -o, y + .03, o), { col }); };
   const lame = (h, col, b = h.b) => h.E.katus(b, { t: 'lame', h: 0, layer: 0, col });
   // a gabled roof of our own over four corners; walls stand to y, the ridge is H higher
