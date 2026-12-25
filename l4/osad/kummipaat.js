@@ -63,7 +63,7 @@ Osa(G => {
     const raud = K.mat(0xb9c2c6); for (const [x, z, a] of [[-70, 58.6, A - PI / 2], [-53, 38, A - PI / 2]]) for (const s of [-.28, .28]) { const X = x + dx + cos(a) * s, Z = z + dz - sin(a) * s; K.mesh(K.cyl(.025, .025, 2.4), raud, X, y - .3, Z); } for (const [u, v] of [[2.6, -9], [2.6, -3], [2.6, 5]]) { const c = cos(A), s = sin(A), x = -63.4 + dx + u * c + v * s, z = 60.6 + dz - u * s + v * c; K.kastR(x, z, A + PI / 2, .9, .22, y, y + .43, laud); K.iste(x, z, A - PI / 2, { h: y + .43, y }); }
   }
   // the nearest dry place to step out on
-  function kuiv(b, r1 = 5) { for (let r = 1.6; r <= r1; r += .8) for (let i = 0; i < 18; i++) { const a = b.a + i / 18 * PI * 2, x = b.x + sin(a) * r, z = b.z + cos(a) * r; if (!W.on(x, z)) continue; const y = b.y || 0, g = W.support(x, z, y + 1.3); if (g > y - .3 && g < y + 1.35 && !W.hits(x, g + .05, z, .3, 1.6) && (W.ilm || !W.hoone(x, z))) return [x, g, z, a]; } return null; }
+  function kuiv(b, r1 = 5) { for (let r = 1.6; r <= r1; r += .8) for (let i = 0; i < 18; i++) { const a = b.a + i / 18 * PI * 2, x = b.x + sin(a) * r, z = b.z + cos(a) * r; if (!W.on(x, z)) continue; const y = b.y || 0, g = W.support(x, z, y + 1.3); if (g > y - (W.ilm || W.vesi(x, z) !== null ? .3 : 1.9) && g < y + 1.35 && !W.hits(x, g + .05, z, .3, 1.6) && (W.ilm || !W.hoone(x, z))) return [x, g, z, a]; } return null; }
 
   // ---------- the boat for good: in the boot, in the arms, on the shore, on the water
   const pakk = () => { const g = new T.Group(); mesh(cyl(.21, .21, .72, 10).rotateZ(PI / 2), mat(0xe9a91e), 0, 0, 0, g); for (const x of [-.2, .2]) mesh(cyl(.218, .218, .04, 10).rotateZ(PI / 2), mat(0x23507f), x, 0, 0, g); mesh(new T.BoxGeometry(.12, .5, .03), mat(0x23507f), .12, .1, -.2, g); return g; };
