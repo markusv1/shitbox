@@ -234,6 +234,9 @@
       if (kinni) { kinni.t += dt; kinni.tick?.(kinni.t, dt); if (kinni?.kaua && kinni.t > kinni.kaua) lase(); }
       if (Sound.playing || kinni?.juga) Promise.resolve().then(() => { if (P.f !== K.raam || S.mode != 'play') return; if (Sound.playing) Sound.update?.(.42, true); if (kinni?.juga) Sound.loops?.(true, null, 0); }); // the core turns the car radio down by distance and the stream off in every frame; in here the music is in the room
       poisid(dt); });
+    K.kaamera = 1.75; // narrow rooms behind: the camera comes closer, else it stands in the next room
+    // the inner doorway (x 0, z -2.45): whoever pushes against the wall right beside it slips through
+    K.tick(dt => { const P = G.P, t = P.tung; if (P.f !== K.raam || P.sc || !t) return; const [x, z] = World.kohalik(K.raam, P.p.x, P.p.z), d = Math.abs(x); if (Math.abs(z + 2.45) > .5 || d < .2 || d > 1.35) return; const [ax, az] = World.linna(K.raam, 0, 0), [bx, bz] = World.linna(K.raam, 1, 0), [cx, cz] = World.linna(K.raam, 0, 1), s = -Math.sign(x) * dt * 1.6; if (Math.abs(t[0] * (cx - ax) + t[1] * (cz - az)) < .5 || (z + 2.45) * (t[0] * (cx - ax) + t[1] * (cz - az)) > 0) return; P.p.x += (bx - ax) * s; P.p.z += (bz - az) * s; });
     // the boys: come in, sit at the long table, get glasses, drink and talk
     const lauas = [], klaasid = []; let jt = 4, sisT = 0, istub = 1;
     const sea = dt => { sisT += dt; boys().forEach((g, i) => { if (i > 6 || g.job && g.job.by != 'kolmlovi' || g.own || lauas.includes(g) || sisT < .4 + i * .5) return; const n = [0, 3, 1, 4, 2, 5, 6][i], c = G.koht(K, ...ISTE[n], F + .47), u = G.koht(K, i % 2 * .5 - .25, -2.9 - i * .2, PI, F); lauas.push(g); g.lk = n; if (o.ring[g.id] > 0) annaKlaas(g, o.ring[g.id]); g.ootel = null; g.f = K.raam; g.p.set(u.x, u.y, u.z); g.face = u.face; G.go(g, c.x, c.z, { sp: 1.7, tt: 7, face: c.face, seat: [c.x, c.y, c.z], pose: G.sit, by: 'kolmlovi' }); }); };
