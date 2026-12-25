@@ -221,8 +221,8 @@ else if (K > 8.5 && K < 11.5) { if (jh < .5) transformed = vec3(0.); float h1 = 
     karje: ['sulle ka kallis', 'laps kuulis, laps kordas', 'ilus sõna, kuidas seda kirjutatakse', 'aken on kinni, ei kuule midagi', 'ütle uuesti, ma salvestan', 'sama siin', 'tere sulle ka', 'seda ma ütlesin ka altari ees'],
     mooda: ['ma lähen mööda, ära hinga', 'näe, mahtus', 'loll', 'kõht sisse', 'peegel oli lahti võetav', 'kaks senti jäi, jumal on olemas'], koputa: ['mis on', 'aken alla ei käi', 'ma ei osta midagi', 'raha ei ole, sõida edasi', 'kas ma läksin põlema', 'koputa õrnemalt, uks tuleb ära', 'mul on siin privaatne hetk', 'küsi foorilt', 'oled sa politsei v', 'räägi pilusse, haised']
   }, viimati = {}; let jutuT = 0;
-  const lause = k => { const l = JUTT[k]; let i; do i = Math.random() * l.length | 0; while (l.length > 1 && viimati[k] === i); viimati[k] = i; return l[i]; }, kaugP = c => Math.hypot(c.p.x - P.p.x, c.p.z - P.p.z);
-  function utle(c, k, kohe) { if (!kohe && (jutuT > 0 || sj.rahu || sj.vait) || kaugP(c) > 26 || c.tyhi) return; jutuT = 4.5; G.say(c, lause(k), 2.4, c.h + .55); }
+  const lause = (k, kohe) => { const l = JUTT[k], JP = G.varu.jutupaus, s = JP?.uus(l); if (s || JP && !kohe) return s; let i; do i = Math.random() * l.length | 0; while (l.length > 1 && viimati[k] === i); viimati[k] = i; return l[i]; }, kaugP = c => Math.hypot(c.p.x - P.p.x, c.p.z - P.p.z);
+  function utle(c, k, kohe) { if (!kohe && (jutuT > 0 || sj.rahu || sj.vait) || kaugP(c) > 26 || c.tyhi || P.f) return; const s = lause(k, kohe); if (!s) return; jutuT = 4.5; G.say(c, s, 2.4, c.h + .55); }
   function tuuta(c, v = .7) { if ((c.tuutT || 0) > T1) return; c.tuutT = T1 + rnd(2.5, 5); if (kaugP(c) < 70) sj.helid?.mangi?.('tuut', c.p.x, c.p.z, v); }
 
   // ---------- eyes: everything that can be in the way, as boxes, renewed ten times a second

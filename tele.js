@@ -1,0 +1,18 @@
+// Laudur teleport in levels 1, 2 and 3, the small one: from the Laudur in the hand to a few places of the level. Level 4 has its own (l4/osad/teleport.js).
+// Tele(o) → { nupp() the button for the hand or [], opts(list) the places instead of the list while he chooses, tick(dt), nulli() }. o: P, S(), op, say, toast, add, saab() may he, joo(fn) empties the bottle and calls fn when it is down, kohad() [[label, () => moves him]]
+const Tele = o => {
+  const R = s => s.split(' | '), OLI = R('ma tulin ise, jalad tulid hiljem | viimane mälestus on kork | mul on taskus kellegi saabas | keegi kandis mind. ma loodan et inimene | teleport töötab, magu jäi eelmisesse kohta | siin ma olengi. kes see mina on | ma maksin kellelegi mündiga, münt oli nööp | kell on sama. kuupäev v | jõudsin enne kui läksin | üks lonks ja kolm auku mälus'), TUMEDAS = R('otsin jalgu | keegi kannab kedagi | hoia mu kinga | ära sinna istu | kes laulab'), $ = i => document.getElementById(i), { sin, cos, min, max, PI } = Math, ease = k => (k = max(0, min(1, k)), k * k * (3 - 2 * k)), kott = {}, uus = (l, k = l[0]) => { const v = kott[k] ||= []; if (!v.length) v.push(...l.slice().sort(() => Math.random() - .5)); return v.pop(); }, tasane = matchMedia('(prefers-reduced-motion:reduce)').matches; let el = null, valib = null, s = null;
+  function ekraan(k, must) { // the same picture as in level 4: blurs, grows and turns slowly, then dark
+    const c = $('c'); if (!el) { if (!k) return; el = document.createElement('div'); el.id = 'tpM'; el.style.cssText = 'position:fixed;inset:0;z-index:6;display:grid;place-content:center;gap:12px;text-align:center;padding:0 20px;background:#0b0a10;color:#fff6df;opacity:0;pointer-events:none'; el.innerHTML = '<b style="font:400 clamp(34px,8vw,84px)/1 \'Lilita One\',\'Arial Black\',sans-serif">LAUDUR<br>TELEPORT</b><span style="font:700 clamp(17px,2.2vw,26px) PT Sans,Arial,sans-serif;color:#ffe39a"></span>'; document.body.append(el); }
+    const on = k > .01, a = on && !tasane ? sin(ease(k) * PI / 2) * 14 * PI / 180 : 0; c.style.transition = on ? 'none' : ''; c.style.filter = on ? `blur(${(k * 9).toFixed(1)}px)` : ''; c.style.transform = on ? `rotate(${(s?.kohal ? -a : a).toFixed(4)}rad) scale(${(cos(a) + sin(a) * max(innerWidth / innerHeight, innerHeight / innerWidth) + k * .14).toFixed(3)})` : ''; el.style.opacity = max(0, min(1, must));
+  }
+  const nulli = () => { valib = s = null; ekraan(0, 0); }, mine = koht => { valib = null; o.joo(() => { if (o.saab()) s = { t: 0, koht, S: o.S() }; }); };
+  return {
+    nulli, get kaib() { return !!s; }, nupp: () => !s && o.saab() ? [o.op('teleport', 'Laudur teleport', () => { valib = { x: o.P.p.x, z: o.P.p.z }; })] : [],
+    opts(l) { if (s) return []; if (valib && (!o.saab() || o.S().hand != 'laua' || o.P.drink || Math.hypot(o.P.p.x - valib.x, o.P.p.z - valib.z) > 1.5)) valib = null; return valib ? [...o.kohad().map(([n, fn], i) => o.op('tele:' + i, n, () => mine(fn))), o.op('telekinni', 'Ei, jään siia', () => { valib = null; })] : l; },
+    tick(dt) {
+      if (!s) return; if (s.S !== o.S() || o.S().mode != 'play' || !s.kohal && !o.saab()) return nulli(); s.t += dt; if (!s.kohal) { if (!s.txt) { ekraan(.02, 0); s.txt = el.lastChild.textContent = uus(TUMEDAS); } ekraan(ease(s.t / 1.2), ease((s.t - .5) / .8)); if (s.t > 1.5) { s.kohal = 1; s.t = 0; s.koht(); const S = o.S(); S.drunk = min(70, S.drunk + 10); o.P.v.set(0, 0, 0); } }
+      else { ekraan(1 - ease((s.t - .3) / 1.9), 1 - ease((s.t - .2) / .9)); if (s.t > 2.2) { nulli(); o.say(o.P, uus(OLI), 3.4); o.add(30, 'Laudur teleport, keegi ei tea kuidas'); } }
+    }
+  };
+};
