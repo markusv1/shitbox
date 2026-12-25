@@ -1,16 +1,19 @@
 // Level 5: all of Estonia on the same metres as Tallinn. Tallinn's own tiles come from l4/andmed, the rest of the country from l5/andmed: blocks of
-// 16 x 16 tiles, one gzipped file each (tools/l5/andmed/VORMING.md). Loaded before linn.js, which reads window.TASE.
+// 16 x 16 tiles, one gzipped file each (tools/l5/andmed/VORMING.md). Loaded before linn.js, which reads window.TASE. The country's data lives in a repo of its
+// own (retardi-o/shitbox-2, a folder per format); l5/andmed holds the pilot area, used on this computer and when that server does not answer.
 window.TASE = (() => {
-  const AND = new URLSearchParams(location.search).get('andmed') || 'l5/andmed/', TLN = 'l4/andmed/', R = 16, PLOKKE = matchMedia('(pointer:coarse)').matches ? 6 : 16;
+  const KAUGEL = 'https://retardi-o.github.io/shitbox-2/v2/', SIIN = 'l5/andmed/', TLN = 'l4/andmed/', R = 16, PLOKKE = matchMedia('(pointer:coarse)').matches ? 6 : 16;
   const varvid = 'e8e4da c4c4c0 808080 4a4a4c 2a2a2c a8392c 6e2a22 a65a44 cf7f6d d98a4e eecfaf dccfae e6d36a 6e4a30 8a6a4a 5c7a55 a9c49a 5a6e90 a9bfd0 d8b0b0 b9b6ae 8d959c 5f6468 9a9a94 3a3a3c a9503a cfc6a8 6c7c48 8fa9b8 b09a68'.split(' ').map(c => parseInt(c, 16)); // as VARVID of the converter
+  let AND = new URLSearchParams(location.search).get('andmed') || (['', 'localhost', '127.0.0.1'].includes(location.hostname) ? SIIN : KAUGEL), katki = false;
   const tln = new Set(), plokid = new Map(), laetud = new Map(), nimed = new Map(), tk = (i, j) => i * 4096 + j;
   let linn = null, meta = null, asum0 = 0;
   const bitt = (i, j) => { const bi = Math.floor(i / R), bj = Math.floor(j / R), q = plokid.get(bi + '_' + bj); if (!q) return false; const n = (i - bi * R) + (j - bj * R) * R; return !!(q[n >> 3] >> (n & 7) & 1); };
   const olemas = { get size() { return tln.size + 1; }, set() { }, has(k) { const j = ((k + 2048) % 4096 + 4096) % 4096 - 2048, i = (k - j) / 4096; return tln.has(k) || bitt(i, j); } };
-  const json = async (u, n = 3) => { for (let k = 0; ; k++) try { const r = await fetch(u); if (!r.ok) throw Error(r.status + ' ' + u); return await r.json(); } catch (e) { if (k >= n) throw e; await new Promise(ok => setTimeout(ok, 600 * (k + 1))); } };
+  const json = async (u, n = 3, ms) => { for (let k = 0; ; k++) try { const r = await fetch(u, ms ? { signal: AbortSignal.timeout(ms) } : undefined); if (!r.ok) throw Error(r.status + ' ' + u); return await r.json(); } catch (e) { if (k >= n) throw e; await new Promise(ok => setTimeout(ok, 600 * (k + 1))); } };
 
   async function tabelid() {
-    const [a, b] = await Promise.all([json(TLN + 'linn.json'), json(AND + 'indeks.json')]); meta = b; asum0 = a.asumid.length;
+    const indeks = () => AND != KAUGEL ? json(AND + 'indeks.json') : json(AND + 'indeks.json', 1, 10000).catch(() => { AND = SIIN; katki = true; return json(AND + 'indeks.json'); });
+    const [a, b] = await Promise.all([json(TLN + 'linn.json'), indeks()]); meta = b; asum0 = a.asumid.length;
     for (const [i, j] of a.tiles) tln.add(tk(i, j));
     for (const [bi, bj, m] of b.plokid) plokid.set(bi + '_' + bj, Uint8Array.from(atob(m), c => c.charCodeAt(0)));
     linn = { v: a.v, tanavad: a.tanavad.slice(), linnaosad: [...a.linnaosad, ...b.linnaosad], asumid: a.asumid.concat(b.asumid.map(([n, v]) => [n, v + a.linnaosad.length])), tiles: [], kokku: a.kokku };
@@ -76,6 +79,6 @@ window.TASE = (() => {
   }
   const tallinnas = (x, z) => tln.has(tk(Math.floor(x / 256), Math.floor(z / 256)));
   const stiilid = 'rehi palk saun laut silo alevi mois moisa_abi kultuurimaja suvila_vana aiamaja peipsi tuletorn tuulik veetorn maakirik vare'.split(' ');
-  return { lvl: 5, nimi: 'Eesti', stiilid, kaugeR: 14000, olemas, tallinnas, linn: tabelid, ruut, kauge, kaart, nimekiri: 'l5/nimekiri.json', algus: [3660, 46798, 3.14], volvo: [3636, 46796, 1.57],
+  return { get katki() { return katki; }, lvl: 5, nimi: 'Eesti', stiilid, kaugeR: 14000, olemas, tallinnas, linn: tabelid, ruut, kauge, kaart, nimekiri: 'l5/nimekiri.json', algus: [3660, 46798, 3.14], volvo: [3636, 46796, 1.57],
     sonad: { tere: ['nonii, rapla', 'kirik on alles, hea küll'], teine: ['kus siin alko on', 'sõidame kuhugi', 'eesti on suur, bensiin ka'], suur: 'RAPLA', kinni: 'kiriku juures pole keegi kinni jäänud. hea küll, on', serv: 'maa saab siin otsa', laen: 'Eestit' } };
 })();
