@@ -48,6 +48,7 @@ const Models = (() => {
     bowl(h, m) { mesh(new T.SphereGeometry(.185, 12, 6, 0, 7, 0, 1.75), m, 0, .235, -.005, h); }
   };
   const cloth = {
+    parameedik(a) { return cloth.hoodie(a); }, // stand-in
     cap(a) { const m = mat(0x26282f), h = a.head; return [mesh(new T.SphereGeometry(.17, 10, 6, 0, 7, 0, 1.5), m, 0, .25, 0, h), mesh(new T.BoxGeometry(.2, .015, .16), m, 0, .265, .2, h)]; },
     saunahat(a) { const m = mat(0xc9bfa8); return [mesh(new T.ConeGeometry(.2, .34, 10), m, 0, .45, 0, a.head), mesh(cyl(.22, .23, .04, 12), mat(0x9a3f33), 0, .29, 0, a.head)]; },
     shades(a) { const m = M.black, l = mat(0x8e2f25); return [mesh(new T.BoxGeometry(.27, .02, .02), m, 0, .262, .16, a.head), ...[-1, 1].map(s => mesh(new T.BoxGeometry(.11, .07, .025), l, s * .06, .232, .165, a.head))]; },
@@ -140,5 +141,6 @@ const Models = (() => {
   function accordion() { const o = new T.Group(), side = [-1, 1].map(s => { const p = new T.Group(); o.add(p); mesh(new T.BoxGeometry(.09, .34, .2), M.red, 0, 0, 0, p); for (let i = 0; i < 5; i++) mesh(new T.BoxGeometry(.05, .03, .03), M.white, s * .01, -.12 + i * .06, .11, p); return p; }), folds = Array.from({ length: 7 }, (_, i) => mesh(new T.BoxGeometry(.03, .31, .18), i % 2 ? M.black : M.white, 0, 0, 0, o)); return { g: o, set(w) { side[0].position.x = -w; side[1].position.x = w; folds.forEach((f, i) => f.position.x = (i - 3) / 3.6 * w); } }; }
   function ketchup() { const o = new T.Group(); mesh(cyl(.05, .075, .3, 10), mat(0xc4161c), 0, .15, 0, o); mesh(cyl(.045, .045, .06, 10), M.green, 0, .33, 0, o); return o; }
   function big() { const p = new T.Group(); p.position.set(0, .84, .14); const k = mesh(new T.BoxGeometry(.24, .5, .2), blurM, 0, -.22, .08, p); k.castShadow = false; return p; }
-  return { man, styles, cloth, viht, sheep, opel, car, meat, pickles, ketchup, blueberry, beerbox, shroom, taara, sword, murumuts, modu, kannel, planks, kalev, kratt, euroSign, gymbag, pail, viru, znero, sock, accordion, big, shimmer };
+  const kiirabi = () => ({ ...opel(), lamps: [] }), telefon = () => { const o = new T.Group(); mesh(new T.BoxGeometry(.07, .14, .015), M.black, 0, 0, 0, o); return o; }, kanderaam = () => new T.Group(); // stand-ins
+  return { kiirabi, telefon, kanderaam, man, styles, cloth, viht, sheep, opel, car, meat, pickles, ketchup, blueberry, beerbox, shroom, taara, sword, murumuts, modu, kannel, planks, kalev, kratt, euroSign, gymbag, pail, viru, znero, sock, accordion, big, shimmer };
 })();
