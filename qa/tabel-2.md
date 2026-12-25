@@ -71,3 +71,16 @@ Open: taksojuht ylevaatus. Second runs of changed missions: all done. Rides, sho
 - **B2 (BLOCKS, freezes the game):** continue a save made while in the Volvo, drive: car.s becomes NaN, `frame()` throws, `loop()` (level4.js:476) stops. l4/asjad/volvo.js is not loaded after continue; l4/osad/volvo.js:61 `arvud()`. Checked twice, version 19.
 - F28: taksojuht counts as done with nothing delivered (0 €, all four jumped out), maybe intended; "kassa" label over the arrow on computer.
 - F29: uksemees trail step starts inside Alx's house with no arrow and no exit button at that spot (uksemees.js `rada.mark`); while carrying the door "Telli takso" is offered and may skip the carry (not pressed).
+
+## Close and continue while riding (version 19)
+
+No freeze or blocker after continue. No page errors, no `game.vead`, speed stayed finite.
+
+| vehicle | 390x664 touch | 1200x700 | plain page, real keys, 1200x700 |
+|---|---|---|---|
+| Opel | ok, drove 432 m (saved only ~125 m from start) | ok, 272 m | ok |
+| Volvo | ok, ~850 m out, 285 m | ok, also during a police stop, 333 m | ok |
+| stranger's car | ok, ~850 m out, 232 m | ok, 134 m (save made on the phone size) | loads and runs, police stop had taken over |
+| scooter | ok, ~300 m out, 61 m | ok, 115 m (save made on the phone size) | ok |
+
+Not covered: scooter and stranger's car were not taken from scratch at 1200x700; the scooter was not saved farther than ~300 m.
