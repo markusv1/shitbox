@@ -51,7 +51,7 @@
     pesu: ['trumlis käib sokk, juba aastaid', 'pesid jope ära, seljas', 'masin läks ukse poole', 'pesupulber, mitte tuhksuhkur'],
     saal: ['laulsid mutionut, mutt lahkus', 'tantsisid kaera-jaani, Jaan ei tulnud', 'kummardasid ja jäidki, sind viidi välja', 'põdral maja metsa sees, põder kolis ära'],
     joon: ['minu isa ja tema sõber Laudur', 'see on ema, või hobune', 'maja põleb, kõik naeratavad', 'päikesel on hambad', 'koer sõidab opeliga', 'isa magab vannis', 'perepilt, vanaisa on nurgas, üksi', 'isa on laua all, värvid on õiged'],
-    karikas: ['kolmas koht kabes, osalejaid kolm', 'karikas on täis, mitte teed', 'parim sööja 1988', 'suusatamine, eelviimane, lund polnud', 'jõid karikast, tolm on kuiv', 'karikas kõliseb, sees on kellegi plomm'],
+    karikas: ['kolmas koht kabes, osalejaid kolm', 'karikas on täis, mitte teed', 'parim sööja 1988', 'suusatamine, eelviimane, lund polnud', 'jõid karikast, tolm on kuiv', 'karikas kõliseb, sees on 1987. aasta purjus treener'],
     ping: ['pall läks lõhki, püksid ka', 'mängisid seinaga, sein võitis', 'reket oli taldrik', '11:0, vastast polnud, napp', 'pall on supis, supp on järgmisel lapsel'],
     kell: ['kell helises, keegi ei tulnud', 'TUND ALGAB, ÕLU ALLA', 'vahetund, kõik on 30 aastat vanemad', 'kell kadus ära, müra jäi']
   };
@@ -61,7 +61,7 @@
     opetaja: ['ma parandan kontrolltöid', 'kõik said kahe', 'ma küsisin ükskord Kakilt kodutööd, siiani toob', 'mul on termoses kohv', 'see ei ole kohv', 'kas kodutöö on tehtud', 'sa võlgned mulle referaadi', 'kolmkümmend aastat, ükski ei õppinud', 'ma õpetan keemiat ja kahetsust', 'juulis ma ei ava silmi, uksi ka mitte', 'palk tuli, juba läks'],
     direktor: ['istu, sa oled siin varem ka istunud', 'vanemad kooli', 'see pudel on tõend', 'ma konfiskeerisin selle endalt', 'mu tool käib ringi, tahad v', 'ma ei maga, ma juhin', 'kool põleb homme, ei täna'],
     kokk: ['kartul on otsas', 'täna on eilne supp', 'homme on tänane supp', 'juurde ei saa, tagasi ka ei saa', 'ära küsi mis liha', 'see jooksis eile veel', 'kisselli lõika noaga', 'kulp on mul relv', 'direktor sööb kodus, tark mees'],
-    raamat: ['TASA', 'sa hingad liiga valjusti', 'viivis on suurem kui su Opel', 'su raamat on viis aastat käes', 'õllega lugeda ei tohi', 'köhi õues', 'siin elab üks mees, ära ärata', 'krimkadel rebin mina viimase lehe välja'],
+    raamat: ['TASA', 'sa hingad liiga valjusti', 'viivist makstakse meil neerudes. nali, ühe neeruga', 'su raamat on viis aastat käes', 'õllega lugeda ei tohi', 'köhi õues', 'siin elab üks mees, ära ärata', 'krimkadel rebin mina viimase lehe välja'],
     tudeng: ['eksam on homme kell kaheksa', 'mis aines see eksam on', 'ma alustasin 2009', 'lõputöö on alustamata', 'ma söön ainult nuudleid', 'stipp läks õlle peale', 'ma elan siin, pesen vetsus', 'kas sa oled õppejõud, valeta et ei'],
     kasvataja: ['lapsed läksid koju, mina jäin', 'üks laps joonistas mulle kirstu, ilus oli', 'pane sussid jalga', 'ära söö plastiliini, see on minu lõuna', 'see ei ole šokolaad', 'kõik nutsid täna, mina ka', 'kes autod supi sisse pani', 'ma räägin ka mehega laulval häälel', 'kolmkümmend last, üks mina', 'ma istun mõnikord kapis'],
     laulja: ['aaaaaa', 'hääl on ära, tahtmine jäi', 'ma harjutan üksi, teised palusid']
