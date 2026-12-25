@@ -78,7 +78,7 @@
     }
     const katusPeab = (x, z, y) => W.support(x, z, y + .6) > y - 1.2; // does the core hold one on this roof
     function liigu(dt, t, x, y) {
-      const l = L; if (!l) { P.lend = null; return; } l.t += dt; const s = S(), key = G.key, up = !l.spinn && (key.Space || G.held.jump), alla = !l.spinn && (key.KeyX || hoiaAlla); if (up || alla) l.maandu = up ? 0 : l.maandu; let q = pind(P.p.x, P.p.z, P.p.y);
+      const l = L; if (!l) { if (!P.lend?.ujub) P.lend = null; return; } l.t += dt; const s = S(), key = G.key, up = !l.spinn && (key.Space || G.held.jump), alla = !l.spinn && (key.KeyX || hoiaAlla); if (up || alla) l.maandu = up ? 0 : l.maandu; let q = pind(P.p.x, P.p.z, P.p.y);
       if (l.katus) { // on the roof of an ordinary house: he walks, stepping over the edge means flying
         if (up) { l.katus = null; l.vy = 6; P.p.y += .1; } else { G.cv.yaw -= x * (touch ? 2.4 : 2) * dt; const v = clamp(y, -.6, 1) * 4.4, a = G.cv.yaw, nx = P.p.x + Math.sin(a) * v * dt, nz = P.p.z + Math.cos(a) * v * dt, m = majaTipp(nx, nz); P.v.set(Math.sin(a) * v, 0, Math.cos(a) * v); if (Math.abs(v) > .2) P.face += wrap((v < 0 ? a + PI : a) - P.face) * Math.min(1, dt * 10); if (!m || m.b !== l.katus) { P.p.x = nx; P.p.z = nz; l.katus = null; l.vy = 2; l.a = a; l.sp = 3; } else { P.p.set(nx, m.y, nz); } P.ground = !!l.katus; l.f += (0 - l.f) * Math.min(1, dt * 6); l.mootor = 0; l.o.dt = 0; return; }
       }

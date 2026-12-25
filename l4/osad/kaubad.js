@@ -179,11 +179,11 @@
     }
     function tyli() { const a = G.who == 'vargas' ? P : G.ALL.vargas, b = G.who == 'vargas' ? sobrad(12)[0] : P; if (!b || G.who != 'vargas' && (!G.crew.includes(a) || a.own || a.p.distanceTo(P.p) > 15)) return; const l = RIID[J().riid++ % RIID.length]; say(a, jarg('tuli', TULI), 2.4); l.forEach(([k, t], i) => G.hiljem(2.6 + i * 2.5, () => say(k == 'vargas' ? a : b, t, 2.4))); }
     function alxSoob(g, m) { // the whole cake, in one go, then full-mouth talk, then tears
-      const a = g || P; if (g) { const x = mudel(MEEK); x.position.set(0, -.08, .05); g.m.hand.add(x); g.joob = { m: x, t: 1.6 }; } G.fx('kroox'); say(a, jarg('mmf', SULT_ALX), 2.4); pudi(a); G.hiljem(1, () => pudi(a)); G.hiljem(2.7, () => { say(a, pick(['mmf on fee mee vä MMFF', 'ära rääfi minuga, ma fööm', 'pfäris heafööjad teevad feda']), 2.4); pudi(a); }); G.hiljem(5.4, () => { say(a, jarg('hard', HARDUS), 3); G.fx('heart'); }); toast('Alx sõi terve meekoogi ühe suutäiega', 'huge'); loeMeek(); }
+      const a = g || P; if (g) { const x = mudel(MEEK); x.position.set(0, -.08, .05); g.m.hand.add(x); g.joob = { m: x, t: 1.6 }; } G.fx('kroox'); say(a, jarg('mmf', SULT_ALX), 2.4); pudi(a); G.hiljem(1, () => pudi(a)); G.hiljem(2.7, () => { say(a, pick(['mmf on fee mee vä MMFF', 'ära rääfi minuga, ma fööm', 'pfäris heafööjad teevad feda']), 2.4); pudi(a); }); G.hiljem(5.4, () => { say(a, jarg('hard', HARDUS), 3); G.fx('heart'); }); G.hiljem(9, () => G.varu.pihku?.saia?.(pick(['soob', 'kus']))); toast('Alx sõi terve meekoogi ühe suutäiega', 'huge'); loeMeek(); }
     function soo(k) {
       const q = K5(k); if (!votaUks(k)) return; kaine(q);
       if (k == MEEK && G.who == 'vargas') return alxSoob(null);
-      G.fx(q.sob > 5 ? 'kroox' : 'gulp'); say(P, jarg('ise' + k, q.ise), 2.4); add(30 + q.hind * 5, `sõid ära: ${q.nimi}`); if (k == MEEK) { const a = G.ALL.vargas; if (G.crew.includes(a) && !a.own && a.p.distanceTo(P.p) < 20) G.hiljem(2.6, () => say(a, pick(['sa sõid MINU koogi', 'ma nägin. ma ei unusta', 'sul on mesi suu ümber, reetur']), 2.6)); }
+      G.fx(q.sob > 5 ? 'kroox' : 'gulp'); if (G.who != 'vargas' || !G.varu.pihku?.saia?.('soob')) say(P, jarg('ise' + k, q.ise), 2.4); if (G.who != 'vargas' && k != MEEK) G.hiljem(2.6, () => G.varu.pihku?.saia?.('kus', .6)); add(30 + q.hind * 5, `sõid ära: ${q.nimi}`); if (k == MEEK) { const a = G.ALL.vargas; if (G.crew.includes(a) && !a.own && a.p.distanceTo(P.p) < 20) G.hiljem(2.6, () => say(a, pick(['sa sõid MINU koogi', 'ma nägin. ma ei unusta', 'sul on mesi suu ümber, reetur']), 2.6)); }
     }
     const LOTO = [[.5, 0, 'kraapisid, all oli kiri: ei'], [.2, 2, 'võitsid pileti hinna tagasi, elu võit'], [.12, 5, 'viis eurot, Kak hakkas juba küsima'], [.04, 40, 'NELIKEND EUROT, mine peitu'], [.07, -1, 'võitsid meekoogi. loterii teab midagi'], [.07, -2, 'võitsid piletil teise pileti']];
     function kraabi(k) { if (!votaUks(k)) return; G.fx('pick'); let r = Math.random(), v = LOTO[0]; for (const q of LOTO) if ((r -= q[0]) < 0) { v = q; break; } const [, s, t] = v; toast(t, s ? 'huge' : 'bad'); if (s > 0) { G.eur = G.S.eur + s; G.fx('cash'); } else if (s == -1) saa(MEEK); else if (s == -2) saa(k); add(10, 'kraapisid lootust'); }
@@ -194,7 +194,7 @@
       const q = K5(k), M = MEELDIB[g.id]; if (g.joob) return;
       if (g.id == 'vargas' && k == MEEK) { if (!votaUks(k)) return; alxSoob(g); add(100, 'andsid Alxile meekoogi'); return; }
       if (M && M[2] == q.id) { say(g, M[3], 3); G.fx('swear'); G.hiljem(2, () => say(P, 'okei okei, võtan tagasi', 2)); return; }
-      if (!votaUks(k)) return; add(40, `andsid ${KELE[g.id]}: ${q.nimi}`); if (M && M[0] == q.id) { say(g, M[1], 3); G.cheer?.(g); G.fx('big'); } else say(g, pick([jarg('saab', SAAB), q.teine]), 2.8);
+      if (!votaUks(k)) return; add(40, `andsid ${KELE[g.id]}: ${q.nimi}`); if (M && M[0] == q.id) { say(g, M[1], 3); G.cheer?.(g); G.fx('big'); } else if (g.id == 'vargas' && q.liik == 's' && G.varu.pihku?.saia) { G.varu.pihku.saia('saab'); G.hiljem(3.4, () => G.varu.pihku.saia('soob')); } else say(g, pick([jarg('saab', SAAB), q.teine]), 2.8);
       if (q.liik == 'k') selga(g.id, k); else if (q.liik == 's') { const x = mudel(k); x.position.set(0, -.08, .05); g.m.hand.add(x); g.joob = { m: x, t: 1.6 }; G.fx('gulp'); pudi(g); }
     }
     function kasutaPeal(i, k, soq) { // on a friend or a stranger

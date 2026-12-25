@@ -98,7 +98,7 @@ kesk > euro: siin tehakse tööd ööni > boge: haiged inimesed
 kesk > vargas: mitu korrust see on > geg: kolmkend > vargas: ja kõigil on võtmed v
 kala > kerb: õlu maksab seitse > euro: KUS > kerb: seal kus sa maha kukkusid
 kala > habe: mis see kaerapiim on > boge: kaer nuttis
-kala > vargas: siin lõhnab sai > geg: see on pagar > vargas: kas ta on üksi
+kala > vargas: siin lõhnab saia > geg: see on pagar > vargas: kas ta on üksi
 lasna > geg: mu tädi elab siin > habe: milline maja > geg: see hall
 lasna > vargas: ma jätsin siia ühe auto > euro: millal > vargas: mis sa ment oled v
 must > boge: siin ma sündisin > kerb: haiglas v > boge: bussipeatuses

@@ -23,6 +23,11 @@
     kaotus: { koik: R('türa küll | no persse | tao pihku, see ei loe | situ munni, mäng | kurat, sa olid tola | raisk, uuesti | lollakad, kõik, mina ka | putsi see plaan'),
       vargas: R('jorr... | see oli värdja mäng, jorr'), euro: R('käi putsi, ma panin selle peale raha'), boge: R('sitt lugu, ma heidan pikali') }
   };
+  // Alx: every food is "saia" (never "sai"), and now and then "mobokas". Nobody knows what that is, others ask, nobody explains
+  const SAIA = {
+    tahab: R('tahan saia | saia | SAIA | kas keegi ütles saia | ma pole täna saia saanud | saia saia saia | saia, kohe, ma värisen | enne saia, siis auto'), naeb: R('see on ka saia | näe, saia | ohhoo, saia | nii palju saia ühes kohas | see saia vaatab mulle otsa | see on ju puhas saia | saia lamab ja keegi ei valva'),
+    saab: R('SAIA | oo, saia | mmm saia | sina oled mu parim saia | no lõpuks saia | saia, täitsa soe | anna teine saia ka'), soob: R('hea saia | saia läks alla | kõige parem saia sel nädalal | saia sai otsa, jorr | see saia oli kala, aga saia | puru jäi, puru on ka saia'), kus: R('kus saia on | kus mu saia on | kes mu saia ära sõi | mina ka tahan saia | miks sinul on saia ja minul pole')
+  }, MOBO = R('mobokas | täitsa mobokas | kus mu mobokas on | nii mobokas | MOBOKAS | mobokas, ma ütlen | vana hea mobokas'), MIS = { koik: R('mis see mobokas on | mis asi | mida | kes on mobokas'), habe: R('palju see mobokas kaalub'), euro: R('mis mobokas maksab'), kerb: R('kas mobokat saab suitsetada'), boge: R('kas mobokas valutab'), geg: R('on see mingi inimene v') }, MOBOV = R('mobokas noh | mobokas | sa ei tea või v. mobokas | mis mis. mobokas | jorr'), MOBOL = R('ma ei küsi rohkem | selge. ei ole | ma küsisin ju normaalselt | ära küsi, ma küsisin eelmine aasta');
   // a friend asks or complains: [who, what, what he says to each answer]
   const KAEB = [['euro', 'laena viis eurot', 'türa mis sõber sa oled'], ['boge', 'kanna mind natuke', 'raisk, siis ma magan siin'], ['vargas', 'anna autovõtmed', 'jorr, ma ei vajagi'], ['habe', 'hoia mu jalgu, teen kõhulihaseid', 'persse, teen üksi'],
     ['kerb', 'kas sul tuld on', 'kurat, hõõrun kahte Grigi'], ['geg', 'oodake mind ka', 'tao pihku ise, ma tulen ikka'], ['euro', 'mu jalad on märjad', 'putsi, sokid olid laenatud'], ['boge', 'mul valutab kõik', 'aitäh, see aitas'],
@@ -30,7 +35,7 @@
   const VASTUSED = [['Situ pihku', 'situ pihku'], ['Situ munni', 'situ munni'], ['Lapa kotte', 'lapa kotte'], ['Tao pihku', 'tao pihku']];
   Osa(G => {
     const { P, W, op, say, pick, rnd } = G;
-    let t = 60, vaba = 0, aeg = 0, viim = [], oS = null, oK = false, oH = 0, oV = 0, oT = null, oY = 0, vy = 0, oAuto = 0, oDrink = null, veeT = 0, K = null, kaebT = 100;
+    let t = 60, vaba = 0, aeg = 0, viim = [], oS = null, oK = false, oH = 0, oV = 0, oT = null, oY = 0, vy = 0, oAuto = 0, oDrink = null, veeT = 0, K = null, kaebT = 100, saiT = 40, moT = 90, oF = null;
     const jutt = id => G.crew.find(g => g.id == id && !g.peidus && g.f === P.f && (g.st == 'sees' || g.m.g.visible && g.p.distanceTo(P.p) < 13));
     const vaikne = () => !!(G.cine || G.varu.vaikus || G.varu.seltskond?.vaikne || G.varu.pidu?.raagib);
     function utle(hetk, p = 1, paus = 14) {
@@ -39,8 +44,11 @@
       let s, i = 0; do { const oma = l[id]; s = pick(oma && Math.random() < (id == 'vargas' ? .7 : .45) ? oma : l.koik); } while (viim.includes(s) && ++i < 8); viim.push(s); if (viim.length > 24) viim.shift(); say(g, s, 2.6); vaba = aeg + paus; return true;
     }
     const kaeba = () => { const l = KAEB.filter(k => jutt(k[0])); if (!l.length) return false; const k = pick(l); K = { g: jutt(k[0]), k, t: 8, i: Math.random() * 4 | 0 }; say(K.g, k[1], 3.4); return true; };
+    const alx = () => G.who == 'vargas' ? P : jutt('vargas'), olnud = {}, uus = (k, l) => { const o = olnud[k] ||= []; if (o.length >= l.length) o.splice(0, o.length, o[o.length - 1]); const s = pick(l.filter(x => !o.includes(x))); o.push(s); return s; };
+    const saia = (hetk = 'tahab', p = 1) => { const a = alx(); if (!a || Math.random() > p || vaikne()) return false; say(a, uus(hetk, SAIA[hetk]), 2.5); vaba = Math.max(vaba, aeg + 5); saiT = aeg + rnd(70, 130); return true; }; // hetk: tahab, naeb, saab, soob, kus
+    const mobokas = () => { const a = alx(); if (!a || vaikne()) return false; say(a, uus('mobo', MOBO), 2.4); vaba = aeg + 12; moT = aeg + rnd(170, 300); const l = G.crew.filter(g => g !== a && jutt(g.id)), g = l.length ? pick(l) : a === P ? null : P, k = g === P ? G.who : g?.id; if (!g || Math.random() < .25) return true; G.hiljem(2.3, () => { say(g, uus('mis' + k, [...MIS.koik, ...MIS[k] || []]), 2.4); G.hiljem(2.3, () => { say(a, uus('mobov', MOBOV), 2.4); if (Math.random() < .5) G.hiljem(2.2, () => say(g, uus('mobol', MOBOL), 2.4)); }); }); return true; };
     const hiljem = (hetk, s, p, paus) => G.hiljem(s, () => utle(hetk, p, paus));
-    const api = { id: 'pihku', seesKa: 1, fresh: () => ({}), start() { oS = null; t = 60; kaebT = aeg + 100; K = null; vaba = aeg + 8; }, cont() { this.start(); }, utle, kaeba, laused: L,
+    const api = { id: 'pihku', seesKa: 1, fresh: () => ({}), start() { oS = null; t = 60; kaebT = aeg + 100; K = null; vaba = aeg + 8; saiT = aeg + 40; moT = aeg + 90; oF = null; }, cont() { this.start(); }, utle, kaeba, saia, mobokas, saiad: { SAIA, MOBO, MIS, MOBOV, MOBOL }, laused: L,
       karje() { hiljem('kukk', .9, .35, 6); },
       opts(o) {
         if (!K || G.S.mode != 'play' || P.car || P.drink || P.sc && !P.sc.iste || o.length > 2) return; const sc = P.sc?.iste ? { sc: 1 } : {};
@@ -56,6 +64,8 @@
         if (P.drink && P.drink !== oDrink) { oDrink = P.drink; G.hiljem(4.6, () => { if (!G.says.length) utle('jook', .35, 20); }); }
         if ((veeT -= dt) < 0) { veeT = .5; if (!P.car && !P.f && !W.ilm && W.vees?.(P.p.x, P.p.y, P.p.z)) utle('vesi', .9, 9); }
         if ((t -= dt) < 0) { t = rnd(70, 130); if (!G.says.length && !S.lugu && (!G.varu.vait || G.varu.vait === 'sk')) utle('niisama', 1); }
+        const rahus = !G.says.length && !S.lugu && (!G.varu.vait || G.varu.vait === 'sk') && aeg > vaba; if (P.f !== oF) { oF = P.f; const r = P.f?.r; if (r && (/^(pood|toit)$/.test(r.b?.k || '') || /turg|prisma|hesburg|burks|mcd|pagar|kohvik|toit|pood/i.test(r.id + ':' + r.room))) G.hiljem(rnd(3, 7), () => { if (P.f === oF && !G.says.length) saia('naeb', .8); }); }
+        if (rahus && aeg > moT) mobokas(); else if (rahus && aeg > saiT && !saia(pick(['tahab', 'kus', 'tahab']))) saiT = aeg + 20;
         if (K && ((K.t -= dt) < 0 || vaikne())) K = null; if (aeg > kaebT) { kaebT = aeg + 8; if (!K && !G.says.length && !S.lugu && (!G.varu.vait || G.varu.vait === 'sk') && !G.varu.rahu && !vaikne() && !P.car && kaeba()) kaebT = aeg + rnd(150, 260); }
       }
     };
