@@ -4,15 +4,16 @@ One list per tester next to this file. This page is written by the running sessi
 
 ## Open, blocks
 
-- **Q5-K1 the Opel sticks for good at the edge of the harbour quays** (A and D terminal, cruise terminal, the ship, the ship bridge). Checked at 3c13b1d without a browser, steps in q5.md: gas for 6 s towards the water, then gas, reverse, steering and jumping do nothing (0.00 m). The player can get out and walk. `abi()` in `l4/kohad/aterminal.js` and the same code in dterminal, kruiis, laev, sadamasild sets the car back every frame. Patch `patch/q5-k1-quay-opel.patch` against 3c13b1d takes the car out of it: tried in a copy at the A terminal, the Opel then drives away in all directions; the other four places not tried.
+- **Q7-0 the graphics context is taken away and given back (iPhone Safari does it to pages in the background): the city is gone and the game stands still.** Seen by Q7 on 3c13b1d in the real page. Read in the code by the running session at 038b8cd: nothing listens for `webglcontextrestored`, and the arrays are thrown away after sending. Own run in the browser is waiting for a slot.
 
 ## Open, hurts, seen by the tester only unless it says otherwise
 
-- Q5-T1 a jump against the wall of a tunnel lands one on the street above. Checked by the running session at 016c2e7 without a browser: walking stays at 50.6, one jump ends at 53.7, the ground above. Steps in q5.md.
+- **Q5-S0 the Opel cannot get onto two viaducts on main roads**: checked at 038b8cd without a browser. Kadaka pst southwards stops dead at -5673 4892, Endla tn eastwards at -832 -42; the other way both can be crossed. `l4/osad/sillad.js`: the box under the end of the deck stands up to 0.5 m over the ramp. All bridges are being driven by Q5.
+- Q5-S1 streets that end at a house or a bridge foot for the Opel, 14 places, list in q5.md (Q5, 578f675).
+- Q2-5 on foot on a bridge over water, continuing puts one on the bank, 1 to 9 m away (Q2, 016c2e7): `vaba()` in linn.js.
 - **Q7 textures of visited places stay for good**: all 218 places leave 319 MB on the graphics card and 217 MB of canvases in the page (Q7, 3c13b1d); a normal 5 minute drive ends at 135 MB. With the core builder. The biggest open one for an iPhone.
 - Q2-2 slow net: continuing in a room, an autosave before the room is there puts one outside for good (Q2, 016c2e7, 4 of 4). With the core builder.
 - Q7-2 a handmade place is built in one piece in one frame, up to 111 ms here (Keskturg).
-- Q7-3 a map request that never answers holds the loading screen for ever.
 - Q2-1 a thing in the hand from a room is gone after continuing. Q2-3 and Q2-4 after continuing in a tram the friends stay outside and the ticket is gone (read in the code by the running session too).
 
 ## Fixed on l4
@@ -25,6 +26,9 @@ One list per tester next to this file. This page is written by the running sessi
 
 - Q5-N2 the room net threw one out when walking past a door: rule changed in 016c2e7, Q5 repeated rooms from A to K, none thrown out; the rest is running.
 
+- Q5-K1 the Opel stuck at the harbour quays: patch taken into l4 (2c46f50). Checked at 038b8cd without a browser: 126 drives at the five places, none stuck.
+- Balti jaam, the error after the menu in the train: patch taken into l4 (71393d8).
+- Q5-T1 jumping out of a tunnel and Q7-3 the map request that hangs: changed in 1933e38 by its message, not repeated yet.
 - Q7-1 graphics buffers and shader programs leaking while driving: cured in 229d538, raw numbers read by the running session (buffers 843, 834, 811 over 3 rounds, 76 programs after each).
 
 ## Balti jaam (baltijaam, perroonid, jaamaturg), done by the running session at 7a60c60
@@ -37,6 +41,8 @@ Nothing blocking. kontroll4 --mang passes; market upstairs 19 332 triangles; 8 o
 - not a fault: `kinni.js` says "perroonid: cannot be reached"; one can walk there.
 
 ## Open, small
+
+- Police: `osad politsei: p is not iterable` in game.vead when the traffic finds no way between two points (`tihe` in l4/osad/politsei.js gets an empty list). Checked at 038b8cd: drives at aterminal, dterminal, kruiis one after the other. Patch `patch/politsei-tyhi-tee.patch` against 038b8cd, tried in a copy: no error.
 
 - 26 of 56 140 houses hang more than 15 cm above the ground, 5 of them over 2 m, all five in the "Linna taga" district: 6128379, 5700383, 6130797, 6128378, 5700381. Numbers from `node tools/l4/ohus.js` at 35c5093, not looked at in pictures.
 - Shader errors never reach `game.vead` (found by the other group, l4-qa2): `kontroll4.js` cannot see them.
