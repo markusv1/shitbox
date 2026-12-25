@@ -29,9 +29,11 @@ OSM_KOHT = {'place_of_worship': 'kirik', 'school': 'kool', 'university': 'kool',
 # houses the register gets wrong, checked by hand: id -> kind
 KASITSI = {583090: 'sport', **dict.fromkeys((591371, 590528, 5334402, 6466435, 7771859, 478340, 453977), 'tankla'), 576959: 'kool', 478568: 'kultuur'}
 # named houses of the kinds kirik, kultuur and sport gone through one by one: the inside follows the name, the outside stays (only the grill kiosk stops being a church)
-LIIK_KASITSI = {5702457: 'toit', 590517: 'pood', 588933: 'pood', 579387: 'pood', 6850528: 'pood', 574436: 'toit', 579342: 'hotell', 576631: 'avalik', 451492: 'kultuur', 583522: 'kool'}
+LIIK_KASITSI = {5702457: 'toit', 590517: 'pood', 588933: 'pood', 579387: 'pood', 6850528: 'pood', 574436: 'toit', 579342: 'hotell', 576631: 'avalik', 451492: 'kultuur', 583522: 'kool', 479731: 'toit', 6466974: 'toit'}
 # styles checked by hand: Uus-Volta 9/1 and 7, Kopli 68a (Krulli)
-STIIL_KASITSI = dict.fromkeys((8481320, 8481329, 3351), 'paekivi') | {5702457: 'pood_vaike'}
+STIIL_KASITSI = dict.fromkeys((8481320, 8481329, 3351), 'paekivi') | {5702457: 'pood_vaike', 7782005: 'uuskorter', 585158: 'paekivi', 585159: 'paekivi'}      # the last two: town wall towers
+# floors and height by hand: Järve 2 is a 2-floor shop with a tower on one corner only, Harju 11b a substation
+KORGUS_KASITSI = {7782005: (2, 8), 593065: (1, 3.5)}
 NIMI = {571262: 'Kolm Lõvi', 583090: 'HC Gym', 574790: 0}
 
 TREPIKODA = {'paneel9': 22.5, 'paneel16': 22.5, 'hrustsovka': 15.5}      # metres from staircase to staircase, five-floor blocks 15.5, all others 14
