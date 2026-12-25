@@ -23,7 +23,7 @@
       valmis(ohtu) { const R = {}; for (const k in B) if (B[k].n) { const m = R[k] = B[k].valmis(M[k]); K.g.add(m); K.lahti?.(m); if (k == 'G') m.renderOrder = 3; if (k == 'O') { m.visible = !!ohtu || oo(K); if (!ohtu) K.tick(() => { m.visible = oo(K); }); } } R.n = B.A.n + B.L.n + B.G.n + B.O.n; return R; }
     }; return Q;
   }
-  const umber = (K, x0, z0, x1, z1, y0 = -1, y1 = 7) => { for (const q of [[x0 - 3, z0 - 3, x1 + 3, z0], [x0 - 3, z1, x1 + 3, z1 + 3], [x0 - 3, z0, x0, z1], [x1, z0, x1 + 3, z1]]) K.takista(q[0], y0, q[1], q[2], y1, q[3]); }; // nobody gets behind the walls of a room
+  const umber = (K, x0, z0, x1, z1, y0 = -1, y1 = 7, sisse = 0) => { x0 += sisse; z0 += sisse; x1 -= sisse; z1 -= sisse; for (const q of [[x0 - 3, z0 - 3, x1 + 3, z0], [x0 - 3, z1, x1 + 3, z1 + 3], [x0 - 3, z0, x0, z1], [x1, z0, x1 + 3, z1]]) K.takista(q[0], y0, q[1], q[2], y1, q[3]); }; // nobody gets behind the walls of a room; sisse: so far from them that the camera stays in too
   // ---------- talking and doing
   const suu = (K, x, y, z) => ({ p: K.g.localToWorld(new T.Vector3(x, y, z)) }), utle = (K, o, t, s = 2.6) => K.G.say(o, t, s), mina = (K, t, s = 2.4) => K.G.say(K.G.P, t, s), kord = (K, k, l) => { const i = K.o[k] = ((K.o[k] ?? -1) + 1) % l.length; return l[i]; };
   const joo = (K, n, txt, p = 40) => { const g = K.G; if (g.S) g.S.drunk = clamp((g.S.drunk || 0) + n, 0, 70); g.fx?.('gulp'); g.add(p, txt); }, osta = (K, e, kes, fn) => { if (!K.G.maksa(e)) return utle(K, kes, pick(['raha pole, lennata tahad', 'kaart ei lähe läbi, sina ka mitte', 'mine müü kohver maha'])); K.G.fx?.('cash'); fn(); }, torja = K => K.G.who == 'habe';
