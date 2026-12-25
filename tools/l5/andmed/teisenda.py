@@ -48,7 +48,7 @@ def maastiil(b, kula, asumi, taisnimi):                                  # -> th
     if k == 'eramu':
         vana = b['Y'] < 1945
         if (re.search(r'\brehi|rehe|rehemaja', nim) or kula and vana and f <= 1 and A >= 150 and b['L'] ** 2 >= 2.4 * A) and f <= 2: return 'rehi'
-        if vana and asumi in PEIPSI: return 'peipsi'
+        if (not y or y < 1945) and asumi in PEIPSI and f <= 2: return 'peipsi'
         if vana and taisnimi in KUURORT and (f >= 2 or A > 140): return 'suvila_vana'
     if k == 'korter' and kula and 2 <= f <= 4 and 1945 <= b['Y'] < 1993: return 'alevi'
     return None
