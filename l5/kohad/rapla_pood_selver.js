@@ -20,7 +20,7 @@
     },
     sees: {
       saal: { h: 3.6, valgus: { taevas: 0xffffff, maa: 0x9a9a92 }, tee(K) {
-        const G = () => K.G, o = K.o, M = c => K.mat(c), SE = M(0xe8e8e0), RO = M(0x2a7a3a), tegu = (id, x, z, label, fn, r = 1.4) => K.tegu({ id: 'selv_' + id, x, z, r, label, fn });
+        const G = () => K.G, o = K.o, M = c => K.mat(c), SE = M(0xe8e8e0), RO = M(0x2a7a3a), tegu = (id, x, z, label, fn, r = 1.4, on) => K.tegu({ id: 'selv_' + id, x, z, r, label, fn, on });
         K.pind(-7.5, -11.5, 7.5, 0, 0); K.box(-7.5, -.1, -11.5, 7.5, 0, 0, M(0xc8c4ba), false); K.box(-7.5, 3.6, -11.5, 7.5, 3.7, 0, M(0xf4f4f0), false);
         K.box(-7.7, 0, -11.7, -7.5, 3.6, .2, SE); K.box(7.5, 0, -11.7, 7.7, 3.6, .2, SE); K.box(-7.5, 0, -11.7, 7.5, 3.6, -11.5, SE); K.box(-7.5, 0, 0, 7.5, 3.6, .2, SE);
         K.box(-7.5, 2.9, -11.5, 7.5, 3.2, -11.46, RO, false); for (const x of [-7.5, 7.46]) K.box(x, 2.9, -11.5, x + .04, 3.2, 0, RO, false);
@@ -34,7 +34,7 @@
         // the till
         K.asi('kassalint', 4.2, -2.4, H2); K.asi('kassa', 4.2, -3.5, 0);
         const kassa = K.inimene({ x: 5.4, z: -2.4, a: -H2, nimi: 'kassapidaja Liis', pose: 'seisab', jutt: ['kilekotti soovite v', 'järgmine kassa on kinni', 'punkte koguda v'], look: { top: 0x2a7a3a, hair: 0x2a1a10, female: 1, age: 24 } });
-        tegu('maksa', 3, -2.4, () => 'Maksa (' + KAUP.filter(k => korv().includes(k[0])).reduce((s, k) => s + k[5], 0) + ' €)', () => { const g = G(), l = korv(), s = KAUP.filter(k => l.includes(k[0])).reduce((q, k) => q + k[5], 0); if (!l.length) return g.say(kassa, 'korv on tühi, härra', 2.2); if (!g.maksa?.(s)) { o.korv = []; return g.say(kassa, 'raha napib. panen tagasi', 2.4); } const tais = l.length == KAUP.length; o.korv = []; g.fx?.('cash'); g.say(kassa, 'aitäh, tšekk kotis', 2.2); if (tais && !o.tais) { o.tais = 1; g.add(120, 'ostsid korvi täis'); } });
+        tegu('maksa', 3, -2.4, () => 'Maksa (' + KAUP.filter(k => korv().includes(k[0])).reduce((s, k) => s + k[5], 0) + ' €)', () => { const g = G(), l = korv(), s = KAUP.filter(k => l.includes(k[0])).reduce((q, k) => q + k[5], 0); if (!l.length) return g.say(kassa, 'korv on tühi, härra', 2.2); if (!g.maksa?.(s)) { o.korv = []; return g.say(kassa, 'raha napib. panen tagasi', 2.4); } const tais = l.length == KAUP.length; o.korv = []; g.fx?.('cash'); g.say(kassa, 'aitäh, tšekk kotis', 2.2); if (tais && !o.tais) { o.tais = 1; g.add(120, 'ostsid korvi täis'); } }, 1.4, () => korv().length > 0);
         // bottle return
         K.asi('automaat', -6.8, -.8, H2);
         tegu('taara', -5.8, -.9, 'Anna taara ära', () => { const g = G(), n = o.taara = (o.taara || 0) + 1; g.fx?.('clank'); g.say(g.P, n > 3 ? 'kott on tühi' : 'masin sõi pudeli ära', 2.2); if (n == 3) g.add(40, 'viisid taara ära'); });
