@@ -158,15 +158,17 @@
   const LOPP = { lamades: ['kang jäi rinnale elama', 'said kangi alt välja nagu kass'], biitseps: ['käed läksid streiki', 'biitseps palus vabandust'], louatomme: ['kukkusid alla nagu kartulikott', 'maa võitis'], trap: ['kang jäi maasse kinni', 'selg kolis välja'] };
   const HEA = { lamades: ['surusid kaheksa puhast', 'pink tunneb sind nüüd'], biitseps: ['särk läks käest katki', 'käed on nüüd erinevad inimesed'], louatomme: ['lõug käis kaheksa korda taevas', 'said ennast üles tõstetud'], trap: ['tõstsid Sikupilli paigast', 'maakera läks kergemaks'] };
 
+  const HEA_K = ['kaheksa korda, kang nuttis naerust', 'tõstsid, keegi ei uskunud', 'arst keelas, tegid ikka'];
+
   // ---------- the lifts. kohad: [x, z, a] where the feet are; everything registered for the contest too
   const RN = .3417, U = [Math.cos(RN), -Math.sin(RN)], NN = [Math.sin(RN), Math.cos(RN)], taga = (x, u, n) => { const z = -31 - (x + 27) * .355; return [x + U[0] * u + NN[0] * n, z + U[1] * u + NN[1] * n]; };
   const T1 = taga(-13, -1.75, 2.5), T2 = taga(-13, 1.75, 2.5), TK = taga(-13, 0, 2.5), AH = -H;
   const JOUD = {
-    lamades: { nimi: 'lamades surumine', x: -4.2, z: -15.2, a: 0, w: 6.8, kohad: [[-5.9, -14.4, 0], [-2.5, -14.4, 0]], cam: [.75, .2, 3.4], eye: .95, dz: -.9, nupp: 'Suru', tee: 'Suru lamades', kg: { habe: 140, kerb: 90, euro: 60, vargas: 55, boge: 70 }, vaata: [[-7.6, -12, PI], [-4.2, -11.9, PI], [-1, -12, PI], [-9, -13.6, H]] },
-    trap: { nimi: 'trap baari jõutõmme', x: TK[0], z: TK[1], a: RN, w: 7, kohad: [[...T1, RN], [...T2, RN]], cam: [-.6, .16, 3.6], eye: 1, dz: 0, nupp: 'Tõmba', tee: 'Tõmba trap baari', kg: { habe: 220, kerb: 160, euro: 110, vargas: 100, boge: 130 }, vaata: [[...taga(-13, -3, 5.4), RN + PI], [...taga(-13, 0, 5.8), RN + PI], [...taga(-13, 3, 5.4), RN + PI], [...taga(-13, 5, 4), RN - H]] },
-    louatomme: { nimi: 'lõuatõmme', x: 4, z: -16.9, a: AH, w: 4.4, kohad: [[4, -15.9, AH], [4, -17.9, AH]], cam: [.6, -.02, 3.7], eye: 1.75, dz: 0, nupp: 'Tõmba', tee: 'Tee lõuatõmbeid', kg: { habe: 0, kerb: 0, euro: 0, vargas: 0, boge: 0 }, vaata: [[1, -14.6, H], [.6, -16.4, H], [.6, -18.4, H], [1.2, -20, H]] },
-    planche: { nimi: 'planche', x: 3.7, z: -24, a: AH, w: 4.6, kohad: [[4.5, -22.9, AH], [4.5, -25.1, AH]], cam: [1.3, .12, 3.5], eye: .8, dz: 1, nupp: 'Hoia', tee: 'Proovi planche\'i', kg: {}, vaata: [[.8, -22, H], [.4, -23.6, H], [.4, -25.4, H], [1.4, -20.4, 0]] },
-    biitseps: { nimi: 'biitseps', x: -23.4, z: -17.2, a: H, w: 4.8, kohad: [[-23.4, -16, H], [-23.4, -18.4, H]], cam: [-.7, .1, 3], eye: 1.25, dz: 0, nupp: 'Kõverda', tee: 'Kõverda biitsepsit', kg: { habe: 55, kerb: 35, euro: 25, vargas: 25, boge: 30 }, vaata: [[-20.6, -15, -H], [-20.6, -17, -H], [-20.6, -19, -H], [-21.4, -13.6, PI]] }
+    lamades: { nimi: 'lamades surumine', x: -4.2, z: -15.2, a: 0, w: 6.8, kohad: [[-5.9, -14.4, 0], [-2.5, -14.4, 0]], cam: [.75, .2, 3.4], eye: .95, dz: -.9, nupp: 'Suru', tee: 'Suru lamades', kg: 145, vaata: [[-7.6, -12, PI], [-4.2, -11.9, PI], [-1, -12, PI], [-9, -13.6, H]] },
+    trap: { nimi: 'trap baari jõutõmme', x: TK[0], z: TK[1], a: RN, w: 7, kohad: [[...T1, RN], [...T2, RN]], cam: [-.6, .16, 3.6], eye: 1, dz: 0, nupp: 'Tõmba', tee: 'Tõmba trap baari', kg: 230, vaata: [[...taga(-13, -3, 5.4), RN + PI], [...taga(-13, 0, 5.8), RN + PI], [...taga(-13, 3, 5.4), RN + PI], [...taga(-13, 5, 4), RN - H]] },
+    louatomme: { nimi: 'lõuatõmme', x: 4, z: -16.9, a: AH, w: 4.4, kohad: [[4, -15.9, AH], [4, -17.9, AH]], cam: [.6, -.02, 3.7], eye: 1.75, dz: 0, nupp: 'Tõmba', tee: 'Tee lõuatõmbeid', kg: 0, vaata: [[1, -14.6, H], [.6, -16.4, H], [.6, -18.4, H], [1.2, -20, H]] },
+    planche: { nimi: 'planche', x: 3.7, z: -24, a: AH, w: 4.6, kohad: [[4.5, -22.9, AH], [4.5, -25.1, AH]], cam: [1.3, .12, 3.5], eye: .8, dz: 1, nupp: 'Hoia', tee: 'Proovi planche\'i', kg: 0, vaata: [[.8, -22, H], [.4, -23.6, H], [.4, -25.4, H], [1.4, -20.4, 0]] },
+    biitseps: { nimi: 'biitseps', x: -23.4, z: -17.2, a: H, w: 4.8, kohad: [[-23.4, -16, H], [-23.4, -18.4, H]], cam: [-.7, .1, 3], eye: 1.25, dz: 0, nupp: 'Kõverda', tee: 'Kõverda biitsepsit', kg: 60, vaata: [[-20.6, -15, -H], [-20.6, -17, -H], [-20.6, -19, -H], [-21.4, -13.6, PI]] }
   };
   let K0 = null, koht = {}, H0 = null, rongas = null, kell = 0, poistel = 0, isik = {}, kottid = [], lint = null; const TREENIB = {};
   const G = () => K0.G, S = () => K0.o, pick = l => l[Math.random() * l.length | 0];
@@ -174,7 +176,9 @@
   const linna = (x, y, z, a = 0) => { const q = V(x, y, z); K0.g.updateWorldMatrix?.(true, false); q.applyMatrix4(K0.g.matrixWorld); const d = V(Math.sin(a), 0, Math.cos(a)).transformDirection(K0.g.matrixWorld); return { x: q.x, y: q.y, z: q.z, a: Math.atan2(d.x, d.z) }; };
   const utle = (o, s, t) => { try { o && G().say(o, s, t); } catch { G().toast?.(s); } };
   const lahedal = () => { const p = G().P?.p; return p ? (G().crew || []).filter(g => g.p && Math.hypot(g.p.x - p.x, g.p.z - p.z) < 9 && Math.abs(g.p.y - p.y) < 2) : []; }, hyya = (s, t = 1.8) => { const l = lahedal(); l.length ? utle(pick(l), s, t) : G().toast?.(s); };
-  const kg = id => { const j = JOUD[id]; return (j.kg[G().who] || 0) + (S().lisa?.[id] || 0); };
+  // kg: what the strongest puts on the bar; everybody else his part of it (G.jaks)
+  const jaks = (id, kes = G().who) => { const j = G().jaks(kes); return id == 'louatomme' || id == 'planche' ? j.keha : j.raud; }, nork = () => jaks('lamades') < .3;
+  const kg = id => Math.round((JOUD[id].kg + (S().lisa?.[id] || 0)) * jaks(id) / 5) * 5;
   const vaba = o => ({ sc: 1, ...o });
   function kinni(id, i) { const j = JOUD[id], [x, z, a] = j.kohad[i], p = linna(x, HY, z, a), f = id == 'lamades' ? [x, z + .9] : [x + Math.sin(a) * 1.3, z + Math.cos(a) * 1.3], o = linna(f[0], HY, f[1], a + PI); return { p, out: [o.x, o.y, o.z, o.a], cam: [p.a + PI + j.cam[0] * (i ? -1 : 1), j.cam[1], j.cam[2]] }; }
   function alusta(id) {
@@ -186,7 +190,7 @@
   // everybody goes to the iron in his own way
   const OMA = {
     habe: { lamades: ['kang on kergem kui pohmell', 'pane buss ka otsa'], trap: ['no tule siis üles', 'nii tõstan ma vanaema diivanit'], louatomme: ['habe veab alla', 'toru, palveta'], planche: ['hoidke mu pitsi', 'põrand, ära karda'], biitseps: ['käsi on harjunud, pits on väiksem', 'see kaalub sada grammi'] },
-    kerb: { lamades: ['nüüd läheb raskeks', 'suits jäi suhu, ära naeruta'], trap: ['kops ütles krõks', 'enne üks mahv ja siis'], louatomme: ['maa, lase lahti kurat', 'siin üleval on suitsuandur'], planche: ['hoidke mu suitsu', 'ma laulan kuni kukun'], biitseps: ['tuhk kukkus, raskus jäi', 'suvi tuleb'] },
+    kerb: { lamades: ['tühi kang vaatab mulle otsa', 'suits jäi suhu, ära naeruta'], trap: ['see on kinni keevitatud', 'enne üks mahv ja siis'], louatomme: ['maa, lase lahti kurat', 'siin üleval on suitsuandur'], planche: ['hoidke mu suitsu', 'ma laulan kuni kukun'], biitseps: ['tuhk kukkus, raskus jäi', 'suvi tuleb'] },
     euro: { lamades: ['kui see kukub, on võlad nulli', 'kes tõstab, see ei maksa'], trap: ['raskem kui mu intress', 'laenasin selja, tagasi ei anna'], louatomme: ['ma ripun nagu mu arved', 'siit üles kohtutäitur ei jõua'], planche: ['hoidke mu õlut, ärge jooge', 'panditud on kõik peale käte'], biitseps: ['üks käsi annab, teine võtab', 'see muskel on järelmaksuga'] },
     vargas: { lamades: ['ketas mahuks pükstesse', 'kass vajutab rinnale rohkem'], trap: ['tavaliselt jooksen ma sellega ära', 'kui raske, siis järelikult kallis'], louatomme: ['tere aknast', 'nii saab teise korruse rõdule'], planche: ['hoidke mu õlut ja mitte mu taskut', 'käed maas, politsei tuli v'], biitseps: ['suvi tuleb, aknad on lahti', 'telekas on raskem'] },
     boge: { lamades: ['jalg ei puutu asjasse', 'nüüd ma näitan, siis ma nutan'], trap: ['jalg, sina ära sega', 'põlv ütles head aega'], louatomme: ['lõpuks jalg puhkab', 'maa, lase lahti kurat'], planche: ['kätel ma ei lonka', 'hoidke mu õlut'], biitseps: ['käsi terve, uhke tunne', 'jalapäev on homme. alati homme'] } };
@@ -197,14 +201,14 @@
     const h = H0, g = G(); if (!h || h.st != 'alla') return; if (h.q > .24) { h.st = 'yles'; h.top = h.q + .1 > 1 ? 1 : 1; h.viga += .5; h.poolik = 1; hyya(pick(VARA)); g.fx?.('ow'); return; } h.st = 'yles'; h.puhas = h.q < .14; h.poolik = 0; g.fx?.('swing');
   }
   function sari(dt) {
-    const h = H0, g = G(), j = JOUD[h.id], T0 = mix(1.25, .92, h.n / 8); h.t += dt; const lagi = h.id != 'lamades';
+    const h = H0, g = G(), j = JOUD[h.id], u = jaks(h.id), T0 = mix(1.25, .92, h.n / 8) * (.6 + .4 * u); h.t += dt; const lagi = h.id != 'lamades';
     if (h.st == 'oota') { if (h.t > 1.2) { h.st = 'alla'; h.ooteq = 0; } if (lagi) { h.q = 0; h.aeg = clamp(1 - h.t / 1.2, 0, 1); } return; }
-    if (h.st == 'alla') { h.q = Math.max(0, h.q - dt / T0); h.w = Math.max(0, h.w - dt); if (h.q == 0 && (h.ooteq += dt) > (h.n || h.viga ? .75 : 2.2)) { h.viga++; h.ooteq = 0; hyya(pick(HILJA)); g.fx?.('ow'); if (h.viga >= 3) return kukub(); h.st = 'yles'; h.poolik = 1; } }
-    else if (h.st == 'yles') { h.w = Math.min(1, h.viga * .3 + h.n * .06); h.q = Math.min(1, h.q + dt / (h.poolik ? 1.1 : .55)); if (h.q >= 1) { h.st = 'alla'; h.ooteq = 0; if (h.viga >= 3) return kukub(); if (!h.poolik) { hyya(LUGEJA[h.id][h.n]); h.n++; if (h.n >= 8) { const s = S(); s.lisa ??= {}; s.lisa[h.id] = (s.lisa[h.id] || 0) + (h.id == 'biitseps' ? 5 : 10); s.sarju = (s.sarju || 0) + 1; const u = JOUD[h.id].kg[g.who] ? `, ${kg(h.id)} kg ootab` : ''; g.cheer && g.fx?.('big'); lopeta(pick(HEA[h.id]) + u, 150); poisidHuuavad(); } } } }
+    if (h.st == 'alla') { h.q = Math.max(0, h.q - dt / T0); h.w = Math.max(0, h.w - dt); if (h.q == 0 && (h.ooteq += dt) > (h.n || h.viga ? .3 + .45 * u : 2.2)) { h.viga++; h.ooteq = 0; hyya(pick(HILJA)); g.fx?.('ow'); if (h.viga >= 3) return kukub(); h.st = 'yles'; h.poolik = 1; } }
+    else if (h.st == 'yles') { h.w = Math.min(1, h.viga * .3 + h.n * .06 + (1 - u) * .4); h.q = Math.min(1, h.q + dt / ((h.poolik ? 1.1 : .55) / (.4 + .6 * u))); if (h.q >= 1) { h.st = 'alla'; h.ooteq = 0; if (h.viga >= 3) return kukub(); if (!h.poolik) { hyya(LUGEJA[h.id][h.n]); h.n++; if (h.n >= 8) { const s = S(); s.lisa ??= {}; s.lisa[h.id] = (s.lisa[h.id] || 0) + (h.id == 'biitseps' ? 5 : 10); s.sarju = (s.sarju || 0) + 1; const u = JOUD[h.id].kg ? `, ${kg(h.id)} kg ootab` : ''; g.cheer && g.fx?.('big'); lopeta(pick(nork() ? HEA_K : HEA[h.id]) + u, 150); poisidHuuavad(); } } } }
   }
   function kukub() { const h = H0, g = G(); g.fx?.('hit'); g.puff?.(V(h.out[0], h.out[1] + .6, h.out[2]), 14, 0xe8e6df, { sp: 1.5, up: 1.4, s: .06, life: .8 }); const t = (g.crew || []).find(c => c.id == 'habe'); if (h.id == 'lamades' && t) utle(t, 'ma tõstan selle väikse sõrmega ära', 2.6); lopeta(pick(LOPP[h.id])); }
   function poisidHuuavad() { hyya(pick(['VOT MEES', 'nüüd shotte', 'KES SEE LOOM ON', 'ma nuttin natuke', 'respekt, aga mine pesema']), 2.4); }
-  function planche(dt) { const h = H0, g = G(); h.t += dt; if (h.t < .8) { h.q = 1; return; } h.kalle += (h.kalle * 1.5 + Math.sin(kell * 1.9) * .5 + Math.sin(kell * 4.7) * .28) * dt; h.w = clamp(Math.abs(h.kalle), 0, 1); h.hoiab += dt; if (Math.abs(h.kalle) > 1) { g.fx?.('hit'); const s = h.hoiab; g.puff?.(V(h.out[0], h.out[1] + .2, h.out[2]), 12, 0xd8d6cf, { sp: 1.4, up: 1, s: .06, life: .8 }); hyya(pick(['nina ees, nagu kass', 'matt sai suudluse', 'see oli lennuk, nüüd on maandumine', 'ta magab v'])); return lopeta(`${s.toFixed(1).replace('.', ',')} sekundit õhus, siis nina`, s > 2 ? 40 : 0); } if (h.hoiab > 8) { S().planche = 1; lopeta('kaheksa sekundit planche\'i, füüsika nutab', 250); poisidHuuavad(); } }
+  function planche(dt) { const h = H0, g = G(); h.t += dt; if (h.t < .8) { h.q = 1; return; } h.kalle += (h.kalle * 1.5 * (2 - jaks('planche')) + Math.sin(kell * 1.9) * .5 + Math.sin(kell * 4.7) * .28) * dt; h.w = clamp(Math.abs(h.kalle), 0, 1); h.hoiab += dt; if (Math.abs(h.kalle) > 1) { g.fx?.('hit'); const s = h.hoiab; g.puff?.(V(h.out[0], h.out[1] + .2, h.out[2]), 12, 0xd8d6cf, { sp: 1.4, up: 1, s: .06, life: .8 }); hyya(pick(['nina ees, nagu kass', 'matt sai suudluse', 'see oli lennuk, nüüd on maandumine', 'ta magab v'])); return lopeta(`${s.toFixed(1).replace('.', ',')} sekundit õhus, siis nina`, s > 2 ? 40 : 0); } if (h.hoiab > 8) { S().planche = 1; lopeta('kaheksa sekundit planche\'i, füüsika nutab', 250); poisidHuuavad(); } }
 
   // the ring that closes on the yellow one, and the ticking of everything that moves
   function tiksu(dt) {
@@ -215,7 +219,7 @@
     if (rongas) { const on = !!H0?.id && H0.id != 'planche' && H0.st != 'yles'; rongas.g.visible = on; if (on) { const j = JOUD[H0.id], [x, z, a] = j.kohad[H0.i], y = H0.id == 'louatomme' ? 2.75 : H0.id == 'trap' ? 1.75 : H0.id == 'lamades' ? 1.75 : 1.95; rongas.g.position.set(x + Math.sin(a) * j.dz, HY + y, z + Math.cos(a) * j.dz); rongas.g.rotation.y = a + j.cam[0] * (H0.i ? -1 : 1); const q = H0.st == 'oota' ? 1 : H0.q; rongas.v.scale.setScalar(.5 + q * 1.3); rongas.v.material.color.set(q < .24 ? 0x4be06a : 0xf4f4ee); } }
     if ((poistel -= dt) < 0) { poistel = 5; try { poisid(); } catch { } }
   }
-  const ise = (id, g) => { const w = { habe: 2.6, kerb: 1.1, euro: 1.6, vargas: 1.9, boge: .8 }[g.id] || 1.5; if (id == 'planche') return 1; const s = .5 - .5 * Math.cos(kell * w); return g.id == 'boge' || g.id == 'kerb' ? s * .55 : s; };
+  const ise = (id, g) => { if (id == 'planche') return 1; const u = jaks(id, g.id); return (.5 - .5 * Math.cos(kell * (.8 + 1.8 * u))) * (.4 + .6 * u); };
   // the boys: one of them now and then takes a free place. Torja for real, the others for show
   function poisid() {
     const g = G(); if (!g.crew || !g.go || g.P?.sc && !H0) return; const siin = g.crew.filter(c => c.p && (c.m?.g?.visible ?? true) && !c.own); for (const id in TREENIB) { const c = g.crew.find(c => c.id == id), o = TREENIB[id]; if (kell > o.kuni || !c || c.job?.by != ID) { if (koht[o.id]?.kes[o.i] === c) koht[o.id].kes[o.i] = null; if (c) g.vaba?.(c, ID); if (c && Math.random() < .6) utle(c, pick(POISID[id] || ['ma ei tule siia enam']), 2.6); delete TREENIB[id]; } }
