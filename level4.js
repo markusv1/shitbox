@@ -291,7 +291,7 @@
   const omaette = q => !!(q.lopp ?? (loppeb(q) && !q.kohast && !VALJA.test(q.id))), kasut = [], lopuK = new Map(); let rida = [];
   function uuenda() {
     const koik = collect(), l = koik.filter(q => !omaette(q)), lopud = koik.filter(omaette), n = performance.now(); pesad = rida; reasta(l); rida = pesad; rida.forEach((q, i) => { if (q) kasut[i] = n; });
-    const u = [...rida]; for (const id of [...lopuK.keys()]) if (!lopud.some(q => q.id == id)) { if (n - lopuK.get(id).t > 1500) lopuK.delete(id); } for (const q of lopud) { let i = lopuK.get(q.id)?.i; if (i === undefined || i < rida.length || u[i]) { i = Math.max(1, rida.length); while (u[i] || i < 7 && n - (kasut[i] ?? -1e9) < 1e4) i++; } lopuK.set(q.id, { i, t: n }); while (u.length < i) u.push(null); u[i] = q; } pesad = u;
+    const u = [...rida]; for (const id of [...lopuK.keys()]) if (!lopud.some(q => q.id == id)) { if (n - lopuK.get(id).t > 1500) lopuK.delete(id); } for (const q of lopud) { let i = lopuK.get(q.id)?.i; if (i === undefined || i < rida.length || u[i]) { i = Math.max(1, rida.length); while (u[i] || i < 7 && n - (kasut[i] ?? -1e9) < 1e4) i++; if (i > 7) { const v = [7, 6, 5, 4, 3, 2, 1].filter(j => !u[j]); if (v.length) i = v.reduce((a, b) => (kasut[b] ?? -1e9) < (kasut[a] ?? -1e9) ? b : a); } } lopuK.set(q.id, { i, t: n }); while (u.length < i) u.push(null); u[i] = q; } pesad = u;
     return opts = pesad.filter(Boolean);
   }
   function reasta(l) {
