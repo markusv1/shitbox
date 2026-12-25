@@ -104,7 +104,7 @@
         uksepilt(P, 0, 0, 9.3, PI, 2.3); K.uks(0, 9, PI, { to: null, label: 'Mine välja', w: 2.3 });
         uksepilt(P, 5, 0, 2, -H2); K.uks(4.7, 2, -H2, { to: 'apteek', label: 'Mine apteeki' });
         uksepilt(P, -5, 0, 2, H2); K.uks(-4.7, 2, H2, { to: 'saal', label: 'Mine volikogu saali' });
-        for (let i = 0; i < 9; i++) kast(TU, 2.6 + i * .2, i * .34, -8.9 + i * .02, 3.2 + i * .2, i * .34 + .1, -7.7); kast(TU, 2.4, 0, -7.75, 2.52, 1.2, -7.63); K.takista(2.5, 0, -9.3, 5, 3, -7.6); K.uks(3.2, -7.4, 0, { to: 'torn', label: 'Roni torni', w: 1.2 });
+        for (let i = 0; i < 9; i++) kast(TU, 2.6 + i * .2, 0, -8.9, i < 8 ? 2.8 + i * .2 : 4.8, i * .34 + .1, -7.7); kast(TU, 2.4, 0, -7.75, 2.52, 1.2, -7.63); K.takista(2.5, 0, -9.3, 5, 3, -7.6); K.uks(3.2, -7.4, 0, { to: 'torn', label: 'Roni torni', w: 1.2 });
         kast(TU, -2, 0, -6.6, 2, 1.05, -5.8); kast(VA, -2.15, 1.05, -6.75, 2.15, 1.12, -5.65); K.takista(-2.15, 0, -6.75, 2.15, 1.15, -5.65); kast(0x222228, -.9, 1.12, -6.2, -.3, 1.55, -6.14); toru(KU, 1.2, 1.12, -6.1, .14, .03, .16, 8);
         lapp(PILT, 0, 1.7, -9.3, 0, 1.6, 2, .03, C.pilt);
         kast(TU, -3.9, 0, -.9, -2.1, .8, 1.3); P.nel(PILT, [-3.8, .81, 1.2], [-2.2, .81, 1.2], [-2.2, .81, -.8], [-3.8, .81, -.8], C.kaart); K.takista(-3.9, 0, -.9, -2.1, .9, 1.3);
@@ -161,8 +161,8 @@
         for (const s of [-1, 1]) for (const q of [-1, 1]) kast(VA, s * x - .35, Y, q * x - .35, s * x + .35, Y + 3.5, q * x + .35);
         for (const [a, b, c, d] of [[-x, x, x, x], [-x, -x, x, -x], [-x, -x, -x, x], [x, -x, x, x]]) { kast(VA, a - .08, Y + 1.05, b - .08, c + .08, Y + 1.17, d + .08); kast(VA, a - .1, Y + 3.2, b - .1, c + .1, Y + 3.5, d + .1); for (let i = 1; i < 16; i++) { const X = a + (c - a) * i / 16, Z = b + (d - b) * i / 16; kast(VA, X - .05, Y, Z - .05, X + .05, Y + 1.05, Z + .05); } }
         K.takista(-x - .3, Y, -x - .3, -x + .15, Y + 4, x + .3); K.takista(x - .15, Y, -x - .3, x + .3, Y + 4, x + .3); K.takista(-x, Y, -x - .3, x, Y + 4, -x + .15); K.takista(-x, Y, x - .15, x, Y + 4, x + .3);
-        kast(TU, -3.5, Y + 3.0, -.1, 3.5, Y + 3.2, .1); const kellad3 = [];
-        for (let i = 0; i < 7; i++) { const u = -2.7 + i * .9, r = .42 - i * .035, g = new T.Group(); g.position.set(u, Y + 3, 0); const q = K.mesh(new T.CylinderGeometry(r * .5, r, r * 1.3, 10), K.mat(PR), 0, -r * 1.1, 0); g.add(q); K.g.add(g); K.lahti(g); kellad3.push(g); }
+        kast(TU, -3.5, Y + 3.25, -.1, 3.5, Y + 3.45, .1); const kellad3 = [];
+        for (let i = 0; i < 7; i++) { const u = -2.7 + i * .9, r = .42 - i * .035, g = new T.Group(); g.position.set(u, Y + 3.25, 0); const q = K.mesh(new T.CylinderGeometry(r * .5, r, r * 1.3, 10), K.mat(PR), 0, -r * 1.1, 0); g.add(q); K.g.add(g); K.lahti(g); kellad3.push(g); }
         kast(TU, -1.2, Y, -3.1, 1.2, Y + .9, -2.5); for (let i = 0; i < 11; i++) { const u = -1 + i * .2; kast(0xc8a46a, u - .035, Y + .9, -2.75, u + .035, Y + .96, -2.3); kast(0x2a2a2c, u - .012, Y + .9, -2.8, u + .012, Y + 2.7, -2.776); } K.takista(-1.2, Y, -3.1, 1.2, Y + 1, -2.3);
         lapp(PILT, 0, Y + 1.25, -2.95, 0, .9, .68, 0, C.noot);
         kast(TU, -.6, Y, -1.8, .6, Y + .5, -1.45); K.iste(0, -1.6, PI, { h: .52, y: Y });

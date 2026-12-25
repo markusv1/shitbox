@@ -1,4 +1,4 @@
-// Virtsu sadam: the queue for the island ferry west of the road, the ferry at the pier, a coffee kiosk and a waiting hut. Frame: +z along the road to the pier, +x away from the road.
+// Virtsu sadam: the queue for the island ferry west of the road, a coffee kiosk and a waiting hut (the ferry is l5/osad/praam.js). Frame: +z along the road to the pier, +x away from the road.
 {
   const T = THREE, PI = Math.PI, H2 = PI / 2;
   const abi = K => {
@@ -21,26 +21,10 @@
     for (const s of [-.55, .55]) { B(x + s - .14, y + .6, z + l, x + s + .14, y + .74, z + l + .02, 0xfff0c0); B(x + s - .14, y + .62, z - l - .02, x + s + .14, y + .76, z - l, 0xc02a22); }
     if (solid) K.takista(x - w, y - .5, z - l, x + w, y + 1.5, z + l);
   }
-  // the ferry at the pier, drawn from the water up (the sea is at world 0)
-  function praam(K, far) {
-    const v = -K.raam.y, x = -39.5, z0 = 134, z1 = 190, B = (x0, y0, z0, x1, y1, z1, c) => K.box(x0, v + y0, z0, x1, v + y1, z1, K.mat(c), false);
-    B(x - 6.5, -1, z0 + 3, x + 6.5, 2.2, z1 - 3, 0x1f3f7a); B(x - 6.6, 1.5, z0 + 2.9, x + 6.6, 1.9, z1 - 2.9, 0xc23a30);
-    for (const [a, b] of [[z0, z0 + 3], [z1 - 3, z1]]) B(x - 4.5, -1, a, x + 4.5, 2.2, b, 0x1f3f7a);
-    for (const s of [-1, 1]) B(x + s * 5.4 - .9, 2.2, z0 + 10, x + s * 5.4 + .9, 6, z1 - 10, 0xe8eaec);
-    B(x - 6.3, 6, z0 + 12, x + 6.3, 8.4, z1 - 12, 0xf2f3f4); B(x - 3.5, 8.4, z0 + 22, x + 3.5, 11, z1 - 22, 0xf2f3f4); B(x - 3.6, 9.4, z0 + 21.9, x + 3.6, 10.5, z1 - 21.9, 0x22343f);
-    for (const q of [z0 + 17, z1 - 17]) { B(x - .9, 8.4, q - 1.2, x + .9, 12, q + 1.2, 0xd9a62c); B(x - .95, 11.2, q - 1.25, x + .95, 11.7, q + 1.25, 0x1b1c1e); }
-    if (far) return;
-    for (let z = z0 + 13; z < z1 - 13; z += 2.4) B(x + 6.3, 6.7, z, x + 6.34, 7.8, z + 1.5, 0x22343f);
-    B(x - 4, 2.2, z0 - 3, x + 4, 2.35, z0 + 1, 0x8a9096);
-    for (let z = z0 + 6; z < z1 - 5; z += 6) B(x + 6.4, 2.2, z, x + 6.5, 3.3, z + .12, 0xe8eaec); B(x + 6.4, 3.2, z0 + 6, x + 6.5, 3.3, z1 - 6, 0xe8eaec);
-    K.takista(x - 6.6, v - 2, z0 - 3, x + 6.6, v + 8, z1);
-  }
   const majad = [[13, 2, 3, 2.6], [12.5, 17, 5.4, 7]]; // kiosk and hut: centre x, z, width, depth
   function valis(K) {
     const A = abi(K), { B, CY, maa, silt, tegu } = A, G = () => K.G;
     for (const [x, z, c, k] of RIDA) auto(K, A, x, z, c, k, true);
-    praam(K);
-    { const v = -K.raam.y, m = silt('OOTAJA', 14, 2, -32.85, v + 4.2, 160, H2, { bg: '#e8eaec', fg: '#1f3f7a' }); m.userData.kaugelt = 1; silt('TUULE LIINID', 12, 1.3, -33.14, v + 7.4, 160, H2, { bg: '#f2f3f4', fg: '#c23a30' }); }
     // kiosk
     { const x = 13, z = 2, y = maa(x, z); B(x - 1.5, y, z - 1.3, x + 1.5, y + 2.6, z + 1.3, 0xd9a62c, true); B(x - 1.75, y + 2.6, z - 1.55, x + 1.75, y + 2.8, z + 1.55, 0x7a2f24); B(x - 1.53, y + 1.1, z - .85, x - 1.5, y + 2.1, z + .85, 0x22343f); B(x - 1.85, y + 1, z - 1, x - 1.5, y + 1.1, z + 1, 0x9a6a3a); silt('KOHV JA SAI', 2.4, .45, x - 1.56, y + 2.35, z, -H2, { bg: '#7a2f24', fg: '#ffe6b8' }); CY(x - 1.7, y + 1.1, z + .5, .08, .06, .2, 0xf4f2ea, 8);
       const mm = K.inimene({ x: x - 2.4, z: z + 1.9, y: maa(x - 2.4, z + 1.9), a: -H2 + .7, pose: 'joob', look: { top: 0x3f5a46, beard: 1, age: 58, hat: 1 }, nimi: 'ootaja Arvo', jutt: ['olen siin teisipäevast', 'järgmine praam on alati järgmine', 'auto aku sai tühjaks, mina veel mitte', 'Kuivastus oodatakse ka. vastu'] });
@@ -72,5 +56,5 @@
     tegu('tukk', 14.5, 19.6, 'Toksi kommiautomaati', ['kommi ei tulnud, tuli mõte', 'viskas välja eelmise kliendi mündi'], { y, fx: 'clank' });
     K.valgus(13.5, y + 2.7, 17, 0xfff0d0, 7, 9);
   }
-  Koht({ id: 'virtsu_sadam', nimi: 'Virtsu sadam', x: -70520, z: 95240, a: -2.646, r: 200, kaugus: 420, etak: [], jata: true, valis, kauge(K) { praam(K, true); }, sees: { oote: { h: 3, tee: oote } }, takso: [-70470.2, 95297.7, -2.65], tapp: [] });
+  Koht({ id: 'virtsu_sadam', nimi: 'Virtsu sadam', x: -70520, z: 95240, a: -2.646, r: 200, kaugus: 420, etak: [], jata: true, valis, sees: { oote: { h: 3, tee: oote } }, takso: [-70470.2, 95297.7, -2.65], tapp: [] });
 }

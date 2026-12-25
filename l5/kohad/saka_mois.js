@@ -80,6 +80,7 @@
         const W = K.mat(0xe8dcb8, { emissive: 0x1c180e });
         K.sein(21, 101, 35, 101, { h: 3.4, m: W, uks: [[7, 1.6, 2.5]] }); K.sein(35, 101, 35, 113, { h: 3.4, m: W }); K.sein(35, 113, 21, 113, { h: 3.4, m: W, uks: [[7, 1.6, 2.5]] }); K.sein(21, 113, 21, 101, { h: 3.4, m: W });
         for (const z of [104, 109]) for (const x of [21.09, 34.91]) { P.kast(VA, x - .03, .9, z - .8, x + .03, 2.8, z + .8); P.kast(0x7aa0b0, x - .045, 1, z - .7, x + .045, 2.7, z + .7); P.kast(VA, x - .06, 1, z - .03, x + .06, 2.7, z + .03); }
+        for (const z of [100.86, 113.08]) { P.kast(0x5a3218, 27.2, 0, z, 28.8, 2.5, z + .06); P.kast(0xd8ac48, 28.45, 1.05, z - .02, 28.55, 1.15, z + .08); }
         K.uks(28, 113, PI, { to: null, label: 'Mine välja', w: 1.6 }); K.uks(28, 101, 0, { to: 'saal', label: 'Mine kaminasaali', w: 1.6 });
         K.asi('baarilett', 32, 105, -H2, { w: 2.6 }); const ada = K.inimene({ x: 33.4, z: 105, a: -H2, nimi: 'administraator Kaja', pose: 'seisab', jutt: ['tuba merevaatega on võetud', 'hommikusöök on kaheksast', 'saun köetud, rätik lisaraha eest', 'võti on suur, et ära ei viiks'], look: { top: 0x2a3a5a, hair: 0x5a3a24, female: true, age: 36 } });
         K.tegu({ id: 'tuba', x: 30.6, z: 105, r: 1.6, label: 'Küsi tuba', fn: () => utle(ada, ['kuuele mehele ühte voodit', 'ei. nägin su kingi', 'on. sviit maksab su auto']) });
@@ -97,6 +98,7 @@
         const W = K.mat(0xc9d6c0, { emissive: 0x141a10 });
         K.sein(21, 89, 35, 89, { h: 3.6, m: W }); K.sein(35, 89, 35, 101, { h: 3.6, m: W }); K.sein(35, 101, 21, 101, { h: 3.6, m: W, uks: [[7, 1.6, 2.5]] }); K.sein(21, 101, 21, 89, { h: 3.6, m: W });
         for (const x of [23.5, 32.5]) { P.kast(VA, x - 1, .8, 89.06, x + 1, 3, 89.1); P.kast(0x5a86a0, x - .9, .9, 89.1, x + .9, 2.9, 89.12); P.kast(0x3a6a8a, x - .9, .9, 89.12, x + .9, 1.7, 89.13); P.kast(VA, x - .03, .9, 89.13, x + .03, 2.9, 89.14); }
+        P.kast(0x5a3218, 27.2, 0, 101.08, 28.8, 2.5, 101.14); P.kast(0xd8ac48, 28.45, 1.05, 101.06, 28.55, 1.15, 101.16);
         K.uks(28, 101, PI, { to: 'fuajee', label: 'Mine fuajeesse', w: 1.6 });
         P.kast(0xd8d0c0, 26.6, 0, 89.1, 29.4, 1.7, 89.7); P.kast(0x1a1210, 27.2, .05, 89.68, 28.8, 1.1, 89.72); P.kast(PR, 26.4, 1.7, 89.1, 29.6, 1.85, 89.85); K.takista(26.6, 0, 89, 29.4, 1.8, 89.75);
         const tuli = [0xff8a20, 0xffc040, 0xff5a10].map((c, i) => K.lahti(K.mesh(new T.ConeGeometry(.17 - i * .03, .5 + i * .08, 5), new T.MeshBasicMaterial({ color: c }), 27.6 + i * .4, .36, 89.75)));

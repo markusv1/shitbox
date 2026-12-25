@@ -49,6 +49,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:1
 .panel{background:#14213fe6}.row button+button{background:#3b4a72;box-shadow:0 4px 0 #1c2643}#who button{background:#33436e}#who [aria-pressed=true]{background:#5a5030}
 @media(orientation:landscape) and (max-height:500px){#end .panel{gap:8px;padding:12px 22px;justify-content:start}#endH{font-size:34px}#endScore{font-size:40px}#endStats{columns:2;column-gap:28px}#endStats li{padding:2px 0;font-size:14px;break-inside:avoid}#lipud span{font-size:14px}.touch #kylm{left:150px;top:60px;font-size:34px}.touch #todoBox{max-height:calc(100dvh - 206px)}.touch #todoBox ul{padding:4px 9px;line-height:1.12}.touch #todoBox .hd{font-size:16px}}
 #says{z-index:4}body:not(.playing) #says{display:none}.touch.lumes #todo{display:none!important}@media(orientation:portrait){.touch #kylm{top:210px;font-size:36px;width:max-content}.touch #todoBox ul{font-size:13px;line-height:1.12;padding:4px 10px}}
+#suund kbd{flex:none;background:#fff6df;color:#2b2018;border-radius:3px;padding:2px 7px;font:700 13px "PT Sans",Arial,sans-serif}.touch #suund kbd{display:none}
 </style></head>
 <body>
 <script src="lae.js"></script><script>window.EDASI=new URLSearchParams(location.search);if(EDASI.has("edasi")){let t=+EDASI.get("edasi")||0;const n=Date.now();if(n-t>60000||t>n)t=n-3000;Lae(t,()=>{window.LAETUD?LAETUD():window.LAETUD=1},8000,3)}</script>
@@ -60,16 +61,17 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:1
 <div id="kylm" class="hud" hidden></div>
 <div id="top" class="hud"><div id="score">0</div><div id="clock"></div><div id="tools"><button id="mute">Tahan kurt olla</button><button id="pauseB">Paus</button></div></div>
 <div id="todo" class="hud"><button id="todoB">Ülesanded</button><div id="todoBox"><ul id="todoMain"></ul></div></div>
+<button id="suund" class="hud" hidden><i></i><span></span><kbd>G</kbd></button>
 <div id="use" class="hud"></div>
 <div id="joy" class="pad"><i></i></div>
 <div id="pad" class="pad"><button id="bSwear">Kurat!</button><button id="bJump">Hüppa</button></div>
 <section id="menu" class="screen"><div class="panel"><h1>Shitbox</h1><p>Level 3: Võru saun</p>
 <p class="wl">Kes sa oled?</p><div id="who"></div>
 <div class="row"><button id="jatka" hidden></button></div><div class="row"><button id="go">Mine sauna</button></div>
-<dl class="kk"><dt>W A S D</dt><dd>Kõnni</dd><dt>Hiir</dt><dd>Vaata ringi, rullik suumib</dd><dt>Shift, Space</dt><dd>Jookse, hüppa</dd><dt>F, numbrid</dt><dd>Kõik nupud mis all ilmuvad</dd><dt>C</dt><dd>Pane asi käest maha</dd><dt>N</dt><dd>Ropenda</dd><dt>T / M / Esc</dt><dd>Ülesanded, heli, paus</dd></dl>
+<dl class="kk"><dt>W A S D</dt><dd>Kõnni</dd><dt>Hiir</dt><dd>Vaata ringi, rullik suumib</dd><dt>Shift, Space</dt><dd>Jookse, hüppa</dd><dt>F, numbrid</dt><dd>Kõik nupud mis all ilmuvad</dd><dt>C</dt><dd>Pane asi käest maha</dd><dt>N</dt><dd>Ropenda</dd><dt>G</dt><dd>Nool näitab järgmist ülesannet</dd><dt>T / M / Esc</dt><dd>Ülesanded, heli, paus</dd></dl>
 <dl class="kt"><dt>Vasak pulk</dt><dd>Kõnni, lõpuni lükates jooksed</dd><dt>Libista ekraani</dt><dd>Vaata ringi</dd><dt>Kastid all ääres</dt><dd>Tulevad ise kui midagi teha saab</dd></dl><p style="opacity:.7;font-size:14px">Shitbox versioon <span class="ver"></span></p></div></section>
 <section id="paused" class="screen" hidden><div class="panel"><h2 id="pausH">paus</h2><p style="opacity:.7;font-size:14px">Shitbox versioon <span class="ver"></span>, level 3</p><div class="row"><button id="resume">Tagasi sauna</button><button id="quit">Menüü</button></div><p id="salvP" hidden>Mäng on salvestatud. Võid lehe kinni panna ja hiljem menüüst jätkata.</p><p style="font-size:14px;opacity:.8">Testimiseks: järgmine ülesanne saab ise tehtud.</p><div class="row"><button id="skip">Hüppa edasi</button></div></div></section>
 <section id="end" class="screen" hidden><div class="panel"><h2 id="endH">Võru saun on läbi</h2><div id="endScore">0</div><ul id="endStats"></ul><div class="row"><button id="edasi">Sõida Tallinna</button></div><div class="row"><button id="again">Uuesti</button><button id="toMenu">Menüü</button></div></div></section>
-<script src="three.min.js"></script><script src="drinks.js"></script><script src="voru.js"></script><script src="people.js"></script><script src="sound.js"></script><script src="salv.js"></script><script src="ema.js"></script>
-<script src="greg.js"></script><script src="toru.js"></script><script src="loke.js"></script><script src="inglid.js"></script><script src="naaber.js"></script><script src="koer.js"></script><script src="kala.js"></script><script src="level3.js"></script>
+<script src="three.min.js"></script><script src="drinks.js"></script><script src="voru.js"></script><script src="people.js"></script><script src="sound.js"></script><script src="salv.js"></script><script src="tele.js"></script><script src="ema.js"></script>
+<script src="greg.js"></script><script src="toru.js"></script><script src="loke.js"></script><script src="inglid.js"></script><script src="naaber.js"></script><script src="koer.js"></script><script src="kala.js"></script><script src="lumi.js"></script><script src="elukad.js"></script><script src="jaa.js"></script><script src="juht3.js"></script><script src="level3.js"></script>
 </body></html>

@@ -15,7 +15,7 @@
   // a thing on the wall at angle t, r from the middle
   const kylge = (K, t, r, y, w, h, d, m, a = 0) => { const q = K.mesh(new T.BoxGeometry(w, h, d), typeof m == 'number' ? K.mat(m) : m, Math.sin(t) * r, y, Math.cos(t) * r); q.rotation.set(0, t, a, 'YXZ'); return q; };
   const kaaruks = (K, t, r, y, w, h) => { kylge(K, t, r, y + h / 2, w + .35, h, .08, SERV); const g = new T.CircleGeometry((w + .35) / 2, 10, 0, PI), q = K.mesh(g, K.mat(SERV), Math.sin(t) * (r + .045), y + h, Math.cos(t) * (r + .045)); q.rotation.y = t; kylge(K, t, r + .04, y + h / 2, w, h, .08, ML); const c = K.mesh(new T.CircleGeometry(w / 2, 10, 0, PI), ML, Math.sin(t) * (r + .085), y + h, Math.cos(t) * (r + .085)); c.rotation.y = t; kylge(K, t, r + .1, y + h * .7, w, .09, .02, RAUD); kylge(K, t, r + .1, y + h * .25, w, .09, .02, RAUD); };
-  const kere = (K, lahe) => {
+  const kere = (K, lahe, rodul) => {
     if (!lahe) { K.mesh(new T.CylinderGeometry(3.95, R, 13.6, 10, 1, true), K.mat(KIVI), 0, 6.8, 0); K.mesh(new T.CylinderGeometry(5, 5, 1.8, 10, 1, true), K.mat(PUU), 0, G1 + .9, 0); K.mesh(new T.ConeGeometry(4.8, 6.4, 10), K.mat(KATUS), 0, 16.7, 0); return; }
     trumm(K, R, 3.95, -1.5, 13.6, MK);
     for (const [y, r] of [[1.1, R + .08], [13.4, 4.12]]) trumm(K, r, r, y, y + .25, K.mat(SERV));
@@ -29,7 +29,7 @@
       kylge(K, t, 5.05, G1 + .52, W, 1.05, .1, ML); kylge(K, t, 5.05, G1 + 1.1, W + .06, .1, .2, TUME);
       kylge(K, u, 5.14, G1 + 1.15, .14, 2.3, .14, TUME);
     }
-    K.mesh(new T.CylinderGeometry(4.02, 5.55, 1.0, n, 1, true), K.mat(KATUS, { side: T.DoubleSide }), 0, G1 + 2.75, 0);
+    K.mesh(new T.CylinderGeometry(4.02, 5.55, 1.0, n, 1, true), K.mat(KATUS, { side: rodul ? T.BackSide : T.DoubleSide }), 0, G1 + 2.75, 0);
     // the great roof, shingle rings, a ball and a weathercock
     K.mesh(new T.ConeGeometry(4.8, 6.4, n, 1, true), K.mat(KATUS, { side: T.DoubleSide }), 0, 16.75, 0);
     for (let i = 1; i < 6; i++) K.mesh(new T.CylinderGeometry(4.8 * (1 - (i + .25) / 6), 4.8 * (1 - i / 6) + .07, 6.4 * .25 / 6, n, 1, true), K.mat(0x652e22), 0, 13.55 + 6.4 * (i + .125) / 6, 0);
@@ -121,7 +121,7 @@
         } },
         // out on the wooden gallery, high over the village
         rodu: { h: 2.3, valis: true, auk: false, tee(K) {
-          pildid(K); const G = () => K.G, o = K.o, Y = G1;
+          pildid(K); kere(K, 1, 1); const G = () => K.G, o = K.o, Y = G1;
           K.pind(-5, -5, 5, 5, (x, z) => { const r = Math.hypot(x, z); return r > 3.9 && r < 5.05 ? Y : -1e9; });
           K.ring(0, 0, R - .02, Y - .5, Y + 2.4);
           for (let i = 0; i < 20; i++) { const t = (i + .5) / 20 * PI * 2; K.kastR(Math.sin(t) * 5.12, Math.cos(t) * 5.12, t, .84, .1, Y, Y + 1.2, null); }

@@ -80,7 +80,7 @@
   // steps up to a terrace at y1 (floor y0 at z1, top at z0), walkable
   const astmed = (K, x0, x1, z0, z1, y0, y1, c) => { const n = max(2, ceil((y1 - y0) / .18)), d = (z1 - z0) / n; for (let i = 0; i < n; i++) K.box(x0, y0 - .6, z0 + i * d, x1, y1 - (y1 - y0) * i / n, z0 + (i + 1) * d, M(K, c), false); K.pind(x0, z0, x1, z1, (x, z) => y1 - (y1 - y0) * max(0, min(1, (z - z0) / (z1 - z0)))); };
   const KOLLA = 0xd9ba74, HELE = 0xe4d8b8, PLEEK = 0xc4b592, SOKKEL = 0x8d8676, PUNANE = 0x7e3a2e, HALL = 0x929ca2;
-  const RING = [[32.4, -14.1], [32.6, 11], [20.5, 11], [20.5, 5.6], [-17.9, 5.5], [-18.1, 11.2], [-30.5, 11.4], [-30.4, -14.1]];
+  const RING = [[32.4, -14.1], [32.6, 11], [20.5, 11], [20.5, 5.6], [-17.9, 5.5], [-18.1, 11.2], [-30.5, 11.4], [-30.4, -14.1], [-17.9, -14.1], [20.5, -14.1]];
   function maja(K) {
     const P = Pliiats(K), maa = maaK(K), r = K.rnd;
     const laik = (W, h) => { for (let i = 0; i < W.L / 4; i++) { const t = r() * (W.L - 2) + 1, y = r() * (h - 2.4) + .6, w = .4 + r() * 1.3; W.r(i % 2 ? PLEEK : HELE, max(0, t - w), min(W.L, t + w * .6), y, y + .3 + r() * .7, .012 + i % 3 * .002); W.r(i % 2 ? PLEEK : HELE, max(0, t - w * .5), min(W.L, t + w), y - .25, y + .15, .017); } };
@@ -91,6 +91,7 @@
       if (otsad) { const t = L / 2; W.kaar(HELE, t, 3.9, 8.1, 8.2, 1, .05); W.kaar(KLAAS, t, 3.5, 8.3, 8.3, 1, .065); for (const s of [-.65, .65]) W.r(HELE, t + s - .09, t + s + .09, 8.3, 9.8, .09); aken(W, t - 2.4, 8.3, .1, .1, HELE); }
       return h;
     });
+    for (const [p, q] of [[[-17.9, 5.5], [-17.9, -14.1]], [[20.5, -14.1], [20.5, 5.6]]]) { const W = lai(P, p, q); W.r(KOLLA, 0, W.L, 9.2, 11.2); W.r(HELE, -.1, W.L + .1, 10.7, 11.2, .25); }
     katus(P, -18, -14.1, 20.6, 5.5, 9.2, 4.2, PUNANE); katus(P, -30.5, -14.1, -17.9, 11.3, 11.2, 3, PUNANE); katus(P, 20.5, -14.1, 32.6, 11.1, 11.2, 3, HALL);
     for (const [x, z] of [[-25, -8], [-12, -4], [-5, -4], [7, -4], [15, -4], [26, -8]]) { kast(K, x, 11, z, 1, 4.6, 1, HELE); kast(K, x, 15.6, z, 1.2, .2, 1.2, SOKKEL); }
     // the middle: an arcade to walk into, columns above, the pediment with a shield

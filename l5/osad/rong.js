@@ -6,12 +6,13 @@ Osa(G => {
     rapla: { koht: 'rapla_jaam', x: 5854.2, z: 48318.95, a: 2.128, ala: [[-30, 13.8, 46, 19.9]], maha: [8, 17.6], suund: Math.PI, sinna: 'tln', nupp: 'Sõida Tallinna', nimi: 'Rapla' },
     tln: { koht: 'perroonid', x: -215.99, z: -1382.6, a: .5751, ala: [[20, 17.6, 66, 24]], maha: [52, 21], suund: Math.PI / 2, sinna: 'rapla', nupp: 'Sõida Raplasse', nimi: 'Balti jaam' },
     narva: { koht: 'narva_jaam', x: 196637.2, z: -660.7, a: -.365, ala: [[-30, 9.5, 40, 18.4]], maha: [12, 14], suund: Math.PI, sinna: 'tln', nupp: 'Sõida Tallinna', nimi: 'Narva', hind: 16 },
-    johvi: { koht: 'johvi_jaam', x: 151529, z: 3320.75, a: 0, ala: [[16, 36.6, 148, 41.8]], maha: [50, 39.2], suund: Math.PI, sinna: 'tln', nupp: 'Sõida Tallinna', nimi: 'Jõhvi', hind: 13 }
+    johvi: { koht: 'johvi_jaam', x: 151529, z: 3320.75, a: 0, ala: [[16, 36.6, 148, 41.8]], maha: [50, 39.2], suund: Math.PI, sinna: 'tln', nupp: 'Sõida Tallinna', nimi: 'Jõhvi', hind: 13 },
+    kivioli: { koht: 'kivioli_jaam', x: 126643, z: 4816.8, a: .1012, ala: [[-28, -4.6, 28, -1.8]], maha: [8, -2.4], suund: Math.PI, sinna: 'tln', nupp: 'Sõida Tallinna', nimi: 'Kiviõli', hind: 11 }
   };
   const maailma = (j, [x, z]) => [j.x + x * Math.cos(j.a) + z * Math.sin(j.a), j.z - x * Math.sin(j.a) + z * Math.cos(j.a)];
   const kohal = (j, p) => { const dx = p.x - j.x, dz = p.z - j.z, x = dx * Math.cos(j.a) - dz * Math.sin(j.a), z = dx * Math.sin(j.a) + dz * Math.cos(j.a); return j.ala.some(([x0, z0, x1, z1]) => x > x0 && x < x1 && z > z0 && z < z1); };
   // the whole network; the two handmade stations keep their own frames
-  const KASITSI = { r_rapla: 'rapla', r_tallinn: 'tln', r_narva: 'narva', r_johvi: 'johvi' }; let jaam = new Map(), liinid = {};
+  const KASITSI = { r_rapla: 'rapla', r_tallinn: 'tln', r_narva: 'narva', r_johvi: 'johvi', r_kivioli: 'kivioli' }; let jaam = new Map(), liinid = {};
   fetch('l5/andmed/jaamad.json').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(d => { for (const j of d.jaamad) jaam.set(j.id, KASITSI[j.id] ? Object.assign(J[KASITSI[j.id]], { id: j.id, k: j.k }) : { ...j, nimi: j.n }); liinid = d.liinid; }).catch(e => G.viga('jaamad.json', e));
   const olemas = j => G.W.olemas.has(Math.floor(j.x / 256) * 4096 + Math.floor(j.z / 256)); // nowhere to go where the map has nothing
   const km = (a, b) => Math.hypot(a.x - b.x, a.z - b.z) / 1000;

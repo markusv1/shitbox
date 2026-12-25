@@ -2,7 +2,7 @@
 {
   const PI = Math.PI, X = -6111, Z = 1558, DX = -39, DZ = 12, VESI = 2.2; // the map's height of the lake
   function valis(K) {
-    const G = K.G, W = G.W, M = K.mat, T = THREE, y0 = W.ground(X, Z), y = (x, z) => W.ground(X + x, Z + z) - y0, w = VESI - y0, puu = M(0x7a6248), o = K.o, sin = Math.sin, cos = Math.cos; if (G.varu.kummipaat) G.varu.kummipaat.sild(K, DX, DZ, w + .55); else K.pind(-128, 38, -60, 92, w + .55);
+    const G = K.G, W = G.W, M = K.mat, T = THREE, y0 = W.ground(X, Z), y = (x, z) => W.ground(X + x, Z + z) - y0, w = VESI - y0, puu = M(0x7a6248), o = K.o, sin = Math.sin, cos = Math.cos; if (G.varu.kummipaat) G.varu.kummipaat.sild(K, DX, DZ, w + .55, 0, y); else K.pind(-128, 38, -60, 92, w + .55);
     const kast = (x, z, a, b, d, h0, h1, m, s = true) => K.kastR(x, z, a, b / 2, d / 2, y(x, z) + h0, y(x, z) + h1, m, s), silt = (t, x, z, a, b, h, yy, bg) => { const s = K.silt(t, b, h, { bg }); s.position.set(x, y(x, z) + yy, z); s.rotation.y = a; return s; };
     // the lifeguard's chair, two cabins, benches, bins
     { const x = -7, z = 10; for (const [a, b] of [[-.7, -.7], [.7, -.7], [-.7, .7], [.7, .7]]) kast(x + a, z + b, 0, .12, .12, 0, 2.4, M(0xd9d5ca), false); kast(x, z, 0, 1.7, 1.7, 2.3, 2.42, M(0xa8352c), false); K.takista(x - .8, y(x, z), z - .8, x + .8, y(x, z) + 2.4, z + .8); silt('VETELPÄÄSTE\nALATES JUUNIST', x - .9, z, -PI / 2, 1.5, .6, 1.4, '#a8352c'); }

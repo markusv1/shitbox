@@ -147,7 +147,7 @@
           for (const [x0, x1] of [[X0 - .15, X0], [X1, X1 + .15]]) { B(x0, Y, Z0, x1, Y + 2.45, Z1, V, true); B(x0 - .02, Y, RZ - .45, x1 + .02, Y + 2.1, RZ + .45, 0x5a6068); B(x0 - .03, Y + 1, RZ - .3, x1 + .03, Y + 1.85, RZ + .3, 0x1c252e); }
           for (const z of [RZ - .9, RZ + .9]) B(X0, Y + 2.4, z - .1, X1, Y + 2.45, z + .1, c(0xfff6e0, { emissive: 0xfff0d0 }));
           for (const x of [-11, -6, -1]) K.valgus(x, Y + 2.2, RZ, 0xfff2e0, 3.5, 6);
-          K.uks(DX - .9, RZ, H2, { to: null, label: 'Astu perroonile', y: Y, w: 1.2 });
+          K.uks(DX, Z0 + .05, 0, { to: null, label: 'Astu perroonile', y: Y, w: 1.6 });
           const iste = (x, z, a) => { const s = Math.sin(a); B(x - .28, Y + .36, z - .27, x + .28, Y + .48, z + .27, ORANZ); B(x - s * .3 - .07, Y + .48, z - .27, x - s * .3 + .07, Y + 1.25, z + .27, ORANZ); B(x - .06, Y, z - .06, x + .06, Y + .36, z + .06, 0x3a3d42); K.takista(x - .35, Y, z - .27, x + .35, Y + 1, z + .27); K.iste(x, z, a, { h: .48, y: Y }); };
           for (const z of [RZ - 1.1, RZ + 1.1]) for (const x of [-13, -10.7, -9.3, -2.7, -1.3, 1]) iste(x, z, x == -13 || x == -9.3 || x == -1.3 ? H2 : -H2);
           for (const x of [-11.85, -.15]) for (const z of [RZ - 1.1, RZ + 1.1]) B(x - .3, Y + .7, z - .25, x + .3, Y + .74, z + .25, 0x3a3d42);

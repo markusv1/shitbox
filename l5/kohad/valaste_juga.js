@@ -50,6 +50,12 @@
       const yB = maa(K, 10, -41) + .15, n = Math.max(2, 2 * Math.ceil((yT - yB) / 8)), d = (yT - yB) / n, AX = 9, BX = 11.3;
       K.pind(2, -43, 12.4, -39.9, yT); P.kast(ME2, 2, yT - .15, -43, 7.9, yT, -39.9); P.kast(ME2, 7.9, yT - .15, -42, 12.4, yT, -39.9);
       const reel = (x0, z0, x1, z1, y) => { P.latt(ME, [x0, y + 1.1, z0], [x1, y + 1.1, z1], .05); P.latt(ME, [x0, y + .6, z0], [x1, y + .6, z1], .03); const m = Math.ceil(Math.hypot(x1 - x0, z1 - z0) / 1.5); for (let i = 0; i <= m; i++) { const x = x0 + (x1 - x0) * i / m, z = z0 + (z1 - z0) * i / m; P.latt(ME, [x, y, z], [x, y + 1.1, z], .04); } K.takista(Math.min(x0, x1) - .08, y - .3, Math.min(z0, z1) - .08, Math.max(x0, x1) + .08, y + 1.2, Math.max(z0, z1) + .08); };
+      { const kald = (x, z) => K2.Y(x, z) + Math.max(0, yT - K2.Y(x, z)) * Math.min(1, Math.max(0, (-35 - z) / 5));
+        K.pind(2, -40.05, 12.4, -35, kald);
+        for (let x = 2; x < 12; x += 2) for (let z = -40; z < -35; z += 1) { const p = (u, v) => [u, kald(u, v) + .05, v]; P.nel(ME2, p(x, z + .92), p(x + 2, z + .92), p(x + 2, z), p(x, z)); }
+        for (let z = -40; z < -35; z += 1) P.nel(ME, [2, K2.Y(2, z) - .1, z], [2, K2.Y(2, z + 1) - .1, z + 1], [2, kald(2, z + 1) + .05, z + 1], [2, kald(2, z) + .05, z]), P.nel(ME, [2, K2.Y(2, z + 1) - .1, z + 1], [2, K2.Y(2, z) - .1, z], [2, kald(2, z) + .05, z], [2, kald(2, z + 1) + .05, z + 1]);
+        P.latt(ME, [2, yT + 1.1, -40], [2, K2.Y(2, -37) + 1.2, -37], .05); P.latt(ME, [2, kald(2, -37), -37], [2, K2.Y(2, -37) + 1.2, -37], .045);
+        K.takista(1.9, K2.Y(2, -40) - .5, -40, 2.08, yT + 1.1, -37); }
       reel(2, -43, 7.9, -43, yT); reel(2, -43, 2, -40, yT); reel(12.4, -42, 12.4, -40, yT); reel(10.1, -42, 12.4, -42, yT);
       for (let i = 0; i < n; i++) {
         const y0 = yT - i * d, y1 = y0 - d, A = !(i % 2), x = A ? AX : BX, x0 = x - 1.1, x1 = x + 1.1, za = A ? -42 : -50, zb = A ? -50 : -42;

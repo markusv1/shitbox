@@ -79,7 +79,7 @@
         for (const z of [-3, 1, 5]) { B(x1 - .05, F + .9, z - .8, x1 - .02, F + 3, z + .8, VA); B(x1 - .07, F + 1.05, z - .65, x1 - .05, F + 2.85, z + .65, 0x9ac0d8); B(x1 - .09, F + 1.05, z - .03, x1 - .07, F + 2.85, z + .03, VA); }
         B(x0, F, 1.3, x0 + .06, F + 2.6, 2.7, PUU); K.uks(x0 + .1, 2, H2, { to: 'saal', label: 'Mine aulasse', y: F, w: 1.3 });
         K.asi('tahvel', 10.5, z0 + .12, 0, { y: F });
-        for (const x of [8.6, 10.6, 12.6]) for (const z of [0, 2.2, 4.4]) K.asi('koolipink', x, z, PI, { y: F });
+        for (const x of [8.6, 10.6, 12.6]) for (const z of [0, 2.2, 4.4]) K.asi('koolipink', x, z, PI, { y: F }); for (const q of K.raam.asjad) if (q.n == 'koolipink') q.h = 1.3;
         K.asi('raamaturiiul', 7.4, z1 - .25, PI, { y: F }); K.asi('ahi', x0 + .6, -4.2, 0, { y: F }); K.valgus(10.5, F + H - .4, 1, 0xfff4dc, 7, 14);
         const op = K.inimene({ x: 12.4, z: -3.2, y: F, a: -.3, nimi: 'Õpetaja Ruth', pose: 'seisab', look: { top: 0x6a3a5a, hair: 0x6a4a2a, glasses: 1, age: 48, female: 1 }, jutt: ['istu. mitte sinna', 'näts suust ja opel hoovist', 'kodutöö v', 'viimane pink on kinni pandud'] });
         K.tegu({ id: 'vasta', x: 12.4, z: -1.8, y: F, r: 1.2, label: 'Vasta küsimusele', fn: () => { const g = G(), n = K.o.vasta = (K.o.vasta || 0) + 1; g.say(op, ['mitu sammast maja ees on v', 'kes mõisa ehitas v', 'mis on seitse korda kaheksa v'][(n - 1) % 3], 2.4); g.hiljem?.(2.5, () => g.say(g.P, ['neli. ma lugesin autost', 'ehitajad', 'palju'][(n - 1) % 3], 2.2)); if (n == 3) g.add(90, 'vastasid kolm korda järjest'); } });

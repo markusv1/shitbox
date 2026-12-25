@@ -123,7 +123,7 @@
       K.takista(-14.6, -4, -13.8, -10.15, H, -7); K.ring(TX, TZ, TR - .15, -4, TH);
       for (const x of [-7.62, 10.82]) { K.pind(x - 2, 12, x + 2, 14.3, .12); K.pind(x - 2.2, 14.3, x + 2.2, 14.7, -.04); }
       K.uks(-7.62, 12.2, 0, { to: 'esik', label: 'Astu lossi', w: 1.9 });
-      const vaht = K.inimene({ x: -2.5, z: 12.6, a: -.4, nimi: 'majahoidja Arvi', pose: 'seisab', jutt: ['juga on sealpool, kuulata', 'torni kohv on kange', 'see uks vasakul on lukus', 'lossi ümber ei pissita, palun', 'vanasti oli siin raketivägi, nüüd kohv'], look: { top: 0x2c3a2e, hair: 0xb8b8b8, age: 63 } });
+      const vaht = K.inimene({ x: -2.5, z: 12.6, y: K.G?.W?.ground ? K.G.W.ground(...K.linna(-2.5, 12.6)) - K.g.position.y : 0, a: -.4, nimi: 'majahoidja Arvi', pose: 'seisab', jutt: ['juga on sealpool, kuulata', 'torni kohv on kange', 'see uks vasakul on lukus', 'lossi ümber ei pissita, palun', 'vanasti oli siin raketivägi, nüüd kohv'], look: { top: 0x2c3a2e, hair: 0xb8b8b8, age: 63 } });
       K.tegu({ id: 'uks2', x: 10.82, z: 13, r: 1.5, label: 'Koputa uksele', fn() { heli(K, 'kolks'); ytle(K, vaht, jargmine(K, 'kop', ['seal magab sviit', 'teine uks, sõber', 'koputad nagu inkasso'])); kord(K, 'kopp', 30, 'koputasid lossi uksele'); } });
       K.tegu({ id: 'vapp', x: 1.6, z: 11.5, r: 1.8, label: 'Loe silti', fn() { ytle(K, null, jargmine(K, 'silt', ['1833. vanem kui mu auto', 'loss. minul on korter', 'torn on taga vasakul nurgas'])); } });
       let paev = -1; K.tick(() => { const d = World.paevas ?? 1; if (Math.abs(d - paev) > .01) { paev = d; if (!K.G?.P?.f) MA.emissiveIntensity = .06 + (1 - d) * .6; } });

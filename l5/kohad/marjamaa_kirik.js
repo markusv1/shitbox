@@ -86,7 +86,7 @@
       K.uks(-.25, 24.5, 0, { to: 'kirik', label: 'Astu kirikusse', w: 2.2 });
       const vaht = K.inimene({ x: 4.6, z: 29, y: maa(4.6, 29), a: -.4, nimi: 'kirikuvaht Arvo', pose: 'seisab', jutt: ['seinad on paksemad kui sina', 'torn on viltu keskelt väljas', 'enne sõda oli kindlus', 'kivimüüril ära istu', 'astu sisse, uks käib'], look: { top: 0x39424a, hair: 0xb8b8b8, age: 71 } });
       K.tegu({ id: 'torn', x: -6, z: 29, y: maa(-6, 29), r: 2, label: 'Vaata torni', fn: () => { const g = G(), n = o.torn = (o.torn || 0) + 1; g.say(g.P, ['kael jäi kangeks', 'ikka viiskümmend meetrit', 'kes sinna üles ronis'][(n - 1) % 3], 2.2); if (n == 1) g.add(40, 'vaatasid torni tipuni'); if (n == 3) g.say(vaht, 'mitte sina, unusta ära', 2.4); } });
-      K.tegu({ id: 'muur', x: -10.2, z: 6, y: maa(-10.2, 6), r: 2.6, label: 'Katsu müüri', fn: () => { const g = G(); g.say(g.P, K.pick(['kaks meetrit kivi', 'siit läbi ei sõida', 'opel jääks alla']), 2.4); if (!o.muur) { o.muur = 1; g.add(30, 'katsusid kindlusemüüri'); } } });
+      K.tegu({ id: 'muur', x: -10.2, z: 6, y: maa(-10.2, 6), r: 2.6, label: 'Katsu ust', fn: () => { const g = G(); g.say(g.P, K.pick(['lukus. muidugi', 'kaks meetrit kivi', 'siit läbi ei sõida', 'opel jääks alla']), 2.4); if (!o.muur) { o.muur = 1; g.add(30, 'katsusid kindlusemüüri'); } } });
     },
     kauge(K) { World.ground(-17131.3, 57728.3); const P = Pliiats(K); kere(P, 0); P.lopp(); },
     sees: {
@@ -96,7 +96,7 @@
         const tegu = (id, x, z, label, fn, r = 1.5, y = 0) => K.tegu({ id, x, z, y, r, label, fn });
         K.pind(-6, -15, 6, 15.2, 0); K.pind(-2.6, 15, 2.6, 23.2, 0); K.pind(-6, -15, 6, -7, (x, z) => z < -7.6 ? .34 : .17);
         for (let i = 0; i < 12; i++) for (let j = 0; j < 8; j++) P.nel((i + j) % 2 ? PO : 0x999386, [-6 + i, 0, 15 - j * 2.75], [-5 + i, 0, 15 - j * 2.75], [-5 + i, 0, 12.25 - j * 2.75], [-6 + i, 0, 12.25 - j * 2.75]);
-        for (let j = 0; j < 4; j++) P.nel(j % 2 ? PO : 0x999386, [-2.6, 0, 23.2 - j * 2], [2.6, 0, 23.2 - j * 2], [2.6, 0, 21.2 - j * 2], [-2.6, 0, 21.2 - j * 2]);
+        for (let j = 0; j < 4; j++) P.nel(j % 2 ? PO : 0x999386, [-2.6, 0, 23.2 - j * 2.05], [2.6, 0, 23.2 - j * 2.05], [2.6, 0, 21.15 - j * 2.05], [-2.6, 0, 21.15 - j * 2.05]);
         for (const [z, y] of [[-7, .17], [-7.6, .34]]) { sein(P, RO, -6, z, 6, z, y - .17, y); P.nel(0xc4bcab, [-6, y, z], [6, y, z], [6, y, -15], [-6, y, -15]); }
         // long walls, the east wall with its window, the west wall with the way through the tower
         sein(P, SE, -6, 15, -6, -15, 0, 9); sein(P, SE, 6, -15, 6, 15, 0, 9); sein(P, SE, -6, -15, 6, -15, 0, 14);

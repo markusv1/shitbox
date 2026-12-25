@@ -79,9 +79,9 @@
       const [mx, mz] = W.mid, ette = mz > 3 && abs(mx) > 10; if (far) return;
       if (ette || mz < -7) { const n = floor(W.L / 3.6); for (let j = 0; j < n; j++) aken(W, W.L / 2 + (j - (n - 1) / 2) * 3.5); }
       else if (abs(mz - 3.8) < .1 && abs(mx) < 1) { for (const t of [1.6, 6.4, 11.6, 16.4]) aken(W, t); uks(W, 4, 1.4); uks(W, 14, 1.4); } });
-    // the stable gate on the west end, a door on the east end
+    // the stable gate on the west end, windows on the east end
     { const W = lai(P, [-29.4, -7.2], [-29.4, 7.2]); uks(W, W.L / 2, 3, 3); for (let i = 0; i < 9; i++) { const a = i / 8 * PI; W.r(0x9a5a40, W.L / 2 - cos(a) * 1.85 - .22, W.L / 2 - cos(a) * 1.85 + .22, 2.55 + sin(a) * .8, 2.85 + sin(a) * .8, .14); } for (const t of [2.5, W.L - 2.5]) aken(W, t); }
-    { const W = lai(P, [30.7, 7.2], [30.7, -7.2]); uks(W, W.L / 2); for (const t of [3, W.L - 3]) aken(W, t); }
+    { const W = lai(P, [30.7, 7.2], [30.7, -7.2]); for (const t of [3, W.L / 2, W.L - 3]) aken(W, t); }
     // the half-hipped roof
     const x0 = -30.2, x1 = 31.5, z0 = -8.1, z1 = 8.1, yh = 7, e = 3.2, q = (HARI - yh) / (HARI - YR) * z1;
     P.f(KATUS, [x0, YR - .1, z1], [x1, YR - .1, z1], [x1, yh, q], [x1 - e, HARI, 0], [x0 + e, HARI, 0], [x0, yh, q]); P.f(KATUS, [x1, YR - .1, z0], [x0, YR - .1, z0], [x0, yh, -q], [x0 + e, HARI, 0], [x1 - e, HARI, 0], [x1, yh, -q]);

@@ -34,20 +34,20 @@ const Ema = (() => {
   const HEARD = [[/peereta|kuses|haise/i, 'haises'], [/jalg/i, 'jalg'], [/raha|viie|bensu|bitcoin|aktsia|maksab/i, 'maksab'], [/magan|magama|zzz|RRHH|HHRR|krhhh/i, 'norskab'], [/liha|valku|toitu|kõht/i, 'syya'], [/muss|laula/i, 'muusika'], [/vaata, /, 'mets'], [/ment|SEIS$/i, 'ment'], [/juua|õlu|laudur|longero|shot|tervis/i, 'joob'], [/sõida|gaas|rooli/i, 'soit']];
   const pick = a => a[Math.random() * a.length | 0], rnd = (a, b) => a + Math.random() * (b - a);
   // q.say, q.free(o) (alive, near enough and not talking), q.alx() who he is now, q.boys() [id, o] around him, q.drunk(), q.place() a list name or nothing, q.quiet() no jokes in this scene;
-  // where he has few lines of his own: q.plain() an ordinary line or nothing, q.rare makes his jokes rarer
+  // q.olnud(line) said a short while ago (level 4: ten minutes), when all are he says nothing; where he has few lines of his own: q.plain() an ordinary line or nothing, q.rare makes his jokes rarer
   function make(q) {
     const old = []; let wait = null, ansT = 6, repT = 10, plT = rnd(9, 16), last = '', own = false;
-    const fresh = l => { const f = l.filter(x => !old.includes(x)), x = pick(f.length ? f : l.length > 1 ? l.filter(y => y != old[old.length - 1]) : l); old.push(x); if (old.length > 6) old.shift(); return x; };
-    const one = k => { const l = LINES[Math.random() < (q.drunk() ? .3 : .05) ? 'tais' : k], left = l.filter(x => !old.includes(x)); return fresh(left.length ? l : LINES.suva); };
-    const speak = (o, x) => { own = true; q.say(o, x, 2.6); own = false; };
+    const fresh = l0 => { const l = q.olnud ? l0.filter(x => !q.olnud(x)) : l0; if (!l.length) return ''; const f = l.filter(x => !old.includes(x)), x = pick(f.length ? f : l.length > 1 ? l.filter(y => y != old[old.length - 1]) : l); old.push(x); if (old.length > 6) old.shift(); return x; };
+    const one = k => { const l = LINES[Math.random() < (q.drunk() ? .3 : .05) ? 'tais' : k], left = l.filter(x => !old.includes(x)); return fresh(left.length ? l : LINES.suva) || fresh(LINES.suva); };
+    const speak = (o, x) => { if (!x) return; own = true; q.say(o, x, 2.6); own = false; };
     const joke = o => { last = 'ema'; if (repT > 0 || wait || Math.random() < .3) return; const b = q.boys().filter(([id, g]) => REPLY[id] && g !== o); if (!b.length) return; const [id, g] = pick(b); repT = rnd(22, 38); wait = { t: 2.1, o: g, x: () => fresh(REPLY[id]) }; };
     return {
       // every bubble passes here first: gives back what is really said
       said(o, x) {
-        const a = q.alx(); if (!a || q.quiet()) { if (o === a) last = x; return x; } if (o === a) { if (!own && !MINE.has(x) && !q.me() && WHEN.has(x) && (x == last || Math.random() < .42 / (q.rare || 1))) x = one(WHEN.get(x)); if (MINE.has(x)) joke(o); last = x; return x; }
+        const a = q.alx(); if (!a || q.quiet()) { if (o === a) last = x; return x; } if (o === a) { if (!own && !MINE.has(x) && !q.me() && WHEN.has(x) && (x == last || Math.random() < .42 / (q.rare || 1))) x = one(WHEN.get(x)) || x; if (MINE.has(x)) joke(o); last = x; return x; }
         if (!own && !wait && ansT <= 0 && q.boys().some(([, g]) => g === o) && Math.random() < .5) { ansT = rnd(14, 26) * (q.rare || 1); const k = HEARD.find(h => h[0].test(x))?.[1] || 'vastus'; wait = { t: 1.9, o: a, x: () => one(k) }; } return x;
       },
-      swear: (l, x = pick(l)) => q.alx() && q.me() && (x == last || Math.random() < .45) ? fresh(LINES.vannub) : x,
+      swear: (l, x = pick(l)) => q.alx() && q.me() && (x == last || Math.random() < .45) ? fresh(LINES.vannub) || x : x,
       tick(dt) {
         ansT -= dt; repT -= dt; plT -= dt; const a = q.alx(); if (!a || q.quiet()) { wait = null; return; }
         if (wait) { if ((wait.t -= dt) <= 0) { const w = wait; wait = null; if (q.free(w.o)) speak(w.o, w.x()); } return; }

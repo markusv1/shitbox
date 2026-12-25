@@ -75,7 +75,7 @@
       { const x = 6.8, z = 9.5, y = g(x, z); for (const d of [-1.2, 1.2]) K.box(x + d - .06, y - .3, z - .06, x + d + .06, y + 1.5, z + .06, K.mat(0x5a4028)); const s = K.silt('ANGLA TUULIKUD', 2.8, .55, { bg: '#f1ebda', fg: '#3a2416' }); s.position.set(x, y + 1.5, z + .08); K.g.add(s); }
       K.tick(dt => { for (const [o, v] of tiirud) o.rotation.z += v * dt; });
       K.uks(0, 4.5, 0, { to: 'veski', label: 'Astu veskisse', w: 1.6 });
-      for (const [x, z, a] of [[-5, 8, .4], [9, -20, -PI / 2]]) { K.asi('pink', x, z, a, { y: g(x, z) }); K.iste(x, z, a, { h: .45, y: g(x, z) }); }
+      for (const [x, z, a] of [[-5, 8, .4], [4.4, -22, -PI / 2]]) { K.asi('pink', x, z, a, { y: g(x, z) }); K.iste(x, z, a, { h: .45, y: g(x, z) }); }
       const moldr = K.inimene({ x: 3, z: 7.5, y: g(3, 7.5), a: -.3, nimi: 'mölder Ants', pose: 'seisab', jutt: ['viis tuulikut, üks tuul', 'neli pukki ja üks hollandlane', 'pukki keeratakse tervenisti tuulde. selg ütleb', 'kunagi oli siin terve rida veskeid', 'leiba küpsetad sees, mine aga', 'tiiva alla ära jää seisma, mütsid lähevad'], look: { top: 0x55503e, hair: 0xd0d0d0, age: 66 } });
       K.tegu({ id: 'loe', x: -3, z: -8, y: g(-3, -8), r: 4, label: 'Loe tuulikuid', fn: () => { const n = K.o.loe = (K.o.loe || 0) + 1; K.G.say(K.G.P, ['üks kaks kolm neli viis', 'ikka viis', 'kuues on mu peas'][Math.min(2, n - 1)], 2.4); if (n == 1) K.G.add(30, 'lugesid tuulikud üle'); if (n == 3) K.G.say(moldr, 'mine söö midagi', 2.4); } });
     },
