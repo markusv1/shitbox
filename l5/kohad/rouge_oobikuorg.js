@@ -32,12 +32,10 @@
       torn(K, g0 - .3); pesa(K, Y1, 3.4); pesa(K, Y2, 2.8); K.mesh(new T.SphereGeometry(.65, 10, 8).scale(1, 1.3, 1), M(KULD), 0, 28.7, 0);
       for (let i = 0; i < 6; i++) { const a = i / 6 * PI * 2; tala(K, ring(a, .9, 27.6), ring(a + .8, .5, 28.3), .06, OKS, 4); }
       K.uks(0, .6, 0, { to: 'pesa1', label: 'Roni torni', y: g0 });
-      // the board and a bench at the foot
       { const h = maa(4, 3); box(3.2, h - .5, 2.95, 3.32, h + 1.5, 3.05, TUME); box(4.68, h - .5, 2.95, 4.8, h + 1.5, 3.05, TUME); box(3.2, h + .8, 2.94, 4.8, h + 1.9, 3.04, PUIT, false); silt(K, 'PESAPUU\nÖÖBIKUORG', 1.5, .8, 4, h + 1.35, 3.07);
         nali(K, 'tahvel', 4, 3.8, 'Loe tahvlit', ['28 meetrit, kaks pesa', 'muna on kullast, peaaegu', 'ööbik laulab mais, praegu vaikib', 'all orus töötab veeoinas'], { y: h, add: 'lugesid tahvli läbi' }); }
       { const h = maa(-4, 3.5); box(-5, h + .4, 3.3, -3, h + .48, 3.75, PUIT, false); box(-5, h + .5, 3.75, -3, h + .95, 3.83, PUIT, false); for (const x of [-4.9, -3.2]) box(x, h - .4, 3.35, x + .1, h + .4, 3.7, TUME, false); K.takista(-5, h, 3.3, -3, h + .48, 3.83); K.iste(-4, 3.5, PI, { h: .48, y: h });
         nali(K, 'oobik', -2.6, 2.4, 'Kuula ööbikut', ['tšiuh tšiuh, ei, see on mu kõht', 'ööbik on lõunas, tark lind', 'laulan ise: LA LA LAAA', 'kajakas eksis ära'], { y: maa(-2.6, 2.4), heli: 'kajakas', add: 'esinesid orule', p: 30 }); }
-      // the water rams by the spring, a wooden platform over the wet
       const h = Math.max(maa(OX - 2, OZ - 2), maa(OX + 2, OZ - 2), maa(OX - 2, OZ + 2), maa(OX + 2, OZ + 2), maa(OX, OZ)), d = .15;
       K.box(OX - 3, h - 3.5, OZ - 2.5, OX + 3, h + d, OZ + 2.5, M(PUIT), false); K.pind(OX - 3, OZ - 2.5, OX + 3, OZ + 2.5, h + d);
       for (let x = OX - 2.6; x < OX + 3; x += .55) box(x, h + d, OZ - 2.5, x + .04, h + d + .01, OZ + 2.5, TUME, false);
@@ -53,7 +51,6 @@
       nali(K, 'oinas', OX - 1.4, OZ - .3, 'Kuula veeoinast', ['tõks, tõks, tõks', 'pumpab vett ilma elektrita', 'töötab paremini kui mina', 'oinas nagu mu onu'], { y: h + d, heli: 'tilk', add: 'kuulasid veeoinast', p: 40 });
       nali(K, 'allikas', OX + 1.4, OZ + 1.2, 'Joo allikavett', ['külm, hambad valutavad', 'parim vesi, maitsetu', 'konn vaatas kõrvalt'], { y: h + d, fx: 'gulp', add: 'jõid Rõuge vett', p: 30 });
       nali(K, 'jalg', OX + .2, OZ + 1.6, 'Kasta jalg vette', ['AI, JÄÄ', 'varbad läksid ära', 'sokk jäi märjaks, muidugi'], { y: h + d, fx: 'splash', add: 'karastasid ühte jalga', p: 25 });
-      // signs down the path
       for (const [x, z, t] of [[-3, -3.5, 'VEEOINAD ↙'], [OX + 8, OZ - 6, 'OINAD 10 M']]) { const y = maa(x, z); box(x - .06, y - .4, z - .06, x + .06, y + 1.5, z + .06, TUME); silt(K, t, 1.3, .35, x, y + 1.55, z + .08); }
     },
     sees: {

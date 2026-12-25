@@ -6,7 +6,6 @@
     const g = K.G, o = K.o; if (hind && !g.maksa?.(hind)) return g.say(g.P, 'raha sai otsa', 2);
     const n = o[id] = (o[id] || 0) + 1; if (fx) g.fx?.(fx); if (heli) g.varu?.helid?.mangi(heli, g.P?.p?.x, g.P?.p?.z, .8);
     g.say(kes?.() || g.P, read[(n - 1) % read.length], 2.4); if (add && n == 1) g.add(p, add); } });
-  // the tower as it is seen from outside; inside the high rooms it is drawn again, up to where one stands
   const keha = (K, kuni = 99, kova = true) => {
     const M = c => K.mat(c), box = (a, b, c, d, e, f, m, s = kova) => K.box(a, b, c, d, e, f, M(m), s);
     box(CX - 3.5, -2, -3.6, CX + 3.5, Math.min(21.6, kuni), 3.6, VALGE);
@@ -36,7 +35,6 @@
     valis(K) {
       const M = c => K.mat(c), box = (a, b, c, d, e, f, m, s = true) => K.box(a, b, c, d, e, f, M(m), s);
       keha(K); ylemine(K, false);
-      // the glass café in the two wings
       for (const [x0, x1] of [[-7.6, CX - 3.5], [CX + 3.5, 7.7]]) { box(x0, -2, -3.6, x1, .15, 3.6, HALL, false); box(x0 + .06, .15, -3.54, x1 - .06, 3.7, 3.54, KL); for (let x = x0; x <= x1 + .01; x += (x1 - x0) / Math.round((x1 - x0) / 1.1)) for (const z of [-3.6, 3.6]) box(x - .05, .15, z - .06, x + .05, 3.7, z + .06, VALGE, false); for (let z = -3.6; z <= 3.61; z += 1.2) for (const x of [x0 + .05, x1 - .05]) box(x - .06, .15, z - .05, x + .06, 3.7, z + .05, VALGE, false); }
       box(4.1, 0, 3.55, 5.5, 2.4, 3.66, TUME, false); box(4.75, .1, 3.66, 4.83, 2.3, 3.7, VALGE, false);
       box(CX - .7, 0, 5.56, CX + .7, 2.5, 5.66, 0x6a4a30, false); box(CX - .75, 0, -3.68, CX + .75, 2.4, -3.58, 0x9aa4aa, false); box(CX - .02, 0, -3.72, CX + .02, 2.4, -3.68, TUME, false);
