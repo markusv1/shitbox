@@ -1,5 +1,5 @@
 // Bachelor party, step 1: the contest in HC Gym. Five lifts, each with its own thumb trick: rhythm, balance of the bar, tension and letting go, small corrections, tempo against cheating.
-// The groom is always Torja (poissmees.js sees to it): the bench is his, the pull-up bar is not. torja: how much easier each lift is for him.
+// The groom is always Torja (poissmees.js sees to it). torja: how much easier each lift is for him. What the others can do comes from G.jaks (level4.js).
 // Saved in G.varu.pidu.o('joud'): { i event, tul { event: { who: result } }, pt { who: points }, ok, out place when the hall is shut }. Hands on .s.punktid and .s.voit. For tests: G.varu.voistlus.
 Samm.joud = G => {
   const { T, V, M, mat, mesh, cyl, sph, clamp, rnd, pick, P } = G, H = Math.PI, BOYS = ['habe', 'kerb', 'euro', 'vargas', 'boge'], sin = Math.sin, cos = Math.cos, cap1 = s => s[0].toUpperCase() + s.slice(1);
@@ -7,19 +7,20 @@ Samm.joud = G => {
   let mem = {}; const o = () => { const s = G.varu?.pidu?.o?.('joud') || mem; s.i ??= 0; s.tul ??= {}; s.pt ??= {}; return s; };
 
   // ---------- the five lifts. off: how far each lifter stands from the middle, tul: what each of them can do, vastas: who lifts beside Torja
+  const oskus = f => Object.fromEntries(BOYS.map(id => [id, f(G.jaks(id))])), kangil = (kg, ...piir) => oskus(j => kg.reduce((a, k, i) => j.raud >= piir[i] ? k : a, 0));
   const ALAD = [
-    { id: 'louatomme', nimi: 'Lõuatõmbed', yh: 'korda', off: .82, kg: [0, 10, 25], max: 12, vastas: 'boge', torja: .7, tul: { boge: 10, euro: 9, vargas: 7, kerb: 5, habe: 4 }, juht: 'vajuta kui täpp on rohelises', nupp: ['TÕMBA'] },
-    { id: 'lamades', nimi: 'Lamades surumine', yh: 'kg', off: 1.22, kg: [80, 120, 160], max: 160, vastas: 'euro', torja: 1.25, tul: { habe: 160, euro: 120, kerb: 120, boge: 80, vargas: 0 }, juht: 'hoia mõlemat, lase lahti see pool mis on kõrgemal', nupp: ['VASAK', 'PAREM'] },
-    { id: 'trap', nimi: 'Trap bar jõutõmme', yh: 'kg', off: 1.15, kg: [140, 200, 260], max: 260, vastas: 'kerb', torja: 1.1, tul: { kerb: 260, habe: 200, boge: 200, euro: 140, vargas: 140 }, juht: 'hoia all, lase lahti rohelises. siis oota kohtunikku', nupp: ['PINGUTA'] },
-    { id: 'planche', nimi: 'Planche', yh: 's', off: 1.05, kg: [5, 5, 5], max: 15, vastas: 'vargas', torja: .92, tul: { vargas: 12, euro: 9, boge: 7, habe: 3, kerb: 2 }, juht: 'väiksed vajutused, hoia täpp keskel', nupp: ['TAHA', 'ETTE'] },
-    { id: 'biitseps', nimi: 'Biitseps', yh: 'korda', off: .85, kg: [30, 40, 50], max: 12, vastas: 'euro', torja: 1.1, tul: { euro: 10, habe: 9, kerb: 7, vargas: 5, boge: 4 }, juht: 'hoia ja lase, püsi rohelises. seljaga ainult siis kui kohtunik ei vaata', nupp: ['SELJAGA', 'KÕVERDA'] }
+    { id: 'louatomme', nimi: 'Lõuatõmbed', yh: 'korda', off: .82, kg: [0, 10, 25], max: 12, vastas: 'boge', torja: 1.05, tul: oskus(j => Math.round(j.keha * 10)), juht: 'vajuta kui täpp on rohelises', nupp: ['TÕMBA'] },
+    { id: 'lamades', nimi: 'Lamades surumine', yh: 'kg', off: 1.22, kg: [80, 120, 160], max: 160, vastas: 'euro', torja: 1.4, tul: kangil([80, 120, 160], .4, .7, .9), juht: 'hoia mõlemat, lase lahti see pool mis on kõrgemal', nupp: ['VASAK', 'PAREM'] },
+    { id: 'trap', nimi: 'Trap bar jõutõmme', yh: 'kg', off: 1.15, kg: [140, 200, 260], max: 260, vastas: 'vargas', torja: 1.2, tul: kangil([140, 200, 260], .4, .7, .98), juht: 'hoia all, lase lahti rohelises. siis oota kohtunikku', nupp: ['PINGUTA'] },
+    { id: 'planche', nimi: 'Planche', yh: 's', off: 1.05, kg: [5, 5, 5], max: 15, vastas: 'boge', torja: 1.05, tul: oskus(j => Math.max(1, Math.round(j.keha * 11 - 1.4))), juht: 'väiksed vajutused, hoia täpp keskel', nupp: ['TAHA', 'ETTE'] },
+    { id: 'biitseps', nimi: 'Biitseps', yh: 'korda', off: .85, kg: [30, 40, 50], max: 12, vastas: 'euro', torja: 1.2, tul: oskus(j => Math.round(j.raud * 10)), juht: 'hoia ja lase, püsi rohelises. seljaga ainult siis kui kohtunik ei vaata', nupp: ['SELJAGA', 'KÕVERDA'] }
   ], ASEND = ['põlved kõhus', 'jalad laiali', 'täitsa sirge'], ala = () => ALAD[Math.min(4, o().i)], raskus = (a, r) => a.id == 'planche' ? ASEND[r] : a.id == 'louatomme' ? r ? `ketas +${a.kg[r]} kg` : 'oma keha' : a.kg[r] + ' kg', jou = a => a.torja;
 
   // ---------- the lines. A plain line is said by anybody watching, [who, line] only by him
   const L = {
     kogu: [['kerb', 'nonii peigmees, aeg surra'], ['P', 'viis ala ja siis viis shotti'], ['P', 'ma söön ainult seda mis enne jooksis'], ['kerb', 'ma tulin ainult dušši alla'], ['vargas', 'kus siin baar on'], ['euro', 'panin sinu kaotuse peale kaks tonni'], ['boge', 'äratage kui läbi on'], ['geg', 'mina loen, mul pole dressikaid'], ['vargas', 'kes viimane on see kannab kõik kotid'], ['vargas', 'eile tegin trenni, kukkusin trepist'], ['kerb', 'mantel jääb selga, mul on siin asjad'], ['euro', 'ma ei higista, ma lekin raha'], ['boge', 'siin haiseb nagu mu tuba']],
     louatomme: {
-      algus: [['P', 'ma kaalun nagu garaaž, ärge vaadake'], ['geg', 'poolik ei loe, poolik on õlu'], ['kerb', 'kes selle toru nii üles pani'], ['vargas', 'ma rippusin eile balkonil, sama asi'], ['euro', 'mul on kindad, kuna mul on raha'], ['boge', 'ma puhkan siin toru küljes']],
+      algus: [['P', 'ma kaalun nagu garaaž, nüüd vaadake'], ['geg', 'poolik ei loe, poolik on õlu'], ['kerb', 'kes selle toru nii üles pani'], ['vargas', 'ma rippusin eile balkonil, sama asi'], ['euro', 'mul on kindad, kuna mul on raha'], ['boge', 'ma puhkan siin toru küljes']],
       hea: ['lõug üle, võlad ka', 'KOGU SIKUPILLI NÄEB LÕUGA', 'läheb nagu Lasna lift', 'nii põgenetakse pulmast', 'kle ta lendab', ['boge', 'SELG NAGU GARAAŽIUKS'], ['P', 'toru, sa oled järgmine'], ['euro', 'graafik läheb üles'], ['kerb', 'nii saab mu katusele ka']],
       halb: ['see oli krambihoog', 'ripud nagu märg sokk', 'kiigu kodus', 'siit saaks lampi vahetada', 'lõug, mitte lõust', ['geg', 'poolik'], ['geg', 'seda ma ei näinud'], ['vargas', 'pesu kuivab kiiremini'], ['P', 'maa ei lase mind lahti'], ['P', 'mu habe jäi toru vahele']],
       vastane: { boge: ['ma magan siin', 'siin on hea tuul', 'peksate kotti v, mul on uni', 'zzz... üheksa'] },
@@ -29,7 +30,7 @@ Samm.joud = G => {
       algus: [['P', 'see ketas on mu kõrvarõngas'], ['P', 'ma söön hommikuks rohkem'], ['geg', 'puuduta rinda, muidu ei loe'], ['vargas', 'lõpuks saab pikali'], ['boge', 'miks see voodi nii kitsas on'], ['kerb', 'ma julgestan, üks käsi hoiab suitsu'], ['euro', 'kang on ainult laenuks']],
       hea: ['SURU NAGU VÕLGA', 'kerge nagu tühi kast', 'kutsu kiropraktik, kang sai haiget', 'RIND ON SOE', ['vargas', 'NII SURUTAKSE ÄMMA AUTOT'], ['P', 'mm soojendus'], ['P', 'kas kang on üldse peal'], ['kerb', 'ma ei teinud midagi, ausalt'], ['boge', 'ta tõusis enne mind üles']],
       halb: ['vasak käsi on puhkusel', 'kang läheb koju', 'viltu nagu mu elu', 'LOOD, MITTE LIUGU', 'üks pool on kaine', ['kerb', 'TEINE KÄSI KA, MÕTLE TALLE'], ['vargas', 'mul on ka maailm viltu'], ['euro', 'turg on tasakaalust väljas']],
-      vastane: { euro: ['surun ainult plussi', 'ülejäänu surun sügisel', 'rinnalt tõuseb, kontol langeb'] },
+      vastane: { euro: ['surun ainult plussi', 'ülejäänu surun sügisel', 'rinnalt tõuseb, kontol langeb'] }, null: ['võtke kang mu pealt ära, suits kustub', 'ma puhkan siin all', 'ilma ketasteta oli ka raske'],
       labi: ['võtke kang tal pealt ära', 'las olla, ta puhkab', 'nüüd on tal raudtekk', 'tehke talle siia hauakivi', ['kerb', 'ma julgestasin, aga vaimselt']], ketas: ['AI KRT MU VARVAS', 'ketas läks jalutama', 'võtke ta kinni, ta läheb Prismasse'], pokaal: ['pange raskemaks, ta hingab veel']
     },
     trap: {
@@ -38,14 +39,14 @@ Samm.joud = G => {
       vara: ['ilus kummardus', 'see oli jooga', 'kang ei saanud arugi', 'sa lihtsalt tervitasid teda', ['kerb', 'lehm naeraks'], ['boge', 'kas ta juba tõstis v']],
       hilja: ['MIS SEE PRAKS OLI', 'selg saatis tervitusi', 'see tuli teisest otsast', 'AKNAD LAHTI', 'pulmafraki õmblus läks', ['kerb', 'mu kaabu lendas ära'], ['euro', 'see oli krahh']],
       kohtunik: ['ma pole midagi öelnud', 'kes sulle lubas', 'kiire on v'], pett: ['ALL... oota', 'all on pudel', 'oota, ma nühin silma', 'hoia hoia', 'mis see kell on', 'alles eile olin Võrus'],
-      vastane: { kerb: ['suits ka ei värise', 'lehm oli raskem', 'poleks kaabut, tõstaks kaks'] },
+      vastane: { vargas: ['palk oli raskem, ja märg', 'kui lahti tuleb, siis viin koju', 'mobokas'] }, null: ['kes selle põranda külge keevitas', 'lehm aitas ise kaasa', 'ma tõstsin, te vaatasite mujale', 'traktorit on vaja'],
       labi: ['kang jäi, peigmees läks', 'jätke, maa kinni pandud', 'kruvitud põrandasse, ma ütlen'], pokaal: ['ketas juurde, põrand kannatab']
     },
     planche: {
       algus: [['vargas', 'ma seisan iga reede nii'], ['kerb', 'maas on hea, kes maas ikka nii teeb'], ['geg', 'jalg maas on läbi'], ['P', 'mul on ainult ülakeha, see on liiga raske'], ['euro', 'lauaks saad, siis müün su maha'], ['boge', 'padja saaks alla v']],
-      hea: ['TA LENDAB', 'RIIUL ON VALMIS, pange õlled peale', 'kas te näete seda raisk', 'nagu Tallinna laev, ainult kaine', 'tee nii altari ees ka', ['vargas', 'ta on minust ka rohkem laud'], ['euro', 'stabiilne turg'], ['kerb', 'see pole trenn, see on nõidus']],
+      hea: ['TA LENDAB', 'RIIUL ON VALMIS, pange õlled peale', 'kas te näete seda raisk', 'nagu Tallinna laev, ainult kaine', 'tee nii altari ees ka', ['vargas', 'mina oleks juba auk põrandas'], ['euro', 'stabiilne turg'], ['kerb', 'see pole trenn, see on nõidus']],
       halb: ['nagu kits jääl', 'tuul on v', 'kukub, ei kuku, kukub', 'laud on kahe jala peal', 'ta otsib raadiojaama', ['kerb', 'ma puhusin natuke suitsu, sorri'], ['boge', 'ma ei julge vaadata, õnneks magan'], ['P', 'PÕRAND TULEB']],
-      vastane: { vargas: ['maa kõigub, mina ei', 'ma ei kuku, ma olen harjunud', 'kle siit on teine vaade', 'keegi pange mulle kõrs suhu'] },
+      vastane: { boge: ['nii ma valves magangi', 'veri läks pähe, seal oli ruumi', 'tekk peale ja head ööd'] },
       labi: ['nina ees', 'matt andis suud', 'hambad on alles v', 'ilus maandumine, tiivad läksid', 'mustkunst sai otsa', ['geg', 'nina maas loeb ka maasoluks']], pokaal: ['nüüd sirgemaks, sa pole krevett']
     },
     biitseps: {
@@ -204,7 +205,7 @@ body.joudV #toasts{left:12px!important;right:auto!important;bottom:auto!importan
   // ---------- the course of one lift: sisse (what, how, Alusta) -> voor (3 rounds) -> vahe -> kokku (places) -> the next station
   function alusta() {
     const a = ala(); B = alus(a) || { x: P.p.x, y: P.p.y, z: P.p.z, face: P.face, oma: 1, w: 5 }; if (G.S.hand) G.setHand?.(null); const vs = vastane(a);
-    E = { a, r: 0, faas: 'sisse', tf: 0, live: {}, valjas: new Set(), vs, me: { m: man(G.who), q: tyhi(a) }, vsO: { m: man(vs), q: tyhi(a), ph: rnd(0, 2) }, katse: 0, pool: i => all[i].size > 0, vaatab: 1 }; const lp = {}; for (const id of teised()) { const b = a.tul[id], n = a.kg.length; lp[id] = a.yh == 'kg' ? clamp(b + (Math.random() < .2 ? pick([-1, 1]) * (a.kg[1] - a.kg[0]) : 0), id == 'vargas' && a.id == 'lamades' ? 0 : a.kg[0], a.max) : clamp(Math.round(b * rnd(.8, 1.18)), 1, a.max); if (a.yh == 'kg' && id == 'vargas' && a.id == 'lamades') lp[id] = Math.random() < .15 ? 80 : 0; } E.lp = lp;
+    E = { a, r: 0, faas: 'sisse', tf: 0, live: {}, valjas: new Set(), vs, me: { m: man(G.who), q: tyhi(a) }, vsO: { m: man(vs), q: tyhi(a), ph: rnd(0, 2) }, katse: 0, pool: i => all[i].size > 0, vaatab: 1 }; const lp = {}; for (const id of teised()) { const b = a.tul[id], n = a.kg.length; lp[id] = !b ? 0 : a.yh == 'kg' ? clamp(b + (r => r < .35 ? -1 : r > .95 ? 1 : 0)(Math.random()) * (a.kg[1] - a.kg[0]), a.kg[0], a.max) : clamp(Math.round(b * rnd(.75, 1.12)), 1, a.max); } E.lp = lp;
     lava(a); kuula(); lahtiKoik(); ekraan(1); nupud(null); el && (el.M.hidden = true); rivi(true); mangija(); infot(a.nimi, `${raskus(a, 0)}, vastas ${nimi(vs)}`, a.juht); uusKang(E.me, a.id == 'louatomme' ? 0 : a.kg[0]); uusKang(E.vsO, a.id == 'louatomme' ? 0 : a.kg[0]); uusTahvel(); fx('ring'); const x = L[a.id].algus.filter(q => q[0] != G.who); kisaT = 0; hil(.4, () => kisa(x, 1)); hil(2.8, () => kisa(x, 1)); if (o().i == 0) hil(1.6, () => utle(G.who, PEIG.algus, 2));
   }
   let hl = []; const hil = (s, f) => hl.push({ t: s, f });
@@ -233,7 +234,7 @@ body.joudV #toasts{left:12px!important;right:auto!important;bottom:auto!importan
   function labi(hea1, miks) { // the end of a round
     if (E.faas != 'voor') return; const a = E.a, l = L[a.id]; E.faas = 'vahe'; E.tf = 0; E.ok = hea1; nupud(null); el && (el.M.hidden = true); lahtiKoik(); E.vaatab = 1; const kg = a.yh == 'kg', me = PEIG;
     const teine = !hea1 && (kg || a.id == 'planche') && E.katse < (kg ? 1 : 1); E.uuesti = teine; if (hea1) { E.me.room = a.id != 'lamades' ? 1 : 0; valju = 1.3; fx('pick'); vahel(.5, () => hil(.7, () => utle(G.who, uks1(me.hea), 1.8))); } else { E.me.kurb = a.id == 'lamades' || a.id == 'planche' ? 0 : 1; kisaT = 0; const v = miks == 'ketas' ? l.ketas : miks == 'vara' ? l.vara : miks == 'hilja' ? l.hilja : l.labi; hil(.45, () => kisa(v, 1)); vahel(.6, () => hil(2.1, () => utle(G.who, uks1(me.halb), 1.8))); if (teine) { E.katse++; hyyd(kg ? 'VEEL ÜKS KATSE' : 'UUESTI', 1); } } if (a.id == 'louatomme' || hea1 || a.id == 'biitseps') E.me.q = Object.assign(tyhi(a), a.id == 'lamades' ? {} : {});
-    E.viimane = !teine && (E.r >= 2 || !hea1 && (kg || a.id == 'planche' || miks == 'tyhi')); for (const id of teised()) if (id != E.vs) live1(id, E.viimane ? 9 : E.r); if (hea1 && !E.viimane) hil(1.1, () => kisa(l.pokaal, 1)); uusTahvel();
+    E.viimane = !teine && (E.r >= 2 || !hea1 && (kg || a.id == 'planche' || miks == 'tyhi')); for (const id of teised()) if (id != E.vs) live1(id, E.viimane ? 9 : E.r); if (!E.nullis && l.null && G.who != 'kerb' && !E.lp.kerb) { E.nullis = 1; hil(3.1, () => { kisaT = 2; utle('kerb', uks1(l.null), 2.2); }); } if (hea1 && !E.viimane) hil(1.1, () => kisa(l.pokaal, 1)); uusTahvel();
   }
   const live1 = (id, r) => { const a = E.a, v = E.lp[id], n = r > 2 ? v : a.yh == 'kg' ? Math.min(v, a.kg[r]) : Math.min(v, Math.round(a.max / 3 * (r + 1))); E.live[id] = n; if (n >= v && r < 9 && v < (a.yh == 'kg' ? a.kg[r] : a.max / 3 * (r + 1))) E.valjas.add(id); };
   function kokku() { // the places and points of this lift
@@ -257,7 +258,7 @@ body.joudV #toasts{left:12px!important;right:auto!important;bottom:auto!importan
     if (a.id == 'louatomme') { q.on = 1; const T1 = 1.6, n = Math.min(4, Math.max(0, v - r * 4)), i = k / T1 | 0, f = k % T1 / T1; q.sw = .14 * sin(k * 4); if (i >= n) { lv(r * 4 + n); return n < 4 ? jai() : sai(); } q.p = f < .55 ? ease(f / .3) * (f < .3 ? 1 : 1 - ease((f - .3) / .25)) : 0; if (f > .3) lv(r * 4 + i + 1); }
     else if (a.id == 'lamades') { const n = v >= kg ? [2, 2, 1][r] : 1, T1 = 2.8, i = k / T1 | 0, f = k % T1 / T1; if (i >= n) { v >= kg && lv(kg); return v >= kg ? sai() : jai(); } let y = f < .3 ? 1 - ease(f / .3) : v >= kg ? ease((f - .3) / .5) : f < .7 ? .35 * ease((f - .3) / .25) : .35 * (1 - ease((f - .7) / .2)); q.l = clamp(y + (v < kg ? .06 * sin(t * 6) * y : 0), 0, 1); q.r = y; if (v < kg && f > .95) q.l = q.r = 0; }
     else if (a.id == 'trap') { if (v >= kg) { q.p = k < .8 ? 0 : k < 1.7 ? ease((k - .8) / .9) : k < 3.4 ? 1 : 1 - ease((k - 3.4) / .4); q.pinge = k < 1.7 ? 1 : .3; if (k > 1.7) lv(kg); if (k > 3.8) sai(); } else { q.pinge = k < 2.4 ? 1 : 0; q.p = k < 2.4 ? .07 * sin(k * 1.3) : 0; if (k > 2.4) jai(); } }
-    else if (a.id == 'planche') { q.on = 1; q.st = r; const lp = v - r * 5; q.th = .07 * sin(t * 1.9) + (E.vs == 'vargas' ? .08 * sin(t * 3.1) : 0); if (lp <= 0) { q.kukub = 1; q.th = 0; return k > .5 ? jai() : 0; } const s = Math.min(5, k); if (s >= lp && lp < 5) { q.kukub = clamp((k - lp) * 3, 0, 1); lv(v); if (k > lp + .8) { q.kukub = 1; jai(); q.on = 1; } } else { lv(r * 5 + (s | 0)); if (k > 5) sai(); } }
+    else if (a.id == 'planche') { q.on = 1; q.st = r; const lp = v - r * 5; q.th = .07 * sin(t * 1.9); if (lp <= 0) { q.kukub = 1; q.th = 0; return k > .5 ? jai() : 0; } const s = Math.min(5, k); if (s >= lp && lp < 5) { q.kukub = clamp((k - lp) * 3, 0, 1); lv(v); if (k > lp + .8) { q.kukub = 1; jai(); q.on = 1; } } else { lv(r * 5 + (s | 0)); if (k > 5) sai(); } }
     else { const T1 = [3.2, 2.9, 2.6][r], i = k / T1 | 0, n = Math.min(4, Math.max(0, v - r * 4)); q.p = .5 - .5 * cos(k / T1 * 2 * H); q.peegel = 1; if (i >= n && i > 0 || !n) { lv(r * 4 + n); return n < 4 ? jai() : sai(); } if (i) lv(r * 4 + i); q.c = i == 3 && r == 2 ? .6 * q.p : 0; }
   }
   function tick(dt, t) {
