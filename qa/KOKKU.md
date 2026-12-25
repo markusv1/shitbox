@@ -9,10 +9,11 @@ One list per tester next to this file. This page is written by the running sessi
 ## Open, hurts, seen by the tester only unless it says otherwise
 
 - Q5-T1 a jump against the wall of a tunnel lands one on the street above. Checked by the running session at 016c2e7 without a browser: walking stays at 50.6, one jump ends at 53.7, the ground above. Steps in q5.md.
-- Q7-1 graphics buffers leak while driving, about 290 buffers and 10 MB every 5 minutes: `kaugNah` in linn.js replaces the index of a geometry, three.js never frees the old one. Cause read in the code by the running session; with a trial cure the buffers stay level (779, 779, 801 over 3 rounds, Q7's run). Being mended by the core builder.
+- **Q7 textures of visited places stay for good**: all 218 places leave 319 MB on the graphics card and 217 MB of canvases in the page (Q7, 3c13b1d); a normal 5 minute drive ends at 135 MB. With the core builder. The biggest open one for an iPhone.
+- Q2-2 slow net: continuing in a room, an autosave before the room is there puts one outside for good (Q2, 016c2e7, 4 of 4). With the core builder.
 - Q7-2 a handmade place is built in one piece in one frame, up to 111 ms here (Keskturg).
 - Q7-3 a map request that never answers holds the loading screen for ever.
-- Q2-1 a thing in the hand from a room is gone after continuing. Q2-2 and Q2-3 after continuing in a tram the friends stay outside and the ticket is gone (read in the code by the running session too).
+- Q2-1 a thing in the hand from a room is gone after continuing. Q2-3 and Q2-4 after continuing in a tram the friends stay outside and the ticket is gone (read in the code by the running session too).
 
 ## Fixed on l4
 
@@ -23,6 +24,15 @@ One list per tester next to this file. This page is written by the running sessi
 - Q5-N1 Kalma sauna, where the net threw one back every half second because the room had no floor: checked in the browser at 229d538, 8 directions walked, the net never acted.
 
 - Q5-N2 the room net threw one out when walking past a door: rule changed in 016c2e7, Q5 repeated rooms from A to K, none thrown out; the rest is running.
+
+- Q7-1 graphics buffers and shader programs leaking while driving: cured in 229d538, raw numbers read by the running session (buffers 843, 834, 811 over 3 rounds, 76 programs after each).
+
+## Balti jaam (baltijaam, perroonid, jaamaturg), done by the running session at 7a60c60
+
+Nothing blocking. kontroll4 --mang passes; market upstairs 19 332 triangles; 8 outer doors in and out by button; ride inside, on the roof, jumping off, coin, whistle, boiler, steps to the engine; 7 platforms from end to end and across the tracks; saving and continuing in the browser by touch in the hall, pavilion, on the platforms and three market floors (at most 0.5 m moved, room back after 2 s). Not done yet: continuing in the train by touch.
+- small: whoever stands against the train at the edge of platform 3/2 or 4/3 keeps it from leaving for as long as he stands there (`ees` in perroonid.js counts 1.8 m, the platform edge is inside that).
+- small: "Hüppa maha" 78 m away lands one on the platform at the station.
+- not a fault: `kinni.js` says "perroonid: cannot be reached"; one can walk there.
 
 ## Open, small
 
