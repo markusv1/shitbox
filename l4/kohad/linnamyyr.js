@@ -225,7 +225,7 @@
       const [jx, jz] = J.at(J.L[1] + 23, -1.65), ja = J.suund(J.L[1] + 23); B.kast(jx, KY + .38, jz, 1.9, .1, .5, ja, 'laud', 0xb08a5c); for (const e of [-.7, .7]) B.kast(jx + C(ja) * e, KY, jz - S(ja) * e, .12, .4, .4, ja, 'laud', 0x8c6c48); K.iste(X(jx), Z(jz), ja, { h: KY + .45 });
       B.valmis(K);
     },
-    kauge(K) { pildid(K); const m = K.mat(0xb4ac98), k = K.mat(0xb8583a); for (const [, x, z, r, g, e, t] of Object.values(TORN)) { K.mesh(K.cyl(r + .2, r + .2, e - g, 9), m, X(x), (e + g) / 2, Z(z)); K.mesh(new T.ConeGeometry(r + 1, t + g - e, 9), k, X(x), (t + g + e) / 2, Z(z)); } },
+    kauge(K) { pildid(K); const m = K.mat(0xb4ac98), k = K.mat(0xb8583a); for (const [, x, z, r, g, e, t] of Object.values(TORN)) { K.mesh(K.cyl(r + .2, r + .2, e - g, 8), m, X(x), (e + g) / 2, Z(z)); K.mesh(new T.ConeGeometry(r + 1, t + g - e, 8), k, X(x), (t + g + e) / 2, Z(z)); } },
     sees: SEES
   });
 }
