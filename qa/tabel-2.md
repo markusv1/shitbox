@@ -21,8 +21,12 @@
 | lasnaohtu | yes | Boge 390x664, Euro computer | taxi, stairwell, bridge run | yes, at every step | F13 F14 | 6e9fbcb |
 | yksolu | yes (re-run on 436cd4a: yes, Torja 390x664) | Kerb 390x664, Kak computer | bar door, walk home | yes | none | uks13, 6e9fbcb |
 | meekook | yes | Kerb 390x664, Boge computer, Alx 734x343 | taxi, three booths, swap, race, begging paths | yes (not on 734x343) | F15 | 6e9fbcb |
+| tooliralli | yes | Euro 390x664, Alx computer, Boge 734x343 | taxi, door, lift | yes, the race restarts at the grid | none | 436cd4a |
+| trenn | yes (on computer without closing at hide and seek) | Torja 390x664, Kerb computer | taxi, door | yes, except hide and seek (B1) | B1 F18 | 436cd4a |
+| voidusoit | yes | Torja 390x664, Kerb computer | taxi, race round 3 km | yes, during the countdown | none | 436cd4a |
+| ivitt | yes | Alx 390x664, Euro computer | taxi, iVitt shop, HC Gym | yes, after every step (390x664) | none | 436cd4a |
 
-Being played: savisaar uksemees tooliralli rapiir lovi trenn pyyaalx taksojuht voidusoit ylevaatus ivitt. Rides, shops and bars are with another tester (QA 5).
+Being played: savisaar uksemees rapiir lovi pyyaalx (computer) taksojuht ylevaatus. Release candidate c0515a5 is not on origin yet. Rides, shops and bars are with another tester (QA 5).
 
 ## Faults (none blocks a mission)
 
@@ -44,3 +48,4 @@ Being played: savisaar uksemees tooliralli rapiir lovi trenn pyyaalx taksojuht v
 - **B1 (BLOCKS trenn):** close and continue during "leia poisid üles": Kak is under the floor (y 0.5, hall 37.8), no model, no button. l4/lood/trenn.js `peita()` / level4.js:141 `put`. Checked twice on 436cd4a.
 - F16 (minor): spaapaev start, the arrow says "siin" 2.35 m from the door where the button is not yet there. l4/lood/spaapaev.js:9.
 - F17 (minor): taararetk stairwell, no indoor arrow to the crate, the way goes round behind the stairs.
+- F18 (minor, seen twice): on computer the first click on "Ülesanded" after a new game shows no list button, the second does.
