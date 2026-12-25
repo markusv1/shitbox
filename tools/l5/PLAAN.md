@@ -101,7 +101,7 @@ Agents so far (measured): research 5 agents, about 1 million tokens; 3 builders,
 - The land between the towns counts as much as the towns: roads in their true course, width and surface with signs, water where it is and as it is, forests, fields and bogs in their borders, real heights, power lines, masts, wind farms, life on the long drives, and an accuracy check against about 50 known points per region (deviation in metres written here).
 - Wall and roof material per house from the register, for true colours.
 
-## Where each part stands (25.12. 17:15 UTC)
+## Where each part stands (25.12. 17:40 UTC)
 | Part | State |
 | --- | --- |
 | Pilot (Rapla, Alu, Hagudi) | done, checked |
@@ -110,4 +110,4 @@ Agents so far (measured): research 5 agents, about 1 million tokens; 3 builders,
 | Whole-country conversion | works (about 3 000 blocks, 116 MB, about 825 000 houses outside Tallinn); not committed: materials, roads, water and forest are being added first |
 | Materials, roads, water, forest, signs and power lines | in progress (converter, road drive test, water and terrain) |
 | Traffic and life between towns, accuracy | animals, field machines, roadside stops done; accuracy measured (below) |
-| Handmade places | sessions per area (`SESSIOON.md`). Merged: Ida-Viru rank 1 and 2 (49), Tartu rank 1 and part of rank 2. Still on their branches: the rest of `eesti-tartu`, `eesti-laas` (Pärnu, Lääne, Saare, Hiiu), `eesti-pohi` (Harju, Rapla, Järva, Lääne-Viru), `eesti-louna` (Võru, Põlva, Valga, Viljandi, Jõgeva) |
+| Handmade places | 364 places merged and pushed: rank 1 in every county, rank 2 too except the last ones in the west and north. Rank 3 waits until those are all in |
