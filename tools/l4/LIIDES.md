@@ -306,7 +306,17 @@ Names stay as above: `maa` (not ground), `piir: { x0, z0, x1, z1 }`, `udu: [colo
 ## Other people's cars and scooters (C2)
 - `G.laena(o, id?)` makes a car from plain data (see the comment at `laena` in level4.js), saved by itself, `G.araLaen(car)` takes it away. `car.liik` is 'laen' (a taken car, `l4/osad/varas.js`) or 'touks' (`l4/osad/touks.js`); the Opel and the Volvo have none. `G.car` may be any of them: a story that needs the Opel calls `G.kutsu('opel', x, z)` and `G.autosse(false, G.autod[0])`.
 - A story that needs a real car says `auto: 1` beside its `id`: it begins with the Opel or the Volvo as `G.car`, and while it runs nobody can get on a scooter. The bachelor party begins in the Opel, later any car or scooter will do (`G.asemele(id)` puts an own car in the place of the one he came with).
-- At most five buttons are shown, on an upright phone in the free city three and "Veel". `taga: 1` on a button of `opts()` or `K.tegu`: while a story runs it comes after the story's own (drinks, answers to jokes). `taga: 2`: always last.
+- The order of the buttons (`jark5`, `viis`, `uuenda`, `drawOpts` in level4.js). Never more than five with "Veel"; on an upright phone, and on any phone in the free city, three and "Veel" (more only when the running story itself has four). "Veel" comes only when two or more things wait.
+  1. Order of a new list: the door the running story's arrow leads through, the running story's own `opts()`, start buttons (`ules_`, a story's `algus`), what one rides or goes through (`ESI`), the rest, drinks and `taga: 1`, jokes and `taga: 2`. Within a step the order they were given in. `jrk: number` on a button sets its place by hand (-1 with the story's own, 0 first in the city).
+  2. "Mine välja", "Olen kinni" and putting down what is carried are always among those shown, after the story's own.
+  3. Waiting under "Veel": what does not fit; jokes and "Haara ..." as soon as there are two real things; while the story has a button here also the seats and doings of the room (`K.tegu`, `K.iste`).
+  4. While the player stands about still (within 1 m, same room, same seat) every button keeps its place, one that goes leaves a hole, a new one comes after the others and takes nobody's place unless it matters more. A step he makes puts them in order again.
+  5. A button that has just come, moved or changed its words (numbers don't count) takes no tap or key for .3 s. Don't make anything that must be pressed within .3 s after its button appears.
+  Tests: `game.op(id)` also finds what waits under "Veel", `game.act(i)` counts the shown buttons without holes and without the .3 s, `game.opts()` is what is shown.
+- `G.varu.juht.maa({ x, z })` metres along the streets, `.maaT()` the same as text: the one measure for arrow, label, taxi and lists. Don't show a straight distance to the player.
+- `takso: false` on a story or on a step: no taxi while it runs. Otherwise the taxi stands under the arrow from 300 m on.
+- The clock: when a step sets `G.kell` more than 20 minutes ahead the player is told by the core; a few hours back is ignored, the time stays (not with `varu.kellSeis`).
+- New rooms or doors in a handmade place: run `node tools/l4/uksed.js`, it writes l4/andmed/uksed.json, from which the arrow knows the way through rooms nobody has been in.
 - `G.votta.push(() => [{ d, id, label, fn }])`: things to take on the street, sorted in with the doors by d (metres). `G.autoLiik[liik] = { vette(car, riding), kukkus(car, speed) }`.
 - `G.varu.politsei.teade('vargus', x, z, true)`: only if they see it. `.helista(kind, seconds)`: somebody phones.
 - Top speeds: `car.kiirus` * 1.16 m/s, pull `car.kiirendus` * 1.4 (Opel 31 and 8.5).
