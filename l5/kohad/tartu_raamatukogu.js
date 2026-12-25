@@ -57,8 +57,8 @@
       P.kast(0xf0ece2, 12, u + 4, 42.6, 35, u + 4.7, 49); for (const x of [13, 34]) { P.toru(0xd8d2c4, x, u - 2, 48.4, .3, .3, 6, 8); K.ring(x, 48.4, .35, u - 2, u + 4); }
       P.silt(MT, 23.5, u + 4.8, 49.02, 20, 2.5, 0, U.silt);
       for (let i = 0; i < 3; i++) P.kast(0xb8b4aa, 14 + i * .4, u - 2.5, 43, 33 - i * .4, u - .28 + i * .14, 47.5 - i * .7);
-      for (const x of [20.6, 23, 25.4]) P.silt(MT, x, u, 43.45, 2.2, 3.2, 0, U.klaas);
-      P.silt(MT, 30, u + 1.2, 43.5, 2.4, .9, 0, U.vaikus);
+      for (const x of [20.6, 23, 25.4]) P.silt(MT, x, u, 43.2, 2.2, 3.2, 0, U.klaas);
+      P.silt(MT, 30, u + 1.2, 42.75, 2.4, .9, 0, U.vaikus);
       const bx = 6, bz = 47, bu = maapind(K, bx, bz); for (let i = 0; i < 5; i++) { P.kast(0x3a3f46, bx + i * .9, bu - .2, bz - .5, bx + i * .9 + .06, bu + .7, bz + .5); } P.kast(0x3a3f46, bx, bu + .66, bz - .04, bx + 3.66, bu + .72, bz + .04); K.takista(bx, bu - 1, bz - .5, bx + 3.7, bu + .9, bz + .5);
       K.asi('jalgratas', bx + .5, bz, 0, { y: bu }); K.asi('jalgratas', bx + 2.3, bz, 0, { y: bu });
       for (const x of [-6, -13]) { const y = maapind(K, x, 46); K.asi('pink', x, 46, 0, { y }); K.iste(x, 46, 0, { h: .45, y }); }

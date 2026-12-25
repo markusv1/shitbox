@@ -79,10 +79,10 @@
         P.kast(0xb3222c, -16, 3.6, 9.02, 16, 4.1, 9.1);
         for (const x of [-1.6, 0, 1.5]) P.kast(0xc4ccd2, x, 0, 20.97, x + .1, x ? 2.8 : .02, 21); P.kast(0xc4ccd2, -1.6, 2.8, 20.97, 1.6, 2.95, 21); K.uks(0, 21, PI, { to: null, label: 'Mine välja', w: 3 });
         P.silt(MT, 0, 0, 9.005, 3.4, 3, 0, U.klaas); P.silt(MT, 0, 3.05, 9.06, 3, .75, 0, U.saal); K.uks(0, 9, 0, { to: 'saal', label: 'Mine saali', w: 2.6 });
-        P.kast(0x6a4222, -15.9, 0, 12, -13.4, 1.05, 17); P.kast(0xd8d0c0, -13.5, 1.05, 11.9, -13.3, 1.12, 17.1); K.takista(-16, 0, 12, -13.3, 1.3, 17);
+        P.kast(0x6a4222, -14.2, 0, 12, -13.4, 1.05, 17); P.kast(0xd8d0c0, -13.5, 1.05, 11.9, -13.3, 1.12, 17.1); K.takista(-16, 0, 12, -13.3, 1.3, 17);
         P.silt(MT, -15.95, 2, 14.5, 3, 2.25, H2, U.puhvet);
         for (let i = 0; i < 5; i++) { P.toru(0xc87048, -14.1, 1.12, 12.5 + i * .35, .05, .05, .3, 6); P.toru(0xf0b030, -13.7, 1.12, 14.5 + i * .4, .07, .06, .18, 7); }
-        K.inimene({ x: -14.7, z: 15, a: H2, nimi: 'puhvetitädi', pose: 'seisab', jutt: ['viiner on kuum, ettevaatust', 'vaheajal on järjekord kilomeeter', 'sinep on otsas, ketšupit on', 'kaotuse järel müüb õlu paremini'], look: { woman: 1, age: 55, top: 0xf4f0e6 } });
+        K.inimene({ x: -14.65, z: 15, a: H2, nimi: 'puhvetitädi', pose: 'seisab', jutt: ['viiner on kuum, ettevaatust', 'vaheajal on järjekord kilomeeter', 'sinep on otsas, ketšupit on', 'kaotuse järel müüb õlu paremini'], look: { woman: 1, age: 55, top: 0xf4f0e6 } });
         K.tegu({ id: 'viiner', x: -12.4, z: 13, label: 'Osta viiner, 3 €', fn: () => { if (!K.G.maksa(3)) return mine(K, 'raha pole, nuusutan niisama'); heli(K, 'cash'); heli(K, 'gulp'); punkt(K, 20, 'sõid spordihalli viineri'); mine(K, 'maitses nagu võit'); } });
         K.tegu({ id: 'olu', x: -12.4, z: 16, label: 'Osta õlu, 4 €', fn: () => { if (!K.G.maksa(4)) return mine(K, 'õlu jääb unistuseks'); K.G.take('beer'); heli(K, 'cash'); } });
         P.kast(0x20364a, 12, 0, 12, 14, 1.1, 14.4); K.takista(12, 0, 12, 14, 1.4, 14.4); P.silt(MT, 11.98, 2.2, 13.2, 2.2, 1.65, -H2, U.pilet);

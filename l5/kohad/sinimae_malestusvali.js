@@ -37,7 +37,7 @@
       K.tegu({ id: 'seisa', x: 0, z: 7, y: maa(0, 7), r: 2.2, label: 'Seisa vaikselt', fn: () => { vaikselt('...', 3); hiljem(3.4, () => vaikselt('hoiame rahu')); G().varu?.elu?.lahe?.(20); } });
       K.tegu({ id: 'kivi', x: -4.4, z: -2.8, y: maa(-4.4, -2.8), r: 1.8, label: 'Loe kivi', fn: () => vaikselt('keegi ootas neid koju') });
       K.tegu({ id: 'haud', x: 9, z: 5, y: maa(9, 5), r: 2, label: 'Vaata haudu', fn: () => vaikselt('vanad haavad, vana kirik') });
-      for (const [x, z, a] of [[-6, 7, H2], [6, 9, -H2]]) { const h = maa(x, z); K.asi('pink', x, z, a, { y: h }); K.iste(x + Math.sin(a) * .05, z, a, { h: .45, y: h }); }
+      for (const [x, z, a] of [[-6, 7, H2], [6, 9, -H2]]) { const h = maa(x, z); const d = Math.sin(a), b = x - d * .24; P.kast(0x6a4a30, x - .22, h + .4, z - .85, x + .22, h + .47, z + .85); P.kast(0x6a4a30, b - .03, h + .62, z - .85, b + .03, h + .95, z + .85); for (const e of [-.7, .7]) { P.kast(TE2, x - .2, h - .2, z + e - .04, x + .2, h + .4, z + e + .04); P.kast(TE2, b - .03, h + .47, z + e - .04, b + .03, h + .62, z + e + .04); } K.takista(x - .3, h - 1, z - .9, x + .3, h + 1, z + .9); }
       for (const [x, z, h] of [[-12, 4, 9], [-13, -5, 11], [-6, -13, 10], [5, -14, 12], [13, -10, 9], [21, -3, 10]]) { P.mand(x, maa(x, z), z, h); K.ring(x, z, .3, maa(x, z) - 1, maa(x, z) + 3); }
       K.inimene({ x: -3.4, z: 5.5, y: maa(-3.4, 5.5), a: 2.4, nimi: 'kalmuhoidja Leida', pose: 'seisab', jutt: ['siin räägime tasa', 'küünlad on kivi ees', 'hoia neid meeles', 'aitäh, et tulite'], look: { top: 0x3a3a44, hair: 0xc8c4bc, female: true, age: 71 } });
       P.lopp();

@@ -45,7 +45,7 @@
       for (let x = -21; x < 21; x += 3) { const y0 = ala(x), y1 = ala(x + 3); K.mesh(tyk([[[x, y0 + .02, 61], [x + 3, y1 + .02, 61], [x + 3, .0, 56], [x, .0, 56]]]), c(0xb4ae9e), 0, 0, 0); for (let i = 1; i < 5; i++) B(x, y0 * i / 5 - .03, 56 + i - .06, x + 3, y0 * i / 5 + .045, 56 + i + .06, 0x8b857a); }
       for (const x of [-20, -9, 9, 20]) { B(x - .06, 0, 55.2, x + .06, 3.6, 55.32, PRONKS); B(x - .22, 3.6, 55.04, x + .22, 4.05, 55.48, c(0xfff1c0, { emissive: 0xffd878 })); K.ring(x, 55.26, .12, 0, 3); }
       for (const x of [-15, 15]) { B(x - 1, .42, 54.2, x + 1, .5, 54.8, 0x7a5234); for (const e of [-.8, .8]) B(x + e - .08, 0, 54.25, x + e + .08, .42, 54.75, SOKKEL); K.takista(x - 1, 0, 54.2, x + 1, .5, 54.8); K.iste(x, 54.5, 0, { h: .5 }); }
-      K.uks(0, 50.2, 0, { to: 'fuajee', label: 'Mine teatrisse', w: 2.4 });
+      for (const x of [0, -3.2, 3.2]) K.uks(x, 50.2, 0, { to: 'fuajee', label: 'Mine teatrisse', w: 2.4 });
       const piletor = K.inimene(R('piletikontrolör Aino', { age: 63, woman: true, hair: 0xd8d0c4, top: 0x1f3550, glasses: 1 }, ['kolmas kell kohe', 'telefon hääletuks', 'pilet ette, naeratus taha'], { x: 6, z: 51.2, a: -.3, pose: 'seisab' }));
       K.tegu({ id: 'afis', x: -11.5, z: 51.3, r: 1.8, label: 'Uuri afišše', fn() { G().say(G().P, K.pick(['ballett, seal ei räägita', 'ooper on kolm tundi karjumist', 'nali kolmes vaatuses, võtan']), 2.6); } });
       K.tegu({ id: 'pilet', x: 6, z: 52.6, r: 1.3, label: 'Näita piletit', fn() { G().say(piletor, K.pick(['see on kinopilet aastast kaks tuhat', 'hea küll, mine', 'see on parkimistrahv']), 2.6); } });

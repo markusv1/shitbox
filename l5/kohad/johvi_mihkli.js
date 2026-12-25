@@ -63,7 +63,7 @@
         const aknad = [-9, -16.5, -24, -31.5];
         for (const s of [-1, 1]) {
           let z = -4;
-          for (const w of aknad) { box(s * 7, 0, w + 1.1, s * 9, 9, z, S); box(s * 7, 0, w - 1.1, s * 9, 2.2, w + 1.1, S); box(s * 7, 7.4, w - 1.1, s * 9, 9, w + 1.1, S); box(s * 6.9, 2.18, w - 1.15, s * 8.8, 2.3, w + 1.15, 0x8a6a48); teravik(K, 0xbfd6e0, s * 8.95, 2.4, w, -s * H2, 1.5, 4.8, .02); box(s * 8.9, 2.3, w - .05, s * 8.86, 7, w + .05, 0x4a4440); box(s * 8.9, 4.4, w - .75, s * 8.86, 4.5, w + .75, 0x4a4440); z = w - 1.1; }
+          for (const w of aknad) { box(s * 7, 0, w + 1.1, s * 9, 9, z, S); box(s * 7, 0, w - 1.1, s * 9, 2.2, w + 1.1, S); box(s * 7, 7.4, w - 1.1, s * 9, 9, w + 1.1, S); box(s * 9, 2.2, w - 1.1, s * 9.2, 7.4, w + 1.1, S); box(s * 6.9, 2.18, w - 1.15, s * 8.8, 2.3, w + 1.15, 0x8a6a48); teravik(K, 0xbfd6e0, s * 8.95, 2.4, w, -s * H2, 1.5, 4.8, .02); box(s * 8.9, 2.3, w - .05, s * 8.86, 7, w + .05, 0x4a4440); box(s * 8.9, 4.4, w - .75, s * 8.86, 4.5, w + .75, 0x4a4440); z = w - 1.1; }
           box(s * 7, 0, -40, s * 9, 9, z, S); K.takista(s < 0 ? -9 : 7, 0, -40, s < 0 ? -7 : 9, 9, -4);
           for (const zz of [-4.7, -12.75, -20.25, -27.75, -39.3]) { box(s * 5.9, 0, zz - .7, s * 7, 8, zz + .7, S, true); box(s * 5.8, 7.6, zz - .8, s * 7, 8, zz + .8, VAH); box(s * 5.85, 0, zz - .75, s * 7, .5, zz + .75, SOK); }
         }
@@ -103,6 +103,7 @@
         const o = K.o, G = () => K.G, box = (a, b, c, d, e, f, col, s = false) => K.box(a, b, c, d, e, f, K.mat(col), s), KIVI = 0xbdb29c;
         const tegu = (id, x, z, label, fn, r = 1.4) => K.tegu({ id, x, z, r, label, fn });
         K.pind(-5, -39, 5, -27, 0);
+        const muld = new T.MeshBasicMaterial({ color: 0x241b14, side: T.DoubleSide }); for (const [p, x, y, z, rx, ry] of [[[16, 18], 0, -.25, -33, H2, 0], [[16, 18], 0, 3.5, -33, H2, 0], [[18, 4], -8, 1.6, -33, 0, H2], [[18, 4], 8, 1.6, -33, 0, H2], [[16, 4], 0, 1.6, -42, 0, 0], [[16, 4], 0, 1.6, -24, 0, 0]]) { const m = K.mesh(new T.PlaneGeometry(...p), muld, x, y, z); m.rotation.set(rx, ry, 0); }
         for (let i = 0; i < 6; i++) for (let j = 0; j < 5; j++) box(-5 + j * 2, -.1, -39 + i * 2, -3 + j * 2, 0, -37 + i * 2, (i + j) % 2 ? 0x8a6c58 : 0x7e6250);
         box(-6, 0, -39, -5, 3.4, -27, KIVI, true); box(5, 0, -39, 6, 3.4, -27, KIVI, true); box(-5, 0, -40, 5, 3.4, -39, KIVI, true); box(-5, 0, -27, 5, 3.4, -26, KIVI, true);
         const V = [[-5, 1.8], [-4.4, 2.5], [-3, 3], [0, 3.3], [3, 3], [4.4, 2.5], [5, 1.8]];
