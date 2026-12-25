@@ -21,7 +21,7 @@
         const y = maa(x, z), s = Math.sin(a), c = Math.cos(a), k = (lx, lz, w, d, y0, y1, col) => { const m = K.box(-w / 2, y + y0, -d / 2, w / 2, y + y1, d / 2, M(col), false); m.position.x = x + lx * c + lz * s; m.position.z = z - lx * s + lz * c; m.rotation.y = a; };
         k(0, 0, 2, .5, .4, .46, PUU); k(0, -.27, 2, .07, .46, 1.05, PUU); for (const i of [-.85, .85]) k(i, 0, .1, .45, -.1, .4, RAUD);
         K.kastR(x, z, a, 1, .28, y - 1, y + .45); K.iste(x, z, a, { h: .46, y });
-        K.tegu({ id: 'nali_i' + Math.round(x * 2 + z), x, z, y, r: 1.3, sc: 1, label: 'Räägi hiidlase nalja', fn: nali });
+        K.tegu({ id: 'nali_i' + Math.round(x * 2 + z), x, z, y, r: 1.3, sc: 1, on: () => !!K.G.P.sc?.iste, label: 'Räägi hiidlase nalja', fn: nali });
       }
       // trees and flower beds
       for (const [x, z, h] of [[-9, -5, 1], [-12, 3, 1.2], [-6, 7, .9], [8, 6, 1.1], [12, -3, 1], [6, -6, .85]]) { const y = maa(x, z); toru(x, y - .2, z, .24, .16, 2.6 * h, 0x6a4a30, 7); for (const [dx, dy, dz, r, c] of [[0, 3.4, 0, 1.6, 0x4f7a38], [.7, 2.8, .4, 1, 0x5c8a40], [-.6, 3, -.5, 1.1, 0x456c32]]) K.mesh(new T.IcosahedronGeometry(r * h, 0), M(c), x + dx, y + dy * h, z + dz); K.ring(x, z, .3, y - 1, y + 3); }
