@@ -1,0 +1,1 @@
+const fs=require('fs'),d=__dirname;let s=fs.readFileSync(d+'/osa.js','utf8');s=s.replace('/*S*/',()=>fs.readFileSync(d+'/tabel.txt','utf8')).replace('/*T*/',()=>fs.readFileSync(d+'/tunnel.txt','utf8')).replace('/*K*/',()=>fs.readFileSync(d+'/kanal.txt','utf8'));fs.writeFileSync((process.env.JUUR||__dirname+'/../../..')+'/l4/osad/sillad.js',s);console.log(s.length);
