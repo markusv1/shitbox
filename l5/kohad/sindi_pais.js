@@ -32,7 +32,8 @@
       // fishing from the bank
       let oz = 9; while (oz > -4 && vesi(11, oz) != null) oz -= .4; const oy = maa(11, oz), oh = vy(11, oz + 6);
       B(11.9, oy - .3, oz - .5, 12.4, oy + .3, oz, 0x5a7a9a);
-      const kalur = K.inimene({ x: 14.5, z: oz - .3, y: maa(14.5, oz - .3), a: 0, nimi: 'kalamees Kalle', pose: 'seisab', jutt: ['vimb tuleb, kui ei räägi', 'lõhe hüppas. sa ei näinud', 'enne paisu lammutamist oli siin vaikne', 'ma ei maga, ma õngitsen'], look: { top: 0x4a5a3a, hair: 0x9a9a92, age: 67, hat: 1 } });
+      let kz2 = 9; while (kz2 > -4 && vesi(14.5, kz2) != null) kz2 -= .4; kz2 -= .5;
+      const kalur = K.inimene({ x: 14.5, z: kz2, y: maa(14.5, kz2), a: 0, nimi: 'kalamees Kalle', pose: 'seisab', jutt: ['vimb tuleb, kui ei räägi', 'lõhe hüppas. sa ei näinud', 'enne paisu lammutamist oli siin vaikne', 'ma ei maga, ma õngitsen'], look: { top: 0x4a5a3a, hair: 0x9a9a92, age: 67, hat: 1 } });
       const ritv = new T.Group(); ritv.visible = false; K.g.add(ritv); K.lahti(ritv);
       { const a = new T.Vector3(11, oy + 1.1, oz + .4), b = new T.Vector3(11, oy + 2.4, oz + 3), c = new T.Vector3(11, oh + .05, oz + 6), joon = (p, q, r, col) => { const L = p.distanceTo(q), m = new T.Mesh(new T.CylinderGeometry(r, r, L, 4), mat(col)); m.position.copy(p).add(q).multiplyScalar(.5); m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), q.clone().sub(p).normalize()); ritv.add(m); }; joon(a, b, .03, PU); joon(b, c, .008, 0xd8d8d0); const u = new T.Mesh(new T.SphereGeometry(.09, 6, 4), mat(0xd8302a)); u.position.copy(c); ritv.add(u); }
       let pyyab = 0; K.tick((dt, t) => { vaht.forEach((g, i) => { g.position.set(Math.sin(t * 1.1 + i * 2) * .35, Math.sin(t * 2.2 + i * 2.1) * .07, 0); }); ritv.visible = pyyab > 0; pyyab -= dt; });
