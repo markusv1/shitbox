@@ -11,7 +11,7 @@ Lugu(G => {
     s.soov.forEach(([id, k], i) => G.hiljem(.3 + i * 2.2, () => { const g = G.crew.find(g => g.id == id); if (g && !o().luges) say(g, UTLEB[id](A().leia(k).nimi), 2.4); }));
   }
   const kell = () => { const h = 21 + (52 + Math.min(AEG, o().t || 0) / AEG * 8) / 60; G.S.kell = h; G.varu.kellSeis = true; }, kella = () => `21:${String(52 + Math.min(7, (o().t || 0) / AEG * 8 | 0)).padStart(2, '0')}`;
-  function uuesti(miks) { say(P, miks, 3); toast('uuesti: kell on jälle 21:52', 'bad'); G.S.lugu.i = 0; uus(); }
+  function uuesti(miks) { say(P, miks, 3); toast('uuesti: kell on jälle 21:52', 'bad'); G.S.lugu.i = 0; uus(); G.hiljem(3.5, () => { if (G.S.lugu?.id == 'enne_kummet' && !o().luges) leht(); }); }
   // the shop asks these while the story is on
   function konksud() {
     if (!A()) return;
