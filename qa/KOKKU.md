@@ -33,7 +33,7 @@ One list per tester next to this file, with steps, file and picture. "Checked" m
 - K-1 (was "blocks"): who saved on a raised floor and went on stood under it. f8ab186. Repeated on 19d50df: KUMU yard at two spots and all 17 other places in the plain page, KUMU at four spots and the 17 with #test: same place, same height everywhere.
 - Q6-2: blocks of flats that were too low. 9c034cd, 630426c. Map data on 38fc957: 31 of the 43 now have the floors of the register or one less, no block of the list is a shed any more except Talli tn 5 (590818), 1 floor of 4. The other 11 have 3 to 8 floors and may well be right, the register gives the highest part.
 - Q8-7: Suurtüki 4c/1 and 4c/2 have 2 floors and 7.1 m now, map data on 38fc957.
-- Viaducts (T02, 53b569e), on 38fc957: the builder's check soida.js run again, 141 bridges, 554 drives, 8 not clean: Pärnu mnt by house 6961745 (2, known), Tallinna ringtee at the tunnel mouth (2 or more, known), Jõesaare tn 37_-8#22 at (9640, -1820) and (9670, -1810), which is not on its list of things left on purpose. With the game's own keys I drove 14, 8 came over, nothing hung; in the rest my script set the car beside or under the bridge, they do not count.
+- Viaducts (T02, 53b569e), on 38fc957: the builder's check soida.js run again, 141 bridges, 554 drives, 8 not clean: Pärnu mnt by house 6961745 (2, known), Tallinna ringtee at the tunnel mouth (2 or more, known), Jõesaare tn 37_-8#22 at (9640, -1820) and (9670, -1810), a known leftover at a tunnel mouth too, it stays (told by the coordinating session). With the game's own keys I drove 14, 8 came over, nothing hung; in the rest my script set the car beside or under the bridge, they do not count.
 - Q1-6: Torja and beer. 18b817c, 69f1573. Repeated on bd4ff43 as Torja with the real buttons in 24 places: refused everywhere but the fridge at Taltech.
 - Q1-8: standstill from swapped puff arguments. 18b817c, never more than 60 puffs now. Repeated on bd4ff43: the steam whistle of Balti jaam costs 0.24 s in 2 s of game, before 6.5 s. No swapped call is left in l4/.
 - Q6-3: the Estonia ferry memorial has its own black arc (kohad/katkenudliin.js). Seen on bd4ff43.
@@ -85,13 +85,12 @@ Measured at 54 spots within 50 m, 8 directions, both phone sizes, 864 views, at 
 
 kinni.js fills all of it now, "too big to fill" did not come: outside and the floors k1 to k4, 29 519 m2, all 108 actions, seats, stairs and doors can be reached and left. For holes a copy of the tool with 450 instead of 45 starting points a floor: 3 s of walking from each in 8 directions (14 400 walks) with the game's own move(), nobody falls or walks into nothing. The rides, the roof and saving are with Q11.
 
-## Being repaired (told by the coordinating session, 04:13)
+## Being repaired (told by the coordinating session, 04:20)
 
-- l4-x4: Q6-6, Q1-8, Q6-3, Q1-6, Q8-3 and three wall / passage places
-- l4-t04: Q8-4
-- l4-a1: Q6-2, Q8-7
-- l4-x5: menus, notch (Q4-13), taxi search (Q3-8), handbrake (Q1-9)
+- l4-x4: Q6-6 and the two Torja leftovers
+- l4-x5: Q3-11, menus, notch (Q4-13), taxi search (Q3-8), handbrake (Q1-9)
+- core, l4-a2: Q3-14
 - l4-x6: gateways through houses (Q6-7)
-- Dropped: K-1b, old saves from under the KUMU yard. Level 4 was never public, nobody has one.
+- Dropped: K-1b (nobody has such a save), Jõesaare tn (stays)
 
 To repeat when they are in l4.
