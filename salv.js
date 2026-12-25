@@ -25,4 +25,4 @@ Salv.moot(); addEventListener('resize', () => { Salv.moot(); setTimeout(Salv.moo
 // a list that opens when the finger goes down must not get the click of the same finger going up: a click counts only in the box where the finger went down. The keyboard has no finger (detail 0)
 { const kast = e => e.target.closest?.('#inv,#kaart,.screen,#todo,#top,#piltra') || null; let all = null, oli = false; addEventListener('pointerdown', e => { if (e.isPrimary) { all = kast(e); oli = true; } }, true); addEventListener('click', e => { if (e.isTrusted && e.detail && oli && kast(e) && kast(e) !== all) { e.stopImmediatePropagation(); e.preventDefault(); } }, true); }
 // the version the players see in the menu and on pause: raise it by one with every change to the game
-const VERSIOON = 10; for (const e of document.querySelectorAll('.ver')) e.textContent = VERSIOON;
+const VERSIOON = 11; for (const e of document.querySelectorAll('.ver')) e.textContent = VERSIOON;

@@ -281,7 +281,7 @@ Names stay as above: `maa` (not ground), `piir: { x0, z0, x1, z1 }`, `udu: [colo
 - Every pose needs a way out: at least one `sc: 1` button must be on at any time, or the pose ends by itself.
 
 ## Missions, cars, followers (second round, C1)
-- **Mission** = two files. `l4/ules/<id>.js` (tiny, loaded at the start): `Ules({ id, nimi, lugu, koht: [x, y, z], r: 3, toas, ruumis, nupp, todo, tasu, korda, kui, who, autos, tehtud })`.
+- **Mission** = two files. `l4/ules/<id>.js` (tiny, put together with the others in `l4/ules.js` by nimekiri.js, one statement `Ules({...})`): `Ules({ id, nimi, lugu, koht: [x, y, z], r: 3, toas, ruumis, nupp, todo, tasu, korda, kui, who, autos, tehtud })`.
   - `lugu`: the file in l4/lood without `.js`, default the id. Steps in further files must be called `lood/<lugu>_something.js`, they are loaded with it.
   - `koht`: city metres, y the height of the floor there (0 = the ground). `toas: 'place:room'` or `'houseId:floor'`: the button is offered inside that room, anywhere or within `r` of `ruumis: [x, z]` (metres of the room); `koht` is then the outer door, for the map.
   - `nupp: null`: no button of the core, it stands in the list and on the map only. `kui: G => bool`, `tehtud: G => bool` (done by other means), `autos: true`: the button is not taken away from somebody who starts it from code while in a car.
@@ -317,3 +317,10 @@ Names stay as above: `maa` (not ground), `piir: { x0, z0, x1, z1 }`, `udu: [colo
 - `W.roni.korgel()`: on a roof or on the way there. `G.varu.roni.alusta()` / `.alla()` by code.
 - No climbing at memorials and graves: the list `EI_SIIA` in the file and wherever `G.varu.seltskond.vaikne` holds.
 - Check without a browser: `node tools/l4/ronimine.js --n=200`, `--tipud`, `--koht=id,id`.
+
+## The size of people (Z1)
+- The world is in real metres and so are the people now: `Models.man` in this level puts a joint of .86 between `m.g` and `m.body` (`m.suurus`), `rahvas.kuju` draws at .9. Torja is 1.84 high and .77 wide, Kak 1.77, Boge and Greg 1.64, Alx 1.61, Kerb 1.84 with the hat, the people of the city 1.5 to 1.8. `m.g` keeps scale 1 and takes city metres; **everything inside (`m.body.position`, things in `m.hand`, `m.torso`, `m.head`) is in the old measures** (hips .86, shoulder 1.38, eyes 1.75) and shrinks with him, so old poses stay right.
+- Real height of a point: `y * (m.suurus || 1) * m.body.scale.y`. When a pose must put hands or hips at an exact place of the world, divide by `m.suurus` first (see `haara` in hcgym.js, `raam` in joud.js).
+- **Sitting**: `G.sit` puts the hips .10 above `P.sc.y`, so `y` = floor + top of the seat, 5 cm less when it is soft. Feet reach the floor from seats of .40 to .48 (Torja .46 to .52); lower seats `G.sitLow` (legs forward, .12 to .38), higher ones (bar stool .7 to .8) let the feet hang on the ring. The middle of the seat is where the hips are, knees .36 in front, the back needs .12 behind. Eyes about .70 above the seat, `eye: .75`.
+- **Lying**: `m.body.rotation.x = -PI / 2; m.body.position.set(0, .16, .85)` with `P.sc.y` = top of the mattress: he lies on his back, head towards minus `face`, from .73 in front of the point (feet) to .92 behind it (head), Torja 1.03. A bed of 1.9 m is long enough for everybody: the point is the middle of the bed, .1 towards the feet. Width .5 (Torja .8), two in a bed .45 to each side.
+- **Standing at things**: worktop, basin, bar .85 to 1.05, hands reach .55 in front of the shoulder and up to 1.75 (Torja 1.95); a man needs .6 of free width to pass, Torja .8.
