@@ -64,7 +64,7 @@
     }; G.varu.lambid = lambid;
     const mobokas = () => { const a = alx(); if (!a || vaikne()) return false; say(a, uus('mobo', MOBO), 2.4); vaba = aeg + 12; moT = aeg + rnd(320, 520); const l = G.crew.filter(g => g !== a && jutt(g.id)), g = l.length ? pick(l) : a === P ? null : P, k = g === P ? G.who : g?.id; if (!g || Math.random() < .25) return true; G.hiljem(2.3, () => { say(g, uus('mis' + k, [...MIS.koik, ...MIS[k] || []]), 2.4); G.hiljem(2.3, () => { say(a, uus('mobov', MOBOV), 2.4); if (Math.random() < .5) G.hiljem(2.2, () => say(g, uus('mobol', MOBOL), 2.4)); }); }); return true; };
     const hiljem = (hetk, s, p, paus) => G.hiljem(s, () => utle(hetk, p, paus));
-    const api = { id: 'pihku', seesKa: 1, quiet: () => !G.S.lugu && JP.aeg < JP.jargmine && JP.aeg > JP.viimane + 4.5, // the mother jokes of ema.js listen to this
+    const api = { id: 'pihku', seesKa: 1, quiet: () => JP.aeg < JP.jargmine && JP.aeg > JP.viimane + 4.5, // the mother jokes of ema.js listen to this
       fresh: () => ({}), start() { oS = null; t = 60; kaebT = aeg + 100; K = null; vaba = aeg + 8; saiT = aeg + 40; moT = aeg + 90; oF = null; }, cont() { this.start(); }, utle, kaeba, saia, mobokas, saiad: { SAIA, MOBO, MIS, MOBOV, MOBOL }, laused: L,
       karje() { hiljem('kukk', .9, .35, 6); },
       opts(o) {

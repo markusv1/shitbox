@@ -351,7 +351,7 @@
   // ---------- "su ema": Alx and his mother jokes, all lines are in ema.js
   const ema = Ema.make({
     olnud: s => !!G.varu.jutupaus?.olnud(s), say, rare: 2, plain: () => null, me: () => who == 'vargas', alx: () => who == 'vargas' ? P : crew.includes(ALL.vargas) && !ALL.vargas.own && ALL.vargas.p.distanceTo(P.p) < 13 ? ALL.vargas : null, drunk: () => S.drunk > 45,
-    boys: () => crew.filter(g => g.id != 'vargas' && !g.own && g.p.distanceTo(P.p) < 12).map(g => [g.id, g]), free: o => !says.some(s => s.o === o), quiet: () => S.mode != 'play' || !!cine || !!P.sc && !P.sc.iste || !!lugu.nyyd?.quiet?.() || OSAD.some(q => q.quiet?.()), place: () => says.length ? null : P.car ? 'soit' : P.f?.r.b?.k == 'pood' ? 'pood' : 'suva'
+    boys: () => crew.filter(g => g.id != 'vargas' && !g.own && g.p.distanceTo(P.p) < 12).map(g => [g.id, g]), free: o => !says.some(s => s.o === o), quiet: () => S.mode != 'play' || !!cine || !!P.sc && !P.sc.iste || !!lugu.nyyd?.quiet?.() || OSAD.some(q => q.quiet?.()), place: () => says.length || G.varu.jutupaus && !G.varu.jutupaus.vaba() ? null : P.car ? 'soit' : P.f?.r.b?.k == 'pood' ? 'pood' : 'suva'
   });
 
   // ---------- stories: Lugu(G => ({ id, nimi, sammud, algus })) in l4/lood/, one step after another
