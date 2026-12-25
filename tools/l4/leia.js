@@ -16,7 +16,7 @@ for (const [i, j, k] of L.tiles) {
     let r = -1;
     if (xz) { const [, x, z] = xz.map(Number); r = inside(pts, x, z) ? 0 : Math.min(...pts.map((p, m) => segd(x, z, p, pts[(m + 1) % pts.length]))); if (r > (+xz[3] || 25)) r = -1; }
     else if (id) r = b[0] === id ? 0 : -1;
-    else { const a = norm(`${b[6] < 0 ? '' : L.tanavad[b[6]]} ${b[7] || ''}`), m = norm(b[8] || ''); r = a === n || m === n ? 0 : a.replace(/ (mnt|pst|tee)\b/, '') === n ? 1 : m && m.includes(n) ? 2 : a.startsWith(n + ' ') ? 3 : a.startsWith(n) && /\d$/.test(n) && /^[a-z/]/.test(a.slice(n.length)) ? 3 : -1; }
+    else { const a = norm(`${b[6] < 0 ? '' : L.tanavad[b[6]]} ${b[7] || ''}`), m = norm(b[8] || ''), v = String(b[12] || '').split(', ').map(norm); r = a === n || m === n || v.includes(n) || v.some(t => t.replace(/ (mnt|pst|tee)\b/, '') === n) ? 0 : a.replace(/ (mnt|pst|tee)\b/, '') === n ? 1 : m && m.includes(n) ? 2 : a.startsWith(n + ' ') ? 3 : a.startsWith(n) && /\d$/.test(n) && /^[a-z/]/.test(a.slice(n.length)) ? 3 : -1; }
     if (r >= 0) hits.push({ r, b, i, j, pts });
   }
 }
@@ -29,7 +29,7 @@ for (const { b, i, j, pts, r } of hits.slice(0, 40)) {
   let best = [-1e9], long = [0];
   pts.forEach((p, m) => { const w = pts[(m + 1) % pts.length], l = Math.hypot(w[0] - p[0], w[1] - p[1]); if (l < 1) return; const nx = (w[1] - p[1]) / l, nz = -(w[0] - p[0]) / l, x = (p[0] + w[0]) / 2 + nx * 6, z = (p[1] + w[1]) / 2 + nz * 6; let d = 60; for (const [e, a, c] of R) d = Math.min(d, e + segd(x, z, a, c)); const v = Math.min(l, 30) - d * 1.2, o = [v, l, (Math.atan2(nx, nz) * 180 / Math.PI + 360) % 360]; if (v > best[0]) best = o; if (l > long[0]) long = [l, o[2]]; });
   const doors = []; for (let m = 0; m < b[9].length; m += 3) doors.push(`${(i * 256 + b[9][m] / 10).toFixed(1)},${(j * 256 + b[9][m + 1] / 10).toFixed(1)} a=${b[9][m + 2]}`);
-  console.log(`id ${b[0]}  tile ${i}_${j}  x ${cx.toFixed(1)}  z ${cz.toFixed(1)}  a ${best[2].toFixed(0)} deg (${(best[2] * Math.PI / 180).toFixed(3)} rad), street edge ${best[1].toFixed(1)} m, longest edge ${long[0].toFixed(1)} m a ${long[1].toFixed(0)}\n   ${b[6] < 0 ? '-' : L.tanavad[b[6]]} ${b[7] || ''}${b[8] ? ' "' + b[8] + '"' : ''} | ${L.asumid[b[11]][0]}, ${L.linnaosad[L.asumid[b[11]][1]]} | ${KIND[b[1]]} / ${STIIL[b[2]]} | ${b[3]} floors, ${b[4] / 10} m, year ${b[5] || '?'}, ${A.toFixed(0)} m2${xz ? ', ' + r.toFixed(1) + ' m away' : ''}\n   doors: ${doors.slice(0, 8).join(' ; ')}${doors.length > 8 ? ' ... ' + doors.length : ''}`);
+  console.log(`id ${b[0]}  tile ${i}_${j}  x ${cx.toFixed(1)}  z ${cz.toFixed(1)}  a ${best[2].toFixed(0)} deg (${(best[2] * Math.PI / 180).toFixed(3)} rad), street edge ${best[1].toFixed(1)} m, longest edge ${long[0].toFixed(1)} m a ${long[1].toFixed(0)}\n   ${b[6] < 0 ? '-' : L.tanavad[b[6]]} ${b[7] || ''}${b[12] ? ' // ' + b[12] : ''}${b[8] ? ' "' + b[8] + '"' : ''} | ${L.asumid[b[11]][0]}, ${L.linnaosad[L.asumid[b[11]][1]]} | ${KIND[b[1]]} / ${STIIL[b[2]]} | ${b[3]} floors, ${b[4] / 10} m, year ${b[5] || '?'}, ${A.toFixed(0)} m2${xz ? ', ' + r.toFixed(1) + ' m away' : ''}\n   doors: ${doors.slice(0, 8).join(' ; ')}${doors.length > 8 ? ' ... ' + doors.length : ''}`);
   if (id || hits.length === 1) console.log('   outline [x,z]: ' + pts.map(p => p.map(v => v.toFixed(1)).join(',')).join(' '));
 }
 if (hits.length > 40) console.log('... ' + hits.length + ' in all');
