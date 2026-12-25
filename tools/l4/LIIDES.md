@@ -165,3 +165,98 @@ As in level 3 where the names are the same: `T, W, V, M, mat, mesh, cyl, sph, sc
 ## Texts
 
 Estonian, casual and spoken: about 3 words, lower case, no full stop, "v" for a question mark ("tahad õlut v"), shouting in CAPITALS. Buttons start with a verb and a capital ("Võta õlu"). Points say dryly what you did ("jõid tapi tühjaks"). Real people are never named; homes, staff and guests are invented. No real logos or photos: signs are drawn with our own letters.
+
+# Additions by the core (l4-a2)
+
+What the core really does where the text above leaves room. Nothing above is taken back unless it says so here.
+
+## Buildings and E
+- Decoded `b.k` and `b.s` are the names ('pood', 'puit'), not the numbers. `b.t` is the tile, `b.all` how deep the ground lies under the floor (negative).
+- All heights in E count from the floor of the ground floor (`b.y` in the city). A wall that starts at 0 is drawn down into the ground by the kit (plinth colour `sokkel`).
+- `E.sein(edge, y0, y1, layer, { col, bays, floors, off, from, to, v0, sokkel })`: `off` metres out from the wall, `from`/`to` metres along the edge for a part of it. `E.seinad(b, y0, y1, layer, o)`: o may be a function edge => options, or null to skip that edge; shared walls are done plain, or not at all when the neighbour is higher (`paljas`: their colour).
+- `E.nelik`: uv is kept exactly as given, one unit is one window cell. Without uv it is laid out in metres. `E.katus` uses the `h`, `pts` and `obb` of the `b` it is given, so a copy with another h works; more options: `y` (height of the eaves), `gcol`, `r`, `pts`, `obb`. `E.kast(..., { all: 1 })` also has a bottom. `E.uks(door, { w, h, col, layer, raam, off, aste })` stands out at most 9 cm; a door the file forgets is drawn plain. `E.kork(x, z)`: ground there above the floor. `E.hulk(pts, metres)`: outline made wider.
+- While `maja()` runs `b.y` is 0 (and `e.shared.y` counts from this floor too), so it does not matter whether a file adds it. The height above the sea is `b.meri`. `nihe` in E.sein: where the pattern starts, in repeats; `off` is always metres.
+- From far away every wall is one panel, the biggest part of it stretched over the whole edge.
+- Check a facade without a browser: `node tools/l4/majad.js --stiil=puit`.
+- Night: a cell (whole number of uv) is lit when a hash of floor(uv) says so, about a third in the evening, where the mask `oo` is white. A layer with `tuled: 'mask'` (and all called uus_...) is lit exactly as its mask is.
+- Far away the same `maja()` runs with `E.kaugel` true: only sein, seinad, katus and big boxes and pipes are drawn then. Full houses stand within about 115 m (85 on a phone).
+- Back faces are never drawn.
+
+## Data
+- `r` with `lvl` > 0 may have a 6th field: heights in dm at every point. Without it the deck runs straight from the ground at one end to the ground at the other.
+
+## Tiles for the parts
+- `tile(t)`: also `t.ring(x, z, r, h)`, `t.sein(x0, z0, x1, z1, h)`, `t.tekk(x0, z0, x1, z1, w, y0, y1)` (a deck to walk and drive on): collisions that go away with the tile. `t.kork(x, z)` ground height, tile-local. `t.mask` what lies there, 1 m squares: 0 nothing, 1 + area type, 20 + road class; `W.mask(X, Z)` in the city. `r.ys` heights of a bridge.
+- A part with the id `teed`, `sillad`, `meri` or `loodus` replaces the core's own roads, bridges, water, trees. `taevas` may change `W.ILM = { pilv, udu }`.
+- `W.liikuv.add({ p, face, w, l, pauk(speed) })` (half sizes): something moving that stops the Opel and pushes people. Take it out with `delete`.
+- `W.vmat({ color, vertexColors, map }, { auk: 1 })`: cheap material with the light of the city, day and night, headlights. Use it for everything in `t.g`; `auk: 1` for things lying on the ground. Shared: never dispose it. `W.joonG(P, C, material, group)`, `W.riba(t, pts, width, colour, P, C, lift, off)`: strips on the ground.
+- Geometry in `t.g` is disposed with the tile. A geometry used many times: `geometry.userData.yhine = 1`. Materials of your own: `material.userData.oma = 1` when they should go too.
+- `W.saast` 0..4: the load governor. When a picture goes over 150 calls or 300 000 triangles the core hides what the parts put into far tiles (from 260 m, 150, 60, then all but the tile you are in), then shortens sight and the circle of full houses. Parts with things of their own in the scene (crowd, traffic) should draw about a quarter less per step. `mesh.userData.kaugelt = 1`: never hidden this way (towers, bridges).
+- `tick` sleeps inside houses unless the part has `seesKa: 1`. More hooks: `sisse(where)`, `valja()`, `tuut()` (horn), `karje()` (swearing), `klahv(code)`.
+- `G.teeAar(x, z, 1)`: nearest road, `{ x, z, a, d, w, street }`, by the kerb.
+
+## K
+- `a` of `K.uks` is the way out of the door, towards the one who uses it: that is where he stands before and after, in valis and in sees alike.
+- `K.trepp(x, z, a)`: x, z is the foot, the stairs rise towards a, 1.2 x 2.4 m; one stands before the foot. `K.lift(x, z, a)`: the doors look towards a.
+- `K.valis({ m, aken, porand, lagi, h, samm, aw, ay, ah })` draws walls, floor and ceiling; without a call the core does it plain.
+- Props: the core calls `teeb(o, A, opts)`, opts is what was given to K.asi / K.kobar, also in `A.o`; `A.w, A.d, A.h`. In the definition: `kova: false` no collision, `iste: [[x, z, a, h]]` places to sit. `w, d, h` in opts win over the declared size; `{ w, d, h, kastid: [[x0, z0, x1, z1, h]] }` returned by teeb wins over both.
+- Boxes up to 0.5 m high are stepped onto, higher ones block. `K.pind(...)` may give -1e9 for no floor here. `K.ring(x, z, r, y0, y1)`. `y` in tegu, uks, asi, inimene is height in the frame; reach needs it within 2 m.
+- `K.tegu({ sc: 1 })`: offered only while the player is held by `P.sc`, wherever he is. If nothing is offered for 8 s a plain way out appears.
+- `K.valgus(x, y, z, colour, power, range)`: power about 3 to 12. `K.kastR(x, z, a, half w, half d, y0, y1, material, solid)` a turned box. `K.sph`, `K.linna(x, z)`.
+- Plain `K.mat` colours are all melted into one mesh; `K.lahti` keeps a thing apart. Never change the colour of a shared material.
+- Rooms of a Koht may have `valgus: { taevas, maa, jou }` for their light.
+
+## G, more
+- `G.vali(title, [{ label, fn }])` a list to choose from. `G.inp = { x, y }`. `P.sc.vaade(cam, dt, t)` own camera. `P.sc.iste` a seat one can leave. `G.car.oma = true` the core leaves the Opel alone; `G.carAt()`, `G.ride(q, x, y, z, k, turn)`, `G.SEAT`. `G.kell` hour 0..24. `G.alasti(true)`. `G.varu.vait` stops the small talk. `G.viga(name, error)`.
+- `G.varu.kellSeis = true` stops the clock.
+
+- Wrap every file in `{ }`: names at the top level belong to everybody, two files with the same one kill each other. `nimekiri.js` tells.
+
+## Testing, more
+- `game.hits(x, y, z, r, h)`, `game.support(x, z, y)` in city metres, in the room when in one; `game.sees` the live K of the room (`x0, x1, z1, h, n, nmax, b, tegud, istmed, uksed, trepid, raam`; `game.G.koht(K, x, z, a)` turns a place into the city) or null; `game.tiles`; `game.registrid`; `game.W`.
+- `l4/nimekiri.json` must exist: `node tools/l4/nimekiri.js` first, do not commit it.
+
+# Maailm: the shape of l4/maailmad/<name>.js (addition to LIIDES.md, valid for A2, B0, B3, B4)
+
+    Maailm({ id: 'mets', nimi: 'Mets', algus: [x, z, a], piir: { x0, z0, x1, z1 }, maa: (x, z) => y,
+             taevas: 0x2a3350, udu: [colour, near, far], valgus: { taevas: [skyCol, groundCol, power], paike: [col, power, x, y, z] },
+             tee(K) {}, tick(dt, t, p, camPos) {}, kinni() {} });
+
+- Own local metres, x east, z south, y up. K is the same kit as for Koht (K.g, box, mesh, cyl, takista, ring, pind, tegu, tick, rnd, lahti ...), so collisions made with it count for player and camera. maa = the ground under everything; piir = where the player is stopped softly.
+- G.maailm('mets', { p: [x, z, a] }) -> Promise when ready; G.maailm(null) goes back to the city. After loading a save a step calls G.maailm(name, { p }) again in its cont().
+- While a world is open: city tiles, parts, places, city sun/sky/fog and clock sleep; P, camera, says, toast, op, P.sc, puff work in world coordinates; G.kus.maailm = 'mets'.
+- The world object is reachable as G.ilm (what the file gave plus whatever tee() put on it).
+- A2 owns the loader and may correct this for a technical reason: then change this file and tell main.
+
+## Additions from B0 (version 2, final unless A2 corrects it)
+Names stay as above: `maa` (not ground), `piir: { x0, z0, x1, z1 }`, `udu: [colour, near, far]`. New and optional:
+- `kell: 20.5` hour of day. Without `taevas`/`valgus` the core makes sky and light from `kell`.
+- `auto: [x, z, a]` where the Opel stands, or null = no car there.
+- `tee(K)` may return `{ tick(dt, t), opts(o), leave() }`; the core calls them. tick/kinni on the object itself also work. What tee returns is merged into G.ilm.
+- `G.maailm(null)` puts the player back where he left the city, the Opel beside him.
+- Saving inside: `kus: { ilm: 'mets' }` plus p. G.kus.maailm and the saved kus.ilm carry the same id.
+
+# Lood: how a story runs (A2, B0-B4)
+- `G.lugu(id)` loads l4/lood/<id>.js and starts it: `S.lugu = { id, i: 0 }`. Each frame the core calls `ok()` of the current step and goes to the next when it is true; after loading a save it calls that step's `cont()`.
+- Lugu may have `algus: G => ({ opts(o), tick(dt, t) })`, run while no story is on. l4/lood/poissmees.js is loaded at the start with the Osa files; step files (joud, prisma, side, mets) only when it starts.
+- `G.varu.pidu` from B0's frame: `.s` common saved object; `.o(id)` the saved object of one step, keep ALL step state there (JSON-safe); `.poisid()` the four friends + Greg; `.alasti(true|false)` naked model with the existing blur and back; `.rahu(true)`.
+- Handed on: joud -> `.s.punktid = { habe: n, kerb: n, ... }`, `.s.voit = id`; prisma -> `G.pagas` + `.s.arve` euros; side -> `.s.arvas` right guesses; mets -> `.s.metsas` seconds, `.s.kaod` lost things, `.s.riie` 'kott' | 'hernehirmutis' | 0.
+- Every step must cope with missing values from earlier steps (test jumps skip them).
+- Test core without level4.html: $L/proov/b0/ (B0 makes it).
+
+# Driving and cameras inside a story (asked for by B3; A2 builds, B0's test core mirrors)
+1. `G.inp = { x, y }`: the current stick or keys, -1..1, x right, y forward, also filled while P.sc is set. The joystick stays visible while P.sc is set.
+2. `G.car.oma = true` (needed): the core leaves G.car and its riders alone: no physics, seating or collisions. The step moves car.p, car.face, car.hop and calls `G.carAt()`. Set to false, everything is as before. The core also resets it to false when a story ends, is skipped or a save is loaded, so the Opel can never stay dead.
+3. `P.sc.vaade(cam, dt, t)`: when given, called instead of the normal camera.
+4. (needed) `g.own(dt, t, g)` on a friend, and `G.ride(q, x, y, z, k, turn)`, `G.carAt()`, `G.SEAT`, as in origin/l3 level3.js.
+5. `G.touch`: true on a phone.
+
+# The frame of the bachelor party (B0, origin/l4-b0) and its test core ($L/proov/b0/, see LOEMIND.txt)
+- A2: a lood file calls `Lugu(G => ({ id, nimi, sammud: [...], algus: G => ({ opts, tick }) }))`: a function like Osa. `G.viga(name, error)` notes an error in game.vead. `S.pidu = 1` when the party is over.
+- Steps: files that fill Samm.<id>, plugged in by command line in the test core. `await game.hupe(i)`: 0 algus, 1 joud, 2 prisma, 3 side, 4 mets, 5 lopp. A step that throws is noted in game.vead and replaced by a plain button; that is a safety net, a finished step has no errors there.
+- Talk line by line: `G.varu.pidu.jutt([[who, text], ...])`, who = 'P', a number (one of the friends) or an id (the line is left out when he is the groom).
+- While P.sc is set only options with `sc: 1` are shown.
+
+# Buttons while a pose holds the player (P.sc)
+- `K.tegu({ ..., sc: 1 })` is offered while P.sc is set, and only then those with `sc: 1` (the same rule as for story options). Without P.sc they are not shown. Works in Koht, Sisu and Maailm.
+- Every pose needs a way out: at least one `sc: 1` button must be on at any time, or the pose ends by itself.
