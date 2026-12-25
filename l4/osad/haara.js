@@ -195,7 +195,8 @@
       if (ara) { const r = hyp(a.w, a.d) / 2; a.kast = []; for (const b of f.kast.near(a.x, a.z, r)) { const x = b.c === undefined && !b.r ? (b.x0 + b.x1) / 2 : b.x, z = b.c === undefined && !b.r ? (b.z0 + b.z1) / 2 : b.z; if (hyp(x - a.x, z - a.z) < .05 + min(a.w, a.d) / 2 && b.y0 >= a.y - .02 && b.y1 <= a.y + a.h + .05) { a.kast.push([b, b.y0, b.y1]); b.y0 = b.y1 = -1e9; } } a.iste = f.istmed.filter(s => hyp(s.x - a.x, s.z - a.z) < min(a.w, a.d) / 2 + .05); for (const s of a.iste) { s.oliK = s.kinni; s.kinni = () => 1; } }
       else { for (const [b, y0, y1] of a.kast || []) { b.y0 = y0; b.y1 = y1; } for (const s of a.iste || []) s.kinni = s.oliK; }
     }
-    function haara(s) {
+    const lukus = () => !!G.item[G.S.hand]?.jaab; // a mission's own thing in the hand stays there: nothing is grabbed, or it would be gone
+    function haara(s) { if (lukus()) return;
       const { k } = s; let oma = null;
       if (s.t == 'tuba') { const { a, f } = s; const l = a.oma ? f.lahtised : f.asjad; try { const o = koopia(a); if (o) hoitud[k] = o; peida(a, true); if (!a.oma) kastid(a, f, true); } catch (e) { veaks(e); } a.ara = 1; l.splice(l.indexOf(a), 1); oma = () => { a.ara = 0; l.push(a); peida(a, false); if (!a.oma) kastid(a, f, false); }; }
       else if (s.t == 'tanav') { delete hoitud[k]; const l = s.tl.tanav.l; l.splice(l.indexOf(s.q), 1); const lx = s.x - s.tl.x, lz = s.z - s.tl.z; for (const r of s.tl.rad?.near(lx, lz, 1.2) || []) if (hyp(r.x - lx, r.z - lz) < 1) { r.r = 0; r.h = -1e9; } const kes = W.OSAD.tanav.loend().kes; if (kes) kes[0] += 999; }
@@ -261,12 +262,12 @@
         if (pea && (P.car || kaes() == pea.k)) peast();
         if ((t -= dt) > 0) return; t = .2; pandimees(); if (!P.f) loose();
         seis = hyp(P.p.x - lx, P.p.z - lz) < .1 ? seis + .2 : 0; lx = P.p.x; lz = P.p.z;
-        siht = !kaes() && !P.sc && !P.car && !P.lend && !G.cine && !G.siire && G.S.mode == 'play' && !vaikne() ? leia() : null; joon(siht);
+        siht = !kaes() && !lukus() && !P.sc && !P.car && !P.lend && !G.cine && !G.siire && G.S.mode == 'play' && !vaikne() ? leia() : null; joon(siht);
       },
       opts(o) {
         if (P.sc) { if (P.sc.redel) o.push(G.opS('haara_alla', 'Roni alla', roniLopp)); if (P.sc.karu) o.push(G.opS('haara_maha', 'Hüppa maha', () => karuLopp())); return; }
         if (vaikne() || P.lend || P.car) return; const k = kaes(), lisa = (id, l, fn, taga = .4) => o.push({ ...G.op('haara_' + id, l, fn), taga });
-        if (katus && !k && !P.f && katus.c === G.autod[0] && katus.c.p.distanceTo(P.p) < 3.4) lisa('katuselt', `Võta katuselt ${L[katus.k].n}`, () => { katus.o.removeFromParent(); G.take('h_' + katus.k); katus = null; }, -1);
+        if (katus && !k && !lukus() && !P.f && katus.c === G.autod[0] && katus.c.p.distanceTo(P.p) < 3.4) lisa('katuselt', `Võta katuselt ${L[katus.k].n}`, () => { katus.o.removeFromParent(); G.take('h_' + katus.k); katus = null; }, -1);
         if (pea) lisa('peast', `Võta ${L[pea.k].n} peast`, peast);
         if (k) { if (P.drink) return; const q = L[k], opel = G.autod[0];
           if (mees?.g.visible && q.eur && mees.p.distanceTo(P.p) < 2.6) lisa('muu', `Müü pandimehele (${q.eur} €)`, () => muu(k), -1);
@@ -275,7 +276,7 @@
           const g = G.crew.filter(g => !g.own && !g.job && g.st != 'sees' && g.f === P.f && !sobral.some(s => s.g === g) && g.p.distanceTo(P.p) < 1.9)[0];
           if (g && q.k < 4) lisa('anna', 'Anna sõbrale', () => { const u = mudel(k); G.setHand(null); const big = q.k > 1, h = new T.Group(); h.add(u); if (big) { h.position.set(0, .15, .38); h.scale.setScalar(min(1, .7 / max(q.w, q.h, q.d))); g.m.torso.add(h); } else { g.m.hand.add(h); } sobral.push({ g, k, o: h, t: 40 }); fx('pick'); utle(SOBER, 2.6, g); });
         } else if (JOOK.includes(G.S.hand) && !P.drink) lisa('viska', 'Viska', () => viska());
-        else if (siht) lisa('v', 'Haara ' + L[siht.k].n, () => { const s = leia(); if (s) haara(s); }, 1);
+        else if (siht && !lukus()) lisa('v', 'Haara ' + L[siht.k].n, () => { const s = leia(); if (s) haara(s); }, 1);
         else if (!P.f && seis > 2.5 && !G.S.hand && !G.lugu1) lisa('lumi', 'Haara lund', () => { delete hoitud.lumi; G.take('h_lumi'); fx('pick'); utle(R('käed külmad, süda soe | ma teen kuuli | kollast lund ei võta'), 2); }, 2);
       },
       loend: () => ({ L, maas, omad, lendab, get siht() { return siht; }, leia, haara, viska })
