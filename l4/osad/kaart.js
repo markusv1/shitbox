@@ -26,7 +26,7 @@ Osa(G => {
   const rada = new WeakMap(), tykk = t => { let q = rada.get(t); if (!q) { q = { m: new Path2D(), r: new Path2D() }; for (const b of t.b) joon(q.m, b.pts.flatMap(([x, z]) => [x + t.x, z + t.z]), 1); for (const r of t.r) if (r.c > 1 && r.c < 5 && r.lvl >= 0) joon(q.r, r.pts.flatMap(([x, z]) => [x + t.x, z + t.z])); rada.set(t, q); } return q; };
 
   // ---------- where one is: street, district, places found
-  const Z = () => G.S.kaart, lyhi = n => n.split(',')[0], km = d => d > 950 ? (d / 1000).toFixed(1).replace('.', ',') + ' km' : Math.round(d / 10) * 10 + ' m', KOHAD = () => W.meta.kohad.filter(k => k.nimi), kaugus = q => H(q.x - P.p.x, q.z - P.p.z);
+  const Z = () => G.S.kaart, lyhi = n => n.split(',')[0], km = d => d > 950 ? (d / 1000).toFixed(1).replace('.', ',') + ' km' : Math.round(d / 10) * 10 + ' m', KOHAD = () => W.meta.kohad.filter(k => k.nimi && !W.puudub(k.x, k.z) && (!k.takso || !W.puudub(k.takso[0], k.takso[1]))), kaugus = q => H(q.x - P.p.x, q.z - P.p.z);
   let tanav = '', asum = '', osa = '', uusA = '', uusN = 0, otsT = 0, leidT = 2, tekst = '', olin = {}, kell = 0;
   function loe() {
     const t = W.tile(P.p.x, P.p.z); if (!t?.h) return; const x = P.p.x - t.x, z = P.p.z - t.z; let b = null, vana = 1e9; for (const r of t.r) if (r.street && r.c < 5) for (let i = 1; i < r.pts.length; i++) { const [ax, az] = r.pts[i - 1], [bx, bz] = r.pts[i], l = (bx - ax) ** 2 + (bz - az) ** 2 || 1, u = clamp(((x - ax) * (bx - ax) + (z - az) * (bz - az)) / l, 0, 1), d = H(ax + (bx - ax) * u - x, az + (bz - az) * u - z) - r.w / 2 + (r.c > 2 ? 3 : 0); if (r.street == tanav && d < vana) vana = d; if (!b || d < b.d) b = { d, n: r.street }; } if (!(vana < 25 && b && vana < b.d + 4)) tanav = b && b.d < 45 ? b.n : '';
