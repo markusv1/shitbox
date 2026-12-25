@@ -1,0 +1,1 @@
+Ules({ id: 'robotid', nimi: 'Alx ja robotid', lugu: 'robotid', koht: [-652, 0, -1617], toas: 'alxkodu:maja', ruumis: [-2.8, -7.2, 1], r: 3.4, nupp: 'Küsi mis telefonis on', kysi: 'pikk paanika, kümme minutit', todo: 'Alx on kolm päeva telefoni vahtinud ja kardab nüüd masinaid', tasu: 120 });
