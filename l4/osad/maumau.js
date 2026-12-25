@@ -257,7 +257,7 @@
       id: 'maumau', seesKa: 1, fresh: () => ({ tabel: { m: 0, jada: 0, pikim: 0, alx: 0, viimane: null, kes: {} }, laud: null, panus: 'ketsup', loetud: 0, lahti: 0 }),
       start() { kinni(1); }, cont() { kinni(1); const s = M(), f = this.fresh(); s.tabel = { ...f.tabel, ...s.tabel }; if (s.laud && !pooleli()) s.laud = null; if (s.lahti && s.laud) G.hiljem(.9, () => mangi({ jatka: 1 })); s.lahti = 0; },
       // the button of the phone, wherever one sits with friends. It comes last: the core cuts the list at five, so everything else goes first
-      opts(o) { if (R || !istub()) return; const p = pooleli(); if (!p && !ligi().length) return; o.push({ ...G.opS('maumau', p ? 'Jätka Mau Maud' : 'Mängi Mau Maud', () => mangi()), viimane: 1 }); o.filter = function (f) { return Array.prototype.filter.call(this, f).sort((a, b) => (a.viimane || 0) - (b.viimane || 0)); }; }
+      opts(o) { if (R || !istub()) return; const p = pooleli(); if (!p && !ligi().length) return; o.push({ ...G.opS('maumau', p ? 'Jätka Mau Maud' : 'Mängi Mau Maud', () => mangi()), viimane: 1 }); o.filter = function (f) { const l = Array.prototype.filter.call(this, f), kontroll = l.some(q => q.id == 'tramm_jookse'); /* while the inspector waits there are no cards: his answers all stay in the row */ return l.filter(q => !kontroll || !q.viimane).sort((a, b) => (a.viimane || 0) - (b.viimane || 0)); }; }
     };
   });
 }
