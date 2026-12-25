@@ -24,7 +24,7 @@
   };
 
   Koht({
-    id: 'tartu_vspaa', nimi: 'W Spaa', x: 117600.15, z: 114090.75, a: -PI / 4, r: 24, kaugus: 260, etak: [6850894], jata: true, takso: [117594, 114097, .785],
+    id: 'tartu_vspaa', nimi: 'W Spaa', x: 117600.15, z: 114090.75, a: -PI / 4, r: 24, kaugus: 260, etak: [], jata: true, takso: [117594, 114097, .785],
     valis(K) {
       const G = () => K.G, o = K.o, y = World.ground(...K.linna(0, 1.5)) - K.g.position.y;
       const s0 = K.mat(TY, { emissive: 0x06363c }), s1 = K.mat(0x5cd0d8, { emissive: 0x1c5a60 }), kl = K.mat(0x9adce4, { emissive: 0x2a5c64 }), mu = K.mat(0xe8fbff, { emissive: 0x668088 });
