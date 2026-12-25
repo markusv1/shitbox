@@ -38,7 +38,7 @@ Osa(G => {
     if (kord(5.6)) { kiri(TEKST, 8); Sound.haal?.('kerb lada läks rikki', 90, .4, .14); G.fx('bad'); } if (u > 7.4) { S().olek = 1; S().antud = 0; S().koht = [L.pohi.x, L.pohi.z, L.f]; lopp(c); }
   }
   const VK = V(); function vaade(cam) { const c = auto(); if (!L?.k || !c) return; const [a, r] = L.k, R = cam.aspect < 1 ? Math.min(r, 10) : Math.min(r, 8.5); VK.set(L.pohi.x + Math.sin(a) * R, L.pohi.y + 2.3, L.pohi.z + Math.cos(a) * R); cam.position.lerp(VK, L.kk ? .2 : 1); L.kk = 1; cam.lookAt(L.pohi.x, L.pohi.y + 1.5 + Math.min(1.6, c.g.position.y - L.pohi.y) * .6, L.pohi.z); const f = cam.aspect < 1 ? 80 : 62; if (Math.abs(cam.fov - f) > .1) { cam.fov = f; cam.updateProjectionMatrix(); } }
-  function lopp(c) { const katki = L && S()?.olek == 1; L = null; kellE.hidden = true; if (!c) return; c.lend = null; c.vaade = null; c.s = c.st = c.nx = c.nz = c.hop = 0; if (katki) { c.p.set(S().koht[0], c.p.y, S().koht[1]); c.yy = c.p.y; if (P.car && G.car === c) G.autost(); G.save(); } }
+  function lopp(c) { const katki = L && S()?.olek == 1; L = null; kellE.hidden = true; if (!c) return; c.lend = null; c.vaade = null; c.s = c.st = c.nx = c.nz = c.hop = 0; if (katki) { c.p.set(S().koht[0], c.p.y, S().koht[1]); c.yy = c.p.y; if (P.car && G.car === c) G.autost(); G.hiljem(4, () => G.toast('Uus ülesanne telefonis: too kerb autole laudurit')); G.save(); } }
 
   // ---------- the cure
   const laudK = () => G.varu.alko?.KAUP?.find(p => p.nimi == 'Laudur')?.k || 'laua', onLaud = k => k == 'laua' || k == laudK(); // in the hand, in the bag, or the one in the pocket

@@ -16,7 +16,7 @@
   ],
   [
    "Kerbi Lada",
-   "Telefon, vali ülesanne, Istu Kerbi Ladasse, vii mind kohe sinna. Istu sisse ja ära puuduta midagi. Kui ta katki läheb, vala bensiiniauku 5 Laudurit (kollane nool näitab)."
+   "Seisab Kerbi ukse ees Mustamäel (mängus: Telefon, mis siin uut on, vii mind Kerbi juurde). Istu sisse ja ära puuduta midagi. Kui ta katki läheb, tekib telefoni ülesanne: vala bensiiniauku 5 Laudurit."
   ],
   [
    "Kerbi õu",
@@ -32,11 +32,15 @@
   ],
   [
    "Hiigelkäsi",
-   "Lenda Sivikuga üle 500 meetri ja oota. Pärast seda lenda 15 km põhja."
+   "Lenda Sivikuga üle 500 meetri ja oota. Siis vii Laudur 15 km põhja Soome ja vaata, mis katusele jääb."
   ],
   [
    "Kutsu Opel",
-   "Telefon, kutsu auto, Opel. Hüppab batuutidel kohale."
+   "Telefon, kutsu auto, Opel. Hüppab ise kohale, batuute enam pole."
+  ],
+  [
+   "Kutsu Volvo",
+   "Telefon, kutsu auto, Volvo. Käis Bogega Soomes joomas."
   ],
   [
    "Kontaktid",
@@ -57,6 +61,14 @@
   [
    "Ülemine serv",
    "Punktid, kell, raha ja nupud on väiksed ja poolläbipaistvad. „Välju autost“ on rohelise äärega."
+  ],
+  [
+   "Kotid",
+   "Kui sul on midagi kotis, on üleval Telefoni kõrval väike nupp Kotid (arvutis I)."
+  ],
+  [
+   "Oma punkt kaardile",
+   "Kaardil all nupp „pane punkt kus sa võid putsi käia“, siis vajuta kaardile. Nool juhatab kohale."
   ]
  ],
  "tagasiside": "Mis on katki, imelik või igav, ütle sellele, kes sulle selle lingi andis."

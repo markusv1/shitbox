@@ -9,7 +9,7 @@ Osa(G => {
   }
   return {
     id: 'ala', fresh: () => ({}), seesKa: true,
-    start() { const A = ala(); if (!A) return; const s = document.getElementById('alaCss') || document.head.appendChild(Object.assign(document.createElement('style'), { id: 'alaCss' })); s.textContent = '#kaart .filt,#kaart .all>button{display:none!important}'; if (!A.vaba) G.varu.kaart?.siht({ id: A.id, x: A.x, z: A.z, nimi: A.nimi }); },
+    start() { const A = ala(); if (!A) return; const s = document.getElementById('alaCss') || document.head.appendChild(Object.assign(document.createElement('style'), { id: 'alaCss' })); s.textContent = '#kaart .filt:not(.punkt),#kaart .all>button{display:none!important}'; if (!A.vaba) G.varu.kaart?.siht({ id: A.id, x: A.x, z: A.z, nimi: A.nimi }); },
     tick(dt) {
       const A = ala(); if (!A) return; if (!W.ilm) vaheta(P.car ? G.car.p : P.p); if (!lint) tee(); lint.visible = !W.ilm; lint.position.y = P.f ? lint.position.y : W.ground(P.p.x, P.p.z); if (P.f || W.ilm || P.sc || P.car && G.car.lend) return; /* who flies the Sivik may go where he wants, but lands inside */
       const p = P.car ? G.car.p : P.p, x = p.x - A.x, z = p.z - A.z, d = Math.hypot(x, z), R = A.r - (P.car ? 4 : 1); if (d < R) return; p.x = A.x + x / d * R; p.z = A.z + z / d * R; if (P.car) { G.car.s *= -.3; G.car.nx = G.car.nz = 0; P.p.copy(p); } else P.v.set(0, 0, 0);
