@@ -107,3 +107,12 @@ N.3 continuing restarts the current sub-step.
 | Bars, cafes: 11 on c8bff00, 13 older | yes | Torja phone (older also pc) | mixed | the rest of 112 not verified |
 | Buses, one train | yes | Torja phone | c8bff00 | |
 | Trams, other bus and train lines, taxi | yes | Torja phone, pc, some side | older | no ticket button while standing |
+
+## Version 19 (l4-test 01b1e40)
+
+| part | works | as whom, screen | faults |
+|---|---|---|---|
+| Level 1: friends, stairs, bridge, one short night | yes | Kak, phone | once, after "Jätka mängu" on the jetty, everyone ended up under the deck (1 of about 11 tries) |
+| Level 3: beer at 1.9 m, sauna with all | yes | phone, pc | no offer button for friends on the benches or in the snow |
+| botaanikaaed, glehniloss | yes | phone | |
+| 49 more eating and drinking places | yes | mostly phone | 25 tried but not verified, 8 not run; many are not on the map or taxi list |
