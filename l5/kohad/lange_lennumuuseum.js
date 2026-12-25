@@ -25,9 +25,9 @@
           tiib(k + 6.2, HALL, [x + 13, z], [x + 16, z + s * 4.6], [x + 17, z + s * 4.6], [x + 15.6, z]);
           C(x + 2.5, y + 1, z + s * 3, .12, .12, 2.4, HALL); for (const d of [-.5, .5]) ratas(x + 2.5 + d, y, z + s * 3, .45); K.takista(x + 2, y, z + s * 3 - .4, x + 3, y + 2.5, z + s * 3 + .4); }
         uim(z, VALGE, [x + 8, k + 1], [x + 13.8, k + 6.3], [x + 16, k + 6.3], [x + 13.5, k + .6]); uim(z, SIN, [x + 11.4, k + 3.1], [x + 13.8, k + 5.3], [x + 15.2, k + 5.3], [x + 13.8, k + 3.1]);
-        C(x - 10, y + 1, z, .1, .1, 1.8, HALL); ratas(x - 10, y, z, .4); K.takista(x - 10.4, y, z - .3, x - 9.6, y + 2, z + .3);
-        for (let i = 0; i < 9; i++) B(x - 8.9, y + i * .22, z + 4.3 - i * .32, x - 7.5, y + i * .22 + .1, z + 4.6 - i * .32, HALL);
-        for (const s of [-.75, .75]) { P(TUME, [x - 8.2 + s - .04, y + 1, z + 4.5], [x - 8.2 + s + .04, y + 1, z + 4.5], [x - 8.2 + s + .04, y + 3, z + 1.6], [x - 8.2 + s - .04, y + 3, z + 1.6]); B(x - 8.2 + s - .04, y, z + 4.4, x - 8.2 + s + .04, y + 1, z + 4.5, TUME); }
+        const ny = maa(x - 10, z), sy = maa(x - 8.2, z + 4.5); C(x - 10, (ny + y + 1.9) / 2, z, .1, .1, y + 1.9 - ny, HALL); ratas(x - 10, ny, z, .4); K.takista(x - 10.4, ny, z - .3, x - 9.6, y + 2, z + .3);
+        for (let i = 0; i < 9; i++) B(x - 8.9, sy + i * (y + 1.76 - sy) / 8, z + 4.3 - i * .32, x - 7.5, sy + i * (y + 1.76 - sy) / 8 + .1, z + 4.6 - i * .32, HALL);
+        for (const s of [-.75, .75]) { P(TUME, [x - 8.2 + s - .04, sy + 1, z + 4.5], [x - 8.2 + s + .04, sy + 1, z + 4.5], [x - 8.2 + s + .04, y + 3, z + 1.6], [x - 8.2 + s - .04, y + 3, z + 1.6]); B(x - 8.2 + s - .04, sy, z + 4.4, x - 8.2 + s + .04, sy + 1, z + 4.5, TUME); }
         B(x - 8.8, k - .8, z + 1.3, x - 7.6, k + 1, z + 1.55, TUME); K.takista(x - 9, y, z + 1.4, x - 7.4, y + 3, z + 4.2);
         K.uks(x - 8.2, z + 5, 0, { to: 'salong', label: 'Roni reisilennukisse', y: maa(x - 8.2, z + 5), w: 1.3 }); }
       { const x = -27, z = 6, y = maa(x, z), k = y + 1.9;

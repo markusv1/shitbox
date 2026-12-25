@@ -19,7 +19,7 @@
         for (let k = 0; k < n; k++) { const u = k / n, v = (k + 1) / n, x = ax + (bx - ax) * u, z = az + (bz - az) * u, X = ax + (bx - ax) * v, Z = az + (bz - az) * v, y = maa(x, z) + .1, Y = maa(X, Z) + .1;
           P(k % 2 ? LAUD : 0xa27e52, [X - sx * 1.1, Y, Z - sz * 1.1], [X + sx * 1.1, Y, Z + sz * 1.1], [x + sx * 1.1, y, z + sz * 1.1], [x - sx * 1.1, y, z - sz * 1.1]); }
       }
-      const dy = vesi + 1.2, PX = -18;
+      const dy = vesi + .5, PX = -18;
       const kald = (z0, z1, y0, y1) => P(LAUD, [PX - 1, y0, z0], [PX + 1, y0, z0], [PX + 1, y1, z1], [PX - 1, y1, z1]);
       const ya = maa(PX, -2) + .12; kald(-2, -6, ya, dy); B(PX - 1, dy - .15, -30, PX + 1, dy, -6, LAUD); B(PX - 4, dy - .15, -34, PX + 4, dy, -30, LAUD);
       K.pind(PX - 1, -6, PX + 1, -2, (x, z) => ya + (dy - ya) * (-2 - z) / 4); K.pind(PX - 1, -30, PX + 1, -6, dy); K.pind(PX - 4, -34, PX + 4, -30, dy);
