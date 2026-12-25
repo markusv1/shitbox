@@ -107,7 +107,7 @@ const Pits = {
       },
       reset() { off(); if (st() && st().k < 5) G.S.pits = null; if (sgn) sgn.visible = false; setCups(); },
       cont() { let s = st(); if (s) { const n = (v, a, b, d) => Number.isFinite(v) ? clamp(v, a, b) : d; s = G.S.pits = s.k > 0 ? { k: n(s.k, 1, 5, 1) | 0, n: n(s.n, 0, SHOP.length - 1, 0) | 0, z: n(s.z, R.Z0, R.Z1, 0), left: n(s.left, 0, NEED, NEED) | 0, kain: !!s.kain, car: Salv.nums(s.car, 3) ? s.car.slice(0, 3) : [SIGN.x - 6, 0, 26] } : null; } setCups(); if (!need()) return; G.crew.forEach(g => { if (g.pt == 'seat') g.pt = ''; }); if (s && s.k > 0 && s.k < 4) { P.p.set(...s.car); begin(true); } },
-      live: k => k == 'prapla' ? on ? '' : ' (istu autosse, RAPLA silt on tee ääres järve taga)' : st() && st().k > 2 ? st().left ? ` (terveid ${st().left}/${NEED})` : ' (Boge proovitopsid)' : ''
+      live: k => k == 'prapla' ? on ? '' : ' (autoga, RAPLA silt on järve taga)' : st() && st().k > 2 ? st().left ? ` (terveid ${st().left}/${NEED})` : ' (Boge proovitopsid)' : ''
     };
     // on foot with the glasses: a little board of them in the hand
     function inHand() { const on4 = need() && st()?.k == 4 && st().left > 0 && !P.car && !G.S.hand && !P.drink && !P.sheep && !P.box && !P.carry && !P.tub && !P.swim && !P.pissing && !(P.swing > 0); if (!on4) { if (hand) hand.visible = false; return; }
