@@ -1,0 +1,1 @@
+Ules({ id: 'lasnaohtu', nimi: 'Lasna õhtu', lugu: 'lasna', koht: [5341.4, 0, -1553.2], r: 3.5, nupp: 'Küsi dressimeestelt jope kohta', todo: 'Kaki jope jäi Lasnamäele, dressimeeste selga', tasu: 45 });

@@ -1,10 +1,10 @@
 // The saved game: one slot in this browser. Every level writes to it by itself while you play.
 const Salv = {
-  get() { try { const s = JSON.parse(localStorage.getItem('shitbox.save')); return s && s.v === 1 && (s.lvl === 2 || s.lvl === 4 && Salv.obj(s.S) || s.lvl === 1 && Salv.obj(s.S)) ? s : null; } catch { return null; } },
+  get() { try { const s = JSON.parse(localStorage.getItem('shitbox.save')); return s && s.v === 1 && (s.lvl === 2 || s.lvl === 4 && (s.S == null || Salv.obj(s.S)) || s.lvl === 3 || s.lvl === 1 && Salv.obj(s.S)) ? s : null; } catch { return null; } },
   set(o) { try { localStorage.setItem('shitbox.save', JSON.stringify({ v: 1, ...o })); return true; } catch { return false; } },
   del() { try { localStorage.removeItem('shitbox.save'); } catch { } },
   // a game saved in another level goes on there: true when we are leaving
-  mujale(lvl) { const s = Salv.get(), f = { 1: 'index.html', 2: 'level2.html', 4: 'level4.html' }[s?.lvl]; if (!f || s.lvl == lvl) return false; location.href = f + '?jatka=1'; return true; },
+  mujale(lvl) { const s = Salv.get(), f = { 1: 'index.html', 2: 'level2.html', 3: 'level3.html', 4: 'level4.html' }[s?.lvl]; if (!f || s.lvl == lvl) return false; location.href = f + '?jatka=1'; return true; },
   obj: o => !!o && typeof o == 'object' && !Array.isArray(o),
   nums: (l, n) => Array.isArray(l) && l.length >= n && l.every(Number.isFinite), list: l => Array.isArray(l) ? l : [],
   // a saved state on top of a fresh one: what is missing or of a wrong kind stays fresh, so old and broken saves still load
@@ -25,4 +25,4 @@ Salv.moot(); addEventListener('resize', () => { Salv.moot(); setTimeout(Salv.moo
 // a list that opens when the finger goes down must not get the click of the same finger going up: a click counts only in the box where the finger went down. The keyboard has no finger (detail 0)
 { const kast = e => e.target.closest?.('#inv,#kaart,.screen,#todo,#top,#piltra') || null; let all = null, oli = false; addEventListener('pointerdown', e => { if (e.isPrimary) { all = kast(e); oli = true; } }, true); addEventListener('click', e => { if (e.isTrusted && e.detail && oli && kast(e) && kast(e) !== all) { e.stopImmediatePropagation(); e.preventDefault(); } }, true); }
 // the version the players see in the menu and on pause: raise it by one with every change to the game
-const VERSIOON = 9; for (const e of document.querySelectorAll('.ver')) e.textContent = VERSIOON;
+const VERSIOON = 10; for (const e of document.querySelectorAll('.ver')) e.textContent = VERSIOON;

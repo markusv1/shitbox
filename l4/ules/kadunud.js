@@ -1,0 +1,1 @@
+Ules({ id: 'kadunud', nimi: 'Virsik on kadunud', koht: [-496.3, 0, 22.6], r: 1.7, toas: 'torjakodu:kodu', ruumis: [.6, 4.6], nupp: 'Kus Virsik on', todo: 'pesa on tühi, vorst ka', tasu: 40, korda: true, kui: G => !!G.varu.virsik });
