@@ -7,19 +7,19 @@
 | puumaha_kopli | yes | Kerb 390x664 (200/300), Torja computer (300/300) | taxi | yes, progress kept | F1 F4 | uks13 |
 | puumaha_lasna | yes | Alx 390x664 (200/300), Boge computer (300/300) | taxi | yes, progress kept | F1 F4 | uks13 |
 | puumaha_nomme | yes | Euro 390x664, Alx computer, Torja 734x343 | taxi | yes, progress kept | F1 F2 F4 | uks13 |
-| taararetk | yes | Euro 390x664, Kerb computer (not at 734x343) | taxi, stairwell, bottle machine | yes (at the machine "Sööda automaati" must be pressed again) | F2 F3 F5 | 5b62aa8 |
+| taararetk | yes (re-run on 436cd4a: yes, Torja computer) | Euro 390x664, Kerb computer (not at 734x343) | taxi, stairwell, bottle machine | yes (at the machine "Sööda automaati" must be pressed again) | F2 F3 F5 | 5b62aa8 |
 | lauatennis | yes | Kerb 390x664 (7:0), Torja computer (lost, revanche, 7:0) | taxi, door, lift | yes, score kept | none | uks13 |
 | maketitorn | yes | Boge 390x664, Alx computer | taxi, door | yes, tower kept | F6 | 5b62aa8 |
 | leiliproov | yes | Boge 390x664, Torja computer | taxi, door | yes | F7 F8 | uks13 |
-| spaapaev | yes | Boge 390x664, Torja computer | on foot, all 8 steps | yes | F7 F8 F9 | uks13, 6e9fbcb |
+| spaapaev | yes (re-run on 436cd4a: yes, Kerb computer) | Boge 390x664, Torja computer | on foot, all 8 steps | yes | F7 F8 F9 | uks13, 6e9fbcb |
 | ylemiste | yes | Kerb 390x664, Boge computer (re-run on 6e9fbcb pending) | taxi | yes | F10 | uks13 |
 | peidus | yes | Kerb 390x664, Boge computer (re-run on 6e9fbcb pending) | walk to the pier | yes | F10 | 5b62aa8 |
 | pommihype | yes | Boge 390x664, Torja computer, Kerb 734x343 | on foot | yes, count kept | F8 | uks13 |
 | leiljaja | yes | Boge 390x664, Torja computer | taxi, box paid, Opel drive home | yes | F11 | 5b62aa8, 6e9fbcb |
-| talisuplus | yes (re-run on 436cd4a pending) | Boge 390x664, Torja computer | taxi | yes, the round restarts | F11 | 5b62aa8, 6e9fbcb |
+| talisuplus | yes (re-run on 436cd4a: yes) | Boge 390x664, Torja computer | taxi | yes, the round restarts | F11 | 5b62aa8, 6e9fbcb |
 | maksuamet | yes | Boge 390x664, Torja computer, Kerb 734x343 | taxi, castle doors and stairs | yes | F12 | uks13 |
 | lasnaohtu | yes | Boge 390x664, Euro computer | taxi, stairwell, bridge run | yes, at every step | F13 F14 | 6e9fbcb |
-| yksolu | yes (re-run on 436cd4a pending) | Kerb 390x664, Kak computer | bar door, walk home | yes | none | uks13, 6e9fbcb |
+| yksolu | yes (re-run on 436cd4a: yes, Torja 390x664) | Kerb 390x664, Kak computer | bar door, walk home | yes | none | uks13, 6e9fbcb |
 | meekook | yes | Kerb 390x664, Boge computer, Alx 734x343 | taxi, three booths, swap, race, begging paths | yes (not on 734x343) | F15 | 6e9fbcb |
 
 Being played: savisaar uksemees tooliralli rapiir lovi trenn pyyaalx taksojuht voidusoit ylevaatus ivitt. Rides, shops and bars are with another tester (QA 5).
@@ -42,3 +42,5 @@ Being played: savisaar uksemees tooliralli rapiir lovi trenn pyyaalx taksojuht v
 - F14: lasnaohtu, peace step: buttons only within 3.4 m of the box, the arrow is hidden within 7 m of Suur Triip, so one can stand with neither. l4/lood/lasna.js step 'rahu'.
 - F15: meekook, at the bench two identical "Söö meekook ära" buttons; one finishes, the other just eats the cake (10 € for a new one). l4/lood/meekook.js.
 - **B1 (BLOCKS trenn):** close and continue during "leia poisid üles": Kak is under the floor (y 0.5, hall 37.8), no model, no button. l4/lood/trenn.js `peita()` / level4.js:141 `put`. Checked twice on 436cd4a.
+- F16 (minor): spaapaev start, the arrow says "siin" 2.35 m from the door where the button is not yet there. l4/lood/spaapaev.js:9.
+- F17 (minor): taararetk stairwell, no indoor arrow to the crate, the way goes round behind the stairs.
