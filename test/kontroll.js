@@ -1,5 +1,5 @@
 // The robot's check: opens both levels, starts them with every character, plays a little, saves and continues.
-// Run it yourself: npm i --no-save playwright && npx playwright install chromium && node test/kontroll.js
+// Run it yourself: npm i --no-save playwright && npx playwright install chromium && node test/kontroll.js. One part only: node test/kontroll.js "level 1 Opel"
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), root = path.join(__dirname, '..');
 const TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.jpg': 'image/jpeg', '.png': 'image/png' };
 const srv = http.createServer((q, r) => { let f = path.normalize(decodeURIComponent(q.url.split('?')[0])); if (f == '/') f = '/index.html'; fs.readFile(path.join(root, f), (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': TYPE[path.extname(f)] || 'application/octet-stream' }); r.end(e ? '' : d); }); });
@@ -7,6 +7,7 @@ const WHO = ['habe', 'kerb', 'euro', 'vargas', 'boge'], bad = [];
 (async () => {
   await new Promise(r => srv.listen(0, r)); const U = `http://localhost:${srv.address().port}/`, b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
   async function run(name, url, fn, touch = true) {
+    if (!process.argv.slice(2).every(a => name.includes(a))) return;
     const c = await b.newContext(touch ? { viewport: { width: 734, height: 343 }, hasTouch: true, isMobile: true } : { viewport: { width: 1000, height: 600 } }), p = await c.newPage(), n = bad.length;
     p.on('pageerror', e => bad.push(`${name}: ${e.message}`)); p.on('response', r => r.status() > 399 && !r.url().includes('favicon') && r.url().startsWith(U) && bad.push(`${name}: puudub fail ${r.url().slice(U.length)}`));
     try { p.setDefaultNavigationTimeout(90000); await p.goto(U + url); await p.waitForSelector('#load', { state: 'detached', timeout: 25000 }); await fn(p); } catch (e) { bad.push(`${name}: ${e.message.slice(0, 300)}`); } console.log(bad.length > n ? 'KATKI' : 'ok   ', name); await c.close().catch(() => {});
