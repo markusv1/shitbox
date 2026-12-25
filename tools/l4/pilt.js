@@ -70,7 +70,7 @@ const TEE = async ({ s, o }) => {
   if (s.t == 'sees') { await game.sisse(s.id, { uks: s.uks, n: s.n, ...S, ...(s.v.x == null ? {} : { x: s.v.x, z: s.v.z ?? 0, a: s.v.a ?? 0 }) }); }
   for (const id of o.op) { game.opts(); game.op(id); game.step(.3); } if (o.step) game.step(o.step); const ms = performance.now() - t0; let f, up;
   if (o.ise) { const c = game.cam, sc = game.W.scene; f = sc.fog; sc.fog = null; up = [c.up.clone(), c.far, c.position.clone(), c.quaternion.clone()]; c.up.set(0, 0, -1); c.position.set(game.P.p.x, game.P.p.y + o.ise, game.P.p.z); c.lookAt(game.P.p.x, game.P.p.y, game.P.p.z); c.far = o.ise + 400; c.updateProjectionMatrix(); c.updateMatrixWorld(); }
-  game.render(); const url = o.ekraan ? '' : game.cv.toDataURL('image/png'), m = game.mootmed(); if (o.ise) { const c = game.cam; game.W.scene.fog = f; c.up.copy(up[0]); c.far = up[1]; c.position.copy(up[2]); c.quaternion.copy(up[3]); c.updateProjectionMatrix(); }
+  game.render(); const url = o.ekraan ? '' : game.R.domElement.toDataURL('image/png'), m = game.mootmed(); if (o.ise) { const c = game.cam; game.W.scene.fog = f; c.up.copy(up[0]); c.far = up[1]; c.position.copy(up[2]); c.quaternion.copy(up[3]); c.updateProjectionMatrix(); }
   return { url, m, ms, p: [game.P.p.x, game.P.p.y, game.P.p.z, game.P.face] };
 };
 const lahti = (q, K) => { const l = q.split(':'), v = s => arvud(s || ''); switch (l[0]) {
