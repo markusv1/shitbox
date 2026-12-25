@@ -31,6 +31,6 @@
       const h = maa(0, D + 1.3); kast(-2, h - .6, D + .35, 2, h + .14, D + 2, 0xb0a898); K.pind(-2, D + .35, 2, D + 2, (x, z) => maa(x, z) + .14);
       K.tegu({ id: 'uks', x: 0, z: D + 1.2, y: h, r: 1.3, label: 'Koputa uksele', fn: () => { const g = G(); g.say(g.P, ['keegi ei ava', 'vist elatakse siin', 'lähme vaikselt minema'][(o.uks = (o.uks || 0) + 1) % 3], 2.4); } });
       for (const x of [-3, 3]) { const hh = maa(x, D + 2); K.mesh(K.cyl(.3, .22, .6, 8), M(0xb0a898), x, hh + .3, D + 2); K.mesh(new T.SphereGeometry(.42, 8, 6), M(0x3a6a34), x, hh + .95, D + 2); K.ring(x, D + 2, .35, hh, hh + 1); }
-    },, tapp: []
+    }, tapp: []
   });
 }
