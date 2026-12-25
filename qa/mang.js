@@ -2,7 +2,7 @@
 const http=require('http'),fs=require('fs'),path=require('path'),{spawn}=require('child_process');
 const os=require('os'),ROOT=path.resolve(process.env.PUU||path.join(__dirname,'..')),S=process.env.QATMP||path.join(os.tmpdir(),'shitbox-qa'),D=S+'/run';fs.mkdirSync(D,{recursive:true});
 const [,,a0,...rest]=process.argv;
-const HELP=`node qa/mang.js start NAME phone|land|oma|pc [--test]   opens level4.html fresh (phone 390x664 touch, land 734x343 touch, oma 863x360 touch, pc 1280x720)
+const HELP=`node qa/mang.js start NAME phone|land|oma|kitsas|pc [--test]   opens level4.html fresh (phone 390x664 touch, land 734x343 touch, oma 863x360 touch, kitsas 360x640 touch, pc 1280x720)
    PUU=folder  another copy of the game      --test  the clock stands still, only the commands move it
 node qa/mang.js NAME CMD:
  state                what the player sees: buttons, todo, arrow, toasts, speech, money, mode, faults
@@ -41,7 +41,7 @@ async function daemon(){
    r(s.includes("last = n; requestAnimationFrame(loop); frame(dt); }")?"function loop(n) { const dt = Math.min(.05, (n - last) / 1000); last = n; requestAnimationFrame(loop); frame(dt); }":"function loop(n) { const dt = Math.min(.05, (n - last) / 1000); last = n; frame(dt); requestAnimationFrame(loop); }","function loop(n) { let left = Math.min(.8, (n - last) / 1000); last = n; while (left > .001) { const dt = Math.min(.05, left); left -= dt; window.__nodraw = left > .001; window.__gt = (window.__gt || 0) + dt; window.__bot?.(dt); frame(dt); } requestAnimationFrame(loop); }");
    if(s.includes('function pilt() { '))r('function pilt() { ','function pilt() { if (window.__nodraw) return; ');else r('if (!TEST) { W.joonista(R, cam);','if (!TEST && !window.__nodraw) { W.joonista(R, cam);');return s}
   return null};
- const s=await server(ROOT,muuda),U=`http://127.0.0.1:${s.address().port}/`;const V={phone:[390,664,1],land:[734,343,1],oma:[863,360,1],pc:[1280,720,0]}[size];
+ const s=await server(ROOT,muuda),U=`http://127.0.0.1:${s.address().port}/`;const V={phone:[390,664,1],land:[734,343,1],oma:[863,360,1],kitsas:[360,640,1],pc:[1280,720,0]}[size];
  const b=await pw.chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']});
  const c=await b.newContext({viewport:{width:V[0],height:V[1]},...(V[2]?{hasTouch:true,isMobile:true}:{})});let p,cdp,bad=[];
  async function open(){p=await c.newPage();p.setDefaultTimeout(30000);bad=[];p.on('pageerror',e=>bad.push('pageerror '+e.message+' '+String(e.stack).slice(0,300)));p.on('console',m=>m.type()=='error'&&bad.push('console '+m.text().slice(0,300)));p.on('response',r=>r.status()>399&&!r.url().includes('favicon')&&bad.push('404 '+r.url()));cdp=await c.newCDPSession(p);await p.goto(U+'level4.html'+(test?'#test':''));await p.waitForFunction(()=>window.game&&!document.getElementById('load'),null,{timeout:45000}).catch(async e=>{throw Error('did not open: '+bad.join(' ; ')+' load='+await p.evaluate(()=>document.getElementById('load')?.textContent+' game='+!!window.game))});await p.evaluate(LIB)}

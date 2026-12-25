@@ -3,7 +3,7 @@
 One browser runs in the background, short commands play it with real taps, a real stick or real keys. The page is the plain one; it is only changed so that `window.game` can be read, and so that a second of the game stays a second when drawing is slow. Nothing in the game's own files is changed. Start it from the root of the repository.
 
     node qa/mang.js                       all commands
-    node qa/mang.js start q1 phone        phone 390x664, land 734x343, oma 863x360 (the owner's phone), pc 1280x720
+    node qa/mang.js start q1 phone        phone 390x664, land 734x343, oma 863x360 (the owner's phone), kitsas 360x640, pc 1280x720
     node qa/mang.js q1 who habe           pick the man: habe kerb euro vargas boge
     node qa/mang.js q1 go                 "Mine linna"
     node qa/mang.js q1 state              all the player sees, as text
