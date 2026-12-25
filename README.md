@@ -34,6 +34,7 @@ Oma arvutis proovimiseks: `python3 -m http.server 8000` ja ava http://localhost:
 | `level2.html`, `level2.js`, `road.js` | level 2: menüü, mäng, maantee ja Statoil |
 | `level3.html`, `level3.js`, `voru.js` | level 3: menüü, mäng ja seltskond, Võru saun |
 | `greg.js`, `toru.js`, `loke.js`, `inglid.js`, `naaber.js`, `koer.js`, `kala.js` | level 3 ülesanded, igaüks omas failis: Greg pagasnikus, viin torus, lõke jääl, lumeinglid, naaber, koer ja lõpp. Puust kala nimi on ainult `kala.js` alguses |
+| `elukad.js` | level 3 väikesed ülesanded: koer sauna, naabri lumememme müts, koerale kepp |
 | `level4.html`, `level4.js`, `linn.js` | level 4, Tallinn: menüü ja mäng, linn ise (majad, teed, põrked, tööriistad osade jaoks) |
 | `l4/` | level 4 osad, igaüks omas failis: `kohad` (Kolm Lõvi, HC Gym, Alxi juures, Prisma, kirikud, keskused), `fassaad` (majad väljast), `sees` (majad seest), `asjad` (mööbel), `osad` (inimesed, liiklus, helid), `lood` ja `maailmad` (poissmeesteõhtu), `andmed` (linna kaart) |
 | `l4/nimekiri.json` | l4 failide nimekiri, teeb `node tools/l4/nimekiri.js`, käsitsi ära muuda |
