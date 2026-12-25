@@ -27,7 +27,7 @@
   // walls that are not straight: a row of small boxes
   const tara = (K, x0, z0, x1, z1, y0, y1, t = .15) => { const L = Math.hypot(x1 - x0, z1 - z0), n = Math.max(1, Math.ceil(L / .5)); for (let i = 0; i < n; i++) { const x = x0 + (x1 - x0) * (i + .5) / n, z = z0 + (z1 - z0) * (i + .5) / n, w = Math.max(t, Math.abs(x1 - x0) / n / 2 + .02), d = Math.max(t, Math.abs(z1 - z0) / n / 2 + .02); K.takista(x - w, y0, z - d, x + w, y1, z + d); } };
   // a straight wall with holes [middle, width, from, to]: picture and collisions
-  const suu = (K, x, y, z) => ({ p: K.g.localToWorld(new T.Vector3(x, y, z)) }), utle = (K, o, t, s = 2.6) => K.G.say(o, t, s), mina = (K, t, s = 2.4) => K.G.say(K.G.P, t, s), kord = (K, k, l) => { const i = K.o[k] = ((K.o[k] ?? -1) + 1) % l.length; return l[i]; }, joo = (K, n) => { const g = K.G; if (g.S) g.S.drunk = clamp((g.S.drunk || 0) + n, 0, 70); g.fx?.('gulp'); };
+  const suu = (K, x, y, z) => ({ p: K.g.localToWorld(new T.Vector3(x, y, z)) }), utle = (K, o, t, s = 2.6) => K.G.say(o, t, s), mina = (K, t, s = 2.4) => K.G.say(K.G.P, t, s), kord = (K, k, l) => { const i = K.o[k] = ((K.o[k] ?? -1) + 1) % l.length; return l[i]; }, joo = (K, n) => { const g = K.G; if (g.S) g.S.drunk = clamp((g.S.drunk || 0) + n, 0, 100); g.fx?.('gulp'); };
   const inim = (K, o) => { const p = K.inimene({ y: maa(o.x, o.z), ...o }); return p?.p ? p : suu(K, o.x, o.y ?? maa(o.x, o.z), o.z); }, osta = (K, e, kes, fn) => { if (!K.G.maksa(e)) return utle(K, kes, kord(K, 'vaene', VAENE)); K.G.fx?.('cash'); fn(); };
   // the player held in a pose at a spot of this place, y may move
   const PUU = 0xb08a5a, TUME = 0x8a6840, TY = 4.2, TAKSO = [-1693, -5310.2, 1.96];
