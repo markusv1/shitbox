@@ -8,7 +8,7 @@
     maneez: { mz_vaht: 'loom:hobu h:step', mz_kiiver: 'prop:kiiver kaed', mz_peegel: 'vaata loom:hobu h:horn' },
     margareeta: { ankur: 'kyykk tous:ankur h:clank', leiud: 'vota:saabas', vaade: 'prop:pikksilm lend:lind', vaadeo: 'vaata lend:lind' },
     mektory: { 'Tee mootorihäält': 'keeruta udu:999999 h:horn', 'Uuri klaaskaste': 'vaata lamp:66ccff poorle:satelliit' },
-    mereakadeemia: { rool: 'keera poorle:rool h:crank', kapten: 'au inim', laev: 'vaata tous:laevuke', kell: 'katsu poorle:kell h:ring', jahu: 'joo:tops', aka_kysi: 'vaata lamp:ffd27a noot', aka_solm: 'prop:koys keera', teleskoop: 'prop:pikksilm', 'Vasta: ': 'kaed inim lamp:66ff99' },
+    mereakadeemia: { rool: 'keera poorle:rool h:crank', kapten: 'au inim', laev: 'vaata tous:laevuke', kell: 'katsu poorle:kell h:ring', jahu: 'joo:tops', aka_kysi: 'vaata lamp:ffd27a noot', aka_solm: 'prop:koys keera', teleskoop: 'prop:pikksilm', 'Vasta: ': 'inim' },
     miiduranna: { kilu: 'vota:kilu', tostuk: 'keera tous:kast udu:777777 h:crank', signaal: 'katsu udu:dddddd h:horn lend:lind', kala: 'kum loom:kala vesi', ots: 'viipa tous:lipp h:horn' },
     mustakivi: { mesi: 'soo:mesi lend:mesilane', mosaiik: 'katsu lamp:ffd27a', kaal: 'hyppa poorle:kell h:clank' },
     mustamaekeskus: { 'Karju ekraanile': 'karju lamp:ddeeff inim', 'Küsi Galinalt kotti': 'vota:kott inim' },
