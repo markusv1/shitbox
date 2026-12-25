@@ -40,5 +40,20 @@ const Ekraan = {
   alga() { if (Ekraan.app || !Ekraan.oskab() && !Ekraan.touch) return; for (const q of ['#go,#endless', '#resume']) { const r = document.querySelector(q)?.parentNode; if (r) Ekraan.nupp(r); } Ekraan.silt(); for (const n of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(n, Ekraan.silt); if (!Ekraan.touch) return; let kord = 1; addEventListener('click', e => { if (e.isTrusted && !e.target.closest?.('.ekraan') && (kord || e.target.closest?.('#resume')) && Ekraan.tahab()) { kord = 0; Ekraan.suureks(); } }, true); addEventListener('pointerup', e => { if (kord && e.isTrusted && document.body.classList.contains('playing') && Ekraan.tahab()) { kord = 0; Ekraan.suureks(); } }, true); }
 };
 Ekraan.alga();
+// through his own eyes or from behind him: two buttons in the menu and on pause, remembered in this browser. Every level calls lahti() when its camera starts and kaamera() when it is done
+const Vaade = {
+  esi: false, m: null, face: null, nupud: [], v: null,
+  sea(on, jata) { Vaade.esi = on; Vaade.face = null; if (!jata) try { localStorage.setItem('shitbox.vaade', on ? 1 : 3); } catch { } for (const [b, e] of Vaade.nupud) b.setAttribute('aria-pressed', e === on); },
+  alga() { try { Vaade.esi = localStorage.getItem('shitbox.vaade') == '1'; } catch { } const s = document.createElement('style'); s.textContent = '.vaade button{background:#5b4a3a;color:#fff6df;box-shadow:0 3px 0 #33261b}.vaade button[aria-pressed=true]{background:#ffd23f;color:#33261b;box-shadow:0 3px 0 #a8801a}'; document.head.append(s);
+    for (const q of ['#menu #go,#menu #endless', '#resume']) { const r = document.querySelector(q)?.closest('.row'); if (!r) continue; const d = document.createElement('div'); d.className = 'row vaade'; r.after(d); for (const [t, on] of [['Esimese inimese vaade', true], ['Kolmanda jorri vaade', false]]) { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = () => Vaade.sea(on); d.append(b); Vaade.nupud.push([b, on]); } } Vaade.sea(Vaade.esi, true); },
+  lahti() { if (Vaade.m) { Vaade.m.head.scale.setScalar(1); Vaade.m = null; } },
+  // m: his model, cv: where he looks, jalgsi: on his own feet, so he turns with the eyes; auto: the car, the eyes turn with it; dr: how drunk he is
+  kaamera(cam, m, P, cv, t, { jalgsi, auto, dr = 0 } = {}) {
+    if (!Vaade.esi) return false; const v = Vaade.v ||= new THREE.Vector3(); if (auto) { if (Vaade.face !== null) cv.yaw += Math.atan2(Math.sin(auto.face - Vaade.face), Math.cos(auto.face - Vaade.face)); Vaade.face = auto.face; } else Vaade.face = null;
+    if (jalgsi) { P.face = cv.yaw; m.g.rotation.y = cv.yaw; } m.head.updateWorldMatrix(true, false); m.head.getWorldPosition(v); m.head.scale.setScalar(.001); Vaade.m = m; m.g.visible = true; const cp = Math.cos(cv.pitch), x = Math.sin(cv.yaw), z = Math.cos(cv.yaw); if (jalgsi) { v.x = P.p.x; v.z = P.p.z; }
+    const e = auto ? -.12 : .1; cam.position.set(v.x + x * e, v.y + (auto ? .27 : .15), v.z + z * e); cam.lookAt(cam.position.x + x * cp, cam.position.y - Math.sin(cv.pitch), cam.position.z + z * cp); cam.rotateZ(Math.sin(t * .9) * dr * .2); cam.rotateY(Math.sin(t * .7) * dr * .06); return true;
+  }
+};
+Vaade.alga();
 // the version the players see in the menu and on pause: raise it by one with every change to the game
-const VERSIOON = 19; for (const e of document.querySelectorAll('.ver')) e.textContent = VERSIOON;
+const VERSIOON = 20; for (const e of document.querySelectorAll('.ver')) e.textContent = VERSIOON;
