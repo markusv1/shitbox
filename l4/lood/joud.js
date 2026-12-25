@@ -40,14 +40,14 @@ Samm.joud = G => {
       hilja: ['MIS SEE PRAKS OLI', 'selg saatis tervitusi', 'see tuli teisest otsast', 'AKNAD LAHTI', 'pulmafraki õmblus läks', ['kerb', 'mu kaabu lendas ära'], ['euro', 'see oli krahh']],
       kohtunik: ['ma pole midagi öelnud', 'kes sulle lubas', 'kiire on v'], pett: ['ALL... oota', 'all on pudel', 'oota, ma nühin silma', 'hoia hoia', 'mis see kell on', 'alles eile olin Võrus'],
       vastane: { vargas: ['palk oli raskem, ja märg', 'kui lahti tuleb, siis viin koju', 'mobokas'] }, null: ['kes selle põranda külge keevitas', 'lehm aitas ise kaasa', 'ma tõstsin, te vaatasite mujale', 'traktorit on vaja'],
-      labi: ['kang jäi, peigmees läks', 'jätke, maa kinni pandud', 'kruvitud põrandasse, ma ütlen'], pokaal: ['ketas juurde, põrand kannatab']
+      labi: ['kang jäi, peigmees läks', 'jätke, maa kinni pandud', 'kruvitud põrandasse, ma ütlen'], pokaal: ['ketas juurde, põrand kannatab', 'selg ütles aitäh ja lahkus', 'põrand esitas arve', 'seda tõsteti nagu võlga', 'veel üks ja püksid annavad alla']
     },
     planche: {
       algus: [['vargas', 'ma seisan iga reede nii'], ['kerb', 'maas on hea, kes maas ikka nii teeb'], ['geg', 'jalg maas on läbi'], ['P', 'mul on ainult ülakeha, see on liiga raske'], ['euro', 'lauaks saad, siis müün su maha'], ['boge', 'padja saaks alla v']],
       hea: ['TA LENDAB', 'RIIUL ON VALMIS, pange õlled peale', 'kas te näete seda raisk', 'nagu Tallinna laev, ainult kaine', 'tee nii altari ees ka', ['vargas', 'mina oleks juba auk põrandas'], ['euro', 'stabiilne turg'], ['kerb', 'see pole trenn, see on nõidus']],
       halb: ['nagu kits jääl', 'tuul on v', 'kukub, ei kuku, kukub', 'laud on kahe jala peal', 'ta otsib raadiojaama', ['kerb', 'ma puhusin natuke suitsu, sorri'], ['boge', 'ma ei julge vaadata, õnneks magan'], ['P', 'PÕRAND TULEB']],
       vastane: { boge: ['nii ma valves magangi', 'veri läks pähe, seal oli ruumi', 'tekk peale ja head ööd'] },
-      labi: ['nina ees', 'matt andis suud', 'hambad on alles v', 'ilus maandumine, tiivad läksid', 'mustkunst sai otsa', ['geg', 'nina maas loeb ka maasoluks']], pokaal: ['nüüd sirgemaks, sa pole krevett']
+      labi: ['nina ees', 'matt andis suud', 'hambad on alles v', 'ilus maandumine, tiivad läksid', 'mustkunst sai otsa', ['geg', 'nina maas loeb ka maasoluks']], pokaal: ['nüüd sirgemaks, sa pole krevett', 'nina käis põrandat nuusutamas', 'küünarnukid kirjutavad avaldust', 'see oli kas kätekõverdus või suremine', 'põrand tahab veel musi']
     },
     biitseps: {
       algus: [['euro', 'peegel, me oleme jälle koos'], ['euro', 'osta dippi, kõverda tippi'], ['P', 'PÜSSID VÄLJA'], ['geg', 'seljaga ei loe, ma vaatan. enamasti'], ['boge', 'mu käsi jäi magama'], ['vargas', 'ma teen seda iga päev, klaasiga'], ['kerb', 'ma kõverdan ainult pudelit']],
