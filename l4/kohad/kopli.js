@@ -29,7 +29,7 @@
     get n() { return p.length / 9; }, valmis(m) { const g = new T.BufferGeometry(); for (const [k, a, s] of [['position', p, 3], ['normal', n, 3], ['uv', u, 2], ['color', c, 3]]) g.setAttribute(k, new T.Float32BufferAttribute(a, s)); return new T.Mesh(g, m); } }; return B; };
   const ooaeg = K => (K.G?.W?.U?.uOo?.value ?? 0) > .35, S512 = 512;
   function Pliiats(K) {
-    MV ??= new T.MeshLambertMaterial({ vertexColors: true }); ML ??= new T.MeshBasicMaterial({ vertexColors: true }); if (!MT) { MT = K.tex(S512, S512, PILT); MT.vertexColors = true; MT.map.wrapS = T.RepeatWrapping; MT.map.anisotropy = 4; MT.needsUpdate = true; MO = new T.MeshBasicMaterial({ vertexColors: true, map: MT.map, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); }
+    MV ??= new T.MeshLambertMaterial({ vertexColors: true }); ML ??= new T.MeshBasicMaterial({ vertexColors: true }); if (!MT) { MT = K.tex(S512, S512, PILT); MT.vertexColors = true; MT.emissive?.set(0); MT.emissiveMap = null; MT.map.wrapS = T.RepeatWrapping; MT.map.anisotropy = 4; MT.needsUpdate = true; MO = new T.MeshBasicMaterial({ vertexColors: true, map: MT.map, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); }
     const A = tykk(), P = tykk(), L = tykk(), O = tykk(); let mx = 0, my = 0, mz = 0, mc = 1, ms = 0, ma = 0, pime = A; const m = q => [mx + q[0] * mc + q[2] * ms, my + q[1], mz - q[0] * ms + q[2] * mc];
     const ruv = ([x, y, w, h]) => { const a = (x + 1) / 512, b = (x + w - 1) / 512, c = 1 - (y + h - 1) / 512, d = 1 - (y + 1) / 512; return [[a, c], [b, c], [b, d], [a, d]]; };
     const Q = {
@@ -63,8 +63,8 @@
   // a thing that moves: its own small mesh
   const asi = (K, fn, x = 0, y = 0, z = 0) => { const t = tykk(), q = Pliiats(K), g = new T.Group(); q.valmis = null; fn(q); if (q.A.n) g.add(q.A.valmis(MV)); if (q.P.n) g.add(q.P.valmis(MT)); if (q.L.n) g.add(q.L.valmis(ML)); g.position.set(x, y, z); K.g.add(g); return K.lahti ? K.lahti(g) || g : g; };
   // ground of the place in metres above its middle: the core's own when it lends one, otherwise the grid from the map
-  let kyla = null; const ootaMaa = K => { const W = K.G?.W, h = W?.ground?.(KO.x, KO.z), c = Math.cos(KO.a), s = Math.sin(KO.a); kyla = typeof h == 'number' && isFinite(h) && W.tile?.(KO.x, KO.z) ? (x, z) => W.ground(KO.x + x * c + z * s, KO.z - x * s + z * c) - h : null; };
-  const maa = (x, z) => { if (kyla) return kyla(x, z); const [r, st, m] = MAA, n = m.length - 1, u = clamp((x + r) / st, 0, n - .001), v = clamp((z + r) / st, 0, n - .001), i = u | 0, j = v | 0, a = u - i, b = v - j; return ((m[j][i] * (1 - a) + m[j][i + 1] * a) * (1 - b) + (m[j + 1][i] * (1 - a) + m[j + 1][i + 1] * a) * b) / 10; };
+  let kyla = null; const ootaMaa = K => { const W = K.G?.W, c = Math.cos(KO.a), s = Math.sin(KO.a), h = W?.ground && W.tile?.(KO.x, KO.z)?.h ? W.ground(KO.x, KO.z) : null; kyla = h == null ? null : (x, z) => { const X = KO.x + x * c + z * s, Z = KO.z - x * s + z * c; return W.tile(X, Z)?.h ? W.ground(X, Z) - h : null; }; };
+  const maa = (x, z) => { const o = kyla?.(x, z); if (o != null) return o; const [r, st, m] = MAA, n = m.length - 1, u = clamp((x + r) / st, 0, n - .001), v = clamp((z + r) / st, 0, n - .001), i = u | 0, j = v | 0, a = u - i, b = v - j; return ((m[j][i] * (1 - a) + m[j][i + 1] * a) * (1 - b) + (m[j + 1][i] * (1 - a) + m[j + 1][i + 1] * a) * b) / 10; };
   // ---------- people, talk, small deeds
   const V3 = (x, y, z) => new T.Vector3(x, y, z), pick = l => l[Math.random() * l.length | 0], suu = (K, x, y, z) => ({ p: K.g.localToWorld(V3(x, y, z)) }), utle = (K, o, t, s = 2.6) => K.G.say(o, t, s), mina = (K, t, s = 2.4) => K.G.say(K.G.P, t, s);
   const kord = (K, k, l) => l[K.o[k] = ((K.o[k] ?? -1) + 1) % l.length]; // jokes in turn, none twice in a row
