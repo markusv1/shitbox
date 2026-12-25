@@ -62,7 +62,7 @@
     Q.silt(-5.86, .9, -5.9, 1.7, .5, -PI / 2, 2); for (const [x, y, z, w, a, i] of [[-3.4, 1, -6.6, 3.4, 0, 3], [-5.44, 1.4, -3.2, 2.6, PI / 2, 6], [.1, 1.5, -2.4, 2.2, -PI / 2, 2], [.5, 1.2, -3, 2.4, PI / 2, 7], [3, 4.6, -6.2, 2.6, 0, 9], [5.45, 4.2, -5, 2, -PI / 2, 2], [.5, 2.2, -8, 1.8, PI / 2, 9], [2.6, 5.4, -9.4, 2.2, 0, 6], [2, 7, -9.4, 1.6, 0, 3], [4.7, .7, -9.8, 1.9, PI, 2]]) Q.silt(x, y, z, w, w * .19, a, i);
     Q.silt(1.6, 7.75, -6.19, .9, .24, 0, 8);
     // benches up there, the wall lamp
-    for (const [x, z, y] of [[-4.9, -7.5, LG], [4.9, -3.2, L2]]) { Q.kast(x, y + .42, z, .4, .06, 2, 0, 0x9a7a52); for (const s of [-.8, .8]) Q.kast(x, y, z + s, .34, .42, .1, 0, 0x6f5638); K.iste(x, z - .5, x < 0 ? PI / 2 : -PI / 2, { h: .47, y }); K.iste(x, z + .5, x < 0 ? PI / 2 : -PI / 2, { h: .47, y }); }
+    for (const [x, z, y] of [[-4.9, -7.5, LG], [4.9, -3.2, L2]]) { Q.kast(x, y + .42, z, .4, .06, 2, 0, 0x9a7a52); for (const s of [-.8, .8]) Q.kast(x, y, z + s, .34, .42, .1, 0, 0x6f5638); K.iste(x, z - .5, x < 0 ? PI / 2 : -PI / 2, { h: y + .47, y }); K.iste(x, z + .5, x < 0 ? PI / 2 : -PI / 2, { h: y + .47, y }); }
     Q.kast(-2.4, 3.25, .1, .5, .16, .2, 0, 0x4a4a48); Q.tuli(-2.4, 3.2, .14, .4, .06, .16, 0, 0xffe6b0);
   };
   // the fence line in city metres, posts and two rails, it keeps the cattle and the boys apart
