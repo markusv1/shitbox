@@ -1,4 +1,4 @@
-// Purdi mõisa peahoone: a long one-storey yellow baroque manor with a tall broken roof, dormers and a middle pediment, a park bench by the path; inside the ballroom (dancing, a piano, a painted ceiling) and a small salon with a stove and old portraits. Frame: the middle of the west front, +z out.
+// Purdi mõisa peahoone: a long one-storey yellow baroque manor with a tall broken roof, dormers and a middle pediment, a park bench by the path, seen from outside only (it is privately owned and may be lived in). Frame: the middle of the west front, +z out.
 {
   const T = THREE, PI = Math.PI, H2 = PI / 2, SE = 0xe2b552, VA = 0xf4f0e4, KT = 0x7a3b30, TU = 0x4a2e1c, KU = 0xc9a03a, AK = 0x3a4a5c, H = 5.4;
   // triangles gathered by colour, one mesh each at the end
@@ -72,50 +72,8 @@
       P.lopp(K);
       K.takista(-37.3, -3, -12.5, 37.2, H, -1.5); K.takista(-37.3, -3, -1.5, -16.8, H, -.2); K.takista(15.7, -3, -1.5, 37.2, H, 0); K.takista(-14.8, -3, -19.5, 14.2, H, -12.5); K.takista(-5.7, -3, -25.4, 4.7, H, -19.5);
       K.pind(-2, -1.5, 1, .5, (x, z) => Math.max(maa(x, z), z < -.6 ? .04 : -9));
-      K.uks(-.5, -1.35, 0, { to: 'saal', label: 'Astu mõisa', w: 2.4, y: Math.max(0, maa(-.5, 0)) });
+      teo(K, 'uks', -.5, .2, Math.max(0, maa(-.5, 0)), 'Koputa uksele', (n, g) => g.say(g.P, ['keegi ei ava', 'vist elatakse siin', 'lähme vaikselt minema'][(n - 1) % 3], 2.4), 10, 'koputasid mõisa uksele');
     },
-    kauge(K) { World.ground(51135.9, 47357.4); const P = Pliiats(K); kere(P, 0); P.lopp(K); },
-    sees: {
-      saal: { h: 5, valgus: { taevas: 0xfff2dc, maa: 0x8a7258 }, tee(K) {
-        maalid(K); const P = Pliiats(K), G = () => K.G;
-        tuba(K, P, -9, 8, -15, -2, 5, 0xe8d29a);
-        for (const x of [-7.2, -4.6, 3.6, 6.2]) P.aken(8, -2, -9, -2, 8 - x, 1, 1.3, 2.8, 0xbcd4e4);
-        uksetaust(P, -.5, -2, PI, 2.4, 3.4); K.uks(-.5, -2.12, PI, { to: null, label: 'Mine välja', w: 2.2 });
-        uksetaust(P, -9, -8, H2, 1.8, 3); K.uks(-8.9, -8, H2, { to: 'salong', label: 'Mine salongi', w: 1.6 });
-        pilt(K, 0, 160, 512, 96, 9, 5, -.5, 4.98, -8.5, null);
-        for (const [i, z] of [[0, -5], [1, -11.5]]) pilt(K, i * 128, 0, 128, 160, 1.2, 1.5, 7.95, 2.6, z, -H2);
-        lyhter(K, P, -4, -8.5, 5); lyhter(K, P, 3, -8.5, 5);
-        // the piano on the far side, chairs along the walls, a table with a cake
-        P.box(0x16141a, 3.4, .7, -14, 6, 1.05, -12.6); P.box(0x16141a, 3.4, 1.05, -14, 6, 1.45, -13.6); P.box(0xf4eede, 3.6, .9, -12.6, 5.8, .96, -12.35); for (let i = 0; i < 7; i++) P.box(0x1a1a1a, 3.8 + i * .28, .96, -12.6, 3.9 + i * .28, .99, -12.45); for (const x of [3.5, 5.8]) P.box(0x16141a, x, 0, -13.9, x + .1, .7, -13.8); P.box(0x16141a, 4.6, 0, -12.8, 4.7, .7, -12.7); P.box(0x8a2430, 4.2, .4, -12, 5.2, .5, -11.5); P.box(TU, 4.3, 0, -11.9, 4.4, .4, -11.8); P.box(TU, 5, 0, -11.7, 5.1, .4, -11.6); K.takista(3.4, -1, -14.1, 6, 1.5, -12.3);
-        for (const z of [-4.5, -11, -13]) { P.box(0x8a2430, -8.8, .42, z - .3, -8.2, .5, z + .3); P.box(TU, -8.9, .5, z - .3, -8.8, 1.2, z + .3); for (const [a, b] of [[-8.75, -.25], [-8.75, .2], [-8.3, -.25], [-8.3, .2]]) P.box(KU, a, 0, z + b, a + .05, .42, z + b + .05); K.iste(-8.5, z, H2, { h: .48 }); }
-        P.box(0xf4f0e6, -5, .75, -14.2, -2.6, .82, -13.2); for (const x of [-4.9, -2.8]) P.box(TU, x, 0, -13.8, x + .1, .75, -13.7); P.box(0xd8a860, -4.2, .82, -13.95, -3.5, 1.05, -13.45); P.box(0x8a2430, -4.2, 1.05, -13.95, -3.5, 1.1, -13.45); K.takista(-5, -1, -14.3, -2.6, .9, -13.1);
-        P.lopp(K); K.valgus(-4, 3.6, -8.5, 0xffe2b0, 9, 16); K.valgus(3, 3.6, -8.5, 0xffe2b0, 9, 16);
-        const aino = K.inimene({ x: -2.2, z: -12.2, a: .3, nimi: 'majahoidja Aino', pose: 'seisab', jutt: ['parkett on uuem kui mina', 'maja oli vahepeal kool', 'nüüd tehakse siin pidusid', 'ära kingadega keeruta', 'kook on näituseks. peaaegu'], look: { top: 0x4a5a3a, hair: 0x9a8a78, female: 1, age: 63 } });
-        teo(K, 'tants', -.5, -8, 0, 'Tantsi valssi', (n, g) => {
-          const c = g.koht?.(K, -.5, -8, 0); if (c && !g.P.sc) { const q = g.P.sc = { x: c.x, y: c.y, z: c.z, face: c.face, cam: [c.face + PI, .35, 4], out: [c.x, c.y, c.z, c.face], t: 0, pose: (m, t) => { q.face = c.face + t * 2.4; m.g.rotation.y = q.face; m.armL?.rotation.set(-1.3, 0, .5); m.armR?.rotation.set(-1.3, 0, -.5); } }; g.hiljem?.(5, () => { if (g.P.sc === q) { g.P.sc = null; g.P.p.set(c.x, c.y, c.z); } }); }
-          for (const s of [0, 1.6, 3.2]) g.hiljem?.(s, () => heli(K, 'orel')); g.say(n > 1 ? aino : g.P, ['üks kaks kolm', 'see oli rohkem tammumine'][Math.min(1, n - 1)], 2.4); }, 100, 'keerutasid mõisasaalis');
-        K.tegu({ id: 'tantsstop', x: -.5, z: -8, r: 3, sc: 1, label: 'Jää seisma', fn: () => { const g = G(), q = g.P.sc; if (!q?.out) return; g.P.sc = null; g.P.p.set(q.out[0], q.out[1], q.out[2]); } });
-        teo(K, 'klaver', 4.7, -10.8, 0, 'Mängi klaverit', (n, g) => { for (const s of [0, .9]) g.hiljem?.(s, () => heli(K, 'orel')); g.say(g.P, ['kirbuvalss, mis muu', 'must klahv jäi kinni', 'Alx mängiks sama halvasti'][(n - 1) % 3], 2.4); }, 50, 'mängisid mõisas klaverit');
-        teo(K, 'kook', -3.8, -12.4, 0, 'Näpista kooki', (n, g) => { if (n > 2) return g.say(aino, 'KÄED EEMALE', 2.4); g.fx?.('gulp'); g.say(g.P, 'keegi ei näinud', 2); }, 30, 'näppasid kooki');
-        teo(K, 'lagi', 1.5, -6, 0, 'Uuri laemaali', (n, g) => g.say(g.P, ['inglitel on külm', 'pilved nagu vatt', 'kael jäi kangeks'][(n - 1) % 3], 2.4), 30, 'uurisid laemaali');
-      } },
-      salong: { h: 4.4, valgus: { taevas: 0xffe8cc, maa: 0x7a5a48 }, tee(K) {
-        maalid(K); const P = Pliiats(K), o = K.o;
-        tuba(K, P, -18, -10, -11, -2, 4.4, 0x9a4a44);
-        for (const x of [-16, -12.5]) P.aken(-10, -2, -18, -2, -10 - x, 1, 1.3, 2.6, 0xbcd4e4);
-        uksetaust(P, -10, -6.5, -H2, 1.8, 3); K.uks(-10.1, -6.5, -H2, { to: 'saal', label: 'Tagasi saali', w: 1.6 });
-        // the white tiled stove, a sofa, a table with the teapot, the portraits
-        P.box(0xe8e8e0, -17.9, 0, -10.9, -16.6, 3.2, -9.6); for (const y of [.9, 2.2, 3.2]) P.box(0x8ab0c0, -17.95, y, -10.95, -16.55, y + .12, -9.55); P.box(0x2a1a10, -17.3, .25, -9.62, -16.8, .75, -9.58); K.takista(-17.9, -1, -10.9, -16.55, 3.3, -9.55);
-        P.box(0x2e5a48, -15.3, .25, -10.9, -12.7, .48, -10.1); P.box(0x2e5a48, -15.3, .48, -11, -12.7, 1.15, -10.75); for (const x of [-15.5, -12.7]) P.box(0x2e5a48, x, .25, -11, x + .2, .75, -10.1); for (const x of [-15.3, -12.8]) P.box(KU, x, 0, -10.3, x + .08, .25, -10.2); K.takista(-15.5, -1, -11, -12.5, .5, -10.1); K.iste(-14.6, -10.35, 0, { h: .48 }); K.iste(-13.4, -10.35, 0, { h: .48 });
-        P.box(TU, -14.6, .62, -8.8, -13.4, .68, -8); P.box(TU, -14.05, 0, -8.45, -13.95, .62, -8.35); P.box(0xf0ead8, -14.3, .68, -8.55, -14, .92, -8.25); for (const x of [-13.8, -13.6]) P.box(0xf0ead8, x, .68, -8.4, x + .1, .77, -8.3); K.takista(-14.6, -1, -8.8, -13.4, .7, -8);
-        for (let i = 0; i < 4; i++) pilt(K, i * 128, 0, 128, 160, 1, 1.25, i < 2 ? -17.95 : -15.6 + (i - 2) * 3.2, 2.4, i < 2 ? -7.5 + i * 2.4 : -10.95, i < 2 ? H2 : 0);
-        const tuli = new T.Mesh(new T.ConeGeometry(.14, .35, 6), new T.MeshBasicMaterial({ color: 0xff9030 })); tuli.position.set(-17.05, .45, -9.55); tuli.visible = !!o.tuli; K.g.add(tuli); K.lahti(tuli); K.tick((dt, t) => { if (tuli.visible) tuli.scale.y = 1 + Math.sin(t * 4) * .2; });
-        lyhter(K, P, -14, -6.5, 4.4); P.lopp(K); K.valgus(-14, 3, -6.5, 0xffdca8, 8, 14);
-        const onu = K.inimene({ x: -15.8, z: -4.6, a: 2.2, nimi: 'härra Ruudi', pose: 'seisab', jutt: ['mina pole krahv', 'krahvi vest on laenatud', 'tee on naudinguks', 'need maalid on kellegi tädid', 'ahi soojendab, kui viitsid'], look: { top: 0x4a2a3a, hair: 0xe0e0e0, glasses: 1, age: 72 } });
-        teo(K, 'ahi', -16.6, -8.8, 0, 'Küta ahju', (n, g) => { tuli.visible = true; o.tuli = 1; heli(K, 'sammud'); g.say(g.P, ['soe hakkab', 'veel üks halg', 'juba saun'][(n - 1) % 3], 2.4); }, 40, 'kütsid mõisa ahju');
-        teo(K, 'tee', -14, -7.3, 0, 'Joo teed', (n, g) => { g.fx?.('gulp'); g.say(g.P, ['väike sõrm püsti', 'peen nagu krahv', 'kus suhkur on'][(n - 1) % 3], 2.4); }, 40, 'jõid salongis teed');
-        teo(K, 'maal', -16.8, -6.3, 0, 'Vaata portreed', (n, g) => g.say(n > 2 ? onu : g.P, ['see on Torja nina', 'silmad käivad järele', 'jah, kellegi tädi'][(n - 1) % 3], 2.6), 30, 'vaatasid esivanemaid');
-      } }
-    }, tapp: []
+    kauge(K) { World.ground(51135.9, 47357.4); const P = Pliiats(K); kere(P, 0); P.lopp(K); }, tapp: []
   });
 }
