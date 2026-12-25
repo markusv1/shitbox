@@ -175,6 +175,9 @@ What the core really does where the text above leaves room. Nothing above is tak
 - All heights in E count from the floor of the ground floor (`b.y` in the city). A wall that starts at 0 is drawn down into the ground by the kit (plinth colour `sokkel`).
 - `E.sein(edge, y0, y1, layer, { col, bays, floors, off, from, to, v0, sokkel })`: `off` metres out from the wall, `from`/`to` metres along the edge for a part of it. `E.seinad(b, y0, y1, layer, o)`: o may be a function edge => options, or null to skip that edge; shared walls are done plain, or not at all when the neighbour is higher (`paljas`: their colour).
 - `E.nelik`: uv is kept exactly as given, one unit is one window cell. Without uv it is laid out in metres. `E.katus` uses the `h`, `pts` and `obb` of the `b` it is given, so a copy with another h works; more options: `y` (height of the eaves), `gcol`, `r`, `pts`, `obb`. `E.kast(..., { all: 1 })` also has a bottom. `E.uks(door, { w, h, col, layer, raam, off, aste })` stands out at most 9 cm; a door the file forgets is drawn plain. `E.kork(x, z)`: ground there above the floor. `E.hulk(pts, metres)`: outline made wider.
+- While `maja()` runs `b.y` is 0 (and `e.shared.y` counts from this floor too), so it does not matter whether a file adds it. The height above the sea is `b.meri`. `nihe` in E.sein: where the pattern starts, in repeats; `off` is always metres.
+- From far away every wall is one panel, the biggest part of it stretched over the whole edge.
+- Check a facade without a browser: `node tools/l4/ohus.js --style=puit` (hanging walls, parts away from the house, height, triangles, time).
 - Night: a cell (whole number of uv) is lit when a hash of floor(uv) says so, about a third in the evening, where the mask `oo` is white. A layer with `tuled: 'mask'` (and all called uus_...) is lit exactly as its mask is.
 - Far away the same `maja()` runs with `E.kaugel` true: only sein, seinad, katus and big boxes and pipes are drawn then. Full houses stand within about 115 m (85 on a phone).
 - Back faces are never drawn.
@@ -188,6 +191,7 @@ What the core really does where the text above leaves room. Nothing above is tak
 - `W.liikuv.add({ p, face, w, l, pauk(speed) })` (half sizes): something moving that stops the Opel and pushes people. Take it out with `delete`.
 - `W.vmat({ color, vertexColors, map }, { auk: 1 })`: cheap material with the light of the city, day and night, headlights. Use it for everything in `t.g`; `auk: 1` for things lying on the ground. Shared: never dispose it. `W.joonG(P, C, material, group)`, `W.riba(t, pts, width, colour, P, C, lift, off)`: strips on the ground.
 - Geometry in `t.g` is disposed with the tile. A geometry used many times: `geometry.userData.yhine = 1`. Materials of your own: `material.userData.oma = 1` when they should go too.
+- `W.saast` 0..4: the load governor. When a picture goes over 150 calls or 300 000 triangles the core hides what the parts put into far tiles (from 260 m, 150, 60, then all but the tile you are in), then shortens sight and the circle of full houses. Parts with things of their own in the scene (crowd, traffic) should draw about a quarter less per step. `mesh.userData.kaugelt = 1`: never hidden this way (towers, bridges).
 - `tick` sleeps inside houses unless the part has `seesKa: 1`. More hooks: `sisse(where)`, `valja()`, `tuut()` (horn), `karje()` (swearing), `klahv(code)`.
 - `G.teeAar(x, z, 1)`: nearest road, `{ x, z, a, d, w, street }`, by the kerb.
 
@@ -205,6 +209,8 @@ What the core really does where the text above leaves room. Nothing above is tak
 ## G, more
 - `G.vali(title, [{ label, fn }])` a list to choose from. `G.inp = { x, y }`. `P.sc.vaade(cam, dt, t)` own camera. `P.sc.iste` a seat one can leave. `G.car.oma = true` the core leaves the Opel alone; `G.carAt()`, `G.ride(q, x, y, z, k, turn)`, `G.SEAT`. `G.kell` hour 0..24. `G.alasti(true)`. `G.varu.vait` stops the small talk. `G.viga(name, error)`.
 - `G.varu.kellSeis = true` stops the clock.
+
+- Wrap every file in `{ }`: names at the top level belong to everybody, two files with the same one kill each other. `nimekiri.js` tells.
 
 ## Testing, more
 - `game.hits(x, y, z, r, h)`, `game.support(x, z, y)` in city metres, in the room when in one; `game.sees` the live K of the room (`x0, x1, z1, h, n, nmax, b, tegud, istmed, uksed, trepid, raam`; `game.G.koht(K, x, z, a)` turns a place into the city) or null; `game.tiles`; `game.registrid`; `game.W`.
