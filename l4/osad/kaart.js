@@ -29,7 +29,7 @@ Osa(G => {
   // ---------- where one is: street, district, places found
   // The places of the map (the owner's wish): only where a mission happens or sends one to. Food, drink and sauna (SOOK) come with their own button, the places the clients of the taxi mission go to (TAKSO) only while it runs.
   // The others stand in the city as before, without a mark. A new mission in a new place: add the id to NAHA.
-  const hulk = t => new Set(t.split(' ')), NAHA = hulk('kolmlovi hcgym sikupilli alxkodu bogekodu kakikodu torjakodu kakikontor torjakontor kerbikontor revalsport lennusulps toompea harkurand ylemistejarv stroomi pirita_rand itk bussijaam '
+  const hulk = t => new Set(t.split(' ')), NAHA = hulk('kerbikodu kolmlovi hcgym sikupilli alxkodu bogekodu kakikodu torjakodu kakikontor torjakontor kerbikontor revalsport lennusulps toompea harkurand ylemistejarv stroomi pirita_rand itk bussijaam '
     + 'kalma noblessner pohjala schnelli pelguranna koplitramm trammidepoo laevatehas veetorn depoo kalmistupark maiasmokk jaamaturg baltijaam perroonid nommejaam nommeturg kiirestikuulja jaahall lasnaturg lindakivi szolnok mustakivi ivitt');
   const TAKSO = hulk('kristiine mustamaekeskus kannukukk haigla kaja nurmenuku oismae rocca loomaaed glehniloss suusahypped jarve tondi kopli virukeskus dterminal kadriorg laululava teletorn ylemiste lennujaam lasnacentrum priisle'), SOOK = hulk('cityalko rauasaun iglupark ringspaa kolukorts fhoone radisson raekoja virutanav laev');
   const sook = id => SOOK.has(id) || /^(alko|mc|he|bk)_/.test(id), naha = id => NAHA.has(id) || sook(id) || TAKSO.has(id) && G.S.lugu?.id == 'taksojuht';
