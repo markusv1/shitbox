@@ -18,7 +18,7 @@
   const nr = s => { let h = 7; for (const c of String(s || '')) h = Math.imul(h, 31) + c.charCodeAt(0) >>> 0; return h % 9973 / 9973; }, v3 = (e, u, o, y) => [e.x0 + (e.x1 - e.x0) * u / e.len + e.nx * o, y, e.z0 + (e.z1 - e.z0) * u / e.len + e.nz * o];
   const osa = (e, a, b, o = 0) => { const p = v3(e, a, o, 0), q = v3(e, b, o, 0); return { x0: p[0], z0: p[2], x1: q[0], z1: q[2], len: b - a, nx: e.nx, nz: e.nz, street: e.street }; };
   // how thick the house is behind a point of its wall
-  const paks = (b, x, z, nx, nz) => { let best = 1e9; for (const e of b.edges) { const dx = e.x1 - e.x0, dz = e.z1 - e.z0, D = -nx * dz + nz * dx; if (Math.abs(D) < 1e-6) continue; const t = ((e.x0 - x) * -dz + (e.z0 - z) * dx) / D, u = (-nx * (e.z0 - z) + nz * (e.x0 - x)) / D; if (t > .5 && u > -.001 && u < 1.001 && t < best) best = t; } return best; };
+  const paks = (b, x, z, nx, nz) => { let best = 1e9; for (const e of b.edges) { const dx = e.x1 - e.x0, dz = e.z1 - e.z0, D = -nx * dz + nz * dx; if (Math.abs(D) < 1e-6) continue; const t = ((e.x0 - x) * -dz + (e.z0 - z) * dx) / D, u = (-nx * (e.z0 - z) + nz * (e.x0 - x)) / D; if (t > .5 && u > -.001 && u < 1.001 && t < best) best = t; } return best < 500 ? best : Math.min(b.obb.w, b.obb.d); };
   // walls in one line, with their small steps, make one front
   const read = b => {
     const E = b.edges, n = E.length, l = []; let s = 0; for (let i = 0; i < n; i++) if (E[i].len > E[s].len) s = i;
