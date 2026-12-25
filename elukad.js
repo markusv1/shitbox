@@ -16,7 +16,8 @@ const Elukad = G => {
     if (q == 'raputab') { b.rotation.z = Math.sin(t * 21) * .34; head.rotation.z = -Math.sin(t * 21 + .6) * .6; tail.rotation.z = Math.sin(t * 21 + 2) * 1.1; }
     g.position.copy(D.p); g.rotation.set(0, D.face, 0);
   }
-  const vabaKoer = () => G.S.koer.k && !D.own && !D.kinni && D.p.y < 1 && !P.sc && !G.cine && !kala() && !leil(), kaed = () => !!G.item[G.S.hand]?.two;
+  const muu = () => G.osad.some(o => { if (!o.vaike || o.id == 'too' || o.id == 'koersauna' || !(G.S[o.id].k > 0)) return false; const k = o.mark?.(); return !!k && Math.hypot(k[0] - P.p.x, k[2] - P.p.z) < 3.6; }); // another small mission is going on here: its button comes first
+  const vabaKoer = () => G.S.koer.k && !muu() && !D.own && !D.kinni && D.p.y < 1 && !P.sc && !G.cine && !kala() && !leil(), kaed = () => !!G.item[G.S.hand]?.two;
 
   // ---------- 1. the dog goes to the sauna. S.koersauna.k: 0 not begun, 1 he follows the sausage, 2 on the bench (m: 1 has the hat on, 2 hears about life), 3 goes out and shakes himself
   G.item.viiner = { n: 'viiner', make: () => O3(null, o => { const c = mat(0xb5482e); mesh(cyl(.035, .035, .26, 8), c, 0, .12, 0, o); for (const y of [-.01, .25]) mesh(sph(.035, 7, 5), c, 0, y, 0, o); }) };
@@ -35,11 +36,12 @@ const Elukad = G => {
     L.forEach((g, i) => { if (kohe) { G.put(g, KORVAL[i], -2.35); } G.go(g, KORVAL[i], -2.35, { by: 'koersauna', sp: 4.6, tt: 7 + i, seat: [KORVAL[i], 1.15, -3.85], face: i ? -.5 : .5, pose: G.sit, on: () => G.dress(g, true) }); }); G.drawTodo();
   }
   function laval(dt, t) { u += dt; if (u < 1) hyppa(alt, LAVA, u); else D.p.copy(LAVA); D.face += wrap(0 - D.face) * Math.min(1, dt * 7); poos(t, 0, u < .85 ? '' : 'istub'); if (u > 1 && Math.random() < dt * 1.5) G.puff(V(LAVA.x + rnd(-.3, .3), 1.9, LAVA.z), 1, 0xffffff, { sp: .15, up: .5, g: -.2, s: .05, life: 1.6, grow: 2 }); }
-  function myts(kelle) { const s = ks(); s.m = 1; jutt = 0; saunamyts.visible = true; G.fx('pick'); G.puff(V(LAVA.x, 2.3, LAVA.z + .4), 8, 0xe8d8c0, { sp: .8, up: 1, g: 2, s: .035 }); say(kelle, 'nüüd oled saunamees', 2.2, kelle === P ? 2.05 : 1.75); }
+  const vaade = (r, sec, a, b) => { if (P.p.distanceTo(D.p) < r && !P.sc && !G.cine) G.kino(sec, a, b); }; // the player's back is in front of the dog: a short look at him
+  function myts(kelle) { const s = ks(); s.m = 1; jutt = 0; if (W.room(P.p.x, P.p.z) == 'saun') vaade(9, 4.4, [3.3, 2.35, -1.1], [4.75, 1.6, -3.7]); saunamyts.visible = true; G.fx('pick'); G.puff(V(LAVA.x, 2.3, LAVA.z + .4), 8, 0xe8d8c0, { sp: .8, up: 1, g: 2, s: .035 }); say(kelle, 'nüüd oled saunamees', 2.2, kelle === P ? 2.05 : 1.75); }
   function valja() { const s = ks(); s.k = 3; s.m = 0; u = rap = 0; alt = D.p.y > .5 ? D.p.clone() : null; haara(minema, 1); if (alt) say(D, 'AUH', 1.6, 1.35); G.toast('KOERAL SAI VILLAND', 'huge'); L.forEach((g, i) => G.go(g, i ? 6.1 : 3.2, 6.7 - i * .3, { by: 'koersauna', sp: 4, tt: 9, face: i ? -1.4 : 1.4 })); G.drawTodo(); }
   function minema(dt, t) {
     const o = u; u += dt; if (alt) { hyppa(alt, MAAS, u / .7); poos(t, 0); if (u >= .7) { alt = null; D.p.copy(MAAS); } return; }
-    if (!rap) { const d = Math.hypot(OUES[0] - D.p.x, OUES[1] - D.p.z); if (d > .45 && u < 14) { jookse(...OUES, 3.4, dt, t); return poos(t, 3.4); } if (d > 1) D.p.set(OUES[0], .15, OUES[1]); seisa(dt, minu()); poos(t, 0, 'istub'); if (P.p.distanceTo(D.p) < 5.5 || u > 22) { rap = .01; G.fx('splash'); say(P, 'oot, ära', 1.4); } return; }
+    if (!rap) { const d = Math.hypot(OUES[0] - D.p.x, OUES[1] - D.p.z); if (d > .45 && u < 14) { jookse(...OUES, 3.4, dt, t); return poos(t, 3.4); } if (d > 1) D.p.set(OUES[0], .15, OUES[1]); seisa(dt, minu()); poos(t, 0, 'istub'); if (P.p.distanceTo(D.p) < 5.5 || u > 22) { rap = .01; vaade(7, 3.4, [7.6, 1.9, 10.2], [4.7, 1, 6.4]); G.fx('splash'); say(P, 'oot, ära', 1.4); } return; }
     const r0 = rap; rap += dt; seisa(dt, D.face); poos(t, 0, rap < 2.2 ? 'raputab' : 'istub'); if (rap < 2.1) for (let i = 0; i < 3; i++) G.puff(V(D.p.x, D.p.y + .8, D.p.z), 1, pick([0x9fd0f0, 0xcfe6f6]), { sp: 4.5, up: 3.6, g: 9, s: .05, life: .9 }); if (r0 < 1 && rap >= 1) G.fx('splash');
     if (r0 < 1.3 && rap >= 1.3) { const N = [P, ...G.crew.filter(g => !g.own && g.p.distanceTo(D.p) < 7)]; marjad = N.filter(g => g.p.distanceTo(D.p) < 7).map(g => ({ g, t: 7 })); G.toast('KÕIK ON MÄRJAD', 'huge'); say(P, 'MA OLEN MÄRG', 2.2); N.slice(1, 3).forEach((g, i) => G.hiljem(.9 + i * .9, () => say(g, { habe: 'mu habe on märg', kerb: 'mu suits kustus', euro: 'selle eest võetakse spaas raha', vargas: 'ma olin juba enne märg', boge: 'see oli ravim', geg: 'mina ka v' }[g.id], 2.3))); } if (rap > 4.6) valmisK();
   }
@@ -82,7 +84,7 @@ const Elukad = G => {
   const kaabu = {
     id: 'kaabuvaras', vaike: 1, nimi: 'lumememme müts', fresh: () => ({ ok: 0, k: 0, n: 0, t: 0, kes: '' }), todo() { const s = kv(); return s.k == 1 ? V1 ? 'ära liiguta, naaber vaatab' : s.v > 1 ? 'võta lumememmelt müts' : 'hiili lumememme juurde' : s.k == 2 ? 'pane lumememme müts kellelegi pähe' : s.k == 3 ? 'oota kuni naaber avastab' : G.S.naaber.k > 2 ? 'varasta naabri lumememmelt müts' : 'naabri lumememmel pole veel mütsi'; },
     mark() { const s = kv(); if (s.k == 2) { const g = lahedal(99)[0]; return g ? [g.p.x, g.p.y + 2.3, g.p.z, 'TÜHI PEA'] : null; } return s.k == 3 || !saab() ? null : [MM().x, 2.6, MM().z, 'LUMEMEMM']; },
-    cont() { const s = kv(); naab(); V1 = null; z = 0; vahe = 1; w = 2; nina.visible = porgand.visible = false; if (s.k == 1) s.k = 0; if (s.k == 2 && G.S.hand != 'myts') s.k = 0; if (G.S.hand == 'myts' && s.k != 2) G.setHand(null); if (s.k == 3 && !ALL[s.kes]) s.k = 0; if (!ALL[s.kes]) s.kes = ''; varjud(); },
+    cont() { const s = kv(); naab(); V1 = null; z = 0; vahe = 1; w = 2; nina.visible = porgand.visible = false; if (s.k == 1) s.k = 0; if (s.n && !s.ok && !s.k) { s.ok = 1; G.S.score += 500; } if (s.k == 2 && G.S.hand != 'myts') s.k = 0; if (G.S.hand == 'myts' && s.k != 2) G.setHand(null); if (s.k == 3 && !ALL[s.kes]) s.k = 0; if (!ALL[s.kes]) s.kes = ''; varjud(); },
     opts(o) {
       const s = kv(); if (kala() || G.cine || P.sc) return; const d = Math.hypot(P.p.x - MM().x, P.p.z - MM().z);
       if (s.k == 0 && saab() && d < 6.5 && !G.item[G.S.hand]?.jaab) o.push(op('hiili', 'Hiili lumememme juurde', () => { s.k = 1; s.v = 0; vahe = 1.4; G.toast('Kui naaber vaatab, mängi lumememme', 'huge'); say(P, 'tsss', 1.8); G.drawTodo(); }));
