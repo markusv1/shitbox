@@ -58,7 +58,7 @@
     for (let x = -46; x < 44; x += 5) { if (x > 2 && x < 14) continue; A.toru(0x7a776e, x, -.3, 23, .06, .06, 2.7, 5); if (x < -4 || x > 13) for (const y of [.7, 1.4, 2.1]) A.k(0x55524c, x, y, 22.99, x + 5, y + .02, 23.01); } K.takista(-46, 0, 22.9, 4, 2.2, 23.1); K.takista(14, 0, 22.9, 44, 2.2, 23.1);
     const muri = K.inimene({ x: 14.8, z: 13, a: .5, nimi: 'Endel', pose: 'suitsetab', jutt: ['valvan siin aastast 86', 'keegi pole veel elevaatorit varastanud', 'ühe akna küll', 'siin on 44 meetrit vaikust', 'tuvid maksavad üüri, noh, omal moel', 'öösel keegi kõnnib üleval, võti on ainult minul', 'arendaja käib, vaatab üles ja nutab'], look: { age: 68, top: 0x3a4a3a, helkur: 1, muts: 1, hat: 0x2a2a2c } });
     A.tegu('vorst', 16, 14, 'Paku Endlile suitsu', () => { const n = A.punkt('suits', 60, 'andsid valvurile altkäemaksu'); A.ytle(muri, ['läksid läbi, ma ei näinud midagi', 'kolm tükki veel ja võti on sinu', 'arst keelas, seepärast võtan kaks'][(n - 1) % 3]); });
-    const m = A.mina; A.tegu('kaja', 40.6, 13.2, 'Hüüa üles', () => { m(['HALLOOOO', 'KAS VILJA ON', 'TULE ALLA']); A.siis(1.6, () => G.toast(K.pick(['üks tuvi vastas', 'midagi kukkus, õnneks tuvist', 'ülevalt: ei ole']))); }); A.valmis();
+    const m = A.mina; A.tegu('kaja', 40.6, 13.2, 'Hüüa üles', () => { m(['HALLOOOO', 'KAS VILJA ON', 'KAS KEEGI ON ELUS', 'TULE ALLA']); A.siis(1.6, () => G.toast(K.pick(['üks tuvi vastas', 'midagi kukkus, õnneks tuvist', 'ülevalt: ei ole']))); }); A.valmis();
   }
   function punker(K) {
     const A = abi(K), V = pildid(A), G = K.G, X0 = -24, X1 = 32.6, Za = -5.1, Zb = 4.8, h = 9, B = K.M.betoon, SE = K.mat(0x9c927c); K.pind(X0, Za, X1, Zb, 0); K.box(X0, -.2, Za, X1, 0, Zb, B, false); K.box(X0, h, Za, X1, h + .2, Zb, K.mat(0x6f685a), false);
