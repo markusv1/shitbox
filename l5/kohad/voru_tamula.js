@@ -14,15 +14,15 @@
       const heli = n => G()?.varu?.helid?.mangi(n, G().P?.p?.x, G().P?.p?.z, .8);
       { const P = [], xs = 22, zs = 12, v = (i, j) => { const x = -22 + i * 2, z = 1 + j * 2 - (i == 0 || i == xs ? (j - 6) * .5 : 0) + (j == 0 ? Math.sin(i * 1.7) * 1.2 : 0); return [x, maa(x, z) + .05, z]; }; for (let i = 0; i < xs; i++) for (let j = 0; j < zs; j++) P.push(...v(i, j), ...v(i, j + 1), ...v(i + 1, j + 1), ...v(i, j), ...v(i + 1, j + 1), ...v(i + 1, j)); const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.computeVertexNormals(); K.mesh(g, M(LIIV)); }
       for (let z = -27; z < 16; z += .5) { const x = 3 + Math.sin(z * .5) * 1.5, a = Math.atan(Math.cos(z * .5) * .75), y = maa(x, z); kast(Math.round(z * 2) % 2 ? LAUD : LAUD2, x, y - .02, z, 2, .11, .48, a); }
-      const D = .2, y0 = maa(3, 16), kalle = (x, z) => z < 20 ? y0 + .1 + (D - y0 - .1) * Math.max(0, z - 16) / 4 : D;
+      const w = W?.vesi?.(...K.linna(3, 36)), D = (w == null ? -1.09 : w - K.g.position.y) + .35, kalle = (x, z) => Math.max(D, maa(3, z) + .1);
       for (let z = 16.25; z < 40; z += .5) { const x = 3 + Math.sin(16 * .5) * 1.5 * Math.max(0, 20 - z) / 4; kast(Math.round(z * 2) % 2 ? LAUD : LAUD2, x, kalle(x, z) - .1, z, 2.2, .1, .48); }
       for (let x = -.5; x <= 6.5; x += .5) if (x < 1.7 || x > 4.3) kast(x % 1 ? LAUD : LAUD2, x + 0, D - .1, 38.25, .48, .1, 3.5);
-      K.pind(1.9, 16, 4.1, 20, kalle); K.pind(1.9, 20, 4.1, 36.5, D); K.pind(-.6, 36.5, 6.6, 40, D);
-      for (let z = 20; z <= 36; z += 4) for (const x of [1.95, 4.05]) { silinder(TU, x, -1.8, z, .11, .1, 2.85); }
-      for (let x of [-.6, 3, 6.6]) silinder(TU, x, -1.8, 39.9, .11, .1, 2.85);
-      for (const x of [1.95, 4.05]) { kast(TU, x, D + .9, 28.25, .08, .08, 16.5); K.takista(x - .06, -2, 20, x + .06, D + 1, 36.5); }
-      kast(TU, -.6, D + .9, 38.25, .08, .08, 3.5); kast(TU, 6.6, D + .9, 38.25, .08, .08, 3.5); for (const x of [-.6, 6.6]) { for (const z of [36.5, 38.2]) silinder(TU, x, D, z, .06, .06, .95, 6); K.takista(x - .06, -2, 36.5, x + .06, D + 1, 40); }
-      kast(TU, 3, D + .9, 39.95, 7.2, .08, .08); K.takista(-.6, -2, 39.9, 6.6, D + 1, 40.05); for (const [a, b] of [[-.6, 1.95], [4.05, 6.6]]) { kast(TU, (a + b) / 2, D + .9, 36.5, b - a, .08, .08); K.takista(a, -2, 36.45, b, D + 1, 36.55); }
+      K.pind(1.9, 16, 4.1, 36.5, kalle); K.pind(-.6, 36.5, 6.6, 40, D);
+      for (let z = 28; z <= 36; z += 4) for (const x of [1.95, 4.05]) { silinder(TU, x, D - 2, z, .11, .1, 2.85); }
+      for (let x of [-.6, 3, 6.6]) silinder(TU, x, D - 2, 39.9, .11, .1, 2.85);
+      for (const x of [1.95, 4.05]) { kast(TU, x, D + .9, 31.25, .08, .08, 10.5); K.takista(x - .06, -3, 26, x + .06, D + 1, 36.5); }
+      kast(TU, -.6, D + .9, 38.25, .08, .08, 3.5); kast(TU, 6.6, D + .9, 38.25, .08, .08, 3.5); for (const x of [-.6, 6.6]) { for (const z of [36.5, 38.2]) silinder(TU, x, D, z, .06, .06, .95, 6); K.takista(x - .06, -3, 36.5, x + .06, D + 1, 40); }
+      kast(TU, 3, D + .9, 39.95, 7.2, .08, .08); K.takista(-.6, -3, 39.9, 6.6, D + 1, 40.05); for (const [a, b] of [[-.6, 1.95], [4.05, 6.6]]) { kast(TU, (a + b) / 2, D + .9, 36.5, b - a, .08, .08); K.takista(a, -3, 36.45, b, D + 1, 36.55); }
       kast(LAUD, .6, D + .4, 39.2, 1.6, .08, .45); for (const x of [0, 1.2]) kast(TU, x, D, 39.2, .1, .4, .4); K.iste(.6, 39.15, 0, { h: .48, y: D });
       K.tegu({ id: 'ong', x: 4.8, z: 39.2, y: D, r: 1.3, label: 'Viska õng vette', fn: () => { const g = G(), n = o.ong = (o.ong || 0) + 1; heli('sammud'); g.say(g.P, 'ootan', 1.4); g.hiljem?.(1.6, () => { g.say(g.P, ['ahven. väiksem kui lubati', 'saabas. number 43', 'konks tühi, hing ka', 'KALA', 'kellegi päikeseprillid'][(n - 1) % 5], 2.6); if (n == 4) g.add(120, 'püüdsid Tamulast kala'); }); if (n == 1) g.add(30, 'viskasid õnge Tamulasse'); } });
       silinder(TU, 5.6, D, 39.5, .03, .02, 1.3, 5).rotation.x = .5;

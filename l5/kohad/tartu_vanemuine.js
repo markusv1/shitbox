@@ -43,6 +43,7 @@
       const ala = x => Math.min(0, maa(x, 61)), korg = (x, z) => ala(x) * Math.max(0, Math.min(1, (z - 56) / 5));
       K.pind(-21, 56, 21, 61, korg);
       for (let x = -21; x < 21; x += 3) { const y0 = ala(x), y1 = ala(x + 3); K.mesh(tyk([[[x, y0 + .02, 61], [x + 3, y1 + .02, 61], [x + 3, .0, 56], [x, .0, 56]]]), c(0xb4ae9e), 0, 0, 0); for (let i = 1; i < 5; i++) B(x, y0 * i / 5 - .03, 56 + i - .06, x + 3, y0 * i / 5 + .045, 56 + i + .06, 0x8b857a); }
+      K.mesh(tyk([[[-21, -4.5, 56], [-21, -4.5, 61], [-21, ala(-21), 61], [-21, 0, 56]]]), c(0xa8a293), 0, 0, 0); K.takista(-21.1, -5, 49.8, -20.9, -.45, 56); for (let i = 0; i < 4; i++) K.takista(-21.1, -5, 56 + i, -20.9, ala(-21) * (i + 1) / 5 - .45, 57 + i);
       for (const x of [-20, -9, 9, 20]) { B(x - .06, 0, 55.2, x + .06, 3.6, 55.32, PRONKS); B(x - .22, 3.6, 55.04, x + .22, 4.05, 55.48, c(0xfff1c0, { emissive: 0xffd878 })); K.ring(x, 55.26, .12, 0, 3); }
       for (const x of [-15, 15]) { B(x - 1, .42, 54.2, x + 1, .5, 54.8, 0x7a5234); for (const e of [-.8, .8]) B(x + e - .08, 0, 54.25, x + e + .08, .42, 54.75, SOKKEL); K.takista(x - 1, 0, 54.2, x + 1, .5, 54.8); K.iste(x, 54.5, 0, { h: .5 }); }
       for (const x of [0, -3.2, 3.2]) K.uks(x, 50.2, 0, { to: 'fuajee', label: 'Mine teatrisse', w: 2.4 });

@@ -6,7 +6,7 @@
     id: 'tartu_inglisild', nimi: 'Inglisild', x: X0, z: Z0, a: .6435, r: 22, kaugus: 250, etak: [], takso: [116976, 113754, -1.15],
     valis(K) {
       const o = K.o, G = () => K.G, maa = (x, z) => { const [X, Z] = K.linna(x, z); return World.ground(X, Z) - K.raam.y; };
-      const A = -16, B = 17, V = 5.6, D = Math.max(maa(0, -V), maa(0, V), maa(0, 0)) + 4.2, gA = maa(0, A), gB = maa(0, B);
+      const A = -16, B = 19, V = 5.6, D = Math.max(maa(0, -V), maa(0, V), maa(0, 0)) + 4.2, gA = maa(0, A), gB = maa(0, B);
       const Y = z => z < -V ? gA + (D - gA) * Math.max(0, z - A) / (-V - A) : z > V ? gB + (D - gB) * Math.max(0, B - z) / (B - V) : D;
       const Q = new Map();
       const kolm = (c, a, b, d) => { let q = Q.get(c); if (!q) Q.set(c, q = []); q.push(...a, ...b, ...d); }, nel = (c, a, b, d, e) => { kolm(c, a, b, d); kolm(c, a, d, e); };
@@ -39,6 +39,7 @@
       }
       const kiri = K.mesh(new T.PlaneGeometry(4.6, .5), SILT, 1.84, D - .75, 0); kiri.rotation.y = H2;
       const kohalik = () => { const P = G().P.p, f = K.raam, dx = P.x - f.x, dz = P.z - f.z, c = Math.cos(f.a), s = Math.sin(f.a); return [dx * c - dz * s, dx * s + dz * c, P.y - f.y]; };
+      K.tick(() => { for (const t of World.tiles.values()) { if (t.st != 2 || t.inglisild) continue; t.inglisild = 1; const oma = (x, z) => { const [u, v] = World.kohalik(K.raam, t.x + x, t.z + z); return Math.abs(u) < 2.5 && v > A - 1 && v < B + 2; }, l = t.r.filter(r => r.lvl > 0 && r.c == 3 && r.pts.every(p => oma(...p))); if (!l.length) continue; for (const r of l) { r.lvl = 0; delete r.ys; } for (const q of new Set([...t.tekid.m.values()].flat())) if (oma(q.x0 + q.dx * q.l / 2, q.z0 + q.dz * q.l / 2)) q.w = -1; const s = World.OSAD.sillad; if (s) { s.tileOff(t); t.osad.sillad = s.tile(t); } } });
       let hing = 0, siht = 0;
       for (const [id, z, t] of [['hinga', -12.5, 1], ['hingb', 13, -1]]) K.tegu({ id, x: 0, z, y: Y(z), r: 2.2, label: 'Hoia hinge', on: () => !hing, fn: () => { hing = .01; siht = t > 0 ? 12 : -11.5; G().say(G().P, 'mõmm. mm. mmm', 2); G().toast('jookse teise otsa, hingamata'); } });
       K.tick(dt => {

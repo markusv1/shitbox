@@ -77,7 +77,7 @@
       K.tick(dt => { const t = o.kuppel || .4; if (Math.abs(g.rotation.y - t) > .01) g.rotation.y += (t - g.rotation.y) * Math.min(1, dt); });
       K.uks(-8.8, 5.4, 0, { to: 'saal', label: 'Astu tähetorni', w: 1.8 });
       K.tegu({ id: 'struve', x: -10, z: 9.8, r: 1.6, label: 'Vaata mõõdupunkti', fn: () => { K.G.say(K.G.P, K.pick(['siit mõõdeti maakera', 'väike nupp, suur töö', 'ma seisan teaduse peal']), 2.6); if (!o.punkt) { o.punkt = 1; K.G.add(40, 'leidsid mõõdupunkti'); } } });
-      K.inimene({ x: -5.8, z: 11.8, a: -.5, nimi: 'üliõpilane Karl', pose: 'seisab', jutt: ['kuppel on valge, öö on must', 'mine sisse, näed Saturni', 'pilves ilmaga vaatame niisama', 'tähti loetakse öösel, mina magan'] });
+      K.inimene({ x: -5.8, z: 11.8, y: World.ground(...K.linna(-5.8, 11.8)) - K.raam.y, a: -.5, nimi: 'üliõpilane Karl', pose: 'seisab', jutt: ['kuppel on valge, öö on must', 'mine sisse, näed Saturni', 'pilves ilmaga vaatame niisama', 'tähti loetakse öösel, mina magan'] });
     },
     kauge(K) { World.ground(117092.3, 113848); pildid(K); const P = Pliiats(K); maja(P, 0); P.lopp(); },
     sees: {

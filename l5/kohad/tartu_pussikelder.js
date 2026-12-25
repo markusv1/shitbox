@@ -56,7 +56,10 @@
       for (const s of [-1, 1]) { sein(P, Math.min(s * 10, s * 15.4), -.6, Math.max(s * 10, s * 15.4), -.6, -4, 2.2); P.kast(VA, Math.min(s * 10, s * 15.5), 2.2, -1.5, Math.max(s * 10, s * 15.5), 2.45, -.5); }
       tynn(P, -3, 0, 1, .42); tynn(P, 2.9, 0, 1, .42); tynn(P, 5.9, 0, .8, .5);
       for (const x of [-7, 7]) { P.kast(PU, x - 1, .74, 2.4, x + 1, .82, 3.4); P.kast(TU, x - .08, 0, 2.8, x + .08, .74, 3); for (const z of [1.9, 3.75]) { P.kast(PU, x - 1, .42, z, x + 1, .48, z + .3); for (const d of [-.9, .85]) P.kast(TU, x + d, 0, z + .08, x + d + .06, .42, z + .22); } }
+      P.kast(KV, -9, -5, 0, 9, -.02, 4.4); for (let i = 1; i <= 10; i++) P.kast(i % 2 ? KV : 0x7f796b, -9, -5, 4 + i * .4, 9, -i * .3, 4.4 + i * .4);
       P.lopp();
+      K.pind(-9, 0, 9, 4.4, 0); for (let i = 1; i <= 10; i++) K.pind(-9, 4 + i * .4, 9, 4.4 + i * .4, -i * .3);
+      for (const x of [-9, 9]) { K.takista(x - .1, -5, 1.15, x + .1, -.45, 4.4); for (let i = 1; i <= 8; i++) K.takista(x - .1, -5, 4 + i * .4, x + .1, -i * .3 - .45, 4.4 + i * .4); }
       K.takista(-10, -6, -2, 10, 9, 0); K.takista(-13, -6, -5.4, 13, 9, -2); for (const x of [-15.4, 10]) K.takista(x, -4, -1.6, x + 5.4, 2.4, -.5);
       for (const x of [-9.4, -4.2, 4.2, 9.4]) K.takista(x - .7, -6, 0, x + .7, 4, 1.1);
       for (const x of [-3, 2.9, 5.9]) K.ring(x, x > 5 ? .8 : 1, .45, -1, 1.2);

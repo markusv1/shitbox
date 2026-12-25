@@ -6,7 +6,7 @@ window.TASE = (() => {
   const varvid = 'e8e4da c4c4c0 808080 4a4a4c 2a2a2c a8392c 6e2a22 a65a44 cf7f6d d98a4e eecfaf dccfae e6d36a 6e4a30 8a6a4a 5c7a55 a9c49a 5a6e90 a9bfd0 d8b0b0 b9b6ae 8d959c 5f6468 9a9a94 3a3a3c a9503a cfc6a8 6c7c48 8fa9b8 b09a68'.split(' ').map(c => parseInt(c, 16)); // as VARVID of the converter
   let AND = new URLSearchParams(location.search).get('andmed') || (['', 'localhost', '127.0.0.1'].includes(location.hostname) ? SIIN : KAUGEL), katki = false;
   const tln = new Set(), plokid = new Map(), laetud = new Map(), nimed = new Map(), tk = (i, j) => i * 4096 + j;
-  let linn = null, meta = null, asum0 = 0;
+  let linn = null, meta = null, asum0 = 0, hadas = 0;
   const bitt = (i, j) => { const bi = Math.floor(i / R), bj = Math.floor(j / R), q = plokid.get(bi + '_' + bj); if (!q) return false; const n = (i - bi * R) + (j - bj * R) * R; return !!(q[n >> 3] >> (n & 7) & 1); };
   const olemas = { get size() { return tln.size + 1; }, set() { }, has(k) { const j = ((k + 2048) % 4096 + 4096) % 4096 - 2048, i = (k - j) / 4096; return tln.has(k) || bitt(i, j); } };
   const json = async (u, n = 3, ms) => { for (let k = 0; ; k++) try { const r = await fetch(u, ms ? { signal: AbortSignal.timeout(ms) } : undefined); if (!r.ok) throw Error(r.status + ' ' + u); return await r.json(); } catch (e) { if (k >= n) throw e; await new Promise(ok => setTimeout(ok, 600 * (k + 1))); } };
@@ -58,10 +58,20 @@ window.TASE = (() => {
     if (q.v > 1 && L.u8()) { d.mets = []; for (let i = 0; i < 4; i++) { const v = L.u8(); for (let k = 0; k < 4; k++) d.mets.push(v >> 2 * k & 3); } }
     kaldad(d); return d;
   }
+  // a block that does not come through is asked again, each time after a longer wait, never in a tight loop
+  async function tirin(bi, bj) {
+    for (let n = 0; ; n++) try {
+      const r = await fetch(`${AND}b/${bi}/${bj}.bin`, { signal: AbortSignal.timeout(20000) }); if (!r.ok) throw Object.assign(Error(r.status + ' ' + bi + '_' + bj), { ei: r.status == 404 });
+      const q = plokk(await paki(await r.arrayBuffer())); if (n) hadas--; return q;
+    } catch (e) {
+      if (e.ei) { if (n) hadas--; throw e; } if (!n) hadas++; const l = document.getElementById('load'); if (l) l.textContent = 'Kaart ei tule läbi, proovin uuesti...';
+      await new Promise(ok => setTimeout(ok, Math.min(15000, 1000 * 2 ** n)));
+    }
+  }
   function too(bi, bj) {
     const k = bi + '_' + bj; let q = laetud.get(k);
     if (q) { laetud.delete(k); laetud.set(k, q); return q; }
-    q = (async () => { const r = await fetch(`${AND}b/${bi}/${bj}.bin`); if (!r.ok) throw Object.assign(Error(r.status + ' ' + k), { ei: r.status == 404 }); return plokk(await paki(await r.arrayBuffer())); })();
+    q = tirin(bi, bj);
     q.catch(() => laetud.delete(k)); laetud.set(k, q); while (laetud.size > PLOKKE) laetud.delete(laetud.keys().next().value); return q;
   }
   // the tile (i, j), or a rejection with ei: true when the map has none there
@@ -79,6 +89,6 @@ window.TASE = (() => {
   }
   const tallinnas = (x, z) => tln.has(tk(Math.floor(x / 256), Math.floor(z / 256)));
   const stiilid = 'rehi palk saun laut silo alevi mois moisa_abi kultuurimaja suvila_vana aiamaja peipsi tuletorn tuulik veetorn maakirik vare'.split(' ');
-  return { get katki() { return katki; }, lvl: 5, nimi: 'Eesti', stiilid, kaugeR: 14000, olemas, tallinnas, linn: tabelid, ruut, kauge, kaart, nimekiri: 'l5/nimekiri.json', algus: [3660, 46798, 3.14], volvo: [3636, 46796, 1.57],
+  return { get katki() { return katki; }, get hadas() { return hadas; }, get koridor() { return AND == SIIN || !!meta?.koridor; }, lvl: 5, nimi: 'Eesti', stiilid, kaugeR: 14000, olemas, tallinnas, linn: tabelid, ruut, kauge, kaart, nimekiri: 'l5/nimekiri.json', algus: [3660, 46798, 3.14], volvo: [3636, 46796, 1.57],
     sonad: { tere: ['nonii, rapla', 'kirik on alles, hea küll'], teine: ['kus siin alko on', 'sõidame kuhugi', 'eesti on suur, bensiin ka'], suur: 'RAPLA', kinni: 'kiriku juures pole keegi kinni jäänud. hea küll, on', serv: 'maa saab siin otsa', laen: 'Eestit' } };
 })();

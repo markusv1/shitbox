@@ -2,7 +2,7 @@
 {
   const T = THREE, PI = Math.PI, H2 = PI / 2, FNT = '"Lilita One","Arial Black",sans-serif';
   const LAUD = 0xe2c992, VALGE = 0xf5f1e4, PRUUN = 0x6d4330, KROHV = 0xeee2c4, KATUS = 0x4f5a56, KLAAS = 0x33485a;
-  const A = { tartu: [0, 0, 256, 72], uks: [256, 0, 256, 72], pits: [0, 80, 256, 64], kell: [256, 80, 128, 128], tabel: [0, 224, 256, 160], kohvik: [256, 224, 256, 64], menu: [256, 296, 160, 176], pagas: [0, 400, 256, 56] };
+  const A = { tartu: [0, 0, 256, 72], uks: [256, 0, 256, 72], pits: [0, 80, 256, 64], kell: [256, 80, 128, 128], tabel: [0, 224, 256, 160], kohvik: [256, 224, 256, 64], menu: [256, 296, 160, 176], pagas: [0, 400, 256, 56], siht: [0, 150, 192, 56] };
   const tyk = (list, uvs) => { const p = [], u = []; list.forEach((q, i) => { const w = uvs?.[i] || [[0, 0], [1, 0], [1, 1], [0, 1]]; for (const k of q.length == 3 ? [0, 1, 2] : [0, 1, 2, 0, 2, 3]) { p.push(...q[k]); u.push(...w[k]); } }); const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(u, 2)); g.computeVertexNormals(); return g; };
   const auv = n => { const [x, y, w, h] = A[n], a = x / 512, b = (x + w) / 512, c = 1 - (y + h) / 512, d = 1 - y / 512; return [[a, c], [b, c], [b, d], [a, d]]; };
   const pilt = (K, m, n, x, y, z, w, h, a = 0) => { const k = K.mesh(tyk([[[-w / 2, -h / 2, 0], [w / 2, -h / 2, 0], [w / 2, h / 2, 0], [-w / 2, h / 2, 0]]], [auv(n)]), m, x, y, z); k.rotation.y = a; return k; };
@@ -18,7 +18,7 @@
       F('#0b1018', 0, 224, 256, 160); S('VÄLJUMINE', 128, 242, 22, '#ffd23a'); [['08:05 TALLINN', 'õigel ajal'], ['10:30 VALGA', 'kohe'], ['13:13 KOIDULA', 'otsib teed'], ['23:59 KOJU', 'juba läks']].forEach(([a, b], i) => { g.textAlign = 'left'; g.font = 'bold 15px monospace'; g.fillStyle = '#fff'; g.fillText(a, 8, 274 + i * 28); g.fillStyle = '#8fe08a'; g.fillText(b, 164, 274 + i * 28, 88); });
       F('#6d2b24', 256, 224, 256, 64); S('KOHVIK AURUVEDUR', 384, 257, 30, '#f5e9c4', 240);
       F('#24302a', 256, 296, 160, 176); ['seljanka 6', 'pirukas 2', 'kohv 2', 'õlu 4', 'vedurijuhi eri', '(lõppes)'].forEach((t, i) => S(t, 336, 316 + i * 27, 19, '#f4f0e6', 150));
-      F('#f5f1e4', 0, 400, 256, 56); S('PAGASIRUUM', 128, 429, 34, '#3a2a20');
+      F('#f5f1e4', 0, 400, 256, 56); S('PAGASIRUUM', 128, 429, 34, '#3a2a20'); F('#14171b', 0, 150, 192, 56); S('TALLINN', 96, 179, 36, '#ffd23a', 180);
     });
     atlas.alphaTest = .5; atlas.needsUpdate = true;
     return { laud, atlas };
@@ -31,6 +31,25 @@
     q([P(u0 - e, v0 - e, y), P(u1 + e, v0 - e, y), P(u1 + e, vm, y + h), P(u0 - e, vm, y + h)]); q([P(u1 + e, v1 + e, y), P(u0 - e, v1 + e, y), P(u0 - e, vm, y + h), P(u1 + e, vm, y + h)]);
     for (const [u, s] of [[u0, -1], [u1, 1]]) { const t = [P(u, v0, y), P(u, v1, y), P(u, vm, y + h - .1)]; K.mesh(tyk([s > 0 ? t : [t[1], t[0], t[2]]], [[[0, 0], [(v1 - v0) / 2.6, 0], [(v1 - v0) / 5.2, h / 2.6]]]), m, 0, 0, 0); }
   };
+  const PROF = [[1.2, .45], [1.44, .75], [1.45, 1.35], [1.45, 1.75], [1.45, 2.7], [1.4, 3.05], [1.15, 3.5], [.7, 3.75], [0, 3.8]], ORANZ = 0xe8701a;
+  function rong(K, P, at, L) {
+    const C = [0x26282b, ORANZ, 0xf2f1ec, 0x1c252e, 0xf2f1ec, 0xf2f1ec, 0x8b9096, 0x8b9096], S = {}, lisa = (c, q) => (S[c] ||= []).push(q);
+    const sek = (x, kz, ky) => PROF.map(([z, y]) => [x, y < 1.4 ? y : 1.4 + (y - 1.4) * ky, z * kz]), peegel = p => [p[0], p[1], -p[2]];
+    const riba = (a, b) => { for (let i = 0; i < 8; i++) { lisa(C[i], [a[i], b[i], b[i + 1], a[i + 1]]); lisa(C[i], [peegel(b[i]), peegel(a[i]), peegel(a[i + 1]), peegel(b[i + 1])]); } };
+    const x0 = -L / 2 + 2.4, x1 = L / 2 - 2.4; riba(sek(x0, 1, 1), sek(x1, 1, 1));
+    const NINA = [[0, 1, 1], [.9, .94, .92], [1.7, .8, .68], [2.3, .55, .32]];
+    for (const s of [-1, 1]) {
+      const x = s > 0 ? x1 : x0; for (let i = 0; i < 3; i++) { const [d0, z0, y0] = NINA[i], [d1, z1, y1] = NINA[i + 1], a = sek(x + s * d0, z0, y0), b = sek(x + s * d1, z1, y1); s > 0 ? riba(a, b) : riba(b, a); }
+      const e = sek(x + s * 2.3, .55, .32); for (let i = 0; i < 8; i++) { const q = [peegel(e[i]), e[i], e[i + 1], peegel(e[i + 1])]; lisa(i == 2 ? 0x1c252e : ORANZ, s > 0 ? [q[1], q[0], q[3], q[2]] : q); }
+    }
+    for (const c in S) P.add(new T.Mesh(tyk(S[c]), K.mat(+c)));
+    const kast = (x, y, z, w, h, d, c) => { const m = new T.Mesh(new T.BoxGeometry(w, h, d), K.mat(c)); m.position.set(x, y, z); P.add(m); };
+    for (let x = x0 + .5; x < x1; x += 2.1) for (const s of [-1, 1]) kast(x, 2.22, s * 1.455, .22, .97, .02, 0xf2f1ec);
+    for (const x of [-L / 6 - .2, L / 6 + .2]) kast(x, 2.1, 0, .5, 2.9, 2.96, 0x2b2e32);
+    for (const x of [-18, -11, 18]) for (const s of [-1, 1]) { kast(x, 1.85, s * 1.47, 1.5, 2.25, .03, ORANZ); for (const d of [-.34, .34]) kast(x + d, 2.2, s * 1.49, .5, 1.2, .02, 0x1c252e); }
+    for (const x of [-L / 2 + 3, -L / 6 - 3, -L / 6 + 3, L / 6 - 3, L / 6 + 3, L / 2 - 3]) { kast(x, .45, 0, 3, .4, 2.2, 0x1b1c1e); for (const d of [-.9, .9]) for (const s of [-.78, .78]) { const w = new T.Mesh(new T.CylinderGeometry(.42, .42, .14, 10), K.mat(0x3b3d40)); w.rotation.x = H2; w.position.set(x + d, .45, s); P.add(w); } }
+    for (const s of [-1, 1]) { const k = new T.Mesh(tyk([[[-.7, -.16, 0], [.7, -.16, 0], [.7, .16, 0], [-.7, .16, 0]]], [auv('siht')]), at); k.position.set(s * (L / 2 - .47), 2.32, 0); k.rotation.y = s * H2; P.add(k); }
+  }
   const BL = [[-28, -8.4, -15.8, 11.7, 5.2], [21.6, -7, 32.3, 12.3, 5.2], [-15.8, -7, 21.6, 8.4, 5], [-3, 8.4, 9, 9.6, 5.6]];
   const juttu = (nimi, look, jutt, o) => ({ nimi, look, jutt, ...o });
 
@@ -56,6 +75,8 @@
       const uks = (z, s) => { const k = (x0, y0, x1, y1, a, b, col) => B(x0, y0, Math.min(z + s * a, z + s * b), x1, y1, Math.max(z + s * a, z + s * b), col); k(1.7, 0, 4.3, 3.5, 0, .05, VALGE); k(1.9, 0, 4.1, 2.7, .05, .07, PRUUN); k(1.9, 2.8, 4.1, 3.35, .05, .07, KLAAS); for (const x of [2.15, 3.2]) k(x, 1.3, x + .65, 2.45, .07, .085, KLAAS); k(2.97, 0, 3.03, 2.7, .07, .09, VALGE); };
       uks(9.6, 1); uks(-7.04, -1);
       pilt(K, atlas, 'tartu', 3, 4.1, 9.72, 3.4, .95); pilt(K, atlas, 'kell', 3, 7.2, 9.7, 1.3, 1.3); pilt(K, atlas, 'uks', 3, 3.95, -7.16, 2.6, .73, PI);
+      const rg = new T.Group(); rg.position.set(-20, -.1, -40.2); K.g.add(rg); rong(K, rg, atlas, 54); K.takista(-47, -.5, -41.7, 7, 3.8, -38.7);
+      K.tegu({ id: 'rong', x: -9, z: -37.9, r: 1.6, label: 'Vajuta uksenuppu', fn() { G().fx('clank'); mina(K.pick(['uks ei avane, juht kohvil', 'see seisab veel kaua', 'tallinn ootab, mina ka'])); } });
       B(-16, -.3, -11, 22, .12, -7, 0x97938a); B(-34, -.3, -11, -16, .12, -8.5, 0x97938a); B(22, -.3, -11, 40, .12, -8.5, 0x97938a); B(-34, .12, -10.95, 40, .132, -10.75, 0xe6c22e);
       K.mesh(tyk([[[21.6, 3.75, -10.6], [-15.8, 3.75, -10.6], [-15.8, 4.5, -7], [21.6, 4.5, -7]]]), c(KATUS)); K.mesh(tyk([[[-15.8, 3.68, -10.6], [21.6, 3.68, -10.6], [21.6, 4.4, -7], [-15.8, 4.4, -7]]]), c(0x8a6444));
       for (let x = -15.6; x <= 21.5; x += 4.625) { B(x - .1, 0, -10.4, x + .1, 3.75, -10.2, VALGE); K.takista(x - .1, 0, -10.4, x + .1, 3, -10.2); for (const s of [-1, 1]) K.mesh(new T.BoxGeometry(.08, 1, .08), c(VALGE), x + s * .35, 3.35, -10.3).rotation.z = -s * PI / 4; }

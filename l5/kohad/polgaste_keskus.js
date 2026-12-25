@@ -14,7 +14,7 @@
       KATUS.forEach(([x0, z0, x1, z1], i) => katus(x0, z0, x1, z1, h + i * .015, 3.8 + i * .06, KA, VA, .4));
       for (let i = 0; i < P.length; i++) { const [ax, az] = P[i], [bx, bz] = P[(i + 1) % P.length], dx = bx - ax, dz = bz - az, L = Math.hypot(dx, dz), a = Math.atan2(-dz, dx) + PI, s = Math.sin(a), c = Math.cos(a);
         K.kastR((ax + bx) / 2 + s * .02, (az + bz) / 2 + c * .02, a, L / 2 + .08, .08, h - .22, h + .06, M(VV), false); K.kastR((ax + bx) / 2, (az + bz) / 2, a, L / 2 + .04, .05, y + 3.6, y + 3.75, M(VV), false);
-        const n = Math.floor((L - .8) / 3.1); for (let j = 0; j < n; j++) { const t = (j + .5) / n, x = ax + dx * t, z = az + dz * t; for (const hh of [1.2, 4.6]) { if (hh < 3 && i == 1 && Math.abs(x + .6) < 2.6 && z > 41) continue; aken(x, z, y + hh, 1.4, 1.9, a); } } }
+        const n = Math.floor((L - .8) / 3.1); for (let j = 0; j < n; j++) { const t = (j + .5) / n, x = ax + dx * t, z = az + dz * t; let e = 0; while (e < .4 && OSAD.some(q => x + s * e > q[0] && x + s * e < q[2] && z + c * e > q[1] && z + c * e < q[3])) e += .02; for (const hh of [1.2, 4.6]) { if (hh < 3 && i == 1 && Math.abs(x + .6) < 2.6 && z > 41) continue; aken(x + s * e, z + c * e, y + hh, 1.4, 1.9, a); } } }
       const f = Math.max(y, maa(-.6, 42.5)) + .14, g = maa(-.6, 43.4);
       B(-1.9, f, 41.4, .7, f + 2.7, 41.55, VV); B(-1.65, f, 41.52, .45, f + 2.5, 41.62, 0x4a3420); B(-.62, f, 41.62, -.58, f + 2.5, 41.64, 0x26180e); for (const x of [-1.5, -.45]) B(x, f + 1.3, 41.62, x + .7, f + 2.3, 41.64, 0x30404e);
       B(-2.6, f + 2.9, 41.4, 1.4, f + 3.1, 43, KA); for (const x of [-2.4, 1.2]) { B(x - .1, f - .4, 42.7, x + .1, f + 2.9, 42.9, VV); K.ring(x, 42.8, .14, y - 1, f + 2); }

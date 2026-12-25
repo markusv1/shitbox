@@ -29,7 +29,7 @@
       const mk = (p, m, uv) => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); if (uv) g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.computeVertexNormals(); K.mesh(g, m); };
       mk(P, liiv, U);
       { const q = [], m = new T.MeshLambertMaterial({ color: 0x46602c, side: 2 }); for (let i = 0; i < N; i++) for (let k = G1 - 1; k < L - 1; k++) q.push(...C[i][k], ...C[i + 1][k], ...C[i + 1][k + 1], ...C[i][k], ...C[i + 1][k + 1], ...C[i][k + 1]); mk(q, m); }
-      for (let i = 0; i < N; i += 2) { const a = C[i], b = C[Math.min(N, i + 2)], x = (a[0][0] + b[0][0]) / 2; K.takista(a[0][0], maa(x, 2) - 3, -6, b[0][0], maa(x, 2) + 6, (a[1][2] + b[1][2]) / 2 + .2); }
+      for (let i = 0; i < N; i += 2) { const a = C[i], b = C[Math.min(N, i + 2)], x = (a[0][0] + b[0][0]) / 2; K.takista(a[0][0], maa(x, 2) - 3, Math.abs(x) < 28 ? -9 : -6, b[0][0], Math.max(maa(x, 2) + 6, a[8][1]), (a[1][2] + b[1][2]) / 2 + .2); }
       const mand = (x, y, z, h) => { K.mesh(K.cyl(.12, .22, h * .5, 6), M(0x7a4a30), x, y + h * .25, z); for (let k = 0; k < 3; k++) K.mesh(new T.ConeGeometry(h * (.24 - k * .05), h * .34, 7), M(k % 2 ? 0x2f5230 : 0x375c34), x, y + h * (.52 + k * .19), z); };
       for (let i = 3; i < N - 2; i += 2) { const v = C[i][8]; mand(v[0] + R(i) - .5, v[1] - .6, v[2] - R(i + 5) * 3, 3.5 + R(i * 3) * 4); }
       for (let i = 0; i < 22; i++) { const v = C[6 + (R(i + 40) * 34 | 0)][3 + (i % 3)]; const m = K.mesh(new T.CircleGeometry(.12 + R(i) * .18, 6), M(0x3a1a10), v[0], v[1], v[2] + .18); m.scale.y = .7; }

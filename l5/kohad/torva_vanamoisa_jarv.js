@@ -1,6 +1,6 @@
 // Tõrva Vanamõisa järv: the beach on the east shore with the pier and the tall four-storey diving tower one can jump from. Frame: the shore line, +z west into the lake, +x south.
 {
-  const T = THREE, PI = Math.PI, H2 = PI / 2, X0 = 72156, Z0 = 156556, VESI = 46.3;
+  const T = THREE, PI = Math.PI, H2 = PI / 2, X0 = 72156, Z0 = 156556, VESI = 46.0;
   const PU = 0xa8804e, TU = 0x54381f, VA = 0xf4f2ea, PN = 0xc0392b, SI = 0x2a5f8a, KO = 0xe8c030, MU = 0x2c3036;
   const maa = (K, x, z) => World.ground(...K.linna(x, z)) - World.ground(X0, Z0);
   const torn = (K, vy, taie) => {
@@ -13,7 +13,7 @@
   Koht({
     id: 'torva_vanamoisa_jarv', nimi: 'Vanamõisa järv', x: X0, z: Z0, a: -H2, r: 45, kaugus: 450, jata: true, takso: [72174.7, 156547.6, -2.72],
     valis(K) {
-      const g = () => K.G, o = K.o, vy = VESI - World.ground(X0, Z0), dy = vy + .6, b = (x0, y0, z0, x1, y1, z1, c, s = false) => K.box(x0, y0, z0, x1, y1, z1, K.mat(c), s);
+      const g = () => K.G, o = K.o, vy = VESI - World.ground(X0, Z0), dy = vy + .35, b = (x0, y0, z0, x1, y1, z1, c, s = false) => K.box(x0, y0, z0, x1, y1, z1, K.mat(c), s);
       { const q = []; for (let x = -14; x < 14; x += 4) for (let z = -5; z < 5; z += 2) { const p = (u, v) => [u, maa(K, u, v) + .05, v], a = p(x, z + 2), c = p(x + 4, z + 2), d = p(x + 4, z), e = p(x, z); q.push(...a, ...c, ...d, ...a, ...d, ...e); }
         const G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute(q, 3)); G.computeVertexNormals(); K.mesh(G, K.mat(0xdcc690)); }
       const d0 = maa(K, 0, 1) + .05, ram = (x, z) => d0 + (dy - d0) * Math.min(1, Math.max(0, (z - 1) / 7));

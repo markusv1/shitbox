@@ -1,6 +1,6 @@
 // A canoe landing on the Võhandu by road 25233: the sign, the jetty, canoes (one goes out on the river), the rod, the beer crate and a marathon man who never finished. +z is the road, -z the river.
 {
-  const T = THREE, PI = Math.PI, PUU = 0x9a7c5b, TUME = 0x5a432b, VESI = -.06, DY = .4;
+  const T = THREE, PI = Math.PI, PUU = 0x9a7c5b, TUME = 0x5a432b, VESI = -.34, DY = .02;
   const TEE = [[1.45, -11], [3, -17], [-4, -22], [-13, -25], [-6, -20], [8, -20], [20, -17], [10, -19], [2.5, -17], [1.45, -11]];
   const PIKK = TEE.slice(1).map((p, i) => Math.hypot(p[0] - TEE[i][0], p[1] - TEE[i][1])), KOKKU = PIKK.reduce((a, b) => a + b, 0);
   const koht = s => { let i = 0; while (i < PIKK.length - 1 && s > PIKK[i]) s -= PIKK[i++]; const q = Math.min(1, s / PIKK[i]), a = TEE[i], b = TEE[i + 1]; return [a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q, Math.atan2(b[0] - a[0], b[1] - a[1])]; };

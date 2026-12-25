@@ -22,7 +22,7 @@
     });
     MA.emissive = new T.Color(0xffffff); MA.emissiveMap = MA.map; MA.emissiveIntensity = .12;
   };
-  const kohad = () => { const g = World.ground(X0, Z0), wl = 30.95 - g, d = wl + .4, m = z => World.ground(X0, Z0 + z) - g; return { g, wl, d, a: m(-39) + .2, b: Math.max(wl + .15, m(39) + .06) }; };
+  const kohad = () => { const g = World.ground(X0, Z0), wl = (World.vesi?.(X0, Z0) ?? 30.8) - g, d = wl + .4, m = z => World.ground(X0, Z0 + z) - g; return { g, wl, d, a: m(-39) + .2, b: Math.max(wl + .15, m(39) + .06) }; };
   const silla = (H, z) => z < 0 ? (z > -34 ? H.d : H.d + (H.a - H.d) * Math.min(1, (-34 - z) / 5)) : (z < 33 ? H.d : H.d + (H.b - H.d) * Math.min(1, (z - 33) / 6));
   const sillad = (P, H, lahe) => {
     for (const [z0, z1] of [[-39, -34], [-34, -23], [24, 33], [33, 39]]) {
