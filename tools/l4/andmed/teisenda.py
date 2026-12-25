@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Raw layers -> l4/andmed. teisenda.py [i0,j0,i1,j1 ...]: only these tile boxes, without arguments the whole city.
 import collections as C, json, math, os, re, shutil, sys, warnings
-import numpy as np, shapely
+import numpy as np, shapely, shapely.ops
 from shapely import STRtree, box, prepare
 from shapely.geometry import LineString, MultiPolygon, Point, Polygon, shape
 from shapely.geometry.polygon import orient
@@ -82,12 +82,12 @@ def sees(g): return LAIEM.intersects(g)
 print('water')
 meri = [g for g in map(kuju, lae('201_meri_a')) if sees(g)]; jarv = [g for g in map(kuju, lae('202_seisuveekogu_a')) if sees(g)]; jogi = [g for g in map(kuju, lae('203_vooluveekogu_a')) if sees(g)]
 MERI = unary_union([shapely.make_valid(g) for g in meri]).intersection(LAIEM) if meri else Polygon(); VESI = jarv + jogi
-oja = []
+LAIUS = {10: 1.5, 20: 3, 30: 5, 40: 7}; oja = []                       # width classes of the register; 50 has its own outline, 60 runs in a pipe
 for f in lae('203_vooluveekogu_j'):
     p = f['properties']
-    if p['tyyp'] == 'Kraav' and (p['laius'] or 0) < 3: continue
+    if p['laius'] not in LAIUS or p['telje_tyyp_tekst'].startswith('Maa-alune') or p['tyyp_tekst'] == 'Kraav' and p['laius'] < 30: continue
     g = kuju(f)
-    if sees(g): oja.append(g.buffer(max(1, (p['laius'] or 1.5) / 2), cap_style='flat'))
+    if sees(g): oja.append(g.buffer(LAIUS[p['laius']] / 2, cap_style='flat'))
 jogiu = unary_union(jogi + jarv); oja = [q for g in oja for q in polyd(g.difference(jogiu)) if q.area > 15]; VESI += oja
 vesit = STRtree(VESI); merit = STRtree(polyd(MERI))
 def markv(g): return len(merit.query(g, predicate='intersects')) or len(vesit.query(g, predicate='intersects'))
@@ -184,17 +184,20 @@ for b in B:
     if not H and 2 < H2 < 130: H = H2
     if not H and arv(o.get('height')): H = arv(o['height'])
     if abs(H2 - H) < 1.2 and H2: H = H2
-    small = ty.startswith('Kõrval') or ty == 'Vare'
+    b['a'] = asum(b['x'], b['z']); small = ty.startswith('Kõrval') or ty == 'Vare'
     if not f: f = of
     if H and f and f > 1 and f * 2.2 > H + 1.5: PAR[b['lo']]['floors cut to fit the height'] += 1; f = max(1, int(H / 2.7))
     if not f: f = 1 if small or H < 6 else max(1, round((H - 2) / 3.1)) if H else (1 if A < 60 else 2)
     if not H: PAR[b['lo']]['height guessed'] += 1; H = 2.6 if small and A < 60 else 4 if small else f * 3 + (2.5 if A < 400 else 1)
-    if ty == 'Vare': f = 1; H = min(H, 5)
+    if ty == 'Vare': f = max(1, round(H / 5)); H = min(H, 25)
     H = max(H, 2.2); b['on'].sort(); a = next((q[3] for q in b['on'] if q[3] and (q[0] < 2 or len(b['on']) < 4)), None)
-    b['k'] = KASITSI.get(b['id']) or kind(kood, nim, ty, A, f, H, o.get('building'), a if a else (o.get('amenity')))
+    b['k'] = KASITSI.get(b['id']) or kind(kood, nim, ty, A, f, H, o.get('building'), a if a else o.get('amenity'), ASUMID[b['a']][0])
     if b['k'] in ELU and H / f > 6: f = max(1, round((H - 2) / 3))
     if b['k'] == 'garaaz' and A < 60 or b['k'] == 'kuur': f = min(f, 2)
-    b.update(f=min(f, 60), H=H, y=int(arv(e.get('esmane_kasutus'))), a=asum(b['x'], b['z']))
+    if b['k'] == 'kuur' and H > (6.5 if A > 40 else 4.5): H = 4.5 if A > 40 else 3.2; PAR[b['lo']]['shed too high, lowered'] += 1
+    if b['k'] == 'garaaz' and A < 130 and H > 6.5: H = 5
+    if ASUMID[b['a']][0] == 'Vanalinn' and b['k'] == 'muu' and f == 1: f = max(1, round((H - 2) / 3.4))
+    b.update(f=min(f, 60), H=H, y=int(arv(e.get('esmane_kasutus'))))
     if not 1200 < b['y'] < 2028: b['y'] = 0
 for grp in ({'korter'}, {'eramu', 'ridaelamu'}, None):
     q = [b for b in B if grp is None or b['k'] in grp]; w = [b for b in q if b['y']]
@@ -208,11 +211,15 @@ for grp in ({'korter'}, {'eramu', 'ridaelamu'}, None):
 def kivine(b): return re.search(r'brick|stone|concrete|plaster', b.get('osm', {}).get('building:material', '')) is not None
 for b in B:
     r = b['g'].minimum_rotated_rectangle; c = list(r.exterior.coords); l1, l2 = math.dist(c[0], c[1]), math.dist(c[1], c[2]); b['L'] = max(l1, l2); b['W'] = min(l1, l2); b['ob'] = c
-    b['s'] = stiil(b['k'], b['Y'], b['f'], b['A'], ASUMID[b['a']][0], b['H'], (b['e'].get('nimetus') or '').lower(), kivine(b), b['p']['tyyp_tekst'], b['L'])
+    y = AASTA.get(' '.join(map(str, aadress(b['p']['ads_lahiaadress'])))) if b['p']['tyyp_tekst'].startswith('Elu') else None
+    if y: b['y'] = b['Y'] = y; PAR[b['lo']]['year from the city inventory'] += 1
+    y = aasta(b['Y'], b['k'], b['f'], b['A'], ASUMID[b['a']][0])
+    if y != b['Y'] and b['y']: b['y'] = 0; PAR[b['lo']]['filler year taken out'] += 1
+    b['Y'] = y; b['s'] = stiil(b['k'], b['Y'], b['f'], b['A'], ASUMID[b['a']][0], b['H'], (b['e'].get('nimetus') or '').lower(), kivine(b), b['p']['tyyp_tekst'], b['L'], LINNAOSAD[b['lo']])
     b['st'], b['nr'] = aadress(b['p']['ads_lahiaadress'] or (b['e'].get('taisaadress') or '').split(', ')[-1] if b['p']['ads_lahiaadress'] else '')
     nm = next((q[2] for q in b['on'] if not (q[4] == 'office' and b['k'] not in ('kontor', 'avalik'))), 0)
     if nm and len(set(q[2] for q in b['on'])) > 6 and b['on'][0][0] == 2: nm = 0
-    b['n'] = nm
+    b['n'] = NIMI.get(b['id'], nm); m = (b['p']['ads_lahiaadress'] or '').split('//')[1:]; b['muu'] = ', '.join(' '.join(map(str, aadress(q))) for q in m[:3])
 
 # ---------- roads
 print('roads')
@@ -243,6 +250,25 @@ if not any(t[0] == 6 for t in TEED):
     for f in lae('502_roobastee_j'):
         g = kuju(f)
         if LAIEM.intersects(g): TEED.append((5, 26, 0, '', g) if f['properties']['tyyp_tekst'] == 'Trammitee' else (6, 32, 0, '', g))
+# where the map crosses open water on the level, the crossing itself becomes a bridge (3 m longer at both ends)
+suurvesi = [g for g in jarv + jogi if g.area > 60] + polyd(MERI); svt = STRtree(suurvesi); uus = []
+for c, w, l, n, g in TEED:
+    v = [suurvesi[k] for k in svt.query(g, predicate='intersects')] if not l else []
+    m = [s for s in jooned(g.intersection(unary_union(v)))] if v else []; m = [s for s in m if s.length > 1.5]
+    if not m: uus.append((c, w, l, n, g)); continue
+    iv = []
+    for s in m: a, b = sorted((g.project(Point(s.coords[0])), g.project(Point(s.coords[-1])))); iv.append([max(0, a - 3), min(g.length, b + 3)])
+    iv.sort(); o = [iv[0]]
+    for a, b in iv[1:]:
+        if a <= o[-1][1] + 4: o[-1][1] = max(b, o[-1][1])
+        else: o.append([a, b])
+    at = 0
+    for a, b in o:
+        if a - at > .5: uus.append((c, w, 0, n, shapely.ops.substring(g, at, a)))
+        else: a = at
+        uus.append((c, w, 1, n, shapely.ops.substring(g, a, b))); at = b; P2['crossings of water made bridges'] += 1
+    if g.length - at > .5: uus.append((c, w, 0, n, shapely.ops.substring(g, at, g.length)))
+TEED = [t for t in uus if t[4].length > .05 and t[4].geom_type == 'LineString']
 teet = STRtree([t[4] for t in TEED]); nimega = C.defaultdict(list)
 for i, t in enumerate(TEED):
     if t[3] and t[0] < 4: nimega[t[3]].append(i)
@@ -306,7 +332,7 @@ def uksed(i, b):
         e = best[5]; vs = (best[1], best[2]); D = []             # all walls that look the same way as the chosen one
         for f in E:
             if f[5] * e[5] + f[6] * e[6] > .97 and f[4] > 2.5: D.append(f)
-        n = max(1, round(b['L'] / 14)); ax, az = -e[6], e[5]; pr = lambda x, z: x * ax + z * az; lo = min(min(pr(f[0], f[1]), pr(f[2], f[3])) for f in D); hi = max(max(pr(f[0], f[1]), pr(f[2], f[3])) for f in D); n = max(1, round((hi - lo) / 14)); o = []
+        D = D or [e]; ax, az = -e[6], e[5]; pr = lambda x, z: x * ax + z * az; lo = min(min(pr(f[0], f[1]), pr(f[2], f[3])) for f in D); hi = max(max(pr(f[0], f[1]), pr(f[2], f[3])) for f in D); n = max(1, round((hi - lo) / (15.5 if b['f'] == 5 and b['s'] == 'paneel9' else TREPIKODA.get(b['s'], 14)))); o = []
         for k in range(n):
             at = lo + (hi - lo) * (k + .5) / n; bst = None
             for f in D:
@@ -323,10 +349,10 @@ for i, b in enumerate(B): b['u'] = uksed(i, b)
 print('land')
 KIHT = {8: 0, 3: 1, 10: 2, 9: 3, 11: 4, 2: 5, 12: 6, 4: 7, 5: 8, 6: 9, 7: 10, 13: 11, 1: 12, 0: 13}
 ALAD = []
-def ala(t, g, s=.6, m=12):
+def ala(t, g, s=.6, m=20):
     for q in polyd(shapely.make_valid(g) if not g.is_valid else g):
         if sees(q):
-            q = q.simplify(s)
+            q = q.simplify(max(s, {3: 1.2, 2: 1.5, 10: 1.2, 9: 1.2, 12: 1.5, 11: 1.5, 5: .5, 1: .6}.get(t, s)))
             for r in polyd(q if q.is_valid else shapely.make_valid(q)):
                 if r.area > m: ALAD.append((t, r))
 for n, m in {'301_muu_kolvik_a': {'Haljasala': 3, 'Jäätmaa': 9}, '302_ou_a': {'Eraõu': 10, 'Tootmisõu': 9}, '303_haritav_maa_a': {None: 11}, '304_lage_a': {'Muu lage': 3, 'Rohumaa': 3, 'Liivane ala': 4, 'Klibune ala': 4}, '305_puittaimestik_a': {'Mets': 2, 'Põõsastik': 3}, '306_margala_a': {None: 12}, '306_margala_ka': {None: 12}, '307_turbavali_a': {None: 12},
@@ -343,7 +369,10 @@ for tg, g in alad_osm(osm('alad', 'alad_n', 'alad_l', 'alad_u', 'alad_p')):
     if t == 4: g = g.difference(MERI)
     ala(t, g, .5, 20)
 for g in polyd(MERI): ala(0, g, .5, 5)
-for g in VESI: ala(1, g, .4, 10)
+for g in jarv + jogi: ala(1, g, .4, 10)
+for g in oja:                                                    # streams go through pipes under roads
+    v = [TEED[k][4].buffer(TEED[k][1] / 20 + 1, cap_style='flat') for k in teet.query(g, predicate='dwithin', distance=12)]
+    ala(1, g.difference(unary_union(v)) if v else g, .3, 10)
 ALAD.sort(key=lambda q: KIHT[q[0]])
 
 # ---------- single trees and things
@@ -429,7 +458,7 @@ KAST = {t: box(t[0] * S, t[1] * S, t[0] * S + S, t[1] * S + S) for t in VALIK}; 
 W = {t: dict(h=[], b=[], r=[], a=[], t=[], o=[], p=[]) for t in VALIK}
 def rel(t, q): return [round((v - t[k % 2] * S) * 10) for p in q for k, v in enumerate(p)]
 for b in B:
-    t = b['t']; W[t]['b'].append([b['id'], K[b['k']], ST[b['s']], b['f'], round(b['H'] * 10), b['y'], tan(b['st']), b['nr'], b['n'], [v for x, z, nx, nz in b['u'] for v in (*rel(t, [(x, z)]), round(math.degrees(math.atan2(nx, nz))) % 360)], rel(t, list(b['g'].exterior.coords)[:-1]), b['a']])
+    t = b['t']; W[t]['b'].append([b['id'], K[b['k']], ST[b['s']], b['f'], round(b['H'] * 10), b['y'], tan(b['st']), b['nr'], b['n'], [v for x, z, nx, nz in b['u'] for v in (*rel(t, [(x, z)]), round(math.degrees(math.atan2(nx, nz))) % 360)], rel(t, list(b['g'].exterior.coords)[:-1]), b['a'], *([b['muu']] if b['muu'] else [])])
 # roads: pieces of the same kind glued together between junctions, cut at the tile borders; bridges and tunnels stay whole
 grp = C.defaultdict(list); solm = C.Counter()
 for c, w, l, n, g in TEED:
@@ -459,8 +488,8 @@ for t_, g in ALAD:
     for k in kp.query(g, predicate='intersects'):
         t = kt[k]
         for q in polyd(g.intersection(KAST[t])):
-            if q.area < 6: continue
-            q = orient(q, 1); r = [t_, rel(t, list(q.exterior.coords)[:-1])]; h = [rel(t, list(i.coords)[:-1]) for i in q.interiors if Polygon(i).area > 6]
+            if q.area < 10: continue
+            q = orient(q, 1); r = [t_, rel(t, list(q.exterior.coords)[:-1])]; h = [rel(t, list(i.coords)[:-1]) for i in q.interiors if Polygon(i).area > (40 if t_ in (3, 2, 10, 9, 11) else 10)]
             if h: r.append(h)
             W[t]['a'].append(r)
 for x, z in PUUD:
