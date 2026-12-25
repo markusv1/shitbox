@@ -41,7 +41,7 @@ Osa(G => {
   };
 
   // ---------- the rough net of the whole city
-  let vork = null, laeb = null; const lae = () => laeb ||= W.toob('l4/andmed/kaart.json').then(d => { ehita(d); }, () => { laeb = null; });
+  let vork = null, laeb = null; const lae = () => laeb ||= (W.kaardiAndmed ||= W.toob('l4/andmed/kaart.json')).then(d => { ehita(d); }, () => { laeb = W.kaardiAndmed = null; });
   function ehita(d) {
     const S = new Map(), ruut = new Map(), votan = (x, z) => { const k = x * 65536 + z; let n = S.get(k); if (!n) S.set(k, n = { x, z, l: [] }); return n; }, seo = (a, b, k = 1) => { const L = H(a.x - b.x, a.z - b.z) * k; a.l.push([b, L]); b.l.push([a, L]); }, kast = (x, z) => Math.floor(x / 60) * 4096 + Math.floor(z / 60), otsad = [];
     for (const [c, , l] of d.teed) { if (c > 1) continue; let a = null; const rida = {}; for (let i = 0; i < l.length; i += 2) { const b = votan(l[i], l[i + 1]); if (a && a !== b) { seo(a, b, c ? 1.12 : 1); const n = Math.ceil(H(b.x - a.x, b.z - a.z) / 30); for (let k = 0, v = null; k <= n; k++) { const q = kast(a.x + (b.x - a.x) * k / n, a.z + (b.z - a.z) * k / n); if (q !== v) { v = q; let m = ruut.get(q); if (!m) ruut.set(q, m = []); m.push([a, b, rida]); } } } if (!i || i > l.length - 3) otsad.push([b, rida]); a = b; } }
@@ -61,7 +61,7 @@ Osa(G => {
   function leiaTee(q) {
     const x = P.p.x, z = P.p.z, d = H(q.x - x, q.z - z), a = P.car ? G.car.face : undefined, t = G.varu.teed?.tee; juures = 0; otse = false; if (d < (P.car ? 25 : 90) && vabalt(q, d)) { otse = true; tee = pikkus([[x, z], [q.x, q.z]]); yle = 0; return; }
     let l = d < 620 ? t?.(x, z, q.x, q.z, a, !P.car) : null; yle = 0; const e = l?.[l.length - 1]; if (e && H(e[0] - q.x, e[1] - q.z) > (d < 330 ? 60 : 35)) l = null;
-    if (!l) { if (kaugK != sihtK || !kaug || !kaug.some(p => H(p[0] - x, p[1] - z) < 140)) { kaug = kaugelt(x, z, q.x, q.z); kaugK = sihtK; } if (kaug) { let k = 0, bd = 1e9; kaug.forEach((p, i) => { const D = H(p[0] - x, p[1] - z); if (D < bd) { bd = D; k = i; } }); let i = k; while (i < kaug.length - 1 && H(kaug[i + 1][0] - x, kaug[i + 1][1] - z) < 210) i++; let m = 0; for (let j = i + 1; j < kaug.length; j++) m += H(kaug[j][0] - kaug[j - 1][0], kaug[j][1] - kaug[j - 1][1]); for (; i >= k && !l; i--) { l = t?.(x, z, kaug[i][0], kaug[i][1], a, !P.car); if (l && H(l[l.length - 1][0] - kaug[i][0], l[l.length - 1][1] - kaug[i][1]) > 90) l = null; if (k < i - 6) i -= 2; } yle = m; } }
+    if (!l) { if (kaugK != sihtK || !kaug || !kaug.some(p => H(p[0] - x, p[1] - z) < 140)) { kaug = kaugelt(x, z, q.x, q.z); kaugK = sihtK; } if (kaug) { let k = 0, bd = 1e9; kaug.forEach((p, i) => { const D = H(p[0] - x, p[1] - z); if (D < bd) { bd = D; k = i; } }); let i = k; while (i < kaug.length - 1 && H(kaug[i + 1][0] - x, kaug[i + 1][1] - z) < 210) i++; let m = 0; for (let j = i + 1; j < kaug.length; j++) m += H(kaug[j][0] - kaug[j - 1][0], kaug[j][1] - kaug[j - 1][1]); for (; i >= k && !l; i--) { l = t?.(x, z, kaug[i][0], kaug[i][1], a, !P.car); if (l && !l.length) l = null; if (l && H(l[l.length - 1][0] - kaug[i][0], l[l.length - 1][1] - kaug[i][1]) > 90) l = null; if (k < i - 6) i -= 2; } yle = m; } }
     if (!l) { tee = null; return; } if (!yle) l.push([q.x, q.z]); if (l.length < 2) l.unshift([x, z]); tee = l.length < 2 ? null : pikkus(l); // a way needs two points, right at a crossing there may come only one
   }
   function edene() { // where along it he is; far from it a new one is made

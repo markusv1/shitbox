@@ -17,7 +17,7 @@ Osa(G => {
   const kB = nupp('Kaart', '', () => ava()); kB.id = 'kaartB'; $('todo').insertBefore(kB, $('todoB')); const kohas = el('div', 'hud'), kohasT = el('b'), kohasA = el('span'); kohas.id = 'kohas'; kohas.append(kohasT, kohasA); const suund = $('suund'); $('todo').after(kohas, suund); // the arrow itself belongs to juht.js
 
   // ---------- the data, and its shapes for the canvas when the map is opened for the first time
-  let D = null, laeb = null, K = null; const lae = () => laeb ||= W.toob('l4/andmed/kaart.json').then(d => { D = d; if (lahti) uus(); }, e => { laeb = null; G.viga('kaart.json', e); });
+  let D = null, laeb = null, K = null; const lae = () => laeb ||= (W.kaardiAndmed ||= W.toob('l4/andmed/kaart.json')).then(d => { D = d; if (lahti) uus(); }, e => { laeb = W.kaardiAndmed = null; G.viga('kaart.json', e); });
   const joon = (p, l, kinni) => { p.moveTo(l[0], l[1]); for (let i = 2; i < l.length; i += 2) p.lineTo(l[i], l[i + 1]); if (kinni) p.closePath(); }, piir = (l, b = [1e9, 1e9, -1e9, -1e9]) => { for (let i = 0; i < l.length; i += 2) { b[0] = Math.min(b[0], l[i]); b[1] = Math.min(b[1], l[i + 1]); b[2] = Math.max(b[2], l[i]); b[3] = Math.max(b[3], l[i + 1]); } return b; };
   function kujud() {
     const ala = l => l.map(r => { const p = new Path2D(); for (const q of r) joon(p, q, 1); return { p, b: piir(r[0]) }; }), teed = {}, nimed = [];
