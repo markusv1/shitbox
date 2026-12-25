@@ -1,0 +1,1 @@
+Ules({ id: 'pommihype', nimi: 'Pommihüpe', koht: [585, 0, -1435.9], toas: 'revalsport:vesi', ruumis: [3, 27.4], r: 3.2, nupp: 'Pommihüppe võistlus', todo: 'kolm hüpet, kolm pensionäri', tasu: 10, korda: true });
