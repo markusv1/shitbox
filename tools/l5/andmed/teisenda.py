@@ -33,7 +33,7 @@ def maastiil(b, kula, asumi, taisnimi):                                  # -> th
     for w, st in (('tuletorn|majakas', 'tuletorn'), ('tuuleveski|tuulik\\b', 'tuulik'), ('veetorn', 'veetorn')):
         if re.search(w, nimed): return st
     if b['ty'] == 'Vare': return None
-    if k == 'kirik': return 'maakirik'
+    if k == 'kirik': return None if re.search(r'pastoraat|kirikumõis|köstri', nimed) else 'maakirik'
     if b['o'].get('historic') == 'manor' or re.search(r'mõisa (peahoone|härrastemaja)|härrastemaja|mõisahoone', nimed): return 'mois'
     if re.search(r'rahvamaja|seltsimaja|kultuurimaja|klubihoone', nimed) and f <= 3: return 'kultuurimaja'
     if re.search(r'suitsusaun|\bsaun', nim) and A < 120 and k in ('kuur', 'eramu', 'muu', 'sport'): return 'saun'
@@ -224,6 +224,14 @@ def liigid(B, osm, mt):                                                # kind, s
         m = re.match(r'^(.*?)\s+(\d+[a-zA-Z]?(?:/\d+[a-zA-Z]?)*)$', b['ad'].split('//')[0].strip())
         b['st'], b['nr'] = (re.sub(r'\btänav$', 'tn', m[1]), m[2]) if m and b['k'] not in KODU else ('', '')
 
+def moisaabi(B):                                                        # old stone houses and barns near a manor house are its outbuildings
+    M = [b for b in B if b['s'] == 'mois']
+    if not M: return
+    t = STRtree([Point(b['x'], b['z']) for b in M])
+    for b in B:
+        if b['s'] in ('mois', 'maakirik', 'tuulik', 'veetorn') or b['ty'] == 'Vare' or not len(t.query(Point(b['x'], b['z']), predicate='dwithin', distance=300)): continue
+        if re.search(r'\btall\b|\bait\b|viinaköök|viinavabrik|karjakastell|valitseja|tõllakuur|jääkelder|sepikoda', b['nim']) or b['A'] > 140 and b['k'] in ('kuur', 'ladu', 'toostus', 'muu', 'eramu') and (b['y'] and b['y'] < 1919 or not b['y'] and b['k'] in ('ladu', 'muu')): b['s'] = 'moisa_abi'
+
 def uksed(B, mt, TEED, teet, vesit, osm):                              # doors: (edge, place on the edge 0..255)
     sisse = C.defaultdict(list)
     for x, z, ty, t in osm:
@@ -333,7 +341,7 @@ def plokk(arg):
     B = majad(kast, lai, MERI); mt = STRtree([b['g'] for b in B]) if B else None
     TEED = teed(lai, mt); teet = STRtree([t[4] for t in TEED]) if TEED else None
     if B:
-        liigid(B, osm, mt); uksed(B, mt, TEED, teet, vesit, osm)
+        liigid(B, osm, mt); moisaabi(B); uksed(B, mt, TEED, teet, vesit, osm)
     S_tabel = []; S_i = {}
     def sona(t):
         if t not in S_i: S_i[t] = len(S_tabel); S_tabel.append(t)
