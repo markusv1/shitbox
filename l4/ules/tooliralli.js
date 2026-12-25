@@ -1,0 +1,1 @@
+Ules({ id: 'tooliralli', nimi: 'Tooliralli', koht: [861.8, 0, -1397], toas: 'kakikontor:kontor', ruumis: [0, -9.6], r: 4.5, nupp: 'Sõida tooliralli', todo: 'KPMÕGG, kontori korrus: kolm ringi ümber liftide', tasu: 15, korda: true });

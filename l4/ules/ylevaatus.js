@@ -1,0 +1,1 @@
+Ules({ id: 'ylevaatus', nimi: 'Volvo ülevaatus', lugu: 'ylevaatus', koht: [-655.5, 0, -1617.5], r: 7, nupp: 'Vii Volvo ülevaatusele', todo: 'ülevaatus sai läbi märtsis, aasta pole teada', tasu: 60, korda: false, autos: true });

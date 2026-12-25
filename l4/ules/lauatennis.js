@@ -1,0 +1,1 @@
+Ules({ id: 'lauatennis', nimi: 'Lauatennis', koht: [789.4, 0, -1065], toas: 'torjakontor:kontor', ruumis: [-19.5, -14.5], r: 4, nupp: 'Mängi lauatennist', todo: 'Onnof, roheline vaip: seitsme punktini', tasu: 15, korda: true });
