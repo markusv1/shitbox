@@ -229,7 +229,7 @@ else if (K > 8.5 && K < 11.5) { if (jh < .5) transformed = vec3(0.); float h1 = 
   let kehad = []; const pane = (o, k, x, z, f, w, l, v, va = f) => kehad.push({ o, k, x, z, f, s: Math.sin(f), c: Math.cos(f), w, l, v, vx: Math.sin(va) * v, vz: Math.cos(va) * v });
   function vaatle() {
     kehad = []; for (const c of autod) pane(c, 'auto', c.p.x, c.p.z, c.face, c.w, c.l, c.v); for (const m of W.liikuv) if (m.liik != 'auto') pane(m, 'muu', m.p.x, m.p.z, m.face, m.w, m.l, m.v || 0);
-    if (G.car.g.visible) pane(G.car, 'opel', G.car.p.x, G.car.p.z, G.car.face, .95, 2.35, Math.abs(G.car.s), G.car.face + (G.car.s < 0 ? PI : 0)); const inim = (o, p, vx, vz, f) => { const v = Math.hypot(vx, vz); pane(o, 'inim', p.x, p.z, f, .3, .3, v, v > .05 ? Math.atan2(vx, vz) : f); };
+    if (G.car.g.visible) pane(G.car, 'opel', G.car.p.x, G.car.p.z, G.car.face, .95, 2.35, Math.abs(G.car.s), G.car.face + (G.car.s < 0 ? PI : 0)); for (const q of G.autod || []) if (q !== G.car && q.g.visible) pane(q, 'opel', q.p.x, q.p.z, q.face, q.w, q.l + .05, 0, q.face); const inim = (o, p, vx, vz, f) => { const v = Math.hypot(vx, vz); pane(o, 'inim', p.x, p.z, f, .3, .3, v, v > .05 ? Math.atan2(vx, vz) : f); };
     if (!P.car && !P.f) inim(P, P.p, P.v.x, P.v.z, P.face); for (const g of G.crew) if (!g.f && g.m.g.visible && g.st != 'sees' && g.st != 'ootab') inim(g, g.p, g.v.x, g.v.z, g.face);
     for (const q of sj.rahvas?.inimesed || EI) { if (Math.abs(q.p.x - P.p.x) > 90 || Math.abs(q.p.z - P.p.z) > 90) continue; const m = W.mask(q.p.x, q.p.z); if (m >= 20 && m < 23 || q.v > .3) inim(q, q.p, Math.sin(q.face) * (q.v || 0), Math.cos(q.face) * (q.v || 0), q.face); }
   }
