@@ -91,8 +91,8 @@ const TEE = async ({ s, o }) => {
   if (s.t == 'sees') { await A3.sisse(s.id, s.mx, s.mz, s.uks, s.n); if (v.x !== undefined) A3.paika(v.x, v.z ?? 0, v.a ?? 0); }
   A3.vaata(S); for (const g of game.crew) g.peidus = !o.poisid; game.step(.1); A3.vaata(S); game.step(.034);
   for (const id of o.op) { game.opts(); game.op(id); game.step(.3); } if (o.step) game.step(o.step); const ms = performance.now() - t0; let f, up;
-  if (o.ise) { const c = game.cam, sc = game.W.scene; f = sc.fog; sc.fog = null; up = [c.up.clone(), c.far, c.position.clone(), c.quaternion.clone()]; c.up.set(0, 0, -1); c.position.set(game.P.p.x, game.P.p.y + o.ise, game.P.p.z); c.lookAt(game.P.p.x, game.P.p.y, game.P.p.z); c.far = o.ise + 400; c.updateProjectionMatrix(); c.updateMatrixWorld(); }
-  if (o.tyhi) game.ALL[game.who].m.g.visible = false; game.render(); const url = o.ekraan ? '' : game.R.domElement.toDataURL('image/png'), m = game.mootmed(); if (o.ise) { const c = game.cam; game.W.scene.fog = f; c.up.copy(up[0]); c.far = up[1]; c.position.copy(up[2]); c.quaternion.copy(up[3]); c.updateProjectionMatrix(); }
+  if (o.ise) { const c = game.cam, N = game.W.NAGU; f = [N.lahi, N.kaugus]; N.lahi = 1e5; N.kaugus = 2e5; up = [c.up.clone(), c.far, c.position.clone(), c.quaternion.clone()]; c.up.set(0, 0, -1); c.position.set(game.P.p.x, game.P.p.y + o.ise, game.P.p.z); c.lookAt(game.P.p.x, game.P.p.y, game.P.p.z); c.far = o.ise + 400; c.updateProjectionMatrix(); c.updateMatrixWorld(); }
+  if (o.tyhi) game.ALL[game.who].m.g.visible = false; game.render(); const url = o.ekraan ? '' : game.R.domElement.toDataURL('image/png'), m = game.mootmed(); if (o.ise) { const c = game.cam; [game.W.NAGU.lahi, game.W.NAGU.kaugus] = f; c.up.copy(up[0]); c.far = up[1]; c.position.copy(up[2]); c.quaternion.copy(up[3]); c.updateProjectionMatrix(); }
   return { url, m, ms, p: [game.P.p.x, game.P.p.y, game.P.p.z, game.P.face] };
 };
 const lahti = (q, K) => { const l = q.split(':'), v = s => arvud(s || ''); switch (l[0]) {
