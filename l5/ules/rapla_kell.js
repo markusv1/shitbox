@@ -1,0 +1,2 @@
+// The bell of Rapla church (l5/kohad/rapla_kirik.js) rings at the wrong hour and one of the gang is missing. The story is l5/lood/rapla_kell.js.
+Ules({ id: 'rapla_kell', nimi: 'Kell lööb valel ajal', linn: 'Rapla', koht: [3636.3, 0, 46751], r: 4, nupp: 'Alusta kellajahti', todo: 'Rapla kiriku väravas: kell lööb täiesti valel ajal ja üks poistest on puudu', tasu: 90, korda: true, vaja: ['lovi_mang'] });
