@@ -132,7 +132,7 @@
     function peida() { if (M3) M3.g.visible = false; NA = null; noolAra(); lase(); istub = istus = null; gaas = vooras = lugus = false; kK = null; }
     function ara() { const b = istub; if (b?.sees) { if (kaugus(b) < 40 || P.sc?.paat5) valja(b, true); else b.sees = 0; } if (P.sc?.paat5) P.sc = null; peida(); }
 
-    G.varu.paat5 = { uus, samm, sisse, valja, nupud, koorem: (b, k) => { if (b) b.koorem = clamp(k, 0, 1); }, nool: (x, z, nimi) => { NA = x === null || x === undefined ? null : { x, z, nimi }; if (!NA) noolAra(); }, ara, kaugus, kuival: b => kuiv(b, 9) || kuiv(b, 90), EMAJOGI, joevool };
+    G.varu.paat5 = { uus, samm, sisse, valja, nupud, seis: b => { gaas = false; if (b) b.v = b.w = 0; }, koorem: (b, k) => { if (b) b.koorem = clamp(k, 0, 1); }, nool: (x, z, nimi) => { NA = x === null || x === undefined ? null : { x, z, nimi }; if (!NA) noolAra(); }, ara, kaugus, kuival: b => kuiv(b, 9) || kuiv(b, 90), EMAJOGI, joevool };
     return {
       id: 'parnu_paat', fresh: () => ({}), start: peida, cont: peida,
       tick() { if (lugus && !G.S.lugu) ara(); else if (istub && G.t - viimT > .3) noolAra(); },

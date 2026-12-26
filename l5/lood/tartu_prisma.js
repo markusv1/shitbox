@@ -206,7 +206,7 @@ Lugu(G => {
 
   // ---------- 7. home, against the current, with all of it
   let kottM = null;
-  const kukub = () => { const q = o(), b = q.b, [x, z] = posAt(sAt(b.x, b.z) + 9, 2); q.kott = [x, z]; q.mm = 0; q.e.kott = 1; G.fx('splash'); puff(V(x, vesi() + .2, z), 14, 0xdfeef2, { sp: 1.2, up: 2, g: 8, s: .08 }); toast('KOTT ÜLE PARDA', 'bad'); M.jutt([['boge', 'mu kurgid. MU KURGID'], ['euro', 'see kott maksis. pööra ringi'], ['habe', 'õngitse aeruga, mitte käega']]); G.save(); };
+  const kukub = () => { const q = o(), b = q.b, [x, z] = posAt(sAt(b.x, b.z) + 9, 2); q.kott = [x, z]; q.mm = 0; q.e.kott = 1; PA.seis(b); G.fx('splash'); puff(V(x, vesi() + .2, z), 14, 0xdfeef2, { sp: 1.2, up: 2, g: 8, s: .08 }); toast('KOTT ÜLE PARDA', 'bad'); M.jutt([['boge', 'mu kurgid. MU KURGID'], ['euro', 'see kott maksis. pööra ringi'], ['habe', 'õngitse aeruga, mitte käega']]); G.save(); };
   const katte = () => { const q = o(); q.kott = 0; q.b.vesi = min(.6, q.b.vesi + .12); add(30, 'õngitsesid koti jõest välja'); G.fx('splash'); M.jutt([['boge', 'kurk on nüüd jõekurk'], ['vargas', 'saia on kuiv v. ütle et on']]); G.save(); };
   const ongi = () => M.noel({ nimi: 'ÕNGITSE AERUGA', nupp: 'TÕMBA', mitu: 1, vaja: 1, laius: min(.6, .28 + (o().mm || 0) * .1), kiirus: .85, valja: 'Lase olla', lopp(h, n, loobus) { if (loobus) return; const q = o(); if (h || (q.mm = (q.mm || 0) + 1) >= 3) { if (!h) toast('kott jäi ise aeru külge kinni, halastusest'); katte(); } else { toast('mööda. kott ujus naerdes edasi', 'bad'); G.save(); } } });
   const tagasi = {
@@ -225,7 +225,7 @@ Lugu(G => {
       if (M.opts(l)) return; const q = o(), b = q.b; if (!b || hyppab) return; if (!paadis()) return paati(l, b); const s = sAt(b.x, b.z);
       if (q.kott) { if (hypot(b.x - q.kott[0], b.z - q.kott[1]) < 6) l.unshift(M.op('tp_ongi', 'Õngitse aeruga', ongi)); else if (hypot(b.x - q.kott[0], b.z - q.kott[1]) > 25) l.unshift(M.op('tp_tagasi_k', 'Triivi koti juurde', () => hyppa(sAt(...q.kott) - 8, 'vool viib meid tagasi. tore', 0, 0))); }
       else if (hypot(b.x - START[0], b.z - START[1]) < 18) return void l.unshift({ ...M.op('tp_kodu', 'Seo paat kinni', () => { b.x = START[0]; b.z = START[1]; b.a = START[2]; kottM = ara(kottM); PA.valja(b); q.tagasi = 1; G.save(); }), lopp: 1 });
-      else if (s > sS + 130) l.push(M.op('tp_edasi', 'Tõmba vaikides edasi', () => { if (!q.e.kott && s > sKott) hyppa(sKott + 12, 'kõik hingavad korraga sisse', 0, 1); else if (q.e.tf || s <= sT1) hyppa(sS + 60, 'aeruta, aeruta, aeruta', 0, 1); else hyppa(sT1, 'mootor köhib. kõik vaatavad süüdistavalt üksteist', 'tf', 1); }));
+      else if (s > sS + 130) l.push(M.op('tp_edasi', 'Tõmba vaikides edasi', () => { if (!q.e.kott && s > sKott) hyppa(s > sKott + 12 ? sKott + 12 : sKott - 1, 'kõik hingavad korraga sisse', 0, 1); else if (q.e.tf || s <= sT1) hyppa(sS + 60, 'aeruta, aeruta, aeruta', 0, 1); else hyppa(sT1, 'mootor köhib. kõik vaatavad süüdistavalt üksteist', 'tf', 1); }));
       PA.nupud(l, b, voi());
     },
     ok: () => !!o().tagasi
