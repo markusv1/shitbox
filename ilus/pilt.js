@@ -39,6 +39,8 @@ const float PI = 3.14159;
 vec3 teravN(vec2 q, vec2 e, float d, vec3 p) { vec2 x = vec2(e.x, 0.), y = vec2(0., e.y); vec4 a = vec4(textureLod(tD, q - x, 0.).x, textureLod(tD, q + x, 0.).x, textureLod(tD, q - x * 2., 0.).x, textureLod(tD, q + x * 2., 0.).x), b = vec4(textureLod(tD, q - y, 0.).x, textureLod(tD, q + y, 0.).x, textureLod(tD, q - y * 2., 0.).x, textureLod(tD, q + y * 2., 0.).x); vec2 h = abs(a.xy * 2. - a.zw - d), v = abs(b.xy * 2. - b.zw - d);
 vec2 r; vec3 dx, dy; if (h.x < h.y) { r = kiir(q - x); dx = p - vec3(r, -1.) * kaugus(a.x, r); } else { r = kiir(q + x); dx = vec3(r, -1.) * kaugus(a.y, r) - p; } if (v.x < v.y) { r = kiir(q - y); dy = p - vec3(r, -1.) * kaugus(b.x, r); } else { r = kiir(q + y); dy = vec3(r, -1.) * kaugus(b.y, r) - p; } return normalize(cross(dx, dy)); }
 vec3 taevas(vec3 r) { return mix(uAlla, uYles, sqrt(clamp(r.y, 0., 1.))); }
+// kiirus: 4 reads for the far map, it is soft already
+float vari4(sampler2DShadow s, vec3 g, float t) { return (textureLod(s, g + vec3(-.7, -.3, 0.) * t, 0.) + textureLod(s, g + vec3(.3, -.7, 0.) * t, 0.) + textureLod(s, g + vec3(.7, .3, 0.) * t, 0.) + textureLod(s, g + vec3(-.3, .7, 0.) * t, 0.)) * .25; }
 float vari(sampler2DShadow s, vec3 g, float t) { 
 #if TASE < 1
 return (textureLod(s, g + vec3(-.7, -.3, 0.) * t, 0.) + textureLod(s, g + vec3(.3, -.7, 0.) * t, 0.) + textureLod(s, g + vec3(.7, .3, 0.) * t, 0.) + textureLod(s, g + vec3(-.3, .7, 0.) * t, 0.)) * .25;
@@ -58,7 +60,13 @@ void main() {
     col += uPvV * (pow(sp, 700.) * 5. + pow(sp, 60.) * .28 + pow(sp, 8.) * .1) * kV * (uP.w > .5 ? 1. : .45) * (1. - uSees);
 #endif
     gl_FragColor = vec4(col, 1.); return; }
-  float Z = kaugus(d, r2); vec3 p = vr * Z, N = teravN(u, uE, d, p), wp = uIV * p + uCam, wn = normalize(uIV * N); float kaug = length(p), udu = smoothstep(uUdu.x, uUdu.y, Z), sel = 1. - udu, ndv = clamp(-dot(wn, I), 0., 1.);
+  float Z = kaugus(d, r2);
+  if (Z > uUdu.y) { // kiirus: all fog there, nothing of what follows would show: only the haze over it, the same as at the end
+#ifdef VALG
+    float s = pow(max(dot(I, uSuund), 0.), 6.), f = (1. - exp(-max(length(vr) * Z - 6., 0.) * .0032)) * (1. - uSees) * .5; vec3 c = mix(mix(uAlla, uYles, .12), uAlla * .7 + uPvV * .5, s * (uP.w > .5 ? .7 : .4)); col = mix(col, c, f * kV * .5);
+#endif
+    gl_FragColor = vec4(min(col, 24.), 1.); return; }
+  vec3 p = vr * Z, N = teravN(u, uE, d, p), wp = uIV * p + uCam, wn = normalize(uIV * N); float kaug = length(p), udu = smoothstep(uUdu.x, uUdu.y, Z), sel = 1. - udu, ndv = clamp(-dot(wn, I), 0., 1.);
   float cl = src.a, seisab = smoothstep(.76, .92, cl), paris = 1. - smoothstep(.3, .45, cl), varv = smoothstep(.56, .6, cl) * (1. - smoothstep(.66, .74, cl)), ule = smoothstep(.72, .92, wn.y);
   // ---- shadows
   float sh = 1., ao = 1., ko = 1., sees = uSees;
@@ -69,7 +77,7 @@ void main() {
 #ifdef VARI
   if (uP.y > .5) { vec3 o = wp + wn * (.02 + Z * .001) ; vec4 g = uS * vec4(o + wn * uTx * 1.6, 1.); vec3 q = g.xyz * .5 + .5; float e = max(abs(g.x), abs(g.y)), k = smoothstep(.8, .98, e); if (k < 1.) sh = vari(tS, q - vec3(0., 0., .00012), uP.x);
 #ifdef KAUGV
-    if (k > 0.) { g = uF * vec4(o + wn * uTxF * 1.6, 1.); q = g.xyz * .5 + .5; e = max(abs(g.x), abs(g.y)); sh = mix(sh, e < 1. ? mix(vari(tF, q - vec3(0., 0., .0004), uP.z), 1., smoothstep(.85, 1., e)) : 1., k); }
+    if (k > 0.) { g = uF * vec4(o + wn * uTxF * 1.6, 1.); q = g.xyz * .5 + .5; e = max(abs(g.x), abs(g.y)); sh = mix(sh, e < 1. ? mix(vari4(tF, q - vec3(0., 0., .0004), uP.z), 1., smoothstep(.85, 1., e)) : 1., k); }
 #else
     sh = mix(sh, 1., k);
 #endif
@@ -219,7 +227,7 @@ ivec2 g = ivec2(gl_FragCoord.xy) & 7; float n = fract(52.9829189 * fract(dot(vec
       const t = tase(), s = mastaap(); if (!hdr) { const e = R.extensions; hdr = R.capabilities.isWebGL2 && (e.has('EXT_color_buffer_float') || e.has('EXT_color_buffer_half_float')) ? T.HalfFloatType : T.UnsignedByteType; }
       R.getDrawingBufferSize(tmp); if (siht) { tmp.x = siht.width; tmp.y = siht.height; } const w = Math.max(16, Math.round(tmp.x * s)), h = Math.max(16, Math.round(tmp.y * s)), aa = [2, 2, 2, 4][t];
       if (!tr || tr.w != w || tr.h != h || tr.aa != aa) { vabasta(tr); const d = new T.DepthTexture(w, h, T.UnsignedIntType); tr = { w, h, aa, st: rt(w, h, { samples: aa, depthBuffer: true, depthTexture: d }), ko: rt(w, h), ao: null, ah: null, b: [], ki: null }; }
-      const ao = I.s.varjud > 0, val = I.s.valgus > 0; if (ao && !tr.ao) { const q = t ? .5 : .4; tr.ao = rt(w * q, h * q, { type: T.UnsignedByteType, minFilter: T.NearestFilter, magFilter: T.NearestFilter }); tr.ah = tr.ao.clone(); }
+      const ao = I.s.varjud > 0 || variK, val = I.s.valgus > 0; if (ao && !tr.ao) { const q = t ? .5 : .4; tr.ao = rt(w * q, h * q, { type: T.UnsignedByteType, minFilter: T.NearestFilter, magFilter: T.NearestFilter }); tr.ah = tr.ao.clone(); }
       if (val && !tr.b.length) { const n = t ? 5 : 4; for (let i = 0; i < n; i++) tr.b.push(rt(w / (4 << i), h / (4 << i))); } if (val && t && !tr.ki) tr.ki = rt(w / 8, h / 8, { type: T.UnsignedByteType });
       if (tase0 != t) { vabasta(tr0); tr0 = null; tase0 = t; } tr0 ||= {}; if (ao && !tr0.lahi) tr0.lahi = kaart([1024, 1536, 2048, 3072][t]); if (ao && t && !tr0.kaug) tr0.kaug = kaart([0, 1024, 2048, 2048][t]); if ((I.s.margus > 0 || val || I.s.peegeldused > 0 || I.s.laige > 0 || I.s.tekstuurid > 0) && !tr0.kate) tr0.kate = kaart(512);
       if (!ruut) { ruut = new T.Mesh(new T.PlaneGeometry(2, 2)); ruut.frustumCulled = false; qs.add(ruut); } U.tN.value ||= Object.assign(myra(), { anisotropy: Math.min(R.capabilities.getMaxAnisotropy(), [1, 4, 8, 8][t]) }); return t;
@@ -277,7 +285,7 @@ ivec2 g = ivec2(gl_FragCoord.xy) & 7; float n = fract(52.9829189 * fract(dot(vec
       try {
         if (st.matrixWorldAutoUpdate) st.updateMatrixWorld(); if (!cam.parent && cam.matrixWorldAutoUpdate) cam.updateMatrixWorld(); st.matrixWorldAutoUpdate = false; vaata(); tuba = valgused(); const S = U.uSuund.value, now = performance.now(); U.uAeg.value = now / 1000 % 36000; cam.getWorldPosition(U.uCam.value); const e = cam.matrixWorld.elements, ette = v1.set(-e[8], 0, -e[10]); if (ette.lengthSq() > 0) ette.normalize(); const ex = ette.x, ez = ette.z, C = U.uCam.value;
         for (const n of NIMED) U[{ valgus: 'kV', varjud: 'kS', laige: 'kL', margus: 'kM', peegeldused: 'kP', tekstuurid: 'kT' }[n]].value = c01(n);
-        const { def, ld, ad } = defid(t), paikest = hele3(U.uPaike.value) > .012 && !tuba, varjud = variK && !!tr0.lahi;
+        const { def, ld, ad } = defid(t), paikest = hele3(U.uPaike.value) > .012 && !tuba, varjud = variK && !!tr0.lahi && !!tr.ao;
         // our shadow map instead of the old one
         if (varjud) sm.push(...tuledVari(st)); U.uP.value.set(0, 0, 0, l4 ? 0 : 1);
         if (varjud && paikest) { const R1 = [20, 24, 28, 32][t], q = tr0.lahi; v2.set(C.x + ex * R1 * .62, C.y, C.z + ez * R1 * .62);
