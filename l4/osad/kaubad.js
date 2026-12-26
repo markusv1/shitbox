@@ -255,7 +255,7 @@
     }
 
     const api = { tabel: T5, anna: k => saa(k.startsWith('k_') ? k : KEY(k)), on: k => kaasas(k.startsWith('k_') ? k : KEY(k)), votaUks: k => votaUks(k.startsWith('k_') ? k : KEY(k)), mudel: k => T5[k.replace(/^k_/, '')] ? mudel(k) : null /* not one of these goods */, soob: g => alxSoob(g), kerjab: () => jarg('kerjab', KERJAB), loe: loeMeek };
-    G.varu.kaubad = api;
+    G.varu.kaubad = api; (G.varu.kotid ||= {}).kraam = { n: () => J().kott.length, ava: kotiLeht, nimi: 'Kilekott' };
     const reis = () => { eelmine = G.S.hand; pagasN = loePagas(G.S.hand); koristaja = ''; lend?.m.removeFromParent(); lend = null; napp = 0; haistab = 4; for (const v of kantud.values()) for (const o of v.o) o.removeFromParent(); kantud.clear(); };
     let t5 = 0;
     return {
@@ -271,7 +271,6 @@
         if (P.sc || P.car || P.drink) return; const k = G.S.hand, q = K5(k), l = J().kott, n0 = o.length;
         const a = G.ALL.vargas; if (G.who != 'vargas' && !G.S.lugu && taskus(MEEK) && G.crew.includes(a) && !a.own && a.f === P.f && a.p.distanceTo(P.p) < 3) { o.push(op('meek', 'Anna Alxile meekook', () => anna(a, MEEK))); const h = PAKUB[J().myydud]; if (h) o.push(op('meekraha', `Müü Alxile, ${h} €`, () => { if (!votaUks(MEEK)) return; J().myydud++; G.eur = G.S.eur + h; G.fx('cash'); say(a, pick(['võta kõik, mul pole nagunii elu', 'see oli rendiraha. vahet pole', 'kelle raha see on. enam mitte minu']), 2.8); G.hiljem(1.2, () => alxSoob(a)); })); }
         if (q) { const f = sobrad(2.4)[0], M = f && MEELDIB[f.id]; if (M && M[0] == q.id && k != MEEK) o.push(op('kraam_anna', `Anna ${KELE[f.id]} ${q.osa}`, () => anna(f, k))); else if (!(k == MEEK && G.S.lugu?.id == 'meekook')) o.push(op('kraam_ise', q.nupp, () => kasutaIse(k))); /* in Alx's story only the story's own button eats it */ o.push(op('kraam_muu', 'Asjaga veel', () => muud(k))); }
-        else if (l.length) o.push(op('kraam_kott', `Kilekott (${l.length})`, kotiLeht));
         const s = J().seljas[G.who]; if (!q && s && Object.keys(s).length && !l.length) o.push(op('kraam_seljast', `Võta ${G.item[Object.values(s)[0]].n} maha`, () => seljast(G.who, Object.keys(s)[0])));
         const m = J().maas.findIndex(q => q.t == tubaVoti() && Math.hypot(q.x - P.p.x, q.z - P.p.z) < 1.1 && Math.abs(q.y - P.p.y) < 1.2); if (m >= 0 && !q) { const x = J().maas[m]; o.push(op('kraam_yles', `Võta ${G.item[x.k].n} üles`, () => { if (!saa(x.k)) return toast('käed ja kott on täis', 'bad'); J().maas.splice(m, 1); G.fx('pick'); say(P, jarg('maast', MAAST), 2.2); })); }
         // the boot: what is in the hand or the whole bag
