@@ -59,7 +59,7 @@
         for (const x of [-3, 0, 3]) for (const z of [-2.5, -7]) lamp(K, x, z);
         K.valgus(0, 3, -2.5, 0xfff0d8, 7, 12); K.valgus(0, 3, -7.5, 0xfff0d8, 8, 12);
         // the squeaky boards: old floor, left in "for character"
-        for (const [a, b, c, e] of LAUAD) { K.box(a, .002, b, c, .012, e, K.mat(0x6e4e32), false); for (let z = b + .17; z < e; z += .24) { K.box(a, .012, z, c, .015, z + .02, K.mat(0x3e2a1a), false); for (const x of [a + .08, c - .1]) K.box(x, .012, z + .08, x + .03, .02, z + .11, K.mat(0x9aa0a4), false); } }
+        for (const [a, b, c, e] of LAUAD) { for (const [x0, z0, x1, z1] of [[a - .08, b - .08, c + .08, b], [a - .08, e, c + .08, e + .08], [a - .08, b, a, e], [c, b, c + .08, e]]) K.box(x0, .012, z0, x1, .024, z1, K.mat(0xffd23f, { emissive: 0x806000 }), false); const kr = silt(K, 'KRIIKS', 1.1, .36, (a + c) / 2, .03, (b + e) / 2, 0, { bg: '#ffd23f', fg: '#1a1408' }); kr.rotation.x = -H2; K.box(a, .002, b, c, .012, e, K.mat(0x6e4e32), false); for (let z = b + .17; z < e; z += .24) { K.box(a, .012, z, c, .015, z + .02, K.mat(0x3e2a1a), false); for (const x of [a + .08, c - .1]) K.box(x, .012, z + .08, x + .03, .02, z + .11, K.mat(0x9aa0a4), false); } }
         // the barbell on its bench, the mission moves the bar
         K.asi('pink_joud', -1, -8.2, 0, {});
         for (const u of [-.55, .55]) { K.box(-1 + u - .04, 0, -8.85, -1 + u + .04, 1.12, -8.77, K.mat(0x3a3d44), false); K.box(-1 + u - .04, 1.04, -8.85, -1 + u + .04, 1.1, -8.68, K.mat(0x3a3d44), false); }
@@ -74,8 +74,9 @@
         d.kolar = [-3.2, -1.3]; d.pink = [-1, -8.2];
         silt(K, 'PALUN VAIKUST\nelanikud magavad 22–09', 1.9, .5, 1.9, 2.1, -.02, PI); silt(K, 'kettad tagasi\nka sina', 1, .46, -2.8, 2.2, -9.96, 0); silt(K, 'HOIA TOA\nHING', 1, .5, 5.98, 2.6, -5.7, -H2, { bg: '#e8e4d8', fg: '#8a2a20' });
         // the residents: invented, by day somebody is on the mat
-        const eva = K.inimene({ x: -3.6, z: -6.9, a: .6, pose: 'seisab', nimi: 'elanik Loore', look: { woman: true, age: 34, hair: 0x2a2018, hairStyle: 'bun', top: 0xb8c4b0 }, jutt: ['siin ei higistata, siin hingatakse', 'telefonid on disain. ära näpi', 'korter on 19 ruutu, aga lagi on kõrge', 'öösel kostab siit kõik üles. KÕIK'] });
-        const eT = () => { const h = K.G.kell, on = !lugu() && h > 7 && h < 22; eva.g.visible = on; }; K.tick(eT); eT();
+        const eg = K.lahti(K.G.kuju({ look: { woman: true, age: 34, hair: 0x2a2018, hairStyle: 'bun', top: 0xb8c4b0, skin: 0xe0b090 }, pose: 'seisab' }, Math.random)), ec = K.linna(-3.6, -6.9), eva = { g: eg, p: new T.Vector3(ec[0], K.g.position.y, ec[1]), jutt: 1, sy: 0 }; eg.position.set(-3.6, 0, -6.9); eg.rotation.y = .6; K.g.add(eg);
+        const eT = () => { const h = K.G.kell; eg.visible = !lugu() && h > 7 && h < 22; }; K.tick(eT); eT();
+        let ei = 0; K.tegu({ id: 'loore', x: -3.6, z: -6.9, r: 1.7, label: 'Räägi: elanik Loore', on: () => eg.visible, fn: () => K.G.say(eva, ['siin ei higistata, siin hingatakse', 'telefonid on disain. ära näpi', 'korter on 19 ruutu, aga lagi on kõrge', 'öösel kostab siit kõik üles. KÕIK'][ei++ % 4], 2.6) });
         // loose things to do; none of them while the mission runs
         const tegu = (id, x, z, label, fn, r = 1.15) => K.tegu({ id, x, z, r, label, on: () => !lugu(), fn });
         tegu('tel', 3.2, -9, 'Tõsta toru', () => { const g = G(); g.fx('clank'); ytle(K, 'tel', ['keskjaam kuuleb. v ei kuule', 'toru teisel pool on 1983 aasta', 'keegi hingab. olen see mina', 'soovin Tallinna. kaks tundi ootamist']); punkt(K, 'tel', 20, 'võtsid vana telefoni vastu'); });

@@ -22,6 +22,7 @@ module.exports = { who: 'kerb', mang: () => {
     kolar: async (T, G) => { if (!await sisse(T, G)) return; if (!nyyd()) { await kohal(T, G, -2.5, -1.3); T.vajuta('duo:sosista'); } await noel(T, G); },
     hommik: async (T, G) => { if (!await sisse(T, G)) return; if (!G.P.sc) { await T.oota(1); await kohal(T, G, 4.5, -4); T.vajuta('duo:kappi'); } if (nyyd()) await noel(T, G); else await T.oota(2); },
     telefon: async (T, G) => { if (!await sisse(T, G)) return; if (T.leia('duo:t_keskjaam')) { T.vajuta('duo:t_keskjaam'); return T.oota(4); } const i = G.S.lugu.o.tel || 0; if (i > 2) return T.oota(3); const [x, z, a] = V().TEL[i]; await kohal(T, G, x + Math.sin(a) * .7, z + Math.cos(a) * .7); T.vajuta('duo:toru'); await T.oota(1); },
+    kettad: async (T, G) => { if (!await sisse(T, G)) return; if (nyyd()) return noel(T, G); if (G.S.lugu.o.kaes) { await kohal(T, G, -1, -7.3); if (T.vajuta('duo:peale')) await noel(T, G); } else { await kohal(T, G, 2.4, -1.1); T.vajuta('duo:votaketas'); } },
     viimane: async (T, G) => { if (!await sisse(T, G)) return; if (G.S.lugu.o.valmis) return T.oota(3); if (nyyd()?.nimi == 'langeta') return lase(T, G); if (!nyyd()) { await kohal(T, G, -1, -7.3); if (!T.vajuta('duo:koos')) return; } while (nyyd()?.nimi == 'vahel') { T.vajuta('lm:g' + (1 - nyyd().v)); G.step(.2); } await lase(T, G); }
   };
 } };
