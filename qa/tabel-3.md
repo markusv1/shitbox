@@ -164,3 +164,15 @@ N.3 continuing restarts the current sub-step.
 | Map cut 4 min while driving | car stops safely and recovers |
 | Luige line, free cameras, faster lorries, slower bladder, no police for window pees | fixed (some spots reached by placing the car) |
 | Live map address, 16.5 km from Rapla | no late or missing ground; slow connection start about 44 s |
+
+## Level 5 release check (eesti 664c2dbe and b469f5c3)
+
+| part | result |
+|---|---|
+| Rapla church to Balti jaam, upright, real time, two "Jätka" | yes, in two sessions |
+| Return Tallinn to Rapla, sideways | partly (2-min map cut, bladder and "Jätka" pass); full trip not redone |
+| Saku trips and Tallinn to and from Kohila by the arrow | no: arrow leads over the map edge and loops (x -3600 z 22800) |
+| Aasa tn to Rapla jaam, short drive | yes |
+| Save during slow loading | fixed |
+| Kitseküla viaduct | over yes, under not proven |
+| "BUSS Järve" against health bars | cosmetic only |
