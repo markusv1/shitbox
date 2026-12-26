@@ -136,8 +136,8 @@ void main() {
   pm = max(lomp * (.2 + .8 * fr), marg * (.02 + .45 * fr) * (1. - lomp)); pm = max(pm, vesi * (.05 + .95 * fr)); pm = max(pm, klaas * (.16 + .8 * fr) * max(kP, kL)); pm = max(pm, varv * (.09 + .8 * fr) * max(kP, kL)); pm = max(pm, sile * seisab * (.012 + .3 * fr) * kP * mix(1., 1.7, sees)); pm *= p1 * sel * (1. - paris);
   if (pm > .004) { vec3 rc = ymbrus(R, sees);
 #ifdef SSR
-    if (kP > 0. && Z < 60.) { vec3 vR = R * uIV, x = p + N * (.01 + Z * .002); float s = .1 + Z * .02, t = 0., leid = 0.; vec2 y = u; float s0 = s; for (int i = 0; i < NSSR; i++) { t += s; vec3 k = x + vR * t; if (k.z > -.05) break; y = vec2(k.x / uK.x, k.y / uK.y) / -k.z * .5 + .5; if (y.x < 0. || y.x > 1. || y.y < 0. || y.y > 1.) break; float z = koht(tD, y).z - k.z; if (z > 0. && z < s * 1.6 + .25) { leid = 1.; break; } s *= KASV; }
-      if (leid > .5) { float a = t - s, b = t; for (int i = 0; i < 5; i++) { float m = (a + b) * .5; vec3 k = x + vR * m; y = vec2(k.x / uK.x, k.y / uK.y) / -k.z * .5 + .5; if (koht(tD, y).z > k.z) b = m; else a = m; } float jaak = koht(tD, y).z - (x + vR * b).z; vec2 f = smoothstep(vec2(0.), vec2(.09, .06), min(y, 1. - y)) * (1. - smoothstep(.15, .5, abs(jaak) / (1. + t * .1))); rc = mix(rc, min(textureLod(tC, y, 0.).rgb, 4.), f.x * f.y * min(1., kP * 1.8) * (1. - smoothstep(40., 60., Z))); } }
+    if (kP > 0. && Z < 60.) { vec3 vR = R * uIV, x = p + N * (.01 + Z * .002); float s = .1 + Z * .02, t = 0., leid = 0.; vec2 y = u; float s0 = s; for (int i = 0; i < NSSR; i++) { t += s; vec3 k = x + vR * t; if (k.z > -.05) break; y = vec2(k.x / uK.x, k.y / uK.y) / -k.z * .5 + .5; if (y.x < 0. || y.x > 1. || y.y < 0. || y.y > 1.) break; float z = koht(tD, y).z - k.z; if (z > 0. && z < s * 1.6 + .7) { leid = 1.; break; } s *= KASV; }
+      if (leid > .5) { float a = t - s, b = t; for (int i = 0; i < 5; i++) { float m = (a + b) * .5; vec3 k = x + vR * m; y = vec2(k.x / uK.x, k.y / uK.y) / -k.z * .5 + .5; if (koht(tD, y).z > k.z) b = m; else a = m; } float jaak = koht(tD, y).z - (x + vR * b).z; vec2 f = smoothstep(vec2(0.), vec2(.09, .06), min(y, 1. - y)) * (1. - smoothstep(.3, .9, abs(jaak) / (1. + t * .1))); rc = mix(rc, min(textureLod(tC, y, 0.).rgb, 4.), f.x * f.y * min(1., kP * 1.8) * (1. - smoothstep(40., 60., Z))); } }
 #endif
     col = mix(col, rc, clamp(pm, 0., .95)); }
 #endif
@@ -217,7 +217,7 @@ ivec2 g = ivec2(gl_FragCoord.xy) & 7; float n = fract(52.9829189 * fract(dot(vec
     }
     function moodud() {
       const t = tase(), s = mastaap(); if (!hdr) { const e = R.extensions; hdr = R.capabilities.isWebGL2 && (e.has('EXT_color_buffer_float') || e.has('EXT_color_buffer_half_float')) ? T.HalfFloatType : T.UnsignedByteType; }
-      R.getDrawingBufferSize(tmp); if (siht) { tmp.x = siht.width; tmp.y = siht.height; } const w = Math.max(16, Math.round(tmp.x * s)), h = Math.max(16, Math.round(tmp.y * s)), aa = [0, 2, 2, 4][t];
+      R.getDrawingBufferSize(tmp); if (siht) { tmp.x = siht.width; tmp.y = siht.height; } const w = Math.max(16, Math.round(tmp.x * s)), h = Math.max(16, Math.round(tmp.y * s)), aa = [2, 2, 2, 4][t];
       if (!tr || tr.w != w || tr.h != h || tr.aa != aa) { vabasta(tr); const d = new T.DepthTexture(w, h, T.UnsignedIntType); tr = { w, h, aa, st: rt(w, h, { samples: aa, depthBuffer: true, depthTexture: d }), ko: rt(w, h), ao: null, ah: null, b: [], ki: null }; }
       const ao = I.s.varjud > 0, val = I.s.valgus > 0; if (ao && !tr.ao) { const q = t ? .5 : .4; tr.ao = rt(w * q, h * q, { type: T.UnsignedByteType, minFilter: T.NearestFilter, magFilter: T.NearestFilter }); tr.ah = tr.ao.clone(); }
       if (val && !tr.b.length) { const n = t ? 5 : 4; for (let i = 0; i < n; i++) tr.b.push(rt(w / (4 << i), h / (4 << i))); } if (val && t && !tr.ki) tr.ki = rt(w / 8, h / 8, { type: T.UnsignedByteType });
