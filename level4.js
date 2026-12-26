@@ -524,7 +524,7 @@
       tickParts(dt); camera(dt, t); tuled(); W.tick(P.p, P.car || P.lend ? P.v : null, dt, t, cam.position, play ? 4 : 10); Sound.loops(!!G.varu.nupud?.kuseb, P.car && play && !car.touks ? car.s * (car.haal || 1) : null, play && P.lend?.mootor || 0); Sound.update(P.car ? .6 : clamp(.5 - P.p.distanceTo(car.p) / 40, 0, .4), P.car); hud(dt);
     } if (!TEST) { pilt(); if (S.mode == 'play' && T0 - koorT > .5) { koorT = T0; W.koormus(R); } }
   }
-  function loop(n) { const dt = Math.min(.05, (n - last) / 1000); last = n; requestAnimationFrame(loop); frame(dt); } // the next one is asked for first: one fault does not stop the picture
+  function loop(n) { const dt = ILUS.kiirus.samm(n); ILUS.kiirus.kaader(R); requestAnimationFrame(loop); frame(dt); } // the next one is asked for first: one fault does not stop the picture
   (async () => {
     await W.alga(k => { const l = $('load'); if (l) l.textContent = `Laen Tallinna... ${Math.round(k * 100)}%`; }); for (const [f, fail] of W.osaF) try { const o = f(G); W.OSAD[o.id] = o; OSAD.push(o); } catch (e) { W.viga(fail, e); } S = fresh(); const l = looTegija('poissmees'); if (l) katse('poissmees', () => lugu.algus = typeof l.algus == 'function' ? l.algus(G) : l.algus);
     let w0; try { w0 = localStorage.getItem('shitbox.who4'); } catch { } { const d = Salv.get(); if (d?.lvl == 4) w0 = d.who; } w0 = window.EDASI?.get('kes') || w0; /* Torja is the first of this level; an old game keeps its man */ W.paev(S.kell); faces(); setWho(w0 || 'habe'); reset(); car.p.set(ALGUS[0], 0, ALGUS[1]); valmis = true; show('menu'); if (!TEST) { requestAnimationFrame(loop); W.oota(P.p, true).then(() => { if (S.mode == 'menu') autoJuurde(...ALGUS); }); } $('load').remove();
