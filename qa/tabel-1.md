@@ -101,3 +101,12 @@ From the testers' notes; faults not yet checked a second time by the lead unless
 | other 13: start, first and last step by hand, middle skipped with "Hüppa edasi" | all GO, no trap |
 | script check, 16 level 5 missions | all pass |
 | plain page without #test | not yet tried |
+
+## versioon-26 (952ff4e7), travel, #test, v3 map data served locally
+
+| check | result | open faults |
+| --- | --- | --- |
+| Maga sihtkohani: Rapla, bungalow, Tartu, Balti jaam, Pärnu; close mid-way; slow line | GO | over 32 s with the phone locked cancels the ride |
+| Maga sihtkohani during missions (kadunud, prisma, duo, paadiga first steps; pakime drive) | GO | paadiga offers sleep to a goal on water and returns you |
+| taxi, bus, train, Laudur teleport, there and back | GO | taxi map after Jätka can show Tallinn; long taxi km south-west of Rapla |
+| plain page without #test and ?andmed | not yet tried | |
