@@ -8,7 +8,7 @@ Lugu(G => {
   // the course: u metres east along the field, v metres south of the middle line
   const X0 = 2858, Z0 = 45975, X = u => X0 + u, Z = v => Z0 + v, maa = (u, v) => W.on(X(u), Z(v)) ? W.ground(X(u), Z(v)) : P.p.y, wp = (u, v, h = 0) => V(X(u), maa(u, v) + h, Z(v)), mk = (u, v, t, h = 2.2) => [X(u), maa(u, v) + h, Z(v), t];
   const PU = () => P.p.x - X0, PV = () => P.p.z - Z0, ligi = (u, v, r) => !P.car && !P.sc && hypot(PU() - u, PV() - v) < r, naha = () => W.on(X(0), Z(0)) && W.on(X(155), Z(0));
-  const LOPP = 147, KRAAV = 83, SILD = -8, KOER = [108, 0], VARAVAD = [[28, 3], [58, -5], [128, 2]], TALU = [-7, -7], VIRN = [-16, 7], KILE = [1, 7], R = .8;
+  const LOPP = 147, KRAAV = 83, SILD = -8, KOER = [108, 0], VARAVAD = [[28, 3], [58, -5], [128, 2]], TALU = [-7, -7], VIRN = [-11, 13], KILE = [1, 9.5], PALL = [149, 0], R = .8;
 
   // ---------- props
   const mm = {}, asi = (k, u, v, tee) => { if (!mm[k]) { const g = new T.Group(); tee(g); W.sulata(g); g.position.copy(wp(u, v)); scene.add(g); mm[k] = g; } return mm[k]; }, ara = k => { mm[k]?.removeFromParent(); delete mm[k]; };
@@ -27,6 +27,7 @@ Lugu(G => {
     const b = y(160, 0); kast(g, 4.6, .16, 6, 0x6a4a30, X(160), b + .05, Z(0)); kast(g, .25, 2.7, 6, 0x8a5a34, X(162.2), b + 1.4, Z(0)); for (const s of [-3, 3]) kast(g, 4.4, 2.7, .22, 0x7a4e2e, X(160), b + 1.4, Z(s)); kast(g, 5.4, .2, 7, 0x3a3f44, X(160), b + 2.9, Z(0)); pulk(g, X(161), b + 3.6, Z(2), .2, 1.4, 0x222226);
     kast(g, .8, .14, 3.6, 0xc8a070, X(161.4), b + .62, Z(-.8)); kast(g, .9, .9, .9, 0x2a2a2e, X(161), b + .55, Z(2.1)); for (let i = 0; i < 7; i++) kast(g, .24, .18, .24, 0x8a8880, X(160.8 + (i % 3) * .2), b + 1.08 + (i % 2) * .08, Z(1.85 + (i % 4) * .17));
     pulk(g, X(156), y(156, -6) + .5, Z(-6), .85, 1, 0x7a5a3a); pulk(g, X(156), y(156, -6) + 1.02, Z(-6), .72, .04, 0x4a7a90); for (let i = 0; i < 15; i++) pulk(g, X(157 + (i % 5) * .34), y(157, 6) + .18 + (i / 5 | 0) * .3, Z(6), .16, 1, 0xb08a58).rotation.x = H2;
+    const helk = (c, w, h, d, x, y, z) => mesh(new T.BoxGeometry(w, h, d), new T.MeshBasicMaterial({ color: c }), x, y, z, g); helk(0xffd27a, .22, .3, .22, X(159), b + 2.6, Z(0)); helk(0xff7a2a, .06, .3, .5, X(160.53), b + .55, Z(2.1));
     W.sulata(g); scene.add(g); mm.rada = g;
   };
   // the stack of wrapped bales beside the farmer
@@ -58,7 +59,7 @@ Lugu(G => {
 
   // ---------- pushing a bale: the stick or W A S D, it keeps going and turns slowly
   let oma = null, hoog = 0, lukk = 0;
-  const vaade = () => { let a = null, px = null; return (c, dt) => { const b = oma || (px ||= uus(PU(), PV())); if (a === null) a = b.h; a += wrap(b.h - a) * min(1, dt * 3); const kits = c.aspect < 1, d = kits ? 7 : 6.2, u = b.u - cos(a) * d, v = b.v - sin(a) * d; c.position.copy(wp(u, v, kits ? 5 : 4)); c.lookAt(X(b.u + cos(a) * 4), maa(b.u, b.v) + .7, Z(b.v + sin(a) * 4)); c.rotateZ(sin(G.t * .8) * M.purju() * .07); const f = kits ? 70 : 54; if (abs(c.fov - f) > .1) { c.fov = f; c.updateProjectionMatrix(); } if (G.cv) G.cv.cur = 3; }; };
+  const vaade = () => { let a = null, px = null; return (c, dt) => { const b = oma || (px ||= uus(PU(), PV())); if (a === null) a = b.h; a += wrap(b.h - a) * min(1, dt * 3); const kits = c.aspect < 1, d = kits ? 7 : 6.2, u = b.u - cos(a) * d, v = b.v - sin(a) * d; c.position.copy(wp(u, v, kits ? 6 : 5)); c.lookAt(X(b.u + cos(a) * 4), maa(b.u, b.v) + .7, Z(b.v + sin(a) * 4)); c.rotateZ(sin(G.t * .8) * M.purju() * .07); const f = kits ? 70 : 54; if (abs(c.fov - f) > .1) { c.fov = f; c.updateProjectionMatrix(); } if (G.cv) G.cv.cur = 3; }; };
   const haara = b => { oma = b; hoog = 0; lukk = 0; G.fx('pick'); const out = () => [X(oma.u - cos(oma.h) * 1.9), maa(oma.u, oma.v), Z(oma.v - sin(oma.h) * 1.9), H2 - oma.h]; const u = b.u - cos(b.h) * 1.35, v = b.v - sin(b.h) * 1.35; M.hold({ x: X(u), y: maa(u, v), z: Z(v), face: H2 - b.h, out: out(), pose: (m, t) => { G.pose(m, t, lukk > 0 ? 0 : min(3, abs(oma?.s || 0))); m.torso.rotation.x = .5; for (const q of [m.armL, m.armR]) q.rotation.set(-1.55, 0, 0); }, vaade: vaade() }); };
   const lahku = () => { M.lase(); oma = null; tahvel(); };
   // one frame of the own bale: the man goes along behind it
@@ -81,33 +82,35 @@ Lugu(G => {
   const pealt = () => { let i = 0; for (const id of Object.keys(NIMI)) { if (id == G.who || id == riv() || id == sees() && o().alusKile && !o().lahti) continue; const g = G.ALL[id], v = -10.5 + (i++) * 1.9; if (!g || g.own?.hr || g.own?.kile) continue; M.laval(g, { x: X(150), z: Z(v), y: maa(150, v), face: -H2, pose: (m, t) => { if (S && S.a.u > 100) G.cheer(m, t); } }); g.own.hr = 1; } };
   // the friend in the wrap: feet in one end, head and arms out of the other, going round with the bale
   const Q = new T.Quaternion(), Q2 = new T.Quaternion(), EY = V(0, 1, 0), EX = V(1, 0, 0), EZ = V(0, 0, 1);
-  const kilepall = () => S?.k == 2 ? oma || S.p : oma && o().kile ? oma : { ...uus(...(o().kile ? [1, 0] : KILE)) };
+  const kilepall = () => S?.k == 2 ? oma || S.p : oma && o().kile ? oma : o().sai2 ? uus(...PALL) : { ...uus(...(o().kile ? [1, 0] : KILE)) };
   const soitja = () => {
     const g = G.ALL[sees()]; if (!g || !naha() || o().lahti) return; if (g.own?.kile) return; if (g.own?.hr) M.vabaks(g); M.laval(g, { x: X(KILE[0]), z: Z(KILE[1] + 2), y: maa(...KILE), face: PI, pose: (m, t) => {
       if (!o().kile) { g.p.set(X(KILE[0] - 1.6), maa(KILE[0] - 1.6, KILE[1]), Z(KILE[1])); g.face = -H2; m.g.position.copy(g.p); m.g.rotation.set(0, -H2, 0); G.pose(m, t, 0); return; }
-      const b = kilepall(), yaw = H2 - b.h, c = wp(b.u, b.v, R + (b.hop || 0)), ax = V(cos(yaw), 0, -sin(yaw)); G.pose(m, t, 0); m.armL.rotation.set(-2.9 + sin(t * 7) * .25, 0, .3); m.armR.rotation.set(-2.9 - sin(t * 6) * .25, 0, -.3);
-      Q.setFromAxisAngle(EY, yaw).multiply(Q2.setFromAxisAngle(EX, b.r || 0)).multiply(Q2.setFromAxisAngle(EZ, -H2)); m.g.quaternion.copy(Q); m.g.position.copy(c).addScaledVector(ax, -.4); g.p.copy(m.g.position); g.face = yaw; } }); g.own.kile = 1;
+      const b = kilepall(), yaw = H2 - b.h, c = wp(b.u, b.v, R + (b.hop || 0)), ax = V(cos(yaw), 0, -sin(yaw)); G.pose(m, t, 0); m.g.scale.setScalar(1.35); m.armL.rotation.set(-2.4 + sin(t * 7) * .5, 0, 1); m.armR.rotation.set(-2.4 - sin(t * 6) * .5, 0, -1);
+      Q.setFromAxisAngle(EY, yaw).multiply(Q2.setFromAxisAngle(EX, b.r || 0)).multiply(Q2.setFromAxisAngle(EZ, -H2)); m.g.quaternion.copy(Q); m.g.position.copy(c).addScaledVector(ax, -.9); g.p.copy(m.g.position); g.face = yaw; } }); g.own.kile = 1;
   };
+  const valjaKilest = g => { M.vabaks(g); g.m.g.scale.setScalar(1); g.m.g.rotation.set(0, 0, 0); };
   const sinuPall = k => sea('oma', k, o().kile && !o().lahti ? 0xdfe6da : o().kuiv ? 0xd8b450 : 0x9a8438);
 
   const alustaSoit = k => {
     const q = o(), kat = q['k' + k] || 0, b = uus(1, 0); S = { k, t: -3.2, pea: .05, a: { ...uus(1, -4), d: 0 }, r: { ...uus(1, 4), d: 0 }, p: b, vr: 0, sild: 0, kraav: 0, kat, ut: 1, hyyd: 3 }; G.setHand(null); haara(b); G.fx('pick'); toast(k == 1 ? 'PALLID STARDIS' : 'TEINE SÕIT. MEES SEES', 'huge');
   };
+  const tagasi = () => { M.pime(1, 'traktor veab pallid tagasi'); G.hiljem(1.3, () => { G.tele(X(-2), Z(0), H2); M.pime(0); }); };
   const lopetaSoit = voit => {
     const q = o(), k = S.k; S = null; lahku(); G.save();
-    if (voit) { q['v' + k] = 1; q['sai' + k] = 1; G.fx('cash'); add(k == 1 ? 60 : 90, k == 1 ? 'lükkasid heinaga üle pensionäri' : 'vedasid sõbra heina sees sauna'); toast('ENNE SIND POLE SIIN KEEGI', 'huge'); }
-    else if (!q['k' + k]) { q['k' + k] = 1; G.fx('hit'); toast('AADU SAUNAS ENNE. UUS KATSE', 'huge'); M.jutt([[aadu, 'see oli proov. ma ka ei lugenud'], muu('habe', 'veel kord. nüüd silmad lahti')]); M.pime(1, 'traktor veab pallid tagasi'); G.hiljem(1.3, () => { G.tele(X(-2), Z(0), H2); M.pime(0); }); }
-    else { q['k' + k]++; q['v' + k] = 0; q['sai' + k] = 1; G.fx('hit'); toast('KAOTASID KAKS KORDA. SEE ON KA TULEMUS', 'huge'); add(20, 'jõudsid kohale, millalgi'); if (k == 2) { const s = [X(150), Z(0)]; G.tele(...s, H2); } else { M.pime(1, 'traktor veab pallid tagasi'); G.hiljem(1.3, () => { G.tele(X(-2), Z(0), H2); M.pime(0); }); } }
+    if (voit) { q['v' + k] = 1; q['sai' + k] = 1; G.fx('cash'); add(k == 1 ? 60 : 90, k == 1 ? 'lükkasid heinaga üle pensionäri' : 'vedasid sõbra heina sees sauna'); toast('ENNE SIND POLE SIIN KEEGI', 'huge'); if (k == 1) tagasi(); }
+    else if (!q['k' + k]) { q['k' + k] = 1; G.fx('hit'); toast('AADU SAUNAS ENNE. UUS KATSE', 'huge'); M.jutt([[aadu, 'see oli proov. ma ka ei lugenud'], muu('habe', 'veel kord. nüüd silmad lahti')]); tagasi(); }
+    else { q['k' + k]++; q['v' + k] = 0; q['sai' + k] = 1; G.fx('hit'); toast('KAOTASID KAKS KORDA. SEE ON KA TULEMUS', 'huge'); add(20, 'jõudsid kohale, millalgi'); if (k == 2) G.tele(X(152), Z(0), -H2); else tagasi(); }
     G.save();
   };
   const bot = (b, l, v, dt) => {
     if (b.kraav > 0) { b.kraav -= dt; b.s = 0; return; } const [pu, pv] = rajal(l, b.d); b.s = v; b.d += v * dt; const [u, w, h] = rajal(l, b.d); b.u = u; b.v = w + sin(b.d * .11) * .5; b.h += wrap(h - b.h) * min(1, dt * 3); b.r += v * dt / R;
   };
   const soit = dt => {
-    const k = S.k, b = oma, ko = S.kat ? .84 : 1; if (!b) return;
+    const k = S.k, b = oma, ko = S.kat ? .84 : 1; if (!b) return; if (!M.hoiab) { S = null; oma = null; return tahvel(); }
     if (S.t < 0) { S.t += dt; tahvel(`<b>${S.t < -2.2 ? '3' : S.t < -1.1 ? '2' : S.t < 0 ? '1' : 'LÜKKA'}</b><br>pulk või W A S D`); b.s = 0; return; }
     S.t += dt; const eu = b.u, ev = b.v; veere(dt, k == 2 || !o().kuiv); if (S.t < .1) G.fx('big');
-    bot(S.a, TEED.aadu, (k == 1 ? 3.8 : 3.2) * ko, dt); const oli = S.r.u; bot(S.r, TEED.riv, (k == 1 ? 3.4 : 2.9) * ko, dt); if (oli < KRAAV - 1.5 && S.r.u >= KRAAV - 1.5) { S.r.kraav = 4.5; G.fx('splash'); say(riv(), pick(['jorr ma olen kraavis', 'kraav tuli mulle vastu', 'see vesi on pruun ja mina ka']), 2.6); }
+    const ligidal = q => clamp((b.u - q.u) * .06, -.4, k == 1 ? 1.1 : .5); bot(S.a, TEED.aadu, ((k == 1 ? 3.8 : 3.2) + ligidal(S.a)) * ko, dt); const oli = S.r.u; bot(S.r, TEED.riv, ((k == 1 ? 3.4 : 2.9) + ligidal(S.r)) * ko, dt); if (oli < KRAAV - 1.5 && S.r.u >= KRAAV - 1.5) { S.r.kraav = 4.5; G.fx('splash'); say(riv(), pick([riv() == 'vargas' ? 'jorr ma olen kraavis' : 'ma olen kraavis', 'kraav tuli mulle vastu', 'see vesi on pruun ja mina ka']), 2.6); }
     // gates
     VARAVAD.forEach(([u, v]) => { if (eu < u && b.u >= u) { if (abs(b.v - v) < 3.7) { G.fx('pick'); add(10, 'värav'); } else { b.s *= .35; G.fx('hit'); say(aadu, pick(['VÄRAV OLI SEAL', 'mööda. nagu su isa', 'see on põld, mitte vabadus']), 2); } } });
     // the ditch: fast enough to hop over it, or the bridge
@@ -143,7 +146,7 @@ Lugu(G => {
   // ---------- 1. the bet
   const kihl = samm({
     id: 'kihl', todo: () => M.raagib ? 'kuula peremees Aadut' : 'mine põllul peremees Aadu juurde', mark: () => M.raagib ? null : mk(...TALU, 'PEREMEES AADU'),
-    opts(l) { if (!o().kihl && ligi(...TALU, 3.5)) l.unshift(op('kihl', 'Küsi mis siin toimub', () => M.jutt([[aadu, 'mu rullid. mu põld. mu saun seal otsas'], ['P', 'ja meie'], [aadu, 'teie lükkate. kaotaja kütab sauna ja küürib mu selga'], muu('habe', 'ainult selga v'), [aadu, 'ma olen 61. kõik muu on ka selg'], muu('vargas', 'jorr mis võitja saab'), [aadu, 'võitja viskab leili. ja saab raha, natuke'], muu('euro', 'kirja ma selle ei pane'), muu('boge', 'mul on kohver autos. ma ei ava seda')], () => { o().kihl = 1; G.save(); }))); },
+    opts(l) { if (!o().kihl && ligi(...TALU, 3.5)) l.unshift(op('kihl', 'Küsi mis siin toimub', () => M.jutt([[aadu, 'mu rullid. mu põld. mu saun seal otsas'], ['P', 'ja meie'], [aadu, 'teie lükkate. kaotaja kütab sauna ja küürib mu selga'], muu('habe', 'ainult selga v'), [aadu, 'ma olen 61. kõik muu on ka selg'], muu('vargas', 'jorr mis võitja saab', 'mis võitja saab'), [aadu, 'võitja viskab leili. ja saab raha, natuke'], muu('euro', 'kirja ma selle ei pane'), muu('boge', 'mul on kohver autos. ma ei ava seda')], () => { o().kihl = 1; G.save(); }))); },
     ok: () => !!o().kihl, skip() { o().kihl = 1; }
   });
 
@@ -156,10 +159,10 @@ Lugu(G => {
   });
 
   // ---------- 3. roll the own bale to the line
-  const ALG = () => o().b || [VIRN[0] + 3, VIRN[1], 0];
+  const ALG = () => o().b || [-13, 7, 0];
   let pb = null, salvT = 0;
   const veereS = samm({
-    id: 'veere', todo: () => o().kohal ? 'rull on joonel' : oma ? 'veereta rull stardijoonele. pulk v W A S D' : 'haara oma rullist virna kõrval', mark: () => o().kohal ? null : oma ? mk(1, 0, 'START') : mk(...ALG(), 'SINU RULL', 2.6),
+    id: 'veere', todo: () => o().kohal ? 'rull on joonel' : oma ? 'veereta rull stardijoonele. pulk v W A S D' : 'haara oma rullist virna kõrval', mark: () => o().kohal ? null : oma ? mk(1, 0, 'START') : mk(ALG()[0], ALG()[1], 'SINU RULL', 2.6),
     cont() { pb = null; },
     tick(dt) {
       if (!naha()) return; if (!pb) { const [u, v, h] = ALG(); pb = { ...uus(u, v), h }; }
@@ -192,19 +195,19 @@ Lugu(G => {
   });
 
   // ---------- 7. the sauna
-  const PALL = [149, 0], LAVA = [160.6, -1.6], KERIS = [159.6, 2];
-  const lahtiKeri = () => M.vahel({ nimi: 'HARUTA SÕITJA VÄLJA', nupud: ['Rebi kilet', 'Tõmba jalast'], mitu: 8, teeb() { G.fx('swing'); puff(wp(...PALL, 1), 5, 0xe8efe6, { sp: 1.5, up: 1.5, s: .07 }); }, lopp() { o().lahti = 1; const g = G.ALL[sees()]; if (g) { M.vabaks(g); G.put(g, X(149), Z(2.5), -H2); } G.fx('boing'); M.jutt([[sees(), 'ma sündisin uuesti. halvemaks'], [sees(), 'kus põhi on'], muu('boge', 'vertigo. ravi on saun ja pits', 'sul on vertigo. mine sauna')]); G.save(); } });
+  const KERIS = [159.6, 2];
+  const lahtiKeri = () => M.vahel({ nimi: 'HARUTA SÕITJA VÄLJA', nupud: ['Rebi kilet', 'Tõmba jalast'], mitu: 8, teeb() { G.fx('swing'); puff(wp(...PALL, 1), 5, 0xe8efe6, { sp: 1.5, up: 1.5, s: .07 }); }, lopp() { o().lahti = 1; const g = G.ALL[sees()]; if (g) { valjaKilest(g); G.put(g, X(149), Z(2.5), -H2); } G.fx('boing'); M.jutt([[sees(), 'ma sündisin uuesti. halvemaks'], [sees(), 'kus põhi on'], muu('boge', 'vertigo. ravi on saun ja pits', 'sul on vertigo. mine sauna')]); G.save(); } });
   const leil = () => {
     const v = !!o().v2, x = v ? [154, -3] : null; G.setHand(null);
     M.hold({ x: X(158.2), y: maa(160, 0) + .14, z: Z(1.4), face: atan2(KERIS[0] - 158.2, KERIS[1] - 1.4), eye: 1.4, out: [X(156), maa(156, 0), Z(0), H2], pose: (m, t) => { G.pose(m, t, 0); m.armR.rotation.set(-.9 - leiliT * 2, 0, 0); }, vaade: M.vaade([X(152.5), maa(160, 0) + 2.4, Z(-.6)], [X(160.5), maa(160, 0) + 1, Z(.2)], [76, 48]) });
-    M.noel({ nimi: v ? 'LEILI AADULE: viska kerisele' : 'KÜTA AADULE SAUNA: viska kerisele', nupp: 'Viska', mitu: 3, laius: .3, kiirus: 1.1, valja: 'Pane kapp maha', teeb(ok, i) { leiliT = 1; G.fx(ok ? 'splash' : 'hit'); puff(wp(KERIS[0] + 1.2, KERIS[1], 1.4), ok ? 40 : 8, 0xf4f4f4, { sp: ok ? 1.6 : .6, up: 1.4, s: .12, life: 1.6, g: -.4, grow: 1.6 }); say(aadu, ok ? (v ? ['OI', 'oi kurat, kõrvad', 'ma annan alla'] : ['näe, oskab', 'veel', 'nüüd on saun'])[i - 1] || 'OI' : pick(['see läks põrandale', 'sa viskasid mind', 'vesi, mitte õlu']), 2); }, lopp(h, n, katki) { M.lase(); if (katki) return; o().leil = 1; add(30 + h * 10, v ? 'aurutasid peremehe pehmeks' : 'kütsid sauna nagu kaotaja'); G.fx('cash'); M.jutt(v ? [[aadu, 'sa võitsid. mu seljas pole enam nahka'], [aadu, 'siin on su raha. see on lehma alt ka'], ['P', 'kuiv raha v'], [aadu, 'ei'], muu('vargas', 'jorr kas saunas saia on'), muu('habe', 'PITS. ja siis koju')] : [[aadu, 'hea leil. nüüd selg'], ['P', 'su selg on suurem kui su põld'], [aadu, 'küüri, ära luuleta'], muu('euro', 'ma vaatan mujale. terve elu'), muu('habe', 'PITS. siis ma unustan')], () => { o().valmis = 1; G.save(); }); G.save(); } });
+    M.noel({ nimi: v ? 'LEILI AADULE: viska kerisele' : 'KÜTA AADULE SAUNA: viska kerisele', nupp: 'Viska', mitu: 3, laius: .3, kiirus: 1.1, valja: 'Pane kapp maha', teeb(ok, i) { leiliT = 1; G.fx(ok ? 'splash' : 'hit'); puff(wp(KERIS[0] + 1.2, KERIS[1], 1.4), ok ? 40 : 8, 0xf4f4f4, { sp: ok ? 1.6 : .6, up: 1.4, s: .12, life: 1.6, g: -.4, grow: 1.6 }); say(aadu, ok ? (v ? ['OI', 'oi kurat, kõrvad', 'ma annan alla'] : ['näe, oskab', 'veel', 'nüüd on saun'])[i - 1] || 'OI' : pick(['see läks põrandale', 'sa viskasid mind', 'vesi, mitte õlu']), 2); }, lopp(h, n, katki) { M.lase(); if (katki) return; o().leil = 1; add(30 + h * 10, v ? 'aurutasid peremehe pehmeks' : 'kütsid sauna nagu kaotaja'); G.fx('cash'); M.jutt(v ? [[aadu, 'sa võitsid. mu seljas pole enam nahka'], [aadu, 'siin on su raha. see on lehma alt ka'], ['P', 'kuiv raha v'], [aadu, 'ei'], muu('vargas', 'jorr kas saunas saia on', 'kas saunas süüa on v'), muu('habe', 'PITS. ja siis koju')] : [[aadu, 'hea leil. nüüd selg'], ['P', 'su selg on suurem kui su põld'], [aadu, 'küüri, ära luuleta'], muu('euro', 'ma vaatan mujale. terve elu'), muu('habe', 'PITS. siis ma unustan')], () => { o().valmis = 1; G.save(); }); G.save(); } });
   };
   let leiliT = 0;
   const saun = samm({
     id: 'saun', todo: () => M.nyyd ? 'vajuta rohelises' : !o().lahti ? `haruta ${NIMI[sees()]} rullist välja` : !o().leil ? o().v2 ? 'saunas: viska Aadule leili' : 'kaotaja kütab: saunas viska leili' : 'kuula Aadut', mark: () => M.nyyd || o().leil ? null : !o().lahti ? mk(...PALL, NIMI[sees()].toUpperCase(), 2.4) : mk(158, 1.4, 'KERIS', 2),
     start() { M.jutt([[sees(), 'võtke mind välja. ma olen juba kääritatud'], [aadu, o().v2 ? 'hea küll. saun on soe ja mina olen ees' : 'kaotaja, puud on seal. vesi on ka']]); }, cont() { o().alusKile = 1; },
-    tick(dt) { leiliT = max(0, leiliT - dt); if (!naha()) return; if (!o().lahti) sea('oma', uus(...PALL), 0xdfe6da); else { sea('oma', uus(149, 0), 0xd8b450); const g = G.ALL[sees()]; if (g?.own?.kile) M.vabaks(g); } if (o().lahti) { panAadu(160.8, -1.2, -H2); if (aadu) aadu.p.y = maa(160, 0) + .2; } if (o().leil && !M.raagib) o().valmis = 1; },
-    opts(l) { const q = o(); if (!P.sc && hypot(PU() - 150, PV()) > 45) l.push(op('sauna', 'Mine sauna juurde', () => G.tele(X(150), Z(0), H2))); if (!q.lahti && ligi(...PALL, 3.6)) l.unshift(op('lahtiKeri', 'Haruta sõber välja', lahtiKeri)); else if (q.lahti && !q.leil && ligi(158, 1.4, 4)) l.unshift(op('leil', 'Viska leili', leil)); },
+    tick(dt) { leiliT = max(0, leiliT - dt); if (M.nyyd?.nimi == 'noel' && !M.hoiab) M.lopp(); if (!naha()) return; if (!o().lahti) sea('oma', uus(...PALL), 0xdfe6da); else { sea('oma', uus(149, 0), 0xd8b450); const g = G.ALL[sees()]; if (g?.own?.kile) valjaKilest(g); } if (o().lahti) { panAadu(160.8, -1.2, -H2); if (aadu) aadu.p.y = maa(160, 0) + .2; } if (o().leil && !M.raagib) o().valmis = 1; },
+    opts(l) { const q = o(); if (!P.sc && hypot(PU() - 150, PV()) > 45) l.push(op('sauna', 'Mine sauna juurde', () => G.tele(X(152), Z(0), -H2))); if (!q.lahti && ligi(...PALL, 3.6)) l.unshift(op('lahtiKeri', 'Haruta sõber välja', lahtiKeri)); else if (q.lahti && !q.leil && ligi(158, 1.4, 4)) l.unshift(op('leil', 'Viska leili', leil)); },
     ok: () => !!o().valmis, skip() { Object.assign(o(), { lahti: 1, leil: 1, valmis: 1 }); M.lopp(); M.lase(); }
   });
   // the line must be reachable again when one is far from it, in the steps before the sauna
@@ -214,6 +217,6 @@ Lugu(G => {
   return {
     id: 'rapla_heinarull', nimi: 'Heinapalli ralli',
     sammud: [kihl, loos, veereS, stardi(heat(1)), stardi(kile), stardi(heat(2)), saun],
-    lopp() { S = null; oma = null; tahvel(); stiil?.remove(); stiil = null; M.kinni(); aadu = null; G.varu.rahu = false; for (const k of Object.keys(mm)) ara(k); delete G.varu.heinarull; }
+    lopp() { S = null; oma = null; tahvel(); stiil?.remove(); stiil = null; if (G.ALL[sees()]?.own?.kile) valjaKilest(G.ALL[sees()]); M.kinni(); aadu = null; G.varu.rahu = false; for (const k of Object.keys(mm)) ara(k); delete G.varu.heinarull; }
   };
 });
