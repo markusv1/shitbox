@@ -41,6 +41,7 @@ Lugu(G => {
   // ---------- 1. the spoon: take it while Ülo does not look
   const MOKU = [117137.3, 113481.4], moku = () => toas('tartu_moku') && G.varu.tartu_moku, mk = (x, z) => G.koht(moku().K, x, z, 0);
   function hiili() {
+    if (!moku()) return;
     let p = 0, faas = 'selg', kell = 2.4, vahel = 0; const vaja = () => (o().vah || 0) >= 3 ? 3 : 6;
     { const K = W.tuba?.K; if (K?.kitsas) { kitsas = [K, K.kitsas]; K.kitsas = null; } const e = mk(-2.4, -6.75), v = mk(-3.3, -8.85), y = W.tuba.y; /* in front of the vault rib, not behind it */ silmad([e.x, y + 1.85, e.z], [v.x, y + 1.25, v.z], P.p.x, P.p.z, P.face, m => { m.g.visible = false; }); }
     M.alusta({ nimi: 'hiili', joon: 1, get naeb() { return faas == 'naeb'; }, get p() { return p; }, tick(dt) {
