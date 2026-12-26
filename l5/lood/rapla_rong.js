@@ -183,7 +183,7 @@ Lugu(G => {
     todo: () => Math.hypot(P.p.x - OX, P.p.z - OZ) < 1200 ? 'Hagudi on kohe siin. sõida rongile järele' : 'aja rongile järele Hagudisse või keri see 9 km vahele',
     mark: () => !P.car && Math.hypot(auto().p.x - P.p.x, auto().p.z - P.p.z) < 120 ? [auto().p.x, auto().p.y + 2.4, auto().p.z, 'Opel'] : [...w(0, -14, 3), 'Hagudi peatus'],
     tick(dt) { soidab(dt); if (!o().f) vahelt(); const [a, b] = ab(P.p); if (Math.hypot(a, b) < 85 && !G.siire && !o().f) { o().f = 'valmis'; G.toast(hyppab ? 'jõudsite. rong seisab punase taga' : 'jõudsid rongile järele', ''); G.add(20, 'ajasid rongi taga'); } },
-    opts(l) { l.push(op('kiir', 'Keri sõit vahele', () => { hyppab = 1; G.kiirsoit(...xz(30, -45), SUUND + PI); }, 0, PEA)); }
+    opts(l) { if (Math.hypot(P.p.x - OX, P.p.z - OZ) >= 1200) l.push(op('kiir', 'Keri sõit vahele', () => { hyppab = 1; G.kiirsoit(...xz(30, -45), SUUND + PI); }, 0, PEA)); }
   });
 
   // ========== 3: along the carriage
