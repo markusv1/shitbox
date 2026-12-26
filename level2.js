@@ -202,6 +202,7 @@
   function asleep() { kal.st = 'magab'; kal.f = 0; kal.p.set(W.tx + 3.1, 0, W.tz - 15); lie(1, 0); mega.visible = true; mega.position.set(W.tx + 5.6, .26, W.tz - 14); mega.rotation.set(Math.PI / 2, 0, .3); unstar(); for (const z of [-.6, -2, -3.4]) stars.push({ x: W.tx + 3.1, z: W.tz - 15 + z, r: 1.15 }); W.circles.push(...stars); }
 
   // ---------- police car
+  const korval = g => { const i = crew.indexOf(g), b = P.face + (i % 2 ? -1 : 1) * (.75 + (i >> 1) * .5), r = 2.7 + (i >> 1) * .5; return [P.p.x + Math.sin(b) * r, P.p.z + Math.cos(b) * r]; }; // beside him, never between him and the camera
   const OUT = [[5, 5], [5.5, -5], [-5.5, -5], [-5, 5]]; // where the boys start from after a saved game, well apart
   function polStart() { step(7); const sd = W.field(car.p.z + 90, -1) && !W.field(car.p.z + 90, 1) ? 1 : -1; Object.assign(pol, { st: 'taga', sd, d: -75, off: -sd * 2.7, s: Math.max(car.s, 8), t: 0 }); pol.g.visible = true; toast('MENT ON TAGA', 'huge'); Sound.fx('siren'); setTimeout(() => S.mode == 'play' && crew[0] && say(crew[0], 'MENDID', 3), 500); }
   function tickPol(dt, t) {
@@ -257,7 +258,7 @@
       else if (g.st == 'kapoti') { const a = loc(.42, 2.72); g.tt -= dt; const d = walk(g, a.x, a.z, sp = 1.15, dt, t, g.tt < 12 ? .1 : .6); if (d < .3 || g.tt < 0) { g.p.set(a.x, 0, a.z); g.st = 'hoob'; S.fix = 4; S.kt = 0; say(g, 'ou tule aita', 4); toast(`Aita ${fx4()[3]} kapott avada`, 'huge'); } ex = () => { m.body.rotation.z = Math.sin(t * 2.4) * .3; m.head.rotation.z = Math.sin(t * 1.7) * .3; }; }
       else if (g.st == 'hoob') { const a = loc(.42, 2.72); g.p.set(a.x, 0, a.z); g.face = car.face + Math.PI; if (S.fix == 4 && (g.hy = (g.hy || 4) - dt) < 0) { g.hy = 6; say(g, 'ou tule aita', 3); } ex = () => { const u = car.lid || 0; m.torso.rotation.x = .5 * (1 - u); for (const q of [m.armL, m.armR]) { q.rotation.x = -1.25 - u * 1.2; q.userData.k.rotation.x = -.2; } }; }
       else if (g.st == 'jarel') { // flew along: now he walks after the player, and into the car when that is near
-        const b = P.face + 2.2 + i * .5, tx = P.p.x + Math.sin(b) * 2.6, tz = P.p.z + Math.cos(b) * 2.6, d = Math.hypot(tx - g.p.x, tz - g.p.z); if (P.car || S.k > 6) { g.st = P.p.distanceTo(g.p) < 25 && S.k < 7 ? 'autosse' : 'sees'; g.tt = 6; } else if (d > 60) g.p.set(tx, support(tx, tz), tz); else if (d > (g.v.x || g.v.z ? .8 : 2.6)) walk(g, tx, tz, sp = d > 7 ? 7 : 3.4, dt, t, .1); else { g.v.x = g.v.z = 0; move(g, dt); g.face += wrap(Math.atan2(P.p.x - g.p.x, P.p.z - g.p.z) - g.face) * Math.min(1, dt * 5); } }
+        const [tx, tz] = korval(g), d = Math.hypot(tx - g.p.x, tz - g.p.z); if (P.car || S.k > 6) { g.st = P.p.distanceTo(g.p) < 25 && S.k < 7 ? 'autosse' : 'sees'; g.tt = 6; } else if (d > 60) g.p.set(tx, support(tx, tz), tz); else if (d > (g.v.x || g.v.z ? .8 : 2.6)) walk(g, tx, tz, sp = d > 7 ? 7 : 3.4, dt, t, .1); else { g.v.x = g.v.z = 0; move(g, dt); g.face += wrap(Math.atan2(P.p.x - g.p.x, P.p.z - g.p.z) - g.face) * Math.min(1, dt * 5); } }
       else if (g.st == 'autosse') { const s = SEAT[i], a = loc(s[0] < 0 ? -1.5 : 1.5, s[2]); g.tt -= dt; if (walk(g, a.x, a.z, sp = 3, dt, t, .15) < .7 || g.tt < 0) { g.st = 'sees'; Sound.fx('hit'); } }
       pose(m, t, sp); ex?.(); beard(m, t); m.g.position.copy(g.p); m.g.rotation.set(0, g.face, 0);
     });
@@ -384,16 +385,17 @@
   // 7 and 8 the police comes from behind, 9 and 10 the run, 15 Greg waits by the road, 17 Kalevipoeg stops the car, runs with it or talks. After "vangis" the run starts again too.
   let savT = 4, savN = 0; const { osa, nums, list } = Salv; function save() {
     if (S.mode != 'play' && S.mode != 'pause' || tele.kaib) return; const { mode, w, ...q } = S; savT = 4; savN = S.score;
-    Salv.set({ lvl: 2, who, eur: startEuro(), S: { ...q, inv: false, w: w?.id, cop: 0, hand: S.hand || P.drink && !S.cop && P.drink.k || null }, car: [car.p.x, car.p.z, car.face], inCar: P.car, p: P.lend?.out || [P.p.x, P.p.y, P.p.z, P.face], coins: coins.map(c => c.o.visible), kaart: card.visible, loose: loose.map(l => [l.k, l.p.x, l.p.y, l.p.z]), kal: S.k == 17 ? { st: kal.st, z: kal.p.z, kiire: kal.kiire } : null });
+    Salv.set({ lvl: 2, who, eur: startEuro(), S: { ...q, inv: false, w: w?.id, cop: 0, hand: S.hand || P.drink && !S.cop && P.drink.k || null }, car: [car.p.x, car.p.z, car.face], inCar: P.car, p: P.lend?.out || [P.p.x, P.p.y, P.p.z, P.face], jarel: crew.filter(g => g.st == 'jarel' || g.own).map(g => g.id), coins: coins.map(c => c.o.visible), kaart: card.visible, loose: loose.map(l => [l.k, l.p.x, l.p.y, l.p.z]), kal: S.k == 17 ? { st: kal.st, z: kal.p.z, kiire: kal.kiire } : null });
   }
   function cont() {
     const d = Salv.get(); if (!d || Salv.mujale(2)) return; setWho(d.who); window.EDASI?.set('eur', d.eur ?? START_EUR); start(); $('toasts').replaceChildren(); if (!Salv.obj(d.S)) { S.euro = startEuro(); return drawTodo(); }
     Object.assign(S, Salv.mix(fresh(), d.S), { mode: 'play', w: ALL[d.S.w] || null }); if (!INFO[S.hand]) S.hand = null; for (const i in S.bag) if (!INFO[i] || !(S.bag[i] > 0)) delete S.bag[i]; if (!TASK[S.k]) S.k = 0; const nums = (l, n) => Array.isArray(l) && l.length >= n && l.every(Number.isFinite);
     osa('auto', () => { if (nums(d.car, 3)) { car.p.set(d.car[0], 0, d.car[1]); car.face = d.car[2]; } else onRoad(S.k < 4 ? 0 : S.k < 7 ? STATION - 40 : Math.max(STATION + 240, S.az || 0)); if (S.k >= 12) { if (!S.az) { S.az = car.p.z; S.k = 13; } farther(); } if (S.k == 8) onRoad(car.p.z); });
     car.s = 0; P.car = d.inCar !== false || !nums(d.p, 4) || S.k == 7 || S.k == 8 || S.k > 11; if (P.car) P.p.copy(car.p); else P.p.set(d.p[0], d.p[1] + .02, d.p[2]); P.face = cv.yaw = P.car ? car.face : d.p[3]; osa('asjad', () => { coins.forEach((c, i) => c.o.visible = d.coins?.[i] !== false); card.visible = !!d.kaart; W.update(car.p.z, true); setHand(S.hand); for (const [k, x, y, z] of list(d.loose)) if (INFO[k] && nums([x, y, z], 3)) addLoose(k, x, y, z); drawB(); });
-    osa('stseen', () => sceneCont(Salv.obj(d.kal) ? d.kal : {})); drawTodo(); savT = 4; savN = S.score; toast('Jätkad sealt kus pooleli jäi', 'huge');
+    osa('stseen', () => sceneCont(Salv.obj(d.kal) ? d.kal : {}, list(d.jarel))); drawTodo(); savT = 4; savN = S.score; toast('Jätkad sealt kus pooleli jäi', 'huge');
   }
-  function sceneCont(q) {
+  function sceneCont(q, jarel) {
+    if (S.k < 7 && !P.car) for (const g of crew) if (jarel.includes(g.id)) { g.st = 'jarel'; const [x, z] = korval(g); g.p.set(x, support(x, z), z); g.face = P.face; }
     if (S.k >= 2 && S.k < 4 || S.k == 1) S.w ||= pick(crew);
     if (S.k == 7 || S.k == 8) { car.s = 12; polStart(); }
     if (S.k == 9 || S.k == 10) { car.dead = true; roomAhead(); const a = loc(0, -7); pol.p.copy(a); pol.face = car.face; pol.s = 0; pol.st = 'seis'; pol.g.visible = true; copsOut(); }
