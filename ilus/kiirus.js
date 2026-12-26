@@ -29,7 +29,7 @@ window.ILUS ||= {};
   }
 
   // ---------- budgets
-  const KAUG = { mees: [4.3, 12, 40], loom: [8, 20, 120], auto: [16, 45, 260], asi: [7, 18, 90] }, kaugus = {};
+  const KAUG = { mees: [4.3, 12, 40], loom: [8, 20, 120], auto: [11, 45, 260], asi: [7, 18, 90] }, kaugus = {};
   function eelarve() {
     const t = K.tase, k = K.koorem, q = [.6, .8, 1.15, 1.6][t] * [1, .8, .62, .48][k]; for (const n in KAUG) kaugus[n] = KAUG[n].map((d, i) => i == 2 && n != 'mees' ? d * Math.min(1, .6 + q * .4) : d * q);
     K.saast = [1, .75, .55, .4][k]; K.varjuSamm = [3, 2, 1, 1][t] + k; K.varjuSuurus = [1024, 1536, 2048, 2048][t]; K.kolmnurki = Math.round([12e4, 22e4, 45e4, 9e5][t] * [1, .75, .55, .4][k]); K.proove = [.5, .7, 1, 1][t] * [1, .9, .75, .6][k]; K.ruudud = t > 1 && !k ? 2 : 1; for (const f of kuulajad) try { f(); } catch (e) { console.warn('kiirus', e); }
