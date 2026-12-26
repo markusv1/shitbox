@@ -97,12 +97,13 @@ Lugu(G => {
     ok: () => kodus() || !W.tuba && !P.car && A.kaugel(...UKS) < 5 };
 
   // ---------- 8: four nails, one kick
-  const panek = { id: 'panek', todo: () => !kodus() ? 'vii uks sisse, esimene uks vasakul' : (o().n || 0) < 4 ? `naeluta uks ette, ${o().n || 0}/4` : 'imetle ust', mark: () => mToas(-5.9, F + 1, -3.2, 'UKSEAUK'),
-    start() { A.lava(); const q = o(); q.uks ||= 'paris'; q.n ??= 0; if (q.n < 4) G.setHand('v1uks'); else if (!q.lopp) this.finaal(); }, cont() { this.start(); },
+  let uuesti = false; // the last talk after Jätka: said when he is in the flat, not in the street
+  const panek = { id: 'panek', todo: () => !kodus() ? (o().n || 0) > 3 ? 'mine Alxi juurde tagasi' : 'vii uks sisse, esimene uks vasakul' : (o().n || 0) < 4 ? `naeluta uks ette, ${o().n || 0}/4` : 'imetle ust', mark: () => mToas(-5.9, F + 1, -3.2, 'UKSEAUK'),
+    start() { A.lava(); const q = o(); q.uks ||= 'paris'; q.n ??= 0; uuesti = q.n > 3 && !q.lopp; if (q.n < 4) G.setHand('v1uks'); }, cont() { this.start(); },
     opts(l) { const q = o(); if (q.n > 3 || !ligi(-5.7, -3.2, 2.6)) return; if (!A.nool) return l.unshift(op('ette', 'Pane uks auku', () => { G.setHand(null); G.fx('hit'); A.alusta('nael ' + (q.n + 1), { v: .75 }); if (KO().uks && !KO().uks.pysti) KO().uks.tosta(); A.jutt([['sult', 'vasakult viltu'], ['X', 'maja on viltu, uks on ainus sirge asi siin']]); }));
       l.unshift(op('nael', 'Löö nael', () => { if (A.tabas()) { q.n++; G.fx('hit'); G.fx('clank'); G.puff(P.p.clone().setY(P.p.y + 1.2), 4, 0xffd23f, { sp: 1.5, up: 1.5, s: .03 }); if (q.n > 3) { A.noolAra(); G.add(120, `${A.UKSED[q.uks][0]} on ees`); this.finaal(); } else { A.jutt([['sult', ['ilus. see läks mu seina ka', 'kolmandaks võta vasak käsi', 'veel üks ja ma saan vist magama'][q.n - 1]]]); A.alusta('nael ' + (q.n + 1), { v: .75 + q.n * .22, siht: [[.55, .74], [.2, .36], [.62, .76]][q.n - 1] }); } } else { G.fx('ow'); G.say(P, pick(['AI PÖIAL', 'MU KÜÜS', 'see oli luu', 'NAEL ON SÕRMES']), 1.8); } })); },
     finaal() { const q = o(); q.lopp = 0; A.jutt([['X', 'see on ilusam kui mu eelmine elu'], ['A', 'kus võti on'], ['X', 'mis võti'], ['sult', 'me oleme sees. uks on lukus. väljastpoolt'], ['B', 'kes selle nii pani'], ['X', 'liigu eest'], () => { G.fx('hit'); G.fx('smash'); KO().uks?.kuku(); P.v.z += 1; q.w = 0; }, ['sult', 'üksteist sekundit. uus rekord'], ['A', 'no vähemalt teame kes seekord'], ['X', 'KEEGI EI TEA MIDAGI. tõsta üles'], () => { KO().uks?.tosta(); G.fx('hit'); q.lopp = 1; q.w = 0; }]); },
-    tick(dt) { const q = o(); if (q.n > 3 && kodus()) { q.w = (q.w || 0) + dt; if (q.w > 45) q.lopp = 1; } /* walking out, the last talk waits like the others */ }, ok: () => o().n > 3 && o().lopp == 1 };
+    tick(dt) { const q = o(); if (uuesti && kodus()) { uuesti = false; this.finaal(); } if (q.n > 3 && !uuesti && kodus()) { q.w = (q.w || 0) + dt; if (q.w > 45) q.lopp = 1; } /* walking out, the last talk waits like the others */ }, ok: () => o().n > 3 && o().lopp == 1 };
 
   return { id: 'uksemees', nimi: 'Kes ukse sisse lõi', sammud: [jalg, tunnistajad, tallad, rada, king, uus, kanna, panek], jata() { if (KO().uks && !KO().uks.pysti) KO().uks.tosta(); A.puhas(); }, lopp() { A.puhas(); } };
 });
