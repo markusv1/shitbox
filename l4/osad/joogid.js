@@ -243,7 +243,7 @@
     }
     const saabVeel = v => G.S.hand == 'laua' || v.o.tasuta, pits = (kes, nimi, o = {}) => voor(kes, nimi, { yks: 1, ...o });
 
-    const api = { riiul, pits, voor: (k, n, o) => voor(k, n, o), kaes, anna, mall, joodud, loe, kas: () => !!V, nimi: NIM, osa: OSA, lauad, puista, otsi };
+    const api = { riiul, pits, voor: (k, n, o) => voor(k, n, o), kaes, anna, mall, pime: () => !!B, joodud, loe, kas: () => !!V, nimi: NIM, osa: OSA, lauad, puista, otsi };
     G.varu.jook = api;
     const varu2 = () => { const s = G.S; if (!s.jook || !s.jook.r) s.jook = { ...uus(), ...s.jook }; }, uus = () => ({ laua: 0, longero: 0, beer: 0, monster: 0, berry: 0, pits: 0, antud: 0, napp: 0, mall: 0, mons: 0, pudel: 10, paev: 1, kell: null, aeg: 0, r: {}, m: {} });
     const reis = () => { V = null; B = null; hilis = null; vP = null; laudur.length = 0; uni.style.opacity = 0; uni.style.background = ''; uni.textContent = ''; if (P.kiirus === 1.45) P.kiirus = 0; pooL = []; poX = 1e9; for (const L of lauad.values()) L.uus = 1; };
