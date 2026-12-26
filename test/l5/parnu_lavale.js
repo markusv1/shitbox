@@ -5,7 +5,7 @@ module.exports = {
     const M = () => game.G.varu.lovimang;
     const samm = mang => async (T, G) => {
       if (M()?.nyyd) { await mang?.(T, G, M().nyyd); await T.oota(.1); return; }
-      for (const q of [/Roni üle/, /Räägi turvamehega/, /Võta kaablirull/, /Tõmba kaablit/, /Pista kaabel/, /Tõmba juhe/, /Näita end/, /Astu tantsuduelli/, /Viska end/, /Võta pult/, /Mine puldi/, /Roni lavale/, /Hüppa rahva/, /Jookse lava/, /Tõuse püsti/, /Saa raskemaks/, /Tõmba Kerb/, /Tee pits/]) if (T.vajuta(q)) return;
+      for (const q of [/Roni üle/, /Räägi turvamehega/, /Võta kaablirull/, /Pista kaabel/, /Tõmba juhe/, /Näita end/, /Astu tantsuduelli/, /Viska end/, /Võta pult/, /Mine puldi/, /Roni lavale/, /Hüppa rahva/, /Jookse lava/, /Tõuse püsti/, /Saa raskemaks/, /Tõmba Kerb/, /Tee pits/]) if (T.vajuta(q)) return;
       if (M()?.raagib) { await T.oota(1); return; }
       if (!G.P.sc) await T.margile(1.2); await T.oota(1);
     };
@@ -13,7 +13,7 @@ module.exports = {
     const rutm = nupp => async (T, G, q) => { for (let n = 0; n < 1600 && M().nyyd === q; n++) { const k = q.vaja; if (k >= 0) { T.vajuta('lm:g' + nupp(k)); G.step(.15); } else G.step(.04); if (n % 40 == 0) await T.oota(.04); } };
     const vahel = async (T, G, q) => { T.vajuta('lm:g' + (1 - q.v)); };
     return {
-      aed: samm(), kaabel: samm(),
+      aed: samm(), kaabel: samm(rutm(k => k)),
       duell: samm(rutm(k => k)),
       kanne: samm(async (T, G, q) => {
         for (let n = 0; n < 40 && M().nyyd === q; n++) {
