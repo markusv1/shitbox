@@ -35,6 +35,9 @@ void main() { ivec2 g = ivec2(gl_FragCoord.xy), m = textureSize(tA, 0) - 1; vec4
 
   const KOOND = YHINE + `uniform sampler2D tC, tD, tA, tN; uniform sampler2DShadow tS, tF, tU; uniform mat4 uS, uF, uU; uniform mat3 uIV; uniform vec3 uCam, uPaike, uTaevas, uMaa, uSuund, uYles, uAlla, uPvV; uniform vec2 uE, uUdu; uniform vec4 uP; uniform float uAeg, uOo, uSees, uMaaY, uTx, uTxF, kV, kS, kL, kM, kP, kT; uniform vec2 uSuurus;
 const float PI = 3.14159;
+// the normal of the face this pixel is on: of the two sides the one whose next two depths point straight at this one (depth is a straight line on a plane), so folds and edges do not sparkle
+vec3 teravN(vec2 q, vec2 e, float d, vec3 p) { vec2 x = vec2(e.x, 0.), y = vec2(0., e.y); vec4 a = vec4(textureLod(tD, q - x, 0.).x, textureLod(tD, q + x, 0.).x, textureLod(tD, q - x * 2., 0.).x, textureLod(tD, q + x * 2., 0.).x), b = vec4(textureLod(tD, q - y, 0.).x, textureLod(tD, q + y, 0.).x, textureLod(tD, q - y * 2., 0.).x, textureLod(tD, q + y * 2., 0.).x); vec2 h = abs(a.xy * 2. - a.zw - d), v = abs(b.xy * 2. - b.zw - d);
+vec2 r; vec3 dx, dy; if (h.x < h.y) { r = kiir(q - x); dx = p - vec3(r, -1.) * kaugus(a.x, r); } else { r = kiir(q + x); dx = vec3(r, -1.) * kaugus(a.y, r) - p; } if (v.x < v.y) { r = kiir(q - y); dy = p - vec3(r, -1.) * kaugus(b.x, r); } else { r = kiir(q + y); dy = vec3(r, -1.) * kaugus(b.y, r) - p; } return normalize(cross(dx, dy)); }
 vec3 taevas(vec3 r) { return mix(uAlla, uYles, sqrt(clamp(r.y, 0., 1.))); }
 float vari(sampler2DShadow s, vec3 g, float t) { 
 #if TASE < 1
@@ -55,7 +58,7 @@ void main() {
     col += uPvV * (pow(sp, 700.) * 5. + pow(sp, 60.) * .28 + pow(sp, 8.) * .1) * kV * (uP.w > .5 ? 1. : .45) * (1. - uSees);
 #endif
     gl_FragColor = vec4(col, 1.); return; }
-  float Z = kaugus(d, r2); vec3 p = vr * Z, N = normaal(tD, u, uE, p), wp = uIV * p + uCam, wn = normalize(uIV * N); float kaug = length(p), udu = smoothstep(uUdu.x, uUdu.y, Z), sel = 1. - udu, ndv = clamp(-dot(wn, I), 0., 1.);
+  float Z = kaugus(d, r2); vec3 p = vr * Z, N = teravN(u, uE, d, p), wp = uIV * p + uCam, wn = normalize(uIV * N); float kaug = length(p), udu = smoothstep(uUdu.x, uUdu.y, Z), sel = 1. - udu, ndv = clamp(-dot(wn, I), 0., 1.);
   float cl = src.a, seisab = smoothstep(.76, .92, cl), paris = 1. - smoothstep(.3, .45, cl), varv = smoothstep(.56, .6, cl) * (1. - smoothstep(.66, .74, cl)), ule = smoothstep(.72, .92, wn.y);
   // ---- shadows
   float sh = 1., ao = 1., ko = 1., sees = uSees;
@@ -94,12 +97,12 @@ void main() {
 #ifdef TEKS
   float kt = kT * seisab * sel * (1. - vesi) * (1. - klaas * .8); if (kt > .003) {
     vec4 peen = PROOV(.47); vec2 kal = (peen.gb - .5) * 2.; float tume = 1., samm = max(length(gx), length(gy));
-    float tel = smoothstep(1.55, 2.1, alb.r / (alb.g + 1e-3)) * (1. - smoothstep(1.7, 2.3, alb.g / (alb.b + 1e-3))) * seinas * (1. - smoothstep(.35, .5, al)), puu = smoothstep(1.12, 1.4, alb.r / (alb.g + 1e-3)) * smoothstep(1.15, 1.5, alb.g / (alb.b + 1e-3)) * (1. - tel) * (1. - smoothstep(.3, .5, al)), asf = hall * ule * (1. - smoothstep(.3, .42, al)), krohv = seinas * (1. - tel) * (1. - puu) * (1. - roh);
+    float tel = smoothstep(1.55, 2.1, alb.r / (alb.g + 1e-3)) * (1. - smoothstep(1.7, 2.3, alb.g / (alb.b + 1e-3))) * seinas * (1. - smoothstep(.35, .5, al)), puu = smoothstep(1.12, 1.4, alb.r / (alb.g + 1e-3)) * smoothstep(1.15, 1.5, alb.g / (alb.b + 1e-3)) * (1. - tel) * (1. - smoothstep(.3, .5, al)) * (1. - uOo * ule * (1. - sees)), asf = hall * ule * (1. - smoothstep(.3, .42, al)), krohv = seinas * (1. - tel) * (1. - puu) * (1. - roh);
     float laik = (suur.r - .5) * 2., laik2 = (kesk.r - .5) * 2., tera = (peen.r - .5) * 2.;
     // everything gets uneven colour and a fine grain
-    tume += laik * .16 + laik2 * .12 + tera * .14; float kon = .35;
+    float viis = 1. - .75 * sees; tume += (laik * .16 + laik2 * .12 + tera * .14) * viis; float kon = .35 * viis;
     // grass: tufts, dry spots
-    vec4 lib = textureGrad(tN, PO * st * .61, PO * gx * .61, PO * gy * .61); float lk = roh * (1. - krohv); tume += lk * ((lib.g - .5) * 1.5 + (peen.b - .5) * .8 + (lib.r - .5) * .35 + .1); vec3 toon = mix(vec3(1.), vec3(1.2, 1.03, .8), lk * smoothstep(-.4, 1., laik + laik2 * .5)); kal = mix(kal, (lib.gb - .5) * 2.6, lk); kon = mix(kon, .6, lk);
+    vec4 lib = textureGrad(tN, PO * st * .61, PO * gx * .61, PO * gy * .61); float lk = roh * (1. - seinas * .75) * (1. - sees); tume += lk * ((lib.g - .5) * 1.5 + (peen.b - .5) * .8 + (lib.r - .5) * .35 + .1); vec3 toon = mix(vec3(1.), vec3(1.14, 1.02, .82), lk * smoothstep(-.6, 1.2, laik + laik2 * .5)); kal = mix(kal, (lib.gb - .5) * 2.6, lk); kon = mix(kon, .6, lk);
     // asphalt: stones, cracks, patches
     float pragu = (1. - smoothstep(.0, .05 + samm * .3, abs(PROOV(.093).a - .02) )) * smoothstep(.35, .75, suur.r + kesk.r * .3) / (1. + samm * 26.); tume += asf * ((lib.g - .5) * 1.0 + (peen.g - .5) * .5 - tera * .08 - pragu * .4 - laik * .08 - laik2 * .06); kon = mix(kon, .5, asf);
     // snow: soft dunes and sparkles
@@ -107,26 +110,26 @@ void main() {
     // bricks
     if (tel > .01) { vec2 q = st / vec2(.25, .078); float rida = floor(q.y); q.x += mod(rida, 2.) * .5; vec2 f = fract(q), w = vec2(.045, .12), e = max(samm / vec2(.25, .078), .02), a = smoothstep(vec2(0.), w + e, min(f, 1. - f) + e * .35); float vuuk = 1. - a.x * a.y, k = 1. - smoothstep(.12, .7, samm / .078), kivi = fract(sin(dot(floor(q), vec2(12.99, 78.23))) * 437.58); vec3 mort = vec3(1.25, 1.55, 1.75) * .92; toon = mix(toon, mix(mix(vec3(1.), vec3(1.1, .86, .78) * (.72 + .55 * kivi), .8), mort, vuuk), tel * k); kal = mix(kal, kal * .6 + vec2(sign(.5 - f.x) * (1. - a.x), sign(.5 - f.y) * (1. - a.y)) * -1.1, tel * k); kon = mix(kon, .5, tel); }
     // wood: fibres along the boards (the boards themselves are in the models)
-    if (puu > .01) { vec2 k1 = pind ? vec2(1.7, .13) : vec2(.13, 1.7); float syy = textureGrad(tN, st * k1, gx * k1, gy * k1).r - .5; vec2 k2 = k1 * 3.7; syy += .5 * (textureGrad(tN, st.xy * k2 + .3, gx * k2, gy * k2).r - .5); tume += puu * syy * (pind && sees < .5 ? .7 : 1.15); }
+    if (puu > .01) { vec2 k1 = pind ? vec2(.8, .37) : vec2(.13, 1.7); float syy = textureGrad(tN, st * k1, gx * k1, gy * k1).r - .5; vec2 k2 = k1 * 3.7; syy += .5 * (textureGrad(tN, st.xy * k2 + .3, gx * k2, gy * k2).r - .5); tume += puu * syy * (pind ? .55 : 1.15); }
     // plaster: dirt runs down, the foot of the wall is damp
-    vec2 sj = vec2(.31, .022); float jooks = textureGrad(tN, st * sj, gx * sj, gy * sj).r; tume += krohv * ((jooks - .5) * .5 + tera * .1) * (1. - sees * .6); tume *= 1. - krohv * (1. - sees) * .3 * (1. - smoothstep(0., 1.1, wp.y - uMaaY + laik2 * .5));
+    vec2 sj = vec2(.31, .022); float jooks = textureGrad(tN, st * sj, gx * sj, gy * sj).r; tume += krohv * ((jooks - .5) * .5 + tera * .1) * (1. - sees * .85); tume *= 1. - krohv * (1. - sees) * .3 * (1. - smoothstep(0., 1.1, wp.y - uMaaY + laik2 * .5));
     col *= mix(vec3(1.), max(toon * tume, .12), kt); alb *= mix(1., max(tume, .2), kt); vec3 g3 = tT * kal.x + tB * kal.y; n2 = normalize(wn - g3 * kon * kt * .8); kare = tera; }
 #endif
   // ---- wet ground and puddles: only where rain falls
   float lomp = 0., marg = 0.;
 #ifdef MARG
-  { float lai = kesk.r * .55 + suur.r * .75, maas = ule * smoothstep(.93, .985, wn.y) * (1. - smoothstep(1.6, 2.6, abs(wp.y - uMaaY) - Z * .06)) * seisab * (1. - sees) * (1. - lumi) * (1. - vesi) * sel, h = (1. - .45 * roh) * mix(.45, 1., hall) * (1. - .6 * smoothstep(35., 110., Z)); marg = maas * h * min(1., kM * 1.6); float lavi = mix(.92, .67, kM) + .1 * (1. - hall); lomp = maas * smoothstep(lavi, lavi + .07 + min(jalg * .6, .1), lai) * (1. - roh * .5) * mix(1. - smoothstep(25., 70., Z), 1., hall) * smoothstep(0., .12, kM);
+  { float lai = kesk.r * .55 + suur.r * .75, maas = ule * smoothstep(.93, .985, wn.y) * (1. - smoothstep(1.6, 2.6, abs(wp.y - uMaaY) - Z * .06)) * seisab * (1. - sees) * (1. - lumi) * (1. - vesi) * sel, h = (1. - .45 * roh) * mix(.45, 1., hall) * (1. - .6 * smoothstep(35., 110., Z)); marg = maas * h * min(1., kM * 1.6); float lavi = mix(.92, .67, kM) + .1 * (1. - hall); lomp = maas * smoothstep(lavi, lavi + .07 + min(jalg * .6, .1), lai) * (1. - roh * .75) * mix(1. - smoothstep(25., 70., Z), 1., hall) * smoothstep(0., .12, kM);
     float pime = mix(1., mix(.7, .5, lomp), marg); col *= mix(1., pime, 1. - .3 * roh); col = mix(col, col * vec3(.86, .93, 1.), marg * .4); n2 = normalize(mix(n2, wn, lomp * .97)); n2 = normalize(n2 + vec3(kesk.g - .5, 0., kesk.b - .5) * .03 * lomp); }
 #endif
   if (vesi > .01) { vec2 q = wp.xz; vec4 a = texture2D(tN, q * .16 + uAeg * vec2(.011, .007)), b = texture2D(tN, q.yx * .43 - uAeg * vec2(.017, .012)); n2 = normalize(n2 + vec3(a.g + b.g - 1., 0., a.b + b.b - 1.) * .3 * vesi * max(kP, max(kL, kV))); }
   // ---- new light over the old one
   float n1 = max(dot(n2, uSuund), 0.); vec3 am2 = mix(uMaa, uTaevas, n2.y * .5 + .5); float ks = 1., ka = 1.; vec3 sv = uPaike, av = am2;
 #ifdef VALG
-  float oma = 1. - .55 * (1. - seisab); sv *= mix(vec3(1.), vec3(1.34, 1.2, 1.0), kV * oma * (1. - lumi * .8)); av *= mix(vec3(1.), vec3(.74, .82, .98), kV * oma * (1. - sees * .8) * (1. - .55 * uOo));
+  float oma = 1. - .55 * (1. - seisab); sv *= mix(vec3(1.), vec3(1.34, 1.2, 1.0), kV * oma * (1. - lumi * .8)); av *= mix(vec3(1.), vec3(.82, .88, .99), kV * oma * (1. - sees * .8) * (1. - .55 * uOo));
 #endif
   float vk = min(1., kS * 1.25), sv1 = mix(1., min(sh, ko), vk), sr = uPaike.g / (uPaike.g + am2.g + 1e-3); av *= 1. - (1. - min(sh, ko)) * kS * .5 * sr * (1. - sees); amb *= 1. - (1. - min(sh, ko)) * kS * .35 * sr; vec3 L1 = av * ao + sv * n1 * sv1 * mix(1., ao, .3); vec3 suhe = L1 / max(L0, vec3(.02)); if (paris > .5) suhe = (amb * ao + uPaike * ndl * sv1) / max(L0, vec3(.02)); float hel = smoothstep(1.1, 2.2, hele(col)); col *= mix(vec3(1.), clamp(suhe, 0., 2.5), sel * (1. - hel * .8));
   // ---- mirrors
-  float fr = pow(1. - clamp(-dot(n2, I), 0., 1.), 5.); vec3 R = reflect(I, n2); R.y = max(R.y, wn.y > .7 ? .02 : -1.); float pm = 0.; vec3 pt = vec3(1.);
+  float fr = pow(1. - clamp(-dot(n2, I), 0., 1.), 5.); fr = min(fr, mix(.3, 1., max(seisab, varv))); vec3 R = reflect(I, normalize(mix(n2, wn, ule * .85 * (1. - vesi)))); R.y = max(R.y, wn.y > .7 ? .02 : -1.); float pm = 0.; vec3 pt = vec3(1.);
 #if defined(PEEG) || defined(MARG) || defined(LAIG)
   float p1 = min(1., max(kP, max(kM * .7 * max(lomp, marg), kL * .8 * max(klaas, max(varv, vesi)))) );
   float liik = 1. - seisab, sile = hall * ule * (1. - lumi) * (1. - smoothstep(.55, .85, al));
@@ -134,7 +137,7 @@ void main() {
   if (pm > .004) { vec3 rc = ymbrus(R, sees);
 #ifdef SSR
     if (kP > 0. && Z < 60.) { vec3 vR = R * uIV, x = p + N * (.01 + Z * .002); float s = .1 + Z * .02, t = 0., leid = 0.; vec2 y = u; float s0 = s; for (int i = 0; i < NSSR; i++) { t += s; vec3 k = x + vR * t; if (k.z > -.05) break; y = vec2(k.x / uK.x, k.y / uK.y) / -k.z * .5 + .5; if (y.x < 0. || y.x > 1. || y.y < 0. || y.y > 1.) break; float z = koht(tD, y).z - k.z; if (z > 0. && z < s * 1.6 + .25) { leid = 1.; break; } s *= KASV; }
-      if (leid > .5) { float a = t - s, b = t; for (int i = 0; i < 5; i++) { float m = (a + b) * .5; vec3 k = x + vR * m; y = vec2(k.x / uK.x, k.y / uK.y) / -k.z * .5 + .5; if (koht(tD, y).z > k.z) b = m; else a = m; } vec2 f = smoothstep(vec2(0.), vec2(.09, .06), min(y, 1. - y)); rc = mix(rc, min(textureLod(tC, y, 0.).rgb, 4.), f.x * f.y * min(1., kP * 1.8) * (1. - smoothstep(40., 60., Z))); } }
+      if (leid > .5) { float a = t - s, b = t; for (int i = 0; i < 5; i++) { float m = (a + b) * .5; vec3 k = x + vR * m; y = vec2(k.x / uK.x, k.y / uK.y) / -k.z * .5 + .5; if (koht(tD, y).z > k.z) b = m; else a = m; } float jaak = koht(tD, y).z - (x + vR * b).z; vec2 f = smoothstep(vec2(0.), vec2(.09, .06), min(y, 1. - y)) * (1. - smoothstep(.15, .5, abs(jaak) / (1. + t * .1))); rc = mix(rc, min(textureLod(tC, y, 0.).rgb, 4.), f.x * f.y * min(1., kP * 1.8) * (1. - smoothstep(40., 60., Z))); } }
 #endif
     col = mix(col, rc, clamp(pm, 0., .95)); }
 #endif
