@@ -7,6 +7,7 @@ Osa(G => {
   const KEELAB = {
     mendid: R('mendid on sabas, kes siis magab | politsei taga, silmad lahti'), ise: R('see sõit ongi ülesanne, silmad lahti | seda peab ise sõitma, vabandust | maga pärast, praegu sõida'),
     teed: R('sinna ei vii ükski tee, isegi mitte halb | tee sinna on veel ehitamata, lint on juba lõigatud'), vesi: R('siht on vees ja see auto ei uju | sinna sõidab ainult kala'), paak: R('paak on tühi, unes ka ei sõida'), ligi: R('see on siinsamas, isegi silm ei jõua kinni vajuda'),
+    ootab: R('kaart alles tuleb, keera seniks külge | keegi otsib alles kaarti, proovi kohe uuesti'),
     kadus: R('juht keeras ringi ja ärkasid samas kohas | keegi ei leidnud teed üles, sama koht')
   };
   // R: the one at the wheel, M: another one, P: he himself, A: the car
@@ -36,7 +37,7 @@ Osa(G => {
   const lopp = () => { if (s) { s.valmis?.(); s = null; } soov = null; kast.hidden = true; };
   setInterval(() => { if (s && s.S !== G.S) lopp(); else if (s) kast.hidden = G.S.mode != 'play'; }, 200);
 
-  const sobib = m => m > KAUGE && P.car && !P.sc && !P.lend && !P.drink && !s && !G.siire && !G.cine && !W.ilm && !W.tuba && !G.car.oma && !G.car.touks && G.car.liik != 'touks' && !(G.car.uju > 0) && !G.varu.vaikus && !G.varu.nupud?.kuseb;
+  const sobib = m => m > KAUGE && P.car && !P.sc && !P.lend && !P.drink && !s && !G.siire && !G.cine && !W.ilm && !W.tuba && !G.varu.lada?.soidab && !G.car.oma && !G.car.touks && G.car.liik != 'touks' && !(G.car.uju > 0) && !G.varu.vaikus && !G.varu.nupud?.kuseb;
   function miks() {
     const l = G.S.lugu, q = G.lugu1?.sammud?.[l?.i]; if (G.varu.politsei?.taga) return uus(KEELAB.mendid); if (q && (q.magama === false || ISE[l.id]?.test(q.id)) || G.S.hand == 'r1tort') return uus(KEELAB.ise);
     if (G.car.id == 'volvo' && G.S.volvo?.kytus <= 0) return uus(KEELAB.paak); return '';
@@ -84,7 +85,7 @@ Osa(G => {
   return {
     id: 'magama', start: lopp, cont: lopp, quiet: () => !!s,
     tick(dt) {
-      if (s) return samm(dt); if (!soov) return; if (soov.S !== G.S || !sobib(1e9)) return void (soov = null); const j = juht(), q = j?.siht, m = j?.autoga; soov.t += dt; if (q && H(q.x - soov.x, q.z - soov.z) < 90 && m) { const v = soov; soov = null; if (m.ei) return G.toast(uus(KEELAB.teed), 'bad'); if (m.m < KAUGE) return G.toast(uus(KEELAB.ligi), 'bad'); alusta(v, m.m); } else if (soov.t > 4) { soov = null; G.toast(uus(KEELAB.teed), 'bad'); }
+      if (s) return samm(dt); if (!soov) return; if (soov.S !== G.S || !sobib(1e9)) return void (soov = null); const j = juht(), q = j?.siht, m = j?.autoga; soov.t += dt; if (q && H(q.x - soov.x, q.z - soov.z) < 90 && m) { const v = soov; soov = null; if (m.ei) return G.toast(uus(KEELAB.teed), 'bad'); if (m.m < KAUGE) return G.toast(uus(KEELAB.ligi), 'bad'); alusta(v, m.m); } else if (soov.t > 12) { soov = null; G.toast(uus(KEELAB.ootab), 'bad'); } /* the map of the streets has not come yet */
     },
     opts(o) { const j = P.car && juht(), q = j && j.siht; if (!q || q.liik == 'pakub' || !sobib(j.maa(q)) || o.some(n => /^(Sõida |Pane Pärnu|Keri linnast)/.test(n.label))) return; /* a story's own way of leaving the drive out goes before this */ o.push({ ...G.op('magama', 'Maga sihtkohani', () => mine({ x: q.x, z: q.z })), jrk: 1.9, lopp: 1 }); }
   };

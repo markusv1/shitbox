@@ -171,7 +171,7 @@
     biitseps: { nimi: 'biitseps', x: -23.4, z: -17.2, a: H, w: 4.8, kohad: [[-23.4, -16, H], [-23.4, -18.4, H]], cam: [-.7, .1, 3], eye: 1.25, dz: 0, nupp: 'Kõverda', tee: 'Kõverda biitsepsit', kg: 60, vaata: [[-20.6, -15, -H], [-20.6, -17, -H], [-20.6, -19, -H], [-21.4, -13.6, PI]] }
   };
   let K0 = null, koht = {}, H0 = null, rongas = null, kell = 0, poistel = 0, isik = {}, kottid = [], lint = null; const TREENIB = {};
-  const G = () => K0.G, S = () => K0.o, pick = l => l[Math.random() * l.length | 0];
+  const G = () => K0.G, S = () => K0.o, pick = l => l[Math.random() * l.length | 0], jark = {}, kord = id => { const l = jark[id] ||= []; if (!l.length) l.push(...POISID[id].slice().sort(() => Math.random() - .5)); return l.pop(); }; // every line of his once before any comes again
   // a place of the frame in the city
   const linna = (x, y, z, a = 0) => { const q = V(x, y, z); K0.g.updateWorldMatrix?.(true, false); q.applyMatrix4(K0.g.matrixWorld); const d = V(Math.sin(a), 0, Math.cos(a)).transformDirection(K0.g.matrixWorld); return { x: q.x, y: q.y, z: q.z, a: Math.atan2(d.x, d.z) }; };
   const utle = (o, s, t) => { try { o && G().say(o, s, t); } catch { G().toast?.(s); } };
@@ -222,10 +222,10 @@
   const ise = (id, g) => { if (id == 'planche') return 1; const u = jaks(id, g.id); return (.5 - .5 * Math.cos(kell * (.8 + 1.8 * u))) * (.4 + .6 * u); };
   // the boys: one of them now and then takes a free place. Torja for real, the others for show
   function poisid() {
-    const g = G(); if (!g.crew || !g.go || g.P?.sc && !H0) return; const siin = g.crew.filter(c => c.p && (c.m?.g?.visible ?? true) && !c.own); for (const id in TREENIB) { const c = g.crew.find(c => c.id == id), o = TREENIB[id]; if (kell > o.kuni || !c || c.job?.by != ID) { if (koht[o.id]?.kes[o.i] === c) koht[o.id].kes[o.i] = null; if (c) g.vaba?.(c, ID); if (c && Math.random() < .6) utle(c, pick(POISID[id] || ['ma ei tule siia enam']), 2.6); delete TREENIB[id]; } }
+    const g = G(); if (!g.crew || !g.go || g.P?.sc && !H0) return; const siin = g.crew.filter(c => c.p && (c.m?.g?.visible ?? true) && !c.own); for (const id in TREENIB) { const c = g.crew.find(c => c.id == id), o = TREENIB[id]; if (kell > o.kuni || !c || c.job?.by != ID) { if (koht[o.id]?.kes[o.i] === c) koht[o.id].kes[o.i] = null; if (c) g.vaba?.(c, ID); if (c && Math.random() < .6) utle(c, POISID[id] ? kord(id) : 'ma ei tule siia enam', 2.6); delete TREENIB[id]; } }
     if (g.varuRahu || g.varu?.rahu || Object.keys(TREENIB).length >= 3 || !g.P?.p) return; const p = linna(0, HY, -18), P = g.P.p; if (Math.hypot(P.x - p.x, P.z - p.z) > 32 || Math.abs(P.y - p.y) > 2.5) return; const c = siin.filter(c => !TREENIB[c.id] && !c.job && POISID[c.id]).sort((a, b) => (b.id == 'habe') - (a.id == 'habe'))[0]; if (!c) return;
     const kuhu = c.id == 'habe' ? ['lamades', 'trap', 'biitseps', 'louatomme'] : pick([['lamades', 'biitseps'], ['louatomme', 'trap'], ['biitseps', 'planche'], []]); for (const id of kuhu.sort(() => Math.random() - .5)) { if (koht[id].kes[1] || H0?.id == id && H0.i == 1) continue; const [x, z, a] = JOUD[id].kohad[1], q = linna(x, HY, z, a); TREENIB[c.id] = { id, i: 1, kuni: kell + (c.id == 'habe' ? 34 : 17) }; g.go(c, q.x, q.z, { by: ID, face: q.a, tt: 12, on: () => { if (TREENIB[c.id]?.id == id && koht[id]) koht[id].kes[1] = c; }, pose: (m, t) => { const u = g.kus?.sees; if (u !== undefined && (u?.id != ID || u.room != 'saal')) return g.vaba?.(c, ID); KEHA[id](m, kell + 1, ise(id, c), c.id == 'habe' ? 0 : .5); } }); return; }
-    if (Math.random() < .7) utle(c, pick(POISID[c.id]), 2.6);
+    if (Math.random() < .7) utle(c, kord(c.id), 2.6);
   }
 
   // ---------- treadmill and bag
