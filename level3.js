@@ -5,7 +5,7 @@
 {
   const T = THREE, W = World, { scene, boxes, circles, surfaces, ground, mat, M, mesh, cyl } = W, $ = i => document.getElementById(i), V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.random() * a.length | 0], wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), ease = q => { q = clamp(q, 0, 1); return q * q * (3 - 2 * q); }, touch = matchMedia('(pointer:coarse)').matches, sph = (r, a = 9, b = 7) => new T.SphereGeometry(r, a, b);
-  const R = new T.WebGLRenderer({ canvas: $('c'), antialias: !touch, powerPreference: 'high-performance' }); R.setPixelRatio(Math.min(devicePixelRatio, touch ? 1.3 : 1.6)); R.shadowMap.enabled = !touch;
+  const R = new T.WebGLRenderer({ canvas: $('c'), antialias: !touch, powerPreference: 'high-performance' }); window.ILUS?.pilt?.haara(R, 3); R.setPixelRatio(Math.min(devicePixelRatio, touch ? 1.3 : 1.6)); R.shadowMap.enabled = !touch;
   const cam = new T.PerspectiveCamera(66, 1, .08, 600), size = () => { R.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); }; addEventListener('resize', size); size();
   let S, OSAD = []; const P = { p: V(), v: V(), r: .3, h: 1.72, face: 0, ground: true, drink: null, sc: null }, cv = { yaw: 0, pitch: .2, dist: 4.6, cur: 4 }; // P.sc: a part holds the player still, { x, y, z, face, pose(m, t), cam: [yaw, pitch, dist] }
 

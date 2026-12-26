@@ -4,7 +4,7 @@
   const TEST = true, START_EUR = 69, STATION = 3000; // test version: 69 euros straight away
   const T = THREE, W = World, { scene, boxes, surfaces, ground, mat, M, mesh, cyl } = W, $ = i => document.getElementById(i), V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.random() * a.length | 0], wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), touch = matchMedia('(pointer:coarse)').matches, sph = (r, a = 9, b = 7) => new T.SphereGeometry(r, a, b);
-  const R = new T.WebGLRenderer({ canvas: $('c'), antialias: !touch, powerPreference: 'high-performance' }); R.setPixelRatio(Math.min(devicePixelRatio, touch ? 1.3 : 1.6)); R.shadowMap.enabled = !touch;
+  const R = new T.WebGLRenderer({ canvas: $('c'), antialias: !touch, powerPreference: 'high-performance' }); window.ILUS?.pilt?.haara(R, 2); R.setPixelRatio(Math.min(devicePixelRatio, touch ? 1.3 : 1.6)); R.shadowMap.enabled = !touch;
   const cam = new T.PerspectiveCamera(66, 1, .08, 600), size = () => { R.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); }; addEventListener('resize', size); size();
 
   // ---------- state. S.k is the step of the story:
