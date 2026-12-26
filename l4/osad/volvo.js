@@ -73,7 +73,7 @@ Osa(G => {
   }
 
   return {
-    id: 'volvo', seesKa: 1, fresh: () => ({ kytus: .45, km: 0, soe: 0, yl: 0, king: 0, ajad: {}, voite: 0 }), start() { puhas(); jT = 6; }, cont() { puhas(); }, tuut() { tuut?.(); }, karje() { karje?.(); },
+    id: 'volvo', seesKa: 1, fresh: () => ({ kytus: .45, km: 0, soe: 0, yl: 0, king: 0, ajad: {}, voite: 0 }), start() { puhas(); jT = 6; }, cont() { puhas(!!G.S.lugu); /* what the running mission gave him stays in his hand */ }, tuut() { tuut?.(); }, karje() { karje?.(); },
     tick(dt, t) {
       if (nyyd && voi() !== nyyd) puhas(); if (nyyd && G.S.lugu) { tickJutt(dt); tickNool(dt); for (const k in inimesed) tickInim(inimesed[k], dt, t); for (const q of asjad) if (!q.kasitsi && ((q.nt = (q.nt || 0) - dt) < 0 || q.g.visible == !!W.tuba)) { q.nt = .7 + Math.random() * .3; maha(q); } }
       if (roolis()) soida(dt); else f0 = null; lisad(dt);

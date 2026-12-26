@@ -78,7 +78,7 @@
 
     // ---------- 6: praise
     const kiitus = {
-      id: 'kiitus', todo: () => sees() ? 'Ülemus tahab rääkida. oi' : 'Ülemus ootab üleval Onnofis', mark: () => mk(-14.2, -9.3, 'ülemus'), start: algus, cont: algus, tick: muud,
+      id: 'kiitus', todo: () => sees() ? 'Ülemus tahab rääkida. oi' : 'Ülemus ootab üleval Onnofis', mark: () => mk(-14.2, -9.3, 'ülemus'), start: algus, cont() { algus(); if (o().vastus) o().labi = 1; }, tick: muud,
       opts(l) { if (!sees() || o().vastus || kaug(-14.2, -9.3) > 2.4) return; if (!o().algas) { l.push(op('ylemus', 'Räägi ülemusega', () => { o().algas = 1; KO().jutt([[A().ul, 'kes juurutas REEDEL'], [mina() ? 'P' : 'habe', '...'], [A().ul, 'enne kui sa vastad: kogu linn helistas täna võõrastele']], () => { if (G.S.lugu) o().kysib = 1; }); })); return; } if (o().kysib || !KO().raagib()) MULJE.forEach((q, i) => l.push(op('v' + i, q[0][0].toUpperCase() + q[0].slice(1), () => { o().vastus = i + 1; KO().vait(); KO().jutt([['P', q[0]], [A().ul, q[1]], [A().ul, 'inimesed rääkisid esimest korda viie aasta jooksul päriselt'], [A().ul, 'kolmteist kihlust, üks lahutus ja memm sai pitsa. klient on vaimustuses'], ['habe', 'see oligi plaan'], [A().ul, 'palk tõuseb. ja reedeti tohid sa ainult mööblit tõsta'], ...(G.kaasa?.get('virsik') ? [['habe', 'Virsik on nüüd serverikoer. ta hoiab Reedat soojas']] : []), [A().it, 'mul on pakk Haapsalult. seal on kiri: AITÄH VAIKUSE EEST']], () => { if (G.S.lugu) { o().labi = 1; G.cheer(); } }); }))); },
       ok: () => !!o().labi, skip() { o().labi = 1; }
     };
