@@ -13,10 +13,10 @@ Lugu(G => {
   // ---------- the bladder: a bar that stays on the screen
   const riba = M.el('div', 'ppB'), stiil = M.el('style', 'ppS', document.head);
   stiil.textContent = `#ppB{position:fixed;left:calc(8px + env(safe-area-inset-left,0px));top:37%;width:22px;height:24%;border-radius:11px;background:#241811dd;border:2px solid #fff6df;pointer-events:none;z-index:2;overflow:hidden}#ppB i{position:absolute;left:0;right:0;bottom:0;background:#ffd23f}#ppB b{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%) rotate(-90deg);font:700 12px "PT Sans",Arial,sans-serif;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000;white-space:nowrap;display:flex;justify-content:center}
-#ppB[hidden],body:not(.playing) #ppB{display:none}@media(orientation:landscape) and (max-height:500px){#ppB{top:30%;height:25%}}`;
+#ppB[hidden],body:not(.playing) #ppB{display:none}@media(orientation:landscape) and (max-height:500px){#ppB{top:30%;height:25%;left:env(safe-area-inset-left,0px);width:12px;border-width:1px}}`;
   riba.innerHTML = '<i></i><b></b>'; riba.hidden = true;
   let spasm = 0, spAeg = 9;
-  const poisPilt = t => { const p = o().pois || 0; riba.hidden = !!o().pestud; riba.firstChild.style.height = p + '%'; riba.firstChild.style.background = p > 85 ? '#e0503a' : p > 65 ? '#f0a83a' : '#ffd23f'; riba.lastChild.textContent = 'PÕIS ' + Math.round(p) + '%'; riba.style.transform = p > 75 ? `translateX(${(Math.sin(t * 9) * (p - 75) / 8).toFixed(1)}px)` : ''; };
+  const poisPilt = t => { const p = o().pois || 0; riba.hidden = !!(o().pestud || o().tyhi >= 1); riba.firstChild.style.height = p + '%'; riba.firstChild.style.background = p > 85 ? '#e0503a' : p > 65 ? '#f0a83a' : '#ffd23f'; riba.lastChild.textContent = 'PÕIS ' + Math.round(p) + '%'; riba.style.transform = p > 75 ? `translateX(${(Math.sin(t * 9) * (p - 75) / 8).toFixed(1)}px)` : ''; };
   // fills by itself; over the top it leaks and somebody gets ahead. After three leaks it fills half as fast
   const poisTikk = dt => {
     const x = o(); x.pois = Math.min(100, x.pois + dt * (x.lekked >= 3 ? .14 : .3));
