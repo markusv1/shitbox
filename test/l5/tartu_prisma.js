@@ -13,7 +13,7 @@ module.exports = {
         G.key.KeyW = Math.abs(e) < 1.3 || Math.abs(b().v) < 1.5; G.key.KeyA = e > .08; G.key.KeyD = e < -.08;
         if (b().vesi > .2) T.vajuta(/Kühvelda/);
         T.vajuta(/Kummardu/);
-        if (i % 40 == 39) T.vajuta(/vaikides edasi/);
+        if (i % 150 == 149) T.vajuta(/vaikides edasi/);
         await T.oota(.2);
       }
       vabaks(G);
