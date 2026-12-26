@@ -26,7 +26,7 @@ Lugu(G => {
   const lyka = (p, r, tk) => { let dx = 0, dz = 0; for (const [x, z, R] of tk) { const a = p[0] - x, b = p[1] - z, d = Math.hypot(a, b), m = R + r; if (d < m) { const k = (m - d) / (d || 1); p[0] += a * k; p[1] += b * k; dx += a * k; dz += b * k; } } const u = clamp(p[0], -4.7 + r, ida(p[1]) - .1 - r), v = clamp(p[1], -31.5, 33); dx += u - p[0]; dz += v - p[1]; p[0] = u; p[1] = v; return [dx, dz]; };
 
   // ---------- the panel: a slim strip of my own
-  const lina = () => document.getElementById('lmP').getContext('2d'), riba = (g, pealkiri, paremal = '') => { g.clearRect(0, 0, 360, 170); g.fillStyle = '#241811ee'; g.beginPath(); g.rect(0, 0, 360, 98); g.fill(); g.font = '400 17px "Lilita One","Arial Black",sans-serif'; g.textAlign = 'left'; g.fillStyle = '#ffd23f'; g.fillText(pealkiri, 10, 21, 230); g.textAlign = 'right'; g.fillStyle = '#fff6df'; g.fillText(paremal, 350, 21, 110); }, triip = (g, x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); }, sona = (g, t, x, y, c = '#fff6df', s = 13) => { g.font = `700 ${s}px "PT Sans",Arial,sans-serif`; g.textAlign = 'center'; g.fillStyle = c; g.fillText(t, x, y, 340); };
+  const lina = () => { const c = document.getElementById('lmP'); c.style.boxShadow = 'none'; /* only the upper strip is painted: no frame around the empty rest */ return c.getContext('2d'); }, riba = (g, pealkiri, paremal = '') => { g.clearRect(0, 0, 360, 170); g.fillStyle = '#241811ee'; g.beginPath(); g.rect(0, 0, 360, 98); g.fill(); g.font = '400 17px "Lilita One","Arial Black",sans-serif'; g.textAlign = 'left'; g.fillStyle = '#ffd23f'; g.fillText(pealkiri, 10, 21, 230); g.textAlign = 'right'; g.fillStyle = '#fff6df'; g.fillText(paremal, 350, 21, 110); }, triip = (g, x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); }, sona = (g, t, x, y, c = '#fff6df', s = 13) => { g.font = `700 ${s}px "PT Sans",Arial,sans-serif`; g.textAlign = 'center'; g.fillStyle = c; g.fillText(t, x, y, 340); };
   const vaade = f => (cam, dt) => { const [a, b, fov] = f(cam.aspect < 1), A1 = V(...a); cam.position.lerp(A1, cam.position.distanceTo(A1) > 12 ? 1 : Math.min(1, dt * 7)); cam.lookAt(...b); const d = M.purju(); cam.rotateZ(Math.sin(G.t * .8) * d * .06); if (Math.abs(cam.fov - fov) > .05) { cam.fov = fov; cam.updateProjectionMatrix(); } if (G.cv) G.cv.cur = 3; };
   const lahti = (x, z, h) => { const s = P.sc; if (s) s.out = [...Y(x, z), h + A]; M.lase(); };
 
@@ -123,7 +123,7 @@ Lugu(G => {
       vaade: vaade(tall => [Y(tall ? -4.5 : -4.3, 2 + (z - 2) * .3, tall ? 3 : 2.6), Y(ida(2) - .5, 2 + (z - 2) * .5, tall ? 2.9 : 3.1), tall ? 70 : 56]) });
     const paiguta = () => { const p = Y(PX, z), sc = P.sc; if (sc) { sc.x = p[0]; sc.y = p[1]; sc.z = p[2]; sc.face = PI / 2 + A; P.p.set(...p); P.face = sc.face; } };
     G.crew.slice(2).forEach(g => M.peida(g)); /* the draw calls: two listeners are enough */
-    rodu(); paiguta(); G.hiljem(.5, () => G.say({ p: V(...Y(ida(2) - .6, 2, 3.7)), id: 'maimu', jutt: 1 }, 'kell on pool kolm, sa TÕBRAS', 2.4));
+    rodu(); paiguta(); G.hiljem(.5, () => G.say({ p: V(...Y(ida(2) - .6, 2, 3.7)), id: 'maimu', jutt: 1 }, 'mul on homme tööpäev, sa TÕBRAS', 2.4));
     q = M.alusta({
       nimi: 'seer', joon: 1, get z() { return z; }, get hea() { return hea; }, get kohal() { return N.some(n => !n.k && Math.abs(n.t - t) < .14) && uim <= 0; }, get oht() { const e = lendab.find(e => e.k < 1); return e ? e.z : null; },
       tick(dt) {
@@ -149,7 +149,7 @@ Lugu(G => {
     let e = 0, v = 0, s = 0, t = -2, samm = 0, kukk = 0, pilk = 0, pt = 5, ht = 2.5, kaed = 0, jahtu = 0, tekst = '', tt = 0, liigub = 0, q;
     const utle = (a, s2 = 1.7) => { tekst = a; tt = s2; }, cop = () => ({ p: V(...Y(.95, J1 + .9, 1.6)), id: 'pille', jutt: 1 }), lopp = (kuidas) => { if (!q) return; q = null; M.lopp(); lahti(JX, J0 + s, 0); joonOota(); if (kuidas == 'ara') return kaotas('sa jooksid eest ära. joon jäi sinust maha'); if (!kukk) voitis(160, 'kõndisid sirge joone', [() => G.say(cop(), 'kahjuks kaine. või väga osav', 2.6), 2.8, [poisid()[0].id, 'ma polnud ainus kes aitas']]); else kaotas(kukk > 2 ? 'politsei lõi käega. isegi nemad ei jaksa sind' : `sa astusid ${kukk} korda kõrvale. politsei kirjutas üles, mitte midagi, lihtsalt kirjutas`); };
     M.hold({ x: 0, y: 0, z: 0, face: A, pose(m, tt2) { for (const [l, k] of [[m.legL, 0], [m.legR, PI]]) { l.rotation.x = Math.sin(samm + k) * .5 * liigub; l.userData.k.rotation.x = Math.max(0, -Math.cos(samm + k)) * .7 * liigub; } const u = kaed > 0 ? 1.5 : .45 + Math.min(1, Math.abs(e) * 2) * .7; m.armL.rotation.set(0, 0, u - v * .4); m.armR.rotation.set(0, 0, -u - v * .4); m.body.rotation.z = clamp(e * .25 + v * .2, -.35, .35); },
-      vaade: vaade(tall => [Y(JX, J0 + s - (tall ? 3.6 : 3.2), tall ? 3.3 : 2.6), Y(JX, J0 + s + 2.5, .7), tall ? 68 : 54]) });
+      vaade: vaade(tall => [Y(JX, J0 + s - (tall ? 3.6 : 3.2), tall ? 3.3 : 2.6), Y(JX, J0 + s + 2.5, tall ? 1.7 : .7), tall ? 68 : 54]) });
     const paiguta = () => { const p = Y(JX - e, J0 + s), sc = P.sc; if (sc) { sc.x = p[0]; sc.y = p[1]; sc.z = p[2]; sc.face = A; P.p.set(...p); P.face = A; } };
     paiguta(); G.say(cop(), 'kodanik. kõndige mööda joont, palun', 2.6);
     q = M.alusta({
@@ -218,12 +218,12 @@ Lugu(G => {
   const kokku = samm('kokku', {
     todo: () => 'loe kihlveod kokku', koht: [-1.4, -23.6], nupp: () => 'Tee kokkuvõte',
     paigal() { seis([[-.4, -22.4, -2.6], [-3, -22.6, 2.4], [-.2, -24.8, -1.3], [-1.8, -21.9, PI]]); },
-    mang() { const v = o().voite || 0, n = (o().kantud || []).length; M.paber({ nimi: 'RÜÜTLI KIHLVEOD', read: [['võidetud kihlvedusid', `${v}/4`], ['häbiasju seljas', String(n)], ['kärust välja lennanud', 'keegi'], ['Maimu number', v > 2 ? 'peaaegu' : 'ei'], ['pink', 'uues kodus'], ['arve kirjutas', 'Kak']], nupp: 'Pane arve ära', fn: () => M.jutt([[poisid()[0].id, v >= 3 ? 'sa oled täna kuningas. homme jälle sina' : v ? 'keskmine õhtu. keegi ei surnud' : 'sa kaotasid kõik. sellest tuleb laul'], [poisid()[1].id, 'kihla et me ei jõua koju'], ['P', 'seda ma vastu ei võta']], () => { G.add(100, 'pidasid Rüütli kihlveod vastu'); o().f = 'valmis'; }) }); return M.nyyd; }
+    mang() { document.getElementById('lmP')?.style.removeProperty('box-shadow'); const v = o().voite || 0, n = (o().kantud || []).length; M.paber({ nimi: 'RÜÜTLI KIHLVEOD', read: [['võidetud kihlvedusid', `${v}/4`], ['häbiasju seljas', String(n)], [(ROLL().soitja.id == 'boge' ? 'Boge' : 'Kerbi') + ' põlved', 'kadunud'], ['Maimu number', v > 2 ? 'peaaegu' : 'ei'], ['pink', 'uues kodus'], ['arve kirjutas', 'Kak']], nupp: 'Pane arve ära', fn: () => M.jutt([[poisid()[0].id, v >= 3 ? 'sa oled täna kuningas. homme jälle sina' : v ? 'keskmine õhtu. keegi ei surnud' : 'sa kaotasid kõik. sellest tuleb laul'], [poisid()[1].id, 'kihla et me ei jõua koju'], ['P', 'seda ma vastu ei võta']], () => { G.add(100, 'pidasid Rüütli kihlveod vastu'); o().f = 'valmis'; }) }); return M.nyyd; }
   });
 
   return {
     id: 'tartu_ruutlioo', nimi: 'Rüütli kihlveod',
     sammud: [kihlvedu, karuSamm, seer, joon, pinkSamm, kokku],
-    lopp() { koristaja?.(); M.kinni(); for (const k of Object.keys(asjad)) ara(k); for (const q of kantud) q.removeFromParent(); kantud = []; naine = null; G.varu.vait = G.varu.rahu = false; }
+    lopp() { koristaja?.(); M.kinni(); document.getElementById('lmP')?.style.removeProperty('box-shadow'); for (const k of Object.keys(asjad)) ara(k); for (const q of kantud) q.removeFromParent(); kantud = []; naine = null; G.varu.vait = G.varu.rahu = false; }
   };
 });

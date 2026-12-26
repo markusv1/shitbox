@@ -33,7 +33,7 @@
         tegu('vait', x - 1.3, z - .5, 'Maksa et lõpetaks (2 €)', () => { const g = G(); if (!g.maksa(2)) return g.say(m, 'ilma rahata tuleb pikk versioon', 2.4); vaikne = T0 + 40; utle(m, 'vait', ['kokkulepe. nelikümmend sekundit', 'aitäh. tean oma väärtust', 'vaikus on minu parim lugu']); pt('vait', 40, 'ostsid linnale vaikuse'); }, { on: () => T0 >= vaikne }); }
 
       // väljaku otsa lahtised asjad: koonused pähe, pink sõbraga, käru sõiduks
-      asi('koonus', -2.6, 35, 0); asi('koonus', -2.2, 35.7, 1); asi('pink', -2, 45, H2); asi('kary', 2.3, 44, -.8);
+      asi('koonus', -2.6, 35, 0); asi('pink', -2, 45, H2); asi('kary', 2.3, 44, -.8);
       inim(.9, 43, -2.7, 'pruutneitsi Grete', ['pruut kadus kell üksteist. otsin edasi kell kaksteist', 'mul on üks king. see on plaan', 'ära küsi lindi kohta'], { top: 0xd86a9a, female: 1, hair: 0x6a3a1a, age: 28 });
       { const S = vorm(1, maa(1, 47) + .01, 47); S.k(.5, .02, .5, 0, 0, 0, tume); for (let i = -2; i <= 2; i++) S.k(.04, .01, .46, i * .09, .02, 0, 0x8a8a8e); }
       tegu('mündid', 1, 47, 'Viska münt õnne peale (1 €)', () => { const g = G(); if (!g.maksa(1)) return g.say(g.P, 'õnn jääb ära', 2); g.fx?.('klirin'); g.puff?.(P().p.clone(), 6, 0xffd23f, { sp: 1.5, up: 2.5, s: .05 }); utle(0, 'münt', ['soovisin et opel käivituks', 'soovisin õlut. täpselt nagu eile', 'münt veeres restist alla. aus']); });
@@ -72,7 +72,7 @@
           if (!hoia({ x, z, a: PI, y, kestus: 10, nupp: 'Tõuse tänavalt', eye: .4, cam: [0, .8, 4], out: [x + 1.3, z], pose: m => { m.body.rotation.x = -H2; m.body.position.set(0, .16, .85); for (const [a, s] of [[m.armL, 1], [m.armR, -1]]) a.rotation.set(0, 0, s * 1.3); } })) return; const s = sober(x, z); G().say(s || { p: P().p }, K.pick(['uurimine on alanud', 'ta elas nagu jõi', 'kas ma tohin su jopet']), 2.6); }); }
 
       // lahtised asjad Gildi otsas: prügikast, koonus, mannekeen, jalgratas
-      asi('koonus', 2.6, -37.5, .5); asi('prygikast', 3, -33.6); asi('mannekeen', -2.8, -40, 1.4); asi('jalgratas', 2.8, -48, 0);
+      asi('mannekeen', -2.8, -40, 1.4); asi('jalgratas', 2.8, -48, 0);
     }, tapp: []
   });
 }

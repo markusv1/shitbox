@@ -14,7 +14,7 @@ module.exports = {
     return {
       saapad: samm(async (T, G, q) => { if (await T.oota(8, () => q.vaba || M().nyyd !== q) && M().nyyd === q) T.vajuta(/Anna saapad edasi/); await T.oota(.6); }),
       kraam: samm(), paar: samm(),
-      keel: samm(async (T, G, q) => { if (q.naha) T.vajuta(/Aitab, ma tean/); else T.vajuta('lm:g' + q.oige); }),
+      keel: samm(async (T, G, q) => { if (q.naha) T.vajuta(/Ütlen kohe/); else T.vajuta('lm:g' + q.oige); }),
       lips: samm(),
       aken: samm(async (T, G, q) => { T.vajuta('lm:g' + (1 - q.v)); })
     };

@@ -54,8 +54,8 @@
 
       // lahtised asjad: koonused pähe, pink sõbraga, käru sõiduks, mannekeen tantsuks, redel, toolid
       const asi = (n, X, d, a = 0) => { const [x, z] = koht(X, d); K.asi(n, x, z, a, { y: maa(x, z) }); };
-      asi('koonus', -12697.5, -2.2); asi('koonus', -12696.7, -2.6, .7); asi('koonus', -12642, 1.8);
-      asi('kary', -12731.5, 2.2, 1.9); asi('pink', -12747, -1.8, .15); asi('mannekeen', -12715, -3, .2); asi('redel', -12678.5, 2.8, H2); asi('tool', -12700.6, -.4, 2); asi('tool', -12705.5, .2, -1.1);
+      asi('koonus', -12697.5, -2.2); asi('koonus', -12642, 1.8);
+      asi('kary', -12731.5, 2.2, 1.9); asi('pink', -12747, -1.8, .15); asi('mannekeen', -12715, -3, .2); asi('redel', -12678.5, 2.8, H2);
 
       // inimesed
       const kohta = (X, d, a, nimi, jutt, look, pose) => { const [x, z] = koht(X, d); return inim(x, z, a, nimi, jutt, look, pose); };

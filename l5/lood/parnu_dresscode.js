@@ -6,7 +6,7 @@ Lugu(G => {
   const TEE = [[-12899, 116331], [-12830, 116325], [-12800, 116323], [-12781, 116321], [-12681, 116313], [-12674, 116312], [-12619, 116306]];
   const tee = X => { let i = 1; while (i < TEE.length - 1 && X > TEE[i][0]) i++; const [a, b] = TEE[i - 1], [c, d] = TEE[i]; return [b + (d - b) * (X - a) / (c - a), (d - b) / (c - a)]; };
   // spots on the walls: X along the street, side (-1 north, +1 south), the wall distance used until the real one has been felt for
-  const KOHAD = { b1: [-12795, -1, 4.9], b2: [-12745, 1, 4.9], b3: [-12702, -1, 4.9], b4: [-12676, 1, 4.9], aken: [-12672.6, 1, 4.9], kardin: [-12778, 1, 4.9], parukas: [-12783, -1, 4.9], platu: [-12760.5, 1, 4.9], koidik: [-12716, 1, 4.2] };
+  const KOHAD = { b1: [-12795, -1, 4.9], b2: [-12745, 1, 4.9], b3: [-12702, -1, 4.9], b4: [-12657.5, 1, 5], aken: [-12651.5, 1, 5], kardin: [-12772.3, 1, 4.6], parukas: [-12783, -1, 4.9], platu: [-12760.5, 1, 4.9], koidik: [-12716, 1, 4.2] };
   // a spot: at(u, n) is u metres along the wall (to the right for one looking at it from the street) and n out from it
   const koht = k => {
     const [X, s, m0] = KOHAD[k], [z0, kalle] = tee(X); let m = o().m?.[k];
@@ -34,16 +34,16 @@ Lugu(G => {
     uks(i) {
       const k = 'b' + (i + 1), g = grupp(k), c = [0x2a3a5a, 0x7a2f4a, 0x2f5a3a, 0x1c1c22][i];
       kast(g, 1.3, 2.35, .06, c, 0, 1.17, .03); kast(g, 1.02, 2.1, .04, 0x0e0b09, 0, 1.06, .07); kast(g, .07, .07, .05, 0xd9b35a, .34, 1.05, .1); kast(g, 1.5, .08, .5, 0x6a6560, 0, .02, .25); kast(g, 1.9, .1, .55, c, 0, 2.72, .27);
-      silt(g, i * 2, 2.1, .36, 0, 3.0, .1); silt(g, i * 2 + 1, 1.3, .24, 1.45, 1.75, .09); kast(g, .14, .2, .12, W.mat(0xffe6a8, { emissive: 0xaa8840 }), -.85, 2.3, .08); if (i == 3) silt(g, 8, .9, .17, 0, 1.5, .11);
+      silt(g, i * 2, 2.1, .36, 0, 2.95, .57); if (i == 2) { G.mesh(G.cyl(.21, .16, .36, 10), W.mat(0x8a9298), 1.15, .18, .5, g); G.mesh(G.cyl(.19, .19, .02, 10), W.mat(0x4a90c0), 1.15, .37, .5, g); } silt(g, i * 2 + 1, 1.3, .24, 1.45, 1.75, .09); kast(g, .14, .2, .12, W.mat(0xffe6a8, { emissive: 0xaa8840 }), -.85, 2.3, .08); if (i == 3) silt(g, 8, .9, .17, 0, 1.5, .11);
       const q = koht(k), [x, z] = q.at(-.95, .55), [nimi, look, jutt] = UKSEMEES[i], u = M.inimene({ x, z, y: q.y(-.95, .55), a: q.a, nimi, look, pose: 'seisab' }); u.jutud = jutt; if (i == 3) u.g.visible = false; uksed[i] = u; return g;
     },
     aken() { const a = grupp('aken'); kast(a, .86, .66, .06, 0x54361f, 0, 1.75, .03); kast(a, .7, .5, .04, W.mat(0xffd98a, { emissive: 0xc89040 }), 0, 1.75, .06); kast(a, .22, .14, .14, W.mat(0xffe6a8, { emissive: 0xffd070 }), 0, 2.45, .12); kast(a, .7, .04, .3, 0x8aa0b0, 0, 2.06, .2).rotation.x = .5; kast(a, .5, .35, .4, 0x8a6038, .1, .18, .25); return a; },
-    kardin() { const c = grupp('kardin'); kast(c, 1.2, 1.3, .03, 0x0e0b09, 0, 1.85, .02); kast(c, 1.34, .06, .1, 0x54361f, 0, 2.55, .08); const riie = new T.Group(); for (let i = 0; i < 6; i++) kast(riie, .2, 1.6, .05 + (i % 2) * .04, i % 2 ? 0xc2413a : 0xf0e6cc, -.5 + i * .2, 1.7, .1); c.add(riie); asjad.kardin = riie; return c; },
+    kardin() { const c = grupp('kardin'); kast(c, 1.2, 1.3, .03, W.mat(0x4a5a6a, { emissive: 0x1a2430 }), 0, 1.85, .02); for (const y of [1.18, 1.85, 2.52]) kast(c, 1.34, .08, .07, 0xd8d4cc, 0, y, .03); for (const x of [-.63, 0, .63]) kast(c, .08, 1.42, .07, 0xd8d4cc, x, 1.85, .03); kast(c, 1.34, .06, .1, 0x54361f, 0, 2.55, .08); const riie = new T.Group(); for (let i = 0; i < 6; i++) kast(riie, .2, 1.6, .05 + (i % 2) * .04, i % 2 ? 0xc2413a : 0xf0e6cc, -.5 + i * .2, 1.7, .1); c.add(riie); asjad.kardin = riie; return c; },
     lillekast(k) { const g = grupp(k); kast(g, 1.1, .3, .32, 0x8a5a3a, 0, .75, .18); for (const s of [-.45, .45]) kast(g, .06, .62, .06, 0x54361f, s, .31, .18); for (let i = 0; i < 9; i++) pall(g, .09, i % 2 ? 0x4a7a3a : 0x5a8a42, -.45 + i * .11, .93 + (i % 3) * .03, .18); const t = new T.Group(); g.add(t); if (k == 'parukas') for (let i = 0; i < 7; i++) pall(t, .11, i % 3 ? 0xd8423a : 0xe86a9a, -.3 + i * .1, 1.06 + (i % 2) * .06, .2); else { kast(t, .14, .05, .32, 0xe0569a, .2, 1.08, .24).rotation.set(.1, .5, 0); kast(t, .12, .03, .03, 0x3a1a2a, .2, 1.13, .24).rotation.y = .5; } asjad[k] = t; return g; },
     koidik() { const g = grupp('koidik'); kast(g, .14, 3.2, .14, 0x26262a, 0, 1.6, 0); const t = new T.Group(); for (let i = 0; i < 6; i++) kast(t, .025, .42, .025, 0xf4f4ee, -.07 + i * .028, 1.35, .09).rotation.z = (i - 2.5) * .16; kast(t, .18, .06, .18, 0xf4f4ee, 0, 1.52, 0); g.add(t); asjad.koidik = t; return g; }
   };
   function ehita() {
-    for (const k in KOHAD) { if (ehitatud[k]) continue; const [X, s, m] = KOHAD[k], [z0] = tee(X), z = z0 + s * m; if (Math.hypot(P.p.x - X, P.p.z - z) > 42 || !W.on(X, z)) continue; const g = k[0] == 'b' ? ehita1.uks(+k[1] - 1) : k == 'parukas' || k == 'platu' ? ehita1.lillekast(k) : ehita1[k](); for (const q of g.children) if (q.isGroup) W.sulata(q); ehitatud[k] = g; }
+    for (const k in KOHAD) { if (ehitatud[k]) continue; const [X, s, m] = KOHAD[k], [z0] = tee(X), z = z0 + s * m; if (Math.hypot(P.p.x - X, P.p.z - z) > 42 || !W.on(X, z)) continue; const g = k[0] == 'b' ? ehita1.uks(+k[1] - 1) : k == 'parukas' || k == 'platu' ? ehita1.lillekast(k) : ehita1[k](); const l = g.children.filter(q => q.isGroup); for (const q of l) W.sulata(q); W.sulata(g, new Set(l)); ehitatud[k] = g; /* one draw call for the plain things of a door */ }
   }
   const maha = () => { for (const g of Object.values(ehitatud)) g.removeFromParent(); ehitatud = {}; uksed = []; asjad = {}; M.rahvasAra(); };
   const uks = i => uksed[i] || { p: (() => { const q = koht('b' + (i + 1)), [x, z] = q.at(-.95, .55); return V(x, q.y(), z); })(), g: null, jutt: 1 };
@@ -77,7 +77,7 @@ Lugu(G => {
 
   // first in every opts: the buttons of a running game, hurrying the talk, and a way out of both. True when nothing else is to be offered
   const ees = (l, valja) => { const g = M.opts(l); if (!g && !(M.raagib && M.hoiab)) return false; if (!g) l.push(op('edasi', 'Kuula kiiremini', () => M.kiirusta())); l.push({ ...op('eemale', 'Astu eemale', () => { M.lopp(); lase(); valja?.(); }), lopp: 1 }); return true; };
-  const tyyta = l => { for (let i = 0; i < 4; i++) if (uksed[i]?.g.visible && ligi('b' + (i + 1), 2.4)) l.push({ ...op('tyyta' + i, 'Tüüta uksemeest', () => G.say(uksed[i], pick(uksed[i].jutud), 2.6)), taga: 2 }); };
+  const tyyta = l => { if (!pimeS) for (let i = 0; i < 4; i++) if (uksed[i]?.g.visible && ligi('b' + (i + 1), 2.4)) l.push({ ...op('tyyta' + i, 'Tüüta uksemeest', () => G.say(uksed[i], pick(uksed[i].jutud), 2.6)), taga: 2 }); };
   const hoia = f => { if (M.nyyd || M.raagib) f(); else lase(); };
 
   // ---------- inside is only the doorway and the dark: what matters is what comes out
@@ -87,7 +87,7 @@ Lugu(G => {
   G.item.pdc_roster = ese('loosiröster', g => { kast(g, .36, .22, .2, 0xd8dce0, 0, 0, .15); for (const s of [-.06, .06]) kast(g, .24, .02, .04, 0x1c1c20, 0, .12, .15 + s); for (const s of [-.08, .07]) kast(g, .1, .14, .03, 0xc8903a, s, .17, .15); });
   G.item.pdc_haug = ese('topishaug Arvo', g => { pall(g, .12, 0x6a7a4a, 0, 0, .18).scale.set(3, .8, .6); const s = G.mesh(new T.ConeGeometry(.11, .18, 4), W.mat(0x5a6a3a), -.44, 0, .18, g); s.rotation.z = -PI / 2; kast(g, .16, .04, .02, 0x111111, .24, .04, .26); pall(g, .03, 0xc2413a, .37, -.04, .18); });
   G.item.pdc_mopp = ese('mopp ja moosipurk', g => { G.mesh(G.cyl(.02, .02, 1.1, 6), W.M.wood, -.14, .1, .16, g).rotation.z = .5; for (let i = 0; i < 7; i++) kast(g, .04, .2, .04, 0xc9c4b0, -.44 + i * .03, .58, .14 + (i % 2) * .04); G.mesh(G.cyl(.08, .08, .18, 9), W.mat(0x8a1a3a), .16, 0, .16, g); G.mesh(G.cyl(.085, .085, .03, 9), W.mat(0xd9c23a), .16, .11, .16, g); });
-  const anna = k => { if (G.S.hand != k) G.take(k); };
+  const anna = k => { if (G.S.hand == k) return; if (String(G.S.hand).startsWith('pdc_')) G.setHand(null); G.take(k); };
 
   const todoUks = (i, t) => () => !ligi('b' + i, 30) ? `mine ${['Soku keldri', 'Kaksiktuvi', 'Keelebaari', 'Härra Lipsu'][i - 1]} uksele` : t();
   // every step: the street is built, the clothes are on, the clock stands
@@ -107,7 +107,7 @@ Lugu(G => {
       // his head: eyes on the men or on the phone
       g.fillStyle = '#e8b48e'; g.beginPath(); g.arc(180, 68, 26, 0, 7); g.fill(); g.fillStyle = '#1c1411'; for (const s of [-9, 9]) { g.beginPath(); g.arc(180 + s, vaatab ? 62 : 76, vaatab ? 4 : 2.5, 0, 7); g.fill(); } if (!vaatab) { g.fillStyle = '#7ac0e8'; g.fillRect(170, 86, 20, 13); }
       IDS.forEach((id, i) => { const x = 40 + i * 70; g.fillStyle = i < 4 && i == o().k ? '#ffd23f' : '#fff6df'; g.font = '15px "PT Sans",Arial'; g.fillText(NIMI[id], x, 156); g.fillStyle = '#e0569a'; g.fillRect(x - 14, 132, 28, 6); });
-      const saabas = (x, y) => { g.fillStyle = '#0e0b09'; for (const s of [-13, 5]) { g.fillRect(x + s, y - 20, 9, 20); g.fillRect(x + s, y - 7, 14, 7); } g.strokeStyle = '#ffd23f'; g.lineWidth = 2; g.strokeRect(x - 17, y - 24, 36, 28); };
+      const saabas = (x, y) => { g.fillStyle = '#b8763a'; for (const s of [-13, 5]) { g.fillRect(x + s, y - 20, 9, 20); g.fillRect(x + s, y - 7, 14, 7); } g.strokeStyle = '#ffd23f'; g.lineWidth = 2; g.strokeRect(x - 17, y - 24, 36, 28); };
       const k = o().k || 0; if (lend) { const p = 1 - lend.t; saabas(40 + (k + p) * 70, 134 - Math.sin(p * PI) * 42); } else saabas(40 + k * 70, 134);
     }, nupud: () => [['Anna saapad edasi', () => { if (lend || sv > 0) return; sv = .3; if (vaatab) return vahele(); lend = { t: 1 }; G.fx('swing'); }]] });
   }
@@ -119,7 +119,7 @@ Lugu(G => {
       if (f == 'algus' && ligi('b1', 3.4)) l.push(op('kysi', 'Küsi uksemehelt', () => { o().f = 'jutt'; rivi('b1'); M.jutt([[uks(0), 'kinnised kingad. plätud jäävad randa'], ['P', 'me tulime rannast'], [uks(0), 'siis mine randa tagasi'], ['kerb', 'mul on kirsad. ma olen suvel ka valmis'], ['boge', 'üks paar. viis meest. matemaatika'], [uks(0), 'ma vaatan ainult jalgu. ja telefoni']]); }));
       if (f == 'mang') l.push(op('alusta', 'Alusta saapaketti', () => { rivi('b1'); saapamang(); }));
     },
-    tick() { const q = o(); if (q.f == 'jutt' && !M.raagib) q.f = 'mang'; if (q.f == 'mang' || q.f == 'jutt') hoia(() => rivi('b1', IDS, (m, t, id) => { if (id == IDS[q.k || 0]) m.torso.rotation.x = .25; })); if (q.f == 'sees') sees('Soku kelder\n\nsaun, mitte baar'); if (q.f == 'valjas' && !q.val) { q.val = 1; G.add(90, 'viis meest, üks paar saapaid'); M.jutt([['habe', 'see oli pits pimedas. parim'], ['kerb', 'ma sain oma saapad tagasi. mõlemad vasakud'], ['euro', 'kellegi teise parem on nüüd kuskil pidu panemas'], ['boge', 'ma ei taha teada mis seal sees põranda peal oli'], ['P', 'järgmine']], () => { q.val = 2; }); } if (q.val == 1 && !M.raagib) q.val = 2; },
+    tick() { const q = o(); if (q.f == 'jutt' && !M.raagib) q.f = 'mang'; if (q.f == 'mang' || q.f == 'jutt') hoia(() => rivi('b1', IDS, (m, t, id) => { if (id == IDS[q.k || 0]) m.torso.rotation.x = .25; })); if (q.f == 'sees') sees('Soku kelder on saun. mitte baar'); if (q.f == 'valjas' && !q.val) { q.val = 1; G.add(90, 'viis meest, üks paar saapaid'); M.jutt([['habe', 'see oli pits pimedas. parim'], ['kerb', 'ma sain oma saapad tagasi. mõlemad vasakud'], ['euro', 'kellegi teise parem on nüüd kuskil pidu panemas'], ['boge', 'ma ei taha teada mis seal sees põranda peal oli'], ['P', 'järgmine']], () => { q.val = 2; }); } if (q.val == 1 && !M.raagib) q.val = 2; },
     ok: () => o().f == 'valjas' && o().val == 2 && !M.raagib
   });
 
@@ -157,7 +157,7 @@ Lugu(G => {
     },
     tick() {
       const q = o(); for (const k in ASJAD) if (asjad[k]) asjad[k].visible = false; if (q.f2 == 'kys' || q.f2 == 'uks') { if (ligi('b2', 9)) rivi('b2', [G.who, q.pruut]); else lase(); if (q.f2 == 'kys' && !M.raagib && q.q < KYS.length && !q.kysitud) { q.kysitud = 1; M.jutt([[uks(1), KYS[q.q][0]]]); } if (q.f2 == 'uks' && !M.raagib) q.f2 = 'sees'; }
-      if (q.f2 == 'sees') { if (q.f == 'valjas') { q.f2 = 'valjas'; q.f = ''; } else sees('Kaksiktuvi\n\naasta paari loosimine'); } if (q.f == 'valjas') { q.f2 = 'valjas'; q.f = ''; }
+      if (q.f2 == 'sees') { if (q.f == 'valjas') { q.f2 = 'valjas'; q.f = ''; } else sees('Kaksiktuvis käib aasta paari loosimine'); } if (q.f == 'valjas') { q.f2 = 'valjas'; q.f = ''; }
       if (q.f2 == 'valjas' && !q.val2) { q.val2 = 1; anna('pdc_roster'); G.add(90, 'võitsite aasta paari röstri'); M.jutt([['P', 'võitsime. röstri. mõlemale pool'], [q.pruut, 'lahutusel jääb mulle'], [q.pruut, 'üks mees küsis mu numbrit. ma andsin Gregi oma'], ['habe', 'röster ei mahu pitsi sisse. kasutu']], () => { q.val2 = 2; }); } if (q.val2 == 1 && !M.raagib) q.val2 = 2;
     },
     ok: () => o().val2 == 2 && !M.raagib
@@ -176,7 +176,7 @@ Lugu(G => {
       g.fillStyle = '#ffd23f'; g.font = '20px "Lilita One",sans-serif'; g.fillText(`keelekeerd ${r + 1}/${LAUSED.length}`, 180, 26);
       const d = M.purju(); g.font = '20px "PT Sans",Arial'; const W2 = s.map(x => g.measureText(x + ' ').width), sum = W2.reduce((a, b) => a + b, 0), k = Math.min(1.25, 336 / sum); g.save(); g.translate(180, 84); g.scale(k, k); let x = -sum / 2; s.forEach((w, j) => { g.fillStyle = j < i ? '#b8ff9a' : '#fff6df'; g.textAlign = 'left'; g.fillText(naha > 0 || j < i ? w : '·····', x, Math.sin(t * 2 + j * 2) * (2 + d * 8)); x += W2[j]; }); g.restore();
       g.textAlign = 'center'; g.font = '15px "PT Sans",Arial'; g.fillStyle = '#fff6df'; g.fillText(naha > 0 ? 'jäta meelde' : 'ütle järjekorras', 180, 130); g.fillStyle = '#5aa84a'; g.fillRect(24, 150, 312 * clamp(naha > 0 ? naha / 3.2 : aeg / (kerge() ? 20 : 6.5), 0, 1), 8);
-    }, nupud: () => naha > 0 && !kerge() ? [['Aitab, ma tean', () => { naha = 0; }]] : valik.map((w, j) => [`Ütle „${w}“`, () => { if (j != oige) return kukkus(pick(['seda sõna pole olemas. veel', 'sa ütlesid midagi muud ja ma solvusin', 'kaine inimene nii ei ütle'])); M.toon(400 + i * 90, .14, .12); G.say(P, w, 1); if (++i < s.length) return uus(); o().r = r + 1; M.lopp(); G.fx('big'); G.say(uks(2), pick(['hm. puhas', 'kahtlane, aga läheb', 'kes sind õpetas']), 2.4); }]) });
+    }, nupud: () => naha > 0 && !kerge() ? [['Ütlen kohe', () => { naha = 0; }]] : valik.map((w, j) => [`Ütle „${w}“`, () => { if (j != oige) return kukkus(pick(['seda sõna pole olemas. veel', 'sa ütlesid midagi muud ja ma solvusin', 'kaine inimene nii ei ütle'])); M.toon(400 + i * 90, .14, .12); G.say(P, w, 1); if (++i < s.length) return uus(); o().r = r + 1; M.lopp(); G.fx('big'); G.say(uks(2), pick(['hm. puhas', 'kahtlane, aga läheb', 'kes sind õpetas']), 2.4); }]) });
   }
   const keel = samm({
     id: 'keel', kell: 21.7, todo: todoUks(3, () => ({ mang: 'ütle keelekeerud ära', sees: 'oled sees', valjas: 'vaata mis välja tuli' })[o().f3] || 'Keelebaar: küsi uksemehelt'), mark: () => mark('b3', 'KEELEBAAR'),
@@ -186,7 +186,7 @@ Lugu(G => {
       if (q.f3 == 'algus' && ligi('b3', 3.4)) l.push(op('kysi', 'Küsi uksemehelt', () => { q.f3 = 'jutt'; G.setHand(null); rivi('b3'); M.jutt([[uks(2), 'sisse saab kes on kaine'], ['P', 'aga baar'], [uks(2), 'kaine sisse, purjus välja. nii käib äri'], [uks(2), 'kolm keelekeerdu. üks suu, teised vait']]); }));
       if (q.f3 == 'mang' && !M.raagib && q.r < LAUSED.length) { l.push(op('keel', 'Ütle keelekeerd', () => { rivi('b3'); keelemang(); })); if (!q.pestud) l.push(op('pese', 'Kasta pea ämbrisse', () => { q.pestud = 1; G.S.drunk = Math.max(0, G.S.drunk - 14); G.fx('splash'); G.puff(P.p.clone().setY(P.p.y + 1.6), 20, 0x8ac0e8, { sp: 1.2, up: 1.2, s: .06 }); M.jutt([['P', 'BRRR. nüüd olen kaine kaks minutit'], ['boge', 'meditsiiniliselt vale, aga ilus']]); })); }
     },
-    tick() { const q = o(); if (q.f3 == 'jutt' && !M.raagib) q.f3 = 'mang'; if (q.f3 == 'jutt' || q.f3 == 'mang') hoia(() => rivi('b3')); if (q.f3 == 'mang' && q.r >= LAUSED.length && !M.raagib && !M.nyyd) q.f3 = 'sees'; if (q.f3 == 'sees') { if (q.f == 'valjas') { q.f3 = 'valjas'; q.f = ''; } else sees('Keelebaar\n\nseal räägivad ainult kalad'); } if (q.f == 'valjas') { q.f3 = 'valjas'; q.f = ''; } if (q.f3 == 'valjas' && !q.val3) { q.val3 = 1; anna('pdc_haug'); G.add(100, 'tulite välja haugiga'); M.jutt([['P', 'see on Arvo. ta oli seinal. nüüd ta on meiega'], ['boge', 'surnud umbes 1987. ma ei saa aidata'], ['vargas', 'saiaks ei kõlba. proovisin'], ['habe', 'Virsik sööb ta ära. jäta prillid alles']], () => { q.val3 = 2; }); } if (q.val3 == 1 && !M.raagib) q.val3 = 2; },
+    tick() { const q = o(); if (q.f3 == 'jutt' && !M.raagib) q.f3 = 'mang'; if (q.f3 == 'jutt' || q.f3 == 'mang') hoia(() => rivi('b3')); if (q.f3 == 'mang' && q.r >= LAUSED.length && !M.raagib && !M.nyyd) q.f3 = 'sees'; if (q.f3 == 'sees') { if (q.f == 'valjas') { q.f3 = 'valjas'; q.f = ''; } else sees('Keelebaaris räägivad ainult kalad'); } if (q.f == 'valjas') { q.f3 = 'valjas'; q.f = ''; } if (q.f3 == 'valjas' && !q.val3) { q.val3 = 1; anna('pdc_haug'); G.add(100, 'tulite välja haugiga'); M.jutt([['P', 'see on Arvo. ta oli seinal. nüüd ta on meiega'], ['boge', 'surnud umbes 1987. ma ei saa aidata'], ['vargas', 'saiaks ei kõlba. proovisin'], ['habe', 'Virsik sööb ta ära. koos saepuruga']], () => { q.val3 = 2; }); } if (q.val3 == 1 && !M.raagib) q.val3 = 2; },
     ok: () => o().val3 == 2 && !M.raagib
   });
 
@@ -200,7 +200,7 @@ Lugu(G => {
     id: 'lips', kell: 21.9,
     todo: () => { const l = o().l ||= {}, v = Object.keys(LIPS).filter(k => !l[k]).map(k => LIPS[k][3]); return v.length ? 'Härra Lips: viis lipsu. ' + v.join(', ') : ({ kinni: 'kuula uksemeest' })[o().f5] || 'lipsud ees, mine Härra Lipsu uksele'; },
     mark: () => { const l = o().l || {}; if (!l.koidik) return mark('koidik', 'KÕIDIKUD', .5); if (!l.kardin) { const g = o().pruut; if (g && g != G.who) { const p = G.ALL[g].p; if (Math.hypot(p.x - P.p.x, p.z - P.p.z) > 3.5) return [p.x, p.y + 2.1, p.z, 'PRUUT']; return null; } return null; } if (!l.sokk) return mark('platu', 'SOKK'); return mark('b4', 'HÄRRA LIPS'); },
-    start() { o().l ||= {}; o().pruut ||= IDS.find(i => i != G.who); o().a ||= { kardin: 1, parukas: 1, platu: 1 }; o().f5 ||= ''; anna('pdc_haug'); },
+    start() { o().l ||= {}; o().pruut ||= IDS.find(i => i != G.who); o().a ||= { kardin: 1, parukas: 1, platu: 1 }; o().f5 ||= ''; if (o().f5 == 'kinni') o().f5 = ''; /* closed in the middle of the doorman's words: they are said again */ anna('pdc_haug'); },
     opts(l) {
       if (ees(l)) return; tyyta(l); const q = o(), v = q.l, anna2 = k => { v[k] = 1; G.fx(k == 'kardin' ? 'swing' : 'pick'); G.add(25, LIPS[k][3]); M.jutt(LIPS[k][4]); };
       if (!v.koidik && ligi('koidik', 2.4, .6)) l.push(op('koidik', LIPS.koidik[0], () => anna2('koidik')));
@@ -235,8 +235,8 @@ Lugu(G => {
     },
     tick() {
       const q = o(); if (q.f6 == 'mang' && M.nyyd) aknas(kerbA * .8); else if (q.f6 == 'mang' && real) lase();
-      if (q.f6 == 'sees') { if (q.f == 'valjas') { q.f6 = 'valjas'; q.f = ''; } else sees('Härra Lips, pimedas\n\nkassa on lukus. koristaja mitte'); } if (q.f == 'valjas') { q.f6 = 'valjas'; q.f = ''; }
-      if (q.f6 == 'valjas' && !q.val6) { q.val6 = 1; anna('pdc_mopp'); G.add(120, 'sissemurdmise saak: mopp ja moos'); M.jutt([['kerb', 'tulin uksest välja. seest sai ukse lahti, lihtne'], ['kerb', 'koristaja andis mopi ja moosi. küsis kas ma olen söönud'], ['habe', 'kus pits on'], ['kerb', 'moosipurgis'], ['vargas', 'saiaga moos. täiuslik õhtu'], ['P', 'neli baari ja me võitsime mopi'], ['euro', 'mul on lips. ma ei saa seda ära. rup']], () => { q.val6 = 2; }); } if (q.val6 == 1 && !M.raagib) q.val6 = 2;
+      if (q.f6 == 'sees') { if (q.f == 'valjas') { q.f6 = 'valjas'; q.f = ''; } else sees('kassa on lukus. koristaja mitte'); } if (q.f == 'valjas') { q.f6 = 'valjas'; q.f = ''; }
+      if (q.f6 == 'valjas' && !q.val6) { q.val6 = 1; anna('pdc_mopp'); G.add(120, 'sissemurdmise saak: mopp ja moos'); M.jutt([['kerb', 'tulin uksest välja. seest sai ukse lahti, lihtne'], ['kerb', 'koristaja andis mopi ja moosi. küsis kas ma olen söönud'], ['habe', 'kus pits on'], ['kerb', 'moosipurgis'], ['vargas', 'saiaga moos. täiuslik õhtu'], ['P', 'neli baari ja me võitsime mopi'], ['euro', 'moosi pealt ei saa käibemaksu tagasi. rup']], () => { q.val6 = 2; }); } if (q.val6 == 1 && !M.raagib) q.val6 = 2;
     },
     ok: () => o().val6 == 2 && !M.raagib
   });
