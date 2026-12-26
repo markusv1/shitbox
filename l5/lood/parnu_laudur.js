@@ -218,7 +218,7 @@ Lugu(G => {
   const BAAR = [-17, -24], TURV = [0, -28.5];
   const piduS = samm('pidu', {
     start() { const n = o().konf || 0; o().s = 1; for (const q of turvad || []) joob(q); M.jutt([['euro', `inventuur. turvad said ${n} ${n == 1 ? 'pudeli' : 'pudelit'}. meie saime ülejäänu`], ['boge', 'see on kõrgem maks kui poes'], ['vargas', 'leti juurde. seal võib lahtiselt, keegi ei vaata, saia kõrvale']]); },
-    todo: () => !o().f ? 'mine baari juurde ja vala pitsid' : o().f == 'joo' ? 'pitsid lähevad alla' : o().f == 'turvad' ? 'mine vaata mis turvad teevad' : 'turvad on tööl. omamoodi',
+    todo: () => !o().f ? 'mine baari juurde ja vala pitsid' : o().f == 'joo' ? 'pitsid lähevad alla' : o().f == 'turvad' ? 'mine vaata mis turvad teevad' : o().f == 'lopp' && kaugus(...VARAV) >= 9 ? 'turvad on tööl. mine tagasi nende juurde' : 'turvad on tööl. omamoodi',
     mark: () => !o().f || o().f == 'joo' ? mark(...BAAR, 'baar') : o().f == 'turvad' ? mark(...TURV, 'turvad') : null,
     tick() {
       const s = o(); o().s = 1; for (const q of turvad || []) if (!q.pudel) joob(q);
