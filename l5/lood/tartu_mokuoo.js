@@ -70,7 +70,8 @@ Lugu(G => {
   const klaas = samm({
     id: 'klaas', tekst: () => o().valatud ? 'joo ja kuula' : 'mine leti juurde, küsi ring',
     siht: () => o().valatud ? null : mark(-3.4, -7.4, 1.9, 'LETT'), start() { o().valatud = 0; }, cont() { },
-    nupud(l) { if (!o().valatud && ligi(-3.4, -7.3, 1.5)) l.push(op('ring', 'Küsi ring kogu kambale', () => jutt([['baar', 'ring saab. klaas on üks'], [muud()[1], 'üks v'], ['baar', 'üks puhas. teised on musta elu näinud'], ['P', 'siis käib ringi']], vala))); },
+    nupud(l) { if (!o().valatud && ligi(-3.4, -7.3, 1.5)) l.push(op('ring', 'Küsi ring kogu kambale', () => jutt([['baar', 'ring saab. klaas on üks'], [muud()[1], 'üks v'], ['baar', 'üks puhas. teised on musta elu näinud'], ['P', 'siis käib ringi']], () => { if (A()) vala(); }))); },
+    tick() { if (!A() && M.nyyd) M.lopp(); },
     ok: () => !!o().valatud && !M.raagib && !!A(), skip() { o().valatud = 1; M.lopp(); }
   });
 
