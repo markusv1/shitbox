@@ -1,0 +1,2241 @@
+[
+{
+"r": "põhi",
+"kind": "kirik",
+"name": "Naissaare Maarja kirik",
+"lat": 59.540436,
+"lon": 24.529523,
+"src": "wikidata"
+},
+{
+"r": "põhi",
+"kind": "kirik",
+"name": "Tudu kirik",
+"lat": 59.178256,
+"lon": 26.854308,
+"src": "wikidata"
+},
+{
+"r": "põhi",
+"kind": "kirik",
+"name": "Türi Püha Kolmainu Jumala kirik",
+"lat": 58.808359,
+"lon": 25.415561,
+"src": "wikidata"
+},
+{
+"r": "põhi",
+"kind": "kirik",
+"name": "Käsmu kirik",
+"lat": 59.602538,
+"lon": 25.917764,
+"src": "wikidata"
+},
+{
+"r": "põhi",
+"kind": "kirik",
+"name": "Vigala kirik",
+"lat": 58.710609,
+"lon": 24.367943,
+"src": "wikidata"
+},
+{
+"r": "põhi",
+"kind": "kirik",
+"name": "Risti kirik",
+"lat": 59.230623,
+"lon": 23.999127,
+"src": "wikidata"
+},
+{
+"r": "põhi",
+"kind": "kirik",
+"name": "Ambla kirik",
+"lat": 59.191328,
+"lon": 25.840586,
+"src": "wikidata"
+},
+{
+"r": "põhi",
+"kind": "kirik",
+"name": "Tuhala kirik",
+"lat": 59.195708,
+"lon": 24.966728,
+"src": "wikidata"
+},
+{
+"r": "põhi",
+"kind": "kirik",
+"name": "Kunda kirik",
+"lat": 59.503833,
+"lon": 26.535669,
+"src": "wikidata"
+},
+{
+"r": "põhi",
+"kind": "kirik",
+"name": "Kehtna Peetri kirik",
+"lat": 58.907444,
+"lon": 24.8355,
+"src": "wikidata"
+},
+{
+"r": "lääs",
+"kind": "kirik",
+"name": "Hanila kirik",
+"lat": 58.61345,
+"lon": 23.607978,
+"src": "wikidata"
+},
+{
+"r": "lääs",
+"kind": "kirik",
+"name": "Torgu Apostel Johannese kirik",
+"lat": 57.976552,
+"lon": 22.054897,
+"src": "wikidata"
+},
+{
+"r": "lääs",
+"kind": "kirik",
+"name": "Saarde kirik",
+"lat": 58.142441,
+"lon": 24.968056,
+"src": "wikidata"
+},
+{
+"r": "lääs",
+"kind": "kirik",
+"name": "Kõpu õigeusu kirik",
+"lat": 58.915091,
+"lon": 22.211183,
+"src": "wikidata"
+},
+{
+"r": "lääs",
+"kind": "kirik",
+"name": "Ruhnu puukirik",
+"lat": 57.806236,
+"lon": 23.244419,
+"src": "wikidata"
+},
+{
+"r": "lääs",
+"kind": "kirik",
+"name": "Nõva kirik",
+"lat": 59.220597,
+"lon": 23.689111,
+"src": "wikidata"
+},
+{
+"r": "lääs",
+"kind": "kirik",
+"name": "Kergu õigeusu kirik",
+"lat": 58.678537,
+"lon": 24.759632,
+"src": "wikidata"
+},
+{
+"r": "lääs",
+"kind": "kirik",
+"name": "Piila Peaingel Miikaeli kirik",
+"lat": 58.41606,
+"lon": 22.54568,
+"src": "wikidata"
+},
+{
+"r": "lääs",
+"kind": "kirik",
+"name": "Kihnu Püha Nikolai kirik",
+"lat": 58.133139,
+"lon": 23.983333,
+"src": "wikidata"
+},
+{
+"r": "lääs",
+"kind": "kirik",
+"name": "Pühalepa kirik",
+"lat": 58.873289,
+"lon": 22.955469,
+"src": "wikidata"
+},
+{
+"r": "lõuna",
+"kind": "kirik",
+"name": "Karula Jumalaema Kaitsmise kirik",
+"lat": 57.767613,
+"lon": 26.28332,
+"src": "wikidata"
+},
+{
+"r": "lõuna",
+"kind": "kirik",
+"name": "Pilistvere kirik",
+"lat": 58.662986,
+"lon": 25.749366,
+"src": "wikidata"
+},
+{
+"r": "lõuna",
+"kind": "kirik",
+"name": "Saatse Suurmärter Paraskeva kirik",
+"lat": 57.882694,
+"lon": 27.787658,
+"src": "wikidata"
+},
+{
+"r": "lõuna",
+"kind": "kirik",
+"name": "Mõisaküla kirik",
+"lat": 58.087503,
+"lon": 25.183872,
+"src": "wikidata"
+},
+{
+"r": "lõuna",
+"kind": "kirik",
+"name": "Kärsa kirik",
+"lat": 58.183158,
+"lon": 27.105727,
+"src": "wikidata"
+},
+{
+"r": "lõuna",
+"kind": "kirik",
+"name": "Ruusmäe kirik",
+"lat": 57.626739,
+"lon": 27.104221,
+"src": "wikidata"
+},
+{
+"r": "lõuna",
+"kind": "kirik",
+"name": "Suislepa Püha Katariina kirik",
+"lat": 58.14423,
+"lon": 25.963648,
+"src": "wikidata"
+},
+{
+"r": "lõuna",
+"kind": "kirik",
+"name": "Heimtali Peetri kirik",
+"lat": 57.917117,
+"lon": 26.816314,
+"src": "wikidata"
+},
+{
+"r": "lõuna",
+"kind": "kirik",
+"name": "Viljandi Pauluse kirik",
+"lat": 58.364111,
+"lon": 25.591661,
+"src": "wikidata"
+},
+{
+"r": "lõuna",
+"kind": "kirik",
+"name": "Kastolatsi kirik",
+"lat": 58.087239,
+"lon": 26.482168,
+"src": "wikidata"
+},
+{
+"r": "ida",
+"kind": "kirik",
+"name": "Alajõe Jumalaema Sündimise kirik",
+"lat": 59.009449,
+"lon": 27.423122,
+"src": "wikidata"
+},
+{
+"r": "ida",
+"kind": "kirik",
+"name": "Rõngu kirik",
+"lat": 58.143669,
+"lon": 26.245581,
+"src": "wikidata"
+},
+{
+"r": "ida",
+"kind": "kirik",
+"name": "Piirissaare Peeter-Pauli kirik",
+"lat": 58.382023,
+"lon": 27.516238,
+"src": "wikidata"
+},
+{
+"r": "ida",
+"kind": "kirik",
+"name": "Narva Jumalaema Narva pühakuju kirik",
+"lat": 59.38606,
+"lon": 28.192602,
+"src": "wikidata"
+},
+{
+"r": "ida",
+"kind": "kirik",
+"name": "Palamuse kirik",
+"lat": 58.683752,
+"lon": 26.583324,
+"src": "wikidata"
+},
+{
+"r": "ida",
+"kind": "kirik",
+"name": "Lüganuse kirik",
+"lat": 59.378864,
+"lon": 27.040449,
+"src": "wikidata"
+},
+{
+"r": "ida",
+"kind": "kirik",
+"name": "Tartu Püha Aleksandri kirik",
+"lat": 58.364336,
+"lon": 26.728586,
+"src": "wikidata"
+},
+{
+"r": "ida",
+"kind": "kirik",
+"name": "Põltsamaa kirik",
+"lat": 58.654242,
+"lon": 25.968436,
+"src": "wikidata"
+},
+{
+"r": "ida",
+"kind": "kirik",
+"name": "Alatskivi kirik",
+"lat": 58.606962,
+"lon": 27.140873,
+"src": "wikidata"
+},
+{
+"r": "ida",
+"kind": "kirik",
+"name": "Avinurme kirik",
+"lat": 58.984672,
+"lon": 26.864566,
+"src": "wikidata"
+},
+{
+"r": "põhi",
+"kind": "tuletorn",
+"name": "Letipea tuletorn",
+"lat": 59.552433,
+"lon": 26.606867,
+"src": "wikidata"
+},
+{
+"r": "põhi",
+"kind": "tuletorn",
+"name": "Pakri vana tuletorn",
+"lat": 59.387305,
+"lon": 24.036036,
+"src": "wikidata"
+},
+{
+"r": "põhi",
+"kind": "tuletorn",
+"name": "Keri tuletorn",
+"lat": 59.698708,
+"lon": 25.022739,
+"src": "wikidata"
+},
+{
+"r": "põhi",
+"kind": "tuletorn",
+"name": "Mohni tuletorn",
+"lat": 59.683917,
+"lon": 25.795433,
+"src": "wikidata"
+},
+{
+"r": "põhi",
+"kind": "tuletorn",
+"name": "Vaindloo tuletorn",
+"lat": 59.8171,
+"lon": 26.3607,
+"src": "wikidata"
+},
+{
+"r": "põhi",
+"kind": "tuletorn",
+"name": "Tallinna ülemine tuletorn",
+"lat": 59.4279,
+"lon": 24.805617,
+"src": "wikidata"
+},
+{
+"r": "põhi",
+"kind": "tuletorn",
+"name": "Naissaare tuletorn",
+"lat": 59.603683,
+"lon": 24.5106,
+"src": "wikidata"
+},
+{
+"r": "lääs",
+"kind": "tuletorn",
+"name": "Manilaiu tuletorn",
+"lat": 58.203217,
+"lon": 24.100017,
+"src": "wikidata"
+},
+{
+"r": "lääs",
+"kind": "tuletorn",
+"name": "Ristna tuletorn",
+"lat": 58.94,
+"lon": 22.055278,
+"src": "wikidata"
+},
+{
+"r": "lääs",
+"kind": "tuletorn",
+"name": "Sõrve tuletorn",
+"lat": 57.909817,
+"lon": 22.055367,
+"src": "wikidata"
+},
+{
+"r": "lääs",
+"kind": "tuletorn",
+"name": "Osmussaare tuletorn",
+"lat": 59.3036,
+"lon": 23.361183,
+"src": "wikidata"
+},
+{
+"r": "lääs",
+"kind": "tuletorn",
+"name": "Ruhnu tuletorn",
+"lat": 57.80135,
+"lon": 23.26015,
+"src": "wikidata"
+},
+{
+"r": "lääs",
+"kind": "tuletorn",
+"name": "Laidunina tuletorn",
+"lat": 58.379433,
+"lon": 23.088183,
+"src": "wikidata"
+},
+{
+"r": "lääs",
+"kind": "tuletorn",
+"name": "Vilsandi tuletorn",
+"lat": 58.382867,
+"lon": 21.812717,
+"src": "wikidata"
+},
+{
+"r": "lõuna",
+"kind": "tuletorn",
+"name": "Mehikoorma tuletorn",
+"lat": 58.23345,
+"lon": 27.476617,
+"src": "wikidata"
+},
+{
+"r": "ida",
+"kind": "tuletorn",
+"name": "Ninaküla tuletorn",
+"lat": 58.607367,
+"lon": 27.20935,
+"src": "wikidata"
+},
+{
+"r": "ida",
+"kind": "tuletorn",
+"name": "Narva-Jõesuu tuletorn",
+"lat": 59.4681,
+"lon": 28.040367,
+"src": "wikidata"
+},
+{
+"r": "ida",
+"kind": "tuletorn",
+"name": "Rannapungerja tuletorn",
+"lat": 58.979383,
+"lon": 27.175717,
+"src": "wikidata"
+},
+{
+"r": "põhi",
+"kind": "mõis",
+"name": "Kärsa mõisa peahoone",
+"lat": 59.058646,
+"lon": 26.286956,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "mõis",
+"name": "Vihterpalu mõisa peahoone",
+"lat": 59.262031,
+"lon": 23.875424,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "mõis",
+"name": "Kostivere mõisa peahoone",
+"lat": 59.426957,
+"lon": 25.095758,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "mõis",
+"name": "Käru mõisa peahoone",
+"lat": 58.821165,
+"lon": 25.138933,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "mõis",
+"name": "Kalvi mõisa peahoone",
+"lat": 59.482687,
+"lon": 26.787598,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "mõis",
+"name": "Vana-Vigala mõisa peahoone",
+"lat": 58.779002,
+"lon": 24.251614,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "mõis",
+"name": "Palmse mõisa peahoone",
+"lat": 59.51277,
+"lon": 25.956221,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "mõis",
+"name": "Imavere mõisa peahoone",
+"lat": 58.729136,
+"lon": 25.807959,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "mõis",
+"name": "Muraste mõisa peahoone",
+"lat": 59.456752,
+"lon": 24.426731,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "mõis",
+"name": "Võidula mõisa peahoone",
+"lat": 58.706018,
+"lon": 25.092194,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "mõis",
+"name": "Loona mõisa peahoone",
+"lat": 58.332911,
+"lon": 22.021565,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "mõis",
+"name": "Pürksi mõisa peahoone",
+"lat": 59.006022,
+"lon": 23.523214,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "mõis",
+"name": "Tõstamaa mõisa peahoone",
+"lat": 58.34312,
+"lon": 23.996227,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "mõis",
+"name": "Volveti mõisa peahoone",
+"lat": 58.148392,
+"lon": 25.044349,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "mõis",
+"name": "Taaliku mõisa peahoone",
+"lat": 58.593618,
+"lon": 22.938006,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "mõis",
+"name": "Päri mõisa peahoone",
+"lat": 58.842149,
+"lon": 24.040555,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "mõis",
+"name": "Taali mõisa peahoone",
+"lat": 58.450495,
+"lon": 24.763641,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "mõis",
+"name": "Suuremõisa mõisa peahoone",
+"lat": 58.870188,
+"lon": 22.944882,
+"src": "osm"
+},
+{
+"r": "lõuna",
+"kind": "mõis",
+"name": "Suure-Kõpu mõisa peahoone",
+"lat": 58.318685,
+"lon": 25.307495,
+"src": "osm"
+},
+{
+"r": "lõuna",
+"kind": "mõis",
+"name": "Rogosi mõisa peahoone",
+"lat": 57.635952,
+"lon": 27.087833,
+"src": "osm"
+},
+{
+"r": "lõuna",
+"kind": "mõis",
+"name": "Ahja mõisa peahoone",
+"lat": 58.207995,
+"lon": 27.07066,
+"src": "osm"
+},
+{
+"r": "lõuna",
+"kind": "mõis",
+"name": "Hummuli mõisa peahoone",
+"lat": 57.906701,
+"lon": 26.059531,
+"src": "osm"
+},
+{
+"r": "lõuna",
+"kind": "mõis",
+"name": "Kärstna mõisa peahoone",
+"lat": 58.144236,
+"lon": 25.801675,
+"src": "osm"
+},
+{
+"r": "lõuna",
+"kind": "mõis",
+"name": "Olustvere mõisa peahoone",
+"lat": 58.554403,
+"lon": 25.562249,
+"src": "osm"
+},
+{
+"r": "lõuna",
+"kind": "mõis",
+"name": "Väimela mõisa peahoone",
+"lat": 57.892837,
+"lon": 27.017981,
+"src": "osm"
+},
+{
+"r": "lõuna",
+"kind": "mõis",
+"name": "Räpina mõisa peahoone",
+"lat": 58.097276,
+"lon": 27.450749,
+"src": "osm"
+},
+{
+"r": "lõuna",
+"kind": "mõis",
+"name": "Abja mõisa peahoone",
+"lat": 58.127555,
+"lon": 25.393466,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "mõis",
+"name": "Maidla mõisa peahoone",
+"lat": 59.3363,
+"lon": 27.01387,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "mõis",
+"name": "Aakre mõisa peahoone",
+"lat": 58.097967,
+"lon": 26.202533,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "mõis",
+"name": "Tapiku mõisa peahoone",
+"lat": 58.782863,
+"lon": 26.125057,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "mõis",
+"name": "Kaagvere mõisa peahoone",
+"lat": 58.348854,
+"lon": 26.889333,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "mõis",
+"name": "Kudina mõisa peahoone",
+"lat": 58.669033,
+"lon": 26.694747,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "mõis",
+"name": "Illuka mõisa peahoone",
+"lat": 59.236095,
+"lon": 27.493445,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "mõis",
+"name": "Meeri mõisa peahoone",
+"lat": 58.293528,
+"lon": 26.462999,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "mõis",
+"name": "Puurmani mõisa peahoone",
+"lat": 58.574724,
+"lon": 26.289642,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "mõis",
+"name": "Võisiku mõisa peahoone",
+"lat": 58.6252,
+"lon": 25.922568,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "sild",
+"name": "Tallinn — Rapla — Türi",
+"lat": 59.128286,
+"lon": 24.790649,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "sild",
+"name": "Tallinn — Narva",
+"lat": 59.440256,
+"lon": 26.831123,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "sild",
+"name": "Piibe sild",
+"lat": 58.940567,
+"lon": 26.199614,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "sild",
+"name": "Tallinna",
+"lat": 59.57742,
+"lon": 25.725211,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "sild",
+"name": "Tallinn — Pärnu — Ikla",
+"lat": 58.698701,
+"lon": 24.42905,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "sild",
+"name": "Viljandi",
+"lat": 58.789164,
+"lon": 25.42134,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "sild",
+"name": "Keila — Haapsalu",
+"lat": 59.228183,
+"lon": 24.139587,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "sild",
+"name": "Tallinn — Narva",
+"lat": 59.452078,
+"lon": 25.030466,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "sild",
+"name": "Jägala — Käravete",
+"lat": 59.19025,
+"lon": 25.76409,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "sild",
+"name": "Pärnu — Lihula",
+"lat": 58.423403,
+"lon": 24.318463,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "sild",
+"name": "Sõrve mnt",
+"lat": 58.165497,
+"lon": 22.251179,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "sild",
+"name": "Heltermaa — Kärdla — Luidja",
+"lat": 58.989829,
+"lon": 22.759804,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "sild",
+"name": "Keila — Haapsalu",
+"lat": 59.101076,
+"lon": 24.023213,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "sild",
+"name": "Pärnu — Rakvere — Sõmeru",
+"lat": 58.71504,
+"lon": 25.272156,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "sild",
+"name": "Tartu — Viljandi — Kilingi-Nõmme",
+"lat": 58.245302,
+"lon": 25.141296,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "sild",
+"name": "Risti — Virtsu — Kuivastu — Kuressaare",
+"lat": 58.676046,
+"lon": 23.783979,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "sild",
+"name": "Risti — Virtsu — Kuivastu — Kuressaare",
+"lat": 58.404827,
+"lon": 22.77154,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "sild",
+"name": "Tallinn — Pärnu — Ikla",
+"lat": 58.127877,
+"lon": 24.512447,
+"src": "osm"
+},
+{
+"r": "lõuna",
+"kind": "sild",
+"name": "Põlva — Karisilla",
+"lat": 57.984775,
+"lon": 27.264672,
+"src": "osm"
+},
+{
+"r": "lõuna",
+"kind": "sild",
+"name": "Mudiste — Suure-Jaani — Vändra",
+"lat": 58.583255,
+"lon": 25.363605,
+"src": "osm"
+},
+{
+"r": "lõuna",
+"kind": "sild",
+"name": "Ramsi sild",
+"lat": 57.779581,
+"lon": 26.026789,
+"src": "osm"
+},
+{
+"r": "lõuna",
+"kind": "sild",
+"name": "Valga — Uulu",
+"lat": 58.127873,
+"lon": 25.152437,
+"src": "osm"
+},
+{
+"r": "lõuna",
+"kind": "sild",
+"name": "Tatra — Otepää — Sangaste",
+"lat": 58.108724,
+"lon": 26.503236,
+"src": "osm"
+},
+{
+"r": "lõuna",
+"kind": "sild",
+"name": "Mõniste — Ape",
+"lat": 57.574686,
+"lon": 26.660602,
+"src": "osm"
+},
+{
+"r": "lõuna",
+"kind": "sild",
+"name": "Tartu — Viljandi — Kilingi-Nõmme",
+"lat": 58.398504,
+"lon": 25.974804,
+"src": "osm"
+},
+{
+"r": "lõuna",
+"kind": "sild",
+"name": "Võru — Kuigatsi — Tõrva",
+"lat": 57.878385,
+"lon": 26.779395,
+"src": "osm"
+},
+{
+"r": "lõuna",
+"kind": "sild",
+"name": "Koriste sild",
+"lat": 58.02534,
+"lon": 25.824907,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "sild",
+"name": "Idaringtee",
+"lat": 58.362209,
+"lon": 26.772216,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "sild",
+"name": "Narva — Narva-Jõesuu — Hiiemetsa",
+"lat": 59.450507,
+"lon": 28.082498,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "sild",
+"name": "Iisaku — Tudulinna — Avinurme",
+"lat": 59.027043,
+"lon": 27.086859,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "sild",
+"name": "Põltsamaa sild",
+"lat": 58.670683,
+"lon": 25.941982,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "sild",
+"name": "Viljandi — Rõngu",
+"lat": 58.082918,
+"lon": 26.060254,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "sild",
+"name": "Kohtla-Järve — Kukruse — Tammiku",
+"lat": 59.403657,
+"lon": 27.327031,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "sild",
+"name": "Tartu — Jõgeva — Aravete",
+"lat": 58.653716,
+"lon": 26.5309,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "sild",
+"name": "Jõesuu sild",
+"lat": 58.385661,
+"lon": 26.135629,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "sild",
+"name": "Aovere — Kallaste — Omedu",
+"lat": 58.780305,
+"lon": 26.97797,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "ristmik",
+"name": "22/Friedrich Reinhold Kreutzwaldi (node 20257649)",
+"lat": 59.34966,
+"lon": 26.350159,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "ristmik",
+"name": "17/18 (node 292026933)",
+"lat": 59.293167,
+"lon": 24.341384,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "ristmik",
+"name": "12/14 (node 2408642839)",
+"lat": 59.186667,
+"lon": 25.16436,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "ristmik",
+"name": "22/39 (node 292333886)",
+"lat": 58.915923,
+"lon": 26.260877,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "ristmik",
+"name": "Pärnamäe tee/Randvere tee (node 8035654279)",
+"lat": 59.490926,
+"lon": 24.87989,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "ristmik",
+"name": "39/5 (node 20835027)",
+"lat": 59.139851,
+"lon": 25.769276,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "ristmik",
+"name": "14/15 (node 281769445)",
+"lat": 59.088192,
+"lon": 24.801947,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "ristmik",
+"name": "24/Jaama (node 287906606)",
+"lat": 59.263424,
+"lon": 25.963489,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "ristmik",
+"name": "15/Tallinn — Rapla — Türi (node 11589119703)",
+"lat": 59.342359,
+"lon": 24.774041,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "ristmik",
+"name": "25/39 (node 292334352)",
+"lat": 58.981919,
+"lon": 26.047736,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "ristmik",
+"name": "8/Haabersti ring (node 333930300)",
+"lat": 59.42366,
+"lon": 24.646905,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "ristmik",
+"name": "11290/Juhan Smuuli tee (node 3840798322)",
+"lat": 59.415711,
+"lon": 24.844787,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "ristmik",
+"name": "Akadeemia/Tallinna mnt/Vee (node 34673354)",
+"lat": 58.387733,
+"lon": 24.496264,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "ristmik",
+"name": "80/82 (node 286922630)",
+"lat": 59.010698,
+"lon": 22.671322,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "ristmik",
+"name": "76/77 (node 252477275)",
+"lat": 58.231737,
+"lon": 22.414725,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "ristmik",
+"name": "10/9 (node 267392583)",
+"lat": 58.993566,
+"lon": 24.058507,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "ristmik",
+"name": "10/75 (node 30301062)",
+"lat": 58.548983,
+"lon": 23.136777,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "ristmik",
+"name": "10/60 (node 267359425)",
+"lat": 58.685001,
+"lon": 23.808185,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "ristmik",
+"name": "83/84 (node 10274899862)",
+"lat": 58.705517,
+"lon": 22.597524,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "ristmik",
+"name": "31/9 (node 9024999083)",
+"lat": 58.939289,
+"lon": 23.541149,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "ristmik",
+"name": "80/83 (node 286946625)",
+"lat": 58.870292,
+"lon": 22.965288,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "ristmik",
+"name": "5/59 (node 284144074)",
+"lat": 58.505092,
+"lon": 24.795665,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "ristmik",
+"name": "10/31 (node 267359026)",
+"lat": 58.766037,
+"lon": 23.988345,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "ristmik",
+"name": "81/83 (node 286948773)",
+"lat": 58.82493,
+"lon": 22.749484,
+"src": "osm"
+},
+{
+"r": "lõuna",
+"kind": "ristmik",
+"name": "50/51 (node 256368795)",
+"lat": 58.374001,
+"lon": 25.599089,
+"src": "osm"
+},
+{
+"r": "lõuna",
+"kind": "ristmik",
+"name": "45/63 (node 10979652)",
+"lat": 57.975459,
+"lon": 27.576329,
+"src": "osm"
+},
+{
+"r": "lõuna",
+"kind": "ristmik",
+"name": "67/Vabaduse (node 247186394)",
+"lat": 57.774377,
+"lon": 26.041967,
+"src": "osm"
+},
+{
+"r": "lõuna",
+"kind": "ristmik",
+"name": "71/Rõngu — Otepää — Kanepi (node 14290264818)",
+"lat": 58.061806,
+"lon": 26.515116,
+"src": "osm"
+},
+{
+"r": "lõuna",
+"kind": "ristmik",
+"name": "67/68 (node 203857836)",
+"lat": 57.6172,
+"lon": 26.611542,
+"src": "osm"
+},
+{
+"r": "lõuna",
+"kind": "ristmik",
+"name": "55/6 (node 13045156925)",
+"lat": 58.115087,
+"lon": 25.199151,
+"src": "osm"
+},
+{
+"r": "lõuna",
+"kind": "ristmik",
+"name": "64/65/Jüri/Tartu (node 281710406)",
+"lat": 57.847538,
+"lon": 26.995726,
+"src": "osm"
+},
+{
+"r": "lõuna",
+"kind": "ristmik",
+"name": "52/73 (node 281037756)",
+"lat": 58.084071,
+"lon": 26.041601,
+"src": "osm"
+},
+{
+"r": "lõuna",
+"kind": "ristmik",
+"name": "62/64 (node 11238388)",
+"lat": 58.053673,
+"lon": 27.054776,
+"src": "osm"
+},
+{
+"r": "lõuna",
+"kind": "ristmik",
+"name": "69/70 (node 283678207)",
+"lat": 57.86954,
+"lon": 26.608587,
+"src": "osm"
+},
+{
+"r": "lõuna",
+"kind": "ristmik",
+"name": "45/62 (node 346357459)",
+"lat": 58.091922,
+"lon": 27.343775,
+"src": "osm"
+},
+{
+"r": "lõuna",
+"kind": "ristmik",
+"name": "69/72 (node 206096546)",
+"lat": 57.926594,
+"lon": 26.332355,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "ristmik",
+"name": "93/Kalevi (node 8220546)",
+"lat": 59.414232,
+"lon": 27.275814,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "ristmik",
+"name": "52/71 (node 279587378)",
+"lat": 58.142532,
+"lon": 26.247633,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "ristmik",
+"name": "37/39 (node 292379799)",
+"lat": 58.750374,
+"lon": 26.351076,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "ristmik",
+"name": "Kalmistu/Rahu (node 461817412)",
+"lat": 59.393969,
+"lon": 28.180702,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "ristmik",
+"name": "44/45 (node 32261502)",
+"lat": 58.367829,
+"lon": 26.883437,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "ristmik",
+"name": "21/36 (node 11769484)",
+"lat": 58.847895,
+"lon": 26.861614,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "ristmik",
+"name": "38/51 (node 1891949186)",
+"lat": 58.645928,
+"lon": 25.928822,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "ristmik",
+"name": "47/92 (node 281037718)",
+"lat": 58.331491,
+"lon": 26.18768,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "ristmik",
+"name": "39/41 (node 343583466)",
+"lat": 58.459077,
+"lon": 26.672091,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "ristmik",
+"name": "Altserva/Estonia pst (node 321742190)",
+"lat": 59.325145,
+"lon": 27.433773,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "ristmik",
+"name": "61/Põlva — Reola (node 1665323325)",
+"lat": 58.293277,
+"lon": 26.720978,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "ristmik",
+"name": "34/Kiviõli — Varja (node 7841515845)",
+"lat": 59.403016,
+"lon": 27.07348,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "järvekallas",
+"name": "Paunküla veehoidla #2",
+"lat": 59.108174,
+"lon": 25.379722,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "järvekallas",
+"name": "Harku järv #1",
+"lat": 59.417052,
+"lon": 24.604939,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "järvekallas",
+"name": "Viitna Pikkjärv #4",
+"lat": 59.445543,
+"lon": 26.011858,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "järvekallas",
+"name": "Porkuni järv #3",
+"lat": 59.180109,
+"lon": 26.21168,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "järvekallas",
+"name": "Kahala järv #1",
+"lat": 59.477429,
+"lon": 25.507493,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "järvekallas",
+"name": "Maardu järv #2",
+"lat": 59.441222,
+"lon": 25.008633,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "järvekallas",
+"name": "Aegviidu Purgatsi järv #3",
+"lat": 59.265234,
+"lon": 25.650968,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "järvekallas",
+"name": "Ülemiste järv #2",
+"lat": 59.391591,
+"lon": 24.789785,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "järvekallas",
+"name": "Paunküla veehoidla #1",
+"lat": 59.121631,
+"lon": 25.32078,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "järvekallas",
+"name": "Ülemiste järv #1",
+"lat": 59.396688,
+"lon": 24.734232,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "järvekallas",
+"name": "Karujärv #3",
+"lat": 58.388481,
+"lon": 22.216972,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "järvekallas",
+"name": "Lavassaare järv #3",
+"lat": 58.547989,
+"lon": 24.322527,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "järvekallas",
+"name": "Ermistu järv #2",
+"lat": 58.359682,
+"lon": 23.971487,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "järvekallas",
+"name": "Kaali järv #3",
+"lat": 58.372886,
+"lon": 22.669688,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "järvekallas",
+"name": "Mullutu laht #2",
+"lat": 58.252092,
+"lon": 22.362152,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "järvekallas",
+"name": "Lavassaare järv #4",
+"lat": 58.569042,
+"lon": 24.313585,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "järvekallas",
+"name": "Karujärv #1",
+"lat": 58.37489,
+"lon": 22.197756,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "järvekallas",
+"name": "Ermistu järv #4",
+"lat": 58.35622,
+"lon": 24.00074,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "järvekallas",
+"name": "Karujärv #2",
+"lat": 58.373097,
+"lon": 22.225192,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "järvekallas",
+"name": "Mullutu laht #3",
+"lat": 58.265308,
+"lon": 22.367965,
+"src": "osm"
+},
+{
+"r": "lõuna",
+"kind": "järvekallas",
+"name": "Viljandi järv #3",
+"lat": 58.360121,
+"lon": 25.62755,
+"src": "osm"
+},
+{
+"r": "lõuna",
+"kind": "järvekallas",
+"name": "Kirikumäe järv #2",
+"lat": 57.680631,
+"lon": 27.25598,
+"src": "osm"
+},
+{
+"r": "lõuna",
+"kind": "järvekallas",
+"name": "Peipsi järv #2",
+"lat": 58.38653,
+"lon": 27.381094,
+"src": "osm"
+},
+{
+"r": "lõuna",
+"kind": "järvekallas",
+"name": "Pühajärv #3",
+"lat": 58.036124,
+"lon": 26.468262,
+"src": "osm"
+},
+{
+"r": "lõuna",
+"kind": "järvekallas",
+"name": "Aheru järv #3",
+"lat": 57.675533,
+"lon": 26.363462,
+"src": "osm"
+},
+{
+"r": "lõuna",
+"kind": "järvekallas",
+"name": "Veisjärv #2",
+"lat": 58.084153,
+"lon": 25.754533,
+"src": "osm"
+},
+{
+"r": "lõuna",
+"kind": "järvekallas",
+"name": "Meelva järv #1",
+"lat": 58.123377,
+"lon": 27.366375,
+"src": "osm"
+},
+{
+"r": "lõuna",
+"kind": "järvekallas",
+"name": "Vagula järv #1",
+"lat": 57.84755,
+"lon": 26.872045,
+"src": "osm"
+},
+{
+"r": "lõuna",
+"kind": "järvekallas",
+"name": "Võrtsjärv #2",
+"lat": 58.170387,
+"lon": 26.03776,
+"src": "osm"
+},
+{
+"r": "lõuna",
+"kind": "järvekallas",
+"name": "Õisu järv #2",
+"lat": 58.200125,
+"lon": 25.519576,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "järvekallas",
+"name": "Elistvere järv #1",
+"lat": 58.584695,
+"lon": 26.689312,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "järvekallas",
+"name": "Uljaste järv #4",
+"lat": 59.365265,
+"lon": 26.766463,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "järvekallas",
+"name": "Võrtsjärv #3",
+"lat": 58.151187,
+"lon": 26.085423,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "järvekallas",
+"name": "Endla järv #1",
+"lat": 58.86664,
+"lon": 26.176327,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "järvekallas",
+"name": "Peipsi järv #1",
+"lat": 58.825111,
+"lon": 26.945839,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "järvekallas",
+"name": "Lahepera järv #2",
+"lat": 58.571419,
+"lon": 27.206287,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "järvekallas",
+"name": "Võrtsjärv #4",
+"lat": 58.386341,
+"lon": 26.130051,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "järvekallas",
+"name": "Verevi järv #3",
+"lat": 58.235722,
+"lon": 26.407685,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "järvekallas",
+"name": "Kuremaa järv #1",
+"lat": 58.726928,
+"lon": 26.5214,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "järvekallas",
+"name": "Saadjärv #3",
+"lat": 58.527887,
+"lon": 26.695681,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "mererand",
+"name": "way 45481525",
+"lat": 59.623792,
+"lon": 24.991168,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "mererand",
+"name": "way 45502202",
+"lat": 59.459406,
+"lon": 26.882322,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "mererand",
+"name": "way 159339138",
+"lat": 59.354763,
+"lon": 24.042835,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "mererand",
+"name": "way 45480313",
+"lat": 59.630318,
+"lon": 25.980167,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "mererand",
+"name": "way 45482304",
+"lat": 59.441254,
+"lon": 24.560954,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "mererand",
+"name": "way 45480328",
+"lat": 59.675695,
+"lon": 26.508659,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "mererand",
+"name": "way 45456484",
+"lat": 58.636353,
+"lon": 22.538267,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "mererand",
+"name": "way 45476627",
+"lat": 58.988151,
+"lon": 23.611957,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "mererand",
+"name": "way 45459235",
+"lat": 58.200869,
+"lon": 22.044949,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "mererand",
+"name": "way 45459868",
+"lat": 58.48485,
+"lon": 23.375694,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "mererand",
+"name": "way 45470519",
+"lat": 59.068959,
+"lon": 22.696074,
+"src": "osm"
+},
+{
+"r": "lääs",
+"kind": "mererand",
+"name": "way 45457599",
+"lat": 58.270946,
+"lon": 22.772241,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "mererand",
+"name": "way 45479502",
+"lat": 59.400253,
+"lon": 27.869377,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "mererand",
+"name": "way 45479312",
+"lat": 59.438765,
+"lon": 26.935359,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "mererand",
+"name": "way 45493742",
+"lat": 59.445265,
+"lon": 27.398469,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "mererand",
+"name": "way 45479546",
+"lat": 59.414884,
+"lon": 27.64247,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "mererand",
+"name": "way 133489409",
+"lat": 59.440762,
+"lon": 27.188198,
+"src": "osm"
+},
+{
+"r": "ida",
+"kind": "mererand",
+"name": "way 211382077",
+"lat": 59.44113,
+"lon": 28.006821,
+"src": "osm"
+},
+{
+"r": "põhi",
+"kind": "mägi",
+"name": "Aasumägi",
+"lat": 58.991844,
+"lon": 25.010894,
+"src": "wikidata",
+"ele": 77.0
+},
+{
+"r": "põhi",
+"kind": "mägi",
+"name": "Kellavere mägi",
+"lat": 59.079447,
+"lon": 26.518919,
+"src": "wikidata",
+"ele": 156.0
+},
+{
+"r": "põhi",
+"kind": "mägi",
+"name": "Pikanõmme luide",
+"lat": 59.575483,
+"lon": 25.566325,
+"src": "wikidata",
+"ele": 33.0
+},
+{
+"r": "põhi",
+"kind": "mägi",
+"name": "Sitsi mägi",
+"lat": 59.453658,
+"lon": 24.703488,
+"src": "wikidata",
+"ele": 10.0
+},
+{
+"r": "põhi",
+"kind": "mägi",
+"name": "Angasilla mägi",
+"lat": 58.926939,
+"lon": 24.275291,
+"src": "wikidata",
+"ele": 40.0
+},
+{
+"r": "põhi",
+"kind": "mägi",
+"name": "Kallukse mäed",
+"lat": 59.356294,
+"lon": 26.078666,
+"src": "wikidata",
+"ele": 113.0
+},
+{
+"r": "põhi",
+"kind": "mägi",
+"name": "voor",
+"lat": 58.973,
+"lon": 26.261,
+"src": "wikidata",
+"ele": 133.0
+},
+{
+"r": "põhi",
+"kind": "mägi",
+"name": "Vallimägi",
+"lat": 59.346389,
+"lon": 26.351389,
+"src": "wikidata",
+"ele": 105.0
+},
+{
+"r": "põhi",
+"kind": "mägi",
+"name": "Ebavere mägi",
+"lat": 59.103919,
+"lon": 26.220972,
+"src": "wikidata",
+"ele": 146.0
+},
+{
+"r": "põhi",
+"kind": "mägi",
+"name": "Kabelimägi",
+"lat": 59.50513,
+"lon": 25.527044,
+"src": "wikidata",
+"ele": 48.0
+},
+{
+"r": "põhi",
+"kind": "mägi",
+"name": "Emumägi",
+"lat": 58.93755,
+"lon": 26.374086,
+"src": "wikidata",
+"ele": 166.0
+},
+{
+"r": "põhi",
+"kind": "mägi",
+"name": "Mustamäe nõlv",
+"lat": 59.388719,
+"lon": 24.677197,
+"src": "wikidata",
+"ele": 52.0
+},
+{
+"r": "põhi",
+"kind": "mägi",
+"name": "Tõnismägi",
+"lat": 59.429519,
+"lon": 24.739258,
+"src": "wikidata",
+"ele": 31.0
+},
+{
+"r": "põhi",
+"kind": "mägi",
+"name": "Virumägi",
+"lat": 59.436214,
+"lon": 24.750794,
+"src": "wikidata",
+"ele": 12.0
+},
+{
+"r": "lääs",
+"kind": "mägi",
+"name": "Tornimägi",
+"lat": 58.916389,
+"lon": 22.1975,
+"src": "wikidata",
+"ele": 69.3
+},
+{
+"r": "lääs",
+"kind": "mägi",
+"name": "Kivikupitsa mägi",
+"lat": 57.927421,
+"lon": 24.462563,
+"src": "wikidata",
+"ele": 21.0
+},
+{
+"r": "lõuna",
+"kind": "mägi",
+"name": "Kungusõ mägi",
+"lat": 57.951279,
+"lon": 26.580033,
+"src": "wikidata",
+"ele": 162.0
+},
+{
+"r": "lõuna",
+"kind": "mägi",
+"name": "Meremägi",
+"lat": 57.7354,
+"lon": 27.4278,
+"src": "wikidata",
+"ele": 204.0
+},
+{
+"r": "lõuna",
+"kind": "mägi",
+"name": "Ristemägi",
+"lat": 57.664139,
+"lon": 26.840646,
+"src": "osm",
+"ele": 156.1
+},
+{
+"r": "lõuna",
+"kind": "mägi",
+"name": "Prigendimägi",
+"lat": 57.759618,
+"lon": 26.320538,
+"src": "wikidata",
+"ele": 95.0
+},
+{
+"r": "lõuna",
+"kind": "mägi",
+"name": "Kandsimägi",
+"lat": 57.86277,
+"lon": 26.989328,
+"src": "wikidata",
+"ele": 85.0
+},
+{
+"r": "lõuna",
+"kind": "mägi",
+"name": "Kuutsemägi",
+"lat": 58.028657,
+"lon": 26.325766,
+"src": "wikidata",
+"ele": 217.0
+},
+{
+"r": "lõuna",
+"kind": "mägi",
+"name": "Tuulõmägi",
+"lat": 57.885284,
+"lon": 27.45349,
+"src": "wikidata",
+"ele": 83.0
+},
+{
+"r": "lõuna",
+"kind": "mägi",
+"name": "Hardomägi",
+"lat": 57.730708,
+"lon": 27.06355,
+"src": "osm",
+"ele": 270.2
+},
+{
+"r": "lõuna",
+"kind": "mägi",
+"name": "Laanemägi",
+"lat": 58.052569,
+"lon": 26.588677,
+"src": "wikidata",
+"ele": 212.0
+},
+{
+"r": "lõuna",
+"kind": "mägi",
+"name": "Väike Kasvandumägi",
+"lat": 57.685173,
+"lon": 27.341096,
+"src": "osm",
+"ele": 202.0
+},
+{
+"r": "lõuna",
+"kind": "mägi",
+"name": "Meegomägi",
+"lat": 57.686373,
+"lon": 26.951208,
+"src": "osm",
+"ele": 206.3
+},
+{
+"r": "lõuna",
+"kind": "mägi",
+"name": "Apteekrimägi",
+"lat": 58.0488,
+"lon": 26.4892,
+"src": "wikidata",
+"ele": 169.0
+},
+{
+"r": "lõuna",
+"kind": "mägi",
+"name": "Harimägi",
+"lat": 57.985665,
+"lon": 26.35682,
+"src": "wikidata",
+"ele": 211.0
+},
+{
+"r": "lõuna",
+"kind": "mägi",
+"name": "Tareasememägi",
+"lat": 57.671137,
+"lon": 26.780995,
+"src": "osm",
+"ele": 120.6
+},
+{
+"r": "ida",
+"kind": "mägi",
+"name": "Mäkumägi",
+"lat": 58.183382,
+"lon": 26.340792,
+"src": "wikidata",
+"ele": 98.0
+},
+{
+"r": "ida",
+"kind": "mägi",
+"name": "Pargimägi",
+"lat": 59.373572,
+"lon": 27.881078,
+"src": "wikidata",
+"ele": 84.6
+},
+{
+"r": "ida",
+"kind": "mägi",
+"name": "Kabjamägi",
+"lat": 58.715983,
+"lon": 26.056083,
+"src": "wikidata",
+"ele": 74.0
+},
+{
+"r": "ida",
+"kind": "mägi",
+"name": "Kuremägi",
+"lat": 59.196098,
+"lon": 27.536539,
+"src": "wikidata",
+"ele": 92.0
+},
+{
+"r": "ida",
+"kind": "mägi",
+"name": "Mügramägi",
+"lat": 58.210495,
+"lon": 26.4979,
+"src": "wikidata",
+"ele": 118.0
+},
+{
+"r": "ida",
+"kind": "mägi",
+"name": "Kuningamägi",
+"lat": 58.65076,
+"lon": 25.95165,
+"src": "wikidata",
+"ele": 67.0
+},
+{
+"r": "ida",
+"kind": "mägi",
+"name": "Lustimägi",
+"lat": 58.144075,
+"lon": 26.39909,
+"src": "wikidata",
+"ele": 84.0
+},
+{
+"r": "lõuna",
+"kind": "mägi",
+"name": "Suur Munamägi",
+"lat": 57.7140069,
+"lon": 27.0599655,
+"src": "osm",
+"ele": 317.4
+},
+{
+"r": "lõuna",
+"kind": "mägi",
+"name": "Vällamägi",
+"lat": 57.7355672,
+"lon": 27.0665292,
+"src": "osm, published height from Wikipedia",
+"ele": 303.9
+}
+]
