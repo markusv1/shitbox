@@ -57,3 +57,15 @@ Style as in the repo: dense, long lines, no comments beyond the one or two lines
 
 ## Report (your last message), at most 12 lines
 What the mission or place is (one line), its `koht`, the functions or coordinates others may use, what you saw on a screen and at which sizes, whether the check passed, what was not tried, what is weak.
+
+# The second wave: ten missions in Rapla
+
+The owner's words: "level 5 is a bit stupid now. It starts in Rapla but all missions are in Tallinn. Add some missions to Rapla." Everything above holds, and:
+
+- Files: `l5/ules/rapla_<x>.js`, `l5/lood/rapla_<x>.js`, `test/l5/rapla_<x>.js`, a living part `l5/osad/rapla_<x>.js` only when the story can not do it. No new places: use what stands (`l5/kohad/rapla_*.js`, `l5/osad/loomad.js`, `rong.js`, the river, fields, the Opel, fights, drinks, Laudur, Keti, scooters, taxi, the games of `lovi_mang.js`), and put your own props into the story.
+- The map: everything of your mission inside the pilot area (x 512..7936, z 39424..51200), so the check also runs without the country's data.
+- The card has `linn: 'Rapla'` (the phone lists by town). The mission's main button has `pea: 1, jrk: -2` when something else would take F. A step whose task is driving says `magama: false`.
+- A mission is 3 to 7 minutes. Silly, crude, drunk friends making fools of each other. No real private people or business names, no one mocked for origin, race, religion or orientation, nothing sexual shown, no children hit or offered drinks. In the church the humour stays gentle and about your own crew.
+- Every step is about a thing that really exists in the world and can be seen, with an arrow to it: never a thing that is only a joke in the text (the owner just got stuck looking for such a jacket). No dead end; "Olen kinni" helps; it works by day and by night.
+- Lessons of the first wave: "Olen kinni" runs `lopp()` and begins the step again with `cont()`; a held pose `P.sc` carries `x, y, z, face`, and `M.hold(sc, { out })` takes `out` second; an item put into his hand takes F from your button; never set `#use button` to position: static; never set `M.elab`; a line of the friend who is the player goes to somebody else (nobody talks about himself by name); what is left of a mission after "Jäta pooleli" must let him walk away on dry ground; never keep a browser or a server running between commands.
+- Do not write a hint or edit a shared file: put your mission's phone hint (one line, roughly where, hardly what, like those in `l5/osad/parnu_vihjed.js`) in your report.
