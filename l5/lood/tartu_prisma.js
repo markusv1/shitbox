@@ -234,8 +234,8 @@ Lugu(G => {
   const laadi = {
     id: 'laadi', todo: () => M.nyyd ? 'jaga raskus ära, nina ja ahter' : 'laadi kotid paati nii, et ta ümber ei lähe', mark: () => M.nyyd ? null : [118790, 32.8, 115360, 'PAAT'],
     start() { o().laad ||= []; o().lv ||= 0; }, cont() { this.start(); },
-    tick(dt, t) { M.tick(dt, t); if (!W.tuba) ujuta(dt, t, (o().laad?.length || 0) * .12); },
-    opts(l) { if (M.opts(l)) return; tagasipaati(l, 118772, 115357, 'Mine tagasi paadi juurde'); if (vaba() && !P.sc && !W.tuba && hypot(P.p.x - 118788, P.p.z - 115360) < 10 && !o().laetud) l.unshift(op('tp_laadi', 'Laadi paat', laadiMang)); },
+    tick(dt, t) { M.tick(dt, t); if (M.nyyd && (P.lend || P.car || hypot(P.p.x - 118788, P.p.z - 115360) > 12)) M.lopp(); if (!W.tuba) ujuta(dt, t, (o().laad?.length || 0) * .12); },
+    opts(l) { if (M.opts(l)) return; tagasipaati(l, 118772, 115357, 'Mine tagasi paadi juurde'); if (vaba() && !P.sc && !P.lend && !W.tuba && hypot(P.p.x - 118788, P.p.z - 115360) < 10 && !o().laetud) l.unshift(op('tp_laadi', 'Laadi paat', laadiMang)); },
     ok: () => !!o().laetud && !M.raagib
   };
 
