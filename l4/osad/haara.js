@@ -174,7 +174,7 @@
       puruks(k, p.x - (sein ? sin(P.face) * .4 : 0), y, p.z - (sein ? cos(P.face) * .4 : 0), q.f, q.o, q.jook ? 0 : 1); /* a smashed drink stays smashed */
     }
     // ---- what can be taken
-    const vaikne = () => !!(G.varu.seltskond?.vaikne || G.varu.vaikus || W.ilm);
+    const vaikne = () => !!(G.varu.puha?.() || W.ilm);
     function loose() { // a few things of our own lying about the city, the same ones every time
       const C = 22, I = floor(P.p.x / C), J = floor(P.p.z / C), soov = new Set();
       for (let i = I - 2; i <= I + 2; i++) for (let j = J - 2; j <= J + 2; j++) { const n = i + ',' + j; soov.add(n); if (omad.has(n)) continue; const h = W.sona(n + 'haara'), r = W.juhus(h); if (r() > .45) { omad.set(n, { ara: 1 }); continue; } const k = LOOSE[floor(r() * LOOSE.length)], x = (i + r()) * C, z = (j + r()) * C;
