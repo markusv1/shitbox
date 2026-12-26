@@ -1,4 +1,4 @@
-// What the phone tells about each mission of level 5 before one has been there, and the arrow's label out of the way of an upright mini game.
+// What the phone tells about each mission of level 5 before one has been there, and the arrow out of the way while a mini game of lovi_mang is open.
 {
   const VIHJED = {
     parnu_pakime: 'Raplas seisab Opel ja mäekõrgune kola', parnu_ohtu: 'Pärnust lõunas suitseb üks saun', parnu_paadiga: 'ühe silla otsas loksub kummipaat ja piletit pole',
@@ -9,7 +9,7 @@
   };
   Osa(G => {
     const lisa = () => Object.assign(G.varu.telefon?.VIHJED || {}, VIHJED), st = document.createElement('style'); lisa();
-    st.textContent = '@media(orientation:portrait){body.lm #suund{display:none!important}}'; document.head.append(st);
-    return { id: 'parnu_vihjed', start: lisa, cont: lisa };
+    st.textContent = 'body.mang5 #suund{display:none!important}'; document.head.append(st);
+    return { id: 'parnu_vihjed', start: lisa, cont: lisa, seesKa: 1, ilmaKa: 1, tick() { document.body.classList.toggle('mang5', !!G.varu.lovimang?.nyyd); } };
   });
 }
