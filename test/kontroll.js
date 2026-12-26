@@ -100,6 +100,15 @@ const WHO = ['habe', 'kerb', 'euro', 'vargas', 'boge'], bad = [];
     vees('viru'); if (!korja('viru')) return 'Vägev jäi järve'; G.save(); var d = JSON.parse(localStorage.getItem('shitbox.save')); d.S.hand = null; d.loose = [['viru', 20, -3.4, 0]]; localStorage.setItem('shitbox.save', JSON.stringify(d)); G.S.mode = 'menu'; G.cont(); G.step(.3); if (!korja('viru')) return 'vanas salvestuses jäi Vägev järve';
     at(3.2, 8.2); G.op('viru'); at(4.6, -1.4, 3.25); G.op('take:znero'); vees('znero'); if (!korja('znero')) return 'pealekas jäi järve'; at(3.2, 8.2); G.op('znero'); return !!G.S.done.zlaud || 'pealekas ei jõua lauale';
   }); must(r === true, r); }, false);
+  // whatever is let go of over deep water floats to where it can be picked up again, also out of an old save, and the arrow to the viht does not point into the lake
+  await run('level 1 vette visatud asjad', '#test', async p => { var r = await p.evaluate(() => {
+    var G = game, W = G.W, P = G.P, halb = [], korja = k => { var e = G.loose.find(e => e.k == k); if (!e || e.p.y < -.3) return false; P.p.set(e.p.x, e.p.y + .05, e.p.z); P.v.set(0, 0, 0); G.step(.3); G.op('take:' + k); return G.S.hand == k; };
+    G.setWho('kerb'); G.start(true); G.step(.2);
+    for (var k of ['viht', 'beer', 'monster', 'sokk']) { G.setHand(k); P.p.set(20, -1.5, 0); P.v.set(0, 0, 0); G.step(.2); G.dropHand(); G.step(1.5); if (k == 'viht') { var s = G.juht.sammOf('vihtS'); if (!s || W.lakeD(s.p.x, s.p.z) > 0) halb.push('nool viib järve'); } if (!korja(k)) halb.push(k + ' jäi järve'); G.setHand(null); }
+    for (var [mis, kast] of [['plank', G.plank], ['beer', G.box]]) { P.p.set(20, -1.5, 0); P.v.set(0, 0, 0); P.box = mis; G.strike(); G.step(.2); if (W.lakeD(kast.p.x, kast.p.z) > 0 || kast.p.y < -.3) halb.push((mis == 'plank' ? 'lauad' : 'õllekast') + ' jäi järve'); }
+    G.setHand(null); G.save(); var d = JSON.parse(localStorage.getItem('shitbox.save')); d.loose = [['viht', 20, -3.4, 0]]; localStorage.setItem('shitbox.save', JSON.stringify(d)); G.S.mode = 'menu'; G.cont(); G.step(1.5); var s = G.juht.sammOf('vihtS'); if (!s || W.lakeD(s.p.x, s.p.z) > 0) halb.push('pärast jätkamist viib nool järve'); if (!korja('viht')) halb.push('vanas salvestuses jäi viht järve');
+    return halb.join('; ');
+  }); must(!r, r); }, false);
   // the arrow of the tasks: every task of every character has something to say, and walking where it points gets there, through the doors and up the stairs
   await run('level 1 nool igale ülesandele', '#test', async p => { for (var w of WHO) { var r = await p.evaluate(w => {
     var G = game, halb = []; G.S.mode = 'menu'; G.setWho(w); G.start(true); G.step(.5);
@@ -173,6 +182,11 @@ const WHO = ['habe', 'kerb', 'euro', 'vargas', 'boge'], bad = [];
     await p.evaluate(() => document.getElementById('edasi').click()); await kohal('nupp'); for (const f of ['index.html', 'level3.html']) { await p.evaluate(() => { onpagehide = null; }); await p.goto('about:blank'); await p.goto(U + 'level2.html'); await p.evaluate(() => Salv.set({ lvl: 4, who: 'kerb', eur: 12 })); await p.goto(U + f); await p.waitForSelector('#load', { state: 'detached' }); await p.tap('#jatka'); await kohal(f); } });
   for (const w of ['boge', 'habe', 'vargas', 'euro']) await run('level 3 lumi, ' + w, 'level3.html#test', p => require('./v-lumi')(p, w), false);
   await run('level 3 nool ja nimekiri', 'level3.html#test', p => require('./v-nool')(p));
+  // the arrow to the snowball fight ends on the side of the house where the button is: walked there, the friends come and a ball flies
+  await run('level 3 lumepall', 'level3.html#test', async p => { var r = await p.evaluate(() => { var g = game, P = g.P; g.setWho('euro'); g.start(); g.step(1); P.p.set(-4, g.G.floorY(-4, 9) + .02, 9); g.juht.votta('lumesoda'); g.step(.4); var nool = document.getElementById('suund');
+    for (var i = 0; i < 1500 && !/siin/.test(nool.textContent); i++) { g.cv.yaw -= g.juht.nurk; g.key.KeyW = true; g.step(1 / 15); g.key.KeyW = false; } if (!/siin/.test(nool.textContent)) return 'ei jõua kohale: ' + P.p.x.toFixed(1) + ' ' + P.p.z.toFixed(1);
+    for (var i = 0; i < 80 && !g.opts().some(o => o.id == 'lumepall'); i++) g.step(.25); if (!g.opts().some(o => o.id == 'lumepall')) return 'noole lõpus pole lumepalli nuppu, seisab ' + P.p.x.toFixed(1) + ' ' + P.p.z.toFixed(1);
+    for (var i = 0; i < 60 && !g.S.lumesoda.k; i++) { if (g.opts().some(o => o.id == 'lumepall')) g.op('lumepall'); g.step(.5); } return g.S.lumesoda.k > 0 || 'ükski pall ei tabanud'; }); must(r === true, r); });
   for (const w of WHO) await run('level 3 lugu, ' + w, 'level3.html#test', p => require('./level3')(p, w), false);
   for (const w of ['euro', 'habe']) await run('level 3 jää ja post, ' + w, 'level3.html#test', p => require('./v-jaa')(p, w), false);
   for (const w of ['kerb', 'vargas']) await run('level 3 väikesed, elukad, ' + w, 'level3.html#test', p => require('./v-elukad')(p, w), false);

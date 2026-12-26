@@ -28,7 +28,7 @@ Lugu(G => {
   // ---------- 3: soles
   const KELLE = { habe: ['kast', 'mul on nelikend seitse. ma astuks sellest uksest läbi', 'jalg on ka lihas'], kerb: ['saabas', 'need on kirsad. vanaisa suri nendes, kaks korda', 'tald on maalt'], euro: ['ringid', 'need on limiteeritud. mina ka', 'ära hinga peale, ma müün edasi'], boge: ['ringid', 'haigla sussid. steriilsed, ära katsu', 'plekk ei ole minu veri'], geg: ['kast', 'KLE ma olin sel ajal pagasnikus', 'küsige kasvõi varurattalt'], sult: ['sokk', 'see on sokk. sokil pole talda', 'see on õllekorgist auk'] }, KEEL = { habe: 'Torja', kerb: 'Kerbi', euro: 'Kaki', boge: 'Boge', geg: 'Gregi', rup: 'Rupi', sult: 'Sülti', vargas: 'Alxi' };
   const nimiO = g => KEEL[g] || G.one(g)?.name || g, kontrollitud = () => (o().t || []).length;
-  let kasil = null; const tallad = { id: 'tallad', todo: () => !kodus() ? 'mine Alxi juurde tagasi' : kontrollitud() < 3 ? `võrdle taldu, ${kontrollitud()}/3` : 'vaata nüüd Alxi talda', mark: () => null,
+  let kasil = null; const tallad = { id: 'tallad', todo: () => !kodus() ? 'mine Alxi juurde tagasi' : kontrollitud() < 3 ? `võrdle taldu, ${kontrollitud()}/3` : 'vaata nüüd Alxi talda', mark: () => kodus() ? null : mUks(),
     start() { A.lava(); o().t ??= []; kasil = null; lehtJalg(); A.jutt([['M', 'nüüd kõik jalg püsti'], ['A', 'kumb'], ['M', 'see mis haiseb'], ['B', 'siis mõlemad']]); }, cont() { this.start(); },
     opts(l) {
       if (!kodus() || o().leitud) return; if (kasil) { const ma = kasil; l.unshift(op('klapib', 'Klapib', () => vasta(ma, 1)), op('eiklapi', 'Ei klapi', () => vasta(ma, 0))); return; }
