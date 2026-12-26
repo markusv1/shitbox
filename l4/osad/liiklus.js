@@ -325,7 +325,7 @@ else if (K > 8.5 && K < 11.5) { if (jh < .5) transformed = vec3(0.); float h1 = 
       t: [], sk: [], fo: [], yl: [], rp: [], bp: [], loik: [], S: 0, ix: 0, off: 0, nihe: 0, nt: 0, oota: 0, ox: 0, oz: 0, oa: 0, vx: 0, vz: 0, va: 0, st: 0, ro: 0, yf: 0, yb: 0, y: 0, pikk: 0, vt: Math.random() * .1, pauguT: 0, ohu: 0, pauk };
   }
   function pane1(c, e, d, s) { // onto the street, s metres along the edge
-    c.j = { e, d, tu: 0 }; if (!lisaTee(c, s)) return false; c.S = Math.max(.2, s + c.loik[0].nihe); while (c.pikk < c.S + 60 && c.j) if (!lisaTee(c)) break; c.fo = c.fo.filter(o => o.s > c.S + c.l - .4); const q = kus(c, c.S), y = e.lvl > 0 ? korgus(q.x, q.z, 1e3) : W.ground(q.x, q.z) + .5; c.yf = c.yb = y; paika(c); return true;
+    c.j = { e, d, tu: 0 }; if (!lisaTee(c, s)) return false; c.S = Math.max(.2, s + c.loik[0].nihe); while (c.pikk < c.S + 60 && c.j) if (!lisaTee(c)) break; c.fo = c.fo.filter(o => o.s > c.S + c.l - .4); const q = kus(c, c.S), g = W.ground(q.x, q.z), y = e.lvl > 0 ? korgus(q.x, q.z, 1e3) : e.lvl < 0 ? korgus(q.x, q.z, g - 3) /* on the floor of the tunnel, not on its lid */ : g + .5; c.yf = c.yb = y; paika(c); return true;
   }
   function vaba1(c, r) { for (const b of kehad) if (b.o !== c && Math.hypot(b.x - c.p.x, b.z - c.p.z) < r + b.l + c.l) return false; return true; }
   const lisa = c => { autod.push(c); W.liikuv.add(c); pane(c, 'auto', c.p.x, c.p.z, c.face, c.w, c.l, c.v); }, ara = c => { const i = autod.indexOf(c); if (i >= 0) autod.splice(i, 1); W.liikuv.delete(c); }, tyhjaks = () => { while (autod.length) ara(autod[0]); for (const m of KOIK) { m.count = 0; m.visible = false; } };
