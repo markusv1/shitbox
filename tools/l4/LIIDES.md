@@ -284,6 +284,7 @@ Names stay as above: `maa` (not ground), `piir: { x0, z0, x1, z1 }`, `udu: [colo
 - **Mission** = two files. `l4/ules/<id>.js` (tiny, put together with the others in `l4/ules.js` by nimekiri.js, one statement `Ules({...})`): `Ules({ id, nimi, lugu, koht: [x, y, z], r: 3, toas, ruumis, nupp, todo, tasu, korda, kui, who, autos, tehtud })`.
   - `lugu`: the file in l4/lood without `.js`, default the id. Steps in further files must be called `lood/<lugu>_something.js`, they are loaded with it.
   - `koht`: city metres, y the height of the floor there (0 = the ground). `toas: 'place:room'` or `'houseId:floor'`: the button is offered inside that room, anywhere or within `r` of `ruumis: [x, z]` (metres of the room); `koht` is then the outer door, for the map.
+  - The mission chosen on the map or in the telephone is offered first, and in its own place already from the door on (`ruumis` and `r` count only for the others).
   - `kysi: 'pikk õhtu'`: the button asks first with this text (long missions).
   - `nupp: null`: no button of the core, it stands in the list and on the map only. `kui: G => bool`, `tehtud: G => bool` (done by other means), `autos: true`: the button is not taken away from somebody who starts it from code while in a car.
   - Start by code: `G.ules.alusta(id)`. Also `G.ules.saab(id)`, `G.ules.koik()`, `G.ules.leht()`, `G.ules.jata()`.
