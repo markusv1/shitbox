@@ -58,7 +58,7 @@ Lugu(G => {
   let enne = null;
   const tagasi = id => { const dx = P.p.x - X, dz = P.p.z - Z, x = dx * C - dz * Si, z = dx * Si + dz * C, lubatud = id == 'pidu' || id != 'ausalt' && /^(sees|valmis)$/.test(o().f); if (P.sc || P.car) return void (enne = null); if (!lubatud && enne && enne[1] <= -32 && z > -32 && Math.abs(x) < 2.8 && Math.hypot(x - enne[0], z - enne[1]) < 1.5) { P.p.set(...w(x, -33)); P.v.set(0, 0, 0); G.cv.yaw = P.face = A + PI; say(tumps(), uus('tagasi', ['kuhu. käepael', 'tagasi. jalad ka', 'niisama ei saa. mõtle midagi lollimat', 'sinu nägu ei ole pilet']), 2.4); enne = null; return; } enne = [x, z]; };
   const alusta = () => { Object.assign(o(), { f: '', n: 0, v: 0, k: 0 }); }, pilt = (dt, t) => { M.tick(dt, t); if (!F()) return; G.varu.kellSeis = true; if (G.kell < 9 || G.kell > 16) G.kell = 14; /* a day of a festival, not the dark */ kastm(); valvurid(); valvurPilt(dt, t); klirrT -= dt; };
-  const samm = (id, q) => ({ id, start() { alusta(); q.start?.(); }, cont() { lahti(); q.cont?.(); }, todo: q.todo, mark: () => M.nyyd || P.sc ? null : q.mark() || (/^(konf|vahele|sees|lopp)$/.test(o().f) ? mark(...VARAV, 'turva') : null), tick(dt, t) { pilt(dt, t); tagasi(id); q.tick?.(dt, t); }, opts(l) { if (M.opts(l)) { if (M.nyyd?.nimi == 'vise') for (const b of l) if (b.id == 'lm:g0') b.kohe = 1; /* lock and throw are two presses in a row */ return; } if (!M.raagib && !P.sc) q.opts?.(l); }, ok: q.ok || (() => o().f == 'valmis' && !M.raagib && !M.nyyd) });
+  const samm = (id, q) => ({ id, start() { alusta(); kipsmaha(); kohtmaha(); kolarmaha(); P.kiirus = 1; q.start?.(); }, cont() { lahti(); q.cont?.(); }, todo: q.todo, mark: () => M.nyyd || P.sc ? null : q.mark() || (/^(konf|vahele|sees|lopp)$/.test(o().f) ? mark(...VARAV, 'turva') : null), tick(dt, t) { pilt(dt, t); tagasi(id); q.tick?.(dt, t); }, opts(l) { if (M.opts(l)) { if (M.nyyd?.nimi == 'vise') for (const b of l) if (b.id == 'lm:g0') b.kohe = 1; /* lock and throw are two presses in a row */ return; } if (!M.raagib && !P.sc) q.opts?.(l); }, ok: q.ok || (() => o().f == 'valmis' && !M.raagib && !M.nyyd) });
   const votaKast = (l, id, nimi, fn) => { if (kaugus(...KAST) < 3) l.push(op(id, nimi, fn)); };
 
   // ========== 1: honestly
@@ -91,7 +91,7 @@ Lugu(G => {
     todo: () => !o().f ? 'kasti juures: lase jalad kipsi panna' : o().f == 'kips' ? 'kõnni kipsiga väravast läbi. ära kõlise' : o().f == 'vahele' ? 'turva joob su jalga tühjaks' : 'kips on sees',
     mark: () => !o().f ? mark(...KAST, 'kast') : o().f == 'kips' ? mark(0, KIPSZ, 'alusta siit') : null,
     tick() {
-      const s = o(); if (s.f) { kipsi(); P.kiirus = s.f == 'kips' && !M.nyyd ? .55 : 1; }
+      const s = o(); if (s.f && s.f != 'valmis') { kipsi(); P.kiirus = s.f == 'kips' && !M.nyyd ? .55 : 1; } /* 'valmis' is still this step for one tick: nothing goes back on */
       jutuks('vahele', () => [[aili(), uus('v', ['su kips joob mulle', 'kipsil on kork küljes', 'ma tegin kipsi lahti. terviseks'])], 1.4, ['boge', s.v < 3 ? 'uus kips. mul on neid autos rohkem kui plaastreid' : 'viimane kips. turval hakkab juba halb'], ['P', s.v > 1 ? 'seekord ma ei hinga' : 'jalad olid niikuinii külmad']], () => { s.f = 'kips'; });
       jutuks('sees', () => [[tumps(), 'terveks saamist'], ['P', 'aitäh, juba tunnen kuidas soojaks läheb'], ['habe', 'ta kõlises terve tee. turvad on kurdid'], ['boge', 'kips maha. ravi on lõppenud']], () => { kipsmaha(); s.f = 'valmis'; });
     },
@@ -134,7 +134,7 @@ Lugu(G => {
     todo: () => !o().f ? 'kasti juures: pane kast särgi alla' : o().f == 'koht' ? 'vii kaksikud väravasse turva ette' : o().f == 'vahele' ? 'turva joob su lapsi' : 'ema ja lapsed on sees',
     mark: () => !o().f ? mark(...KAST, 'kast') : o().f == 'koht' ? mark(...KUS, 'turva') : null,
     tick() {
-      const s = o(); if (s.f && !M.nyyd) { koht_(G.who == 'boge' ? ema() : G.who, .9); if (G.who == 'boge') paneEma(.9); P.kiirus = G.who == 'boge' ? 1 : .7; }
+      const s = o(); if (s.f && s.f != 'valmis' && !M.nyyd) { koht_(G.who == 'boge' ? ema() : G.who, .9); if (G.who == 'boge') paneEma(.9); P.kiirus = G.who == 'boge' ? 1 : .7; }
       jutuks('vahele', () => [[tumps(), 'ma võtan lapsed hoiule'], 1.6, [aili(), 'väga armsad. 40 kraadi'], ['boge', 'proovime uuesti, teine rasedus läheb libedamalt'], ['P', 'ma alles toibun esimesest']], () => { s.f = 'koht'; });
       jutuks('sees', () => [[aili(), 'palju õnne. telk on seal kui veed tulevad'], ['boge', 'veed tulid juba. 40 kraadi'], ['euro', 'see on mu elu ilusaim sünd. odav ka']], () => { kohtmaha(); if (G.who == 'boge') M.vabaks(G.ALL[ema()]); s.f = 'valmis'; });
     },
@@ -164,7 +164,7 @@ Lugu(G => {
     todo: () => !o().f ? 'kasti juures: topi kõlar pudeleid täis' : o().f == 'kolar' ? 'kanna kõlar väravast läbi. astu bassi peal' : o().f == 'vahele' ? 'turva kuulab su kõlarit. suuga' : 'kõlar on sees',
     mark: () => !o().f ? mark(...KAST, 'kast') : o().f == 'kolar' ? mark(.2, KOLZ, 'alusta siit') : null,
     tick() {
-      const s = o(); if (s.f) { kolari(); F()?.muusika(M.nyyd ? 0 : 1); }
+      const s = o(); if (s.f && s.f != 'valmis') { kolari(); F()?.muusika(M.nyyd ? 0 : 1); }
       jutuks('vahele', () => [[tumps(), 'kontrollin kõlarit'], 1.6, [tumps(), 'väga hea heli. kaks pudelit heli'], ['vargas', 'see oli mu vasak kanal'], ['boge', 'topime uued sisse']], () => { s.f = 'kolar'; });
       jutuks('sees', () => [[aili(), 'mängi midagi head'], ['P', 'klõmm'], [aili(), 'see on mu lemmik'], ['euro', 'kaheksa pudelit sees ja turva tahab veel lugu']], () => { kolarmaha(); s.f = 'valmis'; });
     },
@@ -208,7 +208,7 @@ Lugu(G => {
     mark: () => !o().f ? mark(...KAST, 'kast') : o().f == 'vise' ? mark(VX, VZ0, 'viska siit') : o().f == 'sees' ? mark(VX, VZ0, 'siia') : null,
     cont() { M.vabaks(G.ALL[viskaja()]); },
     tick() {
-      const s = o(); if (s.f) { if (!s.D) uusD(); pyydja(); }
+      const s = o(); if (s.f && s.f != 'valmis') { if (!s.D) uusD(); pyydja(); }
       jutuks('sees', () => [[viskaja(), s.m > 3 ? 'turvad said rohkem kui mina. aga kolm on käes' : 'kolm tükki käes, jorr'], ['P', 'õlg on maas'], ['boge', 'paneme kipsi. nali']], () => { M.vabaks(G.ALL[viskaja()]); s.f = 'valmis'; }, [VX, VZ0]);
     },
     opts(l) { const s = o(); if (!s.f) votaKast(l, 'vise', 'Võta pudelid kaasa', () => { s.f = 'vise'; G.fx('pick'); }); else if (s.f == 'vise' && kaugus(VX, VZ0) < 3) l.push(op('viskama', 'Hakka viskama', visked)); }
