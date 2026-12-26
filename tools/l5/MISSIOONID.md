@@ -50,7 +50,7 @@ Limits: nothing sexual shown; nakedness only as a joke under the pixel mosaic fr
 - Both sizes of a phone and a computer: 390x664, 360x640, 734x343, 1280x720 (keys). Buttons must not cover what one has to see in a mini game. Draw calls at most 150 outside, 120 inside (`game.mootmed()`); crowds are instanced.
 - Pictures: `tools/l5/lukk.sh node tools/l4/pilt.js --leht=eesti --andmed=l5/koik/ OUT "x,z,a,pitch,dist,kell" --view=734x343,390x664` (into your scratch folder, never into the repo). Look at them.
 - `test/l5/<id>.js` plays your mission by its buttons (see the top of `test/l5.js`): `module.exports = { who: 'kerb', mang: () => ({ stepId: async (T, G) => {...}, ... }) };`. A player of a step does what is left of the step, whatever it was: it is interrupted after two presses, the page is closed and continued, and it is run again. It uses the game's buttons and keys (`T.vajuta`, `T.margile`, `T.kond`, `T.hoia`, stick `G.key`), never sets the state of the story by hand. Win a mini game by pressing at the right moment (read it from `G.varu.lovimang.nyyd`), do not call `skip`.
-- Run it: `tools/l5/lukk.sh node test/kontroll.js "missioon <id>"`. It must pass. Every browser run goes through `tools/l5/lukk.sh`.
+- Run it: `tools/l5/lukk.sh node test/kontroll.js "missioon <id>"`. It must pass. Every browser run goes through `tools/l5/lukk.sh`. Never keep a browser or a server of your own running between commands: it holds one of the three slots and everybody's checks wait for it.
 
 ## Code
 Style as in the repo: dense, long lines, no comments beyond the one or two lines at the top that say what the file is. No build step, no npm, no new libraries. `Salv`, `S` and `window` are not touched except as the interfaces say.
