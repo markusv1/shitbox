@@ -1,0 +1,1 @@
+Ules({ id: 'tartu_prisma', nimi: 'Paadiga Prismasse', koht: [117466, 0, 113703], r: 6, nupp: 'Mine paadiga poodi', todo: 'külmkapp on tühi. poodi saab autoga, aga kes see loll autoga läheb', tasu: 70, korda: true, vaja: ['lovi_mang'] });
