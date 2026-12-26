@@ -110,3 +110,11 @@ From the testers' notes; faults not yet checked a second time by the lead unless
 | Maga sihtkohani during missions (kadunud, prisma, duo, paadiga first steps; pakime drive) | GO | paadiga offers sleep to a goal on water and returns you |
 | taxi, bus, train, Laudur teleport, there and back | GO | taxi map after Jätka can show Tallinn; long taxi km south-west of Rapla |
 | plain page without #test and ?andmed | not yet tried | |
+
+## Level 5 dead-end round (versioon-26 e4cb2fd8, #test)
+
+| check | result |
+| --- | --- |
+| dead ends | parnu_kadunud "Helista" after reload; tartu_duo last step without arrow (fixes reported, not replayed) |
+| texts pointing at things that do not exist | none found |
+| coverage | partial: many steps skipped with "Hüppa edasi", mostly 390x664, many buttons read in code only |
