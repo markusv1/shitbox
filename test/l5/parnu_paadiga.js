@@ -10,7 +10,7 @@ module.exports = {
     return {
       kai: async (T, G) => {
         if (mg()?.nimi == 'noel') { const q = mg(); if (q.luk <= 0 && Math.abs(q.x - q.z) < .07) T.vajuta('lm:g0'); await T.oota(.05); return; }
-        const m = G.G.looMark(); if (m) { await T.mine(m[0], m[2], 1.5); return; }
+        const m = G.G.looMark(); if (m && T.kaugus(m[0], m[2]) > 6) { await T.mine(m[0], m[2], 1.5); return; }
         if (!o().leitud) { const id = ['voor', 'kylg', 'ahter', 'pohi'][((o().mooda || 0) + (o().auk || 0) + 1) % 4]; T.vajuta('lm:' + (o().mooda > 1 ? ['voor', 'kylg', 'ahter', 'pohi'][o().auk] : id)); await T.oota(.8); return; }
         T.vajuta('lm:lapi'); await T.oota(.3);
       },
