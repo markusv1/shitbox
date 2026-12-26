@@ -67,13 +67,13 @@ Osa(G => {
 
   // ---------- the ride
   const valmis = () => s.laeb && W.koik(P.p, true) && W.on(P.p.x, P.p.z), pane = (x, z, a) => { P.sc = null; G.kutsu(s.c.id, x, z, a); P.p.copy(s.c.p); P.face = a; G.autosse(true, s.c); G.carAt(); }, valja = txt => { const v = s.valmis; s.lopus = txt; s.osa = 'lopp'; kast.style.opacity = 0; const s1 = s; setTimeout(() => { if (s === s1) { s = null; kast.hidden = true; } }, 900); v?.(); };
-  function tagasi(txt) { const [x, , z, a] = s.out; s.osa = 'tagasi'; s.txt = txt; s.w = 0; s.t0 = performance.now(); if (G.S.kaart) G.S.kaart.siht = s.siht; G.tele(x, z, a); hoia(x, z, a); W.oota(P.p, true); }
+  function tagasi(txt) { const [x, , z, a] = s.out; s.osa = 'tagasi'; s.txt = txt; s.w = 0; s.t0 = performance.now(); s.aeg = 0; if (G.S.kaart) G.S.kaart.siht = s.siht; G.tele(x, z, a); hoia(x, z, a); W.oota(P.p, true); }
   function kohal(q) { // what the hours do: the same as when the game runs, only nobody passes out or wets himself of it
     const tunnid = s.m / 1000 / KMH, sek = tunnid * 60, S = G.S, n = G.varu.nupud, v = S.volvo; if (!G.varu.kellSeis) { G.varu.magas = 1; S.kell = (s.kell + Math.max(tunnid, s.t / 3600)) % 24; } S.drunk = Math.max(0, S.drunk - sek * (.022 + S.drunk * .0006)); if (n) n.kusi = Math.max(n.kusi, Math.min(88, n.kusi + sek * .05)); if (s.c.id == 'volvo' && v) { v.kytus = Math.max(Math.min(v.kytus, .12), v.kytus - s.m / 12000); v.km = (v.km || 0) + s.m / 1000; }
     pane(q.x, q.z, q.a); joonista(1); G.varu.juht?.lahti?.(); valja(1);
   }
   function samm(dt) {
-    s.t += dt; if (s.osa == 'lopp') return; const kestab = s.l.length * 2.1 + .9, aeg = (performance.now() - s.t0) / 1000; if (P.sc !== s.sc && s.laeb) { if (!P.car) hoia(P.p.x, P.p.z, P.face); else return lopp(); } // a story moved him
+    s.t += dt; if (s.osa == 'lopp') return; const kestab = s.l.length * 2.1 + .9, nyyd = performance.now(), aeg = s.aeg = (s.aeg || 0) + Math.min(1, (nyyd - s.t0) / 1000); s.t0 = nyyd; /* a locked phone is no slow map */ if (P.sc !== s.sc && s.laeb) { if (!P.car) hoia(P.p.x, P.p.z, P.face); else return lopp(); } // a story moved him
     if (s.osa == 'tagasi') { if (valmis() || aeg > 8) { const [x, z, a] = s.auto; pane(x, z, a); valja(s.txt); } return; }
     const n = Math.floor((s.t - .9) / 2.1); if (n >= 0 && n != s.n) { s.n = n; if (n < s.l.length) utle(...s.l[n]); else if (n > s.l.length) utle('', uus(VEEL)); }
     joonista(Math.min(.96, s.t / kestab * .96)); if (aeg > 32 || s.t > 90) return tagasi(uus(KEELAB.kadus)); if (!valmis() || !s.kiire && s.t < kestab) return;
