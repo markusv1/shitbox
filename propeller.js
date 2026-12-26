@@ -30,6 +30,15 @@ const Propeller = (() => {
     else if (stiil == 'geg') { const k = t * 5; m.armL.rotation.z = 1.4 + Math.sin(k) * .7; m.armR.rotation.z = -1.4 - Math.cos(k) * .7; m.legL.rotation.x = Math.sin(k) * .6; m.legR.rotation.x = -Math.sin(k) * .6; }
   }
 
+  // the round button never lies on a story button, the open task list or another control: it steps aside, and hides when there is no room
+  const TEEL = '#use button,#todo.open #todoBox,#todo>button,#joy,#pad button,#tools button,#raadio,#suund,#kohas,#gauge,#moodikud';
+  function koht(b) {
+    b.style.cssText = ''; if (!b.offsetWidth) return; const t = [...document.querySelectorAll(TEEL)].filter(e => e.offsetWidth && getComputedStyle(e).visibility != 'hidden').map(e => e.getBoundingClientRect()), j = $('joy').getBoundingClientRect();
+    const vaba = () => { const r = b.getBoundingClientRect(); return r.left >= 0 && r.top >= 0 && r.right <= innerWidth && !t.some(q => r.left < q.right + 3 && r.right > q.left - 3 && r.top < q.bottom + 6 && r.bottom > q.top - 6); }; if (vaba()) return;
+    const yle = Math.min(j.height ? j.top : innerHeight, ...[...document.querySelectorAll('#use button')].filter(e => e.offsetWidth).map(e => e.getBoundingClientRect().top));
+    for (const [x, y] of [[5, 150], [5, j.height ? innerHeight - j.top + 8 : 150], [5, innerHeight - yle + 10], [164, 96], [161, 34]]) { b.style.left = x + 'px'; b.style.bottom = y + 'px'; if (vaba()) return; } b.style.cssText = 'visibility:hidden';
+  }
+
   // ---------- the buttons: a round one beside the stick, "down" in the place of hitting while in the air, one with a key on a computer
   function nupud(o) { // o: play(), lendab(), algus(), maandu(), klahv(), alla(on). Gives a function that draws them: { on, L, sisu, nimi }
     let ulesTxt = '';
@@ -38,7 +47,7 @@ const Propeller = (() => {
       #propV{display:none;position:fixed;right:16px;bottom:10px;z-index:4;pointer-events:auto;min-height:38px;padding:4px 14px;border:0;border-radius:5px;background:#8a5a1c;color:#fff6df;box-shadow:0 3px 0 #0007}.playing:not(.touch) #propV.on{display:block}:is(.driving,.istub,.kino) :is(#bProp,#propG,#propV){display:none!important}`; document.head.append(stiil);
     const bP = document.createElement('button'), bV = document.createElement('button'), bG = document.createElement('button'); bG.id = 'propG'; bP.id = 'bProp'; bV.id = 'propV'; $('pad').append(bP); $('pad').after(bV, bG); bG.addEventListener('pointerdown', e => { e.preventDefault(); if (o.play()) o.lendab() ? o.maandu() : o.algus(); }); bP.setAttribute('aria-label', 'Propeller');
     bP.addEventListener('pointerdown', e => { e.preventDefault(); if (o.lendab()) { o.alla(true); try { bP.setPointerCapture(e.pointerId); } catch { } } }); for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) bP.addEventListener(n, () => { o.alla(false); }); bV.addEventListener('click', () => { if (o.play()) o.klahv(); bV.blur(); });
-    return ({ on, L, sisu = '' }) => { const ohus = !!L && !L.katus, m = Math.max(0, Math.round(L?.y1 || 0)), k = `Alla<small>${m} m</small>`, k2 = `Propel<wbr>ler${sisu && `<small>${sisu}</small>`}`, v = ohus ? `<kbd>B</kbd>Maandu, ${m} m` : `<kbd>B</kbd>Propeller${sisu && ', ' + sisu}`; document.body.classList.toggle('lendab', ohus); bG.classList.toggle('on', on); if (bG.dataset.k != k2) bG.innerHTML = bG.dataset.k = k2; if (ohus && bP.dataset.k != k) bP.innerHTML = bP.dataset.k = k; bV.classList.toggle('on', on || !!L); if (bV.dataset.k != v) bV.innerHTML = bV.dataset.k = v; const j = $('bJump'), u = L ? 'Üles' : ''; if (j && u != ulesTxt) { ulesTxt = u; if (u) { j.dataset.v = j.textContent; j.textContent = u; } else if (j.dataset.v) j.textContent = j.dataset.v; } };
+    return ({ on, L, sisu = '' }) => { const ohus = !!L && !L.katus, m = Math.max(0, Math.round(L?.y1 || 0)), k = `Alla<small>${m} m</small>`, k2 = `Propel<wbr>ler${sisu && `<small>${sisu}</small>`}`, v = ohus ? `<kbd>B</kbd>Maandu, ${m} m` : `<kbd>B</kbd>Propeller${sisu && ', ' + sisu}`; document.body.classList.toggle('lendab', ohus); bG.classList.toggle('on', on); if (bG.dataset.k != k2) bG.innerHTML = bG.dataset.k = k2; koht(bG); if (ohus && bP.dataset.k != k) bP.innerHTML = bP.dataset.k = k; bV.classList.toggle('on', on || !!L); if (bV.dataset.k != v) bV.innerHTML = bV.dataset.k = v; const j = $('bJump'), u = L ? 'Üles' : ''; if (j && u != ulesTxt) { ulesTxt = u; if (u) { j.dataset.v = j.textContent; j.textContent = u; } else if (j.dataset.v) j.textContent = j.dataset.v; } };
   }
 
   // ---------- the flight over a small map
