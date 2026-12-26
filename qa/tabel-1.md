@@ -50,3 +50,15 @@ From the testers' notes; faults not yet checked a second time by the lead unless
 | bogekapp, fridge lost under the floor | v22, v23 | v22 blocker (lift shaft); v23 finished by hand, fridge always retrievable | pc, 734x343 on v23 |
 | bogelift, put down outdoors | v23 | "Pane Boge maha" does nothing and logs an error (l4/lood/bogelift.js:38) | |
 | Rapla to Tallinn drive (eesti) | ffbcf261 | does not go the whole way: map server 404; with data served locally reaches central Tallinn, two arrow loops | the last 2 km, real iPhone |
+
+## jargmine and l5-lood (by hand, #test)
+
+| mission | version | result | open faults |
+| --- | --- | --- | --- |
+| toktik | jargmine | finished as Alx, Torja, Kerb | "Olen kinni" in sirens sticks the player; a tap does the other button's action |
+| robotid | jargmine | finished as Kerb, Alx, Torja | two "Olen kinni" in the digging contest strand the player |
+| trains, harku, kerbisuits | jargmine | finished, no blocker | task box hides the PAAT mark |
+| tartu_duo | a896fcd, f2aadaa | finished twice | speaker claims a record after losing |
+| parnu_peldik | a896fcd, f2aadaa | finished 3 times | own character talks to himself |
+| parnu_ohtu | a896fcd, f2aadaa | finished twice | skip button never appears |
+| parnu_pakime | f2aadaa | finished twice | shift arrows swapped upright |
