@@ -1,17 +1,45 @@
 {
- "nimi": "Alxi kodu, telefon ja Kerbi Lada",
- "sissejuhatus": "See on testversioon, mitte päris mäng. Kaarte on kaks: 1 km ringis ümber Alxi kodu ja Kerbi kant Mustamäel.",
+ "nimi": "graafika ja heli",
+ "sissejuhatus": "See on testversioon, mitte päris mäng. Sees on kogu mäng, levelid 1 kuni 5. Alguses on kõik nagu päris mängus, uued asjad lülitad pausi alt ise sisse.",
  "uus": [
   [
-   "Versioon 26: propeller igal pool",
+   "Graafika",
+   "Paus, graafika. 0 on nagu praegu, +200 on kõige päris moodi. Vali +50, +100, +150 või +200."
+  ],
+  [
+   "Liugurid",
+   "Samas saab eraldi keerata: mudelid, valgus, varjud, läige, märgus, peegeldused, tekstuurid."
+  ],
+  [
+   "Mudelid",
+   "Siledamad inimesed ja autod. Opel, Sivik, Lada ja Volvo on tehtud sinu piltide järgi."
+  ],
+  [
+   "Liikumine",
+   "Koos mudelite liuguriga muutub ka liikumine sujuvamaks: sammud, puusad, hingamine, pilk, auto vedrustus ja keeravad rattad."
+  ],
+  [
+   "Heli",
+   "Paus, heli. Neli astet: Vana, Parem, Päris, Kino. Astet valides kuuled kohe näidist."
+  ],
+  [
+   "Hüppa levelisse",
+   "Pausis on nupud 1 kuni 5. Mängitud koht läheb hüppega kaotsi."
+  ],
+  [
+   "Kiirus",
+   "Kui pilt hakkab hakkima, teeb mäng ise pildi natuke pehmemaks. Liuguri keeramisel võib korraks jõnksatada."
+  ],
+  [
+   "Versioon 27: propeller igal pool",
    "Propeller on nüüd igas levelis kohe algusest käes, õli otsima ei pea. Vajuta Propeller (arvutis B), poisid lendavad kaasa. Level 2 maanteel, Võrus, Tallinnas ja üle Eesti."
   ],
   [
-   "Versioon 26: Pärnu ja Tartu",
+   "Versioon 27: Pärnu ja Tartu",
    "Level 5 on nüüd lahti Pärnuni ja Tartuni, 16 uut ülesannet: festival rannas, bangalo, kummipaat, Rüütli tänav, Möku, paadiga Prismasse, Veeriku jõusaal. Kohale saab bussi, rongi, takso või Lauduriga."
   ],
   [
-   "Versioon 26: maga sihtkohani",
+   "Versioon 27: maga sihtkohani",
    "Pikka sõitu ei pea enam ise sõitma. Vali siht, istu autosse ja vajuta Maga sihtkohani: keegi teine võtab rooli ja sa ärkad kohal."
   ],
   [
@@ -125,7 +153,11 @@
   [
    "Valged nupud",
    "Valge on ainult kõige tähtsam nupp. Räägi poistega ja muud on väiksed ja tumedad."
-  ], ["Tao pihku", "Kui ütled sõbrale kolmandat korda „Tao pihku“, on uus surm. Alx räägib nüüd sinnist konktailist."]
+  ],
+  [
+   "Tao pihku",
+   "Kui ütled sõbrale kolmandat korda „Tao pihku“, on uus surm. Alx räägib nüüd sinnist konktailist."
+  ]
  ],
- "tagasiside": "Mis on katki, imelik või igav, ütle sellele, kes sulle selle lingi andis."
+ "tagasiside": "Kirjuta, mis number telefonis veel sujuvalt käib ja mis näeb imelik välja."
 }
