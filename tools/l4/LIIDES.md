@@ -311,6 +311,7 @@ Names stay as above: `maa` (not ground), `piir: { x0, z0, x1, z1 }`, `udu: [colo
   2. "Mine välja", "Olen kinni" and putting down what is carried are always among those shown, after the story's own.
   3. Waiting under "Veel": what does not fit; jokes and "Haara ..." as soon as there are two real things; while the story has a button here also the seats and doings of the room (`K.tegu`, `K.iste`).
   4. While the player stands about still (within 1 m, same room, same seat) every button keeps its place, one that goes leaves a hole, a new one comes after the others and takes nobody's place unless it matters more. Some steps further those that were there keep their order (nearer or not); a door, a car or a story goes before what matters less by point 1, anything else new comes after them, and an empty place waits 8 s for its own button. What is in the hand to drink or eat is always in the row. "Veel" is always at the right edge on a phone.
+  A button with `eiF: 1` never gets the key F, only its number (the ticket inspector's answers).
   5. A button that has just come, moved or changed its words (numbers don't count) takes no tap or key for .3 s. A button with another id than what stood there waits .55 s, one that ends or leaves something 1.5 s (known by its words, `LOPP` in level4.js, or `lopp: 1` on the button, `lopp: 0` against it; it has no F, only its number, and stands apart from the row, on the screen and in the numbers, where nothing else stood within 10 s; seats and doors do not count), and nobody who keeps pressing the same key or spot from before presses it. `G.jahe(on, button)` shows a repeated button pale and dead while it cools down, so it keeps its place: better than leaving it out. Don't make anything that must be pressed at once after its button appears.
   Tests: `game.op(id)` also finds what waits under "Veel", `game.act(i)` counts the shown buttons without holes and without the .3 s, `game.opts()` is what is shown.
 - `K.kaamera = 1.75` in a handmade room: how near the camera may come before walls are cut away (2.3 to 2.5 without it).
@@ -350,3 +351,11 @@ Names stay as above: `maa` (not ground), `piir: { x0, z0, x1, z1 }`, `udu: [colo
 - `ilmaKa: 1` on an Osa: its tick runs in other worlds (`Maailm`) too.
 - `G.asemele('opel')`: our own car in the place of the last used one (a story that draws things on the Opel). `G.kiirsoit(x, z, a)`: the drive left out, all sit in the car there; a promise.
 - `G.varu.touks?.pane(K, [{ x, z, y, a, joonis, votab }])`: scooters in a handmade place that can be rented; joonis: the place draws it itself and takes it away in votab().
+
+## Phone, called cars, trials
+- `G.varu.telefon`: `ava(page)`, `kinni()`, `helista(id, place)` calls a friend, `koikTagasi()`. A task shows up in the phone from `VIHJED`.
+- `G.varu.autokutse.kutsu('opel' | 'volvo' | 'lada' | 'sivik')`: the car comes in its own way.
+- `G.varu.lada` (`S.lada.olek`: 0 new, 1 broken, 2 repaired). `car.lend(dt, t)`: the car moves itself; no crash damage and no police while it is set.
+- `G.varu.vetsus.saada(friend, 'pott' | 'vann' | 'kraanikauss' | 'aken')`: a friend goes to pee there.
+- `G.varu.suizo`: Kerb as the player smokes where the others swear; his bladder and stress rise at a third of the speed.
+- `KATSEALAD[id].veel`: more circles of the same trial, `G.varu.ala` switches by itself when the player gets there.
