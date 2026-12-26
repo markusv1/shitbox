@@ -38,7 +38,7 @@
     }
     function lyyk() {
       if (G.S.mode != 'play') return false; if (kinni()) { meeles('loo', () => varu.kaklus.lyyk()); return true; } if (G.siire || aeg < viimK) return false; viimK = aeg + .7; varu.tegi = G.t;
-      if (kaart() || rong()) { const r = rong(), l = r ? RONG : KAART; G.fx('slap'); utle(l[Math.min(kaarte++, l.length - 1)]); if (kaarte == 3) politsei = 1; return true; }
+      if (kaart() || rong()) { const r = rong(), l = r ? RONG : KAART; G.fx('slap'); if (!r && kaarte == 2 && varu.kaart?.viska?.()) { kaarte = 0; utle('taksojuht: VÄLJA. kõik. siia'); return true; } utle(l[Math.min(kaarte++, l.length - 1)]); if (kaarte == 3) politsei = 1; return true; }
       if (pime()) { utle(pick(PIME)); G.fx('swing'); return true; }
       const s = soit(); if (s) { G.fx('slap'); if (juh() < .7) { G.fx('ow'); G.say(siin(juh() < .5 ? -.9 : .9, .6), pick(REISIJA), 2.4); punktid('lajatasid reisijale'); } else G.say(P, pick(ISTE), 2.2); peks(s); return true; }
       if (P.car) { const c = G.car; if (G.cine || c.oma || c.lend) { G.say(P, pick(JUTT), 1.8); return true; } if (varu.puha?.()) { varu.puhaRida('siin ei lööda'); return false; } if (c.touks) toukelt(c); else sobrale(c); return true; }
