@@ -13,7 +13,7 @@ Lugu(G => {
   const ID = g => Object.keys(NIMI).find(k => G.ALL[k] === g), kaaslane = () => pick(sobrad());
 
   // ---------- own things: the cow, the tractor, the pen, the house, the arch, Jalmar
-  let mm = null, jalmar = null, lk = null, seinad = [], ph = 0, T1 = 0, soidab = 0, tossT = 0;
+  let mm = null, jalmar = null, lk = null, seinad = [], hele = null, ph = 0, T1 = 0, soidab = 0, tossT = 0;
   const B = (g, c, w, h, d, x, y, z) => G.mesh(new T.BoxGeometry(w, h, d), G.mat(c), x, y, z, g);
   const grupp = (p, x = 0, y = 0, z = 0) => { const g = new T.Group(); g.position.set(x, y, z); p.add(g); return g; };
   function lehmKuju() {
@@ -41,15 +41,18 @@ Lugu(G => {
     const v = kohta(ALTAR, .6); for (const s of [-1, 1]) B(v, 0xf2efe6, .12, 2.3, .12, s * 1.1, 1.15, 0); B(v, 0xf2efe6, 2.4, .12, .12, 0, 2.3, 0); for (let i = 0; i < 9; i++) B(v, i % 2 ? 0xe8c030 : 0xd85a8a, .22, .22, .2, -1.1 + i * .275, 2.38 + Math.sin(i * 2) * .05, 0); for (const s of [-1, 1]) B(v, 0xd8b850, .9, .5, .6, s * 1.75, .25, -.1);
     W.sulata(g); G.scene.add(g); return g;
   }
+  // own things glow a little in their own colours when it is dark, without a single draw call more
+  const helenda = l => { hele = new T.MeshLambertMaterial({ vertexColors: true, emissive: 0xffffff, emissiveIntensity: 0 }); hele.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance *= vColor.rgb;'); }; for (const g of l) g.traverse(c => { if (c.isMesh && c.material.vertexColors) c.material = hele; }); };
+  const kaar = s => { const x = s * 1.62, z = -.05; return [[ALTAR[0] + x * Math.cos(.6) + z * Math.sin(.6), ALTAR[1] - x * Math.sin(.6) + z * Math.cos(.6)], .58, .33, .6]; };
   const ehita = () => {
     if (mm || !W.on(...TEE) || !W.on(...MAJA)) return mm;
-    mm = { lehm: lehmKuju(), tr: traktor(), talu: talu(), kook: null };
+    mm = { lehm: lehmKuju(), tr: traktor(), talu: talu(), kook: null }; helenda([mm.lehm.g, mm.tr.g, mm.talu]);
     jalmar = M.inimene({ x: JALMAR[0], z: JALMAR[1], nimi: 'peremees Jalmar', look: { top: 0x3f5a44, pants: 0x4a4038, age: 61, belly: 1.3, beard: 1, hair: 0xb8b4ac } });
     lk = { p: new T.Vector3(TEE[0], maa(...TEE), TEE[1]), face: 0, w: .5, l: 1.2, v: .15, liik: 'loom', pauk: () => { say(kaaslane(), uus('pauk', ['lehm on terve, stange mitte', 'sa sõitsid lehmale sisse. lehm ei pannud tähele', 'ära müksa, ta mäletab']), 2.6); heli(); } }; W.liikuv.add(lk);
-    seinad = [[MAJA, 3, 2.2, -.5], [TRAKTOR, .9, 1.3, -.7]].map(([[x, z], w, l, face]) => ({ p: new T.Vector3(x, maa(x, z), z), face, w, l, v: 0, liik: 'sein' })); for (const q of seinad) W.liikuv.add(q);
+    seinad = [[MAJA, 3, 2.2, -.5], [TRAKTOR, .9, 1.3, -.7], kaar(-1), kaar(1)].map(([[x, z], w, l, face]) => ({ p: new T.Vector3(x, maa(x, z), z), face, w, l, v: 0, liik: 'sein' })); for (const q of seinad) W.liikuv.add(q);
     return mm;
   };
-  const koristaKoik = () => { if (mm) { mm.lehm.g.removeFromParent(); mm.tr.g.removeFromParent(); mm.talu.removeFromParent(); mm.kook?.removeFromParent(); mm = null; } if (lk) { W.liikuv.delete(lk); lk = null; } for (const q of seinad) W.liikuv.delete(q); seinad = []; if (jalmar) { M.rahvasAra(jalmar); jalmar = null; } };
+  const koristaKoik = () => { if (mm) { mm.lehm.g.removeFromParent(); mm.tr.g.removeFromParent(); mm.talu.removeFromParent(); mm.kook?.removeFromParent(); mm = null; hele.dispose(); hele = null; } if (lk) { W.liikuv.delete(lk); lk = null; } for (const q of seinad) W.liikuv.delete(q); seinad = []; if (jalmar) { M.rahvasAra(jalmar); jalmar = null; } };
   const heli = () => { M.toon(140, .9, .12, 'sawtooth', 0, 95); };
   const L = () => o().l;
   // the cow goes toward a point (or a heading) at v metres a second
@@ -57,7 +60,7 @@ Lugu(G => {
   const liigu = (a, v, dt) => { const l = L(); l[2] += wrap(a - l[2]) * Math.min(1, dt * 5); l[0] += Math.sin(a) * v * dt; l[1] += Math.cos(a) * v * dt; kiirus = v; };
   const poole = (p, v, dt) => { const l = L(), d = vahe(l, p); if (d < .2) return true; liigu(Math.atan2(p[0] - l[0], p[1] - l[1]), Math.min(v, d / Math.max(dt, .001)), dt); return false; };
   const pilt = (dt, t) => {
-    if (!ehita()) return; const x = o(), l = L(), q = mm.lehm; ph += dt * kiirus * 3.4; const a = Math.min(.55, kiirus * .25);
+    if (!ehita()) return; hele.emissiveIntensity = .35 * W.U.uOo.value; const x = o(), l = L(), q = mm.lehm; ph += dt * kiirus * 3.4; const a = Math.min(.55, kiirus * .25);
     q.g.position.set(l[0], maa(l[0], l[1]), l[1]); q.g.rotation.y = l[2]; q.jalad.forEach((j, i) => j.rotation.x = Math.sin(ph + (i == 1 || i == 2 ? PI : 0)) * a); q.pea.rotation.x = kiirus < .1 ? .25 + Math.sin(t * 2.2) * .12 : 0; q.pea.rotation.y = poige && !poige.jooks ? -poige.s * 1.25 : kiirus < .1 ? Math.sin(t * .5) * .3 : 0; q.saba.rotation.z = Math.sin(t * 1.9) * .35; q.loor.visible = !!x.pulm;
     lk.p.copy(q.g.position); lk.face = l[2];
     // Jalmar goes home with his cow
@@ -83,7 +86,7 @@ Lugu(G => {
       poige = null; surve = 0; Object.assign(o(), { poiked: 0, l: [...TEE, -1.2], aed: [], aeg: 0, aias: 0, tr: 0, sai: 0, sodud: 0, h: 0, pulm: 0, vead: 0 });
       if (!P.car && !P.f && W.on(...AUTO)) { G.asemele('opel'); const c = G.car; c.p.set(AUTO[0], maa(...AUTO), AUTO[1]); c.face = 1.79; c.s = c.st = 0; c.ootab = 1; }
       this.cont(); G.toast('LEHM ON TEE PEAL. Opel ei mahu mööda', 'huge'); heli();
-      M.jutt([muu('vargas', 'jorr see on saia mis seisab', 'see on suur saia'), muu('boge', 'arstina ütlen: see on lehm', 'see on lehm'), muu('habe', 'aja ta põllule. ta läheb alati sinnapoole kuhu sa ei taha', 'aja ta põllule'), ['P', 'miks mina'], muu('euro', 'sa oled kõige lähemal. rup', 0)]);
+      M.jutt([muu('vargas', 'jorr see on saia mis seisab', 'Alx, su saia on veel toores ja vaatab vastu'), muu('boge', 'arstina ütlen: see on lehm', 'see on lehm'), muu('habe', 'aja ta põllule. ta läheb alati sinnapoole kuhu sa ei taha', 'aja ta põllule'), ['P', 'miks mina'], muu('euro', 'sa oled kõige lähemal. rup', 0)]);
     },
     cont() { koju = o().aias ? 1 : 0; },
     tick(dt) {
@@ -123,7 +126,7 @@ Lugu(G => {
       for (let i = 0; i < 3; i++) if (h[i] > 0) h[i] -= dt; else a[i] += v[i] * dt * (1 + M.purju() * .3);
       c ||= document.getElementById('lmP')?.getContext('2d'); if (!c) return; c.clearRect(0, 0, 360, 170); c.fillStyle = '#241811ee'; c.fillRect(0, 0, 360, 170); c.textAlign = 'center'; const F = s => c.font = `700 ${s}px "PT Sans",Arial,sans-serif`; F(18); c.fillStyle = '#ffd23f'; c.fillText('KÕIK KORRAGA: peata rohelises', 180, 26);
       kolm().forEach((k, i) => { const X = 70 + i * 110, Y = 90, R = 36, w = PIIR + x.vead * .2; c.lineWidth = 12; c.strokeStyle = '#5b4a3a'; c.beginPath(); c.arc(X, Y, R, 0, 7); c.stroke(); c.strokeStyle = '#5aa84a'; c.beginPath(); c.arc(X, Y, R, -PI / 2 - w, -PI / 2 + w); c.stroke(); const u = h[i] > 0 ? 0 : a[i]; c.lineWidth = 5; c.strokeStyle = h[i] > 0 ? '#b8ff9a' : '#ffd23f'; c.beginPath(); c.moveTo(X, Y); c.lineTo(X + Math.sin(u) * 44, Y - Math.cos(u) * 44); c.stroke(); F(15); c.fillStyle = '#fff6df'; c.fillText(NIMI[k], X, 148); F(11); c.fillText(h[i] > 0 ? `hoiab ${Math.ceil(h[i])}` : TOOD[i], X, 164); });
-    }, nupud: () => [...kolm().map((k, i) => [`${NIMI[k]}: NÜÜD`, () => { if (sees(i) || h[i] > 0) { h[i] = 6 + x.vead * 2; G.fx(i == 1 ? 'hit' : 'pick'); } else { G.fx('hit'); say(k, uus('mooda', ['liiga vara. ma alles venitan', 'ma ei olnud valmis, mul on selg', 'sa karjusid valel ajal', 'oota ma panen õlle käest']), 2); } }]), ['Tõmba nöörist', () => { const koos = h.every(q => q > 0); if (!koos && x.vead < 3) { x.vead++; h.fill(0); M.toon(90, .7, .12, 'sawtooth', 0, 40); G.puff(G.V(TRAKTOR[0], maa(...TRAKTOR) + 1.8, TRAKTOR[1]), 14, 0x222428, { sp: 1, up: 2, g: -.5, s: .12, life: 1.5 }); say(jalmar, uus('koh', ['ta köhatas. see on hea märk', 'kõik KORRAGA, mitte kordamööda', 'ma olen seda teinud üksi. seitse aastat']), 3); return; } M.lopp(); x.tr = 1; G.fx('smash'); G.add(50, koos ? 'traktor käivitus, kõik olid korraga kasulikud' : 'Jalmar lõi haamriga ja traktor käivitus'); M.jutt([['P', koos ? 'TA TÖÖTAB' : 'haamriga oleks saanud kohe'], () => say(jalmar, 'see ongi tema söögikell. nüüd ta tuleb', 3), 3, muu('vargas', 'jorr ta ei tule. ta tahab saia', 'ta ei tule. ta tahab saia'), () => say(jalmar, 'siis anna saia. mul ei ole, teil autos on', 3)]); }], ['Lase mootor olla', () => M.lopp()]] });
+    }, nupud: () => [...kolm().map((k, i) => [NIMI[k], () => { if (sees(i) || h[i] > 0) { h[i] = 6 + x.vead * 2; G.fx(i == 1 ? 'hit' : 'pick'); } else { G.fx('hit'); say(k, uus('mooda', ['liiga vara. ma alles venitan', 'ma ei olnud valmis, mul on selg', 'sa karjusid valel ajal', 'oota ma panen õlle käest']), 2); } }]), ['Tõmba nöörist', () => { const koos = h.every(q => q > 0); if (!koos && x.vead < 3) { x.vead++; h.fill(0); M.toon(90, .7, .12, 'sawtooth', 0, 40); G.puff(G.V(TRAKTOR[0], maa(...TRAKTOR) + 1.8, TRAKTOR[1]), 14, 0x222428, { sp: 1, up: 2, g: -.5, s: .12, life: 1.5 }); say(jalmar, uus('koh', ['ta köhatas. see on hea märk', 'kõik KORRAGA, mitte kordamööda', 'ma olen seda teinud üksi. seitse aastat']), 3); return; } M.lopp(); x.tr = 1; G.fx('smash'); G.add(50, koos ? 'traktor käivitus, kõik olid korraga kasulikud' : 'Jalmar lõi haamriga ja traktor käivitus'); M.jutt([['P', koos ? 'TA TÖÖTAB' : 'haamriga oleks saanud kohe'], () => say(jalmar, 'see ongi tema söögikell. nüüd ta tuleb', 3), 3, muu('vargas', 'jorr ta ei tule. ta tahab saia', 'ta ei tule. ta tahab saia'), () => say(jalmar, 'siis anna saia. mul ei ole, teil autos on', 3)]); }], ['Lase mootor olla', () => M.lopp()]] });
   };
   const trak = samm({
     id: 'traktor',
@@ -147,7 +150,7 @@ Lugu(G => {
     tick(dt) {
       const x = o(), l = L(); soi -= dt; if (!x.sai) return; const d = kaug(l); loba(dt, ['ta armastab saia rohkem kui meid', 'jorr see on minu saia', 'ära anna kõike korraga', 'see on kõige aeglasem rongkäik', 'ma olen lehma taga käinud. halvemaidki', 'ta ila on su seljas']);
       if (seis > 0) { seis -= dt; if (seis <= 0) x.h = 1.5; return; }
-      if (x.h == 0 && vahe(l, AED) < 45) { x.h = 1; seis = 6; const k = grupp(G.scene, l[0] - Math.sin(l[2]) * 1.2, maa(l[0], l[1]) + .04, l[1] - Math.cos(l[2]) * 1.2); for (const [r, y] of [[.34, 0], [.25, .06], [.14, .12]]) G.mesh(new T.CylinderGeometry(r * .8, r, .08, 10), G.mat(0x4a3a1c), 0, y, 0, k); W.sulata(k); mm && (mm.kook = k); G.fx('splash'); G.toast('Maasik jäi seisma. ta küpsetab', 'huge'); M.jutt([muu('kerb', 'see auras', 'see aurab'), muu('boge', 'terve soolestik. kadestan', 'terve soolestik'), muu('habe', 'keegi astub sisse. ma tean kes', 0)]); return; }
+      if (x.h == 0 && vahe(l, AED) < 45) { x.h = 1; seis = 6; const k = grupp(G.scene, l[0] - Math.sin(l[2]) * 1.2, maa(l[0], l[1]) + .04, l[1] - Math.cos(l[2]) * 1.2); for (const [r, y] of [[.34, 0], [.25, .06], [.14, .12]]) G.mesh(new T.CylinderGeometry(r * .8, r, .08, 10), G.mat(0x4a3a1c), 0, y, 0, k); W.sulata(k); mm && (mm.kook = k); k.traverse(c => { if (c.isMesh && hele) c.material = hele; }); G.fx('splash'); G.toast('Maasik jäi seisma. ta küpsetab', 'huge'); M.jutt([muu('kerb', 'see auras', 'see aurab'), muu('boge', 'terve soolestik. kadestan', 'terve soolestik'), muu('habe', 'keegi astub sisse. ma tean kes', 0)]); return; }
       if (x.h == 1.5 && vahe(l, AED) < 24) { x.h = 2; heli(); say(kaaslane(), 'ta streigib. anna talle suutäis', 2.8); }
       if (x.h == 2) return;
       if (d > 2.2 && d < 11) poole([P.p.x, P.p.z], 2.5, dt); else if (d <= 1.7 && soi <= 0) { soi = 9; x.sodud++; G.fx('gulp'); utle(uus('soi', ['ta võttis terve viilu. koos käega peaaegu', 'jorr see oli MINU saia', 'hoia kaugemal, ta sööb su ära', 'nüüd on sul ainult ila']), 2.6); }
@@ -170,7 +173,7 @@ Lugu(G => {
     id: 'pulm',
     todo: () => !o().pulm ? 'mine pulmakaare juurde, Jalmaril on jutt' : o().pulm == 1 ? 'pääse pulmast: viska sõrmus sarve' : 'vallaline',
     mark: () => M.nyyd || o().pulm == 2 ? null : mk(ALTAR, 3, 'PULMAKAAR'),
-    start() { o().vead = 0; o().kysitud = []; o().tr = 0; heli(); M.jutt([() => say(jalmar, 'ta pole kellegi järel nii käinud', 2.8), 2.8, () => say(jalmar, 'see saiapoiss seal. võta ta naiseks', 3), 3, muu('vargas', 'jorr mida', 0), muu('euro', 'maksusoodustus on. rup', 'maksusoodustus on')]); },
+    start() { o().vead = 0; o().kysitud = []; o().tr = 0; heli(); M.jutt([() => say(jalmar, 'ta pole kellegi järel nii käinud', 2.8), 2.8, () => say(jalmar, 'see saiapoiss seal. võta ta naiseks', 3), 3, muu('vargas', 'jorr kui pulmalauas on saia, siis võib', 0), muu('euro', 'maksusoodustus on. rup', 'maksusoodustus on')]); },
     cont() { if (o().pulm == 2) o().lopp = 1; },
     tick(dt) {
       const x = o(); if (M.nyyd && kaug(ALTAR) > 9) M.lopp(); if (x.pulm < 2) poole(PRUUT, 1.4, dt); if (vahe(L(), PRUUT) < .3) L()[2] += wrap(Math.atan2(TEE[0] - L()[0], TEE[1] - L()[1]) - L()[2]) * Math.min(1, dt * 3);
