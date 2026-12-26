@@ -17,7 +17,7 @@ const Loke = G => {
   function draw() { const s = st(); logs.forEach((k, i) => k.visible = i < s.n * 2); melt.visible = s.k >= 2; fl.forEach(k => k.visible = s.k >= 2); ring.r = s.n ? .7 : 0; sofaT.visible = s.k < 4 && G.S.hand != 'tekk'; if (s.k < 2) W.lamps.tuli.intensity = 0; }
   const boys2 = () => { helpers = G.vabad().slice(0, 2); helpers.forEach((g, i) => { const x = A.x + (i ? 1.5 : 2.9), z = A.z - (i ? 2.3 : 1.7), face = Math.atan2(SX - x, A.z - z); G.vaba(g); G.put(g, x, z, face); G.go(g, x, z, { by: 'loke', face }); }); };
   return {
-    id: 'loke', fresh: () => ({ ok: 0, k: 0, n: 0, h: 0, arkas: 0 }), draw,
+    id: 'loke', fresh: () => ({ ok: 0, k: 0, n: 0, h: 0, arkas: 0, kustu: 0 }), draw,
     todo() { const s = st(); return s.k == 0 ? `${own() ? 'vii' : 'vii Bogele'} jääle puid, ${s.n}/3` : s.k == 1 ? own() ? 'pane jää peal tuli põlema' : 'oota kuni Boge tule teeb' : own() ? 'istu tule äärde' : s.k == 2 ? 'vaata kuidas Boge istub' : 'too Bogele toast tekk'; },
     mark() { const s = st(); return s.k == 0 && G.S.hand != 'halg' ? [-8.2, 2, 0, 'PUUD'] : s.k == 3 && G.S.hand != 'tekk' ? [-6.5, 2.2, 0, 'TEKK'] : [A.x, A.y + 2.1, A.z, own() ? 'TULI' : 'BOGE']; },
     cont() { const s = st(); t1 = 0; helpers = []; onB.visible = false; onB.removeFromParent(); boge.kodu = () => st().k == 0 && !st().arkas && G.S.inglid.k < 1 ? { x: SX + .1, z: A.z - 1.4, face: -1.2 } : null; if (s.h && G.S.hand != 'halg') s.h = 0; if (s.k == 1 && s.n < 3) s.n = 3; if (s.k == 4 && !own() && !G.S.kala.k) { onB.visible = true; boge.d.torso.add(onB); } draw(); },
@@ -31,7 +31,7 @@ const Loke = G => {
     skip() { const s = st(); G.setHand(null); s.h = 0; s.n = 3; s.k = 4; if (!own()) { sleep(); onB.visible = true; boge.d.torso.add(onB); } G.valmis('loke', 1000, 'Boge magab tule ääres'); draw(); },
     quiet: () => own() && !!P.sc,
     tick(dt, t) {
-      const s = st(); if (s.k >= 2) { fl.forEach((k, i) => { const f = 1 + Math.sin(t * (7 + i) + i * 2) * .22 + Math.sin(t * 13 + i) * .1; k.scale.set(1, f, 1); k.position.y = .2 + .4 * f; }); W.lamps.tuli.intensity = 13 + Math.sin(t * 9) * 2.5 + Math.sin(t * 5.3) * 2; if (Math.random() < dt * 7) G.puff(V(A.x, A.y + 1, A.z), 1, Math.random() < .4 ? 0xffb050 : 0x59606e, { sp: .3, up: 1.6, g: -.6, s: .06, life: 2, grow: 1.6 }); }
+      const s = st(); if (s.kustu > 0 && G.S.mode == 'play') { s.kustu = Math.max(0, s.kustu - dt); fl.forEach(k => k.visible = false); W.lamps.tuli.intensity = 0; if (!s.kustu) draw(); } if (s.k >= 2 && !s.kustu) { fl.forEach((k, i) => { const f = 1 + Math.sin(t * (7 + i) + i * 2) * .22 + Math.sin(t * 13 + i) * .1; k.scale.set(1, f, 1); k.position.y = .2 + .4 * f; }); W.lamps.tuli.intensity = 13 + Math.sin(t * 9) * 2.5 + Math.sin(t * 5.3) * 2; if (Math.random() < dt * 7) G.puff(V(A.x, A.y + 1, A.z), 1, Math.random() < .4 ? 0xffb050 : 0x59606e, { sp: .3, up: 1.6, g: -.6, s: .06, life: 2, grow: 1.6 }); }
       if (G.S.hand == 'tekk' && sofaT.visible || G.S.hand != 'tekk' && !sofaT.visible && s.k < 4) draw(); if (G.S.mode != 'play') return; if (G.S.hand != 'halg' && s.h) s.h = 0;
       if (own()) {
         if (P.sc?.pose == crouch) { t1 += dt; if (t1 > 1.6 && t1 - dt <= 1.6) { G.fx('open'); G.puff(A.clone().setY(A.y + .4), 6, 0x77777c, { sp: .3, up: 1, g: -.4, life: 1.4 }); say(P, 'oot oot', 1.6); } if (t1 > 4) { light(); const q = P.sc.out; P.sc = null; P.p.set(q[0], q[1], q[2]); draw(); } }
