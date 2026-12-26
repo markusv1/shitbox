@@ -23,7 +23,7 @@ window.ILUS ||= {};
   let R = null, gl = null, nimi = '', ajaja = null; function tutvu(r) {
     R = r; gl = r.getContext(); try { const e = gl.getExtension('WEBGL_debug_renderer_info'); nimi = String(e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)); } catch { } if (!TEST) try { ajaja = gl.getExtension('EXT_disjoint_timer_query_webgl2'); } catch { }
     const n = nimi, tark = /swiftshader|llvmpipe|software|basic render/i.test(n);
-    if (touch) { const vana = Math.max(screen.width, screen.height) < 700 /* SE, 8 and older */ || malu && malu <= 3 || tuumi <= 4 || /Adreno \(TM\) [3-5]\d\d|Mali-(T|G5[0-7]|G31)|PowerVR|Apple A(8|9|10|11|12)\b/i.test(n); K.tase = vana ? 0 : /Adreno \(TM\) (7[3-9]|8)\d|Apple M\d/i.test(n) ? 2 : 1; }
+    if (touch) { const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || /Mac/.test(navigator.platform); /* an iPhone tells neither its chip nor its cores: all are taken for A13, the measuring finds the older ones */ const vana = ios ? Math.max(screen.width, screen.height) < 600 : malu && malu <= 3 || tuumi <= 4 || /Adreno \(TM\) [3-5]\d\d|Mali-(T|G5[0-7]|G31)|PowerVR|Apple A(8|9|10|11|12)\b/i.test(n); K.tase = vana ? 0 : /Adreno \(TM\) (7[3-9]|8)\d|Apple M\d/i.test(n) ? 2 : 1; }
     else K.tase = tark ? 0 : /RTX|GTX 1[06]|Radeon (RX|Pro)|Apple M\d|Arc/i.test(n) ? 3 : /GeForce|Apple/i.test(n) || tuumi >= 12 ? 3 : tuumi <= 2 || /HD Graphics ([2-5]\d{2,3})?\b(?!.*(Iris|UHD))/i.test(n) && tuumi <= 4 ? 1 : 2;
     eelarve(); algus();
   }
@@ -34,6 +34,7 @@ window.ILUS ||= {};
     const t = K.tase, k = K.koorem, q = [.6, .8, 1.15, 1.6][t] * [1, .8, .62, .48][k]; for (const n in KAUG) kaugus[n] = KAUG[n].map((d, i) => i == 2 && n != 'mees' ? d * Math.min(1, .6 + q * .4) : d * q);
     K.saast = [1, .75, .55, .4][k]; K.varjuSamm = [3, 2, 1, 1][t] + k; K.varjuSuurus = [1024, 1536, 2048, 2048][t]; K.kolmnurki = Math.round([12e4, 22e4, 45e4, 9e5][t] * [1, .75, .55, .4][k]); K.proove = [.5, .7, 1, 1][t] * [1, .9, .75, .6][k]; K.ruudud = t > 1 && !k ? 2 : 1; for (const f of kuulajad) try { f(); } catch (e) { console.warn('kiirus', e); }
   }
+  K.sunni = t => { K.tase = t; eelarve(); }; // for tests
   K.kuula = f => (kuulajad.push(f), f); K.kaugus = n => kaugus[n] || kaugus.asi; K.vahe = d => d < 14 && K.koorem < 3 ? 1 : d < 40 && !K.koorem ? 1 : d < 40 ? 2 : d < 90 && !K.koorem ? 2 : 4;
   K.aste = (n, d, enne) => { const l = K.kaugus(n); let a = d < l[0] ? 0 : d < l[1] ? 1 : d < l[2] ? 2 : 3; if (enne !== undefined && a < enne && d > l[enne - 1] * .92) a = enne; return a; };
 
