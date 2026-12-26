@@ -94,7 +94,7 @@ Lugu(G => {
       q.d = Math.min(1, d); q.L = bl; const b = kang('kukk', [siht('kukk'), siht('kukk')]); katesse(b, mina(), 0, -bl * .28);
       const g = leht(`KÜKK ${n}/5`); riba(g, 26, 36, 36, 122, '#5b4a3a'); riba(g, 26, 36 + 122 * .7, 36, 122 * .25, '#5aa84a'); riba(g, 26, 36 + 122 * .95, 36, 122 * .05, '#c2413a'); riba(g, 18, 34 + 120 * Math.min(1, d), 52, 7, '#ffd23f');
       riba(g, 90, 100, 250, 16, '#5b4a3a'); riba(g, 90, 100, 30, 16, '#c2413a'); riba(g, 310, 100, 30, 16, '#c2413a'); riba(g, 215 + clamp(bl, -1, 1) * 122 - 4, 90, 8, 36, '#ffd23f'); kiri(g, all ? 'TÕUSE ÜLES' : 'LASKU ALLA', 215, 66, 24, all ? '#b8ff9a' : '#fff6df'); kiri(g, G.touch ? (all ? 'vasak ring üles' : 'vasak ring alla') + ', küljele: kang loodi' : 'klahvid: S alla, W üles, A ja D loodi', 215, 150, 13, '#c9b9a5', PT);
-    }, nupud: () => [['Pane kang tagasi', () => { lahti(); }]] });
+    }, nupud: () => [['Pane kang tagasi', () => { if (kai) viga('kukk'); lahti(); }]] });
   }
 
   // ----- bench: a hand a side. press the one that lags
@@ -107,7 +107,7 @@ Lugu(G => {
       else { a = Math.max(0, a - dt * .05); b = Math.max(0, b - dt * .075); const t = a - b; const piir = .34 + .1 * raud(); if (Math.abs(t) > piir) { if (tugi()) { if (t > 0) a = b + piir; else b = a + piir; } else { viga('pink'); G.fx('thunder'); pudeneb(baar.get('pink') || kang('pink', TYHI), t > 0 ? 1 : 0); G.toast('VILTU! kettad läksid', 'bad'); kael(pick(['kaks kätt. sul on kaks kätt', 'raadio sai haiget', 'see pool mis maas on, tõsta SEDA'])); a = b = 1; faas = 'alla'; paus = 1.6; if (vead('pink') == 3) G.hiljem(2, () => kael('ma hoian ühe näpuga keskelt. ära räägi kellelegi')); } } else if (a >= .97 && b >= .97) { a = b = 1; n++; G.fx('big'); if (n >= 5) { o().pink = 1; lahti(); G.add(90, 'viis korda rinnalt üles, rind kaebab'); G.hiljem(2, () => kael('mu kael läks kadedusest paksemaks')); G.save(); return; } faas = 'alla'; paus = .9; G.say(P, ['üks', 'KAKS', 'kolm, ema näeks', 'NELI'][n - 1], 1.4); } }
       q.v = a; q.p = b; const k = kang('pink', [siht('pink'), siht('pink')]); katesse(k, mina());
       const g = leht(`PINK ${n}/5`); for (const [i, h] of [[0, a], [1, b]]) { const x = i ? 250 : 50; riba(g, x, 34, 60, 108, '#5b4a3a'); riba(g, x, 34 + 108 * (1 - h), 60, 108 * h, Math.abs(a - b) > .28 ? '#c2413a' : '#5aa84a'); kiri(g, i ? 'PAREM' : 'VASAK', x + 30, 160, 17); } kiri(g, faas == 'alla' ? 'lase rinnale' : 'SURU', 180, 70, 22, '#ffd23f'); kiri(g, faas == 'alla' ? '' : 'vajuta see mis', 180, 100, 14, '#c9b9a5', PT); kiri(g, faas == 'alla' ? '' : 'maha jääb', 180, 118, 14, '#c9b9a5', PT);
-    }, nupud: () => [['VASAK', () => tous(0)], ['PAREM', () => tous(1)], ['Pane kang tagasi', () => { lahti(); }]] });
+    }, nupud: () => [['VASAK', () => tous(0)], ['PAREM', () => tous(1)], ['Pane kang tagasi', () => { if (faas == 'yles') viga('pink'); lahti(); }]] });
   }
 
   // ----- spotting: somebody else lies down. grab only when the bar really goes for the neck
