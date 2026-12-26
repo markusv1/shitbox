@@ -21,7 +21,7 @@ Lugu(G => {
   const torge = () => { if (M.raagib) return; if (kerb()) { const l = ST[kriit++ % ST.length]; M.say(muu(l[0], 'boge', 'habe'), l[1], 2.4); } else M.say('kerb', KS[kriit++ % KS.length], 2.4); };
 
   // ---------- the props: every thing is one baked mesh
-  let root = null, mm = {}, rull = null, ribad = [], buss = null, juht = null, memm = null, memmS = null, liik = null, kukkA = 1, tel = [], maalid = [];
+  let root = null, mm = {}, rull = null, ribad = [], buss = null, juht = null, memm = null, memmS = null, liik = null, kukkA = 1, tel = [], maalid = [], seinad = [];
   const mati = () => root.userData.m ||= new T.MeshLambertMaterial({ vertexColors: true });
   const kypseta = (osad, vanem = root) => {
     const pos = [], nor = [], col = [], c = new T.Color(), M4 = new T.Matrix4(), Q = new T.Quaternion(), E = new T.Euler(), V1 = new T.Vector3(1, 1, 1), V = new T.Vector3();
@@ -39,8 +39,10 @@ Lugu(G => {
     prill: () => [[R(.2, .05), 0xf4f2ea, 0, .05, 0, PI / 2], [B(.1, .05, .08), 0xcfccc0, 0, .05, .25]]
   };
   const silt = (w, h, x, y, z, joon) => { const c = document.createElement('canvas'); c.width = 256; c.height = Math.round(256 * h / w); joon(c.getContext('2d'), c.width, c.height); const t = new T.CanvasTexture(c), m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: t })); m.position.set(x, y, z); m.rotation.y = PI; root.add(m); maalid.push(t, m.material, m.geometry); return m; };
+  const sein = (a, b, w, l) => ({ p: new T.Vector3(a, 0, b), face: 0, w, l, v: 0, liik: 'sein' });
   const ehita = () => {
     if (root) return; root = new T.Group(); G.scene.add(root);
+    seinad = [sein(SX - 4, SZ + 1.68, 1.45, .1), sein(SX - 5.42, SZ + 1.1, .1, .5), sein(SX, SZ + .05, .55, .45)];
     // the sad old shelter and its sign
     const v = new T.Group(); root.add(v); v.position.set(SX - 4, 0, SZ + 1); tel = [v];
     kypseta([[B(3, .1, 1.5), 0x5a6a5a, 0, 2.3, 0, 0, 0, .07], ...[-1.4, 1.4].flatMap(x => [[B(.09, 2.3, .09), 0x6a7074, x, 1.15, .65], [B(.09, 2.3, .09), 0x6a7074, x, 1.15, -.6]]), [B(2.8, 1.5, .06), 0x7a9486, 0, 1.15, .68], [B(.06, 1.2, 1), 0x7a9486, -1.42, 1.1, .1], [B(1.1, .06, .34), 0x8a6a3e, -.6, .42, .45, 0, 0, -.22], [B(.08, .4, .28), 0x5a5a5a, -1.05, .2, .45], [C(.045, .045, 2.6, 8), 0x8a9094, 2, 1.3, -1.5]], v);
@@ -55,10 +57,11 @@ Lugu(G => {
   const paiguta = dt => {
     const x = o(), l = pandud(); kukkA = Math.min(1, kukkA + dt / 1.1);
     for (const v of tel) v.position.y = maa(SX - 4, SZ + 1);
+    seinad.forEach((q, i) => { q.p.y = maa(q.p.x, q.p.z); if (i < 2 || l.length && (x.kukk != 2 || K.some(k => x.pysti?.[k]))) W.liikuv.add(q); else W.liikuv.delete(q); });
     const s = G.ALL[G.who]?.m?.suurus || 1, fx = Math.sin(P.face), fz = Math.cos(P.face), sl = G.S.lugu.i;
     K.forEach((k, n) => {
       const g = mm[k], i = l.findIndex(q => q[0] == k); g.rotation.set(0, 0, 0); g.scale.setScalar(1);
-      if (x.kaes == k) { const [f, y, rx] = { tugitool: [.75, .6, -.15], alus: [0, 1.95, 0], mark: [.2, .9, .5], koonus: [0, 1.78, 0], prill: [.02, 1.45, 0] }[k]; g.visible = !P.car; g.position.set(P.p.x + fx * f * s, P.p.y + y * s, P.p.z + fz * f * s); g.rotation.set(rx, P.face + (k == 'tugitool' ? PI : 0), 0, 'YXZ'); return; }
+      if (x.kaes == k) { const [f, y, rx] = { tugitool: [-.05, 1.82, -.1], alus: [0, 1.95, 0], mark: [.05, 1.75, .3], koonus: [0, 1.78, 0], prill: [.02, 1.45, 0] }[k]; g.visible = !P.car; g.position.set(P.p.x + fx * f * s, P.p.y + y * s, P.p.z + fz * f * s); g.rotation.set(rx, P.face + (k == 'tugitool' ? PI : 0), 0, 'YXZ'); return; }
       g.visible = true;
       if (i >= 0) { const [a, y, b] = torn(i); if (x.kukk == 2 && !x.pysti?.[k]) { const [mx, mz] = MAAS[k], X = SX + mx, Z = SZ + mz, q = kukkA; g.position.set(a + (X - a) * q, maa(a, b) + y * (1 - q) + Math.sin(q * PI) * .8 + (maa(X, Z) - maa(a, b)) * q + (k == 'tugitool' ? .4 * q : 0), b + (Z - b) * q); g.rotation.set(0, n * 1.3 * q, (k == 'alus' || k == 'prill' ? .15 : 1.45) * q); } else g.position.set(a, maa(a, b) + y, b); }
       else if (x.too?.[k]) { const [a, b] = KUHJA[n]; g.position.set(SX + a, maa(SX + a, SZ + b), SZ + b); }
@@ -213,12 +216,12 @@ Lugu(G => {
       if (!jalgsi()) return; if (d(SX, SZ) > 14) return tagasi(l); if (!o().memm || M.raagib) return;
       const m = (t, s) => () => memm && G.say(memm, t, s || 2.4);
       if (!o().kysis) { if (d(SX, SZ) < 4.5) l.push(nupp('kysi', 'Küsi, kas on mugav', () => M.jutt([['P', 'kas on mugav v'], m('pehmem kui eelmine peatus'), 2.6, m('prill-laud on täpselt minu oma'), 2.6, [muu('boge', 'habe'), 'ma ei küsiks edasi'], ['kerb', kerb() ? 'näete. KASUTAJA ON RAHUL' : 'KASUTAJA ON RAHUL'], m('millal buss tuleb v'), 2.4, [muu('euro', 'vargas'), 'ta käis just ära. ja ei tule enam']], () => { o().kysis = 1; }), 1)); }
-      else l.push({ ...nupp('jata', 'Jäta memm istuma', () => { o().lopp = 1; G.toast('peatus on renoveeritud. memm elab nüüd seal', 'huge'); }, 1), lopp: 1 });
+      else l.push({ ...nupp('jata', 'Jäta memm istuma', () => { o().lopp = 1; G.toast('peatus on renoveeritud. vald juba helistab lammutajale', 'huge'); }, 1), lopp: 1 });
     },
     ok: () => !!o().lopp, skip() { o().memm = 1; o().lopp = 1; }
   });
   return {
     id: 'rapla_peatus', nimi: 'Kerb renoveerib peatuse', sammud: [kontsept, korje, ehitus, bussS, teip, memmSamm],
-    lopp() { M.kinni(); juht = memm = null; memmS = null; kond = null; bussAra(); if (root) { root.removeFromParent(); root.traverse(q => q.geometry?.dispose()); root.userData.m?.dispose(); for (const q of maalid) q.dispose(); root = null; } mm = {}; ribad = []; rull = teipiS = null; tel = []; maalid = []; laval = 0; kaimas = joudis = 0; P.kiirus = 1; G.varu.rahu = G.varu.vait = false; }
+    lopp() { M.kinni(); juht = memm = null; memmS = null; kond = null; bussAra(); for (const q of seinad) W.liikuv.delete(q); seinad = []; if (root) { root.removeFromParent(); root.traverse(q => q.geometry?.dispose()); root.userData.m?.dispose(); for (const q of maalid) q.dispose(); root = null; } mm = {}; ribad = []; rull = teipiS = null; tel = []; maalid = []; laval = 0; kaimas = joudis = 0; P.kiirus = 1; G.varu.rahu = G.varu.vait = false; }
   };
 });
