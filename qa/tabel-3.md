@@ -176,3 +176,14 @@ N.3 continuing restarts the current sub-step.
 | Save during slow loading | fixed |
 | Kitseküla viaduct | over yes, under not proven |
 | "BUSS Järve" against health bars | cosmetic only |
+
+## Version 25 (eesti 5b44bb40): go
+
+| part | result |
+|---|---|
+| Edge stretch by the arrow | no turn-back |
+| Tallinn to Kohila, Kohila to Saku | yes, arrived |
+| Saku to Rapla | passed the stretch, not driven to arrival |
+| Rapla to Saku, Kohila to Tallinn | shared stretch only |
+| Leaving the road at the edge, by car and on foot | turned back, way back found |
+| Save during slow loading | kept, "Jätka" works |
