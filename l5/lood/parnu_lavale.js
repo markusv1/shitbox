@@ -48,23 +48,28 @@ Lugu(G => {
   const ekraan = (g, w, h) => { const t = G.t || performance.now() / 1000, gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, `hsl(${(t * 14) % 360},60%,24%)`); gr.addColorStop(1, `hsl(${(t * 14 + 130) % 360},70%,18%)`); g.fillStyle = gr; g.fillRect(0, 0, w, h); const i = nagu(); g.save(); g.translate(w / 2, 150); g.rotate(Math.sin(t * 2) * .07); if (i?.naturalWidth) g.drawImage(i, -130, -150, 260, 260); g.restore(); g.textAlign = 'center'; g.font = '46px "Lilita One","Arial Black",sans-serif'; g.fillStyle = '#ffe27a'; g.strokeStyle = '#241a12'; g.lineWidth = 8; const s = ekraanil == 2 ? NIMI[G.who] + ' MAAS' : 'DJ ' + NIMI[G.who]; g.strokeText(s, w / 2, 250, w - 20); g.fillText(s, w / 2, 250, w - 20); g.fillStyle = '#5aa84a'; g.fillRect(20, 268, (w - 40) * clamp(energia, 0, 1), 12); };
   const naita = n => { ekraanil = n; const f = F(); if (n && f.joonis !== ekraan) f.ekraan(ekraan); if (!n && f.joonis === ekraan) f.ekraan(null); };
 
-  const tikk = (dt, t) => { M.tick(dt, t); if (!G.lugu1 || !G.S.lugu) return; lennuTikk(dt); };
+  // the task card stays off "Kurat!" sideways, and away altogether while somebody talks
+  if (!document.getElementById('lavS')) M.el('style', 'lavS', document.head).textContent = 'body.lavj #todoBox{display:none!important}@media(orientation:landscape) and (max-height:500px){body.lav #todoMain :is(.hd,li:last-child){display:none}}';
+  const kaart = on => { document.body.classList.toggle('lav', on); document.body.classList.toggle('lavj', on && !!M.raagib); };
+  const tikk = (dt, t) => { M.tick(dt, t); kaart(!!G.S.lugu); if (!G.lugu1 || !G.S.lugu) return; lennuTikk(dt); };
   const samm = q => ({ ...q, tick(dt, t) { tikk(dt, t); if (G.S.lugu) { q.tick?.(dt, t); sync(); } }, opts(l) { if (M.opts(l)) { for (const b of l) if (/Lahku|Anna alla/.test(b.label)) b.lopp = 1; return; } if (!lend) q.opts?.(l); } });
   const alus = () => { G.varu.rahu = true; lend = null; };
 
   // ---------- 1. the barrier
+  // while he talks the picture turns to the guard and the crowd opens
+  const juttPilt = on => { if (!on) { if (M.hoiab && P.sc.k == 'jutt') lahti(); return; } poos('jutt', () => { }, kaamera(() => [-19.3, .2, 2.7], () => [-22.1, 2.8, 1.3]), koh()); paigale(-21.4, 3.8); const [a, b] = lin(-22.5, 2.4); P.face = Math.atan2(a - P.p.x, b - P.p.z); for (const [u, v] of [[-20.4, 1.6], [-18.4, .2]]) F().lykka(...lin(u, v), 2.6); };
   // the crowd makes room, so the guard is seen over the player's shoulder
   const ruumi = () => { if (kaugus(-22.5, 2.4) < 6) for (const u of [-20.4, -17.6]) F().lykka(...lin(u, 1.6), 2.6); };
   const aed = samm({
     id: 'aed',
     todo: () => !o().a ? 'mine lava ette ja vaata kuidas üle saab' : 'räägi turvamehega',
-    mark: () => o().a ? mk(-22.5, 2.4, 2.4, 'JÜRGEN') : mk(-22.6, 0, 2.2, 'TÕKE'),
+    mark: () => o().a == 2 ? null : o().a ? mk(-22.5, 2.4, 2.4, 'JÜRGEN') : mk(-22.6, 0, 2.2, 'TÕKE'),
     start() { Object.assign(o(), { a: 0, k: 0, m: 0, s: 0, t: 0, d: 0, v: {}, x: -1.5, z: 0, visked: 0, h: 0, alla: 0, pits: 0 }); this.cont(); M.jutt(teistele([['habe', 'see lugu käib juba kolmandat korda'], ['boge', 'arstina: keegi peab ta puldist eemaldama'], ['vargas', 'jorr mine lavale, sul on nägu millele ei julge ei öelda', 1], ['euro', 'ainult ära osta midagi. rup', 1], ['P', 'okei. ma lähen lavale']])); },
     cont() { alus(); },
     tick() {
       jyrgen(); sobrad('ees', [[-19.5, -4.5], [-20.2, 4.8], [-18.5, -6], [-19, 6]], -PI / 2);
       if (lend) poos('visk', lendab, null, [-17, 0]); else if (M.hoiab && P.sc.k == 'visk') lahti();
-      ruumi();
+      ruumi(); if (!lend) juttPilt(o().a == 1.5);
     },
     opts(l) {
       const x = o();
@@ -138,11 +143,11 @@ Lugu(G => {
   const kaabelS = samm({
     id: 'kaabel',
     todo: () => ['võta kaablirull. sa oled nüüd tehnik', kinni() ? 'kaabel on kinni. ' + KINNI[o().s].millal : 'pista kaabli ots kuhugi. saiavankris on pistik', 'vool on grillis. tõmba juhe tagasi välja', 'näita end Jürgenile'][o().k],
-    mark: () => M.nyyd ? null : o().k == 0 ? mk(...RULL, 1.8, 'KAABLIRULL') : o().k == 1 ? mk(...PIST, 2.4, 'PISTIK') : o().k == 2 ? mk(...PIST, 2.4, 'JUHE') : mk(-22.5, 2.4, 2.4, 'JÜRGEN'),
+    mark: () => M.nyyd || o().jj == 2 ? null : o().k == 0 ? mk(...RULL, 1.8, 'KAABLIRULL') : o().k == 1 ? mk(...PIST, 2.4, 'PISTIK') : o().k == 2 ? mk(...PIST, 2.4, 'JUHE') : mk(-22.5, 2.4, 2.4, 'JÜRGEN'),
     start() { this.cont(); say(jyrgen() || 'P', 'rull on seal. ära küsi kelle oma', 3); },
     cont() { alus(); o().jj = 0; },
     tick() {
-      const x = o(); jyrgen(); sobrad('ees', [[-19.5, -4.5], [-20.2, 4.8], [-18.5, -6], [-19, 6]], -PI / 2); kaabliPilt(); if (x.k == 3) ruumi();
+      const x = o(); jyrgen(); sobrad('ees', [[-19.5, -4.5], [-20.2, 4.8], [-18.5, -6], [-19, 6]], -PI / 2); kaabliPilt(); if (x.k == 3) ruumi(); juttPilt(x.jj == 1);
       P.kiirus = kinni() ? .12 : x.k == 1 ? .85 : 1;
       if (x.k == 1 && !x.t && x.s < 2 && x.m > SNAG[x.s][0]) { x.t = 2; G.fx('boing'); G.toast(SNAG[x.s][1], 'bad'); }
       if (kinni() && M.nyyd?.nimi != 'sikuta' && (!P.sc || M.hoiab) && jalg.length && W.on(P.p.x, P.p.z)) sikuta();
@@ -154,7 +159,7 @@ Lugu(G => {
       if (x.k == 0 && lahi(...RULL, 2.5)) l.push(op('rull', 'Võta kaablirull', () => { x.k = 1; x.m = 0; G.fx('clank'); say('P', 'sellel pole teist otsa', 2.4); }));
       if (x.k == 1 && !kinni() && lahi(...PIST, 3)) l.push(op('pista', 'Pista kaabel saiavankrisse', () => { x.k = 2; G.fx('smash'); G.puff(wp(18.2, -27.6, 1.6), 24, 0x6a6a6a, { sp: 1.4, up: 2.4, s: .2 }); F().muusika(0); G.toast('MUUSIKA KADUS. kogu vool läks vorstidesse', 'huge'); M.jutt([[dum(18.2, -27.2), 'MU GRILL TEEB SEITSET TUHAT KRAADI', 2.6], [dum(-19, 0), 'KES SELLE VAIKSEKS PANI', 2.4], ['vargas', 'jorr kõige parem sai mida ma olen näinud']]); }));
       if (x.k == 2 && lahi(...PIST, 3.5)) l.push(op('valja', 'Tõmba juhe välja', () => { x.k = 3; G.fx('pick'); F().muusika(1); F().hyppa(3); G.add(30, 'päästsid festivali. enda käest'); say(dum(18.2, -27.2), 'kaabel jääb mulle. sina mine', 2.4); }));
-      if (x.k == 3 && !x.jj && !M.raagib && lahi(-22.5, 2.4, 3.5)) l.push(op('naita', 'Näita end Jürgenile', () => { x.jj = 1; M.jutt([[jyrgen(), 'sa tapsid muusika'], ['P', 'kaabliga. nagu tehnik'], [jyrgen(), 'tõsi. reegel nr 2: lavale saab ka see kes võidab tantsukuninga'], [jyrgen(), 'ta on seal rahva taga. ta on alati seal'], ['kerb', 'miks sa seda kohe ei öelnud'], [jyrgen(), 'ma tahtsin kaablit näha']], () => { x.jj = 2; }); }));
+      if (x.k == 3 && !x.jj && !M.raagib && lahi(-22.5, 2.4, 3.5)) l.push(op('naita', 'Näita end Jürgenile', () => { x.jj = 1; M.jutt([[jyrgen(), 'sa tapsid muusika'], ['P', 'palun'], [jyrgen(), 'tõsi. reegel nr 2: lavale saab ka see kes võidab tantsukuninga'], [jyrgen(), 'ta on seal rahva taga. ta on alati seal'], ['kerb', 'miks sa seda kohe ei öelnud'], [jyrgen(), 'ma tahtsin kaablit näha']], () => { x.jj = 2; }); }));
     },
     ok: () => o().jj == 2 && !M.raagib, skip() { o().k = 3; o().t = 0; o().jj = 2; M.lopp(); lahti(); kohtAra(); }
   });
@@ -184,7 +189,7 @@ Lugu(G => {
   const duell = samm({
     id: 'duell',
     todo: () => 'võida tantsukuningas Rainer tantsuduellis',
-    mark: () => M.nyyd ? null : mk(2.2, -3, 2.4, 'RAINER'),
+    mark: () => M.nyyd || o().d ? null : mk(2.2, -3, 2.4, 'RAINER'),
     start() { this.cont(); },
     cont() { alus(); },
     tick(dt, t) {
@@ -247,7 +252,7 @@ Lugu(G => {
   const ketas = () => {
     const KIIR = 2.3, N = []; let a = 2.6, n = 0; while (N.length < 18) { N.push({ t: a, r: (n * 7 + (n / 3 | 0)) % 2, h: 0 }); n++; a += n % 6 == 0 ? 1.6 : 1.05; }
     const vaja = () => Math.max(5, 10 - vead('ketas') * 3), lai = () => .22 + vead('ketas') * .08; let t = 0, hits = 0, drop = 0, q, b = -1, tekst = '', tt = 0;
-    const lopeta = ok => { M.lopp(); setis = 0; if (ok || vead('ketas') >= 2) { o().set = 1; G.fx('big'); F().hyppa(8); F().lugu(); F().muusika(1.5); energia = 1; lask = 6; for (const [x, z, c] of [[-27, -7, 0xff7ab8], [-27, 7, 0xffd23f], [-28, 0, 0x5aa0e0], [-12, 0, 0x5aa84a]]) G.puff(wp(x, z, 5), 30, c, { sp: 3.5, up: 2, s: .14 }); G.add(120, ok ? 'DROP. liivakast plahvatas' : 'vajutasid punast nuppu. rahvas andestas'); M.jutt([[dum(-14, 0, 3), 'PARIM SETT SEL AASTAL', 2], [dj(-28.3, 3.2), 'ta mängis MINU loo uuesti. sama loo', 3], [dj(-28.3, 3.2), 'ma helistan oma advokaadile. ta on rahva seas. käed üleval', 3]]); } else { viga('ketas'); G.fx('hit'); energia = 0; say(dum(-14, 0, 3), 'BUUU. PANE LIIVAKOTT TAGASI', 2.6); G.puff(wp(-27.5, -1, 3), 12, 0xe8c860, { sp: 2, up: 1, s: .1 }); say('P', 'see oli soundcheck', 2.2); } };
+    const lopeta = ok => { M.lopp(); setis = 0; if (ok || vead('ketas') >= 2) { o().set = 1; G.fx('big'); F().hyppa(8); F().lugu(); F().muusika(1.5); energia = 1; lask = 6; for (const [x, z, c] of [[-27, -7, 0xff7ab8], [-27, 7, 0xffd23f], [-28, 0, 0x5aa0e0], [-12, 0, 0x5aa84a]]) G.puff(wp(x, z, 5), 30, c, { sp: 3.5, up: 2, s: .14 }); G.add(120, ok ? 'DROP. liivakast plahvatas' : 'vajutasid punast nuppu. rahvas andestas'); M.jutt([[dum(-14, 0, 3), 'PARIM SETT SEL AASTAL', 2], [dj(-28.3, 3.2), 'ta mängis MINU loo uuesti. sama loo', 3], [dj(-28.3, 3.2), 'ma helistan advokaadile. ta on siinsamas. täis', 3]]); } else { viga('ketas'); G.fx('hit'); energia = 0; say(dum(-14, 0, 3), 'BUUU. PANE LIIVAKOTT TAGASI', 2.6); G.puff(wp(-27.5, -1, 3), 12, 0xe8c860, { sp: 2, up: 1, s: .1 }); say('P', 'see oli soundcheck', 2.2); } };
     setis = 1; q = M.alusta({ nimi: 'ketas', joon: 1, get vaja() { if (drop) return 2; const n = N.find(n => !n.h && Math.abs(n.t - t) < .1); return n ? n.r : -1; },
       vajuta(r) { if (drop) return; const n = N.filter(n => !n.h && Math.abs(n.t - t) < lai()).sort((a, b) => Math.abs(a.t - t) - Math.abs(b.t - t))[0]; minuT = [r, G.t || 0]; if (!n || n.r != r) { if (n) n.h = -1; tekst = 'KRRRK'; tt = .5; M.toon(90, .2, .1, 'sawtooth'); return; } n.h = 1; hits++; energia = hits / vaja(); tekst = pick(['JAA', 'RAHVAS ELAB', 'MAHL']); tt = .5; if (r) { M.toon(M.noot(69), .25, .12, 'sawtooth', 0, M.noot(76)); F().hyppa(1.2); } else M.toon(500, .14, .1, 'square', 0, 1500); },
       tick(dt) {
@@ -269,13 +274,13 @@ Lugu(G => {
   const lava = samm({
     id: 'lava',
     todo: () => 'võta pult üle ja pane sett',
-    mark: () => M.nyyd ? null : [...((p) => [p.x, p.y + 1.9, p.z])(wp(...PULT, LY() - maa(...PULT))), 'PULT'],
+    mark: () => M.nyyd || o().set ? null : [...((p) => [p.x, p.y + 1.9, p.z])(wp(...PULT, LY() - maa(...PULT))), 'PULT'],
     start() { this.cont(); paigale(-28.4, 3, LY()); M.jutt([[dj(-30.3, -1), 'sa ei tohi siin olla'], ['P', 'rahvas kandis mind siia. see on demokraatia'], [dj(-30.3, -1), 'ma olen ARTIST']]); },
     cont() { alus(); setis = 0; minuT = [-1, -9]; if (!laval()) paigale(-28.4, 3, LY()); },
     tick(dt) {
       const x = o(); F().djKuju(false); naita(1); lapidAra(); lavaPoisid(); if (M.nyyd?.nimi != 'ketas') setis = 0; energia = x.set ? 1 : M.nyyd ? energia : .15; lask = Math.max(0, lask - dt); if (lask) F().hyppa(.5);
       const d = setis || x.set ? dj(-28.3, 3.2) : dj(-30.3, -1); if (d && (setis || x.set)) liiguta(d, -28.3, 3.2, dt, 2);
-      if (setis) { poos('pult', mangib, kaamera(() => [-22.3, -1.6, 3.6], () => [-31, -.6, 3.5], [78, 54]), [-28.4, -1]); paigale(...PULT, LY()); P.sc.out = [...wp(-28.4, 3, LY() - maa(-28.4, 3)).toArray(), A() + PI / 2]; P.face = A() + PI / 2; if ((djAeg -= dt) <= 0) { djAeg = 3.6; say(d, DJ_[djNr++ % DJ_.length], 3); } }
+      if (setis) { poos('pult', mangib, kaamera(() => [-22.3, -1.6, 3.6], () => [-31, -.6, 3.5], [78, 54]), [-28.4, -1]); paigale(...PULT, LY()); P.sc.out = [...wp(-28.4, 3, LY() - maa(-28.4, 3)).toArray(), A() + PI / 2]; P.face = A() + PI / 2; if ((djAeg -= dt) <= 0) { djAeg = 3.6; if (djNr < DJ_.length) say(d, DJ_[djNr++], 3); } }
       else if (M.hoiab && P.sc.k == 'pult') { lahti(); paigale(-28.4, -1, LY()); }
     },
     opts(l) { if (o().set || P.sc) return; if (!laval()) l.push(op('roni', 'Roni lavale tagasi', () => paigale(-28.4, 3, LY()))); else if (kaugus(...PULT) < 5) l.push(op('pult', 'Võta pult üle', () => { ara('dj'); djAeg = 1; ketas(); })); else l.push(op('puldi', 'Mine puldi juurde', () => paigale(-28.4, -1, LY()))); },
@@ -300,7 +305,7 @@ Lugu(G => {
     todo: () => !o().h ? 'TURVA TULEB. jookse lava serva ja hüppa' : kerbIse() ? 'tuul viib sind' : 'tõuse püsti',
     mark: () => o().h ? null : [...((p) => [p.x, p.y + 1.6, p.z])(wp(-27, 0, LY() - maa(-27, 0))), 'LAVA SERV'],
     start() { this.cont(); say(jyrgen(-28, 8.5, LY()) || 'P', 'SINA. PULDIST EEMALE. ma nägin seda kaablit', 3); },
-    cont() { alus(); kerbLend = null; if (!o().h && !laval()) paigale(-28.4, -1, LY()); if (o().h == 1 && !kerbIse()) M.jutt([[kerb(), 'MA KA. PÜÜDKE', 1.8], () => { kerbLend = 0; G.fx('swing'); }, 3, [kerb(), 'MA EI TULE ALLA', 2]]); },
+    cont() { alus(); kerbLend = null; if (!o().h && !laval()) paigale(-28.4, -1, LY()); if (o().h == 1 && kerbIse()) hyppa(); if (o().h == 1 && !kerbIse()) M.jutt([[kerb(), 'MA KA. PÜÜDKE', 1.8], () => { kerbLend = 0; G.fx('swing'); }, 3, [kerb(), 'MA EI TULE ALLA', 2]]); },
     tick(dt, t) {
       const x = o(); F().djKuju(false); const d = dj(-28.3, 3.2); if (d && !x.h) d.ise = 0;
       if (!x.h) { lavaPoisid(); naita(1); const j = jyrgen(-28, 8.5, LY()); if (j && !M.nyyd) { const [u, v] = koh(); if (kaugus(...F().kohalik(j.p.x, j.p.z)) > 1.6) liiguta(j, clamp(u, -33, -27), clamp(v, -9, 9), dt, .7); else if ((djAeg -= dt) <= 0) { djAeg = 3; say(j, pick(['veel üks samm ja ma kallistan sind kõvasti', 'mul on käed lahti, hüppa või tule', 'ma loen kolmeni. ma oskan kaheni']), 2.6); } } return; }
@@ -323,7 +328,7 @@ Lugu(G => {
   const alla = samm({
     id: 'alla',
     todo: () => kerbIse() ? 'ripud vetelpäästja torni kohal. saa kuidagi alla' : 'Kerb ripub vetelpäästja torni kohal. too ta alla',
-    mark: () => M.nyyd ? null : kerbIse() ? [P.p.x, P.p.y + 1.6, P.p.z, 'SINA'] : mk(...TORN, TORNY + 1.4, 'KERB'),
+    mark: () => M.nyyd || o().alla ? null : kerbIse() ? [P.p.x, P.p.y + 1.6, P.p.z, 'SINA'] : mk(...TORN, TORNY + 1.4, 'KERB'),
     start() { this.cont(); },
     cont() { alus(); laskub = 0; },
     tick(dt, t) {
@@ -354,7 +359,7 @@ Lugu(G => {
   const pits = samm({
     id: 'pits',
     todo: () => G.who == 'habe' ? 'mine mere poolsesse letti. pits ei joo ennast ise' : 'mine mere poolsesse letti. Torja ootab pitsi',
-    mark: () => mk(...BAAR, 2.4, 'PITS'),
+    mark: () => o().pits ? null : mk(...BAAR, 2.4, 'PITS'),
     start() { this.cont(); },
     cont() { alus(); o().pits = 0; },
     tick() { koidik?.removeFromParent(); koidik = null; sobrad('baar', [[27.6, 4.6], [27.4, 8.4], [26.2, 5.6], [26.2, 7.6]], PI / 2, hoog); },
@@ -366,7 +371,7 @@ Lugu(G => {
     id: 'parnu_lavale', nimi: 'Lavale!',
     sammud: [aed, kaabelS, duell, kanne, lava, hype, alla, pits],
     lopp() {
-      lend = null; M.kinni(); naita(0); const f = F(); if (f) { f.djKuju(true); f.muusika(1); } kaabelAra(); lapidAra(); koidik?.removeFromParent(); koidik = null; inim = {}; P.kiirus = 1; G.varu.rahu = false;
+      lend = null; M.kinni(); kaart(false); naita(0); const f = F(); if (f) { f.djKuju(true); f.muusika(1); } kaabelAra(); lapidAra(); koidik?.removeFromParent(); koidik = null; inim = {}; P.kiirus = 1; G.varu.rahu = false;
       // never left up on the stage or in the air
       if (f && !P.car && !W.tuba && kaugus(0, 0) < 70) { const [u, v] = koh(), [X, Z] = [P.p.x, P.p.z]; if (W.on(X, Z) && (P.p.y > W.ground(X, Z) + .6 || u < -23.3)) paigale(u < -23.3 ? -22.4 : u, v); }
     }
