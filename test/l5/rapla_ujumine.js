@@ -25,7 +25,7 @@ module.exports = { who: 'kerb', mang: () => {
       if (s == 'valvur') { if (T.vajuta('uj:tagasi')) return; const sisse = Math.hypot(...[0, 1].map(i => G.P.p.getComponent(i * 2) - L(0, 0)[i])) < 11; if (!sisse) { await T.margile(); return T.oota(1); } const [a, b] = L(-7.3, -4.5), [c, d] = L(-7.3, 0); if (T.kaugus(c, d) > 4.6) await mine(T, G, a, b, .8, true); await mine(T, G, c, d, .7, true); return T.oota(.5); }
       if (s == 'ujuma') { if (T.vajuta('uj:tagasi')) return; if (T.vajuta('uj:uju') || (G.G.looMark() && (await T.margile(), T.vajuta('uj:vette')))) return nyyd() && mang(T, G); return T.oota(1); }
       if (s == 'riided') { await T.oota(.5); if (!x.varav) { await T.margile(); if (T.vajuta('uj:varav')) return; return T.oota(.5); } await T.margile(); if (T.vajuta('uj:kingad') || T.vajuta('uj:sark') || T.vajuta('uj:part')) return mang(T, G); return T.oota(1); }
-      if (s == 'koju') { await T.oota(.5); await T.margile(x.rongas ? 3 : 1.5); if (T.vajuta('uj:rongas')) return; if (T.vajuta('uj:autosse')) return mang(T, G); return T.oota(1); }
+      if (s == 'koju') { await T.oota(.5); await T.margile(G.G.looMark()?.[3] == 'OPEL' ? 3 : 1.2); if (T.vajuta('uj:rongas')) return; if (T.vajuta('uj:autosse')) return mang(T, G); return T.oota(1); }
     }
   };
 } };
