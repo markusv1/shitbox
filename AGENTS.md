@@ -19,3 +19,6 @@
 - `node test/salvestus.js` closes the page at every step of the story and continues from the save (one part: `node test/salvestus.js "1 opel"`). Add new steps to `OSAD` there.
 - Run `node test/kontroll.js` before pushing. Extend it when a new level or main mission is added.
 - Vercel has a limit of deployments a day, so `vercel.json` lets it build only `live` and branches named `test-*` (those get a preview link). `live` is the real game: `.github/workflows/avalda.yml` copies `main` there every 15 minutes if something is new, never between 01.00 and 06.00 (GMT+2). Never push to `live` yourself. Work on any other branch, put several small changes into one pull request.
+- Release: finished work goes to `main` only when the owner says so in plain words. Until then it stays on a branch or in a test version. Remind the owner later about finished work that is not live yet.
+- Every test version must tell what is new: write it in `l4/andmed/uudised.json` (`nimi`, `sissejuhatus`, `uus`: `[name, what to do and where]`, `tagasiside`). The first page of a trial (`level4.html?test=...`) and the phone button "mis siin uut on" both show that list. This holds for every developer's chat.
+- The top right corner of level 4 stays small: low, half see-through buttons, one small line of numbers. New buttons go into the phone (`l4/osad/telefon.js`), not on the screen.
