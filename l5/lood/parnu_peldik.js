@@ -114,7 +114,7 @@ Lugu(G => {
     opts(l) {
       const x = o();
       if (auk > 0) l.push(op('edasi', 'Astu edasi', () => { if (!lahi(...slot(x.ees), 3.2)) return say('P', 'ma pean enne oma kohal olema'); auk = 0; nihe(); x.ees--; libise = { t: 0, x: P.p.x, z: P.p.z }; G.fx('pick'); G.add(10, 'sammuke kergenduse poole'); ev = 1.5; if (tantsima()) G.toast('PÕIS KEEB', 'bad'); }));
-      if (tantsima() && !auk && !trygi) l.push(op('tants', 'Tantsi kemmergutantsu', tants));
+      if (tantsima() && !auk && !trygi && lahi(...slot(x.ees), 3.2)) l.push(op('tants', 'Tantsi kemmergutantsu', tants));
       if (trygi > 0) l.push(op('blokk', 'Blokeeri küünarnukiga', () => { trygi = 0; const q = lisad.trygi; G.fx('hit'); G.cheer(P); say(q, uus('bl', ['AI mu neer', 'ok ok ma ei tahtnudki pissida. nüüd enam ei taha', 'sa oled halb inimene ja mul on juba märg']), 2.8); G.add(20, 'saba kaitstud'); M.siis(2, () => inimAra('trygi')); ev = 2; }));
       pigista(l);
       if (!lahi(...slot(x.ees), 3.2) && !P.sc) l.push(op('kohale', 'Mine oma kohale', kohale));
