@@ -56,7 +56,7 @@ window.TASE = (() => {
     for (let m = L.uv(); m > 0; m--) { const t = L.u8(), x = L.zz(), z = L.zz(), a = L.uv(), f = L.u8(); d.o.push([t, x, z, a, f == 1 ? s() : f == 2 ? L.uv() : 0]); }
     d.l = []; if (q.v > 1) { for (let m = L.uv(); m > 0; m--) { const c = L.u8(); d.l.push([[35, 110, 330][c & 3], c >> 2, L.punktid(L.uv(), 10)]); } }
     if (q.v > 1 && L.u8()) { d.mets = []; for (let i = 0; i < 4; i++) { const v = L.u8(); for (let k = 0; k < 4; k++) d.mets.push(v >> 2 * k & 3); } }
-    kaldad(d); return d;
+    kaldad(d); d.n = n; return d;
   }
   // a block that does not come through is asked again, each time after a longer wait, never in a tight loop
   async function tirin(bi, bj) {
@@ -80,11 +80,29 @@ window.TASE = (() => {
     const k = bi + '_' + bj, q = too(bi, bj); if (!window.document) return q;
     return new Promise((ok, ei) => { const h = setTimeout(() => { viibib.add(k); ei(Error('kaardiplokk ' + k + ' viibib')); }, 8000), valmis = f => v => { clearTimeout(h); viibib.delete(k); f(v); }; q.then(valmis(ok), valmis(ei)); });
   }
+  // neighbours that keep 5, 9 or 17 heights in a row do not meet at their edge, the ground had holes there: a height on an edge is taken from the
+  // finest tile that shares it (Tallinn's files never change), so every tile beside it gets the same one. l5/osad/vesi.js shapes the heights first
+  // (kuju) and has tiles of open water of its own (vett), which give way to any land
+  let kuju = (i, j, d) => d, vett = () => null;
+  const aared = new Map(), meelde = (k, q) => { aared.set(k, q); while (aared.size > 400) aared.delete(aared.keys().next().value); return q; };
+  async function naaber(i, j) {
+    const k = tk(i, j), vana = aared.get(k); if (vana) return vana;
+    if (tln.has(k)) { const d = await kuju(i, j, await World.toob(`${TLN}t/${i}_${j}.json`, 1, 10)); return d.h?.length == 289 ? meelde(k, [18, d.h]) : null; }
+    if (!bitt(i, j)) { const h = await vett(k); return h && meelde(k, [1, h]); }
+    const bi = Math.floor(i / R), bj = Math.floor(j / R), q = await kannata(bi, bj), p = q.t.get((i - bi * R) + (j - bj * R) * R); if (p === undefined) return null;
+    const d = ruudust(q, p), n = d.n; return meelde(k, [n, (await kuju(i, j, d)).h]);
+  }
+  async function omble(i, j, n, h) {
+    const l = await Promise.all([0, 1, 2, 3, 4, 5, 6, 7, 8].map(k => k == 4 ? [n, h] : new Promise(ok => { if (globalThis.document) setTimeout(ok, 3000, null); naaber(i + (k / 3 | 0) - 1, j + k % 3 - 1).then(ok, () => ok(null)); }))), o = h.slice(), kuljed = v => v == 0 ? [0, -1] : v == 16 ? [0, 1] : [0];
+    for (let z = 0; z < 17; z++) for (let x = 0; x < 17; x++) { if (x % 16 && z % 16) continue; let parim = 0, y = 0; for (const a of kuljed(x)) for (const b of kuljed(z)) { const q = l[a * 3 + b + 4]; if (!q) continue; const v = q[1][(z - b * 16) * 17 + x - a * 16]; if (q[0] > parim || q[0] == parim && v > y) { parim = q[0]; y = v; } } o[z * 17 + x] = y; }
+    return o;
+  }
   // the tile (i, j), or a rejection with ei: true when the map has none there
   async function ruut(i, j, n = 6, aeg = 15) {
-    if (tln.has(tk(i, j))) return World.toob(`${TLN}t/${i}_${j}.json`, n, aeg);
+    if (tln.has(tk(i, j))) return kuju(i, j, await World.toob(`${TLN}t/${i}_${j}.json`, n, aeg));
     const bi = Math.floor(i / R), bj = Math.floor(j / R); if (!bitt(i, j)) throw Object.assign(Error('pole ruutu ' + i + '_' + j), { ei: true });
-    const q = await kannata(bi, bj), p = q.t.get((i - bi * R) + (j - bj * R) * R); if (p === undefined) throw Object.assign(Error('pole ruutu ' + i + '_' + j), { ei: true }); return ruudust(q, p);
+    const q = await kannata(bi, bj), p = q.t.get((i - bi * R) + (j - bj * R) * R); if (p === undefined) throw Object.assign(Error('pole ruutu ' + i + '_' + j), { ei: true });
+    let d = ruudust(q, p); const m = d.n; delete d.n; d = await kuju(i, j, d); meelde(tk(i, j), [m, d.h]); d.h = await omble(i, j, m, d.h); return d;
   }
   async function kauge() { const [a, b] = await Promise.all([json(TLN + 'kauge.json'), json(AND + 'kauge.json')]); return a.concat(b); }
   // the streets the arrow measures along, Tallinn's and the country's in one file; Tallinn's alone when the folder has none
@@ -97,6 +115,5 @@ window.TASE = (() => {
   }
   const tallinnas = (x, z) => tln.has(tk(Math.floor(x / 256), Math.floor(z / 256)));
   const stiilid = 'rehi palk saun laut silo alevi mois moisa_abi kultuurimaja suvila_vana aiamaja peipsi tuletorn tuulik veetorn maakirik vare'.split(' ');
-  return { get katki() { return katki; }, jaalle: () => json(KAUGEL + 'indeks.json', 0, 10000).then(() => true, () => false), get hadas() { return hadas; }, get koridor() { return AND == SIIN || !!meta?.koridor; }, lvl: 5, nimi: 'Eesti', stiilid, kaugeR: 14000, olemas, ootel, tallinnas, linn: tabelid, ruut, kauge, kaart, tanavad, nimekiri: 'l5/nimekiri.json', algus: [3660, 46798, 3.14], volvo: [3670, 46791.5, 1.57],
-    sonad: { tere: ['nonii, rapla', 'kirik on alles, hea küll'], teine: ['kus siin alko on', 'sõidame kuhugi', 'eesti on suur, bensiin ka'], suur: 'RAPLA', kinni: 'kiriku juures pole keegi kinni jäänud. hea küll, on', serv: 'maa saab siin otsa', laen: 'Eestit', mats: ['see post jäi ette', 'opel ei tundnud midagi. mina küll', 'mõlk juurde, tasuta', 'see märk seisis niisama', 'põõsas oli süütu', 'rooli keeratakse, mitte ei sööda', 'au, mu kael', 'sõida nagu inimene'], kraav: ['see ei ole tee', 'muru peal ei sõideta, jobu', 'kartulivagu kutsub', 'tee on seal, kõrval', 'kraav ütles tere'] } };
+  return { omble, set kuju(f) { kuju = f; }, set vett(f) { vett = f; }, get katki() { return katki; }, jaalle: () => json(KAUGEL + 'indeks.json', 0, 10000).then(() => true, () => false), get hadas() { return hadas; }, get koridor() { return AND == SIIN || !!meta?.koridor; }, lvl: 5, nimi: 'Eesti', stiilid, kaugeR: 14000, olemas, ootel, tallinnas, linn: tabelid, ruut, kauge, kaart, tanavad, nimekiri: 'l5/nimekiri.json', algus: [3660, 46798, 3.14], volvo: [3670, 46791.5, 1.57],    sonad: { tere: ['nonii, rapla', 'kirik on alles, hea küll'], teine: ['kus siin alko on', 'sõidame kuhugi', 'eesti on suur, bensiin ka'], suur: 'RAPLA', kinni: 'kiriku juures pole keegi kinni jäänud. hea küll, on', serv: 'maa saab siin otsa', laen: 'Eestit', mats: ['see post jäi ette', 'opel ei tundnud midagi. mina küll', 'mõlk juurde, tasuta', 'see märk seisis niisama', 'põõsas oli süütu', 'rooli keeratakse, mitte ei sööda', 'au, mu kael', 'sõida nagu inimene'], kraav: ['see ei ole tee', 'muru peal ei sõideta, jobu', 'kartulivagu kutsub', 'tee on seal, kõrval', 'kraav ütles tere'] } };
 })();
