@@ -31,7 +31,7 @@ Lugu(G => {
   let kasil = null; const tallad = { id: 'tallad', todo: () => !kodus() ? 'mine Alxi juurde tagasi' : kontrollitud() < 3 ? `võrdle taldu, ${kontrollitud()}/3` : 'vaata nüüd Alxi talda', mark: () => null,
     start() { A.lava(); o().t ??= []; kasil = null; lehtJalg(); A.jutt([['M', 'nüüd kõik jalg püsti'], ['A', 'kumb'], ['M', 'see mis haiseb'], ['B', 'siis mõlemad']]); }, cont() { this.start(); },
     opts(l) {
-      if (!kodus()) return; if (kasil) { const ma = kasil; l.unshift(op('klapib', 'Klapib', () => vasta(ma, 1)), op('eiklapi', 'Ei klapi', () => vasta(ma, 0))); return; }
+      if (!kodus() || o().leitud) return; if (kasil) { const ma = kasil; l.unshift(op('klapib', 'Klapib', () => vasta(ma, 1)), op('eiklapi', 'Ei klapi', () => vasta(ma, 0))); return; }
       const t = o().t, votta = (id, d) => { if (!t.includes(id)) c.push([d, id]); }, c = []; for (const g of [...G.crew, P]) { const id = g === P ? G.who : g.id; if (id == 'vargas' ? kontrollitud() < 3 : t.length > 2) continue; if (g !== P && (g.own || g.f !== P.f || g.p.distanceTo(P.p) > 3.4)) continue; votta(id, g === P ? 3 : g.p.distanceTo(P.p)); } if (t.length < 3 && ligi(.95, -6.2, 2.3)) votta('sult', 0);
       for (const [, id] of c.sort((a, b) => a[0] - b[0]).slice(0, 4)) l.push(op('tald_' + id, `Vaata ${id == G.who ? 'enda' : nimiO(id)} talda`, () => { kasil = id; G.fx('swing'); const q = id == 'vargas' ? ['lained'] : KELLE[id] || KELLE.euro; lehtTald(id == G.who ? 'mina' : nimiO(id) + ' tald', q[0], id == 'vargas'); }));
     }, tick(dt) { const q = o(); if (q.leitud) q.w = (q.w ?? 6) - dt; if (kasil && !kodus()) kasil = null; }, ok: () => o().leitud && !(o().w > 0) && !A.raagib };
