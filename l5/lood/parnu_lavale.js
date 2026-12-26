@@ -149,8 +149,8 @@ Lugu(G => {
     tick() {
       const x = o(); jyrgen(); sobrad('ees', [[-19.5, -4.5], [-20.2, 4.8], [-18.5, -6], [-19, 6]], -PI / 2); kaabliPilt(); if (x.k == 3) ruumi(); juttPilt(x.jj == 1);
       P.kiirus = kinni() ? .12 : x.k == 1 ? .85 : 1;
-      if (x.k == 1 && !x.t && x.s < 2 && x.m > SNAG[x.s][0]) { x.t = 2; G.fx('boing'); G.toast(SNAG[x.s][1], 'bad'); }
-      if (kinni() && M.nyyd?.nimi != 'sikuta' && (!P.sc || M.hoiab) && jalg.length && W.on(P.p.x, P.p.z)) sikuta();
+      if (x.k == 1 && !x.t && x.s < 2 && !P.lend && !P.car && x.m > SNAG[x.s][0]) { x.t = 2; G.fx('boing'); G.toast(SNAG[x.s][1], 'bad'); }
+      if (kinni() && M.nyyd?.nimi != 'sikuta' && !P.lend && !P.car && (!P.sc || M.hoiab) && jalg.length && W.on(P.p.x, P.p.z)) sikuta();
       F().muusika(x.k == 2 ? 0 : 1);
       if (rull) rull.rotation.x = x.m * 2;
     },
