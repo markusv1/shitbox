@@ -1,6 +1,6 @@
 {
  "nimi": "graafika ja heli",
- "sissejuhatus": "See on testversioon, mitte päris mäng. Sees on kogu mäng, levelid 1 kuni 4. Alguses on kõik nagu päris mängus, uued asjad lülitad pausi alt ise sisse.",
+ "sissejuhatus": "See on testversioon, mitte päris mäng. Sees on kogu mäng, levelid 1 kuni 5. Alguses on kõik nagu päris mängus, uued asjad lülitad pausi alt ise sisse.",
  "uus": [
   [
    "Graafika",
@@ -24,11 +24,43 @@
   ],
   [
    "Hüppa levelisse",
-   "Pausis on nupud 1 kuni 4. Mängitud koht läheb hüppega kaotsi."
+   "Pausis on nupud 1 kuni 5. Mängitud koht läheb hüppega kaotsi."
   ],
   [
    "Kiirus",
    "Kui pilt hakkab hakkima, teeb mäng ise pildi natuke pehmemaks. Liuguri keeramisel võib korraks jõnksatada."
+  ],
+  [
+   "Versioon 25: Eesti",
+   "Menüüs alusta levelist 5. Oled Raplas, auto on ukse ees. Tallinna saad noole järgi sõites või rongiga. Tartu ja Pärnu on veel kinni."
+  ],
+  [
+   "Versioon 24: ei jää kinni",
+   "Lehe võib sulgeda ka keset juttu, Jätka läheb edasi: Kolm Lõvi, burksiring, juurutus, Kaki kvartal, üks õlu, esmaspäev. Boge külmkapp ei kuku liftišahti."
+  ],
+  [
+   "Autode nool",
+   "Pane kaardil kauge siht ja sõida noole järgi. Nool ei saada enam ringiratast ega ütle asjata keera ringi."
+  ],
+  [
+   "Laudur teleport",
+   "Võta Laudur kätte, nupp LAUDUR TELEPORT on alati näha."
+  ],
+  [
+   "Piletikontroll",
+   "Trammis ja bussis: F ei maksa trahvi ega vii maha, vastustel on numbrid. Olen kinni jätab sind peale."
+  ],
+  [
+   "Vaade läbi oma silmade autos",
+   "Rool ei kata enam teed, ka levelitel 1 ja 2."
+  ],
+  [
+   "Autopult",
+   "Vajuta pulti: auto vilgub, teisest korrast viib nool autoni."
+  ],
+  [
+   "Level 1",
+   "Anna-nupp ütleb kellele. Nool ja nupud kasutavad samu nimesid."
   ],
   [
    "Telefon",

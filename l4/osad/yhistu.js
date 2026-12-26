@@ -13,9 +13,10 @@ Osa(G => {
   // ---------- the ticket inspector: c = { kas(), reisija(), pileti(), valja(), stop() }, state in ride.k
   function kontroll(o, ride, c) {
     const ok = (tekst, p, hea, halb) => { ride.k = 3; G.say(P, tekst, 2.2); G.hiljem(2.4, () => { if (!c.kas()) return; if (Math.random() < p) { G.say(c.reisija(), hea, 2.6); G.add(80, 'pilet jäi ostmata'); } else { G.say(c.reisija(), halb, 2.6); ride.visatakse = 1; G.toast('järgmises peatuses välja', 'bad'); } P.peidus = 0; }); };
-    o.push(opS('tramm_trahv', 'Maksa trahv 20 €', () => { ride.k = 3; if (G.maksa(20)) { G.say(c.reisija(), 'aitäh, mul on ka lapsed', 2.4); c.pileti(); } else { G.say(c.reisija(), 'sul pole ju midagi', 2.4); ride.visatakse = 1; } }),
+    o.push({ ...opS('tramm_trahv', 'Maksa trahv 20 €', () => { ride.k = 3; if (G.maksa(20)) { G.say(c.reisija(), 'aitäh, mul on ka lapsed', 2.4); c.pileti(); } else { G.say(c.reisija(), 'sul pole ju midagi', 2.4); ride.visatakse = 1; } }), lopp: true /* money only for a press meant for it */ },
       opS('tramm_turist', 'Ütle et oled turist', () => ok('ai em toorist', .5, 'oo, welkam', 'turist ütles KURAT')), opS('tramm_magab', 'Mängi magajat', () => ok('zzzz', .4, 'las ta magab, ilus vaadata', 'surnud ei norska')),
       opS('tramm_peitu', 'Peitu istme alla', () => { ok('pst, mind pole', .55, 'tühi iste, imelik hais', 'ma näen su kintsu'); }), opS('tramm_jookse', 'Jookse minema', () => { ride.k = 3; if (Math.random() < .7) { G.say(P, 'JOOKS, VENNAD', 2); G.add(60, 'jooksid kontrolli eest ära'); c.valja(); } else { G.say(c.reisija(), 'uks on kinni, geenius', 2.4); ride.visatakse = 1; } }));
+    for (const q of o) if (/^tramm_/.test(q.id)) q.eiF = 1; // whoever keeps tapping F has not answered
   }
   // ---------- black for a moment
   const must = document.createElement('div'); must.style.cssText = 'position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:3;transition:opacity .2s'; document.body.append(must); let fadeT = null;
@@ -32,7 +33,7 @@ Osa(G => {
     for (let i = 0; i < 60; i++) { const d0 = kaugel(c); if (c === lopp || !lopp && d0 < 250) break; if (lopp && H(c.x - lopp.x, c.z - lopp.z) < 700) { l.push(lopp); break; } let b = null; for (const [R0, R1] of [[220, 700], [100, 1600], [100, 6000]]) { for (const q of pe) { if (on.has(q.n)) continue; const d = H(q.x - c.x, q.z - c.z); if (d < R0 || d > R1) continue; const edu = d0 - H(q.x - h[1], q.z - h[2]); if (edu < d * .5) continue; const s = Math.abs(d - 420) + (d - edu) * 2; if (!b || s < b.s) b = { s, q }; } if (b) break; } if (!b) break; c = b.q; on.add(c.n); l.push(c); }
     return l;
   }
-  const siht = () => { const m = G.varu.juht?.siht; if (m) return [m.x, m.z]; const u = G.S.lugu && W.ules[G.S.lugu.ules || G.S.lugu.id]; if (u?.koht) return [u.koht[0], u.koht[2]]; const s = G.S.kaart?.siht; return s ? [s.x, s.z] : null; };
+  const siht = () => { const m = G.varu.juht?.siht; if (m) return [m.x, m.z]; const q = G.S.lugu && G.looMark?.(); if (q && W.on(q[0], q[2])) return [q[0], q[2]]; const u = G.S.lugu && W.ules[G.S.lugu.ules || G.S.lugu.id]; if (u?.koht) return [u.koht[0], u.koht[2]]; const s = G.S.kaart?.siht; return s ? [s.x, s.z] : null; };
   // a list of stops { n, x, z, asum, fn }: the one nearest to where one has to go gets a star
   function nimekiri(pealkiri, l, lisa = []) { const s = siht(); let b = null; if (s) for (const q of l) { const d = H(q.x - s[0], q.z - s[1]); if (!b || d < b.d) b = { d, q }; } G.vali(pealkiri, [...l.map(q => ({ label: `${b?.q === q ? '★ siit lähim: ' : ''}${q.n}${q.asum ? ' · ' + q.asum : ''}`, fn: q.fn })), ...lisa]); }
   const asumis = (x, z) => ligi(x, z, 300)[0]?.q.asum || '';

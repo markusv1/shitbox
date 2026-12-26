@@ -123,7 +123,7 @@ Lugu(G => {
   // ---------- 8: the third warning that is no third warning
   const KOLM = [['P', 'terviseks'], ['P', 'teine jalg'], ['P', 'kolmas hoiatus']], vannitait = R => { G.crew.filter(g => g.id != 'geg').slice(0, 4).forEach((g, i) => { const [x, z, a] = R.vann[[1, 5, 2, 4][i]]; A.pane(g, x, z, a, { y: -.06, pose: (m, t) => { G.sit(m, t + i); if (A.m?.lonks > 0) G.up2(m, t); else { m.armL.rotation.set(-.2, 0, .9); m.armR.rotation.set(-.2, 0, -.9); } } }); }); };
   const lopp = samm('lopp', 'vesi', {
-    algus() { const s = so('l'); s.k ??= 0; s.n ??= 0; if (s.k == 1) s.k = 0; }, todo: () => so('l').k > 1 ? `joo Tarmoga kolm pitsi, ${so('l').n}/3` : 'mine tagasi mullivanni, ole süütu', mark: () => A.m || P.sc ? null : siin(13, 9, 'MULLIVANN'),
+    algus() { const s = so('l'); s.k ??= 0; s.n = Math.min(s.n ?? 0, 2); if (s.k == 1) s.k = 0; }, todo: () => so('l').k > 1 ? `joo Tarmoga kolm pitsi, ${so('l').n}/3` : 'mine tagasi mullivanni, ole süütu', mark: () => A.m || P.sc ? null : siin(13, 9, 'MULLIVANN'),
     opts(l) { const s = so('l'); if (!P.sc && A.kohal(13, 9, 4)) l.unshift(op('vanni2', 'Roni mullivanni', () => { const R = A.R('vesi'), M = istu8(R); if (!M) return; if (s.k < 2) { s.k = 1; G.hiljem(1.6, () => A.m === M && A.hoiatus(7, 'nüüd aitab. pomm. suits. šampoon. paljas mees. NORSKAMINE', () => { s.k = 2; G.save(); istub(R); A.jutt([['tarmo', 'tead mis. ma olen seda vilet üksteist aastat puhunud'], ['tarmo', 'keegi pole kunagi küsinud kas mina tahan ka mullivanni'], ['P', 'kas sina tahad ka mullivanni'], ['tarmo', '... nihku']]); })); } else istub(R); })); },
     kinni() { const R = A.R('vesi'); if (R) R.vaht.ise = null; }, ok: () => so('l').k > 2
   });

@@ -43,6 +43,8 @@ Oma arvutis proovimiseks: `python3 -m http.server 8000` ja ava http://localhost:
 | `l4/nimekiri.json` | l4 failide nimekiri, teeb `node tools/l4/nimekiri.js`, käsitsi ära muuda |
 | `tools/l4/` | level 4 tööriistad: `LIIDES.md` ütleb, kuidas osad kokku käivad, `pilt.js` teeb pilte, `kontroll4.js` ja `kinni.js` kontrollivad, `leia.js` leiab maja aadressi järgi. Mäng neid ei lae |
 | `juht1.js` | level 1 nool: näitab ülesande järgmise sammu juurde tee, ka trepist ja ustest |
+| `eesti.html`, `l5/` | level 5, kogu Eesti: `allikas.js` loeb kaarti, `kohad` käsitsi tehtud kohad, `andmed` proovikaart (Rapla, Alu ja Hagudi). Päris kaart on repos `retardi-o/shitbox-2`, praegu Tallinnast Raplasse. Leht tehakse `node tools/l5/leht.js` abil `level4.html`-ist |
+| `tools/l5/` | level 5 plaan (`PLAAN.md`), ehitaja juhis ja kaardiskriptid |
 | `people.js` | tegelased, riided, asjad, Opel |
 | `drinks.js`, `labels/` | joogid ja sildid |
 | `sound.js` | helid ja muusika |
@@ -60,11 +62,11 @@ Oma arvutis proovimiseks: `python3 -m http.server 8000` ja ava http://localhost:
 - `/level3.html`: kohe level 3, pausi all "Hüppa edasi" teeb järgmise ülesande ise ära
 - `/level4.html`: kohe Tallinnas Kolm Lõvi ees, 69 € taskus. `/level4.html?proov`: loo ajal pausi all "Hüppa edasi"
 
-## Tallinna kaart
+## Tallinna ja Eesti kaart
 
 © OpenStreetMap contributors (ODbL), Maa- ja Ruumiamet, ETAK ja kõrgusandmed 2026. Majad, teed ja maapind on päris Tallinna avaandmetest:
 
 - Kaardiandmed © OpenStreetMap contributors (ODbL, https://www.openstreetmap.org/copyright), detsember 2026
 - Maa- ja Ruumiamet, Eesti topograafia andmekogu ja kõrgusmudel, detsember 2026 (avaandmete litsents); ehitisregister, detsember 2026
 
-Failid kaustas `l4/andmed` on osaliselt tehtud OpenStreetMapi andmetest ja neid jagame samuti ODbL litsentsi all. Kaarti ei muudeta käsitsi: skriptid on kaustas `tools/l4/andmed`, uuesti tegemise juhend on seal failis `LOEMIND.md`.
+Failid kaustades `l4/andmed` ja `l5/andmed` ning repos `retardi-o/shitbox-2` on osaliselt tehtud OpenStreetMapi andmetest ja neid jagame samuti ODbL litsentsi all. Kaarti ei muudeta käsitsi: skriptid on kaustas `tools/l4/andmed`, uuesti tegemise juhend on seal failis `LOEMIND.md`.
