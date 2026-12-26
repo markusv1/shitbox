@@ -180,7 +180,7 @@ Lugu(G => {
     magama: false, alati: 1,
     start() { jooks = 190; const c = auto(); if (Math.hypot(c.p.x - P.p.x, c.p.z - P.p.z) > 120) G.kutsu('opel', 5839.8, 48327.9); jutt([[muu(0), 'võti on süütes v'], [muu(1), 'kaks aastat juba']]); },
     cont() { jooks = 190; hyppab = 0; },
-    todo: () => 'aja rongile järele Hagudisse või keri see 9 km vahele',
+    todo: () => Math.hypot(P.p.x - OX, P.p.z - OZ) < 1200 ? 'Hagudi on kohe siin. sõida rongile järele' : 'aja rongile järele Hagudisse või keri see 9 km vahele',
     mark: () => !P.car && Math.hypot(auto().p.x - P.p.x, auto().p.z - P.p.z) < 120 ? [auto().p.x, auto().p.y + 2.4, auto().p.z, 'Opel'] : [...w(0, -14, 3), 'Hagudi peatus'],
     tick(dt) { soidab(dt); if (!o().f) vahelt(); const [a, b] = ab(P.p); if (Math.hypot(a, b) < 85 && !G.siire && !o().f) { o().f = 'valmis'; G.toast(hyppab ? 'jõudsite. rong seisab punase taga' : 'jõudsid rongile järele', ''); G.add(20, 'ajasid rongi taga'); } },
     opts(l) { l.push(op('kiir', 'Keri sõit vahele', () => { hyppab = 1; G.kiirsoit(...xz(30, -45), SUUND + PI); }, 0, PEA)); }

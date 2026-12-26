@@ -28,7 +28,6 @@ Lugu(G => {
   // ---------- the company: the key and Greg sit in it, the others stand round, push or run along
   const istub = (id, koht) => { const g = G.ALL[id]; if (!g || g.own?.opel) return; g.peidus = 0; g.job = null; g.st = ''; const f = (dt, t) => { G.ride(g, ...koht, .8); const c = opel(); if (G.car !== c) { g.m.g.position.copy(c.g.localToWorld(G.V(...koht))); g.p.copy(g.m.g.position); g.m.g.rotation.set(0, c.face, 0); } g.m.head.rotation.y = Math.sin(t * .9 + koht[0]) * .5; g.m.armR.rotation.x = g.m.armL.rotation.x = -1.1; }; f.lm = f.opel = 1; g.own = f; };
   let lykkab = 0; // how hard they push just now, for the legs
-  const tokked = [8.5, -15].map(z => ({ z, p: new T.Vector3(), face: 0, w: 3, l: 3, v: 1, liik: 'loom' })), tokk = on => { for (const q of tokked) { if (!on) { W.liikuv.delete(q); continue; } q.p.copy(L(0, q.z)); q.face = opel().face; W.liikuv.add(q); } };
   const seisab = (g, koht, lyke) => { if (g.own?.opel === koht) return; g.peidus = 0; g.job = null; g.st = ''; const f = (dt, t) => {
     const q = L(...koht), y = maa(q.x, q.z), m = g.m, face = lyke ? opel().face - (koht[0] > 1 ? PI / 2 : 0) : Math.atan2(opel().p.x - q.x, opel().p.z - q.z); g.f = P.f; g.p.set(q.x, y, q.z); g.face = face; g.v.set(0, 0, 0); m.g.visible = true; if (m.kered && m.keha.geometry !== m.kered[0]) m.keha.geometry = m.kered[0]; G.pose(m, t, 0); m.g.scale.setScalar(1); m.g.position.set(q.x, y, q.z); m.g.rotation.set(0, face, 0);
     if (lyke) lykkaja(m, t + koht[0] * 3); else m.head.rotation.x = .1 + Math.sin(t * .8 + koht[0]) * .08; }; f.lm = 1; f.opel = koht; g.own = f; };
@@ -46,7 +45,19 @@ Lugu(G => {
   let toss = 0;
   const suits = (dt, c = 0xb4b4b8) => { toss -= dt; if (toss < 0) { toss = .12; G.puff(L(.55, -2.4, .3), 1, c, { sp: .2, up: .4, g: -.2, s: .08, life: 1, grow: 2.5 }); M.toon(52 + Math.random() * 14, .14, .025, 'sawtooth'); } };
   const starter = () => { for (let i = 0; i < 5; i++) M.toon(85 - i * 4, .13, .09, 'sawtooth', i * .17, 60); M.toon(48, .5, .08, 'square', .9, 30); };
-  const tikk = (dt, t) => { M.tick(dt, t); if (G.S.lugu) { kojad(t); kanister(); } };
+  const nahtud = new WeakSet(), SUL = 16;
+  const sulge = dt => {
+    const [ax, az] = punkt(-24), [bx, bz] = punkt(112), dx = bx - ax, dz = bz - az;
+    for (const [c, linn] of [...(G.varu.liiklus?.autod || []).map(c => [c, 1]), ...(G.varu.maanteel?.moot || []).map(c => [c, 0])]) {
+      const u = clamp(((c.p.x - ax) * dx + (c.p.z - az) * dz) / (dx * dx + dz * dz), 0, 1), qx = ax + dx * u - c.p.x, qz = az + dz * u - c.p.z, d = Math.hypot(qx, qz), uus = !nahtud.has(c); nahtud.add(c);
+      if (d > SUL + 60) continue; if (linn) c.oota = 0; else c.ootab = 0;
+      if (uus && d < SUL) { if (linn) c.lopp = 2; else c.p.x += 1000; continue; }
+      if (Math.sin(c.face) * qx + Math.cos(c.face) * qz <= 0) continue;
+      if (d < SUL + .5) c.v = -dt * (linn ? c.a : 1.4); else c.v = Math.min(c.v, Math.sqrt(10 * (d - SUL)));
+    }
+  };
+  if (!document.getElementById('opS')) M.el('style', 'opS', document.head).textContent = 'body.opl.lm #says{position:fixed;left:0;right:0;top:calc(132px + env(safe-area-inset-top,0px) + min(94vw,400px) * .4723);display:flex;flex-direction:column;align-items:center;gap:4px;z-index:4}body.opl.lm #says div{position:static!important;transform:none!important}@media(orientation:portrait){body.opl.lm #toasts{top:calc(236px + env(safe-area-inset-top,0px) + min(94vw,400px) * .4723)!important}}@media(orientation:landscape) and (max-height:500px){body.opl.lm #says{top:calc(12px + env(safe-area-inset-top,0px) + min(44vw,318px) * .4723)}}';
+  const tikk = (dt, t) => { M.tick(dt, t); if (G.S.lugu) { kojad(t); kanister(); sulge(dt); } document.body.classList.toggle('opl', !!M.nyyd); };
 
   // ---------- the push: a beat to push on, the speed it gives, and the hand on the key that will not wait
   const lykkamang = () => {
@@ -92,7 +103,7 @@ Lugu(G => {
     mark: () => M.raagib ? mk(0, .5, 2.6, 'OPEL') : !o().k ? mk(...UKS, 2, 'JUHIUKS') : mk(...NINA, 1.6, 'KAPOTT'),
     start() { const c = opel(), s0 = clamp(c.p.x - TEE[0][0], -6, 25); Object.assign(o(), { k: 0, m: 0, viga: 0, s0: Math.hypot(c.p.x - TEE[0][0] - s0, c.p.z - TEE[0][1]) < 7 ? s0 : 0 }); this.cont(); G.fx('crank'); G.puff(G.V(c.p.x, c.p.y + 1, c.p.z), 14, 0x55585e, { sp: 1.2, up: 1.6, g: -.4, s: .14, life: 1.6 }); M.jutt([[V(), K().alg], [muu(0), 'sa said roolis juba eile magada'], ['geg', 'mina istun ees. vajutan asju']]); },
     cont() { G.varu.rahu = G.varu.vait = true; },
-    tick(dt) { paika(dt); rahvas('seis'); tokk(false); },
+    tick(dt) { paika(dt); rahvas('seis'); },
     opts(l) {
       kaugel(l); if (!jalgsi() || M.raagib) return;
       if (!o().k && lahi(...UKS, 2.2)) l.push(op('keera', 'Ütle: keera', () => { o().k = 1; starter(); M.jutt([2, [V(), K().surm], [muu(1), 'see tegi häält nagu vanaisa hommikul'], ['geg', 'raadio töötab. raadio on terve'], [muu(2), 'löö talle. isa lõi alati']]); }));
@@ -106,7 +117,7 @@ Lugu(G => {
     mark: () => M.nyyd || M.raagib ? mk(0, .5, 2.6, 'OPEL') : mk(...TAGA, 1.6, 'LÜKKA SIIT'),
     start() { this.cont(); },
     cont() { G.varu.rahu = G.varu.vait = true; },
-    tick(dt) { if (M.nyyd && !M.hoiab) M.lopp(); paika(dt); kaasas(); rahvas('luke'); tokk(!!M.nyyd); if (!M.nyyd) lykkab = 0; if (o().kaib) suits(dt, 0x55585e); },
+    tick(dt) { if (M.nyyd && !M.hoiab) M.lopp(); paika(dt); kaasas(); rahvas('luke'); if (!M.nyyd) lykkab = 0; if (o().kaib) suits(dt, 0x55585e); },
     opts(l) { if (M.raagib || o().kaib) return; kaugel(l); if (jalgsi() && lahi(...TAGA, 2.6)) l.push(op('lykka', 'Hakka lükkama', lykkamang)); },
     ok: () => !!o().kaib && !M.raagib && !M.nyyd, skip() { o().kaib = 1; o().m = 45; M.lopp(); M.lase(); }
   });
@@ -121,7 +132,7 @@ Lugu(G => {
     mark: () => M.nyyd || M.raagib ? mk(0, .5, 2.6, 'OPEL') : !o().kp ? mk(...KAN, 1.4, 'KANISTER') : mk(...PAAK, 1.4, 'PAAK'),
     start() { Object.assign(o(), { kp: 0, vv: 0, lonks: 0, s: o().m }); this.cont(); },
     cont() { G.varu.rahu = G.varu.vait = true; o().s ??= o().m; },
-    tick(dt) { paika(dt); rahvas('seis'); tokk(false); if (M.nyyd && !lahi(...PAAK, 3)) M.lopp(); },
+    tick(dt) { paika(dt); rahvas('seis'); if (M.nyyd && !lahi(...PAAK, 3)) M.lopp(); },
     opts(l) {
       kaugel(l); if (!jalgsi() || M.raagib) return; const x = o();
       if (!x.kp && lahi(...KAN, 2.2)) l.push(op('kan', 'Võta kanister', () => { x.kp = 1; G.fx('pick'); M.say('P', 'raske. lubav märk', 2); }));
@@ -167,6 +178,6 @@ Lugu(G => {
   return {
     id: 'rapla_opel', nimi: 'Opel ei lähe käima',
     sammud: [voti, luke, paak, jaht, sisse],
-    lopp() { M.kinni(); tokk(false); lykkab = 0; for (const g of koj || []) g.removeFromParent(); koj = null; kan?.removeFromParent(); kan = null; const c = G.autod.find(q => q.id == 'opel'); if (c) { c.oma = false; c.opS = undefined; } G.varu.rahu = G.varu.vait = false; }
+    lopp() { M.kinni(); document.body.classList.remove('opl'); lykkab = 0; for (const g of koj || []) g.removeFromParent(); koj = null; kan?.removeFromParent(); kan = null; const c = G.autod.find(q => q.id == 'opel'); if (c) { c.oma = false; c.opS = undefined; } G.varu.rahu = G.varu.vait = false; }
   };
 });

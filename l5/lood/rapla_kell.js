@@ -49,7 +49,8 @@ Lugu(G => {
   let mangKoht = null;
   const eemal = () => { if (!M.nyyd) { mangKoht = null; return; } mangKoht ||= [P.p.x, P.p.z]; if (Math.hypot(P.p.x - mangKoht[0], P.p.z - mangKoht[1]) > 5) { M.lopp(); lase(); } };
   const tikk = (dt, t) => { M.tick(dt, t); if (!G.S.lugu || !o().kes) return; eemal(); helisema(dt); koisA(); if (!o().maas) { rippuma(); solmed(korgus); } if (o().tops && !o().maas && !M.nyyd && naha(...KOIS)) { const [X, Z] = lin(-11.9, -3.9); mark('k', 'ABI', X, maa(...KOIS) + korgus + 3.2, Z); } else margita('k'); };
-  const samm = q => ({ ...q, tick(dt, t) { tikk(dt, t); q.tick?.(dt, t); }, mark: () => M.raagib ? null : q.mark(), opts(l) { if (M.opts(l)) return; const n = l.length; q.opts?.(l); if (M.raagib && l.length == n) l.push(op('edasi', 'Edasi', () => M.kiirusta())); }, ok: () => !M.nyyd && !M.raagib && q.ok() });
+  let kaartT = '', kaartA = 0; const kaartKinni = dt => { const t = document.getElementById('todoMain')?.textContent.replace(/\d+([:.,]\d+)*/g, ''); if (t != kaartT) { kaartT = t; kaartA = 3; } const q = document.getElementById('todo')?.classList; if ((kaartA -= dt) <= 0 && document.body.classList.contains('touch') && q?.contains('ise')) q.remove('open'); };
+  const samm = q => ({ ...q, tick(dt, t) { tikk(dt, t); kaartKinni(dt); q.tick?.(dt, t); }, mark: () => M.raagib ? null : q.mark(), opts(l) { if (M.opts(l)) return; const n = l.length; q.opts?.(l); if (M.raagib && l.length == n) l.push(op('edasi', 'Edasi', () => M.kiirusta())); }, ok: () => !M.nyyd && !M.raagib && q.ok() });
 
   // ---------- 1. somebody is missing
   const loe = samm({
