@@ -92,3 +92,12 @@ From the testers' notes; faults not yet checked a second time by the lead unless
 | tartu_tiir | 872d14a6 | finished twice, no hard trap | belt step can run backwards; ending lost if closed mid-talk (fixed later, not replayed) |
 | parnu_dresscode, parnu_laudur, parnu_meri, tartu_ruutlioo | a5af552 | all finished, no trap | costume pieces stay on; street song button during bets |
 | verdict on the 16 | a5af552 | may ship | later commits up to 645bc603 not played |
+
+## versioon-26 (ce2f679), #test
+
+| check | result |
+| --- | --- |
+| tartu_tiir, tartu_prisma, tartu_veeriku, full by hand | all GO, no trap |
+| other 13: start, first and last step by hand, middle skipped with "Hüppa edasi" | all GO, no trap |
+| script check, 16 level 5 missions | all pass |
+| plain page without #test | not yet tried |
