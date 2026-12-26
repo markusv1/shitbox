@@ -10,7 +10,7 @@ Lugu(G => {
     mark: { n: 'liiklusmärk', v: 'Võta liiklusmärk', y: 'Tõsta märk püsti', s: [3699.5, 46800.6], h: .7, w: 46, top: 46, m: 2, p: 30, c: '#f2c522', uut: ['seisis niisama püsti', 'nüüd pole kellelgi eesõigust'] },
     prill: { n: 'prill-laud', v: 'Võta prill-laud', y: 'Tõsta prill-laud püsti', s: [3712, 46813], h: .12, w: 50, top: 40, m: 1, p: 12, c: '#f4f2ea', uut: ['veel soe', 'kaelas istub hästi'] }
   }, K = Object.keys(A);
-  const KUHJA = [[-1.3, 1.2], [-.4, 1.7], [.6, 1.7], [1.5, 1.2], [1.8, .1]], MAAS = { tugitool: [-1.5, -.7], koonus: [1.5, -.7], alus: [-1.4, 1.2], mark: [1.4, 1.2], prill: [0, -1.5] };
+  const KUHJA = [[-1.7, .3], [-1.5, -1], [-2.1, 1.9], [1.5, 1.7], [1.3, -1.1]], MAAS = { tugitool: [-1.5, -.7], koonus: [1.5, -.7], alus: [-1.4, 1.2], mark: [1.4, 1.2], prill: [0, -1.5] };
   const kerb = () => G.who == 'kerb', muu = (...l) => l.find(k => k != G.who);
   const maa = (x, z) => W.ground(x, z), d = (x, z) => Math.hypot(P.p.x - x, P.p.z - z), jalgsi = () => !P.car && !G.kus.sees;
   const mk = (x, z, h, n) => [x, maa(x, z) + h, z, n], all = () => K.every(k => o().too?.[k]), pandud = () => o().pandud || [], kohal = () => jalgsi() && d(SX, SZ) < 4.5;
@@ -94,11 +94,12 @@ Lugu(G => {
   const HINNE = ['null', 'üks', 'kaks', 'kolm', 'neli'];
   const hinne = () => { const l = pandud(); let s = 0; for (let i = 1; i < l.length; i++) s += Math.abs(l[i][1] - l[i - 1][1]); return clamp(4 - Math.floor(s / 4 / 7) - (o().libises > 1 ? 1 : 0), 1, 4); };
   const kukuta = () => { o().kukk = 2; kukkA = 0; G.fx('smash'); G.toast('PRAUH', 'bad'); };
+  const vaata = () => { const gy = maa(SX, SZ), far = innerHeight > innerWidth ? 9 : 7; M.hold({ x: SX + 2.1, y: maa(SX + 2.1, SZ + .4), z: SZ + .4, face: -PI * .7, vaade: M.vaade([SX + .8, gy + 4.6, SZ + far], [SX + .4, gy + .9, SZ - 1], [66, 50]) }, { out: [SX + 2.1, maa(SX + 2.1, SZ - .2), SZ - .2, -PI / 2] }); };
   const kohtus = () => {
-    juht = M.inimene({ x: BX + 3.5, z: BZ + 1.9, a: -.3, nimi: 'bussijuht', look: { top: 0x2a4a7a, hair: 0x8a8a8a, age: 56 } });
+    if (jalgsi() && d(SX, SZ) < 20) vaata(); juht = M.inimene({ x: BX + 3.5, z: BZ + 1.9, a: -.3, nimi: 'bussijuht', look: { top: 0x2a4a7a, hair: 0x8a8a8a, age: 56 } });
     const n = hinne(), j = (t, s) => () => juht && G.say(juht, t, s || 2.4), oot = s => s;
     M.jutt([j('mis asi see on'), oot(2.6), ['P', 'uus ootepaviljon'], j('ma olen siin kakskümmend aastat peatunud'), oot(2.8), j('esimest korda tahan edasi sõita'), oot(2.8), j(`hinne: ${HINNE[n]} viiest`), oot(2.4), [muu('kerb', 'habe'), n > 2 ? 'see on rohkem kui koolis' : 'sa ei tunne kunsti'], j('panen tuututi. kontrollin konstruktsiooni', 2.4), oot(2.6),
-      () => G.fx('horn'), oot(.7), () => kukuta(), oot(1.5), ['P', kerb() ? 'see oli kavandatud' : 'arhitekt ütleb, et see oli kavandatud'], j('homme samal ajal. kiivriga'), oot(2.6), () => { if (buss) buss.userData.ara = 1; if (juht) { M.rahvasAra(juht); juht = null; } G.add(25, 'bussijuht andis hinde'); }, [muu('boge', 'habe'), 'teip. autos pole, aga siin on']], () => { o().bussOk = 1; });
+      () => G.fx('horn'), oot(.7), () => kukuta(), oot(1.5), ['P', kerb() ? 'see oli kavandatud' : 'arhitekt ütleb, et see oli kavandatud'], j('homme samal ajal. kiivriga'), oot(2.6), () => { if (buss) buss.userData.ara = 1; if (juht) { M.rahvasAra(juht); juht = null; } G.add(25, 'bussijuht andis hinde'); }, [muu('boge', 'habe'), 'teip. autos pole, aga siin on']], () => { o().bussOk = 1; M.lase(); });
   };
 
   // ---------- the building game: the thing in the hands sways, move and let go
@@ -125,7 +126,8 @@ Lugu(G => {
       else { g.beginPath(); g.ellipse(X, y - h / 2, 25, h / 2, 0, 0, 7); g.fill(); g.fillStyle = '#241811'; g.beginPath(); g.ellipse(X, y - h / 2, 13, 2.5, 0, 0, 7); g.fill(); } };
     const kiri = (s, X, y, px, c, al = 'center') => { g2.font = `700 ${px}px "PT Sans",Arial,sans-serif`; g2.textAlign = al; g2.fillStyle = c; g2.fillText(s, X, y); };
     const gy = maa(SX, SZ);
-    M.hold({ x: SX + 2, y: gy, z: SZ + .3, face: -PI / 2, vaade: M.vaade([SX, gy + 2.8, SZ - 6], [SX, gy + 2.1, SZ], [72, 58]) }, { out: [SX + 2, gy, SZ - .2, -PI / 2] });
+    const pysti = innerHeight > innerWidth, taht = pysti ? [SX - .2, gy + 3.7, SZ] : [SX, gy + (innerHeight < 500 ? 1.85 : 1.75), SZ];
+    M.hold({ x: SX + 2, y: gy, z: SZ + .3, face: -PI / 2, vaade: M.vaade([SX, gy + 2.8, SZ - (pysti ? 8 : 6)], taht, [72, 58]) }, { out: [SX + 2, gy, SZ - .2, -PI / 2] });
     M.alusta({ nimi: 'ehita', joon: 1, get x() { return x(); }, get siht() { return toetus()?.u ?? 0; }, get asi() { return asi(); },
       tick(dt) {
         t += dt; st -= dt; b = clamp(b + (G.inp?.x || 0) * dt * 60, -85, 85); g2 ||= document.getElementById('lmP').getContext('2d'); const g = g2, k = asi(); g.clearRect(0, 0, 360, 170); g.fillStyle = '#241811ee'; g.fillRect(0, 0, 360, 170); g.fillStyle = '#5b4a3a'; g.fillRect(20, 160, 320, 4);
@@ -181,14 +183,14 @@ Lugu(G => {
   let kaimas = 0, joudis = 0;
   const bussS = samm({
     id: 'buss', todo: () => o().kukk ? 'kuula, mis bussijuht arvab' : 'oota bussi ja lase peatus hinnata', mark: () => mk(SX + 2, SZ - 1.5, 2, 'BUSS'),
-    cont() { kaimas = joudis = 0; if (o().kukk == 2) kukkA = 1; },
+    cont() { kaimas = joudis = 0; if (o().kukk == 2 && !o().bussOk) o().kukk = 1; kukkA = 1; },
     tick() {
       const x = o(); if (!x.kukk) return;
       if (!x.bussOk && !kaimas && d(SX, SZ) < 30) { kaimas = 1; joudis = 0; tee(); }
       if (kaimas && !joudis && buss && BX - buss.userData.x < .4) { joudis = 1; kohtus(); }
     },
     opts(l) { if (kohal() && !o().kukk) l.push(nupp('oota', 'Oota bussi', () => { o().kukk = 1; kaimas = 0; M.say('P', 'nüüd vaatame', 2); }, 1)); else if (jalgsi() && d(SX, SZ) > 14) tagasi(l); },
-    ok: () => !!o().bussOk && o().kukk == 2 && !M.raagib, skip() { M.jutt([]); bussAra(); o().kukk = 2; o().bussOk = 1; kukkA = 1; }
+    ok: () => !!o().bussOk && o().kukk == 2 && !M.raagib, skip() { M.jutt([]); M.lase(); bussAra(); o().kukk = 2; o().bussOk = 1; kukkA = 1; }
   });
   const pysti = () => K.filter(k => !o().pysti?.[k]), maasK = k => [SX + MAAS[k][0], SZ + MAAS[k][1]];
   const jargmine = () => pysti().sort((a, b) => d(...maasK(a)) - d(...maasK(b)))[0];
