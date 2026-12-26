@@ -351,6 +351,7 @@ Names stay as above: `maa` (not ground), `piir: { x0, z0, x1, z1 }`, `udu: [colo
 - `varu.rahu = true`: no police, no walking gags; `'pidu'`: the police come only for peeing, fights and thefts and let him go for a fine. Hitting and peeing always work, except when `P.sc` holds him, while `varu.vaikus` is on (hitting only) and at memorials. Whoever has `own`, `job` or was spoken to with `G.say` and has a model `m` is only knocked a bit and goes on.
 - `ilmaKa: 1` on an Osa: its tick runs in other worlds (`Maailm`) too.
 - `G.asemele('opel')`: our own car in the place of the last used one (a story that draws things on the Opel). `G.kiirsoit(x, z, a)`: the drive left out, all sit in the car there; a promise.
+- `G.varu.magama` (`l4/osad/magama.js`): the button "Maga sihtkohani" for every goal more than 1.5 km of road away, `mine({ x, z })` starts it, `kaib` while it runs. A step in which the driving itself is the task says `magama: false`.
 - `G.varu.touks?.pane(K, [{ x, z, y, a, joonis, votab }])`: scooters in a handmade place that can be rented; joonis: the place draws it itself and takes it away in votab().
 
 ## Phone, called cars, trials

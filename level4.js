@@ -222,8 +222,8 @@
   const gegN = () => cap1(pick(GN)); let gnT = 0;
 
   // ---------- going in and out: a short fade, the room is built in the dark
-  let siire = null; function hamar(fn) { if (siire) return Promise.resolve(false); return new Promise(ok => { siire = { t: 0, k: 0, fn, ok }; for (const k in key) key[k] = false; }); }
-  function tickSiire(dt) { const s = siire; if (!s) return; if (s.k == 0 && (s.t += dt) >= .25) { s.t = .25; s.k = 1; let r; try { r = s.fn(); } catch (e) { W.viga('sisse', e); } if (r?.then) r.then(() => s.k = 2, e => { W.viga('sisse', e); s.k = 2; }); else s.k = 2; } else if (s.k == 2 && (s.t -= dt) <= 0) { siire = null; s.ok(true); } $('fade').style.opacity = clamp(s.t / .25, 0, 1); }
+  let siire = null; function hamar(fn, v = .25) { if (siire) return Promise.resolve(false); return new Promise(ok => { siire = { t: 0, k: 0, fn, ok, v }; for (const k in key) key[k] = false; }); }
+  function tickSiire(dt) { const s = siire; if (!s) return; if (s.k == 0 && (s.t += dt) >= s.v) { s.t = s.v; s.k = 1; let r; try { r = s.fn(); } catch (e) { W.viga('sisse', e); } if (r?.then) r.then(() => s.k = 2, e => { W.viga('sisse', e); s.k = 2; }); else s.k = 2; } else if (s.k == 2 && (s.t -= dt) <= 0) { siire = null; s.ok(true); } $('fade').style.opacity = clamp(s.t / s.v, 0, 1); }
   const ruumis = (x, z, a, y = 0) => { const f = W.tuba, [X, Z] = W.linna(f, x, z); P.f = f; P.p.set(X, W.support(X, Z, f.y + y + .4, f), Z); P.v.set(0, 0, 0); P.wasG = true; P.face = cv.yaw = f.a + a; cv.pitch = .3; cv.cur = 2.3; };
   // just inside or outside a door: some steps on as far as it is free (the button of the door still reaches him), and turned just enough that the camera has room behind him
   function ukselt(max) { const f = P.f, a = P.face, y = P.p.y, s = Math.sin(a), c = Math.cos(a), vaba2 = (x, z) => { const g = W.support(x, z, y + .4, f); return Math.abs(g - y) < .2 && !W.hits(x, g + .05, z, .34, 1.6, f) && (f ? W.porand(f, ...W.kohalik(f, x, z), y - f.y + .1) !== null : W.on(x, z) && W.vesi(x, z) === null); }; for (let l = .15; l <= max; l += .15) { if (!vaba2(P.p.x + s * .15, P.p.z + c * .15)) break; P.p.x += s * .15; P.p.z += c * .15; }
