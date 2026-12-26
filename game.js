@@ -3,7 +3,7 @@
   const T = THREE, W = World, { scene, boxes, circles, surfaces, ground, lakeD, LAKE, LADDER, PEN } = W, $ = i => document.getElementById(i), V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.random() * a.length | 0], touch = matchMedia('(pointer:coarse)').matches;
   const NIGHT = 600, WY = LAKE.y;
-  const R = new T.WebGLRenderer({ canvas: $('c'), antialias: !touch, powerPreference: 'high-performance' }); R.setPixelRatio(Math.min(devicePixelRatio, touch ? 1.3 : 1.6)); R.shadowMap.enabled = !touch;
+  const R = new T.WebGLRenderer({ canvas: $('c'), antialias: !touch, powerPreference: 'high-performance' }); window.ILUS?.pilt?.haara(R, 1); R.setPixelRatio(Math.min(devicePixelRatio, touch ? 1.3 : 1.6)); R.shadowMap.enabled = !touch;
   const cam = new T.PerspectiveCamera(66, 1, .08, 420); const size = () => { R.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.fov = cam.aspect < 1 ? 78 : 66; cam.updateProjectionMatrix(); }; addEventListener('resize', size); size();
 
   // ---------- state
