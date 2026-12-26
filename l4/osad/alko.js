@@ -184,6 +184,7 @@ Kali Vana Hea;energia;0;1.4;0;kaine;naer;#4a2a10;#d8b060;p;vanaema lubab;mul on 
 
     // bars, homes and fridges hold a few of these too (l4/osad/joogid.js asks)
     const valik = (seed, n = 3) => { const l = KAUP.filter(p => p.vol > 0), r = W.juhus(W.sona('alko' + seed)), v = []; while (v.length < n) { const p = l[r() * l.length | 0]; if (!v.includes(p)) v.push(p); } return v; };
+    (G.varu.kotid ||= {}).alko = { n: pudeleid, ava() { const h = G.S.hand; if (h && !leia(h)) return toast('käed on täis', 'bad'); kottLeht(); }, nimi: 'Pudelikott' };
     G.varu.alko = { KAUP, leia, pood, paneel, valik, lahti, mudel, paneKotti, KOTT, korv: null, maksa: null, eur };
 
     let vP = null;
@@ -202,7 +203,6 @@ Kali Vana Hea;energia;0;1.4;0;kaine;naer;#4a2a10;#d8b060;p;vanaema lubab;mul on 
         if (P.sc || P.car || P.drink || G.S.mode != 'play' || W.ilm) return; const h = G.S.hand, n = pudeleid();
         if (!P.f && G.S.pagas && (G.car.id == 'opel' || G.car.id == 'volvo') && !G.car.oma && !G.S.lugu) { const q = G.loc(0, -2.5); if (Math.hypot(q.x - P.p.x, q.z - P.p.z) < 1.5 && n && G.S.pagas.length < 36) o.push(op('alko_pagas', `Kott pagasnikusse (${n})`, () => { const s = J(); G.S.pagas.push(...s.kott.splice(0)); G.fx('clank'); say(P, jarg('pagas', ['kõlises ilusti, Opel rõõmustab', 'pagasis on nüüd rohkem vara kui autol väärtust', 'sõida pehmelt, seal on perekond']), 2.6); })); }
         if (h && leia(h) && n < KOTT) o.push(op('alko_kotti', 'Pane kotti', () => { if (paneKotti(h)) G.setHand(null); }));
-        if (n && !h && o.length < 4) o.push(op('alko_kott', `Võta kotist (${n})`, kottLeht));
       }
     };
   });

@@ -344,6 +344,7 @@ Osa(G => {
   const voibJatka = n => { const d = LOOD[n.id]; return d.alx === undefined || !!d.alx == on(); }; let ootab = 0; // the boys come in after some seconds, what was going on goes on then
   function lahku() { if (!f) return; if (q) { D.ara?.(q); lahti(); } if (P.sc?.b5) P.sc = null; if (minuRahu && !G.S.lugu) G.varu.rahu = false; vaitLahti(); minuRahu = 0; pime = 0; for (const k in inim) mine0(k); f = K = A = q = D = L = null; jrk = []; } const vaitLahti = () => { if (G.varu.vait == 'b5') G.varu.vait = false; };
   const magab = () => !!G.S.lugu || !!G.kus?.maailm;
+  G.varu.alxkood = { tee }; // for those who live here too (l4/osad/elukaaslane.js)
   G.item.b5pits = { n: 'pits', joob: 9, make: () => G.item.laua.make() };
 
   return {

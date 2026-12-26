@@ -5,7 +5,7 @@ Osa(G => {
     id: 'server',
     tick(dt) {
       if (window.TASE?.katki && t !== null && (t -= dt) < 0) { t = null; G.toast('Kaardiserver ei vasta. Tallinn ja Rapla kant on olemas, kaugemale praegu ei saa', 'bad'); }
-      if (window.TASE?.hadas > 0 && (u -= dt) < 0) { u = 10; G.toast('kaart ei tule läbi, proovin uuesti', 'bad'); }
+      if (window.TASE?.hadas > 0 && (u -= dt) < 0) { u = 10; if (!document.getElementById('toasts').textContent.includes('kaart ei tule läbi')) G.toast('kaart ei tule läbi, proovin uuesti', 'bad'); }
     }
   };
 });

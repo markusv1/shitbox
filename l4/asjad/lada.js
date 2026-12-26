@@ -1,0 +1,32 @@
+// Kerb's Lada, a beige 2106: a three-box saloon with four round lamps, chrome round everything, red rims with bright caps, red seats. Drawn by us, the plate says LADA. Same fields as Models.opel() (g, wheels, sw) and more:
+//   kapott the bonnet, a thing of its own (it flies off, l4/osad/lada.js), auk the place of the filler cap [x, y, z], katus the height of the roof.
+{
+  const T = THREE, W = World, PI = Math.PI;
+  function lada() {
+    const o = new T.Group(), { mat, mesh, cyl } = W, beez = mat(0xe3c996), must = mat(0x15171a), plast = mat(0x26282b), kroom = mat(0xdfe3e6), puna = mat(0x9c1f1c), oranz = mat(0xe8862a), klaas = mat(0xf4f2e4), gl = new T.MeshLambertMaterial({ color: 0x2c3a40, transparent: true, opacity: .42, depthWrite: false, side: T.DoubleSide });
+    const bx = (w, h, d, m, x, y, z, rx = 0, ry = 0, rz = 0, p = o) => { const k = mesh(new T.BoxGeometry(w, h, d), m, x, y, z, p); k.rotation.set(rx, ry, rz); return k; };
+    const ex = (pts, w, m, x = 0, p = o) => { const s = new T.Shape(); pts.forEach(([z, y], i) => i ? s.lineTo(z, y) : s.moveTo(z, y)); const g = new T.ExtrudeGeometry(s, { depth: w, bevelEnabled: false }); g.translate(0, 0, -w / 2); g.rotateY(-PI / 2); return mesh(g, m, x, 0, 0, p); };
+    // sides, tail and nose; the engine lies open between them, the bonnet covers it
+    ex([[-1.98, .34], [.72, .32], [.72, .9], [-.95, .94], [-1.98, .9]], 1.56, beez); ex([[-1.96, .44], [.72, .44], [.72, .82], [-1.96, .82]], 1.62, beez); for (const s of [-1, 1]) { ex([[.7, .32], [1.94, .34], [1.96, .8], [.7, .88]], .1, beez, s * .74); ex([[.7, .44], [1.92, .44], [1.92, .76], [.7, .82]], .06, beez, s * .785); } bx(1.56, .46, .08, beez, 0, .56, 1.93); bx(1.4, .06, 1.24, must, 0, .42, 1.3); bx(1.38, .4, .04, must, 0, .64, .74);
+    { const m = mat(0x6d7276); bx(.42, .3, .66, m, 0, .58, 1.26); bx(.3, .07, .56, puna, -.03, .76, 1.26); mesh(cyl(.16, .16, .09, 12), mat(0x23262a), .02, .815, 1.2, o); bx(.24, .18, .16, must, .5, .62, .98); bx(.5, .3, .05, plast, 0, .62, 1.82); }
+    const kapott = new T.Group(); kapott.position.set(0, .885, .74); const kp = (w, h, d, m, x, y, z, rx = 0) => bx(w, h, d, m, x, y, z, rx, 0, 0, kapott); kp(1.42, .045, 1.24, beez, 0, -.025, .61, .055); kp(1.1, .03, 1.2, beez, 0, .004, .6, .055); for (const s of [-1, 1]) kp(.3, .012, .06, must, s * .36, .026, .14, .055); o.add(kapott); W.keep(kapott);
+    // the glass house: thin posts, a flat roof
+    ex([[.74, .9], [.22, 1.36], [-.98, 1.37], [-1.34, .92]], 1.3, gl).castShadow = false; ex([[.3, 1.345], [.14, 1.41], [-.9, 1.43], [-1.06, 1.35]], 1.3, beez); for (const s of [-1, 1]) { const z = (a, b, w) => ex([[a[0], a[1]], [a[0] - w, a[1]], [b[0] - w, b[1]], [b[0], b[1]]], .05, beez, s * .645); z([.78, .9], [.27, 1.37], .06); z([-.24, .9], [-.24, 1.37], .07); z([-1.26, .92], [-.92, 1.37], .16); bx(.02, .025, 1.95, kroom, s * .665, .93, -.26); }
+    for (const s of [-1, 1]) {
+      bx(.02, .52, .014, must, s * .815, .65, .62); bx(.02, .52, .014, must, s * .815, .65, -.24); bx(.02, .5, .014, must, s * .815, .65, -1.08); for (const z of [-.08, -.94]) bx(.03, .03, .14, kroom, s * .825, .8, z); bx(.025, .035, 3.7, plast, s * .82, .63, -.02); bx(.022, .012, 3.72, kroom, s * .825, .655, -.02); bx(.07, .1, .12, must, s * .8, 1, .54);
+      for (const z of [1.2, -1.22]) { mesh(cyl(.36, .36, .05, 14).rotateZ(PI / 2), must, s * .782, .36, z, o); mesh(new T.TorusGeometry(.365, .022, 5, 14, PI).rotateY(PI / 2), kroom, s * .82, .37, z, o); }
+      bx(.52, .21, .04, must, s * .5, .67, 1.975); for (const x of [.39, .62]) { mesh(cyl(.098, .098, .05, 14).rotateX(PI / 2), kroom, s * x, .67, 1.985, o); mesh(cyl(.08, .08, .06, 14).rotateX(PI / 2), klaas, s * x, .67, 1.99, o); } bx(.22, .08, .05, oranz, s * .62, .5, 1.975); bx(.03, .06, .12, oranz, s * .82, .62, 1.72);
+      bx(.36, .16, .04, mat(0xb8231f), s * .56, .68, -1.99); bx(.12, .16, .05, oranz, s * .7, .68, -1.99); for (const z of [2.09, -2.09]) bx(.09, .2, .09, must, s * .46, .42, z);
+    }
+    bx(.5, .2, .035, plast, 0, .67, 1.975); for (let i = 0; i < 5; i++) bx(.5, .012, .045, kroom, 0, .6 + i * .037, 1.98); bx(1.56, .025, .05, kroom, 0, .79, 1.98); for (const z of [2.05, -2.05]) { bx(1.62, .1, .07, kroom, 0, .42, z); for (const s of [-1, 1]) bx(.07, .1, .3, must, s * .8, .42, z - Math.sign(z) * .13); }
+    const c = document.createElement('canvas'); c.width = 256; c.height = 64; const g = c.getContext('2d'), t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; const joonista = () => { g.fillStyle = '#f7f7f2'; g.fillRect(0, 0, 256, 64); g.strokeStyle = '#222'; g.lineWidth = 4; g.strokeRect(2, 2, 252, 60); g.fillStyle = '#16181a'; g.textAlign = 'center'; g.font = '50px "Lilita One",sans-serif'; g.fillText('LADA', 128, 50); t.needsUpdate = true; }; joonista(); document.fonts?.load('50px "Lilita One"').then(joonista).catch(() => { }); const silt = new T.MeshLambertMaterial({ map: t }); mesh(new T.PlaneGeometry(.56, .14), silt, 0, .42, 2.145, o); mesh(new T.PlaneGeometry(.56, .14).rotateY(PI), silt, 0, .66, -2.02, o);
+    // red inside
+    for (const [x, z] of [[.33, .02], [-.33, .02]]) { bx(.46, .12, .46, puna, x, .72, z + .1); bx(.46, .46, .12, puna, x, .95, z - .16, -.14); bx(.24, .14, .08, puna, x, 1.24, z - .22, -.1); } bx(1.16, .12, .44, puna, 0, .72, -.76); bx(1.16, .44, .12, puna, 0, .95, -1.02, -.16); bx(1.24, .12, .26, must, 0, .92, .56);
+    // the filler cap: on the right rear wing, behind the wheel
+    mesh(cyl(.085, .085, .035, 14).rotateZ(PI / 2), kroom, -.825, .78, -1.62, o);
+    const wheels = [[.75, 1.2], [-.75, 1.2], [.75, -1.22], [-.75, -1.22]].map(([x, z]) => { const w = mesh(cyl(.3, .3, .17, 16).rotateZ(PI / 2), must, x, .3, z, o); mesh(cyl(.2, .2, .18, 14).rotateZ(PI / 2), mat(0xc4231d), 0, 0, 0, w); mesh(cyl(.115, .13, .205, 14).rotateZ(PI / 2), kroom, 0, 0, 0, w); for (let i = 0; i < 6; i++) mesh(new T.BoxGeometry(.186, .045, .03), must, 0, Math.cos(i * 1.047) * .165, Math.sin(i * 1.047) * .165, w).rotation.x = i * 1.047; return w; });
+    const sw = mesh(new T.TorusGeometry(.17, .015, 6, 16), puna, .33, 1.0, .42, o); sw.rotation.x = -.45; W.keep(sw);
+    return { g: o, wheels, sw, w: .84, l: 2.1, wbh: 1.21, wr: .75, katus: 1.43, istmed: [[-.33, .16, .1], [.36, .16, -.72], [-.36, .16, -.72], [0, .16, -.74], [0, .22, -.5]], roolis: [.33, .16, .08], kapott, auk: [-.84, .78, -1.62] };
+  }
+  Models.lada = lada; if (typeof Auto == 'function') Auto('lada', lada);
+}
