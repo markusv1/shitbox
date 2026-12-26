@@ -49,9 +49,11 @@ Lugu(G => {
   const lahti = () => { M.lopp(); M.lase(); for (const g of G.crew || []) M.vabaks(g); }, eest = (...jaab) => { for (const g of G.crew || []) if (!jaab.includes(g.id)) M.peida(g); };
 
   // ---------- the guard at the gate speaks, then something follows. Started again after "Jätka" because the phase is saved
-  const jutuks = (f, lines, fn) => { if (o().f == f && !M.raagib && !M.nyyd) M.jutt(lines(), () => { if (o().f == f) fn(); }); };
+  // the one who talks has to be seen: the camera turns to the gate
+  const vaata = () => { const [u, v] = xz(0, -31.6); if (Math.hypot(u - P.p.x, v - P.p.z) > 1.5) G.cv.yaw = P.face = Math.atan2(u - P.p.x, v - P.p.z); };
+  const jutuks = (f, lines, fn) => { if (o().f == f && !M.raagib && !M.nyyd) { vaata(); M.jutt(lines(), () => { if (o().f == f) fn(); }); } };
   const alusta = () => { Object.assign(o(), { f: '', n: 0, v: 0, k: 0 }); }, pilt = (dt, t) => { M.tick(dt, t); if (!F()) return; kastm(); valvurid(); valvurPilt(dt, t); klirrT -= dt; };
-  const samm = (id, q) => ({ id, start() { alusta(); q.start?.(); }, cont() { lahti(); q.cont?.(); }, todo: q.todo, mark: () => M.nyyd || P.sc ? null : q.mark(), tick(dt, t) { pilt(dt, t); q.tick?.(dt, t); }, opts(l) { if (M.opts(l)) return; if (!M.raagib && !P.sc) q.opts?.(l); }, ok: q.ok || (() => o().f == 'valmis' && !M.raagib && !M.nyyd) });
+  const samm = (id, q) => ({ id, start() { alusta(); q.start?.(); }, cont() { lahti(); q.cont?.(); }, todo: q.todo, mark: () => M.nyyd || P.sc ? null : q.mark() || (M.raagib && o().f ? mark(0, -31.6, 'turva') : null), tick(dt, t) { pilt(dt, t); q.tick?.(dt, t); }, opts(l) { if (M.opts(l)) return; if (!M.raagib && !P.sc) q.opts?.(l); }, ok: q.ok || (() => o().f == 'valmis' && !M.raagib && !M.nyyd) });
   const votaKast = (l, id, nimi, fn) => { if (kaugus(...KAST) < 3) l.push(op(id, nimi, fn)); };
 
   // ========== 1: honestly
@@ -61,7 +63,7 @@ Lugu(G => {
     mark: () => !o().f ? mark(...KAST, 'kast') : o().f == 'kaes' ? mark(0, -32.6, 'värav') : null,
     tick() {
       if (o().f == 'kaes' && G.S.hand != 'plaud_pudel') G.setHand('plaud_pudel');
-      jutuks('konf', () => [[tumps(), 'mis see on'], ['P', 'silmatilgad'], [tumps(), 'pool liitrit silmatilku'], ['P', 'suured silmad'], () => { konfiskeeri(tumps()); say(tumps(), 'konfiskeeritud', 2); }, 2.6, [tumps(), 'ahh. kontrollisin. oli Laudur'], [aili(), 'jäta mulle ka'], ['boge', 'nii ei lähe. vaja on lollimat plaani'], ['habe', 'mul on lollimaid terve pea täis']], () => { o().f = 'valmis'; });
+      jutuks('konf', () => [[tumps(), 'mis see on'], ['P', 'silmatilgad'], [tumps(), 'pool liitrit silmatilku'], ['P', 'suured silmad'], () => { if (!o().konf) konfiskeeri(tumps()); say(tumps(), 'konfiskeeritud', 2); }, 2.6, [tumps(), 'ahh. kontrollisin. oli Laudur'], [aili(), 'jäta mulle ka'], ['boge', 'nii ei lähe. vaja on lollimat plaani'], ['habe', 'mul on lollimaid terve pea täis']], () => { o().f = 'valmis'; });
     },
     opts(l) { const s = o(); if (!s.f) votaKast(l, 'vota', 'Võta pudel kastist', () => { s.f = 'kaes'; G.setHand('plaud_pudel'); G.fx('pick'); }); else if (s.f == 'kaes' && kaugus(0, -32.6) < 3.5) l.push(op('aus', 'Kõnni väravast sisse', () => { G.setHand(null); s.f = 'konf'; })); }
   });
@@ -76,7 +78,7 @@ Lugu(G => {
     const astu = i => { if (luk > 0) return; const vale = i != jalg, ok = !vale && Math.abs(x()) < la() + .02; luk = .55; if (vale) { klirr(); say('P', uus('vale', ['see jalg just käis', 'kips ei hüppa', 'kumb mul vasak on']), 1.8); s.k++; } else { jalg = 1 - jalg; faas = i; nq = 1; s.n++; const q = w(0, siht()); Object.assign(P.sc, { z: q[2], x: q[0], y: q[1] }); if (ok) M.toon(150, .12, .1); else { klirr(); s.k++; say('P', uus('kl', ['see oli mu luu', 'jalg heliseb, see on normaalne', 'kips on täna kõlav', 'ma ei kuulnud midagi']), 1.8); } if (s.n == 6) say(aili(), 'miks sul põlv ei käi', 2.6); if (s.n == 7) say(amm(), 'mõlemad jalad. rattaga. tigu sõitis otsa', 3); }
       if (s.k >= 3 && s.v < 3) { s.v++; s.k = 0; s.n = 0; lahti(); konfiskeeri(aili()); s.f = 'vahele'; } else if (s.n >= SAMME) { lahti(); P.p.set(...w(0, KIPSZ + SAMME * 1.05)); s.f = 'sees'; G.add(60, 'kips läks läbi'); } };
     M.alusta({ nimi: 'kips', joon: 1, get x() { return x(); }, get la() { return la(); }, get jalg() { return jalg; }, get luk() { return luk; },
-      tick(dt) { luk -= dt; nq = Math.max(0, nq - dt * 2.4); t += luk > 0 ? 0 : dt; const g = taust('astu kui pudelid on vait'); kast_(g, 24, 58, 312, 34, '#5b4a3a'); kast_(g, 180 - 312 * la(), 58, 624 * la(), 34, '#5aa84a'); kast_(g, 176 + 312 * x(), 48, 8, 54, klirrT > 0 ? '#ff9a8a' : '#ffd23f'); kiri(g, klirrT > 0 ? 'KLIRR' : (jalg ? 'parem' : 'vasak') + ' jalg', 180, 126, 24, klirrT > 0 ? '#ff9a8a' : '#fff6df'); kiri(g, `samm ${s.n}/${SAMME}`, 16, 156, 15, '#fff6df', 'left'); kiri(g, s.v < 3 ? 'kahtlus ' + '!'.repeat(s.k) : 'turva ei viitsi enam', 344, 156, 15, '#ff9a8a', 'right'); },
+      tick(dt) { luk -= dt; nq = Math.max(0, nq - dt * 2.4); t += luk > 0 ? 0 : dt; const g = taust('astu siis kui kriips on rohelises'); kast_(g, 24, 58, 312, 34, '#5b4a3a'); kast_(g, 180 - 312 * la(), 58, 624 * la(), 34, '#5aa84a'); kast_(g, 176 + 312 * x(), 48, 8, 54, klirrT > 0 ? '#ff9a8a' : '#ffd23f'); kiri(g, klirrT > 0 ? 'KLIRR' : (jalg ? 'parem' : 'vasak') + ' jalg', 180, 126, 24, klirrT > 0 ? '#ff9a8a' : '#fff6df'); kiri(g, `samm ${s.n}/${SAMME}`, 16, 156, 15, '#fff6df', 'left'); kiri(g, s.v < 3 ? 'kahtlus ' + '!'.repeat(s.k) : 'turva ei viitsi enam', 344, 156, 15, '#ff9a8a', 'right'); },
       nupud: () => [['Vasak jalg', () => astu(0)], ['Parem jalg', () => astu(1)], ['Astu kõrvale', () => { s.n = 0; s.k = 0; lahti(); }]] });
   }
   const kipsS = samm('kips', {
@@ -174,7 +176,7 @@ Lugu(G => {
     // the power that lands in the hands at this angle
     const vajalik = (deg, D) => { const a = deg * PI / 180, r = (1.6 - 1.2 + D * Math.tan(a)) * 2 * Math.cos(a) ** 2; return r > 0 ? (Math.sqrt(9.8 * D * D / r) - 6) / 7 : 1; };
     seisa(VX, VZ0, 0, (m, tt) => { const k = hoog > 0 ? hoog : 0; m.armR.rotation.set(faas == 'lend' ? -1 - k * 2 : -2.7, 0, -.2); m.armR.userData.k.rotation.x = faas == 'lend' ? -.2 : -1.2; m.armL.rotation.set(-1.2, 0, .2); }, null, 1.6);
-    P.sc.vaade = cam => { const kits = cam.aspect < 1, q = kits ? 72 : 48; cam.position.set(...w(VX + (kits ? 12 : 8), kits ? -23 : -26, kits ? 6 : 4.2)); cam.lookAt(...w(VX, -32.3, 1.1)); cam.rotateX(kits ? .15 : .09); if (cam.fov != q) { cam.fov = q; cam.updateProjectionMatrix(); } if (G.cv) G.cv.cur = 3; };
+    P.sc.vaade = cam => { const kits = cam.aspect < 1, q = kits ? 72 : 48; cam.position.set(...w(VX - (kits ? 11 : 8), -31.2, kits ? 10.5 : 8)); cam.lookAt(...w(VX, -31.6, 1.1)); cam.rotateX(kits ? .02 : .09); if (cam.fov != q) { cam.fov = q; cam.updateProjectionMatrix(); } if (G.cv) G.cv.cur = 3; };
     const viska = () => { const a = nurk * PI / 180, p = joud; faas = 'lend'; hoog = 1; G.fx('swing'); lu = { a, p, x: 0, t: 0 }; };
     const tulemus = () => {
       const D = s.D, L = lu.x; let ok = !lu.aed && (Math.abs(L - D) <= puudub() || s.m >= 7);
@@ -186,7 +188,7 @@ Lugu(G => {
         t += dt; hoog = Math.max(0, hoog - dt * 3);
         if (faas == 'nurk') nurk = 46 + Math.sin(t * 1.5) * 24; else if (faas == 'joud') joud = .5 - Math.cos(t * 1.6) * .5; else if (faas == 'vahe' && t > 1.2 && s.c < 3) { faas = 'nurk'; t = 0; teade = ''; }
         if (lu) { lu.t += dt * 1.1; const x = v(lu.p) * Math.cos(lu.a) * lu.t, y = kohal(lu.a, lu.p, x); if (x >= AED && !lu.yle) { lu.yle = 1; if (kohal(lu.a, lu.p, AED) < KORGUS) lu.aed = 1; } lu.x = lu.aed ? AED - .1 : x; const q = w(VX, VZ0 + lu.x), g0 = G.W.ground(...xz(VX, VZ0)); lennuk().position.set(q[0], g0 + Math.max(.1, y), q[2]); lend.rotation.x += dt * 9; if (lu.aed || y < 1.2 && x > 2 && lu.t > .2 && x >= v(lu.p) * Math.cos(lu.a) * v(lu.p) * Math.sin(lu.a) / 9.8) tulemus(); }
-        const g = taust(`visked aiast üle: ${s.c}/3`), px = x => 320 - x * 22, py = y => 128 - y * 16; kast_(g, 14, 128, 332, 3, '#c9a86a'); kast_(g, px(AED) - 2, py(KORGUS), 4, KORGUS * 16, '#8a9098'); kast_(g, px(s.D + puudub()), 128, puudub() * 44, 5, '#5aa84a'); for (const [x, c] of [[0, '#ffd23f'], [s.D, '#d85a8a']]) { kast_(g, px(x) - 3, py(1.3), 6, 20, c); g.fillStyle = c; g.beginPath(); g.arc(px(x), py(1.6), 5, 0, 7); g.fill(); }
+        const g = taust(`visked aiast üle: ${s.c}/3`), px = x => 40 + x * 22, py = y => 128 - y * 16; kast_(g, 14, 128, 332, 3, '#c9a86a'); kast_(g, px(AED) - 2, py(KORGUS), 4, KORGUS * 16, '#8a9098'); kast_(g, px(s.D - puudub()), 128, puudub() * 44, 5, '#5aa84a'); for (const [x, c] of [[0, '#ffd23f'], [s.D, '#d85a8a']]) { kast_(g, px(x) - 3, py(1.3), 6, 20, c); g.fillStyle = c; g.beginPath(); g.arc(px(x), py(1.6), 5, 0, 7); g.fill(); }
         const a = nurk * PI / 180; g.strokeStyle = '#fff6df'; g.lineWidth = 3; g.beginPath(); g.moveTo(px(0), py(1.6)); g.lineTo(px(0) - Math.cos(a) * 36, py(1.6) - Math.sin(a) * 36); g.stroke();
         if (lu) { g.fillStyle = '#dfeff2'; g.beginPath(); g.arc(px(lu.x), py(Math.max(0, kohal(lu.a, lu.p, lu.x))), 5, 0, 7); g.fill(); }
         if (faas == 'joud') { kast_(g, 30, 140, 280, 12, '#5b4a3a'); kast_(g, 30, 140, 280 * joud, 12, '#ffd23f'); kast_(g, 30 + 280 * clamp(vajalik(nurk, s.D), 0, 1) - 2, 136, 4, 20, '#5aa84a'); kiri(g, 'jõud', 340, 151, 12, '#fff6df'); }
