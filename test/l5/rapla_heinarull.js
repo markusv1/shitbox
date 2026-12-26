@@ -22,7 +22,7 @@ module.exports = { who: 'kerb', mang: () => {
   return {
     '*': async (T, G) => {
       if (nyyd()) return mang(T, G);
-      if (H()?.oma) { const s = G.lugu.nyyd?.id; return juhi(G, T, s == 'veere' ? [[1, 0]] : RADA, s == 'soit2' ? 3.9 : s == 'veere' ? 2.5 : 5.5); }
+      if (H()?.oma) { const s = G.lugu.nyyd?.id; return juhi(G, T, s == 'veere' ? [[1, 0]] : RADA, s == 'soit2' ? 4.8 : s == 'veere' ? 2.5 : 6.8); }
       if (G.G.looMark()) await T.margile(2);
       if (T.vajuta(/^hr:(kihl|kors|haara|start|keri|lahtiKeri|leil)$/)) await mang(T, G);
       return T.oota(1);

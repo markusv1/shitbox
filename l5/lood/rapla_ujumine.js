@@ -22,9 +22,9 @@ Lugu(G => {
   const vead = k => o().viga?.[k] || 0, viga = k => { const v = o().viga ||= {}; return v[k] = (v[k] || 0) + 1; };
   const sobrad = () => G.crew.filter(g => g !== G.ALL.geg), muu = (k, t, t2) => k != G.who ? [k, t] : t2 === 0 ? null : [['habe', 'vargas', 'kerb'].find(q => q != G.who), t2 || t];
 
-  const ULE = [5, -7.1], MAHA = [5, -4.7], REDEL = [-7.3, 0], VARAV = -6, HUNNIK = [-7.6, 2.4], VALVUR = [-1, 4.8], RONGAS = [-7.6, -3.4];
+  const ULE = [5, -7.1], MAHA = [5, -4.7], REDEL = [-7.3, 0], VARAV = -6, HUNNIK = [-7.6, 2.4], VALVUR = [-3, 4.6], RONGAS = [-7.6, -3.4];
   // out in the park (world): the swing and a bench of Vesiroosi, the duck's run, the pond, where the Opel is called
-  const KIIK = [4712, 47755.1], PINK = [4708, 47745.5], PART = [[4724, 47749.5], [4714, 47751], [4718, 47744.5]], TIIK = [4716, 47735], AUTO = [4714, 47766];
+  const KIIK = [4712, 47755.1], PINK = [4705.5, 47750.5], PART = [[4724, 47749.5], [4714, 47751], [4718, 47744.5]], TIIK = [4716, 47735], AUTO = [4714, 47766];
 
   // ---------- the pool, the fence, the little things
   let B = null, Y = 0;
@@ -68,13 +68,13 @@ Lugu(G => {
   const paljaks = () => { riietatud = true; if (!G.S.alasti) G.alasti(true); };
 
   // ---------- the night watchman and his torch: a slow steady beam, never a flash
-  let vv = null, koonus = null, koonusL = 0, yaw = 0, vt = 0, valgus = 0, unes = false;
+  let vv = null, tool = null, koonus = null, koonusL = 0, yaw = 0, vt = 0, valgus = 0, unes = false;
   const POOL = () => .4 - .06 * Math.min(3, o().vahele || 0);
-  const valvurAra = () => { if (vv) { M.rahvasAra(vv); vv = null; } if (koonus) { koonus.removeFromParent(); koonus.geometry.dispose(); koonus = null; koonusL = 0; } };
+  const valvurAra = () => { if (vv) { M.rahvasAra(vv); vv = null; } tool?.removeFromParent(); tool = null; if (koonus) { koonus.removeFromParent(); koonus.geometry.dispose(); koonus = null; koonusL = 0; } };
   const valvur = (dt, sihib) => {
     const [x, z] = lin(...VALVUR); if (!W.on(x, z)) return;
-    if (!vv) { vv = M.inimene({ x, z, nimi: 'öövaht Ülo', look: { top: 0x2a3a2a, pants: 0x22262c, age: 63, belly: 1.3, hair: 0xd8d4cc, stache: true }, a: A + PI }); vv.ise = 1; kast(vv.g, 0x1a1c20, .09, .09, .3, .28, .95, .28); G.mesh(new T.CircleGeometry(.05, 8), ere(0xfff2c0), .28, .95, .44, vv.g); }
-    const L = POOL(); if (!koonus || koonusL != L) { koonus?.removeFromParent(); koonus?.geometry.dispose(); koonus = G.mesh(new T.CircleGeometry(14, 18, PI / 2 - L, L * 2).rotateX(PI / 2), ere(0xffe9a0, .24), x, Y + 1.04, z, G.scene); koonusL = L; }
+    if (!vv) { tool = new T.Group(); kast(tool, 0xe8ece8, .9, .08, .9, 0, 1.06, 0); for (const u of [-.38, .38]) for (const v of [-.38, .38]) kast(tool, 0xc8463c, .08, 1.04, .08, u, .52, v); W.sulata(tool); tool.position.set(x, maa(x, z), z); tool.rotation.y = A; G.scene.add(tool); vv = M.inimene({ x, z, y: maa(x, z) + 1.1, nimi: 'öövaht Ülo', look: { top: 0xe8d020, pants: 0x22262c, age: 63, belly: 1.3, hair: 0xd8d4cc, stache: true }, a: A + PI }); vv.ise = 1; kast(vv.g, 0x1a1c20, .09, .09, .3, .28, .95, .28); G.mesh(new T.CircleGeometry(.1, 10), ere(0xfff2c0), .28, .95, .44, vv.g); }
+    const L = POOL(); if (!koonus || koonusL != L) { koonus?.removeFromParent(); koonus?.geometry.dispose(); koonus = G.mesh(new T.CircleGeometry(14, 18, PI / 2 - L, L * 2).rotateX(PI / 2), ere(0xffe9a0, .42), x, Y + 1.04, z, G.scene); koonusL = L; }
     unes = (o().vahele || 0) >= 5; vt += dt; yaw = sihib !== undefined ? sihib : unes ? A : A + PI + Math.sin(vt * PI * 2 / 8) * 1.25; vv.g.rotation.y += wrap(yaw - vv.g.rotation.y) * Math.min(1, dt * 6); koonus.rotation.y = vv.g.rotation.y;
   };
   let lamp = null; const silt = (t, v) => { if (!t) { lamp?.remove(); lamp = null; return; } if (!lamp) { lamp = M.el('div', 'ujL'); if (!document.getElementById('ujLs')) M.el('style', 'ujLs', document.head).textContent = '#ujL{top:40%}@media(orientation:landscape){#ujL{top:calc(6px + env(safe-area-inset-top,0px))}}'; lamp.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);padding:3px 16px 5px;border-radius:12px;border:2px solid #fff6df;color:#fff6df;text-align:center;white-space:nowrap;pointer-events:none;z-index:2;font:700 12px/1.2 "PT Sans",Arial,sans-serif'; lamp.append(document.createElement('b'), document.createElement('div')); lamp.firstChild.style.cssText = 'font:400 24px/1.1 "Lilita One","Arial Black",sans-serif'; } const k = t + v; if (lamp.k !== k) { lamp.k = k; lamp.firstChild.textContent = t; lamp.lastChild.textContent = v; lamp.style.background = t == 'SEISA' ? '#8a2a20e6' : t == 'KOHE...' ? '#8a6a10e6' : '#241811cc'; } lamp.hidden = G.S.mode != 'play'; };
@@ -82,7 +82,11 @@ Lugu(G => {
   const eemal = () => vv ? Math.abs(wrap(Math.atan2(P.p.x - vv.p.x, P.p.z - vv.p.z) - vv.g.rotation.y)) - koonusL : 9;
 
   // ---------- the friends: at the fence, one of them asleep on the park bench in the player's shirt
-  let sark = null;
+  let sark = null, pink = null;
+  // the walls in the way of the player: the bench, the friends at the fence, the watchman
+  const seinad = new Map(), sein = l => { for (const [k, q] of seinad) if (!l.some(a => a[0] === k)) { W.liikuv.delete(q); seinad.delete(k); } for (const [k, x, z, w, d] of l) { let q = seinad.get(k); if (!q) { seinad.set(k, q = { p: V(), face: 0, w, l: d, v: 0, liik: 'sein' }); W.liikuv.add(q); } q.p.set(x, maa(x, z), z); } };
+  const tugevad = () => { const l = []; if (pink) l.push(['pink', ...PINK, .95, .3]); if (vv) l.push(['vaht', vv.p.x, vv.p.z, .48, .48]); for (const g of G.crew) if (g.own?.uj === 'aed') l.push([g.id, g.p.x, g.p.z, .22, .22]); sein(l); };
+  const pingile = () => { if (pink || !W.on(...PINK)) return; pink = new T.Group(); for (const v of [-.14, .06, .26]) kast(pink, 0xd8a860, 1.9, .06, .17, 0, .45, v - .06); for (const h of [.68, .9]) kast(pink, 0xd8a860, 1.9, .15, .05, 0, h, -.29); for (const u of [-.85, .85]) { kast(pink, 0x6a747c, .08, .44, .5, u, .21, 0); kast(pink, 0x6a747c, .07, .55, .06, u, .7, -.29); } W.sulata(pink); pink.position.set(PINK[0], maa(...PINK), PINK[1]); G.scene.add(pink); };
   const sargita = () => { sark?.removeFromParent(); sark = null; };
   const sobradPilt = () => {
     const x = o(), l = [...sobrad(), ...G.crew.filter(g => g === G.ALL.geg)], id = G.lugu1?.sammud[G.S.lugu.i]?.id;
@@ -90,7 +94,7 @@ Lugu(G => {
     l.forEach((g, i) => {
       const magab = i == 0 && id == 'riided', k = magab ? 'pink' : 'aed'; if (g.own?.lm && g.own.uj === k) return; let X, Z;
       if (magab) [X, Z] = PINK; else [X, Z] = lin(1.4 - i * 1.3, -7.5 - (i % 2) * .6); if (!W.on(X, Z)) return; if (g.own?.lm) M.vabaks(g); if (g.own) return;
-      if (magab) M.laval(g, { x: X + .85, z: Z, y: maa(X, Z) + .48, face: PI / 2, pose: M.lamab });
+      if (magab) M.laval(g, { x: X, z: Z, y: maa(X, Z) + .48, face: PI / 2, pose: M.lamab });
       else M.laval(g, { x: X, z: Z, y: maa(X, Z), face: A, pose: (m, t) => { m.head.rotation.y = Math.sin(t * .5 + i) * .5; m.torso.rotation.x = .12; if (i == 1) { m.armR.rotation.x = -1.1; m.armR.userData.k.rotation.x = -1.2 - Math.max(0, Math.sin(t * .7)); } } });
       g.own.uj = k;
     });
@@ -116,7 +120,7 @@ Lugu(G => {
   const tikk = (dt, t) => {
     M.tick(dt, t); if (!G.S.lugu || !ehita()) return; const x = o();
     B.vesi.position.y = .76 + Math.sin(t * 1.7) * .012; B.varav.rotation.y += ((x.varav ? 2 : 0) - B.varav.rotation.y) * Math.min(1, dt * 4);
-    for (const g of G.crew) if (!g.own) { const [u, v] = koh(g.p.x, g.p.z); if (Math.abs(u) < 6.6 && Math.abs(v) < 3.6) { const [X, Z] = lin(u, v < 0 ? -4.6 : 4.6); g.p.set(X, maa(X, Z), Z); } } B.hunnik.visible = !x.ujutud; B.rongas.visible = !x.rongas; if (x.paljas) paljaks(); kanna(); sobradPilt(); piirid();
+    for (const g of G.crew) if (!g.own) { const [u, v] = koh(g.p.x, g.p.z); if (Math.abs(u) < 6.6 && Math.abs(v) < 3.6) { const [X, Z] = lin(u, v < 0 ? -4.6 : 4.6); g.p.set(X, maa(X, Z), Z); } } B.hunnik.visible = !x.ujutud; B.rongas.visible = !x.rongas; if (x.paljas) paljaks(); kanna(); pingile(); sobradPilt(); tugevad(); piirid();
   };
   const samm = q => ({ ...q, tick(dt, t) { tikk(dt, t); if (B) q.tick?.(dt, t); }, opts(l) { if (M.opts(l)) return; q.opts?.(l); } });
   const alus = () => { G.varu.rahu = G.varu.kellSeis = true; eel = null; };
@@ -128,7 +132,7 @@ Lugu(G => {
     M.hold({ uj: 'aed', x: X, y, z: Z, face: A + PI / 2, vaade: M.vaade([lin(4.2, -10.4)[0], y + 1.6, lin(4.2, -10.4)[1]], [X, y + .8, Z], [66, 46]), pose(m, t) { const L = M.nyyd?.L || 0; m.body.rotation.z = L * .7; for (const [k, s] of [[m.legL, 1], [m.legR, -1]]) { k.rotation.set(-.15, 0, s * .5); k.userData.k.rotation.x = .5; } m.armL.rotation.set(-.3, 0, 1.3 + Math.sin(t * 7) * L * .5); m.armR.rotation.set(-.3, 0, -1.3 + Math.sin(t * 7) * L * .5); } }, { out: [out[0], W.support(out[0], out[1], y), out[1], out[2]] });
     tasa = M.tasakaal({ nimi: 'PÜSI AIA OTSAS', aeg: 10, raskus: vead('aed') ? .65 : .9, kutsed: ['Vehi kätega', 'Tõmba kõht sisse'], valja: 'Hüppa tagasi', kutse: i => say(pick(sobrad()), i ? 'kõht jääb teivaste taha' : 'vehi, muidu sured', 1.8), lopp(s, oige, kukkus, loobus) {
       M.lase(); if (loobus) return; if (kukkus && viga('aed') < 3) { G.fx('hit'); G.toast('kukkusid tagasi valele poole', 'bad'); say(pick(sobrad()), uus('kuk', ['aed 1, sina 0', 'see oli ilus. tee veel', 'kas su muna on terve v']), 2.6); return; }
-      o().sees = 1; vii(...MAHA, A + PI); G.fx(kukkus ? 'smash' : 'boing'); if (kukkus) G.toast('kukkusid kolmandat korda, seekord õigele poole', 'bad'); else G.add(30, 'üle aia nagu kott kartuleid'); M.jutt([['P', kukkus ? 'ma olen sees. osa minust' : 'ma olen sees. püksid ka, seekord'], muu('habe', 'ole nüüd vaiksem, valvur on öösiti ärkvel. vahel')]);
+      o().sees = 1; vii(...MAHA, A - .95); G.fx(kukkus ? 'smash' : 'boing'); if (kukkus) G.toast('kukkusid kolmandat korda, seekord õigele poole', 'bad'); else G.add(30, 'üle aia nagu kott kartuleid'); M.jutt([['P', kukkus ? 'ma olen sees. osa minust' : 'ma olen sees. püksid ka, seekord'], muu('habe', 'ole nüüd vaiksem, valvur on öösiti ärkvel. vahel')]);
     } });
   };
   const aedS = samm({
@@ -152,7 +156,7 @@ Lugu(G => {
       if (M.nyyd || !sisse) silt(); else silt(unes ? 'MINE' : lit ? 'SEISA' : e < .35 ? 'KOHE...' : 'HIILI', lit ? 'sa oled kuju. kuju ei liigu' : unes ? 'valvur norskab' : e < .35 ? 'valvuri lamp tuleb' : 'lamp vaatab mujale');
       if (!lit) { nahtud = 0; return; }
       if (Math.hypot(P.v.x, P.v.z) < .35) { if (nahtud >= 0) { nahtud = -9; say(vv, uus('kuju', ['ilus uus kuju. vald raiskab raha', 'see post oli enne peenem', 'keegi on siia päkapiku unustanud', 'tere, kuju. sul on kole nägu']), 2.6); G.add(5, 'mängisid kuju'); } return; }
-      if ((nahtud = Math.max(0, nahtud) + dt) > .35) { nahtud = 0; o().vahele = (o().vahele || 0) + 1; G.fx('hit'); say(vv, uus('kes', ['KES SEAL LIIGUB', 'SEIS. ma näen su põlvi', 'kuju jookseb. KUJU JOOKSEB']), 2.4); G.toast('vahele jäid. peida aia äärde tagasi', 'bad'); vii(...MAHA, A - PI / 2); vt = 1; if (o().vahele == 3) M.jutt([muu('boge', 'ta lamp on juba väsinud. vaata kui kitsas')]); if (o().vahele == 5) M.siis(.5, () => say(vv, 'ah, ma olen puhkusel. khrrr', 3)); }
+      if ((nahtud = Math.max(0, nahtud) + dt) > .35) { nahtud = 0; const n = o().vahele = (o().vahele || 0) + 1; G.fx('hit'); say(vv, uus('kes', ['KES SEAL LIIGUB', 'SEIS. ma näen su põlvi', 'kuju jookseb. KUJU JOOKSEB']), 2.4); const maksis = n <= 3 && G.maksa(2); G.toast(n > 3 ? 'vahele jäid. seekord tasuta, tagasi aia äärde' : maksis ? 'vahele jäid. ujumistrahv 2 €, kviitungit ei anta' : 'vahele jäid. trahv läks Virsiku arvele', 'bad'); vii(...MAHA, A - .95); vt = 1; G.save(); if (n == 3) M.jutt([[vv, 'trahviplokk sai täis. edasi vahin tasuta'], muu('boge', 'ta lamp on ka väsinud. vaata kui kitsas')]); if (o().vahele == 5) M.siis(.5, () => say(vv, 'ah, ma olen puhkusel. khrrr', 3)); }
     },
     opts(l) { roniSisse(l); },
     ok: () => sees() && lahi(...REDEL, 1.2), skip() { vii(...REDEL); }
@@ -220,7 +224,7 @@ Lugu(G => {
     else { g.position.y = maa(X, Z); g.rotation.y += wrap(Math.atan2(P.p.x - X, P.p.z - Z) - g.rotation.y) * Math.min(1, dt * 3) + Math.sin(t * 9) * .01; if ((x.pv || 0) < PART.length - 1 && !P.sc && Math.hypot(P.p.x - X, P.p.z - Z) < 2.8) { x.pv = (x.pv || 0) + 1; M.toon(380, .14, .12, 'sawtooth', 0, 260); M.toon(360, .14, .12, 'sawtooth', .18, 240); G.toast(uus('prääks', ['PRÄÄKS. part ei jaga', 'PRÄÄKS. ta teab mis need püksid maksid', 'PRÄÄKS PRÄÄKS. see oli naer'])); } }
   };
   const partLahi = () => part && Math.hypot(P.p.x - part.g.position.x, P.p.z - part.g.position.z) < 2.6 && (o().pv || 0) == PART.length - 1;
-  const rebi = () => M.kasi({ nimi: 'PART TÕMBAB VASTU', vastu: vead('part') ? .02 : .05, seis(k) { if (part) part.pk.position.z = part.jalg.position.z = -k * .2; }, lopp(ok) { if (!ok && viga('part') < 3) { say('P', 'see lind käib jõusaalis', 2.4); return; } o().puksid = 1; partK = 0; G.fx('smash'); G.add(ok ? 50 : 20, ok ? 'võitsid pardi. ühe sääre jagu' : 'part halastas ühe sääre jagu'); M.jutt([['P', 'KÄTTE. üks säär. täpselt üks'], muu('boge', 'poolteist jalga on paljas, diagnoos: moodne'), muu('euro', 'teine säär läheb tiiki mahakandmisele')]); } });
+  const rebi = () => { const d = part.g.position, x = P.p.x, z = P.p.z, y = P.p.y, a = Math.atan2(d.x - x, d.z - z), mx = (x + d.x) / 2, mz = (z + d.z) / 2; M.hold({ x, y, z, face: a, vaade: M.vaade([mx + Math.cos(a) * 4.6 - Math.sin(a), y + 2.4, mz - Math.sin(a) * 4.6 - Math.cos(a)], [mx, y + .7, mz], [72, 52]), pose(m, t) { m.torso.rotation.x = -.15 + Math.sin(t * 5) * .08; for (const k of [m.armL, m.armR]) k.rotation.x = -1.15; } }, { out: [x, y, z, a] }); M.kasi({ nimi: 'PART TÕMBAB VASTU', vastu: vead('part') ? .02 : .05, seis(k) { if (part) part.pk.position.z = part.jalg.position.z = -k * .2; }, lopp(ok) { M.lase(); if (!ok && viga('part') < 3) { say('P', 'see lind käib jõusaalis', 2.4); return; } o().puksid = 1; partK = 0; G.fx('smash'); G.add(ok ? 50 : 20, ok ? 'võitsid pardi. ühe sääre jagu' : 'part halastas ühe sääre jagu'); M.jutt([['P', 'KÄTTE. üks säär. täpselt üks'], muu('boge', 'poolteist jalga on paljas, diagnoos: moodne'), muu('euro', 'teine säär läheb tiiki mahakandmisele')]); } }); };
   const harutus = () => M.noel({ nimi: 'HARUTA PAELAD KIIGE KÜLJEST', nupp: 'Tõmba', mitu: 4, vaja: 2, laius: vead('kingad') ? .36 : .26, valja: 'Ära veel', teeb(ok) { G.fx(ok ? 'pick' : 'swing'); }, lopp(h, i, loobus) { if (loobus) return; if (h < 2 && viga('kingad') < 3) return say('P', 'see on meresõlm. kes teist oli meremees', 2.6); o().kingad = 1; G.add(30, 'kingad tagasi, paelad kaheksas sõlmes'); M.jutt([['P', 'kingad on jalas. maailm on jälle pehmem'], muu('kerb', 'riietumise järjekord on sul täiesti vale')]); } });
   const koori = () => M.noel({ nimi: 'KOORI SÄRK SELJAST, ÄRA ÄRATA', nupp: 'Sikuta', mitu: 3, vaja: 2, laius: vead('sark') ? .36 : .26, kiirus: .8, valja: 'Las magab', teeb(ok) { const g = sobrad()[0]; if (ok) M.toon(250, .15, .05, 'sine'); else say(g, uus('unes', ['ei anna. see on mu pidžaama', 'emme veel viis minutit', 'kes mu nabaga mängib']), 2); }, lopp(h, i, loobus) { if (loobus) return; if (h < 2 && viga('sark') < 3) return say('P', 'ta keeras teise külje ja võttis särgi kaasa', 2.6); o().sark = 1; G.fx('pick'); G.add(30, 'särk tagasi, lõhnab nagu sõber'); M.jutt([muu(sobrad()[0]?.id, 'ma nägin und et keegi röövib mind. ilus uni oli'), ['P', 'see särk on nüüd soe ja mitte heas mõttes']]); } });
   const tykke = () => (o().kingad ? 1 : 0) + (o().sark ? 1 : 0) + (o().puksid ? 1 : 0);
@@ -229,7 +233,7 @@ Lugu(G => {
     mark: () => { if (M.nyyd) return null; const x = o(); if (!x.varav && sees()) return mk(VARAV, -5.6, 2.2, 'VÄRAV'); const l = []; if (!x.kingad) l.push([...KIIK, 'KINGAD']); if (!x.sark) l.push([...PINK, 'SÄRK']); if (!x.puksid) l.push([part?.g.position.x ?? PART[x.pv || 0][0], part?.g.position.z ?? PART[x.pv || 0][1], 'PÜKSID']); l.sort((a, b) => Math.hypot(a[0] - P.p.x, a[1] - P.p.z) - Math.hypot(b[0] - P.p.x, b[1] - P.p.z)); return l[0] ? tee(l[0][0], l[0][1], 2.2, l[0][2]) : null; },
     start() { this.cont(); G.toast('PALJAS. riided on pargis laiali', 'huge'); },
     cont() { alus(); partK = 0; const x = o(); x.paljas = 1; },
-    tick(dt, t) { valvurAra(); silt(); P.kiirus = 1; partPilt(dt, t); kingadPilt(); },
+    tick(dt, t) { valvurAra(); silt(); P.kiirus = 1; partPilt(dt, t); kingadPilt(t); },
     opts(l) {
       const x = o(); if (P.sc) return;
       if (!x.varav && sees() && lahi(VARAV, -5.5, 1.8)) l.push(op('varav', 'Tee värav lahti', () => { x.varav = 1; G.fx('clank'); say('P', 'seestpoolt oli lahti kogu aeg. äge', 2.4); }));
@@ -241,11 +245,13 @@ Lugu(G => {
     ok: () => tykke() == 3 && !M.nyyd && !M.raagib, skip() { Object.assign(o(), { varav: 1, kingad: 1, sark: 1, puksid: 1 }); M.lopp(); }
   });
   let kingad = null;
-  const kingadPilt = () => { if (o().kingad || !W.on(...KIIK)) { kingad?.removeFromParent(); kingad = null; return; } if (kingad) return; kingad = new T.Group(); for (const s of [-.15, .15]) { kast(kingad, 0, .16, .14, .36, s, .08, 0, ere(0xd8d2c2)); kast(kingad, 0, .17, .04, .37, s, .03, 0, ere(0xc8463c)); } kast(kingad, 0x1a1a1a, .32, .02, .02, 0, .16, 0); W.sulata(kingad); kingad.position.set(KIIK[0], maa(...KIIK) + .6, KIIK[1]); G.scene.add(kingad); };
+  // the shoes hang by their laces from the top bar of the swing and sway slowly
+  const kingadPilt = t => { if (o().kingad || !W.on(...KIIK)) { kingad?.removeFromParent(); kingad = null; return; } if (!kingad) { kingad = new T.Group(); for (const [u, L, a] of [[-.19, 1.05, .5], [.19, 1.4, -.4]]) { const q = new T.Group(); q.position.set(u, -L, 0); q.rotation.set(1.15, a, 0); kast(q, 0, .2, .19, .48, 0, 0, 0, ere(0xf2eee2)); kast(q, 0, .22, .07, .5, 0, -.11, 0, ere(0xe0463a)); W.sulata(q); kingad.add(q); kast(kingad, 0, .025, L, .025, 0, -L / 2, 0, ere(0xf2eee2)).position.x = u; } kingad.position.set(KIIK[0] + .95, maa(...KIIK) + 2.47, 47755); G.scene.add(kingad); } kingad.rotation.x = Math.sin(t * 1.3) * .08; };
 
   // ---------- 5. home in what there is
   const opel = () => G.autod.find(c => c.id == 'opel');
   const tooOpel = () => { const c = opel(); if (c && !P.car && Math.hypot(c.p.x - AUTO[0], c.p.z - AUTO[1]) > 30) G.kutsu('opel', ...AUTO); };
+  const istuAutosse = () => { if (!P.car && opel()) G.autosse(true, opel()); };
   const autoLahi = () => { const c = opel(); return !P.sc && c && (!P.car || G.car === c) && Math.hypot(P.p.x - c.p.x, P.p.z - c.p.z) < 3.6; };
   let kolks = 5;
   const koju = samm({
@@ -253,11 +259,11 @@ Lugu(G => {
     mark: () => { if (M.nyyd) return null; if (!o().rongas) return tee(...lin(...RONGAS), 1.8, 'RÕNGAS'); const c = opel(); return c ? tee(c.p.x, c.p.z, 2.6, 'OPEL') : null; },
     start() { this.cont(); M.jutt([muu('habe', 'püksi asemel on sul üks säär. midagi peab peale panema'), muu('vargas', 'jorr basseini ääres on pardirõngas. su uus riie')]); },
     cont() { alus(); o().paljas = 1; o().varav = 1; kolks = 4; },
-    tick(dt) { valvurAra(); partPilt(dt, G.t); tooOpel(); if (o().rongas && !o().kodus && Math.hypot(P.v.x, P.v.z) > 1 && (kolks -= dt) <= 0) { kolks = 7; M.toon(300, .15, .08, 'sine', 0, 520); say(pick(sobrad()), uus('rongas', ['sa näed välja nagu kallis mänguasi', 'kui keegi küsib, sa oled üritus', 'part vaatab. ta on armunud', 'üks säär, üks särk, üks part. ülikond']), 2.8); } },
+    tick(dt) { valvurAra(); partPilt(dt, G.t); tooOpel(); if (o().kodus) istuAutosse(); if (o().rongas && !o().kodus && Math.hypot(P.v.x, P.v.z) > 1 && (kolks -= dt) <= 0) { kolks = 7; M.toon(300, .15, .08, 'sine', 0, 520); say(pick(sobrad()), uus('rongas', ['sa näed välja nagu kallis mänguasi', 'kui keegi küsib, sa oled üritus', 'part vaatab. ta on armunud', 'üks säär, üks särk, üks part. ülikond']), 2.8); } },
     opts(l) {
       const x = o(); if (P.sc) return;
       if (!x.rongas) { if (lahi(...RONGAS, 1.9)) l.push(op('rongas', 'Pane rõngas ümber', () => { x.rongas = 1; G.fx('boing'); G.add(20, 'riides. enam-vähem'); say('P', uus('selga', ['istub nagu valatud', 'ma olen nüüd veesõiduk']), 2.4); })); return; }
-      if (!x.kodus && !M.raagib && autoLahi()) l.push(op('autosse', 'Suru end autosse', () => M.vahel({ nimi: 'RÕNGAS EI MAHU UKSEST SISSE', nupud: ['Suru', 'Hinga välja'], mitu: 10, teeb(k) { G.fx('boing'); if (k == .5) say(pick(sobrad()), 'võta rõngas ära. ei, ära võta. palun ära võta', 3); }, lopp() { if (o().kodus) return; o().kodus = 1; G.fx('smash'); G.add(50, 'kodu poole, part süles'); M.jutt([['P', 'sees. part ka'], muu('habe', 'järgmine kord ujume päeval. riietega'), muu('boge', 'ei uju me kuskil. ma ei allkirjasta')]); } })));
+      if (!x.kodus && !M.raagib && autoLahi()) l.push(op('autosse', 'Suru end autosse', () => M.vahel({ nimi: 'RÕNGAS EI MAHU UKSEST SISSE', nupud: ['Suru', 'Hinga välja'], mitu: 10, teeb(k) { G.fx('boing'); if (k == .5) say(pick(sobrad()), 'võta rõngas ära. ei, ära võta. palun ära võta', 3); }, lopp() { if (o().kodus) return; o().kodus = 1; istuAutosse(); G.fx('smash'); G.add(50, 'kodu poole, part süles'); M.jutt([['P', 'sees. part ka'], muu('habe', 'järgmine kord ujume päeval. riietega'), muu('boge', 'ei uju me kuskil. ma ei allkirjasta')]); } })));
     },
     ok: () => !!o().kodus && !M.nyyd && !M.raagib, skip() { o().rongas = o().kodus = 1; M.lopp(); }
   });
@@ -268,7 +274,7 @@ Lugu(G => {
     sammud: [aedS, hiili, ujuS, riided, koju],
     lopp() {
       // whatever he stood in, he comes out on dry ground, dressed
-      M.kinni(); silt(); vottaMaha(); sargita(); if (riietatud && G.S.alasti) G.alasti(false); riietatud = false; valvurAra(); partAra(); kingad?.removeFromParent(); kingad = null;
+      M.kinni(); silt(); vottaMaha(); sargita(); if (riietatud && G.S.alasti) G.alasti(false); riietatud = false; valvurAra(); partAra(); kingad?.removeFromParent(); kingad = null; pink?.removeFromParent(); pink = null; sein([]);
       if (B) { B.g.removeFromParent(); B.g.traverse(q => q.geometry?.dispose()); B = null; } eel = null; P.kiirus = 1; G.varu.rahu = G.varu.kellSeis = false;
     }
   };
