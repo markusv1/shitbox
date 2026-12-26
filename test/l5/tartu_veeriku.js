@@ -17,9 +17,13 @@ module.exports = {
     return {
       kogunemine: async (T, G) => { await nupp(T, G, /Alusta trenni/); await T.oota(40, () => G.G.S.lugu?.i != 0); },
       kukk: tost('kukk', /Alusta kükki/, kukk), pink: tost('pink', /Heida pingile/, pink), surm: tost('surm', /Haara kangist/, surm),
+      koristus: async (T, G) => { await tuppa(T, G); for (let i = 0; i < 40 && G.G.S.lugu && !G.G.S.lugu.o.koristus; i++) { if (!T.vajuta(/Võta ketas|Pane riiulile/)) { await kond(T, G); T.vajuta(/Võta ketas|Pane riiulile/); } await T.oota(.3); } await T.oota(1); },
       julgestus: async (T, G) => { if (mg(G)?.nimi != 'julg') await nupp(T, G, /Asu julgestama/); await julg(T, G); await T.oota(1); },
-      viimane: async (T, G) => { const o = () => G.G.S.lugu?.o || {}; if (!o().viim) { if (!o().laetud?.viim && G.G.who != 'kerb') { if (mg(G)?.nimi != 'laadi') await nupp(T, G, /Lae veel/); await laadi(T, G); await T.oota(.5); } if (mg(G)?.nimi != 'viim') await nupp(T, G, /viimasele katsele/); await viim(T, G); await T.oota(1); } if (o().viim && !o().kerb) { await T.oota(6); await nupp(T, G, /Lase Kerbil/); await T.oota(30, () => o().kerb); } await T.oota(12, () => G.G.S.lugu?.i != 5); },
-      tabel: async (T, G) => { await nupp(T, G, /Loe tulemused/); await T.oota(1); T.vajuta(/Pane seinale/); await T.oota(20, () => !G.G.S.lugu); }
+      viimane: async (T, G) => { const o = () => G.G.S.lugu?.o || {}; if (!o().viim) { if (!o().laetud?.viim && G.G.who != 'kerb') { if (mg(G)?.nimi != 'laadi') await nupp(T, G, /Lae veel/); await laadi(T, G); await T.oota(.5); } if (mg(G)?.nimi != 'viim') await nupp(T, G, /viimasele katsele/); await viim(T, G); await T.oota(1); } if (o().viim && !o().kerb) { await T.oota(6); await nupp(T, G, /Lase Kerbil/); await T.oota(30, () => o().kerb); } await T.oota(12, () => G.G.S.lugu?.i != 6); },
+      tabel: async (T, G) => {
+        // the rule of the paper for every player, with a good try and a bad one: [who, fails of squat, bench, deadlift, lifts he takes, winner]
+        for (const [who, a, b, c, mitu, voit] of [['habe', 0, 1, 0, 3, 'habe'], ['habe', 3, 2, 0, 1, 'euro'], ['euro', 1, 0, 0, 3, 'euro'], ['euro', 2, 3, 3, 0, 'habe'], ['vargas', 0, 0, 0, 1, 'viik'], ['vargas', 1, 2, 1, 0, 'viik'], ['boge', 2, 0, 1, 1, 'viik'], ['boge', 1, 1, 1, 0, 'viik'], ['kerb', 0, 0, 0, 0, 'viik'], ['kerb', 3, 3, 3, 0, 'viik']]) { const q = G.G.varu.veerikuOtsus(who, { kukk: a, pink: b, surm: c }), n = Object.values(q.alad).filter(x => x == who).length; if (n != mitu || q.voit != voit) throw Error(`otsus ${who} ${a}${b}${c}: ${n} ala, võitja ${q.voit}`); }
+        await nupp(T, G, /Loe tulemused/); await T.oota(1); T.vajuta(/Pane seinale/); await T.oota(20, () => !G.G.S.lugu); }
     };
   }
 };

@@ -1,5 +1,5 @@
 // "Veeriku jõupäev": the whole crew in Veeriku Gym. Squat with the stick, bench with a hand a side, spotting a friend, deadlift by yanking and waiting for Kael to say it, one last try with everybody screaming. Every bar is loaded by hand first.
-// S.lugu.o: { alus, laetud: { lift: 1 }, kukk, pink, julg, surm, viim, kerb, paber, vead: { game: fails }, voit }. The games are not saved: the button at the iron starts them again.
+// S.lugu.o: { alus, laetud: { lift: 1 }, kukk, pink, julg, koristus, kor: { v: [plates put away], k: in his arms }, surm, viim, kerb, paber, vead: { game: fails } }. The games are not saved: the button at the iron starts them again.
 Lugu(G => {
   const M = Samm.lovi_mang(G), { T, V, P, clamp, pick } = G, H = Math.PI, o = () => (G.S.lugu.o ||= {}), sin = Math.sin, cos = Math.cos;
   const VIIS = ['habe', 'kerb', 'euro', 'vargas', 'boge'], NIMI = { habe: 'Torja', kerb: 'Kerb', euro: 'Kak', vargas: 'Alx', boge: 'Boge' }, muud = () => VIIS.filter(q => q != G.who), jaks = (id = G.who) => G.jaks(id).raud, raud = () => jaks();
@@ -44,7 +44,7 @@ Lugu(G => {
   }
   const baarAra = () => { for (const a of lend.splice(0)) a.k.removeFromParent(); for (const q of baar.values()) { q.g.removeFromParent(); q.g.traverse(m => m.geometry?.dispose()); } baar.clear(); };
   const RIIUL = { kukk: [-3.7, -6.27, 1.406], pink: [0, -6.995, 1], surm: [3.6, -6.1, .26] }, TYHI = [[0, 0], [0, 0]];
-  const siht = k => { const r = raud(), a = r >= .7 ? { kukk: [2, 1], pink: [1, 2], surm: [3, 0], viim: [3, 2] } : r >= .4 ? { kukk: [1, 1], pink: [1, 0], surm: [2, 0], viim: [2, 1] } : { kukk: [0, 1], pink: [0, 1], surm: [1, 0], viim: [0, 0] }; return a[k]; };
+  const KOORMUS = { euro: { kukk: [2, 1], pink: [2, 0], surm: [3, 0], viim: [3, 2] }, habe: { kukk: [2, 0], pink: [1, 2], surm: [2, 2], viim: [3, 1] }, vargas: { kukk: [1, 2], pink: [1, 1], surm: [2, 1], viim: [2, 2] }, boge: { kukk: [1, 1], pink: [1, 0], surm: [2, 0], viim: [2, 1] }, kerb: { kukk: [0, 1], pink: [0, 1], surm: [1, 0], viim: [0, 0] } }, siht = k => (KOORMUS[G.who] || KOORMUS.boge)[k];
   const kohale = (q, x, z, y, tilt = 0) => { const l = L(), c = l.tee(x, z, 0); q.g.position.set(c.x, c.y + y, c.z); q.g.rotation.set(0, c.face, tilt); };
   const v1 = V(), v2 = V();
   function katesse(q, m, min = 0, tilt) { const l = L(); if (!l) return; m.g.updateMatrixWorld(true); m.armL.userData.k.localToWorld(v1.set(0, -.33, 0)); m.armR.userData.k.localToWorld(v2.set(0, -.33, 0)); q.g.position.copy(v1).add(v2).multiplyScalar(.5); const c = l.tee(0, 0, 0); if (min) q.g.position.y = Math.max(c.y + min, q.g.position.y); const dx = v1.x - v2.x, dy = v1.y - v2.y, dz = v1.z - v2.z; q.g.rotation.set(0, c.face, tilt ?? Math.atan2(dy, Math.hypot(dx, dz))); }
@@ -89,11 +89,11 @@ Lugu(G => {
         if (!tugi()) { v += ((bl * .8 + sin(t * 1.1 + f) * (.25 + M.purju() * .4) + sin(t * 2.7 + f) * .12) * (d > .08 ? 1 : .25) + ix * 2.6) * dt; v *= 1 - dt * 1.6; bl += v * dt; } else bl *= 1 - dt * 3;
         if (d >= .7 && !all) { all = 1; G.fx('pick'); }
         if (Math.abs(bl) >= 1) { pudeneb(baar.get('kukk') || kang('kukk', TYHI), bl > 0 ? 1 : 0); fail('kang veeres ära. uuesti'); } else if (d >= 1) fail('põrandale ei istuta. SEE ON KÜKK');
-        else if (kai && d <= .02) { kai = 0; if (all) { all = 0; n++; G.fx('swing'); G.say(P, ['üks', 'KAKS', 'KOLM. mu jalad on läinud'][n - 1], 1.8); if (n >= 3) { o().kukk = 1; lahti(); G.add(90, 'kolm kükki, põlved esitasid avalduse'); kael('need olid päris kükid. ma peaaegu karjusin'); G.save(); return; } } else kael('see oli pool. poolik ei loe'); }
+        else if (kai && d <= .02) { kai = 0; if (all) { all = 0; n++; G.fx('swing'); G.say(P, ['üks', 'KAKS', 'kolm. põlved küsivad kus sa oled', 'neli', 'VIIS. mu jalad on läinud'][n - 1], 1.8); if (n >= 5) { o().kukk = 1; lahti(); G.add(90, 'viis kükki, põlved esitasid avalduse'); G.hiljem(2.2, () => kael('need olid päris kükid. ma peaaegu karjusin')); G.save(); return; } } else kael('see oli pool. poolik ei loe'); }
       }
       q.d = Math.min(1, d); q.L = bl; const b = kang('kukk', [siht('kukk'), siht('kukk')]); katesse(b, mina(), 0, -bl * .28);
-      const g = leht(`KÜKK ${n}/3`); riba(g, 26, 36, 36, 122, '#5b4a3a'); riba(g, 26, 36 + 122 * .7, 36, 122 * .25, '#5aa84a'); riba(g, 26, 36 + 122 * .95, 36, 122 * .05, '#c2413a'); riba(g, 18, 34 + 120 * Math.min(1, d), 52, 7, '#ffd23f');
-      riba(g, 90, 100, 250, 16, '#5b4a3a'); riba(g, 90, 100, 30, 16, '#c2413a'); riba(g, 310, 100, 30, 16, '#c2413a'); riba(g, 215 + clamp(bl, -1, 1) * 122 - 4, 90, 8, 36, '#ffd23f'); kiri(g, all ? 'ÜLES! kang ette' : 'ALLA, kang taha', 215, 66, 24, all ? '#b8ff9a' : '#fff6df'); kiri(g, G.touch ? 'kang pulgal: küljele hoia otse' : 'S alla, W üles, A ja D hoiavad otse', 215, 150, 13, '#c9b9a5', PT);
+      const g = leht(`KÜKK ${n}/5`); riba(g, 26, 36, 36, 122, '#5b4a3a'); riba(g, 26, 36 + 122 * .7, 36, 122 * .25, '#5aa84a'); riba(g, 26, 36 + 122 * .95, 36, 122 * .05, '#c2413a'); riba(g, 18, 34 + 120 * Math.min(1, d), 52, 7, '#ffd23f');
+      riba(g, 90, 100, 250, 16, '#5b4a3a'); riba(g, 90, 100, 30, 16, '#c2413a'); riba(g, 310, 100, 30, 16, '#c2413a'); riba(g, 215 + clamp(bl, -1, 1) * 122 - 4, 90, 8, 36, '#ffd23f'); kiri(g, all ? 'TÕUSE ÜLES' : 'LASKU ALLA', 215, 66, 24, all ? '#b8ff9a' : '#fff6df'); kiri(g, G.touch ? (all ? 'vasak ring üles' : 'vasak ring alla') + ', küljele: kang loodi' : 'klahvid: S alla, W üles, A ja D loodi', 215, 150, 13, '#c9b9a5', PT);
     }, nupud: () => [['Pane kang tagasi', () => { lahti(); }]] });
   }
 
@@ -104,9 +104,9 @@ Lugu(G => {
     hoia(0, -6.6, 0, 0, POOS.pink, [2.5, 2, -4.6], [0, .75, -6.85], () => q);
     alusta('pink', { nimi: 'pink', joon: 1, get v() { return a; }, get p() { return b; }, get faas() { return faas; }, get n() { return n; }, tick(dt) {
       if (paus > 0) paus -= dt; else if (faas == 'alla') { a -= dt * .8; b -= dt * .8; if (a <= .05 || b <= .05) { a = b = .05; faas = 'yles'; G.fx('hit'); G.say(P, pick(['SURU', 'oi kurat see on raske', 'kes selle nii täis pani', 'ema']), 1.6); } }
-      else { a = Math.max(0, a - dt * .05); b = Math.max(0, b - dt * .075); const t = a - b; if (Math.abs(t) > .42) { if (tugi()) { if (t > 0) a = b + .42; else b = a + .42; } else { viga('pink'); G.fx('thunder'); pudeneb(baar.get('pink') || kang('pink', TYHI), t > 0 ? 1 : 0); G.toast('VILTU! kettad läksid', 'bad'); kael(pick(['kaks kätt. sul on kaks kätt', 'raadio sai haiget', 'see pool mis maas on, tõsta SEDA'])); a = b = 1; faas = 'alla'; paus = 1.6; if (vead('pink') == 3) G.hiljem(2, () => kael('ma hoian ühe näpuga keskelt. ära räägi kellelegi')); } } else if (a >= .97 && b >= .97) { a = b = 1; n++; G.fx('big'); if (n >= 3) { o().pink = 1; lahti(); G.add(90, 'kolm korda rinnalt üles, rind kaebab'); kael('rind elab. tubli'); G.save(); return; } faas = 'alla'; paus = .8; G.say(P, n == 1 ? 'üks' : 'KAKS', 1.4); } }
+      else { a = Math.max(0, a - dt * .05); b = Math.max(0, b - dt * .075); const t = a - b; const piir = .34 + .1 * raud(); if (Math.abs(t) > piir) { if (tugi()) { if (t > 0) a = b + piir; else b = a + piir; } else { viga('pink'); G.fx('thunder'); pudeneb(baar.get('pink') || kang('pink', TYHI), t > 0 ? 1 : 0); G.toast('VILTU! kettad läksid', 'bad'); kael(pick(['kaks kätt. sul on kaks kätt', 'raadio sai haiget', 'see pool mis maas on, tõsta SEDA'])); a = b = 1; faas = 'alla'; paus = 1.6; if (vead('pink') == 3) G.hiljem(2, () => kael('ma hoian ühe näpuga keskelt. ära räägi kellelegi')); } } else if (a >= .97 && b >= .97) { a = b = 1; n++; G.fx('big'); if (n >= 5) { o().pink = 1; lahti(); G.add(90, 'viis korda rinnalt üles, rind kaebab'); G.hiljem(2, () => kael('mu kael läks kadedusest paksemaks')); G.save(); return; } faas = 'alla'; paus = .9; G.say(P, ['üks', 'KAKS', 'kolm, ema näeks', 'NELI'][n - 1], 1.4); } }
       q.v = a; q.p = b; const k = kang('pink', [siht('pink'), siht('pink')]); katesse(k, mina());
-      const g = leht(`PINK ${n}/3`); for (const [i, h] of [[0, a], [1, b]]) { const x = i ? 250 : 50; riba(g, x, 34, 60, 108, '#5b4a3a'); riba(g, x, 34 + 108 * (1 - h), 60, 108 * h, Math.abs(a - b) > .28 ? '#c2413a' : '#5aa84a'); kiri(g, i ? 'PAREM' : 'VASAK', x + 30, 160, 17); } kiri(g, faas == 'alla' ? 'lase rinnale' : 'SURU', 180, 70, 22, '#ffd23f'); kiri(g, faas == 'alla' ? '' : 'vajuta see mis', 180, 100, 14, '#c9b9a5', PT); kiri(g, faas == 'alla' ? '' : 'maha jääb', 180, 118, 14, '#c9b9a5', PT);
+      const g = leht(`PINK ${n}/5`); for (const [i, h] of [[0, a], [1, b]]) { const x = i ? 250 : 50; riba(g, x, 34, 60, 108, '#5b4a3a'); riba(g, x, 34 + 108 * (1 - h), 60, 108 * h, Math.abs(a - b) > .28 ? '#c2413a' : '#5aa84a'); kiri(g, i ? 'PAREM' : 'VASAK', x + 30, 160, 17); } kiri(g, faas == 'alla' ? 'lase rinnale' : 'SURU', 180, 70, 22, '#ffd23f'); kiri(g, faas == 'alla' ? '' : 'vajuta see mis', 180, 100, 14, '#c9b9a5', PT); kiri(g, faas == 'alla' ? '' : 'maha jääb', 180, 118, 14, '#c9b9a5', PT);
     }, nupud: () => [['VASAK', () => tous(0)], ['PAREM', () => tous(1)], ['Pane kang tagasi', () => { lahti(); }]] });
   }
 
@@ -132,17 +132,17 @@ Lugu(G => {
 
   // ----- deadlift: yank it up, then hold till Kael says it
   function surm() {
-    let p = 0, faas = 'tomme', t = 0, oota = 0, sona = '', st = 0, vale = 0, paus = 0; const q = { p: 0, pinge: 0 }, tugi = () => vead('surm') >= 3;
+    let p = 0, faas = 'tomme', t = 0, oota = 0, sona = '', vale = 0, paus = 0, n = 0; const q = { p: 0, pinge: 0 }, tugi = () => vead('surm') >= 3;
     const fail = x => { viga('surm'); G.fx('thunder'); p = 0; faas = 'tomme'; sona = ''; paus = 1.6; kael(x); };
     const kisu = () => { if (paus > 0 || faas == 'maha') return; p = Math.min(1, p + .075 + .05 * raud()); G.fx('pick'); if (Math.random() < .12) G.say(P, pick(['HNNNG', 'ÄÄÄ', 'see ei liigu. liigub', 'seljast käis krõps']), 1.2); };
     const maha = () => { if (faas == 'hoia' && sona == 'MAHA') { faas = 'maha'; t = 0; G.fx('hit'); } else if (faas == 'hoia') fail('ta EI ÖELNUD VEEL. uuesti'); else if (p > .15) fail('poole pealt maha. ei loe'); };
     hoia(3.6, -6.32, 0, .035, POOS.surm, [5.1, 1.8, -4.7], [3.45, .7, -6.3], () => q);
     alusta('surm', { nimi: 'surm', joon: 1, get p() { return p; }, get faas() { return faas; }, get sona() { return sona; }, tick(dt) {
-      t += dt; if (paus > 0) paus -= dt; else if (faas == 'tomme') { p = Math.max(0, p - dt * (tugi() ? .03 : .16)); if (p >= .98) { faas = 'hoia'; oota = 1.4 + Math.random(); vale = 1 + (Math.random() * 2 | 0); sona = ''; G.say(P, 'ÜLEVAL. ÜTLE JUBA', 2); } }
+      t += dt; if (paus > 0) paus -= dt; else if (faas == 'tomme') { p = Math.max(0, p - dt * (tugi() ? .03 : .21 - .07 * raud())); if (p >= .98) { faas = 'hoia'; oota = 1.4 + Math.random(); vale = 1 + (Math.random() * 2 | 0); sona = ''; G.say(P, 'ÜLEVAL. ÜTLE JUBA', 2); } }
       else if (faas == 'hoia') { if (!tugi()) p -= dt * (sona == 'MAHA' ? .03 : .085); if ((oota -= dt) <= 0) { if (vale > 0) { vale--; sona = pick(['MA...', 'MA... karon', 'MA... ndariin', 'MAKSA... mu arve', 'MAAsikas']); oota = 1.5 + Math.random(); } else { sona = 'MAHA'; oota = 99; } kael(sona, 1.4); } if (p < .72) fail('käed andsid alla. kang ei oota'); }
-      else { p = Math.max(0, p - dt * 1.6); if (p <= 0 && t > .9) { o().surm = 1; lahti(); G.fx('thunder'); G.add(110, 'jõutõmme kirjas, põrand tegi kaebuse'); kael('puhas. ma kirjutan seinale pliiatsiga'); G.save(); return; } }
+      else { p = Math.max(0, p - dt * 1.6); if (p <= 0 && t > .9) { G.fx('thunder'); if (++n >= 3) { o().surm = 1; lahti(); G.add(110, 'kolm tõmmet, naabri tassid kõlisesid'); G.hiljem(1.8, () => kael('puhas. ma kirjutan seinale pliiatsiga')); G.save(); return; } faas = 'tomme'; sona = ''; paus = 1.6; kael(n == 1 ? 'üks. veel kaks, ära istu' : 'kaks. viimane, tee nagu mees'); } }
       q.p = p; q.pinge = faas == 'maha' ? 0 : .3 + p; const b = kang('surm', [siht('surm'), siht('surm')]); katesse(b, mina(), .26, 0);
-      const g = leht('JÕUTÕMME'); riba(g, 26, 36, 36, 122, '#5b4a3a'); riba(g, 26, 36 + 122 * (1 - p), 36, 122 * p, p > .72 ? '#5aa84a' : '#e09a24'); riba(g, 18, 36 + 122 * .28, 52, 3, '#fff6df');
+      const g = leht(`JÕUTÕMME ${n}/3`); riba(g, 26, 36, 36, 122, '#5b4a3a'); riba(g, 26, 36 + 122 * (1 - p), 36, 122 * p, p > .72 ? '#5aa84a' : '#e09a24'); riba(g, 18, 36 + 122 * .28, 52, 3, '#fff6df');
       if (faas == 'hoia') { kiri(g, sona || '...', 214, 96, sona == 'MAHA' ? 46 : 28, sona == 'MAHA' ? '#b8ff9a' : '#fff6df'); kiri(g, 'kisu edasi, pane maha alles MAHA peale', 214, 150, 13, '#c9b9a5', PT); } else { kiri(g, faas == 'maha' ? 'maas!' : 'KISU KISU KISU', 214, 90, 28, '#ffd23f'); kiri(g, faas == 'maha' ? '' : 'taguda, muidu vajub tagasi', 214, 120, 14, '#c9b9a5', PT); }
     }, nupud: () => [['KISU', kisu], ['Pane maha', maha], ['Lase kangist lahti', () => { lahti(); }]] });
   }
@@ -158,7 +158,7 @@ Lugu(G => {
     const tomba = () => { if (lopp) return; if (ohk < .12) { G.say(P, pick(['õhk on otsas', 'khh', 'ma näen tähti']), 1.4); return; } ohk -= kerge ? .06 : .1; p = Math.min(1, p + (kerge ? .09 : .045 + .03 * raud())); G.fx('pick'); }, karju = () => { if (lopp) return; ohk = Math.min(1, ohk + .28); G.fx('big'); G.say(P, pick(['AAAAA', 'RAAAAA', 'EMAAA', 'PRISMAAA', 'KURRRRAT']), 1.2); };
     hoia(3.6, -6.32, 0, .035, POOS.surm, [4.4, 1.9, -3.7], [3.3, .85, -6.6], () => q);
     alusta('viim', { nimi: 'viim', joon: 1, get p() { return p; }, get ohk() { return ohk; }, tick(dt) {
-      t += dt; if ((kt -= dt) <= 0) { kt = .75; const id = pick(muud()); G.say(G.ALL[id], pick(KARJED[id]), 1.5); if (Math.random() < .2) kael('KARJU. MA EI SAA, SINA KARJU', 1.5); }
+      t += dt; if ((kt -= dt) <= 0) { kt = 2; const id = pick(muud()); if (Math.random() < .2) kael('KARJU. MA EI SAA, SINA KARJU', 1.7); else G.say(G.ALL[id], pick(KARJED[id]), 1.7); }
       if (!lopp) { if (p < 1) p = Math.max(0, p - dt * (ohk < .12 ? .16 : .045)); ohk = Math.max(0, ohk - dt * .04); if (p >= 1) { lopp = 2.6; G.fx('thunder'); G.toast(kerge ? 'KERB TÕSTIS' : 'ÜLEVAL', 'huge'); } }
       else if ((lopp -= dt) <= 0) { o().viim = 1; lahti(); G.add(150, kerge ? 'tühi kang üles, ajalugu tehtud' : 'viimane katse läks sisse'); if (kerge) { o().kerb = 1; rida([['P', 'nägite v. NÄGITE V'], ['K', 'ilma ühegi kettata. ma pole kunagi nii nutnud'], ['habe', 'see läheb seinale']]); } else kael('ma kaotasin hääle. ei, see ongi mu hääl'); G.save(); return; }
       q.p = p; q.pinge = lopp ? .2 : .5 + p; const b = kang('surm', s); katesse(b, mina(), kerge ? .1 : .26, 0);
@@ -171,6 +171,32 @@ Lugu(G => {
     if (tegu) return; tegu = 'kerb'; mis = 'karju'; const q = { p: 0, pinge: 0 }; let p = 0; q0 = { tick(dt) { t += dt; p += dt; q.p = clamp((p - 3) / 2.2, 0, 1); q.pinge = p < 5.4 ? 1 : 0; const b = kang('surm', TYHI); if (G.ALL.kerb.own?.lm) katesse(b, G.ALL.kerb.m, .1, 0); if (p > 5.4 && !q.ok) { q.ok = 1; G.fx('thunder'); G.toast('KERB TEGI SEDA', 'huge'); mis = 'karju'; rida([['kerb', 'ma tõstsin. kõik. ma lähen pensionile'], ['K', 'pisar. mul on üks suur pisar'], ['P', 'see oli tühi kang'], ['kerb', 'MINU tühi kang']], () => { o().kerb = 1; G.add(60, 'Kerb tõstis kangi, tunnistajaid on'); lahti(); G.save(); }); } if (p > 16) { o().kerb = 1; lahti(); } } }; let t = 0;
     ringi(); eri.kerb = { key: 'tostab', k: [3.6, -6.32, 0, .035], pose: (m, tt) => POOS.surm(m, q, tt) };
     rida([['P', 'Kerb. sinu kord. tühi kang'], ['kerb', 'hoidke mu suitsu'], 'boge' != G.who && ['boge', 'ma helistan juba kiirabi']]);
+  }
+
+  // ----- rule one: the plates back on the rack, one at a time, in your arms
+  const PRAHT = [[-4.2, -2.4], [-.6, -5], [1.2, -2.3], [-2.6, -1.6], [-4.3, -5.2], [3.9, -3.5]], RIIULIL = [4.5, -3.8];
+  const KETTALE = ['üks. see oli seal jõuludest', 'kaks. mu süda', 'kolm. sa oled ilus inimene', 'neli. ma pole seda põrandat ammu näinud', 'viis. raadio ka imestab', 'KUUS. ma karjuks, aga see on kõik mis mul on'];
+  let kettad = [];
+  const kor = () => o().kor ||= { v: [], k: -1 }, kettaAra = () => { for (const m of kettad) m?.removeFromParent(); kettad = []; };
+  function prahiTick() {
+    const l = L(); if (!l || o().koristus) return kettaAra(); const q = kor();
+    PRAHT.forEach(([x, z], i) => { let m = kettad[i]; if (q.v.includes(i)) { m?.removeFromParent(); kettad[i] = null; return; } if (!m) { m = kettad[i] = new T.Group(); silinder(.2, .06, 0x93361f, 0, m, 18); silinder(.12, .066, 0x5a2314, 0, m); silinder(.035, .075, 0x2a2622, 0, m, 8); G.scene.add(m); } if (q.k == i) { m.position.set(P.p.x + sin(P.face) * .4, P.p.y + .95, P.p.z + cos(P.face) * .4); m.rotation.set(0, P.face + H / 2, 0); } else { const c = l.tee(x, z); m.position.set(c.x, c.y + .035, c.z); m.rotation.set(0, 0, H / 2); } });
+  }
+  const jargmine = () => { const l = L(), q = kor(); let b = -1, bd = 1e9; PRAHT.forEach(([x, z], i) => { if (q.v.includes(i)) return; const c = l.tee(x, z), d = Math.hypot(P.p.x - c.x, P.p.z - c.z); if (d < bd) { bd = d; b = i; } }); return b; };
+  const koristus = { id: 'koristus', todo: () => !L() ? 'mine Veeriku Gymi' : kor().k >= 0 ? 'vii ketas paremale seina äärde riiulile' : `reegel üks: korista kettad põrandalt (${kor().v.length}/${PRAHT.length})`,
+    mark: () => { if (!L()) return uksMark(); const q = kor(), i = q.k >= 0 ? -1 : jargmine(); return i < 0 ? mark(...RIIULIL, 'riiul') : mark(...PRAHT[i], 'ketas'); },
+    start() { eri = {}; G.hiljem(2.5, () => kael('enne kui edasi: reegel üks. kettad TAGASI')); }, cont() { }, tick(dt, t) { tiks(dt, t); prahiTick(); }, ok: () => !!o().koristus,
+    opts(l) { uksele(l); if (!vaba() || !L()) return; const q = kor(); if (q.k < 0) { const i = jargmine(); if (i >= 0 && ligi(...PRAHT[i], 1.4)) l.unshift(op('votaketas', 'Võta ketas', () => { q.k = i; G.fx('pick'); G.say(P, pick(['oh sa raisk', 'see on raskem kui nägu lubas', 'kelle see on. ei kellegi']), 1.8); G.save(); }, { jrk: -2 })); } else if (ligi(...RIIULIL, 1.7)) l.unshift(op('riiulile', 'Pane riiulile', () => { q.v.push(q.k); q.k = -1; G.fx('hit'); kael(KETTALE[q.v.length - 1]); if (q.v.length >= PRAHT.length) { o().koristus = 1; kettaAra(); G.add(80, 'kettad riiulis, esimest korda ajaloos'); } G.save(); }, { jrk: -2 })); } };
+
+  // ----- who wins: how one played decides, nothing by chance. Torja and Kak are equal at the top, Alx and Boge can take one lift with a clean try, Kerb none. v: how often he failed each lift
+  const ALAD = ['kukk', 'pink', 'surm'], otsus = (who, v) => { const tipp = who == 'habe' || who == 'euro', teine = who == 'habe' ? 'euro' : 'habe', puhas = who == 'vargas' || who == 'boge' ? ALAD.find(k => !v[k]) : null, alad = {}; for (const k of ALAD) alad[k] = tipp ? (v[k] || 0) <= 1 ? who : teine : k == puhas ? who : k == 'pink' ? 'euro' : 'habe'; return { alad, voit: !tipp ? 'viik' : ALAD.filter(k => alad[k] == who).length >= 2 ? who : teine }; };
+  G.varu.veerikuOtsus = otsus;
+  // Kael's paper
+  function paber() {
+    const me = G.who, v = o().vead || {}, q = otsus(me, v), rida1 = (nimi, k) => [`${nimi}: ${NIMI[q.alad[k]]}`, v[k] ? `sul ${v[k]}× maha` : 'sul puhas'], voitja = q.voit == 'viik' ? 'Torja ja Kak, viik' : NIMI[q.voit], oma = ALAD.some(k => q.alad[k] == me);
+    hoia(0, -3.9, 0, 0, () => { }, [0, 2, -.9], [0, 1.1, -5], () => ({})); tegu = 'paber';
+    const lopuks = q.voit == me ? [['P', 'MINA. kirjutage see mu hauakivile']] : me == 'kerb' ? [['kerb', 'ma võitsin tühja kangi alal'], ['K', 'sellist ala ei ole'], ['kerb', 'nüüd on. ja ma olen maailmameister'], ['K', '...kirjutan seinale. väikselt']] : q.voit != 'viik' ? [[q.voit, 'ma ütlesin. ma ei öelnud, aga mõtlesin'], ['P', 'mul oli halb päev ja halvad käed']] : oma ? [['P', 'ÜKS ALA ON MINU. teist ma ei mäleta'], ['habe', 'see oli juhus. ma vaatasin mujale']] : [['P', 'viik on ka kaotus, lihtsalt nende oma'], ['euro', 'ei ole']];
+    M.paber({ nimi: 'KAELA PABER', read: [rida1('kükk', 'kukk'), rida1('pink', 'pink'), rida1('tõmme', 'surm'), ['julgestus', v.julg ? `${v.julg}× untsu` : 'puhas'], 'Kerb: tühi kang ÜLAL', 'VÕITJA: ' + voitja], nupp: 'Pane seinale', fn: () => { lahti(); o().paber = 1; G.fx('pick'); rida([...lopuks, ['K', 'järgmine kord pange kettad tagasi'], ['P', 'me just panime'], ['K', 'siis pange veel']]); G.save(); } });
   }
 
   // ---------- the steps
@@ -186,25 +212,26 @@ Lugu(G => {
   };
   const uksele = l => { if (L() || P.sc || P.car && Math.hypot(P.p.x - KOHT()[0], P.p.z - KOHT()[2]) < 20) return; const [x, , z] = KOHT(); if (Math.hypot(P.p.x - x, P.p.z - z) > 90) l.unshift(op('soida', 'Sõida Veeriku Gymi', () => G.kiirsoit(x, z + 3)?.then(() => { if (P.car) G.autost(); }))); };
   // one lift: load the bar, then lift it
-  const tost = (k, nimi, laadimine, tostmine, fn) => ({ id: k, todo: () => tegu == 'laadi' ? 'pane kettad peale: kordamööda, mõlemale poole sama' : tegu ? { kukk: 'alla rohelisse ja üles. hoia kang otse', pink: 'suru: vajuta see käsi mis maha jääb', surm: 'kisu üles ja oota kuni Kael ütleb MAHA' }[k] : !L() ? 'mine Veeriku Gymi' : o().laetud?.[k] ? tostmine : laadimine,
+  const tost = (k, nimi, laadimine, tostmine, fn) => ({ id: k, todo: () => tegu == 'laadi' ? 'pane kettad peale: kordamööda, mõlemale poole sama' : tegu ? { kukk: G.touch ? 'vasak ring alla rohelisse, siis üles. küljele hoiad kangi loodis' : 'S alla rohelisse, W üles. A ja D hoiavad kangi loodis', pink: 'suru: vajuta see käsi mis maha jääb', surm: 'kisu üles ja oota kuni Kael ütleb MAHA' }[k] : !L() ? 'mine Veeriku Gymi' : o().laetud?.[k] ? tostmine : laadimine,
     mark: () => mark(...SPOT[k], nimi), start() { eri = {}; }, tick: tiks, cont() { }, ok: () => !!o()[k] && !tegu,
-    opts(l) { if (M.opts(l)) return; uksele(l); if (vaba() && ligi(...SPOT[k], 2.2)) l.unshift(o().laetud?.[k] ? op('teeb_' + k, fn[1], fn[2]) : op('lae_' + k, 'Lae kang', () => laadi(k, k))); } });
+    opts(l) { if (M.opts(l)) return; uksele(l); if (vaba() && ligi(...SPOT[k], 3)) l.unshift(o().laetud?.[k] ? op('teeb_' + k, fn[1], fn[2], { jrk: -2 }) : op('lae_' + k, 'Lae kang', () => laadi(k, k), { jrk: -2 })); } });
 
   return {
     id: 'tartu_veeriku', nimi: 'Veeriku jõupäev',
     sammud: [
       { id: 'kogunemine', todo: () => L() ? 'kutsu kõik saali keskele ja alusta' : 'mine Veeriku Gymi', mark: () => mark(...SPOT.alus, 'alusta siin'), start() { G.varu.rahu = true; }, cont() { G.varu.rahu = true; }, tick: tiks, ok: () => !!o().alus && !M.raagib,
-        opts(l) { uksele(l); if (vaba() && !o().alus && ligi(...SPOT.alus, 2.5)) l.unshift(op('alus', 'Alusta trenni', () => { rida([['K', 'tere. täna on kolm ala. jalad, rind, selg'], ['vargas', 'kus siin neljas ala on, saiaala'], ['K', 'reeglid on seinal. neid ma ei loe ette, mul on hääl'], ['boge', 'ma olen siin meditsiinitoena. ehk magan'], ['habe', 'üks pits enne ja ma tõstan maja'], ['euro', 'ma maksin päevapileti. kas saab kuludesse'], ['kerb', 'ma vaatan. vaatamine on ka jalapäev'], ['K', 'vaata kui palju tahad. tõstad ikka'], ['kerb', 'kurat']]); o().alus = 1; G.save(); })); } },
+        opts(l) { uksele(l); if (vaba() && !o().alus && ligi(...SPOT.alus, 3)) l.unshift(op('alus', 'Alusta trenni', () => { rida([['K', 'tere. täna on kolm ala. jalad, rind, selg'], ['vargas', 'kus siin neljas ala on, saiaala'], ['K', 'reeglid on seinal. neid ma ei loe ette, mul on hääl'], ['boge', 'ma olen siin meditsiinitoena. ehk magan'], ['habe', 'üks pits enne ja ma tõstan maja'], ['euro', 'ma maksin päevapileti. kas saab kuludesse'], ['kerb', 'ma vaatan. vaatamine on ka jalapäev'], ['K', 'vaata kui palju tahad. tõstad ikka'], ['kerb', 'kurat']]); o().alus = 1; G.save(); }, { jrk: -2 })); } },
       tost('kukk', 'kükk', 'lae kang küki jaoks', 'kang on täis. mine kükkima', ['', 'Alusta kükki', kukk]),
       tost('pink', 'pink', 'lae kang lamades surumiseks', 'heida pingile', ['', 'Heida pingile', pink]),
       { id: 'julgestus', todo: () => tegu ? 'haara kang alles siis kui see läheb kaela poole' : !L() ? 'mine Veeriku Gymi' : `${NIMI[kes()]} läks pingile. mine pea taha julgestama`, mark: () => mark(...SPOT.julg, 'julgesta'), start() { eri = {}; kael('nüüd keegi teine. sina seisad pea taga'); }, cont() { }, tick(dt, t) { if (!tegu && !o().julg) eri[kes()] = { key: 'ootab', k: [-1.5, -6.2, H / 2 + .5], pose: seisab(2) }; tiks(dt, t); }, ok: () => !!o().julg && !tegu,
-        opts(l) { if (M.opts(l)) return; uksele(l); if (vaba() && ligi(...SPOT.julg, 2.4)) l.unshift(op('julg', 'Asu julgestama', julgesta)); } },
+        opts(l) { if (M.opts(l)) return; uksele(l); if (vaba() && ligi(...SPOT.julg, 3)) l.unshift(op('julg', 'Asu julgestama', julgesta, { jrk: -2 })); } },
+      koristus,
       tost('surm', 'jõutõmme', 'lae kang põrandal', 'võta kangist kinni', ['', 'Haara kangist', surm]),
       { id: 'viimane', todo: () => tegu == 'kerb' ? 'vaata. see on ajalugu' : tegu == 'laadi' ? 'pane kettad peale, kordamööda' : tegu ? 'TÕMBA, ja kui õhk otsa, KARJU' : !L() ? 'mine Veeriku Gymi' : !o().viim ? (G.who == 'kerb' || o().laetud?.viim ? 'viimane katse. kõik karjuvad' : 'viimane katse. lae veel raskemaks') : 'Kerb pole veel oma katset teinud', mark: () => mark(...SPOT.viim, 'viimane katse'), start() { eri = {}; }, cont() { }, tick: tiks, ok: () => !!o().viim && !!o().kerb && !tegu && !M.raagib,
-        opts(l) { if (M.opts(l)) return; uksele(l); if (!vaba() || !ligi(...SPOT.viim, 2.4)) return; if (o().viim) { if (!o().kerb) l.unshift(op('kerb', 'Lase Kerbil proovida', kerbiHetk)); } else if (G.who == 'kerb' || o().laetud?.viim) l.unshift(op('viim', 'Mine viimasele katsele', viimane)); else l.unshift(op('lae_viim', 'Lae veel raskemaks', () => laadi('viim', 'surm'))); } },
-      { id: 'tabel', todo: () => !L() ? 'mine Veeriku Gymi' : 'loe Kaela paber ette', mark: () => mark(...SPOT.alus, 'tulemused'), start() { eri = {}; o().voit ||= G.who == 'kerb' ? pick(['habe', 'euro']) : pick(G.who == 'boge' || G.who == 'vargas' ? ['habe', 'euro'] : [G.who, G.who, G.who == 'habe' ? 'euro' : 'habe']); }, cont() { }, tick: tiks, ok: () => !!o().paber && !M.raagib && !tegu,
-        opts(l) { if (M.opts(l)) return; uksele(l); if (vaba() && !o().paber && ligi(...SPOT.alus, 2.5)) l.unshift(op('paber', 'Loe tulemused ette', () => { const v = o().voit || 'habe', j = [v, v == 'habe' ? 'euro' : 'habe', 'vargas', 'boge'].filter((x, i, a) => a.indexOf(x) == i), M2 = ['palju', 'peaaegu palju', 'käed puhkasid', 'käis kohal']; tegu = 'paber'; M.paber({ nimi: 'KAELA PABER', read: [...j.slice(0, 4).map((x, i) => [`${i + 1}. ${NIMI[x]}`, M2[i]]), ['Kerb', 'tõstis'], ['peegel', 'katki']], nupp: 'Pane seinale', fn: () => { tegu = null; o().paber = 1; G.fx('pick'); rida([v == G.who ? ['P', 'MINA. kirjutage see mu hauakivile'] : [v, 'ma ütlesin. ma ei öelnud, aga mõtlesin'], ['K', 'järgmine kord pange kettad tagasi'], ['P', 'mis kettad'], ['K', '...']]); G.save(); } }); })); } }
+        opts(l) { if (M.opts(l)) return; uksele(l); if (!vaba() || !ligi(...SPOT.viim, 3)) return; if (o().viim) { if (!o().kerb) l.unshift(op('kerb', 'Lase Kerbil proovida', kerbiHetk, { jrk: -2 })); } else if (G.who == 'kerb' || o().laetud?.viim) l.unshift(op('viim', 'Mine viimasele katsele', viimane, { jrk: -2 })); else l.unshift(op('lae_viim', 'Lae veel raskemaks', () => laadi('viim', 'surm'), { jrk: -2 })); } },
+      { id: 'tabel', todo: () => !L() ? 'mine Veeriku Gymi' : 'loe Kaela paber ette', mark: () => tegu == 'paber' ? null : mark(...SPOT.alus, 'tulemused'), start() { eri = {}; }, cont() { }, tick: tiks, ok: () => !!o().paber && !M.raagib && !tegu,
+        opts(l) { if (M.opts(l)) return; uksele(l); if (vaba() && !o().paber && ligi(...SPOT.alus, 3)) l.unshift(op('paber', 'Loe tulemused ette', paber, { jrk: -2 })); } }
     ],
-    lopp() { lahti(); M.kinni(); baarAra(); eri = {}; lava = 0; for (const id of [...VIIS, 'geg']) M.vabaks(G.ALL[id]); }
+    lopp() { lahti(); M.kinni(); baarAra(); kettaAra(); eri = {}; lava = 0; for (const id of [...VIIS, 'geg']) M.vabaks(G.ALL[id]); }
   };
 });
