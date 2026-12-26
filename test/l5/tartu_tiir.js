@@ -20,7 +20,7 @@ module.exports = {
       },
       kriit: async (T, G) => {
         await tuppa(T, G, 'tartu_veeriku', /Mine Veeriku Gymi/);
-        if ((o(G).kriit || 0) < 3) { await nupp(T, G, /Kasta käsi/); await T.oota(.5); return; }
+        if ((o(G).kriit || 0) < 3) { await nupp(T, G, /Pane kriiti/); await T.oota(.5); return; }
         if (!o(G).jalg) { if (mg(G)?.nimi != 'noel') await nupp(T, G, /käsi selga/); for (let i = 0; i < 200 && mg(G)?.nimi == 'noel'; i++) { const q = mg(G); if (!q.luk || q.luk <= 0) if (Math.abs(q.x - q.z) < .07) T.vajuta(/LAJATA$/); await T.oota(.05); } }
         await jutt(T, G);
       },
@@ -31,7 +31,7 @@ module.exports = {
       },
       vorst: async (T, G) => {
         if (!o(G).ost) { await nupp(T, G, /Osta vorst/); await T.oota(1); return; }
-        if ((o(G).visked || 0) < 5) { if (!G.G.varu.tiir?.koer()) await margi(T, G, 12); for (let i = 0; i < 600 && (o(G).visked || 0) < 5; i++) { const k = G.G.varu.tiir?.koer(); if (k && !k.lend && k.d < 2.7 && k.d > .7) T.vajuta(/^lm:|^viska_/); await T.oota(.1); } }
+        if ((o(G).visked || 0) < 5) { if (!G.G.varu.tiir?.koer()) await margi(T, G, 5); T.vajuta(/Viska edasi/); for (let i = 0; i < 600 && (o(G).visked || 0) < 5; i++) { const k = G.G.varu.tiir?.koer(); if (k && !k.lend && k.d < 2.7 && k.d > .7) T.vajuta(/^lm:viska_/); await T.oota(.1); } }
         if (!o(G).vorst) await margi(T, G, 2); await T.oota(1.5);
       },
       foto: async (T, G) => {
