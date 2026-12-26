@@ -31,6 +31,7 @@
           for (const [t, x, z] of [['SAI', -9, -14.9], ['LIHA', -4.4, -14.6], ['PIIM', .8, -14.8], ['VIIN', 8.6, -14.9], ['PURGID', -6, -6.1], ['KRÕBIN', 0, -6.1], ['PABER', 6, -6.1]]) silt(K, t, 1.6, .45, x, 2.9, z, 0);
           // the front: tills, two machines that do the work of one, gate, trolleys
           K.asi('kassalint', -7.8, -3.6, 0, { nr: 1 }); K.asi('kassalint', -4.4, -3.6, 0, { kinni: 1 }); K.asi('isekassa', 4.6, -3.6, 0, {}); K.asi('isekassa', 7, -3.6, 0, {}); silt(K, 'ISETEENINDUS', 3, .5, 5.8, 2.6, -3.9, 0, { bg: '#ffd23f', fg: '#1c1a1e' });
+          for (const x of [-7.8, -4.4, 4.6, 7]) K.tegu({ id: 'tp_vaik' + x, x, z: -3.6, on: () => false, label: '', fn() { } }); // our own buttons here, not the plain ones of l4/osad/moobel.js
           for (const x of [-1.6, 1.6]) K.asi('turvavarav', x, -1.7, 0, {}); K.asi('karyrida', -10.3, -9, 0, {}); for (let i = 0; i < 4; i++) K.asi('korv', 9.8, -1.2 - i * .02, 0, { y: i * .08 }); K.asi('olualus', 10, -7.5, -H2, {}); K.asi('taara', 10.3, -11, -H2, {});
           K.inimene({ x: -8.5, z: -4.9, a: 0, nimi: 'kassapidaja', pose: 'seisab', jutt: ['kliendikaart v. ei ole. muidugi', 'järgmine. ei, sina ei ole järgmine', 'ma lõpetan viie minuti pärast, juba kolm tundi'] });
           K.inimene({ x: 1.5, z: -12.8, a: 2.4, nimi: 'proua', pose: 'seisab', jutt: ['noormees, ulata see ülemine', 'mina ostan ainult kuupäeva viimasel päeval', 'jõe poolt tulite v. kalalõhn on'] });

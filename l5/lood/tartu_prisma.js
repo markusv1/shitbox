@@ -15,7 +15,8 @@ Lugu(G => {
   const vesi = () => W.on(o().b.x, o().b.z) ? W.vesi(o().b.x, o().b.z) ?? o().b.y ?? 30.8 : o().b.y ?? 30.8;
   // about two minutes each way: a strong current and a big motor, both calmer where one has to aim
   const aeglaselt = () => { const q = o(), b = q.b; if (!b) return false; if (q.kott || hypot(b.x - KAI[0], b.z - KAI[1]) < 40 || q.kohal && hypot(b.x - START[0], b.z - START[1]) < 40) return true; const d = sSild - sAt(b.x, b.z); return !q.kohal && !q.e?.sild && d > -5 && d < 45; };
-  const voi = () => { const a = aeglaselt(); return { mootor: true, kiirus: a ? 1 : 1.9, vool: PA.joevool(a ? .45 : .9), nimi: 'SAIAPAAT', tabas: () => kaldal() }; };
+  const ongitseb = () => !!o().kott && !!M.nyyd;
+  const voi = () => { if (ongitseb()) return { mootor: true, sisend: false, nimi: 'SAIAPAAT' }; const a = aeglaselt(); return { mootor: true, kiirus: a ? 1 : 1.9, vool: PA.joevool(a ? .45 : .9), nimi: 'SAIAPAAT', tabas: () => kaldal() }; };
   let kaldaT = 0; const kaldal = () => { if (G.t < kaldaT) return; kaldaT = G.t + 7; hyyd(['see oli kallas', 'kes roolib. keegi ei rooli', 'parkisid puusse', 'kallas tuli ise meie juurde']); };
   const teised = () => G.crew.filter(g => g.id != 'geg' && g.id != G.who), jarg = {}, hyyd = l => { const q = teised(), i = jarg[l[0]] = (jarg[l[0]] ?? -1) + 1; if (q.length) say(pick(q), l[i % l.length], 2.4); };
   const paat = () => { if (!o().b) (o().b = PA.uus(...START)).kai = [KALLAS[0], KALLAS[1]]; return o().b; };
@@ -112,8 +113,8 @@ Lugu(G => {
   // one button for the whole river, whatever is going on: it takes the boat to the next thing ahead, at the end to the quay itself
   const edasi = koju => M.op('tp_edasi', 'Sõida vaikides edasi', () => {
     const q = o(), b = q.b, s = sAt(b.x, b.z);
-    if (!koju) { const j = [!q.e.pard && sPard - 45, !q.e.lodi && sLodi - 75, !q.e.sild && sSild - 40, !q.e.uju && sUju - 45].find(x => x && x > s + 40); if (j) return hyppa(j, 'aeruta, aeruta, aeruta', j > sF1 ? 'fade' : 0); return hyppa(sK, 'ja siis juba kai', 'fade', 0, [KAI[0], KAI[1], 0]); }
-    if (q.kott) { if (hypot(b.x - q.kott[0], b.z - q.kott[1]) > 8) return hyppa(sAt(...q.kott) - 6, 'vool viib meid tagasi. tore'); toast(G.who == 'boge' ? 'Alx sai koti kätte. kogemata' : 'Boge sai koti kätte. kirurgi käed'); return katte(); }
+    if (!koju) { const j = [!q.e.pard && sPard - 45, !q.e.lodi && sLodi - 75, !q.e.sild && sSild - 11, !q.e.uju && sUju - 45].find((x, i) => x && x > s + (i == 2 ? 3 : 40)); if (j) return hyppa(j, 'aeruta, aeruta, aeruta', j > sF1 ? 'fade' : 0); return hyppa(sK, 'ja siis juba kai', 'fade', 0, [KAI[0], KAI[1], 0]); }
+    if (q.kott) { if (hypot(b.x - q.kott[0], b.z - q.kott[1]) > 8) return hyppa(sAt(...q.kott) - 3, 'vool viib meid tagasi. tore'); toast(G.who == 'boge' ? 'Alx sai koti kätte. kogemata' : 'Boge sai koti kätte. kirurgi käed'); return katte(); }
     if (!q.e.kott && s > sKott + 25) return hyppa(sKott + 12, 'kõik hingavad korraga sisse', 0, 1);
     if (!q.e.kott) return hyppa(sKott - 2, 'keegi ei hoia kotte kinni', 0, 1);
     if (!q.e.tf && s > sT1 + 40) return hyppa(sT1, 'mootor köhib. kõik vaatavad süüdistavalt üksteist', 'tf', 1);
@@ -137,8 +138,7 @@ Lugu(G => {
     opts(l) {
       const b = o().b; if (!b || hyppab) return; if (!paadis()) return paati(l, b); const s = sAt(b.x, b.z);
       if (hypot(b.x - KAI[0], b.z - KAI[1]) < 20) return void l.unshift({ ...M.op('tp_kai', 'Seo paat kinni', () => { b.x = KAI[0]; b.z = KAI[1]; b.a = 0; koristaJogi(); PA.valja(b); o().kohal = 1; G.save(); }), lopp: 1 });
-      if (!o().e.sild && s > sSild - 32 && s < sSild + 1) l.unshift(M.op('tp_kumm', 'Kummardu', kummardu));
-      l.push(edasi(false));
+      l.push(!o().e.sild && s > sSild - 32 && s < sSild + 1 ? M.op('tp_edasi', 'Kummardu', kummardu) : edasi(false));
       PA.nupud(l, b, voi());
     },
     ok: () => !!o().kohal
@@ -178,7 +178,7 @@ Lugu(G => {
       if (luk > 0) return; const k = KAEBUS[o().kas || 0]; if (i == k[1] || vead >= 3) { if (vead >= 3) toast('teenindaja tegi ise ära, ilma sinu poole vaatamata'); vead = 0; msg = k[2]; o().kas = (o().kas || 0) + 1; G.fx('pick'); if (o().kas >= KAEBUS.length) { M.lopp(); maksa(); } } else { vead++; luk = 1; msg = pick(['EI. TEENINDAJA ON KUTSUTUD', 'masin ohkas', 'ALUSTAGE UUESTI. nali, ei alusta']); G.fx('boing'); } G.save();
     }]) });
   }
-  function maksa() { const q = o(); if (q.makstud) return; q.makstud = 1; const hind = 47; G.fx('pick'); if (G.maksa(hind)) toast(`arve ${hind} €. masin ütles aitäh ja ei mõelnud seda`); else { toast(`arve ${hind} €. sul nii palju pole`, 'bad'); M.jutt([['euro', 'ma maksan. see on laen, intress on küps liha']]); } G.save(); }
+  function maksa() { const q = o(); if (q.makstud) return; q.makstud = 1; const hind = 47; G.fx('pick'); if (G.maksa(hind)) toast(`arve ${hind} €. masin ütles aitäh ja ei mõelnud seda`); else { q.laen = 1; toast(`arve ${hind} €. sul nii palju pole`, 'bad'); M.jutt([['euro', 'ma maksan. see on laen, intress on küps liha']]); } G.save(); }
   const kassa = {
     id: 'kassa', todo: () => !poes() ? 'mine tagasi Prismasse, käru on maksmata' : M.nyyd ? 'tee, mida masin karjub' : 'mine isekassasse maksma',
     mark() { if (M.nyyd) return null; if (!poes()) return uks(); return siht(4.6, -2.6, 'ISEKASSA'); },
@@ -250,7 +250,8 @@ Lugu(G => {
     start() { paat(); hyppab = false; }, cont() { this.start(); },
     tick(dt, t) {
       M.tick(dt, t); if (W.tuba) return; const q = o(), b = ujuta(dt, t, q.kott ? .5 : .6), m = this.mark(); if (m) PA.nool(m[0], m[2], m[3]);
-      if (q.kott) { const [kx, kz] = q.kott, [mx, mz] = posAt(sAt(kx, kz) + 6), d = hypot(mx - kx, mz - kz) || 1; q.kott = [kx + (mx - kx) / d * dt * .3, kz + (mz - kz) / d * dt * .3]; kottM ||= lisa(kott(0x2c6fb0)); kottM.position.set(q.kott[0], vesi() - .2 + sin(t * 2) * .05, q.kott[1]); kottM.rotation.set(.3, t * .2, .5); } else kottM = ara(kottM);
+      if (ongitseb()) PA.seis(b);
+      if (q.kott && !ongitseb()) { const [kx, kz] = q.kott, [mx, mz] = posAt(sAt(kx, kz) + 6), d = hypot(mx - kx, mz - kz) || 1; q.kott = [kx + (mx - kx) / d * dt * .3, kz + (mz - kz) / d * dt * .3]; kottM ||= lisa(kott(0x2c6fb0)); kottM.position.set(q.kott[0], vesi() - .2 + sin(t * 2) * .05, q.kott[1]); kottM.rotation.set(.3, t * .2, .5); } else if (!q.kott) kottM = ara(kottM);
       if (!paadis() || hyppab) return; muudTick(dt, t, b, true); const s = sAt(b.x, b.z);
       if (!q.e.kodu && s < sK - 30) { q.e.kodu = 1; M.jutt([['P', 'nüüd vastuvoolu. selle kõigega'], ['vargas', 'ma sööks ühe saia ära, siis on kergem'], ['habe', 'EI SÖÖ'], ['kerb', 'ma võin aerutada v'], ['boge', 'ei või']]); }
       if (!q.e.kott && s < sKott) kukub();
@@ -274,7 +275,7 @@ Lugu(G => {
     opts(l) {
       if (M.opts(l)) return; const q = o(); if (!vaba() || P.sc || W.tuba || hypot(P.p.x - KALLAS[0], P.p.z - KALLAS[1]) > 16 || q.sai) return;
       if ((q.maha || 0) < 3) return void l.unshift(op('tp_maha', 'Tõsta kott kaldale', () => { q.maha = (q.maha || 0) + 1; G.fx('hit'); puff(V(P.p.x + sin(P.face), P.p.y + .2, P.p.z + cos(P.face)), 6, 0xb9a27a, { s: .08 }); say(P, ['üks. selg ütles krõks', 'kaks. käed on põlvini', 'kolm. ma ei tõsta enam kunagi'][q.maha - 1], 2.4); G.save(); }));
-      l.unshift(op('tp_sai', G.who == 'vargas' ? 'Võta oma sai' : 'Anna Alxile saia', () => M.jutt([G.who != 'vargas' && ['P', 'palun. sinu saia'], ['vargas', soov(1)[3] == 'Võta vorst' ? 'see on vorst. ma ütlesin ju: saia' : 'see on juust. ma ütlesin ju: saia'], ['habe', 'ja mu pudel'], ['euro', 'kes mulle 47 eurot võlgu on'], ['kerb', 'järgmine kord läheme autoga'], ['boge', 'järgmine kord ei lähe keegi']], () => { q.sai = 1; G.save(); })));
+      l.unshift(op('tp_sai', G.who == 'vargas' ? 'Võta oma sai' : 'Anna Alxile saia', () => M.jutt([G.who != 'vargas' && ['P', 'palun. sinu saia'], ['vargas', soov(1)[3] == 'Võta vorst' ? 'see on vorst. ma ütlesin ju: saia' : 'see on juust. ma ütlesin ju: saia'], ['habe', 'ja mu pudel'], ['euro', q.laen && G.who != 'euro' ? 'kes mulle 47 eurot võlgu on' : 'tšekk on alles. läheb aruandesse'], ['kerb', 'järgmine kord läheme autoga'], ['boge', 'järgmine kord ei lähe keegi']], () => { q.sai = 1; G.save(); })));
     },
     ok: () => !!o().sai
   };
