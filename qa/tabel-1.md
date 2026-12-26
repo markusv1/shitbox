@@ -62,3 +62,13 @@ From the testers' notes; faults not yet checked a second time by the lead unless
 | parnu_peldik | a896fcd, f2aadaa | finished 3 times | own character talks to himself |
 | parnu_ohtu | a896fcd, f2aadaa | finished twice | skip button never appears |
 | parnu_pakime | f2aadaa | finished twice | shift arrows swapped upright |
+
+## Retests (by hand, #test)
+
+| check | version | result | open |
+| --- | --- | --- | --- |
+| toktik, Boge and Kak | jargmine 9ea4ab5 | finished, no trap | |
+| robotid, Boge and Kak | jargmine 9ea4ab5 | finished, no trap; quit and restart at steps 2, 6, 8 clean | |
+| repairs look: harku, party, door, stall, tram stop, trenn, courier | jargmine dfe7a7d3, 48aeb36 | all work, may ship | missions not replayed to the end; "keera ringi" not seen |
+| button order | jargmine 48aeb36 | no trap | joke button takes F at Alx's sofa |
+| parnu_pakime, parnu_ohtu, parnu_peldik, tartu_duo | l5-lood 76ee5f82 | all finished, no trap | cosmetic only |
