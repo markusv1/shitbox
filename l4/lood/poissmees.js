@@ -18,12 +18,12 @@
   const MIKS = { kerb: 'Torja abiellub, mina suitsetan. nii me jagasime', euro: 'ma müüsin oma koha Torjale maha, viiekas', vargas: 'mind altari ette ei lasta, seal on kaamerad', boge: 'mina ei abiellu, mul on voodi juba olemas' };
 
   function pidu(G) { // one helper for the whole party, made once
-    const V = (G.varu ||= {}); if (V.pidu) return V.pidu; const { P } = G, PEIG = 'habe', ihu = {}, riides = {}, seljas = { m: null, key: '', o: [] }; let rida = [], paus = 0;
+    const V = (G.varu ||= {}); if (V.pidu) return V.pidu; const { P } = G, PEIG = 'habe', ihu = {}, riides = {}, seljas = { m: null, key: '', o: [] }; let rida = [], paus = 0, rA = null;
     const B = V.pidu = {
       NIMI, OMA, VIIS, get s() { return (G.S.lugu ||= {}).s ||= {}; }, o(id) { const L = G.S.lugu ||= {}; return (L.o ||= {})[id] ||= {}; }, nimi: () => NIMI[G.who], get paljas() { return !!G.S.lugu?.s?.paljas; },
       poisid: () => KOIK.filter(id => id != G.who).map(id => G.ALL[id]).filter(Boolean), kes: k => k === 'P' ? P : typeof k == 'number' ? (l => l[k % l.length])(B.poisid().filter(g => g.id != PEIG && (G.lugu1 || G.crew.includes(g)))) : k === 'T' ? (G.who == PEIG ? P : G.ALL[PEIG]) : k == G.who ? null : G.ALL[k] || k,
       // talk: [[who, text], ...] said one after another; who is 'P', 'T' (Torja, also when somebody else is played), a number (one of the friends, never Torja), a name (left out when that is the groom) or something with a place p. A function is called when its turn comes, a number waits
-      jutt(l, lisa) { rida = lisa ? [...rida, ...l] : [...l]; if (!lisa) paus = 0; }, vait: () => { rida = []; paus = 0; }, get raagib() { return rida.length > 0 || paus > 0; },
+      jutt(l, lisa) { rida = lisa ? [...rida, ...l] : [...l]; if (!lisa) paus = 0; rA = rida.some(q => typeof q == 'function') ? G.ankur() : null; }, vait: () => { rida = []; paus = 0; }, get raagib() { return rida.length > 0 || paus > 0; },
       kiirusta() { paus = Math.min(paus, .1); },
       // the player goes on as somebody else and the one he was stays with the others. When both stand near each other nobody moves, only the picture does
       keha(id, paigal) {
@@ -39,7 +39,7 @@
       tagasi() { // no party any more: he is himself again
         const e = G.S.peigEnne, labi = B.labi; if (!e || G.S.lugu) return; if (G.who == PEIG) { if (G.kus?.maailm || G.siire || P.sc || P.drink) return; B.keha(e); G.toast(`Oled jälle ${NIMI[e]}${labi ? ', pohmell jääb Torjale' : ''}`); G.hiljem(1.2, () => G.S.lugu || G.say(G.ALL[PEIG], labi ? 'miks mul kõik valutab ja üks sokk on puudu' : 'pidu jäi pooleli, abielu kahjuks mitte', 3)); } delete G.S.peigEnne; B.labi = 0; try { localStorage.setItem('shitbox.who', G.who); } catch { } G.save();
       },
-      tick(dt) { if ((paus -= dt) > 0) return; paus = 0; while (rida.length && paus <= 0) { const q = rida.shift(); if (typeof q == 'function') q(); else if (typeof q == 'number') paus = q; else { const o = B.kes(q[0]); if (!o) continue; const s = q[2] || 1.4 + q[1].length * .055; G.say(o, q[1], s); paus = s + .25; } } },
+      tick(dt) { if (rida.length && G.kinni(rA) || (paus -= dt) > 0) return; paus = 0; while (rida.length && paus <= 0) { const q = rida.shift(); if (typeof q == 'function') { if (!G.proovi(rA, q)) { rida.unshift(q); return; } } else if (typeof q == 'number') paus = q; else { const o = B.kes(q[0]); if (!o) continue; const s = q[2] || 1.4 + q[1].length * .055; G.say(o, q[1], s); paus = s + .25; } } },
       rahu(on) { V.rahu = on == 'pidu' ? on : !!on; },
       alasti(on) { // the naked model with the blur that every man has, or the clothes back
         const id = G.who, q = G.ALL[id]; if (!q || !LOOK[id]) return; if (G.S.lugu) B.s.paljas = on ? 1 : 0; if (on && !ihu[id]) { const m = ihu[id] = Models.man(LOOK[id]); m.blur.visible = true; m.g.rotation.order = 'YXZ'; m.g.visible = false; G.W?.bake?.(m.g); G.scene.add(m.g); }

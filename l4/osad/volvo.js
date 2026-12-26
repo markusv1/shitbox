@@ -6,8 +6,8 @@ Osa(G => {
   // ---------- who speaks: P the player, X Alx, M the one who is not Alx (the player if he can), A and B two more, sult / vann / naaber in the flat, a name of an invented man, else one of the boys
   const teised = () => G.crew.filter(g => g.id != 'vargas' && g.id != 'geg'), kes = w => { if (w == 'P') return P; if (w == 'X') return G.one('vargas'); const M = G.who == 'vargas' ? teised()[0] : P, l = teised().filter(g => g !== M); return w == 'M' ? M : w == 'A' ? l[0] : w == 'B' ? l[1] : inimesed[w] || G.one(w) || null; };
   function utle(w, s) { const t = 1.7 + s.length * .055, k = G.varu.alxkodu, sees = G.tuba?.r?.id == 'alxkodu'; if (w == 'sult' || w == 'vann') { if (sees) k.utle?.(w == 'sult' ? 0 : 1, s, t); return sees ? t : 0; } if (w == 'naaber') { if (sees) k.haal?.(-1.55, 2.7, 1.9, s, t); return sees ? t : 0; } if (w == 'kass') { if (sees) k.haal?.(k.kass?.s.x ?? -4, (k.F ?? 1) + .7, k.kass?.s.z ?? -5, s, t); return sees ? t : 0; } const g = kes(w); if (!g) return 0; G.say(g, s, t); return t; }
-  let jrk = [], jt = 0; const jutt = (l, siis) => { jrk = (l || []).filter(Boolean).slice(); if (siis) jrk.push(siis); jt = Math.min(jt, .25); };
-  function tickJutt(dt) { if (!jrk.length || (jt -= dt) > 0) return; const l = jrk.shift(); if (typeof l == 'function') return l(); const t = utle(...l); jt = t ? t * .74 : 0; }
+  let jrk = [], jt = 0, jA = null; const jutt = (l, siis) => { jrk = (l || []).filter(Boolean).slice(); if (siis) jrk.push(siis); jA = jrk.some(q => typeof q == 'function') ? G.ankur() : null; jt = Math.min(jt, .25); };
+  function tickJutt(dt) { if (!jrk.length || G.kinni(jA) || (jt -= dt) > 0) return; const l = jrk.shift(); if (typeof l == 'function') { if (!G.proovi(jA, l)) jrk.unshift(l); return; } const t = utle(...l); jt = t ? t * .74 : 0; }
 
   // ---------- the stage. nyyd: the story it belongs to
   let nyyd = null, asjad = [], inimesed = {}, tuut = null, karje = null, nool = null; const voi = () => G.S.lugu?.id;

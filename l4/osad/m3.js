@@ -16,7 +16,7 @@
       NIMI, OMA, silt, maa, kaug, get s() { return S(); }, get o() { return (G.S.lugu ||= {}).o ||= {}; },
       kes: k => k === 'P' || k == G.who ? P : typeof k == 'string' ? mehed.get(k) || (G.ALL[k] ? G.ALL[k].peidus ? null : G.ALL[k] : null) : k,
       // [[who, text], fn, seconds, ...] one after another; who: 'P', a friend, the id of a mees() or anything with a place p
-      jutt(l, lisa) { read = lisa ? [...read, ...l] : [...l]; if (!lisa) paus = 0; }, vait() { read = []; paus = 0; }, get raagib() { return read.length > 0 || paus > 0; },
+      jutt(l, lisa) { read = lisa ? [...read, ...l] : [...l]; if (!lisa) paus = 0; jA = read.some(q => typeof q == 'function') ? G.ankur() : null; }, vait() { read = []; paus = 0; }, get raagib() { return read.length > 0 || paus > 0; },
       uks(k, l) { let v = olnud.get(k); if (!v?.length) olnud.set(k, v = l.map((_, i) => i).sort(() => Math.random() - .5)); return l[v.pop() % l.length]; }, // every line before one comes twice
       // somebody invented, in the city or in the room where the player is. The same id twice gives the same man
       mees(id, q = {}) {
@@ -58,7 +58,7 @@
     }
     // what begins by day ends by day: the clock waits before it gets dark. Nobody grills at night, so there it is morning
     function paevas(id) { const o = H.o, k = G.kell; if (o.paev === undefined) { o.paev = k > 7.5 && k < 18 ? 1 : 0; if (id == 'grillpidu' && !o.paev) { o.paev = 1; G.kell = 13; G.toast('ootasite valgeni, magades'); } } if (o.paev) G.varu.kellSeis = k >= (o.piir || 17.4); }
-    function jututa(dt) { if ((paus -= dt) > 0) return; paus = 0; let n = 0; while (read.length && paus <= 0 && n++ < 20) { const q = read.shift(); if (typeof q == 'function') q(); else if (typeof q == 'number') paus = q; else if (q) { const o = H.kes(q[0]); if (!o) continue; const s = q[2] || 1.35 + q[1].length * .055; G.say(o, q[1], s); paus = s + .2; } } }
+    let jA = null; function jututa(dt) { if (read.length && G.kinni(jA) || (paus -= dt) > 0) return; paus = 0; let n = 0; while (read.length && paus <= 0 && n++ < 20) { const q = read.shift(); if (typeof q == 'function') { if (!G.proovi(jA, q)) { read.unshift(q); return; } } else if (typeof q == 'number') paus = q; else if (q) { const o = H.kes(q[0]); if (!o) continue; const s = q[2] || 1.35 + q[1].length * .055; G.say(o, q[1], s); paus = s + .2; } } }
 
     // ---------- what stays when a mission is over. Far away it costs nothing: built when the player is near, taken away behind him
     const TAMARA = [6239, -1284, 293 * PI / 180], SOKK = [-4106, -3670], GRILL = [5052, -4872];
