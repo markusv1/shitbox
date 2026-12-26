@@ -119,3 +119,15 @@ From the testers' notes; faults not yet checked a second time by the lead unless
 | texts pointing at things that do not exist | none found |
 | coverage | partial: many steps skipped with "Hüppa edasi", mostly 390x664, many buttons read in code only |
 | fixes replayed on l5-rapla b70b2aeb (8 missions) | all work, nothing new broken |
+
+## Plain page (no #test), live v3 map
+
+| check | version | result |
+| --- | --- | --- |
+| parnu_kadunud, parnu_ohtu, tartu_duo, tartu_prisma, parnu_pakime to the end | 7033aa08 | all finished, no trap |
+| travel, 10 min drive, live-25 save, slow line | 7033aa08 | pass |
+| load, graphics sliders 0 and 200, close and continue, memory | 5d8abfa2 | GO; uneven frames at 200 |
+
+## versioon-27 Rapla missions (#test)
+
+All ten finished by hand, day and night, no dead end; faults sent to the missions' lead.
