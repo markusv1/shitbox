@@ -2,7 +2,7 @@
 // State: S.lugu.o = { kes: the one on the rope, mag: the sleeper, arkvel, king, tops, leitud, vaikne, k: {kapuuts, pael, rihm}, maas, v: wrong knots, u: {person: 1}, uv: {person: wrong lies}, ulg }. Games, rope, figures and the dog are made again.
 Lugu(G => {
   const M = Samm.lovi_mang(G), { T, W, P, V, pick, clamp, wrap } = G, PI = Math.PI, say = M.say, o = () => (G.S.lugu.o ||= {});
-  const NIMI = { habe: 'Torja', boge: 'Boge', vargas: 'Alx', euro: 'Kak', kerb: 'Kerb' };
+  const OMA = { habe: 'Torja', kerb: 'Kerbi', euro: 'Kaki', vargas: 'Alxi', boge: 'Boge', geg: 'Gregi' }, NIMI = { habe: 'Torja', boge: 'Boge', vargas: 'Alx', euro: 'Kak', kerb: 'Kerb' };
   const op = (id, l, fn) => G.op('kel:' + id, l, fn);
   // a friend's line: when that friend is the player, somebody else says it
   const muu = (k, t, t2) => { const ei = q => q == G.who || q == o().kes || !o().arkvel && q == o().mag; return !ei(k) ? [k, t] : t2 === 0 ? null : [['habe', 'vargas', 'kerb', 'boge', 'euro'].find(q => !ei(q)), t2 || t]; };
@@ -51,12 +51,12 @@ Lugu(G => {
   // ---------- 1. somebody is missing
   const loe = samm({
     id: 'loe',
-    todo: () => `kell lööb ja ${NIMI[o().kes]} on puudu. raputa ${NIMI[o().mag]} üles, tema nägi midagi`,
+    todo: () => `kell lööb ja ${NIMI[o().kes]} on puudu. raputa ${OMA[o().mag]} üles, tema nägi midagi`,
     mark: () => M.nyyd || o().arkvel ? null : mk(...MAGAB, 1.8, NIMI[o().mag].toUpperCase() + ' magab'),
     start() { const x = o(), kes = ['euro', 'kerb', 'boge', 'vargas', 'habe'].find(k => k != G.who), mag = ['boge', 'vargas', 'kerb', 'euro', 'habe'].find(k => k != G.who && k != kes); Object.assign(x, { kes, mag, k: {}, u: {}, uv: {}, v: 0 }); this.cont(); G.toast('BIMM. BAMM. kell ei ole see kell', 'huge'); bimm(1); M.jutt([muu('habe', 'kell lööb. see ei ole tema aeg'), muu('boge', 'loeme pead. üks on puudu'), muu('vargas', `jorr ${NIMI[kes]} on puudu. ja õlu ka`, `${NIMI[kes]} on puudu`), muu('kerb', `${NIMI[mag]} nägi. ta magab murul`, `${NIMI[mag]} magab murul. tema nägi`)]); },
     cont() { G.varu.rahu = true; },
     tick() { if (o().arkvel) return; magama(); },
-    opts(l) { if (o().arkvel || !lahi(...MAGAB, 2.6)) return; l.push(op('rapu', `Raputa ${NIMI[o().mag]} üles`, () => M.vahel({ nimi: 'ÄRATA: raputa ja karju vaheldumisi', nupud: ['Raputa', 'Karju kõrva'], mitu: 10, teeb() { G.fx('hit'); if (Math.random() < .3) say(o().mag, pick(['mitte praegu, ma olen altaris', 'viis minutit veel', 'ema, ma olen juba riides']), 1.6); }, lopp() { o().arkvel = 1; vabaks(o().mag); G.fx('boing'); G.add(30, 'magaja on püsti, pooleldi'); M.jutt([[o().mag, 'ta ütles et kell on valesti'], [o().mag, 'läks parandama. ühe kingaga'], muu('habe', 'kus teine king on'), [o().mag, 'ukse ees. mina ei puutunud']]); } }))); },
+    opts(l) { if (o().arkvel || !lahi(...MAGAB, 2.6)) return; l.push(op('rapu', `Raputa ${OMA[o().mag]} üles`, () => M.vahel({ nimi: 'ÄRATA: raputa ja karju vaheldumisi', nupud: ['Raputa', 'Karju kõrva'], mitu: 10, teeb() { G.fx('hit'); if (Math.random() < .3) say(o().mag, pick(['mitte praegu, ma olen altaris', 'viis minutit veel', 'ema, ma olen juba riides']), 1.6); }, lopp() { o().arkvel = 1; vabaks(o().mag); G.fx('boing'); G.add(30, 'magaja on püsti, pooleldi'); M.jutt([[o().mag, 'ta ütles et kell on valesti'], [o().mag, 'läks parandama. ühe kingaga'], muu('habe', 'kus teine king on'), [o().mag, 'ukse ees. mina ei puutunud']]); } }))); },
     ok: () => !!o().arkvel, skip() { o().arkvel = 1; vabaks(o().mag); M.lopp(); }
   });
 

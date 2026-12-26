@@ -2,7 +2,7 @@
 // S.lugu.o: { kuiv: 0|1 straw drawn, b: [u, v, h] own bale on the way to the line, k1/k2: lost tries, v1/v2: heat won, kile: friend wrapped, lahti: unwrapped, leil: steam done }. The race itself is never saved: after continuing one takes hold of the bale again.
 Lugu(G => {
   const M = Samm.lovi_mang(G), { T, W, P, V, mat, mesh, scene, clamp, wrap, pick, add, toast, puff } = G, say = M.say, PI = Math.PI, H2 = PI / 2, { sin, cos, min, max, abs, hypot, atan2 } = Math, o = () => (G.S.lugu?.o || {});
-  const NIMI = { habe: 'Torja', boge: 'Boge', vargas: 'Alx', euro: 'Kak', kerb: 'Kerb' }, riv = () => G.who == 'vargas' ? 'euro' : 'vargas', sees = () => G.who == 'kerb' ? 'boge' : 'kerb';
+  const OMA = { habe: 'Torja', kerb: 'Kerbi', euro: 'Kaki', vargas: 'Alxi', boge: 'Boge', geg: 'Gregi' }, NIMI = { habe: 'Torja', boge: 'Boge', vargas: 'Alx', euro: 'Kak', kerb: 'Kerb' }, riv = () => G.who == 'vargas' ? 'euro' : 'vargas', sees = () => G.who == 'kerb' ? 'boge' : 'kerb';
   const muu = (k, t, t2) => k != G.who ? [k, t] : t2 === 0 ? null : [['habe', 'euro', 'boge', 'vargas', 'kerb'].find(q => q != G.who && q != sees()), t2 || t];
   const op = (id, l, fn, lisa) => ({ ...G.op('hr:' + id, l, fn), ...lisa }), sop = (id, l, fn, lisa) => op(id, l, fn, { sc: 1, ...lisa });
   // the course: u metres east along the field, v metres south of the middle line
@@ -204,7 +204,7 @@ Lugu(G => {
   };
   let leiliT = 0;
   const saun = samm({
-    id: 'saun', todo: () => M.nyyd ? 'vajuta rohelises' : !o().lahti ? `haruta ${NIMI[sees()]} rullist välja` : !o().leil ? o().v2 ? 'saunas: viska Aadule leili' : 'kaotaja kütab: saunas viska leili' : 'kuula Aadut', mark: () => M.nyyd || o().leil ? null : !o().lahti ? mk(...PALL, NIMI[sees()].toUpperCase(), 2.4) : mk(158, 1.4, 'KERIS', 2),
+    id: 'saun', todo: () => M.nyyd ? 'vajuta rohelises' : !o().lahti ? `haruta ${OMA[sees()]} rullist välja` : !o().leil ? o().v2 ? 'saunas: viska Aadule leili' : 'kaotaja kütab: saunas viska leili' : 'kuula Aadut', mark: () => M.nyyd || o().leil ? null : !o().lahti ? mk(...PALL, NIMI[sees()].toUpperCase(), 2.4) : mk(158, 1.4, 'KERIS', 2),
     start() { M.jutt([[sees(), 'võtke mind välja. ma olen juba kääritatud'], [aadu, o().v2 ? 'hea küll. saun on soe ja mina olen ees' : 'kaotaja, puud on seal. vesi on ka']]); }, cont() { o().alusKile = 1; },
     tick(dt) { leiliT = max(0, leiliT - dt); if (M.nyyd?.nimi == 'noel' && !M.hoiab) M.lopp(); if (!naha()) return; if (!o().lahti) sea('oma', uus(...PALL), 0xdfe6da); else { sea('oma', uus(149, 0), 0xd8b450); const g = G.ALL[sees()]; if (g?.own?.kile) valjaKilest(g); } if (o().lahti) { panAadu(160.8, -1.2, -H2); if (aadu) aadu.p.y = maa(160, 0) + .2; } if (o().leil && !M.raagib) o().valmis = 1; },
     opts(l) { const q = o(); if (!P.sc && hypot(PU() - 150, PV()) > 45) l.push(op('sauna', 'Mine sauna juurde', () => G.tele(X(152), Z(0), -H2))); if (!q.lahti && ligi(...PALL, 3.6)) l.unshift(op('lahtiKeri', 'Haruta sõber välja', lahtiKeri)); else if (q.lahti && !q.leil && ligi(158, 1.4, 4)) l.unshift(op('leil', 'Viska leili', leil)); },
