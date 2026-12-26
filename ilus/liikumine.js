@@ -1,0 +1,1 @@
+(window.ILUS ||= {}).liikumine = null;

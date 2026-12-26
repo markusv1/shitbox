@@ -423,7 +423,7 @@
       for (const c of coins) c.o.rotation.y += dt * 1.2; if (st) { const n = Math.abs(P.p.z - STATION) < 5 && P.p.x > st.x - 32 && P.p.x < st.x - 24; st.doors.forEach((d, i) => { const s = i ? 1 : -1; d.position.z += (s * (n ? 2.02 : .7) - d.position.z) * Math.min(1, dt * 6); }); }
       if (ALL.kerb.m.g.visible && (smT -= dt) < 0) { smT = .16; puff(ALL.kerb.m.head.localToWorld(V(.12, .16, .56)), 1, 0xe4e4e4, { sp: .05, up: .45, g: -.15, s: .03, life: 1.4, grow: 3 }); }
       W.light(P.p); camera(dt, t); W.weather(cam.position, dt, t); Sound.update(P.car ? .7 : clamp(.7 - P.p.distanceTo(car.p) / 40, 0, .7), P.car); Sound.loops(false, S.mode == 'play' && !car.dead && !(S.k == 17 && kal.st != 'peatub') && (P.car || P.p.distanceTo(car.p) < 9) ? car.s * .55 : null, 0); hud(dt);
-    } R.render(scene, cam);
+    } window.ILUS?.asenda?.kaader(S.mode == 'pause' || S.mode == 'jail' ? 0 : dt, cam, me, P.car && car); R.render(scene, cam);
   }
   function loop(n) { if (gone) return; const dt = Math.min(.05, (n - last) / 1000); last = n; frame(dt); requestAnimationFrame(loop); }
   let w0; try { w0 = localStorage.getItem('shitbox.who'); } catch { } w0 = window.EDASI?.get('kes') || w0; faces(); setWho(w0 || 'boge'); reset(); show('menu'); $('load').remove(); if (window.EDASI?.has('edasi')) { const go = () => { history.replaceState(null, '', location.pathname + `?eur=${startEuro()}&kes=${who}`); start(); if (!touch) toast('Klõpsa ekraanile, siis saad hiirega ringi vaadata'); }; window.LAETUD ? go() : window.LAETUD = go; } else if (window.EDASI?.has('jatka')) { history.replaceState(null, '', location.pathname + location.hash); cont(); }
