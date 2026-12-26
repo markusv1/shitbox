@@ -9,7 +9,7 @@ Owner's wish: a pause menu with sliders 0..200 (mudelid, valgus, varjud, läige,
 | pilt.js | picture | `ILUS.pilt.haara(R, level)` right after each `new WebGLRenderer`; wraps the drawing of the main scene. Post pipeline: scene → half-float target + depth at `mastaap` → composite (AO, sun shadow, relight, procedural textures, wet, reflections, gloss) → bloom, tone, sharpen, grain. All 0 → old path |
 | mudel.js, auto.js | models | generators: `ILUS.mudel.tee(...)`, `ILUS.auto.auto(kind, tapsus)` |
 | asenda.js | models | puts them into the game in all four levels, with levels of detail, built in slices of at most 5 ms a frame, and takes them away again at mudelid = 0 |
-| too.js | models | the worker (from a Blob URL) in which the men are melted; without workers the same is done in bites of 4 ms in the main thread |
+| too.js | models | the worker in which the men are melted; without workers the same is done in bites of 4 ms in the main thread |
 | liikumine.js | models | the smooth movement: a layer that is laid over the game's own poses just before the matrices are counted and taken off right after, so the game never sees it. Hooks `World.scene.updateMatrixWorld` and calls the one it found there (the city people of level 4 hang on it too); puts it back at 0 |
 | rahvas.js | models | level 4: a rounder shape for the instanced city people and dogs, same bones and attributes; `ILUS.rahvas.haara(near, dogs)` is called once by l4/osad/inimesed.js |
 | auto.js end | models | `ILUS.asendaAuto.uus(car, kind)`: a new body over an old car, two levels of detail, the old meshes are only hidden (layers) |
