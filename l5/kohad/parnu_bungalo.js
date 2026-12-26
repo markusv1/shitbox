@@ -10,6 +10,7 @@
   const F = .35, VOODID = [[-11.4, -7.8], [-9.8, -7.8], [-8.2, -7.8], [-6.6, -7.8], [-11.4, -4.5]];
   const q = l => { let v = l[Math.random() * l.length | 0]; if (v === q.viim && l.length > 1) v = l[(l.indexOf(v) + 1) % l.length]; return q.viim = v; };
 
+  const vaba = G => G.S.lugu?.id != 'parnu_ohtu'; // the first evening has buttons of its own at these spots
   const asjad = G => { // the two things of this place one can carry
     const mesh = (g, c, p) => { const m = new T.Mesh(g, new T.MeshLambertMaterial({ color: c })); p.add(m); return m; };
     G.item.parnu_vorst ||= { n: 'grillvorst', joob: 0, sook: 1, make: () => { const g = new T.Group(); mesh(new T.CylinderGeometry(.028, .028, .18, 7), 0x8a3a1e, g).position.y = .14; mesh(new T.CylinderGeometry(.005, .005, .2, 4), 0xc9a46a, g).position.y = .02; return g; } };
@@ -51,7 +52,7 @@
     const vorstid = [-.18, 0, .18].map(u => { const k = lahti(new T.CylinderGeometry(.035, .035, .24, 7).rotateX(PI / 2), K.mat(0xd98c7a, { emissive: 0 }).clone(), 2 + u, gy(2, -1) + .91, -1); k.visible = false; return k; });
     let kyps = -1, suitsT = 0;
     const puhu = (x, y, z, n, c, o2) => { const [X, Z] = K.linna(x, z); G.puff(new T.Vector3(X, y0 + y, Z), n, c, o2); };
-    const gq = K.tegu({ id: 'grill', x: 2, z: -.3, r: 1.3, label: () => kyps < 0 ? 'Pane vorstid grillile' : kyps < 7 ? 'Keera vorsti' : 'Võta vorst', fn: () => { if (kyps < 0) { kyps = 0; vorstid.forEach(k => { k.visible = true; k.material.color.setHex(0xd98c7a); }); G.fx('pour'); say(q(['saiad tulele', 'keegi vaatab seda, mitte mina', 'need on kahtlaselt roosad', 'vorst, sinu aeg on käes'])); } else if (kyps < 7) { kyps += 1; G.fx('pick'); say(q(['keerasin. olen kokk', 'see veeres söe sisse, nüüd on maitsestatud', 'ära torgi, ta tunneb', 'veel toores, nagu minu plaanid'])); } else { const must_ = kyps > 25; const k = vorstid.find(v => v.visible); if (k) k.visible = false; G.take('parnu_vorst'); if (!vorstid.some(v => v.visible)) kyps = -1; G.add(5, must_ ? 'süsi vorsti kujul' : 'vorst on valmis, keegi ei surnud'); if (must_) say(q(['krõbe. läbi ja lõhki', 'see oli kunagi loom'])); } } });
+    const gq = K.tegu({ id: 'grill', on: () => vaba(G), x: 2, z: -.3, r: 1.3, label: () => kyps < 0 ? 'Pane vorstid grillile' : kyps < 7 ? 'Keera vorsti' : 'Võta vorst', fn: () => { if (kyps < 0) { kyps = 0; vorstid.forEach(k => { k.visible = true; k.material.color.setHex(0xd98c7a); }); G.fx('pour'); say(q(['saiad tulele', 'keegi vaatab seda, mitte mina', 'need on kahtlaselt roosad', 'vorst, sinu aeg on käes'])); } else if (kyps < 7) { kyps += 1; G.fx('pick'); say(q(['keerasin. olen kokk', 'see veeres söe sisse, nüüd on maitsestatud', 'ära torgi, ta tunneb', 'veel toores, nagu minu plaanid'])); } else { const must_ = kyps > 25; const k = vorstid.find(v => v.visible); if (k) k.visible = false; G.take('parnu_vorst'); if (!vorstid.some(v => v.visible)) kyps = -1; G.add(5, must_ ? 'süsi vorsti kujul' : 'vorst on valmis, keegi ei surnud'); if (must_) say(q(['krõbe. läbi ja lõhki', 'see oli kunagi loom'])); } } });
 
     // chopping block, woodpile, axe
     const PX = 4, PZ = -7, py = gy(PX, PZ); K.mesh(K.cyl(.28, .32, .75, 10), tume, PX, py + .2, PZ); K.mesh(K.cyl(.27, .27, .03, 10), puit, PX, py + .58, PZ); K.ring(PX, PZ, .34, py - .2, py + .58);
@@ -59,7 +60,7 @@
     const kirves = new T.Group(); K.g.add(kirves); K.lahti(kirves); kirves.position.set(PX, py + .59, PZ + .05); { const v = new T.Mesh(K.cyl(.022, .025, .7, 6), M.wood); v.position.y = .33; const t = new T.Mesh(new T.BoxGeometry(.05, .14, .22), M.grey); t.position.set(0, .02, .07); kirves.add(v, t); } kirves.rotation.x = .5;
     const halud = [-1, 1].map(s => { const k = lahti(new T.CylinderGeometry(.11, .11, .4, 8, 1, false, 0, PI), M.wood, PX, py + .8, PZ); k.visible = false; k.userData.s = s; return k; });
     let loik = 9, kirvT = 9;
-    K.tegu({ id: 'puud', x: PX, z: PZ + .85, r: 1.1, label: 'Lõhu puid', fn: () => { if (kirvT < .7) return; kirvT = 0; loik = 9; } });
+    K.tegu({ id: 'puud', on: () => vaba(G), x: PX, z: PZ + .85, r: 1.1, label: 'Lõhu puid', fn: () => { if (kirvT < .7) return; kirvT = 0; loik = 9; } });
 
     // hammock between two posts
     const HX = 8, HZ = 2.5, hy = gy(HX, HZ); posti(HX - 1.6, HZ, 1.5, .09); posti(HX + 1.6, HZ, 1.5, .09);
@@ -104,7 +105,7 @@
     for (let z = sild0 + 1; z <= sild1; z += 3.6) for (const x of [-.85, .85]) K.mesh(K.cyl(.09, .09, 3, 7), tume, x, DY - 1.4, z); for (const x of [-1.65, 1.65]) { K.mesh(K.cyl(.11, .11, 3.4, 7), tume, x, DY - 1.2, sild1 - .15); }
     for (const x of [-.9, -.55]) box(x - .02, DY - 1.4, sild1, x + .02, DY + .55, sild1 + .05, metall, false); for (let y = DY - 1.1; y < DY; y += .3) box(-.9, y, sild1 + .01, -.55, y + .04, sild1 + .05, metall, false);
     K.mesh(new T.TorusGeometry(.26, .08, 6, 14), punane, 1.72, DY + .55, sild1 - .15).rotation.y = PI / 2;
-    K.tegu({ id: 'hype', x: 0, z: sild1 - .6, y: DY, r: 1.5, label: 'Hüppa vette', fn: () => { if (G.P.p.y < y0 + DY - .4) return; const [X, Z] = K.linna(0, sild1 + 1.6); G.P.p.set(X, y0 + DY + .5, Z); G.P.v.set(0, 5.5, 0); G.P.face = A; G.fx('swing'); say(q(['BOMBIIII', 'vaadake, ma lendan', 'telefon jäi taskusse, ARMASTAN', 'ma ei oska ujuda, meenus just'])); G.add(5, 'hüppasid sillalt'); pahanda(); } });
+    K.tegu({ id: 'hype', on: () => vaba(G), x: 0, z: sild1 - .6, y: DY, r: 1.5, label: 'Hüppa vette', fn: () => { if (G.P.p.y < y0 + DY - .4) return; const [X, Z] = K.linna(0, sild1 + 1.6); G.P.p.set(X, y0 + DY + .5, Z); G.P.v.set(0, 5.5, 0); G.P.face = A; G.fx('swing'); say(q(['BOMBIIII', 'vaadake, ma lendan', 'telefon jäi taskusse, ARMASTAN', 'ma ei oska ujuda, meenus just'])); G.add(5, 'hüppasid sillalt'); pahanda(); } });
 
     // parking, the sand track from the road, stones round the yard
     const riba = (x0, z0, x1, z1, w) => { const l = hypot(x1 - x0, z1 - z0), n = Math.ceil(l / 1.6), a = Math.atan2(x1 - x0, z1 - z0); for (let i = 0; i < n; i++) { const x = x0 + (x1 - x0) * (i + .5) / n, z = z0 + (z1 - z0) * (i + .5) / n, h = gy(x, z); K.kastR(x, z, a, w / 2, l / n / 2 + .06, h - .05, h + .035 + i % 2 * .004, liiv, false); } };
@@ -170,7 +171,7 @@
     VOODID.forEach(([x, z], i) => {
       const z0 = z - 1.1, z1 = z + .9; K.box(x - .45, y, z0, x + .45, y + .34, z1, puit, false); K.box(x - .42, y + .34, z0 + .04, x + .42, y + .48, z1 - .03, valge, false); K.box(x - .44, y + .48, z0 + .55, x + .44, y + .53, z1 - .02 - (i % 3) * .25, tekid[i], false); K.box(x - .28, y + .48, z0 + .1, x + .28, y + .57, z0 + .45, valge, false); K.box(x - .46, y, z0 - .06, x + .46, y + .8, z0, tume, false); K.takista(x - .45, y, z0, x + .45, y + .6, z1);
       const fx = x < -11 ? x + .9 : x, fz = x < -11 && z > -6 ? z : z1 + .35;
-      K.tegu({ id: 'voodi' + i, x: fx, z: fz, y, r: .9, label: 'Viska pikali', fn: () => { const [X, Z] = K.linna(x, z), sc = G.P.sc = { lama: 1, t: 2, x: X, y: y0 + y + .5, z: Z, face: A, eye: .5, out: [G.P.p.x, G.P.p.y, G.P.p.z, G.P.face], pose: (m, t) => { G.sit(m, t, 0); m.body.rotation.x = -PI / 2; m.body.position.set(0, .16, .85); for (const l of [m.legL, m.legR]) { l.rotation.set(0, 0, 0); l.userData.k.rotation.x = 0; } for (const a of [m.armL, m.armR]) { a.rotation.set(0, 0, 0); a.userData.k.rotation.x = 0; } } }; G.fx('boing'); say(q(['see voodi on kellegi oma olnud', 'madrats mäletab kõiki', 'vedru on mul neerus', 'broneeritud', 'viis minutit. või kolmapäevani'])); } });
+      K.tegu({ id: 'voodi' + i, on: () => vaba(G), x: fx, z: fz, y, r: .9, label: 'Viska pikali', fn: () => { const [X, Z] = K.linna(x, z), sc = G.P.sc = { lama: 1, t: 2, x: X, y: y0 + y + .5, z: Z, face: A, eye: .5, out: [G.P.p.x, G.P.p.y, G.P.p.z, G.P.face], pose: (m, t) => { G.sit(m, t, 0); m.body.rotation.x = -PI / 2; m.body.position.set(0, .16, .85); for (const l of [m.legL, m.legR]) { l.rotation.set(0, 0, 0); l.userData.k.rotation.x = 0; } for (const a of [m.armL, m.armR]) { a.rotation.set(0, 0, 0); a.userData.k.rotation.x = 0; } } }; G.fx('boing'); say(q(['see voodi on kellegi oma olnud', 'madrats mäletab kõiki', 'vedru on mul neerus', 'broneeritud', 'viis minutit. või kolmapäevani'])); } });
     });
     K.tegu({ id: 'tous', sc: 1, x: -8, z: -6, y, r: 9, on: () => !!G.P.sc?.lama, label: 'Tõuse üles', fn: () => G.pysti() });
     // fridge
@@ -208,7 +209,7 @@
     K.valgus(-3.6, y + 2, -6.5, 0xffa860, 6, 7); K.mesh(new T.SphereGeometry(.09, 8, 6), K.mat(0xffc070, { emissive: 0xff9a40 }), -3.5, y + 2.3, -6);
     let aur = 0, pT = 0;
     const [X, Z] = K.linna(-2.55, -8.3), y0 = G.W.ground(...K.linna(0, 0));
-    K.tegu({ id: 'leil', x: -3.1, z: -7.5, y, r: 1.2, label: 'Viska leili', fn: () => { if (aur > 2.5) return; aur = 4; G.fx('pour'); G.hiljem(.25, () => G.fx('piss')); o.leil = (o.leil || 0) + 1; if (G.S) G.S.drunk = max(0, (G.S.drunk || 0) - 5); say(o.leil % 5 == 0 ? q(['KÕRVAD KÕRVAD KÕRVAD', 'ma näen vanaisa', 'nahk tuleb maha nagu vorstil']) : q(['HEA LEIL', 'veel', 'mis te virisete', 'see oli õlu. eksisin', 'nüüd läks kuumaks sealt kust ei tohi'])); if (o.leil % 5 == 0) G.add(10, 'pidasid vastu, ' + o.leil + ' kulpi'); } });
+    K.tegu({ id: 'leil', on: () => vaba(G), x: -3.1, z: -7.5, y, r: 1.2, label: 'Viska leili', fn: () => { if (aur > 2.5) return; aur = 4; G.fx('pour'); G.hiljem(.25, () => G.fx('piss')); o.leil = (o.leil || 0) + 1; if (G.S) G.S.drunk = max(0, (G.S.drunk || 0) - 5); say(o.leil % 5 == 0 ? q(['KÕRVAD KÕRVAD KÕRVAD', 'ma näen vanaisa', 'nahk tuleb maha nagu vorstil']) : q(['HEA LEIL', 'veel', 'mis te virisete', 'see oli õlu. eksisin', 'nüüd läks kuumaks sealt kust ei tohi'])); if (o.leil % 5 == 0) G.add(10, 'pidasid vastu, ' + o.leil + ' kulpi'); } });
     K.tegu({ id: 'halg', x: -2.9, z: -7.3, y, r: 1.2, on: () => G.S.hand == 'parnu_halg', label: 'Pane halud ahju', fn: () => { G.setHand(null); o.ahi = (o.ahi || 0) + 1; aur = 1; G.fx('hit'); G.add(8, q(['ahi sai süüa', 'kerise vaim on rahul', 'keegi teine poleks viitsinud'])); } });
     K.tegu({ id: 'viht', x: -2.7, z: -5.1, y, r: 1, label: 'Vihtle ennast', fn: () => { G.fx('slap'); G.P.v.y = 1.5; say(q(['AI. veel', 'see oli kuusk, mitte kask', 'ma teen seda terviseks', 'lehed läksid vahele'])); } });
     K.tick((dt, t) => { tuli.scale.set(1 + sin(t * 5) * .06, 1 + sin(t * 3.7) * .15, 1); if (aur > 0) { aur -= dt; if ((pT -= dt) < 0) { pT = .09; G.puff(new T.Vector3(X + rnd(-.25, .25), y0 + y + 1, Z + rnd(-.25, .25)), 2, 0xf2f2ee, { sp: .5, up: 1.1, g: -.3, s: .13, life: 1.5, grow: 1.8 }); } } });
