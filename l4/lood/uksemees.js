@@ -93,7 +93,7 @@ Lugu(G => {
       for (const g of G.crew) if (!g.own && !g.st && g.p.distanceTo(P.p) < 1.8 && loik(g.p.x, g.p.z)[0] < .3) { G.say(g, pick(['AI', 'mu nina', 'ma olen sinu poolt', 'uks, mitte malk']), 1.6); const b = Math.atan2(g.p.x - P.p.x, g.p.z - P.p.z); g.v.x += Math.sin(b) * 4; g.v.z += Math.cos(b) * 4; nv = -nv * .5; this.pauk(1, null); oo = 1.6; return; }
       for (const [x, z] of u) { const c = W.autoKokku([[x, z]], P.p.y, .16, null); if (c?.o?.p) { c.o.pauk?.(3, c); if (!c.o.pauk) G.say({ p: c.o.p, h: 1.2, r: .5 }, pick(AUTO), 2); nv = -nv * .7; return this.pauk(8, 'uks ja auto, uks jäi alla'); } if (W.hits(x, P.p.y + .9, z, .1, .3)) { nv = -nv * .6; nurk *= .7; return this.pauk(2, Math.random() < .3 ? 'maja lõi ust' : null); } }
     },
-    pauk(n, t) { const q = o(); oo = .7; G.fx('hit'); q.terve -= n; q.lookle = (q.lookle || 0) + 1; G.puff(P.p.clone().setY(P.p.y + 1), 5, 0xb98a4a, { sp: 1.6, up: 1.6, s: .05 }); if (t) G.add(15, t); if (q.terve <= 0) { q.terve = 60; G.toast('UKS LÄKS POOLEKS', 'huge'); G.fx('smash'); A.jutt([['X', 'nüüd on kaks ust'], ['A', 'mul on teip. kass on ka küljes'], ['P', 'karv hoiab']]); } },
+    pauk(n, t) { const q = o(); oo = .7; G.fx('hit'); q.terve -= n; q.lookle = (q.lookle || 0) + 1; G.puff(P.p.clone().setY(P.p.y + 1), 5, 0xb98a4a, { sp: 1.6, up: 1.6, s: .05 }); if (t) G.korra('uks' + n, 15, t); if (q.terve <= 0) { q.terve = 60; G.toast('UKS LÄKS POOLEKS', 'huge'); G.fx('smash'); A.jutt([['X', 'nüüd on kaks ust'], ['A', 'mul on teip. kass on ka küljes'], ['P', 'karv hoiab']]); } },
     ok: () => kodus() || !W.tuba && !P.car && A.kaugel(...UKS) < 5 };
 
   // ---------- 8: four nails, one kick
