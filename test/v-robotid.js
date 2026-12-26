@@ -6,7 +6,7 @@ const mang = () => { window.mangi = async (i, seen) => { const G = game, W = G.W
     const te = document.getElementById('rbTest'); if (te) { if (o.c == 2) for (let k = 0; k < 5; k++) { te.querySelector('.ok').click(); await new Promise(r => setTimeout(r, 180)); } else { const b = te.querySelectorAll('div button'); Samm.robotid_ekraan.test.VOOR[o.c].l.forEach(([, k], j) => { if (!!k != b[j].classList.contains('on')) b[j].click(); }); te.querySelector('.ok').click(); } await oota(4, .1); continue; }
     if (P.car) { await oota(15, .1); if (P.car && Math.abs(G.car.s) < 2) G.G.autost(); await oota(5, .1); } const m = G.lugu.nyyd.mark?.(), on = G.opts().filter(q => q.id.startsWith('rb_') && !['rb_muu', 'rb_kinni', 'rb_muda', 'rb_lonks', 'rb_suda'].includes(q.id));
     if (!on.length) { if (m && !P.sc && !G.siire) { const f = W.tuba, d = Math.hypot(P.p.x - m[0], P.p.z - m[2]); if (!f && !G.G.ilm && (i < 2 || i == 7)) { if (n % 40 == 39) await G.koht('alxkodu', 'maja'); } else if (d > 1.3 || n % 12 == 11) { const x = m[0] + Math.sin(n * 2.4) * 1.1, z = m[2] + Math.cos(n * 2.4) * 1.1; P.p.set(x, W.support(x, z, f ? f.y + 1.6 : m[1] - .5, f), z); P.v.set(0, 0, 0); } } await oota(3, .1); continue; }
-    if (++kord > 160) return `kinni ${osa}: ` + tekst(); if (pilk() === false) { await oota(1, .05); continue; } on[0].fn(); await oota(on[0].id == 'rb_edasi' ? 6 : 4, .1); }
+    if (pilk() === false) { await oota(1, .05); continue; } if (++kord > 80) return `kinni ${osa}: ` + tekst(); on[0].fn(); await oota(on[0].id == 'rb_edasi' ? 6 : 4, .1); }
   return `aeg otsas ${viim}: ` + tekst(); }; };
 // samm: 0..7, kes: the player
 module.exports = async (p, ava, puhas, samm, kes) => { const uus = async () => { await ava(p); await p.evaluate(mang); }; await uus();
