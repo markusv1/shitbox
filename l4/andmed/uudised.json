@@ -1,7 +1,35 @@
 {
- "nimi": "Alxi kodu, telefon ja Kerbi Lada",
- "sissejuhatus": "See on testversioon, mitte päris mäng. Kaarte on kaks: 1 km ringis ümber Alxi kodu ja Kerbi kant Mustamäel.",
+ "nimi": "graafika ja heli",
+ "sissejuhatus": "See on testversioon, mitte päris mäng. Sees on kogu mäng, levelid 1 kuni 5. Alguses on kõik nagu päris mängus, uued asjad lülitad pausi alt ise sisse.",
  "uus": [
+  [
+   "Graafika",
+   "Paus, graafika. 0 on nagu praegu, +200 on kõige päris moodi. Vali +50, +100, +150 või +200."
+  ],
+  [
+   "Liugurid",
+   "Samas saab eraldi keerata: mudelid, valgus, varjud, läige, märgus, peegeldused, tekstuurid."
+  ],
+  [
+   "Mudelid",
+   "Siledamad inimesed ja autod. Opel, Sivik, Lada ja Volvo on tehtud sinu piltide järgi."
+  ],
+  [
+   "Liikumine",
+   "Koos mudelite liuguriga muutub ka liikumine sujuvamaks: sammud, puusad, hingamine, pilk, auto vedrustus ja keeravad rattad."
+  ],
+  [
+   "Heli",
+   "Paus, heli. Neli astet: Vana, Parem, Päris, Kino. Astet valides kuuled kohe näidist."
+  ],
+  [
+   "Hüppa levelisse",
+   "Pausis on nupud 1 kuni 5. Mängitud koht läheb hüppega kaotsi."
+  ],
+  [
+   "Kiirus",
+   "Kui pilt hakkab hakkima, teeb mäng ise pildi natuke pehmemaks. Liuguri keeramisel võib korraks jõnksatada."
+  ],
   [
    "Versioon 25: Eesti",
    "Menüüs alusta levelist 5. Oled Raplas, auto on ukse ees. Tallinna saad noole järgi sõites või rongiga. Tartu ja Pärnu on veel kinni."
@@ -105,7 +133,11 @@
   [
    "Valged nupud",
    "Valge on ainult kõige tähtsam nupp. Räägi poistega ja muud on väiksed ja tumedad."
-  ], ["Tao pihku", "Kui ütled sõbrale kolmandat korda „Tao pihku“, on uus surm. Alx räägib nüüd sinnist konktailist."]
+  ],
+  [
+   "Tao pihku",
+   "Kui ütled sõbrale kolmandat korda „Tao pihku“, on uus surm. Alx räägib nüüd sinnist konktailist."
+  ]
  ],
- "tagasiside": "Mis on katki, imelik või igav, ütle sellele, kes sulle selle lingi andis."
+ "tagasiside": "Kirjuta, mis number telefonis veel sujuvalt käib ja mis näeb imelik välja."
 }
