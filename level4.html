@@ -43,8 +43,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:1
 #use{z-index:4}.touch.chase #todo{display:none}@media(max-height:500px){.touch #toasts{left:290px;top:62px;max-width:330px}.touch #toasts div{font-size:15px!important}.touch #todoBox{grid-template-columns:240px}}
 @media(max-width:700px) and (min-height:501px){#todo,.touch #todo{text-align:right}#todoBox,.touch #todoBox{grid-template-columns:minmax(0,270px);justify-content:end}}
 @media(orientation:landscape) and (max-height:500px){.touch #use{bottom:10px;width:calc(100vw - 350px)}.touch #joy{bottom:14px}.touch #pad{bottom:12px}.touch #todoBox{max-height:calc(100dvh - 215px)}}
-@media(orientation:landscape) and (max-height:500px){#menu .panel{gap:9px;padding:10px 22px;justify-content:start}#menu h1{font-size:34px}
-#menu[inert] button{opacity:.45}#menu p:not(.wl){display:none}#menu .wl{font-size:19px}#who img{height:74px;object-fit:contain}#who button{font-size:14px;padding:2px 2px 4px}#menu .row button{min-height:46px}}
+@media(orientation:landscape) and (max-height:500px){#menu .panel{gap:9px;padding:10px 22px;justify-content:start}#menu h1{font-size:34px}#menu p:not(.wl){display:none}#menu .wl{font-size:19px}#who img{height:74px;object-fit:contain}#who button{font-size:14px;padding:2px 2px 4px}#menu .row button{min-height:46px}}
 #inv{max-height:calc(100dvh - 24px);overflow-y:auto;pointer-events:auto;box-sizing:border-box;z-index:8}#inv button.kinni{position:sticky;bottom:0;z-index:1;min-height:50px;background:#c94b3a;color:#fff;font-weight:700;text-align:center}
 @media(orientation:landscape) and (max-height:500px){#inv{grid-template-columns:1fr 1fr;width:min(74vw,560px);padding:12px}#inv>b,#inv p,#inv .kinni{grid-column:1/-1;margin:0}}
 @media(max-width:700px) and (orientation:portrait){.touch #toasts{max-width:44vw;font-size:14px}.touch #toasts div{white-space:normal}.touch #toasts .huge{font-size:16px}}
@@ -102,7 +101,7 @@ body.ilmas #pmeeter{display:none}
 <div id="joy" class="pad"><i></i></div>
 <div id="pad" class="pad"><button id="bSwear">Kurat!</button><button id="bHit">Löö</button><button id="bPiss">Kuse</button><button id="bJump">Hüppa</button></div><button id="bKeti" hidden>Keti<kbd>V</kbd></button>
 <button id="suund" class="hud" hidden><i></i><span></span></button>
-<section id="menu" class="screen" inert><div class="panel"><h1>Shitbox</h1><p>Level 4: Tallinn</p>
+<section id="menu" class="screen"><div class="panel"><h1>Shitbox</h1><p>Level 4: Tallinn</p>
 <p class="wl">Kes sa oled?</p><div id="who"></div>
 <div class="row"><button id="jatka" hidden></button></div><div class="row"><button id="go">Mine linna</button></div>
 <dl class="kk"><dt>W A S D</dt><dd>Kõnni, autos gaas ja rool</dd><dt>Hiir</dt><dd>Vaata ringi, rullik suumib</dd><dt>Shift, Space</dt><dd>Jookse, hüppa</dd><dt>F, numbrid</dt><dd>Kõik nupud mis all ilmuvad</dd><dt>C</dt><dd>Pane asi käest maha</dd><dt>T / L / K</dt><dd>Telefon, ülesanded, kaart</dd><dt>G / P / V</dt><dd>Löö, kuse, keti</dd><dt>B</dt><dd>Propeller, kui sul see on</dd><dt>Sivik</dt><dd>Lennates Shift üles, Ctrl või Z alla</dd><dt>H / N</dt><dd>Signaal, ropenda, autos G raadio</dd><dt>M / Esc</dt><dd>Heli, paus</dd></dl>
