@@ -12,16 +12,17 @@ Lugu(G => {
 
   // ---------- the things in the world, made again whenever they are missing
   const mm = {}; let SILT = null, siltTekst = '';
-  const mat = c => G.mat(c), kast = (g, w, h, d, c, x, y, z, ry = 0) => { const q = G.mesh(new T.BoxGeometry(w, h, d), mat(c), x, y, z, g); q.rotation.y = ry; return q; };
+  const omad = new Map(), mat = c => omad.get(c) || omad.set(c, new T.MeshLambertMaterial({ color: c, emissive: c, emissiveIntensity: 0, flatShading: true })).get(c), kast = (g, w, h, d, c, x, y, z, ry = 0) => { const q = G.mesh(new T.BoxGeometry(w, h, d), mat(c), x, y, z, g); q.rotation.y = ry; return q; };
   const mugul = (g, x, y, z, c, s = 1, k = 0) => { const q = G.mesh(new T.SphereGeometry(.075 * s, 7, 5), mat(c), x, y, z, g); q.scale.set(1.3, .8, 1); q.rotation.y = k; return q; };
   const grupp = (nimi, fn) => { if (!mm[nimi]) { const g = new T.Group(); fn(g); G.scene.add(g); mm[nimi] = g; } return mm[nimi]; };
   const ara = nimi => { mm[nimi]?.removeFromParent(); delete mm[nimi]; };
   const sildiPilt = () => { const t = o().nimi || 'TARTUFO DI RAPLA'; if (SILT && siltTekst == t) return SILT; const c = document.createElement('canvas'); c.width = 256; c.height = 64; const g = c.getContext('2d'); g.fillStyle = '#f4ecd4'; g.fillRect(0, 0, 256, 64); g.strokeStyle = '#8a6a20'; g.lineWidth = 5; g.strokeRect(4, 4, 248, 56); g.fillStyle = '#2a1a08'; g.font = 'italic bold 26px Georgia,serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, 128, 34, 232); siltTekst = t; SILT = new T.MeshBasicMaterial({ map: new T.CanvasTexture(c) }); return SILT; };
+  const lettLk = { p: V(0, 0, 0), face: 0, w: .68, l: .38, v: 0, liik: 'sein' };
   // the sack by Ülo's stall or on its way, the stand (an upturned crate) and the tray of goods
   function asjad() {
     const x = o(), i = G.S.lugu.i;
     if (i == 0) { const g = grupp('kott', g => { G.mesh(new T.CylinderGeometry(.24, .3, .55, 9), mat(0xa8875a), 0, .28, 0, g); G.mesh(new T.CylinderGeometry(.1, .22, .14, 9), mat(0x8a6c42), 0, .6, 0, g); for (let k = 0; k < 5; k++) mugul(g, Math.sin(k * 1.9) * .34, .06, Math.cos(k * 1.9) * .34, 0xb89058, 1, k); }); if (x.kott) g.position.set(P.p.x + Math.sin(P.face) * .42, P.p.y + .55, P.p.z + Math.cos(P.face) * .42); else g.position.set(...K(...KOTT)); g.scale.setScalar(x.kott ? .7 : 1); } else ara('kott');
-    const lett = grupp('lett', g => { kast(g, 1.3, .7, .7, 0x9a7440, 0, .35, 0); for (const q of [-.66, .66]) kast(g, .04, .7, .72, 0x54361f, q, .35, 0); }); lett.position.set(...K(...LETT));
+    const lett = grupp('lett', g => { kast(g, 1.3, .7, .7, 0x9a7440, 0, .35, 0); for (const q of [-.66, .66]) kast(g, .04, .7, .72, 0x54361f, q, .35, 0); }); lett.position.set(...K(...LETT)); lettLk.p.copy(lett.position); W.liikuv.add(lettLk);
     if (x.samet && !mm.samet) { grupp('samet', g => { kast(g, 1.42, .04, .82, 0x6e1030, 0, .72, 0); kast(g, 1.42, .34, .03, 0x6e1030, 0, .55, .41); kast(g, 1.42, .34, .03, 0x6e1030, 0, .55, -.41); }); } mm.samet?.position.copy(lett.position);
     if (x.faas == 3 && mm.silt?.userData.t != x.nimi) { ara('silt'); grupp('silt', g => { const q = new T.Mesh(new T.PlaneGeometry(.62, .155), sildiPilt()); q.position.set(0, .52, .435); g.add(q); g.userData.t = x.nimi; }); } mm.silt?.position.copy(lett.position);
     const t = grupp('alus', g => { kast(g, .9, .04, .5, 0xc8ced2, 0, 0, 0); g.userData.m = []; for (let k = 0; k < 9; k++) g.userData.m.push(mugul(g, -.32 + k % 5 * .16, .07, k < 5 ? -.1 : .11, 0xb89058, 1, k)); });
@@ -41,7 +42,7 @@ Lugu(G => {
   // somebody who goes away is not waited for
   let lahkujad = [];
   function lahku(a) { if (!kaija) return; const q = kaija; q.ise = 1; lahkujad.push({ q, x: X + a[0], z: Z + a[1] }); kaija = null; kaijaK = ''; tee = null; kohal = false; }
-  function lahkub(dt) { for (const l of [...lahkujad]) { const p = l.q.p, d = Math.hypot(l.x - p.x, l.z - p.z); if (d < .3) { M.rahvasAra(l.q); lahkujad.splice(lahkujad.indexOf(l), 1); continue; } p.x += (l.x - p.x) / d * 1.6 * dt; p.z += (l.z - p.z) / d * 1.6 * dt; l.q.g.rotation.y = Math.atan2(l.x - p.x, l.z - p.z); } }
+  function lahkub(dt) { for (const l of [...lahkujad]) { const p = l.q.p, d = Math.hypot(l.x - p.x, l.z - p.z); if (d < .3) { M.rahvasAra(l.q); lahkujad.splice(lahkujad.indexOf(l), 1); continue; } p.x += (l.x - p.x) / d * 2.6 * dt; p.z += (l.z - p.z) / d * 2.6 * dt; l.q.g.rotation.y = Math.atan2(l.x - p.x, l.z - p.z); } }
 
   // ---------- stand at the crate with the camera on it
   const leti = () => { const [x, y, z] = K(LETT[0], LETT[1] - .85); M.hold({ x, y, z, face: 0, pose() { } , vaade: M.vaade(K(LETT[0] + 2.2, LETT[1] + 2.6, 2.3), K(LETT[0], LETT[1], .8), [70, 50]) }, { out: [x, y, z, 0] }); };
@@ -50,10 +51,10 @@ Lugu(G => {
   function trhv() {
     const x = o(), PW = 360; let t = 0, faas = x.faas || 0, v = [0, 0, 0, 0, 0, 0], mull = 0, vigu = 0, tekst = '', tt = 0, kt = 0;
     const ees = () => (Math.floor(t * 1.5 / (PI / 3)) % 6 + 6) % 6, kalle = () => .65 * Math.sin(t * 2.1), lubab = () => .13 + Math.min(.2, vigu * .06), utle = (s, d = 1.4) => { tekst = s; tt = d; };
-    const faasi = () => { x.faas = ++faas; vigu = 0; t = 0; G.fx('pick'); G.save(); if (faas >= 3) { M.lopp(); M.lase(); G.add(90, 'tegid kartulist itaallase'); say('P', 'üks tehtud. ülejäänud kaheksa samamoodi, silmad kinni', 2.8); } };
+    const faasi = () => { x.faas = ++faas; if (faas >= 3) x.toos = 0; vigu = 0; t = 0; G.fx('pick'); G.save(); if (faas >= 3) { M.lopp(); M.lase(); G.add(90, 'tegid kartulist itaallase'); say('P', 'üks tehtud. ülejäänud kaheksa samamoodi, silmad kinni', 2.8); } };
     const q = M.alusta({ nimi: 'trhv', joon: 1, get faas() { return faas; }, get ees() { return ees(); }, get tehtud() { return v; }, get mull() { return mull; }, get kalle() { return kalle(); },
       tick(dt) {
-        t += dt; tt -= dt; const g = document.getElementById('lmP').getContext('2d'), kiri = (s, X0, Y, sz, c = '#fff6df', al = 'center') => { g.font = `400 ${sz}px "Lilita One","Arial Black",sans-serif`; g.fillStyle = c; g.textAlign = al; g.fillText(s, X0, Y, 330); }, kk = (X0, Y, w, h, c) => { g.fillStyle = c; g.fillRect(X0, Y, w, h); };
+        t += dt; tt -= dt; const g = document.getElementById('lmP').getContext('2d'), kiri = (s, X0, Y, sz, c = '#fff6df', al = 'center', lai = 330) => { g.font = `400 ${sz}px "Lilita One","Arial Black",sans-serif`; g.fillStyle = c; g.textAlign = al; g.fillText(s, X0, Y, lai); }, kk = (X0, Y, w, h, c) => { g.fillStyle = c; g.fillRect(X0, Y, w, h); };
         g.clearRect(0, 0, PW, 170); kk(0, 0, PW, 170, '#241811ee');
         kiri(faas == 0 ? 'SAAPAVIKS: määri iga külg üks kord' : faas == 1 ? 'MULD: parajalt, mitte peenar' : 'SILT: kleebi kui on sirge', PW / 2, 24, 18, '#ffd23f');
         const cx = faas == 1 ? 130 : 180, cy = 98, ov = (c, rx, ry, a = 0) => { g.fillStyle = c; g.beginPath(); g.ellipse(cx, cy, rx, ry, a, 0, 7); g.fill(); };
@@ -64,7 +65,7 @@ Lugu(G => {
         g.restore();
         if (faas == 0) { kk(cx - 2, 46, 4, 14, '#ffd23f'); for (let k = 0; k < 6; k++) kk(132 + k * 17, 152, 13, 9, v[k] ? '#5aa84a' : '#5b4a3a'); }
         if (faas == 1) { kk(250, 40, 30, 118, '#5b4a3a'); kk(250, 158 - 118 * .8, 30, 118 * .25, '#5aa84a'); kk(244, 158 - 118 * clamp(mull, 0, 100) / 100 - 2, 42, 4, '#ffd23f'); }
-        if (faas >= 2) { g.save(); g.translate(cx, cy + 4); g.rotate(kalle()); kk(-52, -14, 104, 28, '#f4ecd4'); kiri(x.nimi || 'TARTUFO', 0, 5, 12, '#2a1a08'); g.restore(); g.strokeStyle = '#5aa84a'; g.lineWidth = 2; g.beginPath(); g.moveTo(cx - 92, cy + 4); g.lineTo(cx - 78, cy + 4); g.moveTo(cx + 78, cy + 4); g.lineTo(cx + 92, cy + 4); g.stroke(); }
+        if (faas >= 2) { g.save(); g.translate(cx, cy + 4); g.rotate(kalle()); kk(-52, -14, 104, 28, '#f4ecd4'); kiri(x.nimi || 'TARTUFO', 0, 5, 12, '#2a1a08', 'center', 94); g.restore(); g.strokeStyle = '#5aa84a'; g.lineWidth = 2; g.beginPath(); g.moveTo(cx - 92, cy + 4); g.lineTo(cx - 78, cy + 4); g.moveTo(cx + 78, cy + 4); g.lineTo(cx + 92, cy + 4); g.stroke(); }
         if (tt > 0) kiri(tekst, PW / 2, faas == 0 ? 146 : 44, 14, '#b8ff9a');
       },
       nupud: () => faas == 0 ? [['Määri viksi', () => { if (t - kt < .15) return; kt = t; const k = ees(); if (v[k]) { v[k]++; utle(uus('topelt', ['läigib nagu peigmehe king', 'see külg on juba itaallane', 'topelt viks, topelt hind'])); G.fx('hit'); return; } v[k] = 1; G.fx('swing'); if (v.every(Boolean)) faasi(); else utle(uus('viks', ['must nagu maksuamet', 'ilus. peaaegu seen', 'haiseb nagu kirikukingad', 'ära lakku'])); }]]
@@ -75,7 +76,7 @@ Lugu(G => {
   }
 
   // ---------- step 1: an idea and a sack
-  const samm = q => ({ ...q, tick(dt, t) { M.tick(dt, t); if (W.on(X, Z)) { asjad(); ULO.p.set(...K(10.9, 2)); } kond(dt); lahkub(dt); q.tick?.(dt, t); }, opts(l) { if (M.opts(l)) return; if ((!M.raagib && !P.sc) || q.alati) q.nupud?.(l); }, cont() { q.cont?.(); }, start() { q.start?.(); } });
+  const samm = q => ({ ...q, tick(dt, t) { M.tick(dt, t); if (W.on(X, Z)) { asjad(); ULO.p.set(...K(10.9, 2)); omad.forEach(m => m.emissiveIntensity = .4 * W.U.uOo.value); } kond(dt); lahkub(dt); q.tick?.(dt, t); }, opts(l) { if (M.opts(l)) return; if ((!M.raagib && !P.sc) || q.alati) q.nupud?.(l); }, cont() { q.cont?.(); }, start() { q.start?.(); } });
   const hakka = (k, l) => { if (!o()[k]) { o()[k] = 1; M.jutt(l); } };
   const kott = samm({
     id: 'kott', todo: () => o().kott ? 'vii kartulikott turuplatsi kastile' : 'onu Ülo müüb kõike muud. ka kartuleid. osta kott',
@@ -93,9 +94,9 @@ Lugu(G => {
     id: 'tee', todo: () => (o().faas || 0) < 3 ? 'tee kartulist trühvel: viks, muld, silt' : 'kata kast sametiga',
     mark: () => mk(...LETT, (o().faas || 0) < 3 ? 'TÖÖKODA' : 'SAMET'),
     start() { o().valmis = 0; }, cont() { },
-    tick() { hakka('tj', [[S0(0), 'viks on. muld on. silt on'], [S0(1), 'häbi ei ole'], [S0(0), 'seda pole retseptis']]); },
+    tick() { hakka('tj', [[S0(0), 'viks on. muld on. silt on'], [S0(1), 'häbi ei ole'], [S0(0), 'seda pole retseptis']]); if (o().toos && !M.nyyd && uni(...LETT, 4)) { leti(); trhv(); } },
     nupud(l) { const x = o(); if (!uni(...LETT, 2.6)) return;
-      if ((x.faas || 0) < 3) l.push(op('tee', x.faas ? 'Tee trühvel edasi' : 'Tee trühvel', () => { if (!x.nimi) return G.vali('Mis sildile kirjutad', NIMED.map(n => ({ label: n, fn: () => { x.nimi = n; G.save(); leti(); trhv(); } }))); leti(); trhv(); }, PEA));
+      if ((x.faas || 0) < 3) l.push(op('tee', x.faas ? 'Tee trühvel edasi' : 'Tee trühvel', () => { if (!x.nimi) return G.vali('Mis sildile kirjutad', NIMED.map(n => ({ label: n, fn: () => { x.nimi = n; x.toos = 1; G.save(); leti(); trhv(); } }))); x.toos = 1; G.save(); leti(); trhv(); }, PEA));
       else l.push(op('samet', 'Laota samet', () => { x.samet = 1; G.fx('swing'); G.add(30, 'kartul sai sametist voodi'); G.save(); M.jutt([['P', 'vanaema kardin. tema enam ei vaata'], [S0(1), 'ta vaatab. ülevalt. häbeneb']]); }, PEA)); },
     ok: () => !!o().samet && (o().faas || 0) >= 3 && !M.raagib && !M.nyyd, skip() { Object.assign(o(), { faas: 3, samet: 1, nimi: NIMED[0] }); M.lopp(); M.lase(); }
   });
@@ -120,10 +121,10 @@ Lugu(G => {
     id: 'myyk', todo: () => !praegu() ? 'kaup on müüdud. lase tal minna' : !kohal ? `seisa kasti juures, ostja tuleb (${(o().k || 0) + 1}/3)` : o().jutt ? `hoia nägu sirge: ${praegu().nimi}` : `${praegu().nimi}: ${praegu().silt}. vali õige jutt`,
     mark: () => kaija && kohal && praegu() ? [kaija.p.x, kaija.p.y + 2.1, kaija.p.z, praegu().nimi.replace(/,.*/, '').split(' ').pop().toUpperCase()] : mk(...LETT, 'LETT'),
     start() { o().k = 0; o().jutt = 0; o().naerd = 0; }, cont() { o().oeld = -1; },
-    tick() { const x = o(), Q = praegu(); if (!Q) return; if (!M.raagib && !lahkujad.length) tule(Q.nimi, Q.look, [-14, 3], [LETT[0] - .2, LETT[1] + 1.4], 2.3); if (kohal && kaija && x.oeld !== x.k && !M.raagib && !M.nyyd && uni(...LETT, 9)) { x.oeld = x.k; M.jutt([[kaija, Q.tere[0]], [kaija, Q.tere[1]]]); } },
+    tick() { const x = o(), Q = praegu(); if (!Q) return; if (!M.raagib) tule(Q.nimi, Q.look, [-11, 3], [LETT[0] - .2, LETT[1] + 1.4], 3.4); if (kohal && kaija && x.oeld !== x.k && !M.raagib && !M.nyyd && uni(...LETT, 9)) { x.oeld = x.k; M.jutt([[kaija, Q.tere[0]], [kaija, Q.tere[1]]]); } },
     nupud(l) { const x = o(), Q = praegu(); if (!Q || !kohal || !uni(...LETT, 4)) return; if (x.jutt) { l.push(op('nagu', 'Hoia nägu', nagu, PEA)); return; }
       const v = [[Q.oige[0], Q.oige[1], 1], ...Q.valed]; [1, 0, 2].map(i => (i + (x.k || 0)) % 3).forEach(i => { const [t, vastus, ok] = v[i]; if (x.vale?.includes(x.k + ':' + i)) return; l.push(op('lugu' + i, 'Ütle: ' + t, () => { say('P', t.toLowerCase(), 2.2); if (ok) { x.jutt = 1; G.save(); M.jutt([2.2, [kaija, vastus], [kaija, 'vaata mulle silma ja ütle, et see on päris']]); } else { (x.vale ||= []).push(x.k + ':' + i); G.fx('hit'); M.jutt([2.2, [kaija, vastus], [S0(x.k % 4), uus('aita', ['loe ta nägu, mitte hinnasilti', 'proovi midagi, mis talle korda läheb', 'ta pole veel läinud. jätka valetamist'])]]); } })); }); },
-    ok: () => (o().k || 0) >= 3 && !M.raagib && !lahkujad.length, skip() { o().k = 3; mine(); M.lopp(); M.lase(); }
+    ok: () => (o().k || 0) >= 3 && !M.raagib, skip() { o().k = 3; mine(); M.lopp(); M.lase(); }
   });
 
   // ---------- step 4: the market warden
@@ -141,7 +142,8 @@ Lugu(G => {
     id: 'korrapidaja', alati: true, todo: () => !o().lainud && Math.hypot(P.p.x - X, P.p.z - Z) > 40 ? 'mine turule tagasi, korrapidaja nuusib su kauba kallal' : o().lainud ? o().peit == 'kaes' ? 'vii trühvlid kasti peale tagasi' : 'korrapidaja läks. võta trühvlid peidust' : !o().peit ? 'KORRAPIDAJA TULEB. korja trühvlid kastilt' : o().peit == 'kaes' ? 'peida trühvlid: kurgitünni või pingi alla istudes' : tuli ? 'vilista, nagu oleks süda puhas' : 'oota, näo pealt ei tohi midagi näha olla',
     mark: () => { const x = o(); if (Math.hypot(P.p.x - X, P.p.z - Z) > 40) return mk(...LETT, 'TURG'); if (x.lainud) return x.peit == 'kaes' ? mk(...LETT, 'KAST') : mk(...PEIDUD[x.peit]?.slice(1, 2)[0] || LETT, 'TRÜHVLID', 1.6); if (x.peit == 'kaes') { const k = Math.hypot(P.p.x - X - TYNN[0], P.p.z - Z - TYNN[1]) < Math.hypot(P.p.x - X - PINK[0], P.p.z - Z - PINK[1]) ? 'tynn' : 'pink'; return mk(...PEIDUD[k][1], PEIDUD[k][2], 1.6); } if (!x.peit) return mk(...LETT, 'TRÜHVLID'); return kaija ? [kaija.p.x, kaija.p.y + 2.1, kaija.p.z, 'AILI'] : mk(...PEIDUD[x.peit][1], 'PEIDUS'); },
     start() { Object.assign(o(), { peit: 0, lainud: 0, vahel: 0, vilin: 0 }); }, cont() { tuli = 0; },
-    tick(dt) { const x = o(); if (x.lainud) return; if (Math.hypot(P.p.x - X, P.p.z - Z) > 40) { if (kaija) { mine(); tuli = 0; } return; } if (!kaija && !M.raagib) { tuli = 0; tule('Aili, turu korrapidaja', AILI, [-17, 4], [LETT[0] - .3, LETT[1] + 1.5], Math.max(1, 1.5 - (x.vahel || 0) * .2)); G.fx('ring'); M.jutt([[S0(1), 'KOLLANE VEST. PEIDA ÄRA'], [kaija, 'kellel siin luba on']]); }
+    tick(dt) { const x = o(); if (x.lainud) return; if (Math.hypot(P.p.x - X, P.p.z - Z) > 40) { if (kaija) { mine(); tuli = 0; } return; } if (!kaija && !M.raagib) { tuli = 0; tule('Aili, turu korrapidaja', AILI, [-17, 4], [LETT[0] - .3, LETT[1] + 1.5], 2.2 - (x.vahel || 0) * .2); G.fx('ring'); M.jutt([[S0(1), 'KOLLANE VEST. PEIDA ÄRA'], [kaija, 'kellel siin luba on']]); }
+      if (tee && x.peit && x.peit != 'kaes') tee[2] = 3.6;
       if (kohal && kaija && !tuli && !M.raagib) { tuli = 1;
         if (x.peit && x.peit != 'kaes') M.jutt([[kaija, 'mulle öeldi, et siin müüakse seeni'], ['P', 'mis seeni'], [kaija, 'sa näed välja liiga rahulik']]);
         else { x.vahel = (x.vahel || 0) + 1; if (x.vahel >= 3) { x.lainud = 1; x.peit = 'kaes'; M.jutt([[kaija, 'need on kartulid ju. ma ei viitsi'], [kaija, 'mul lõppeb tööaeg. tee mis tahad'], () => lahku([-20, -2])]); G.save(); } else { x.peit = 0; G.fx('hit'); M.jutt([[kaija, 'mis need mustad asjad on. ma võtan ühe proovi'], [kaija, 'käin tualetis ja tulen tagasi. ära liiguta'], () => mine()]); G.toast('jäid vahele. ta tuleb kohe uuesti', 'bad'); } } } },
@@ -164,7 +166,7 @@ Lugu(G => {
     id: 'kokk', todo: () => !o().praad ? 'kokk tahab trühvlit. müü talle üks' : 'ta praeb seda. lehvita praekartuli lõhn minema',
     mark: () => kaija && kohal ? [kaija.p.x, kaija.p.y + 2.1, kaija.p.z, 'KOKK'] : mk(...LETT, 'LETT'),
     start() { Object.assign(o(), { praad: 0, lehv: 0, jooks: 0 }); }, cont() { o().oeld2 = 0; if (o().lehv) o().jooks = 1; },
-    tick(dt) { const x = o(); if (!x.jooks) tule('meisterkokk Raul', RAUL, [-14, 3], [LETT[0] + 1.3, LETT[1] + 1.2], 2.4); if (kohal && !x.oeld2 && !M.raagib && uni(...LETT, 9)) { x.oeld2 = 1; if (!x.praad) M.jutt([[kaija, 'kuulsin, et siin on trühvlid'], [kaija, 'olen neid söönud kaks korda. ühe korra unes']]); }
+    tick(dt) { const x = o(); if (!x.jooks) tule('meisterkokk Raul', RAUL, [-12, 3], [LETT[0] + 1.3, LETT[1] + 1.2], 3.2); if (kohal && !x.oeld2 && !M.raagib && uni(...LETT, 9)) { x.oeld2 = 1; if (!x.praad) M.jutt([[kaija, 'kuulsin, et siin on trühvlid'], [kaija, 'olen neid söönud kaks korda. ühe korra unes']]); }
       if (x.praad) { const g = pliit(); g.position.set(...K(LETT[0] + 1.3, LETT[1] + .2)); if ((auruT -= dt) < 0 && !x.lehv) { auruT = .5; G.puff(V(g.position.x, g.position.y + .85, g.position.z), 3, 0xd8d8d0, { sp: .3, up: 1.2 }); } } },
     nupud(l) { const x = o(); if (!kohal || !uni(...LETT, 4)) return;
       if (!x.praad) l.push(op('myy', 'Müü talle trühvel (20 €)', () => { x.praad = 1; G.eur = G.S.eur + 20; G.fx('cash'); G.save(); M.jutt([[kaija, 'kakskümmend. odav'], [kaija, 'aga päris asja proovitakse kohapeal, praetult'], [S0(0), 'EI ole vaja'], [kaija, 'mul on pliit kotis. alati']]); }, PEA));
@@ -182,7 +184,7 @@ Lugu(G => {
     start() { Object.assign(o(), { punkt: 0, sees: 0, pannid: 0 }); seisab = 2; moodas = 0; }, cont() { seisab = 2.5; tunnis = 0; moodas = 0; },
     tick(dt, t) { const x = o(); if (!uni(0, 0, 60) && !P.car && !kaija) return; if (!kaija && !moodas) { const a = Math.atan2(P.p.x - X, P.p.z - Z); const koht = k => [clamp(P.p.x - X - Math.sin(a + k) * 8, -18, 16), clamp(P.p.z - Z - Math.cos(a + k) * 8, -5, 9)], vaba = [1, -1, .4, -.4, 2, -2].find(k => { const [u, v] = koht(k); return !W.hits(X + u, maa(X + u, Z + v) + .2, Z + v, .3, 1.2); }); tule('meisterkokk Raul', RAUL, koht(vaba ?? 1), [0, 0]); tee = null; seisab = Math.max(seisab, 2); M.jutt([[kaija, 'TULE SIIA, TRÜHVEL']]); }
       if (!pann && kaija) { pann = new T.Group(); G.mesh(new T.CylinderGeometry(.19, .16, .06, 12), mat(0x1c1c20), 0, 0, 0, pann); kast(pann, .05, .04, .32, 0x1c1c20, 0, 0, -.3); G.scene.add(pann); }
-      if (!kaija) return; const p = kaija.p; seisab -= dt;
+      if (pann) pann.visible = !!kaija; if (!kaija) return; const p = kaija.p; seisab -= dt;
       if (!x.sees) { const d = Math.hypot(P.p.x - p.x, P.p.z - p.z), a = Math.atan2(P.p.x - p.x, P.p.z - p.z); if (seisab <= 0 && d > .9) { const v = Math.max(1.6, 2.9 - (x.pannid || 0) * .45) * dt; for (const k of [0, .8, -.8, 1.6, -1.6]) { const nx = p.x + Math.sin(a + k) * v, nz = p.z + Math.cos(a + k) * v; if (!W.hits(nx, maa(nx, nz) + .2, nz, .25, 1.2)) { p.x = nx; p.z = nz; p.y = maa(nx, nz); break; } } } kaija.g.rotation.y = a;
         if (d < 1.15 && seisab <= 0 && !P.car) { seisab = 3; x.pannid = (x.pannid || 0) + 1; G.fx('hit'); G.puff(V(P.p.x, P.p.y + 1.4, P.p.z), 14, 0xffe060, { sp: 2 }); say(kaija, uus('pann', ['PANN', 'see oli Piemonte tervitus', 'ja see on kuumuse eest']), 2); say('P', uus('ai', ['ai mu kukal', 'see oli teflon', 'ma maksan ühe euro tagasi']), 2.2); }
         else if (seisab <= 0 && (laks -= dt) < 0) { laks = 4.5; say(kaija, uus('huud', ['ma praen SU ära', 'kakskümmend eurot, sa vorst', 'Rosalindat pole olemas', 'ma kirjutan sellest toidublogisse']), 2.2); }
@@ -199,6 +201,6 @@ Lugu(G => {
   return {
     id: 'rapla_kartul', nimi: 'Itaalia trühvlid',
     sammud: [kott, teo, myyk, korra, kokk, jooks],
-    lopp() { M.kinni(); for (const k of Object.keys(mm)) ara(k); pann?.removeFromParent(); pann = null; kaija = null; kaijaK = ''; tee = null; kohal = false; lahkujad = []; SILT?.map.dispose(); SILT?.dispose(); SILT = null; tuli = tunnis = moodas = 0; }
+    lopp() { M.kinni(); for (const k of Object.keys(mm)) ara(k); W.liikuv.delete(lettLk); omad.forEach(m => m.dispose()); omad.clear(); pann?.removeFromParent(); pann = null; kaija = null; kaijaK = ''; tee = null; kohal = false; lahkujad = []; SILT?.map.dispose(); SILT?.dispose(); SILT = null; tuli = tunnis = moodas = 0; }
   };
 });

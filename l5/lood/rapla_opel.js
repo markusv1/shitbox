@@ -13,7 +13,7 @@ Lugu(G => {
 
   // ---------- the car: it stands and rolls where the story says, along Pastoraadi tn
   const TEE = [[3660, 46797], [3682, 46796], [3716, 46796], [3739, 46794], [3778, 46791]];
-  const punkt = s => { if (s < 0) return [TEE[0][0] + s, TEE[0][1]]; for (let i = 1; i < TEE.length; i++) { const [a, b] = TEE[i - 1], [c, d] = TEE[i], l = Math.hypot(c - a, d - b); if (s <= l || i == TEE.length - 1) return [a + (c - a) * s / l, b + (d - b) * s / l]; s -= l; } };
+  const punkt = m => { let s = m + (o().s0 || 0); if (s < 0) return [TEE[0][0] + s, TEE[0][1]]; for (let i = 1; i < TEE.length; i++) { const [a, b] = TEE[i - 1], [c, d] = TEE[i], l = Math.hypot(c - a, d - b); if (s <= l || i == TEE.length - 1) return [a + (c - a) * s / l, b + (d - b) * s / l]; s -= l; } };
   const maa = (x, z) => W.support(x, z, W.ground(x, z) + 1.5);
   const praegu = () => G.S.lugu.i < 2 ? o().m || 0 : o().s ?? o().m ?? 0;
   const opel = () => G.autod.find(q => q.id == 'opel') || G.car;
@@ -90,7 +90,7 @@ Lugu(G => {
     id: 'voti',
     todo: () => !o().k ? 'mine juhiukse juurde ja ütle, et keerataks' : 'mine nina juurde ja löö kapotile',
     mark: () => M.raagib ? mk(0, .5, 2.6, 'OPEL') : !o().k ? mk(...UKS, 2, 'JUHIUKS') : mk(...NINA, 1.6, 'KAPOTT'),
-    start() { Object.assign(o(), { k: 0, m: 0, viga: 0 }); this.cont(); M.jutt([[V(), K().alg], [muu(0), 'sa said roolis juba eile magada'], ['geg', 'mina istun ees. vajutan asju']]); },
+    start() { const c = opel(), s0 = clamp(c.p.x - TEE[0][0], -6, 25); Object.assign(o(), { k: 0, m: 0, viga: 0, s0: Math.hypot(c.p.x - TEE[0][0] - s0, c.p.z - TEE[0][1]) < 7 ? s0 : 0 }); this.cont(); G.fx('crank'); G.puff(G.V(c.p.x, c.p.y + 1, c.p.z), 14, 0x55585e, { sp: 1.2, up: 1.6, g: -.4, s: .14, life: 1.6 }); M.jutt([[V(), K().alg], [muu(0), 'sa said roolis juba eile magada'], ['geg', 'mina istun ees. vajutan asju']]); },
     cont() { G.varu.rahu = G.varu.vait = true; },
     tick(dt) { paika(dt); rahvas('seis'); tokk(false); },
     opts(l) {
