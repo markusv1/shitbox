@@ -18,7 +18,7 @@ module.exports = { who: 'kerb', mang: () => {
       if (nyyd()) return mang(T, G);
       for (const q of ['pel:karju', 'pel:teine', 'pel:blokk', 'pel:edasi', 'pel:pigista']) if (T.vajuta(q)) return T.oota(.5);
       const s = G.lugu.nyyd?.id, x = G.S.lugu?.o; if (!x) return;
-      if (s == 'saba') { if (T.vajuta('pel:kohale')) return; return T.oota(1); }
+      if (s == 'saba') { if (T.vajuta('pel:kohale')) return; if (T.vajuta('pel:tants')) return mang(T, G); return T.oota(1); }
       if (s == 'uksed') { if (!x.hoidja) { await T.margile(); T.vajuta('pel:hoidja') || T.vajuta('pel:kohale'); return T.oota(1); } if (!G.G.looMark()) return T.oota(1); await T.margile(); if (T.vajuta(/^pel:(magaja|paber|kapp)$/)) await mang(T, G); return T.oota(1); }
       if (s == 'nipid') { if (T.vajuta('pel:kohale')) return T.oota(.5); if (T.vajuta('pel:olu') || T.vajuta('pel:abi') || T.vajuta('pel:raputa') || T.vajuta('pel:trygi')) await mang(T, G); return T.oota(1); }
       if (s == 'sees') { if (T.vajuta('pel:aim') || T.vajuta('pel:sisse')) return mang(T, G); if (x.tyhi < 1) await T.margile(); return T.oota(1); }
