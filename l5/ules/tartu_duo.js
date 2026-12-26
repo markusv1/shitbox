@@ -1,0 +1,1 @@
+Ules({ id: 'tartu_duo', nimi: 'Öine trenn Duos', koht: [117064.9, 0, 113372.0], r: 3, toas: 'tartu_duo:trenn', ruumis: [1.2, -1.8], nupp: 'Alusta öist trenni', todo: 'Duo loftide jõusaalis: purjus peaga tõsta, naabrid magavad', tasu: 80, korda: true, vaja: ['lovi_mang'] });

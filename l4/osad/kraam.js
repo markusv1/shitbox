@@ -62,7 +62,7 @@
   Osa(G => {
     const W = G.W, P = G.P, varu = G.varu, l = [], lahtrid = new Map(), tehtud = new Set(), g = new T.Group(); G.scene.add(g); let mat = null, net = {}, f0 = null, kt = 0, kaevatud = 0, lyyk0 = null, loob = null, sihtA = null, heliT = {}, S0 = null;
     const st = () => G.S.kraam ||= { taara: 0, joodud: 0, varavad: 0, korvid: 0 }, MAHUB = 40;
-    const vaikne = () => !!(varu.seltskond?.vaikne || varu.rahu || varu.vaikus);
+    const vaikne = () => !!varu.puha?.();
     const fx = (n, gap = .12) => { if (n && !(heliT[n] > G.t)) { heliT[n] = G.t + gap; G.fx(n); } };
     let utlesT = 0, tuviT = 0; const yt = (kes, list, s = 2.4) => { if (utlesT > G.t || G.says.length > 1) return; const JP = G.varu.jutupaus, rida = JP ? JP.uus(list) : pick(list); if (!rida) return; utlesT = G.t + (JP ? 9 : 2.2); G.say(kes, rida, s); }; // bumped by accident: not again at once, not the same for ten minutes
     const linnas = (x, z, y) => G.support(x, z, y + .35, P.f);

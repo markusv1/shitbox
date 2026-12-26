@@ -1,0 +1,1 @@
+Ules({ id: 'tartu_ruutlioo', nimi: 'Rüütli kihlveod', koht: [117170.2, 0, 113536.3], r: 5, nupp: 'Alusta kihlvedude ööd', todo: 'poisid tahavad kihla vedada. kaine peaga ei taha keegi', tasu: 60, korda: true, vaja: ['lovi_mang'] });
