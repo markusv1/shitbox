@@ -1,7 +1,7 @@
 // Monday morning in front of Kolm Lõvi: everybody is still drunk and has to be at work by nine. Wake them, find what each of them has lost on the way, bring them to the hospital, to the site, to the two offices, past the police.
 // S.lugu.o: arkas ids awake, kaasas ids whose thing is found, viidud ids delivered, aeg seconds gone, siht what the arrow shows, reid the police 0 not yet, 1 waiting, 2 over. The last one is the player himself, or Torja.
 {
-  const T = THREE, PI = Math.PI, H = PI / 2, AEG = 600, NIMI = { boge: 'Boge', vargas: 'Alx', euro: 'Kak', habe: 'Torja', kerb: 'Kerb' };
+  const T = THREE, PI = Math.PI, H = PI / 2, AEG = 600, OMA = { habe: 'Torja', kerb: 'Kerbi', euro: 'Kaki', vargas: 'Alxi', boge: 'Boge', geg: 'Gregi' }, NIMI = { boge: 'Boge', vargas: 'Alx', euro: 'Kak', habe: 'Torja', kerb: 'Kerb' };
   const TOO = { boge: { x: 884, z: 39.3, uks: [894.5, 46.5], n: 'Haigla', kuhu: 'Boge haiglasse', ajab: 'Viska Boge haigla ette' }, vargas: { x: 124.9, z: -2057, uks: [121, -2051], n: 'Alxi boss', kuhu: 'Alx bossi kaubikusse', ajab: 'Anna Alx bossile üle' }, euro: { x: 866.3, z: -1406, uks: [861.6, -1396.8], n: 'KPMÕGG', kuhu: 'Kak kontorisse', ajab: 'Veereta Kak välja' }, habe: { x: 783.1, z: -1049.3, uks: [789.4, -1065], n: 'Onnof', kuhu: 'Torja Onnofisse', ajab: 'Lase Torja välja' } };
   const ASI = {
     boge: { n: 'valge kittel', x: 900.1, z: -300, saa: 'Võta valge kittel', leid: 'kittel rippus foori küljes. foor oli arst', jah: 'ma olen jälle doktor. kes on haige, käsi püsti', ei: ['mul on lina', 'võtsin Kolmest Lõvist laudlina. sellel on kaste, ütlen et veri'] },
@@ -39,7 +39,7 @@
 
     // ---------- 2: the drive
     const vedu = {
-      id: 'vedu', todo: () => { const k = NELI.filter(id => !(o().kaasas || []).includes(id) && (id == viimane() || viia().includes(id))).map(id => ASI[id].n), v = viia(); return `Kell ${kellT()}. ` + (politsei ? 'politsei ootab, peatu' : v.length ? `vii tööle: ${v.map(id => NIMI[id]).join(', ')}, siis ${viimane() == G.who ? 'ise' : NIMI[viimane()]}` : `viimasena: ${TOO[viimane()].kuhu}`) + (k.length ? `. kadunud: ${k.join(', ')}` : ''); },
+      id: 'vedu', todo: () => { const k = NELI.filter(id => !(o().kaasas || []).includes(id) && (id == viimane() || viia().includes(id))).map(id => ASI[id].n), v = viia(); return `Kell ${kellT()}. ` + (politsei ? 'politsei ootab, peatu' : v.length ? `vii tööle: ${v.map(id => OMA[id]).join(', ')}, siis ${viimane() == G.who ? 'ise' : NIMI[viimane()]}` : `viimasena: ${TOO[viimane()].kuhu}`) + (k.length ? `. kadunud: ${k.join(', ')}` : ''); },
       mark() { if (politsei) return [politsei.m.p.x, politsei.m.p.y + 2.5, politsei.m.p.z, 'politsei']; const q = siht(); return q && [q.x, (W.on(q.x, q.z) ? W.ground(q.x, q.z) : P.p.y) + 4, q.z, q.n]; },
       start() { algus(); G.toast('KÕIK ÜHEKSAKS TÖÖLE', 'huge'); }, cont() { algus(); for (const id of o().viidud || []) peida(id); paljas(); dest = ''; polT = 8; },
       tick(dt, t) {

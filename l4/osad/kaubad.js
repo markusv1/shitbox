@@ -1,7 +1,7 @@
 // Funny things to buy: one table, a rack "KRAAM" in shops, petrol stations, stations and markets, a shopping bag, and every thing does something. Alx and meekook is a chapter of its own.
 // For others: G.varu.kaubad = { tabel, anna(k) into the hand or the bag, on(k) carried, votaUks(k), mudel(k), soob(k) Alx eats it whole }, always called with ?. . State in S.kaubad.
 {
-  const R = s => s.trim().split(/\s*\|\s*/), PI = Math.PI, NIMI = { habe: 'Torja', kerb: 'Kerb', euro: 'Kak', vargas: 'Alx', boge: 'Boge', geg: 'Greg' }, KELE = { habe: 'Torjale', kerb: 'Kerbile', euro: 'Kakile', vargas: 'Alxile', boge: 'Bogele', geg: 'Gregile' };
+  const R = s => s.trim().split(/\s*\|\s*/), PI = Math.PI, OMA = { habe: 'Torja', kerb: 'Kerbi', euro: 'Kaki', vargas: 'Alxi', boge: 'Boge', geg: 'Gregi' }, NIMI = { habe: 'Torja', kerb: 'Kerb', euro: 'Kak', vargas: 'Alx', boge: 'Boge', geg: 'Greg' }, KELE = { habe: 'Torjale', kerb: 'Kerbile', euro: 'Kakile', vargas: 'Alxile', boge: 'Bogele', geg: 'Gregile' };
 
   // [key, name, partitive, price, kind: s eat, k wear, t tool; shape, colour, second colour, button (t/k: what one does), look line, lines when used, line of the one it is done to, sobers / wear slot]
   const TABEL = [
@@ -203,7 +203,7 @@
     function muud(k) {
       const q = K5(k); if (!q) return; const l = [], f = sobrad(3.2)[0], i = inimene(2.2);
       if ((q.liik != 's' || !f) && !(k == MEEK && G.S.lugu?.id == 'meekook')) l.push({ label: q.nupp, fn: () => kasutaIse(k) });
-      if (f) l.push({ label: `Anna ${KELE[f.id]}`, fn: () => anna(f, k) }); if (f && q.liik == 't' && q.id != 'loto') l.push({ label: `Proovi ${NIMI[f.id]} peal`, fn: () => kasutaPeal(f, k, 1) });
+      if (f) l.push({ label: `Anna ${KELE[f.id]}`, fn: () => anna(f, k) }); if (f && q.liik == 't' && q.id != 'loto') l.push({ label: `Proovi ${OMA[f.id]} peal`, fn: () => kasutaPeal(f, k, 1) });
       if (i) l.push({ label: q.liik == 's' ? 'Paku võõrale' : 'Proovi võõra peal', fn: () => kasutaPeal(i, k) });
       l.push({ label: 'Viska minema', fn: () => viska(k) }, { label: 'Pane siia maha', fn: () => pane(k) });
       if (J().kott.length < 8) l.push({ label: 'Pane kilekotti', fn: () => { J().kott.push(k); sea(null); G.fx('pick'); } });

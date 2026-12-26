@@ -5,7 +5,7 @@ Lugu(G => {
   // the frame of the street (kohad/tartu_ruutli.js): +z towards the square, +x east
   const X0 = 117178.2, Z0 = 113560, A = .351, C = Math.cos(A), S = Math.sin(A), L = (x, z) => [X0 + x * C + z * S, Z0 - x * S + z * C], maa = (x, z) => G.W.ground(...L(x, z)), Y = (x, z, y = 0) => { const [X, Z] = L(x, z); return [X, G.W.ground(X, Z) + y, Z]; };
   const ida = z => z < 9.7 ? 4.65 : 4.6 - (z - 9.7) / 23 * .8, dist = (x, z) => Math.hypot(P.p.x - L(x, z)[0], P.p.z - L(x, z)[1]);
-  const NIMI = { geg: 'Greg', habe: 'Torja', boge: 'Boge', vargas: 'Alx', euro: 'Kak', kerb: 'Kerb' }, poisid = () => G.crew.filter(g => g.id != G.who), leia = (...ids) => { for (const id of ids) { const g = poisid().find(g => g.id == id); if (g) return g; } };
+  const OMA = { habe: 'Torja', kerb: 'Kerbi', euro: 'Kaki', vargas: 'Alxi', boge: 'Boge', geg: 'Gregi' }, NIMI = { geg: 'Greg', habe: 'Torja', boge: 'Boge', vargas: 'Alx', euro: 'Kak', kerb: 'Kerb' }, poisid = () => G.crew.filter(g => g.id != G.who), leia = (...ids) => { for (const id of ids) { const g = poisid().find(g => g.id == id); if (g) return g; } };
   const ROLL = () => { const soitja = leia('kerb', 'boge'), luk = poisid().filter(g => g !== soitja), v = [leia('habe', 'euro'), null, null]; v[1] = luk.find(g => g !== v[0]); v[2] = luk.find(g => g !== v[0] && g !== v[1]); return { soitja, lykkaja: v[0], vastane: v[1], kohtunik: v[2] }; };
 
   // ---------- friends where the story wants them: get() -> [x, z, heading, height] in the street
@@ -109,7 +109,7 @@ Lugu(G => {
     return q;
   }
   const karuSamm = samm('karu', {
-    todo: () => `käruralli: lükka ${NIMI[ROLL().soitja.id]} alla tünnini ja tagasi, enne teist käru`, koht: [.9, -26.6], nupp: () => 'Haara kärust kinni',
+    todo: () => `käruralli: lükka ${OMA[ROLL().soitja.id]} alla tünnini ja tagasi, enne teist käru`, koht: [.9, -26.6], nupp: () => 'Haara kärust kinni',
     paigal() { if (o().f == 'enne') kasOota(); else seis([[-1.6, -4, 2.4], [1.2, -4.4, -2.6], [-.3, -3, PI], [2, -6.4, -1.4]]); }, mang: ralli
   });
 
