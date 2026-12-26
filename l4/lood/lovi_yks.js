@@ -33,7 +33,7 @@ Lugu(G => {
   const veel = {
     id: 'veel', todo() { const x = o(), q = leia(x.nyyd); if (!KL()) return 'mine baari tagasi, jakk jäi sinna'; if (x.kannab) return 'vii klaas Peebule tagatuppa, ära loksuta'; if (q) return q.otsi ? 'otsi Antsu hambad üles' : (q.nupp || 'Püüa').replace(/^./, c => c.toLowerCase()); return `üks ${YKS()} on joodud (${x.n}). mine koju`; },
     mark() { const x = o(), q = leia(x.nyyd); if (!KL()) return uksMark(); if (x.kannab) return koht3(-9.9, -1.3, 1.5, 'Peep'); if (q?.kus && !oodatud) return koht3(...q.kus, 1.6, q.nimi); return q ? null : koht3(0, -2.4, 1.6, 'koju'); },
-    start() { sees = 0; }, cont() { sees = 0; oodatud = 0; const x = o(); if (x.nyyd == 'elekter') pime = 1; if (x.kannab && S().hand != 'lm_tais') { x.kannab = 0; } if (leia(x.nyyd)?.nupp === 0) { x.l.pop(); x.nyyd = null; } },
+    start() { sees = 0; }, cont() { sees = 0; oodatud = 0; const x = o(); if (x.nyyd == 'elekter') pime = 1; if (x.kannab && S().hand != 'lm_tais') { x.kannab = 0; } if (leia(x.nyyd)?.nupp === 0) { x.l.pop(); x.nyyd = null; } if (x.nyyd == 'hambad') x.ots &= ~(1 << x.peidus); },
     tick(dt, t) {
       if (!M) return; M.elab = 1; const L = KL(), x = o(); if (L && x.kannab) G.item.lm_tais ||= { n: 'ääreni täis klaas', jaab: 1, make: () => L.klaas(1) }; M.tick(dt, t); valgus(dt); if (x.kannab && L) { const v = Math.hypot(P.v.x, P.v.z); x.loks = Math.max(0, (x.loks || 0) + (v > 4.2 ? dt * 1.6 : -dt * .12)); if (x.loks > 1.6) { x.loks = 0; G.puff(V(P.p.x, P.p.y + 1.2, P.p.z), 14, 0xe0a040, { sp: 1.5, up: 2 }); x.kannab = 0; G.setHand(null); G.toast('pool klaasi läks sülle, tule uue järele', 'bad'); G.say(L.rahvas.peep, 'KÕNNI, ära jookse. see on male, mitte korvpall', 2.8); } }
     },
