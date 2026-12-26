@@ -99,9 +99,9 @@ Lugu(G => {
     tick(dt, t) { M.elab = 1; kandikItem(); lauda(1); M.tick(dt, t); const x = o(); if (x.f == 2 && KL() && Math.hypot(P.v.x, P.v.z) > 4.3) { sorin += dt; if (sorin > .7) { sorin = 0; x.valas++; G.puff(V(P.p.x + Math.sin(P.face) * .4, P.p.y + 1.1, P.p.z + Math.cos(P.face) * .4), 8, 0xe0a040, { sp: 1, up: 1 }); G.toast(uus('valab', ['õlu läks põrandale, põrand rõõmustab', 'aeglasemalt, vaht jääb maha', 'üks pits hüppas ise alla', 'kandik on nüüd kergem']), 'bad'); } } },
     opts(l) {
       const L = KL(), x = o(); if (M.opts(l) || !L) return; if (kuulab) { l.push(opS('kordab', 'Mis sa ütlesid', () => { kuulab = 0; M.siltAra(); this.kysi(L); })); return; }
-      if (P.sc) return; if (x.f == 0 && ligi(-2.2, -2.2, 2)) l.unshift(op('kysi', 'Küsi mida kes tahab', () => this.kysi(L)));
+      if (P.sc) return; if (x.f == 0 && ligi(-3, -2.2, 2.4)) l.unshift(op('kysi', 'Küsi mida kes tahab', () => this.kysi(L)));
       if (x.f == 1 && ligi(3.4, -5.05, 1.5)) l.unshift(op('telli', 'Telli ring', () => { const T2 = x.tell; M.hold({ ...L.tee([3.35, -5.05, PI / 2], L.F), vaade: M.vaade(R3(2.2, L.F + 1.8, -4.2), R3(4.9, L.F + 1.25, -5.1), [72, 52]) }); M.kandik({ kes: T2.map(q => [q[0], NIMI[q[0]]]), valik: VALIK[x.r], kysi: n => 'mis ' + KELE[Object.keys(NIMI).find(k => NIMI[k] == n)], lopp(s) { x.sain = s; x.f = 2; x.valas = 0; M.lase(); G.setHand('lm_kandik'); G.fx('cash'); say(L.rahvas.galja, uus('galja', ['tahvlile. tahvel saab otsa', 'kandik tagasi, eelmise kandiku tõi politsei', 'ära jookse, sa ei ole kelner, sa oled probleem']), 2.8); G.save(); } }); }));
-      if (x.f == 2 && ligi(-2.6, -2.6, 2.1)) l.unshift(op('anna', 'Anna joogid laua peale', () => this.anna(L)));
+      if (x.f == 2 && ligi(-3, -2.3, 2.4)) l.unshift(op('anna', 'Anna joogid laua peale', () => this.anna(L)));
     },
     kysi(L) { const x = o(); if (!x.tell) x.tell = koosta(x.r); istu(L); kuulab = 1; const l = x.tell, esim = x.enne != x.r; x.enne = x.r; M.jutt([...(esim ? RING[x.r].enne.map((e, i) => [muud()[(i + x.r) % 4], e]) : []), ...l.flatMap(([id, , t]) => [() => { M.silt(t, NIMI[id]); say(id, t, 2); }, 2.1]), () => { M.siltAra(); kuulab = 0; x.f = 1; M.lase(); say('P', ['kolm asja, see on lihtne', 'neli, kordan endale: neli', 'viis. mu pea on neljane'][x.r], 2.4); G.save(); }]); },
     anna(L) {
