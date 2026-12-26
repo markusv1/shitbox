@@ -140,3 +140,9 @@ All ten finished by hand, day and night, no dead end; faults sent to the mission
 | times from the start button: heinarull ~6, kartul ~6.5, simman ~6.4, driven train 8-9 min | fa8998c8, 062109c9 | estimates |
 | driven train whole, shake and wrap buttons, truffles after Jätka | 062109c9 | GO |
 | word for the final candidate (Tallinn-only changes not covered) | 20c177cf | GO |
+
+## versioon-29 (82c17f60), Rapla, #test
+
+| check | result |
+| --- | --- |
+| opel to the end, kell card, ujumine shirt, train text after the jump | all four repairs hold, no dead end; kell, ujumine and rong played part way |
