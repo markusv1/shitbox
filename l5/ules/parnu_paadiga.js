@@ -1,0 +1,2 @@
+// Nobody has a ticket: from the jetty of Sääsesaare (l5/kohad/parnu_bungalo.js) to the festival by rubber boat, in from the sea. The story is l5/lood/parnu_paadiga.js.
+Ules({ id: 'parnu_paadiga', nimi: 'Piletita festivalile', koht: [-15260.4, .55, 139257.8], r: 5, nupp: 'Alusta mereretke', todo: 'bungalo silla otsast: kummipaadiga festivalile, piletit pole kellelgi', tasu: 90, korda: true, vaja: ['lovi_mang'] });
