@@ -161,7 +161,7 @@ Lugu(G => {
   });
 
   // ---------- 3. getting rid of the ones ahead
-  let vihane = 0, jookseb = [], abiPooleli = 0;
+  let vihane = 0, jookseb = [], abiPooleli = 0, raputan = 0;
   // somebody leaves the queue and walks off
   const minema = (n, x, z) => { for (let i = 0; i < n && o().ees > 0; i++) { const q = jono.shift(); o().ees--; o().kaik = (o().kaik || 0) + 1; if (q) jookseb.push({ q, x, z: z + i, t: 0 }); } };
   const KYS = [['mis juhtus?', 'seal sees on inimene, sinine', 'ma ei tea, ma tulin ise ka pissile'], ['kas te olete üldse arst?', 'ma olen vestiga, küsimusi ei ole', 'ma vaatasin kord ühte sarja'], ['mis diagnoos on?', 'äge kemmerg, nakkav', 'tal on lihtsalt kurb']];
@@ -172,7 +172,7 @@ Lugu(G => {
     todo: () => o().ees > 0 ? `${o().ees} veel ees. saa neist lahti: ${[!o().olu && 'õllevale', !o().purk && 'purk', !o().abi && 'kiirabi'].filter(Boolean).join(', ') || 'trügi'}` : 'saba on sinu',
     mark: () => M.nyyd ? null : mk(...slot(o().ees), 2.3, 'SINU KOHT'),
     start() { this.cont(); o().hoidja = 0; o().ees = Math.max(4, Math.min(5, o().ees)); M.jutt([muu('habe', 'uksed on korras, aga need eespool ei ole'), muu('euro', 'ausalt seista on kõige kallim'), muu('kerb', 'mul on kolm plaani. kaks on kuriteod')]); },
-    cont() { G.varu.rahu = true; vihane = 0; jookseb = []; kaik = null; const h = hoidja(); if (h?.own?.koht == 'saba') M.vabaks(h); },
+    cont() { G.varu.rahu = true; vihane = 0; raputan = 0; jookseb = []; kaik = null; const h = hoidja(); if (h?.own?.koht == 'saba') M.vabaks(h); },
     tick(dt) {
       const x = o(); seisavad(true); poisTikk(dt); loba(dt); if (x.magaja) magaja(); F().uks(1, 1); F().uks(4, x.kapp ? 1 : 0);
       for (let i = jookseb.length - 1; i >= 0; i--) { const j = jookseb[i]; j.t += dt; if (kond(j.q, j.x, j.z, dt, 3.4) || j.t > 6) { M.rahvasAra(j.q); jookseb.splice(i, 1); } }
@@ -185,8 +185,8 @@ Lugu(G => {
       if (!lahi(...slot(x.ees), 3.5)) { if (!P.sc) l.push(op('kohale', 'Mine oma kohale', kohale)); return; }
       if (vihane > 0 || x.ees <= 0) return;
       if (!x.olu) l.push(op('olu', 'Valeta: baaris tasuta õlu', () => M.noel({ nimi: 'ÜTLE USUTAVA NÄOGA', nupp: 'Karju', mitu: 1, laius: .2 + vead('olu') * .14, valja: 'Ära veel', lopp(h, i, loobus) { if (loobus) return; if (!h && vead('olu') < 3) { viga('olu'); o().pois = Math.min(99, o().pois + 5); say('P', 'baaris... on... midagi... tasuta', 2.4); M.siis(1.5, () => say(pick(hulk()) || kaaslane(), uus('eiusu', ['tasuta asju pole, ma olen abielus', 'su silm tõmbleb', 'kui oleks, siis sa oleks juba seal']), 2.6)); return; } x.olu = 1; say('P', 'BAARIS JAGATAKSE TASUTA ÕLUT', 2.4); G.fx('boing'); minema(2, 27, 5); G.add(50, 'kaks jooksid baari poole'); M.siis(9, () => { if (!G.S.lugu || G.lugu1?.sammud[G.S.lugu.i] !== nipid || x.ees <= 0) return; if (inim('vihane', 'petetud Sass', { top: 0xc8463c, age: 44, belly: 1.3, beard: 1 }, 27, -9)) { vihane = 10; say(lisad.vihane, 'SEAL POLE MIDAGI TASUTA', 3); G.toast('petetud tuleb tagasi', 'bad'); } }); } })));
-      if (!x.purk) { l.push(op('purk', 'Anna eesmisele terve purk', () => { x.purk = 1; G.fx('pick'); minema(1, 24, -9); G.add(40, 'altkäemaks vastu võetud'); M.jutt([['P', 'purk sulle, koht mulle'], () => say(dum(24, -9.5), 'aus diil. ma pissin purki tagasi', 2.8)]); }));
-        l.push(op('raputa', 'Raputa purki enne andmist', () => { x.purk = 1; G.fx('swing'); M.toon(200, .8, .12, 'sawtooth', 0, 900); const [u, v] = slot(Math.max(0, x.ees - 1)), ise = Math.random() < .4; M.siis(.8, () => { G.fx('splash'); G.puff(ise ? P.p.clone().setY(P.p.y + 1.4) : wp(u, v, 1.6), 30, 0xf4e8b0, { sp: 3, up: 3, s: .09 }); minema(1, 2, 26); if (ise) x.pois = Math.min(99, x.pois + 12); G.add(ise ? 30 : 60, ise ? 'purk lendas lõhki, mõlema näkku' : 'ta läks merre näost vahtu pesema'); say(dum(u, v, 1.7), 'AI MU SILM. ma lähen merre', 2.6); M.siis(1.8, () => say(ise ? 'P' : kaaslane(), ise ? 'ja nüüd tahan veel rohkem pissida' : 'purk üks, inimene null', 2.4)); }); })); }
+      if (!x.purk && !raputan) { l.push(op('purk', 'Anna eesmisele terve purk', () => { x.purk = 1; G.fx('pick'); minema(1, 24, -9); G.add(40, 'altkäemaks vastu võetud'); M.jutt([['P', 'purk sulle, koht mulle'], () => say(dum(24, -9.5), 'aus diil. ma pissin purki tagasi', 2.8)]); }));
+        l.push(op('raputa', 'Raputa purki enne andmist', () => { raputan = 1; G.fx('swing'); M.toon(200, .8, .12, 'sawtooth', 0, 900); const [u, v] = slot(Math.max(0, x.ees - 1)), ise = Math.random() < .4; M.siis(.8, () => { x.purk = 1; raputan = 0; G.fx('splash'); G.puff(ise ? P.p.clone().setY(P.p.y + 1.4) : wp(u, v, 1.6), 30, 0xf4e8b0, { sp: 3, up: 3, s: .09 }); minema(1, 2, 26); if (ise) x.pois = Math.min(99, x.pois + 12); G.add(ise ? 30 : 60, ise ? 'purk lendas lõhki, mõlema näkku' : 'ta läks merre näost vahtu pesema'); say(dum(u, v, 1.7), 'AI MU SILM. ma lähen merre', 2.6); M.siis(1.8, () => say(ise ? 'P' : kaaslane(), ise ? 'ja nüüd tahan veel rohkem pissida' : 'purk üks, inimene null', 2.4)); G.save(); }); })); }
       if (!x.abi && x.vest) l.push(op('abi', 'Mängi kiirabi', vale));
       if (x.olu && x.purk && x.abi && x.ees > 0) l.push(op('trygi', 'Trügi niisama ette', () => { minema(1, 20, -10); G.fx('hit'); say('P', 'vabandust, ma olen siin sündinud', 2.4); }));
     },
