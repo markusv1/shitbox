@@ -55,7 +55,7 @@
       kukT -= dt; if (d > 48 && vaba && P.ground && !(P.komist > 0) && kukT < 0 && Math.random() < dt * .045 * (d > 62 ? 1.6 : 1)) { kukT = 9; kukub('kukkus', 3); }
     }
 
-    varu.elu = { viga, ravi, taob, pinge: n => lisaS(n), lahe: n => lisaS(-n), soo, slur, heli(n) { if (n == 'gulp' && G.S.mode == 'play' && G.t - viimS > .8) { viimS = G.t; soo(7); } } };
+    varu.elu = { viga, ravi, taob, virgus: () => { viimK = G.S.kell; /* the hours of a blackout are not sleep */ }, pinge: n => lisaS(n), lahe: n => lisaS(-n), soo, slur, heli(n) { if (n == 'gulp' && G.S.mode == 'play' && G.t - viimS > .8) { viimS = G.t; soo(7); } } };
     const algab = () => { const s = S0 = G.S; for (const [k, v] of [['health', 100], ['stress', 20]]) if (!Number.isFinite(s[k])) s[k] = v; (s.elu ||= {}).surmi ||= 0; saadud = s.kaklus?.saadud || 0; joodud = s.joodud || 0; loodud = s.kaklus?.n || 0; vihje = {}; algas = 0; karjeT = jututT = -9; lang = {}; pakk = null; viimK = s.kell; viimD = viimS = 0; pakT = 14; naerT = 20; halbT = soit = 0; };
     return {
       id: 'elu', seesKa: 1, ilmaKa: 1, fresh: () => ({ surmi: 0 }), start: algab, cont: algab, karje() { if (G.t - karjeT > 1) { karjeT = G.t; lisaS(-6); } },
