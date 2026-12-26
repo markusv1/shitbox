@@ -351,3 +351,11 @@ Names stay as above: `maa` (not ground), `piir: { x0, z0, x1, z1 }`, `udu: [colo
 - `ilmaKa: 1` on an Osa: its tick runs in other worlds (`Maailm`) too.
 - `G.asemele('opel')`: our own car in the place of the last used one (a story that draws things on the Opel). `G.kiirsoit(x, z, a)`: the drive left out, all sit in the car there; a promise.
 - `G.varu.touks?.pane(K, [{ x, z, y, a, joonis, votab }])`: scooters in a handmade place that can be rented; joonis: the place draws it itself and takes it away in votab().
+
+## Phone, called cars, trials
+- `G.varu.telefon`: `ava(page)`, `kinni()`, `helista(id, place)` calls a friend, `koikTagasi()`. A task shows up in the phone from `VIHJED`.
+- `G.varu.autokutse.kutsu('opel' | 'volvo' | 'lada' | 'sivik')`: the car comes in its own way.
+- `G.varu.lada` (`S.lada.olek`: 0 new, 1 broken, 2 repaired). `car.lend(dt, t)`: the car moves itself; no crash damage and no police while it is set.
+- `G.varu.vetsus.saada(friend, 'pott' | 'vann' | 'kraanikauss' | 'aken')`: a friend goes to pee there.
+- `G.varu.suizo`: Kerb as the player smokes where the others swear; his bladder and stress rise at a third of the speed.
+- `KATSEALAD[id].veel`: more circles of the same trial, `G.varu.ala` switches by itself when the player gets there.
