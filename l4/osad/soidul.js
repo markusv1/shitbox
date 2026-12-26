@@ -13,21 +13,22 @@
   Osa(G => {
     const { P, W } = G, varu = G.varu, $ = i => document.getElementById(i);
     const nupp = document.createElement('button'), rida = document.createElement('p'), st = document.createElement('style'); nupp.id = 'bRool'; nupp.textContent = 'Löö'; rida.id = 'roolRida';
-    st.textContent = '#bRool{display:none;position:fixed;right:40px;bottom:162px;width:92px;height:38px;border-radius:20px;border:2px solid #fff6df88;background:#2b2018d8;color:#fff6df;font-weight:700;font-size:15px;padding:0;z-index:4;touch-action:none;translate:calc(-1*var(--np)) calc(-1*var(--na))}.touch.playing:is(.driving,.ylesoit) #bRool{display:block}@media(orientation:landscape) and (max-height:500px){#bRool{bottom:168px;height:46px}}.telefonis #bRool{display:none!important}.ylesoit #bRool{right:12px;top:12px;bottom:auto;width:64px;height:64px;border-radius:50%;z-index:9;translate:none}#roolRida{display:none;position:fixed;left:16px;right:16px;top:84px;margin:0;text-align:center;color:#ffe39a;font-weight:700;text-shadow:0 1px 4px #000;z-index:9;pointer-events:none}.ylesoit #roolRida{display:block}';
+    st.textContent = '#bRool{display:none;position:fixed;right:40px;bottom:162px;width:92px;height:38px;border-radius:20px;border:2px solid #fff6df88;background:#2b2018d8;color:#fff6df;font-weight:700;font-size:15px;padding:0;z-index:4;touch-action:none;translate:calc(-1*var(--np)) calc(-1*var(--na))}@media(orientation:portrait){#bRool{right:84px;width:80px}}.touch.playing:is(.driving,.ylesoit) #bRool{display:block}@media(orientation:landscape) and (max-height:500px){#bRool{bottom:168px;height:46px}}.telefonis #bRool{display:none!important}.ylesoit #bRool{right:12px;top:12px;bottom:auto;width:64px;height:64px;border-radius:50%;z-index:9;translate:none}#roolRida{display:none;position:fixed;left:16px;right:16px;top:84px;margin:0;text-align:center;color:#ffe39a;font-weight:700;text-shadow:0 1px 4px #000;z-index:9;pointer-events:none}.ylesoit #roolRida{display:block}';
     document.head.append(st); document.body.append(nupp, rida); nupp.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); varu.kaklus?.lyyk(); });
     const kaart = () => !!document.querySelector('#kaart.soit:not([hidden])'), rong = () => !!document.querySelector('#rong:not([hidden])'), pime = () => !!varu.teleport?.kaib;
     const tramm = () => { const s = varu.trammid?.soit; return s && P.sc === s.sc ? s : null; }, buss = () => { const r = varu.yhistu?.ride; return r && P.sc === r.sc ? r : null; }, soit = () => tramm() || buss();
     const kinni = () => !!(P.drink || varu.telefon?.lahti || !$('inv').hidden), siin = (x = 0, z = 0, y = 1) => ({ p: new THREE.Vector3(P.p.x + Math.sin(P.face) * z + Math.cos(P.face) * x, P.p.y + y, P.p.z + Math.cos(P.face) * z - Math.sin(P.face) * x) });
-    let ootel = null, aeg = 0, viimK = 0, politsei = 0, kaarte = 0, S0 = null;
+    let ootel = null, aeg = 0, viimK = 0, politsei = 0, kaarte = 0, S0 = null, lajad = 0, lajaT = -1e9;
     const meeles = (mis, fn) => { ootel ||= {}; ootel[mis] = { fn, t: aeg }; };
-    const utle = t => { rida.textContent = t; rida.t = aeg + 3; }, puhas = () => { ootel = null; politsei = 0; kaarte = 0; utle(''); };
+    const utle = t => { rida.textContent = t; rida.t = aeg + 3; }, puhas = () => { ootel = null; politsei = 0; kaarte = 0; lajad = 0; utle(''); };
+    function punktid(t) { if (aeg - lajaT > 180) lajad = 0; if (lajad++ < 3) { G.add(10, t); lajaT = aeg; } else if (lajad == 4) G.toast('see nali on tehtud, punkte enam ei saa'); } // a slap scores three times, then not for some minutes
     function peks(s) { // a ride: somebody answers, the driver shouts, the third time he is put out at the next stop
       const n = s.lyoke = (s.lyoke || 0) + 1; G.hiljem(.9, () => soit() === s && G.say(siin(0, 3.5, 1.4), pick(JUHT[Math.min(n, 3) - 1]), 2.6));
       if (n >= 3 && !s.visatakse) { s.visatakse = 1; G.toast('järgmises peatuses visatakse välja', 'bad'); }
     }
     function sobrale(c) { // in his own car
       const l = G.crew.filter(g => !g.peidus && g.m && (g.st == 'sees' || g.m.g.visible && g.p.distanceTo(c.p) < 2.5));
-      if (l.length) { const g = pick(l), q = pick(KAASA); G.fx('slap'); G.hiljem(.12, () => G.fx('ow')); G.say(g, q[juh() * q.length | 0], 2.4); G.hiljem(1.3, () => G.say(P, pick(PARAST), 2)); G.add(10, 'lajatasid sõbrale'); }
+      if (l.length) { const g = pick(l), q = pick(KAASA); G.fx('slap'); G.hiljem(.12, () => G.fx('ow')); G.say(g, q[juh() * q.length | 0], 2.4); G.hiljem(1.3, () => G.say(P, pick(PARAST), 2)); punktid('lajatasid sõbrale'); }
       else { G.fx('hit'); G.fx('horn'); G.say(P, pick(ARMATUUR), 2.2); $('raadio').click(); }
       const k = (juh() < .5 ? -1 : 1) * .07; G.cv.yaw += k; if (Math.abs(c.s) > 1 && !c.oma) c.face += k * .5; G.hiljem(.18, () => { G.cv.yaw -= k; if (G.car === c && P.car && !c.oma && Math.abs(c.s) > 1) c.face -= k * .4; });
     }
@@ -39,7 +40,7 @@
       if (G.S.mode != 'play') return false; if (kinni()) { meeles('loo', () => varu.kaklus.lyyk()); return true; } if (G.siire || aeg < viimK) return false; viimK = aeg + .7; varu.tegi = G.t;
       if (kaart() || rong()) { const r = rong(), l = r ? RONG : KAART; G.fx('slap'); utle(l[Math.min(kaarte++, l.length - 1)]); if (kaarte == 3) politsei = 1; return true; }
       if (pime()) { utle(pick(PIME)); G.fx('swing'); return true; }
-      const s = soit(); if (s) { G.fx('slap'); if (juh() < .7) { G.fx('ow'); G.say(siin(juh() < .5 ? -.9 : .9, .6), pick(REISIJA), 2.4); G.add(10, 'lajatasid reisijale'); } else G.say(P, pick(ISTE), 2.2); peks(s); return true; }
+      const s = soit(); if (s) { G.fx('slap'); if (juh() < .7) { G.fx('ow'); G.say(siin(juh() < .5 ? -.9 : .9, .6), pick(REISIJA), 2.4); punktid('lajatasid reisijale'); } else G.say(P, pick(ISTE), 2.2); peks(s); return true; }
       if (P.car) { const c = G.car; if (G.cine || c.oma || c.lend) { G.say(P, pick(JUTT), 1.8); return true; } if (varu.puha?.()) { varu.puhaRida('siin ei lööda'); return false; } if (c.touks) toukelt(c); else sobrale(c); return true; }
       G.say(P, pick(JUTT), 1.8); return true;
     }
