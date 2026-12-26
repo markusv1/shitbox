@@ -33,7 +33,7 @@
 
     // ---------- 1: a chair and a disguise
     let ootab = null; const leia = {
-      id: 'leia', todo: () => !sees('fuajee') ? 'Vii Kak uksest sisse' : !o().tool ? 'Otsi ratastega tool, Kak ei kõnni enam' : 'Kak ei tohi paista Kak: mine nagi juurde', mark: () => tagasi('fuajee'),
+      id: 'leia', todo: () => !sees('fuajee') ? 'Vii Kak uksest sisse' : !o().tool ? 'Otsi ratastega tool, Kak ei kõnni enam' : 'Kak ei tohi paista Kak: mine nagi juurde', mark: () => { const u = tagasi('fuajee'), f = W.tuba; if (u) return u; const v = !o().tool, [X, Z] = W.linna(f, v ? 4.5 : 6.2, v ? -4.7 : -6.6); return [X, f.y + 1.9, Z, v ? 'TOOL' : 'NAGI']; },
       start() { algus(); KO().jutt([['euro', 'mis kell on'], [mina() ? 'habe' : 'P', 'kaheksa. aruanne on üheksaks'], ['euro', 'mis aruanne'], [mina() ? 'habe' : 'P', 'sinu aruanne'], ['euro', 'ah see. mul on see peas. pea on kuskil']]); G.S.drunk = Math.max(G.S.drunk, mina() ? 45 : 0); }, cont: algus,
       tick() { if (sees('fuajee') && ootab?.f !== G.tuba) { ootab = { f: G.tuba, t: o().tool ? null : KO().tool({ x: 4.5, z: -4.7, a: 2.4, col: 0x35557c }) }; if (!o().tool) KO().jutt([['euro', 'ma istun korraks. siia. püsti'], [mina() ? 'habe' : 'P', 'ta magab seistes, nagu hobune']]); } },
       opts(l) { if (!sees('fuajee')) return; if (!o().tool && kaug(4.5, -4.7) < 1.9) l.push(op('tool', mina() ? 'Vaju tooli' : 'Pane Kak tooli', () => { o().tool = 1; G.fx('hit'); ootab?.t?.lopp(); G.add(30, 'Kak on nüüd ratastel, nagu eelarve'); })); else if (o().tool && kaug(6.2, -6.6) < 2.4) for (const k in KOTT) l.push(op(k, KOTT[k][0], () => { o().kate = k; riieta(k); G.fx('pick'); G.toast(KOTT[k][2]); })); }, ok: () => !!o().kate, skip() { o().tool = 1; o().kate ||= 'lamp'; ootab?.t?.lopp?.(); }

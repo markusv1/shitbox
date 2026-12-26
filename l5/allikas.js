@@ -2,7 +2,7 @@
 // 16 x 16 tiles, one gzipped file each (tools/l5/andmed/VORMING.md). Loaded before linn.js, which reads window.TASE. The country's data lives in a repo of its
 // own (retardi-o/shitbox-2, a folder per format); l5/andmed holds the pilot area, used on this computer and when that server does not answer.
 window.TASE = (() => {
-  const KAUGEL = 'https://retardi-o.github.io/shitbox-2/v2/', SIIN = 'l5/andmed/', TLN = 'l4/andmed/', R = 16, PLOKKE = matchMedia('(pointer:coarse)').matches ? 6 : 16;
+  const KAUGEL = 'https://retardi-o.github.io/shitbox-2/v3/', SIIN = 'l5/andmed/', TLN = 'l4/andmed/', R = 16, PLOKKE = matchMedia('(pointer:coarse)').matches ? 6 : 16;
   const varvid = 'e8e4da c4c4c0 808080 4a4a4c 2a2a2c a8392c 6e2a22 a65a44 cf7f6d d98a4e eecfaf dccfae e6d36a 6e4a30 8a6a4a 5c7a55 a9c49a 5a6e90 a9bfd0 d8b0b0 b9b6ae 8d959c 5f6468 9a9a94 3a3a3c a9503a cfc6a8 6c7c48 8fa9b8 b09a68'.split(' ').map(c => parseInt(c, 16)); // as VARVID of the converter
   let AND = new URLSearchParams(location.search).get('andmed') || (['', 'localhost', '127.0.0.1'].includes(location.hostname) ? SIIN : KAUGEL), katki = false;
   const tln = new Set(), plokid = new Map(), laetud = new Map(), nimed = new Map(), tk = (i, j) => i * 4096 + j;

@@ -25,8 +25,8 @@ Samm.rvabi = G => {
   A.uju = (m, t) => { m.armL.rotation.set(-.5 + Math.sin(t * 2) * .3, 0, .7); m.armR.rotation.set(-.5 - Math.sin(t * 2) * .3, 0, -.7); m.legL.rotation.x = Math.sin(t * 3) * .3; m.legR.rotation.x = -Math.sin(t * 3) * .3; };
 
   // talk line by line, A.jutt([[who, text], ...], then): who = 'P', a friend, somebody of the room by name, or a person object
-  let read = [], jt = 0, siis = null; A.kes = k => k == 'P' ? P : typeof k == 'object' ? k : k == 'tarmo' ? A.R()?.vaht : A.R()?.rahvas[k] || (G.ALL[k] && k != G.who ? G.ALL[k] : null);
-  A.jutt = (l, fn) => { read = l.filter(q => A.kes(q[0])); siis = fn || null; jt = .15; }; A.raagib = () => read.length > 0 || !!siis; A.edasi = () => { jt = 0; };
+  let read = [], jt = 0, siis = null, jA = null; A.kes = k => k == 'P' ? P : typeof k == 'object' ? k : k == 'tarmo' ? A.R()?.vaht : A.R()?.rahvas[k] || (G.ALL[k] && k != G.who ? G.ALL[k] : null);
+  A.jutt = (l, fn) => { read = l.filter(q => A.kes(q[0])); siis = fn || null; jt = .15; jA = fn ? G.ankur() : null; }; A.raagib = () => read.length > 0 || !!siis; A.edasi = () => { jt = 0; };
 
   // ---------- the warnings. They climb towards three and never get there
   const ASTE = ['ESIMENE HOIATUS', 'TEINE HOIATUS', 'KAKS JA POOL', 'KAKS JA KOLMVEERAND', 'KAKS KOMA ÜHEKSA', 'KAKS KOMA ÜHEKSAKÜMMEND ÜHEKSA', 'KOLMAS, AGA PLIIATSIGA', 'KOLMAS ILMA TEMPLITA'];
@@ -45,7 +45,7 @@ Samm.rvabi = G => {
   const lopeta = () => { const v = V1; V1 = null; G.varu.vaikus = false; const k = A.kes(v.kes); if (k) k.kask = null; if (v.oma && P.sc === v.oma) A.lahti(); for (const g of v.koos || []) G.vaba(g, 'spa'); v.siis?.(); };
 
   // ---------- what every step calls first. true: the step has to wait
-  A.tick = (dt, t) => { if (read.length || siis) { if ((jt -= dt) <= 0) { const q = read.shift(); if (q) { const s = Math.max(1.7, .9 + q[1].length * .058); G.say(A.kes(q[0]), q[1], s + .3); jt = s; } else { const f = siis; siis = null; f?.(); } } } if (V1) { if (V1.f) { if ((V1.w -= dt) <= 0) lopeta(); } else { A.hud({ nimi: ASTE[Math.min(G.S.lugu.o.h, ASTE.length) - 1] || '', tekst: 'mõtle midagi välja', ribad: [{ v: V1.t / V1.T, c: '#e0483a' }] }); if ((V1.t -= dt) <= 0) { A.hud(null); vasta(null); } } if (V1?.f) A.hud(null); return true; } A.m?.tick?.(dt, t); return false; };
+  A.tick = (dt, t) => { if ((read.length || siis) && !G.kinni(jA)) { if ((jt -= dt) <= 0) { const q = read.shift(); if (q) { const s = Math.max(1.7, .9 + q[1].length * .058); G.say(A.kes(q[0]), q[1], s + .3); jt = s; } else { const f = siis; siis = null; if (f && !G.proovi(jA, f)) siis = f; } } } if (V1) { if (V1.f) { if ((V1.w -= dt) <= 0) lopeta(); } else { A.hud({ nimi: ASTE[Math.min(G.S.lugu.o.h, ASTE.length) - 1] || '', tekst: 'mõtle midagi välja', ribad: [{ v: V1.t / V1.T, c: '#e0483a' }] }); if ((V1.t -= dt) <= 0) { A.hud(null); vasta(null); } } if (V1?.f) A.hud(null); return true; } A.m?.tick?.(dt, t); return false; };
   A.opts = l => { if (V1) { l.length = 0; if (!V1.f) V1.l.forEach((q, i) => l.push(A.op('vab' + i, q[0], () => vasta(q)))); return true; } A.m?.opts?.(l); return !!A.m; };
   A.puhas = () => { V1 = null; read = []; siis = null; A.m = null; A.hud(null); G.varu.vaikus = false; const R = A.R(); if (R?.vaht) R.vaht.kask = null; if (R?.rahvas.merle) R.rahvas.merle.kask = null; if (P.sc?.rv) A.lahti(); A.vabad(); };
 

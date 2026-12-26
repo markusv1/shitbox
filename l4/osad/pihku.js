@@ -69,7 +69,7 @@
       fresh: () => ({}), start() { oS = null; t = 60; kaebT = aeg + 100; K = null; vaba = aeg + 8; saiT = aeg + 40; moT = aeg + 90; siT = aeg + rnd(70, 140); oF = null; }, cont() { this.start(); }, utle, kaeba, saia, mobokas, saiad: { SAIA, MOBO, MIS, MOBOV, MOBOL }, laused: L,
       karje() { hiljem('kukk', .9, .35, 6); },
       opts(o) {
-        if (!K || G.S.mode != 'play' || P.car || P.drink || P.sc && !P.sc.iste || o.length > 2) return; const sc = P.sc?.iste ? { sc: 1 } : {};
+        if (!K || G.S.mode != 'play' || P.car || P.drink || P.sc && !P.sc.iste) return; const sc = P.sc?.iste ? { sc: 1 } : {};
         for (let n = 0; n < 2; n++) { const v = VASTUSED[(K.i + n) % VASTUSED.length]; o.push({ ...op('pihku' + n, v[0], () => { const q = K; if (!q) return; K = null; say(P, v[1], 2); if (v[1] == 'tao pihku') G.varu.elu?.taob?.(); G.hiljem(1.6, () => say(q.g, q.k[2], 2.8)); }), ...sc, taga: 1 }); }
       },
       tick(dt) {
