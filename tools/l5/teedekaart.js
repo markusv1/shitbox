@@ -1,5 +1,5 @@
 // Rewrites the streets of <dir>/kaart.json from the tiles themselves, so that they hang together and the arrow can follow them: node tools/l5/teedekaart.js <dir>
-// Every main and side road, every named yard road at least 5 m wide that is no dead end, and the railway, no short piece left out; a ring of Tallinn's own tiles too, where the two maps meet. For a corridor, too big for the whole country.
+// Every main and side road, every named yard road at least 4 m wide that is no dead end, and the railway, no short piece left out; a ring of Tallinn's own tiles too, where the two maps meet. For a corridor, too big for the whole country.
 const fs = require('fs'), path = require('path'), T = require('./teed');
 const ROOT = path.join(__dirname, '..', '..'), dir = path.relative(ROOT, path.resolve(process.argv[2])) + '/';
 const lihtsusta = (p, tol) => { // Douglas-Peucker over [x, z] pairs
@@ -18,7 +18,7 @@ const lihtsusta = (p, tol) => { // Douglas-Peucker over [x, z] pairs
   for (const [i, j] of read) {
     let d; try { d = await TS.ruut(i, j, 0); } catch (e) { if (!e.ei) throw e; continue; }
     for (const [k, w, , s, p] of d.r) {
-      const ouetee = k == 2 && s >= 0 && w >= 50, c = ouetee ? 1 : k;
+      const ouetee = k == 2 && s >= 0 && w >= 40, c = ouetee ? 1 : k;
       if (c > 1 && c != 6) continue;
       const q = []; for (let k = 0; k < p.length; k += 2) q.push([Math.round(i * 256 + p[k] / 10), Math.round(j * 256 + p[k + 1] / 10)]);
       if (q.length < 2) continue;
