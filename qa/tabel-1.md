@@ -72,3 +72,13 @@ From the testers' notes; faults not yet checked a second time by the lead unless
 | repairs look: harku, party, door, stall, tram stop, trenn, courier | jargmine dfe7a7d3, 48aeb36 | all work, may ship | missions not replayed to the end; "keera ringi" not seen |
 | button order | jargmine 48aeb36 | no trap | joke button takes F at Alx's sofa |
 | parnu_pakime, parnu_ohtu, parnu_peldik, tartu_duo | l5-lood 76ee5f82 | all finished, no trap | cosmetic only |
+
+## l5-lood batch 3 (by hand, #test)
+
+| mission | version | result | open faults |
+| --- | --- | --- | --- |
+| tartu_prisma | 6f5ba371, f12c04fd | finished twice, no trap | a skip button does nothing on the way home |
+| tartu_veeriku | 6f5ba371 to 03b52689 | finished 4 times; two bar traps found, fixed, replayed | winner on the paper is random |
+| parnu_paadiga | 6f5ba371, f12c04fd | finished 4 times, no trap | arrow covers mini-game panels upright |
+| parnu_hommik | 6f5ba371, f12c04fd | finished with both players, no trap | task card covers the photo card sideways |
+| parnu_kadunud | 6f5ba371, f12c04fd | finished 3 times, no trap | phone mission list text overflows |
