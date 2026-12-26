@@ -31,7 +31,7 @@ const Propeller = (() => {
   }
 
   // the round button has its own place beside the stick, under or beside the rows of story buttons, and does not move with them. The open task list may cover it: then, lying sideways, over the right hand buttons, else hidden
-  const TEEL = '#use button,#todo.open #todoBox,#todo>button,#joy,#pad button,#tools button,#raadio,#suund,#kohas,#gauge,#moodikud';
+  const TEEL = '#use button,#todo.open #todoBox ul,#todo>button,#joy,#pad button,#tools button,#raadio,#suund,#kohas,#gauge,#moodikud';
   function koht(b) {
     b.style.cssText = ''; if (!b.offsetWidth) return; const kaetud = () => { const r = b.getBoundingClientRect(); return [...document.querySelectorAll(TEEL)].some(e => { if (!e.offsetWidth || getComputedStyle(e).visibility == 'hidden') return false; const q = e.getBoundingClientRect(); return r.left < q.right && r.right > q.left && r.top < q.bottom && r.bottom > q.top; }); }; if (!kaetud()) return;
     const p = $('pad').getBoundingClientRect(); if (innerWidth > innerHeight && p.height) { b.style.left = p.right - b.offsetWidth - Salv.serv.v + 'px'; b.style.bottom = innerHeight - p.top + 8 - Salv.serv.a + 'px'; if (!kaetud()) return; } b.style.visibility = 'hidden';
