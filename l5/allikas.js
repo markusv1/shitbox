@@ -81,6 +81,8 @@ window.TASE = (() => {
     const q = await too(bi, bj), p = q.t.get((i - bi * R) + (j - bj * R) * R); if (p === undefined) throw Object.assign(Error('pole ruutu ' + i + '_' + j), { ei: true }); return ruudust(q, p);
   }
   async function kauge() { const [a, b] = await Promise.all([json(TLN + 'kauge.json'), json(AND + 'kauge.json')]); return a.concat(b); }
+  // the streets the arrow measures along, Tallinn's and the country's in one file; Tallinn's alone when the folder has none
+  const tanavad = () => json(AND + 'tanavad.json', 0).catch(e => { if (!e.message.startsWith('404')) throw e; return json(TLN + 'tanavad.json'); });
   // the map screen and the arrow: Tallinn's picture and the country's in one
   async function kaart() {
     const [a, b] = await Promise.all([json(TLN + 'kaart.json'), json(AND + 'kaart.json')]), teed = a.teed.concat(b.teed.map(([c, s, p]) => [c, s < 0 ? -1 : tanav(b.tanavad[s]), p]));
@@ -89,6 +91,6 @@ window.TASE = (() => {
   }
   const tallinnas = (x, z) => tln.has(tk(Math.floor(x / 256), Math.floor(z / 256)));
   const stiilid = 'rehi palk saun laut silo alevi mois moisa_abi kultuurimaja suvila_vana aiamaja peipsi tuletorn tuulik veetorn maakirik vare'.split(' ');
-  return { get katki() { return katki; }, get hadas() { return hadas; }, get koridor() { return AND == SIIN || !!meta?.koridor; }, lvl: 5, nimi: 'Eesti', stiilid, kaugeR: 14000, olemas, tallinnas, linn: tabelid, ruut, kauge, kaart, nimekiri: 'l5/nimekiri.json', algus: [3660, 46798, 3.14], volvo: [3670, 46791.5, 1.57],
+  return { get katki() { return katki; }, get hadas() { return hadas; }, get koridor() { return AND == SIIN || !!meta?.koridor; }, lvl: 5, nimi: 'Eesti', stiilid, kaugeR: 14000, olemas, tallinnas, linn: tabelid, ruut, kauge, kaart, tanavad, nimekiri: 'l5/nimekiri.json', algus: [3660, 46798, 3.14], volvo: [3670, 46791.5, 1.57],
     sonad: { tere: ['nonii, rapla', 'kirik on alles, hea küll'], teine: ['kus siin alko on', 'sõidame kuhugi', 'eesti on suur, bensiin ka'], suur: 'RAPLA', kinni: 'kiriku juures pole keegi kinni jäänud. hea küll, on', serv: 'maa saab siin otsa', laen: 'Eestit', mats: ['see post jäi ette', 'opel ei tundnud midagi. mina küll', 'mõlk juurde, tasuta', 'see märk seisis niisama', 'põõsas oli süütu', 'rooli keeratakse, mitte ei sööda', 'au, mu kael', 'sõida nagu inimene'], kraav: ['see ei ole tee', 'muru peal ei sõideta, jobu', 'kartulivagu kutsub', 'tee on seal, kõrval', 'kraav ütles tere'] } };
 })();

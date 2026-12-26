@@ -11,6 +11,8 @@ Python 3 with `requests shapely pyproj pyogrio rasterio numpy`. Raw downloads (a
     python osm.py yle                    # only the two country-wide lists (any run makes them): wind turbines, colours and materials of buildings
     python teisenda.py i0,j0,i1,j1       # tiles of 256 m -> l5/andmed; -o folder for a trial run
 
+After the tiles change, make the streets the arrow measures along again: `tools/l5/lukk.sh node tools/l4/tanavad.js --eesti=<folder>` writes `<folder>/tanavad.json`.
+
 The pilot: `teisenda.py 2,154,30,199`. Tiles that Tallinn (`l4/andmed`) already has are left out.
 
 ## Files
