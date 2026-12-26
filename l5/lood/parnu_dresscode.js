@@ -6,7 +6,7 @@ Lugu(G => {
   const TEE = [[-12899, 116331], [-12830, 116325], [-12800, 116323], [-12781, 116321], [-12681, 116313], [-12674, 116312], [-12619, 116306]];
   const tee = X => { let i = 1; while (i < TEE.length - 1 && X > TEE[i][0]) i++; const [a, b] = TEE[i - 1], [c, d] = TEE[i]; return [b + (d - b) * (X - a) / (c - a), (d - b) / (c - a)]; };
   // spots on the walls: X along the street, side (-1 north, +1 south), the wall distance used until the real one has been felt for
-  const KOHAD = { b1: [-12795, -1, 4.9], b2: [-12745, 1, 4.9], b3: [-12702, -1, 4.9], b4: [-12657.5, 1, 5], aken: [-12651.5, 1, 5], kardin: [-12772.3, 1, 4.6], parukas: [-12783, -1, 4.9], platu: [-12760.5, 1, 4.9], koidik: [-12716, 1, 4.2] };
+  const KOHAD = { b1: [-12795, -1, 4.9], b2: [-12745, 1, 4.9], b3: [-12702, -1, 4.9], b4: [-12664, 1, 5], aken: [-12651.5, 1, 5], kardin: [-12772.3, 1, 4.6], parukas: [-12783, -1, 4.9], platu: [-12760.5, 1, 4.9], koidik: [-12716, 1, 4.2] };
   // a spot: at(u, n) is u metres along the wall (to the right for one looking at it from the street) and n out from it
   const koht = k => {
     const [X, s, m0] = KOHAD[k], [z0, kalle] = tee(X); let m = o().m?.[k];
@@ -210,7 +210,7 @@ Lugu(G => {
       if (!v.koidik && ligi('koidik', 2.4, .6)) l.push(op('koidik', LIPS.koidik[0], () => anna2('koidik')));
       if (!v.kardin) { const g = G.ALL[q.pruut]; if (g.id == G.who || Math.hypot(g.p.x - P.p.x, g.p.z - P.p.z) < 4.5) l.push(op('riba', LIPS.kardin[0], () => anna2('kardin'))); }
       if (!v.sokk && ligi('platu', 2.4, 1)) l.push(op('sokk', LIPS.sokk[0], () => anna2('sokk')));
-      if (Object.keys(v).length == 3 && !q.f5 && !M.raagib && ligi('b4', 3.6)) l.push(op('lips', 'Näita uksemehele lipse', () => { q.f5 = 'kinni'; eemal = 0; G.setHand(null); G.kell = 22.1; rivi('b4'); if (uksed[3]) uksed[3].g.visible = true; G.fx('open'); M.jutt([['P', 'KOPP KOPP. viis lipsu'], 1.2, [uks(3), 'ilusad lipsud'], [uks(3), 'kell on kümme läbi. me panime kinni'], ['P', 'silt ütleb ainult lipsuga'], [uks(3), 'ja all on kirjas kümnest kinni. väiksemalt'], ['euro', 'mu nägu läheb siniseks. sobib ülikonnaga v'], [uks(3), 'head ööd, härrad']], () => { q.f5 = 'koju'; }); }));
+      if (Object.keys(v).length == 3 && !q.f5 && !M.raagib && ligi('b4', 3)) l.push(op('lips', 'Näita uksemehele lipse', () => { q.f5 = 'kinni'; eemal = 0; G.setHand(null); G.kell = 22.1; rivi('b4'); if (uksed[3]) uksed[3].g.visible = true; G.fx('open'); M.jutt([['P', 'KOPP KOPP. viis lipsu'], 1.2, [uks(3), 'ilusad lipsud'], [uks(3), 'kell on kümme läbi. me panime kinni'], ['P', 'silt ütleb ainult lipsuga'], [uks(3), 'ja all on kirjas kümnest kinni. väiksemalt'], ['euro', 'mu nägu läheb siniseks. sobib ülikonnaga v'], [uks(3), 'head ööd, härrad']], () => { q.f5 = 'koju'; }); }));
     },
     tick() { const q = o(); for (const k in ASJAD) if (asjad[k]) asjad[k].visible = false; if (asjad.koidik) asjad.koidik.visible = !q.l?.koidik; if (q.f5 == 'kinni') { if (uksed[3]) uksed[3].g.visible = true; if (M.raagib) hoia(() => rivi('b4')); else { q.f5 = 'koju'; lase(); } } if (q.f5 == 'koju' && uksed[3]) uksed[3].g.visible = false; },
     ok: () => o().f5 == 'koju' && !M.raagib
