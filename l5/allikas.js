@@ -9,7 +9,7 @@ window.TASE = (() => {
   let linn = null, meta = null, asum0 = 0, hadas = 0;
   const bitt = (i, j) => { const bi = Math.floor(i / R), bj = Math.floor(j / R), q = plokid.get(bi + '_' + bj); if (!q) return false; const n = (i - bi * R) + (j - bj * R) * R; return !!(q[n >> 3] >> (n & 7) & 1); };
   const olemas = { get size() { return tln.size + 1; }, set() { }, has(k) { const j = ((k + 2048) % 4096 + 4096) % 4096 - 2048, i = (k - j) / 4096; return tln.has(k) || bitt(i, j); } };
-  const json = async (u, n = 3, ms) => { for (let k = 0; ; k++) try { const r = await fetch(u, ms ? { signal: AbortSignal.timeout(ms) } : undefined); if (!r.ok) throw Error(r.status + ' ' + u); return await r.json(); } catch (e) { if (k >= n) throw e; await new Promise(ok => setTimeout(ok, 600 * (k + 1))); } };
+  const json = async (u, n = 3, ms = window.document ? 60000 : 0) => { for (let k = 0; ; k++) try { const r = await fetch(u, ms ? { signal: AbortSignal.timeout(ms) } : undefined); if (!r.ok) throw Error(r.status + ' ' + u); return await r.json(); } catch (e) { if (k >= n) throw e; await new Promise(ok => setTimeout(ok, 600 * (k + 1))); } };
 
   async function tabelid() {
     const indeks = () => AND != KAUGEL ? json(AND + 'indeks.json') : json(AND + 'indeks.json', 1, 10000).catch(() => { AND = SIIN; katki = true; return json(AND + 'indeks.json'); });
@@ -61,7 +61,7 @@ window.TASE = (() => {
   // a block that does not come through is asked again, each time after a longer wait, never in a tight loop
   async function tirin(bi, bj) {
     for (let n = 0; ; n++) try {
-      const r = await fetch(`${AND}b/${bi}/${bj}.bin`, window.document && { signal: AbortSignal.timeout(20000) }); if (!r.ok) throw Object.assign(Error(r.status + ' ' + bi + '_' + bj), { ei: r.status == 404 });
+      const r = await fetch(`${AND}b/${bi}/${bj}.bin`, window.document && { signal: AbortSignal.timeout([20000, 30000][n] ?? 60000) }); if (!r.ok) throw Object.assign(Error(r.status + ' ' + bi + '_' + bj), { ei: r.status == 404 });
       const q = plokk(await paki(await r.arrayBuffer())); if (n) hadas--; return q;
     } catch (e) {
       if (e.ei || !window.document) { if (n) hadas--; throw e; } /* the tools in node ask once */ if (!n) hadas++; const l = document.getElementById('load'); if (l) l.textContent = 'Kaart ei tule läbi, proovin uuesti...';
@@ -74,11 +74,17 @@ window.TASE = (() => {
     q = tirin(bi, bj);
     q.catch(() => laetud.delete(k)); laetud.set(k, q); while (laetud.size > PLOKKE) laetud.delete(laetud.keys().next().value); return q;
   }
+  // a block that is long in coming must not fill the loader's few places: its tiles are let go, and asked again when it is there
+  const viibib = new Set(), ootel = (i, j) => viibib.has(Math.floor(i / R) + '_' + Math.floor(j / R));
+  function kannata(bi, bj) {
+    const k = bi + '_' + bj, q = too(bi, bj); if (!window.document) return q;
+    return new Promise((ok, ei) => { const h = setTimeout(() => { viibib.add(k); ei(Error('kaardiplokk ' + k + ' viibib')); }, 8000), valmis = f => v => { clearTimeout(h); viibib.delete(k); f(v); }; q.then(valmis(ok), valmis(ei)); });
+  }
   // the tile (i, j), or a rejection with ei: true when the map has none there
   async function ruut(i, j, n = 6, aeg = 15) {
     if (tln.has(tk(i, j))) return World.toob(`${TLN}t/${i}_${j}.json`, n, aeg);
     const bi = Math.floor(i / R), bj = Math.floor(j / R); if (!bitt(i, j)) throw Object.assign(Error('pole ruutu ' + i + '_' + j), { ei: true });
-    const q = await too(bi, bj), p = q.t.get((i - bi * R) + (j - bj * R) * R); if (p === undefined) throw Object.assign(Error('pole ruutu ' + i + '_' + j), { ei: true }); return ruudust(q, p);
+    const q = await kannata(bi, bj), p = q.t.get((i - bi * R) + (j - bj * R) * R); if (p === undefined) throw Object.assign(Error('pole ruutu ' + i + '_' + j), { ei: true }); return ruudust(q, p);
   }
   async function kauge() { const [a, b] = await Promise.all([json(TLN + 'kauge.json'), json(AND + 'kauge.json')]); return a.concat(b); }
   // the streets the arrow measures along, Tallinn's and the country's in one file; Tallinn's alone when the folder has none
@@ -91,6 +97,6 @@ window.TASE = (() => {
   }
   const tallinnas = (x, z) => tln.has(tk(Math.floor(x / 256), Math.floor(z / 256)));
   const stiilid = 'rehi palk saun laut silo alevi mois moisa_abi kultuurimaja suvila_vana aiamaja peipsi tuletorn tuulik veetorn maakirik vare'.split(' ');
-  return { get katki() { return katki; }, get hadas() { return hadas; }, get koridor() { return AND == SIIN || !!meta?.koridor; }, lvl: 5, nimi: 'Eesti', stiilid, kaugeR: 14000, olemas, tallinnas, linn: tabelid, ruut, kauge, kaart, tanavad, nimekiri: 'l5/nimekiri.json', algus: [3660, 46798, 3.14], volvo: [3670, 46791.5, 1.57],
+  return { get katki() { return katki; }, get hadas() { return hadas; }, get koridor() { return AND == SIIN || !!meta?.koridor; }, lvl: 5, nimi: 'Eesti', stiilid, kaugeR: 14000, olemas, ootel, tallinnas, linn: tabelid, ruut, kauge, kaart, tanavad, nimekiri: 'l5/nimekiri.json', algus: [3660, 46798, 3.14], volvo: [3670, 46791.5, 1.57],
     sonad: { tere: ['nonii, rapla', 'kirik on alles, hea küll'], teine: ['kus siin alko on', 'sõidame kuhugi', 'eesti on suur, bensiin ka'], suur: 'RAPLA', kinni: 'kiriku juures pole keegi kinni jäänud. hea küll, on', serv: 'maa saab siin otsa', laen: 'Eestit', mats: ['see post jäi ette', 'opel ei tundnud midagi. mina küll', 'mõlk juurde, tasuta', 'see märk seisis niisama', 'põõsas oli süütu', 'rooli keeratakse, mitte ei sööda', 'au, mu kael', 'sõida nagu inimene'], kraav: ['see ei ole tee', 'muru peal ei sõideta, jobu', 'kartulivagu kutsub', 'tee on seal, kõrval', 'kraav ütles tere'] } };
 })();

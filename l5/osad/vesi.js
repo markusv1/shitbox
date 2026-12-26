@@ -5,10 +5,10 @@
   const ujub = () => G5 && G5.t - ujuT < .15;
   if (T5) {
     const ruudud = new Map(), punktid = new Map(), tk = (i, j) => i * 4096 + j, inP = (p, x, z) => { let s = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if (p[i][1] > z != p[j][1] > z && x < (p[j][0] - p[i][0]) * (z - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) s = !s; return s; };
-    const valmis = fetch('l5/vesi.json').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(d => {
+    const tulnud = fetch('l5/vesi.json').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(d => {
       for (const [y, j, a, b] of d.ruudud) for (let i = a; i <= b; i++) ruudud.set(tk(i, j), y);
       for (let k = 0, x = 0, z = 0, y = 0; k < d.joed.length; k += 3) { x += d.joed[k]; z += d.joed[k + 1]; y += d.joed[k + 2]; const n = tk(Math.floor(x / 256), Math.floor(z / 256)); (punktid.get(n) || punktid.set(n, []).get(n)).push(x, z, y / 10); }
-    }).catch(e => console.warn('l5/vesi.json', e));
+    }).catch(e => console.warn('l5/vesi.json', e)), valmis = Promise.race([tulnud, new Promise(ok => setTimeout(ok, 12000))]); /* the country is not held back by a file of water levels that never comes */
     // a tile of open water where the map has none: one sheet over a flat bed, so nothing ends at the middle of a lake
     const has = T5.olemas.has.bind(T5.olemas), ruut = T5.ruut; T5.olemas.has = k => has(k) || ruudud.has(k);
     T5.ruut = async (i, j, ...q) => { const kohe = has(tk(i, j)) ? ruut(i, j, ...q) : null; kohe?.catch(() => { }); /* a tile of the map is asked for at once, beside the levels */ await valmis; const y = ruudud.get(tk(i, j)); if (y === undefined || has(tk(i, j))) return voodi(i, j, await (kohe || ruut(i, j, ...q))); const meri = y == -999; return { h: Array(289).fill(meri ? -20 : y - 15), b: [], r: [], a: [[meri ? 0 : 1, [0, 0, 2560, 0, 2560, 2560, 0, 2560]]], t: [], o: [] }; };
