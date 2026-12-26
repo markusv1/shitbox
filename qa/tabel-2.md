@@ -99,3 +99,42 @@ Not covered: scooter and stranger's car were not taken from scratch at 1200x700;
 - F42: ylemiste shouting, close while a shout line plays: the round is not counted but its points stay, repeatable (au 770, max 560); changes score and verdict money. ylemiste.js:103-104.
 - F43: ylemiste bridge jump, close in the 0.3 s after the splash: jump again, +120 again. ylemiste.js:46,55,57.
 - F36 still on a0f7276.
+
+## Version 24 round (l4-test f34feb9d)
+
+Ten most played missions, started from the phone's task list where possible, following the arrow, one of each pair after friends had gone home. 390x664 touch and 1200x700; 734x343 not run. No blockers, no page errors.
+
+| id | played to the end | friends gone first | faults |
+|---|---|---|---|
+| poissmees | yes, both | yes, both runs | G1 G2 G3 G4 |
+| puumaha (nomme) | yes, both | no | none |
+| lovi | yes, both | yes | G5 |
+| burksiring | yes, both | no | G6 |
+| harku | yes, both | yes (phone) | G7 G8 |
+| kerbisuits | yes, both | no | G9 G10 G11 G12 |
+| kulleriots | yes, both | no | G13 G14 |
+| bogekapp | yes, both | yes, both runs | G15 |
+| trenn | yes, both | yes | G16 |
+| taksojuht | yes, both | no | G17 G18 |
+
+Where the arrow gave no way (no arrow at Shitbox and in the forest in poissmees, "üles" or "trepp" only in stairwells), testers walked by coordinates read from the game.
+
+- G1: poissmees, friends who went home still talk at the Opel, nobody there (poissmees.js:173).
+- G2: the bachelor party is not on the phone's task list.
+- G3 (seen once): close on the ground floor of the Shitbox house, continue puts you upstairs (poissmees.js:140 saves no height).
+- G4: 390x664, results board and mission card lie over each other.
+- G5: lovi "ring", arrow says "laud siin" at 0.8 m before the button appears (lovi.js:102).
+- G6: burksiring, close during Mau Mau: the replayed round does not count, a second one is needed (maumau.js:258, burksiring.js:38).
+- G7: harku flashback, the Opel left in town keeps "falling in the sea" with toasts every few seconds (likely level4.js ~86-90).
+- G8: harku as Alx, task says throw the wet man a towel although you are the wet man (harku.js:134).
+- G9: kerbisuits, the tram and train "★" stop points back to the mission start (mark() null while riding, yhistu.js:36).
+- G10: kerbisuits, Õie and the stall stand inside a parked car on Turu plats.
+- G11: kerbisuits, off the tram at the wrong stop the arrow sends 310 m back to Kopli.
+- G12: kerbisuits, no arrow on the loose pike.
+- G13: kulleriots hint says the kitchen is toward Nõmme, it is in Kopli (telefon.js VIHJED).
+- G14: kulleriots, close during the excuse choice: paid at once, choice skipped (kulleriots.js:66); first address message shows twice.
+- G15: bogekapp, 390 wide, at Boge's door the door button goes under "Veel" (bogekapp.js:42 takes three slots).
+- G16: trenn, close during Torja's first talk: it never comes back, only "Loe kohe kümneni" goes on (trenn.js:59).
+- G17: arrow flips between "vasakule" and "keera ringi" for one corner while driving straight, Endla tn x -1068 to -940 (juht.js:127). The old D-terminal stretch was fine.
+- G18: 390 wide, long arrow text is cut off on the right.
+- All missions: friends who had gone home are back after close and continue.
