@@ -4,7 +4,7 @@
   const TEST = true, START_EUR = 69, STATION = 3000; // test version: 69 euros straight away
   const T = THREE, W = World, { scene, boxes, surfaces, ground, mat, M, mesh, cyl } = W, $ = i => document.getElementById(i), V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.random() * a.length | 0], wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), touch = matchMedia('(pointer:coarse)').matches, sph = (r, a = 9, b = 7) => new T.SphereGeometry(r, a, b);
-  const R = new T.WebGLRenderer({ canvas: $('c'), antialias: !touch, powerPreference: 'high-performance' }); R.setPixelRatio(Math.min(devicePixelRatio, touch ? 1.3 : 1.6)); R.shadowMap.enabled = !touch;
+  const R = new T.WebGLRenderer({ canvas: $('c'), antialias: !touch, powerPreference: 'high-performance' }); window.ILUS?.pilt?.haara(R, 2); R.setPixelRatio(Math.min(devicePixelRatio, touch ? 1.3 : 1.6)); R.shadowMap.enabled = !touch;
   const cam = new T.PerspectiveCamera(66, 1, .08, 600), size = () => { R.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); }; addEventListener('resize', size); size();
 
   // ---------- state. S.k is the step of the story:
@@ -441,9 +441,9 @@
       for (const c of coins) c.o.rotation.y += dt * 1.2; if (st) { const n = Math.abs(P.p.z - STATION) < 5 && P.p.x > st.x - 32 && P.p.x < st.x - 24; st.doors.forEach((d, i) => { const s = i ? 1 : -1; d.position.z += (s * (n ? 2.02 : .7) - d.position.z) * Math.min(1, dt * 6); }); }
       if (ALL.kerb.m.g.visible && (smT -= dt) < 0) { smT = .16; puff(ALL.kerb.m.head.localToWorld(V(.12, .16, .56)), 1, 0xe4e4e4, { sp: .05, up: .45, g: -.15, s: .03, life: 1.4, grow: 3 }); }
       W.light(P.p); camera(dt, t); W.weather(cam.position, dt, t); Sound.update(P.car ? .7 : clamp(.7 - P.p.distanceTo(car.p) / 40, 0, .7), P.car); Sound.loops(false, S.mode == 'play' && !car.dead && !(S.k == 17 && kal.st != 'peatub') && (P.car || P.p.distanceTo(car.p) < 9) ? car.s * .55 : null, S.mode == 'play' && P.lend?.mootor || 0); hud(dt);
-    } R.render(scene, cam);
+    } window.ILUS?.asenda?.kaader(S.mode == 'pause' || S.mode == 'jail' ? 0 : dt, cam, me, P.car && car, R); R.render(scene, cam);
   }
-  function loop(n) { if (gone) return; const dt = Math.min(.05, (n - last) / 1000); last = n; frame(dt); requestAnimationFrame(loop); }
+  function loop(n) { if (gone) return; const dt = ILUS.kiirus.samm(n); ILUS.kiirus.kaader(R); frame(dt); requestAnimationFrame(loop); }
   let w0; try { w0 = localStorage.getItem('shitbox.who'); } catch { } w0 = window.EDASI?.get('kes') || w0; faces(); setWho(w0 || 'boge'); reset(); show('menu'); $('load').remove(); if (window.EDASI?.has('edasi')) { const go = () => { history.replaceState(null, '', location.pathname + `?eur=${startEuro()}&kes=${who}`); start(); if (!touch) toast('Klõpsa ekraanile, siis saad hiirega ringi vaadata'); }; window.LAETUD ? go() : window.LAETUD = go; } else if (window.EDASI?.has('jatka')) { history.replaceState(null, '', location.pathname + location.hash); cont(); }
   if (location.hash != '#test') requestAnimationFrame(loop); else window.game = { ema, PAST, jump, setHand, geg, kal, mega, farther, gegD, save, cont, caught, get S() { return S; }, P, car, pol, key, cv, cam, coins, card, cops, clerk, says, W, R, scene, traffic, joy, lid, get crew() { return crew; }, get fixer() { return fixer; }, get st() { return st; }, opts: () => opts, start, skip, setWho, reset, frame, loc, polStart, freed, step3: step, act, op(id) { opts = collect(); const o = opts.find(o => o.id.startsWith(id)); if (!o) throw Error('no ' + id + ' in ' + opts.map(o => o.id)); o.fn(); return o.label; }, step(s, f) { const r = R.render; R.render = () => {}; for (let i = 0; i < s * 30; i++) { f?.(); frame(1 / 30); } R.render = r; }, render: () => R.render(scene, cam) };
 }
