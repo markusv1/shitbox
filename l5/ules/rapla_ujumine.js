@@ -1,0 +1,2 @@
+// The night swim in Rapla: an outdoor pool behind the sports hall, by Vesiroosi park. The story is l5/lood/rapla_ujumine.js, which draws the pool.
+Ules({ id: 'rapla_ujumine', linn: 'Rapla', nimi: 'Öine ujumine', koht: [4741.2, 0, 47755.4], r: 4, nupp: 'Alusta öist ujumist', todo: 'Vesiroosi pargi ja spordihoone vahel: suvebassein on öösel kinni, aga aed on madal', tasu: 70, korda: true, vaja: ['lovi_mang'] });

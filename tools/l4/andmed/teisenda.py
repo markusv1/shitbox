@@ -536,7 +536,8 @@ for g in AIAD:
 # ground grid. Sea bottom -2 m, lakes 1.5 m under their own surface; on a quay the ground stays up as far as the house or road needs it
 pinnad = []
 for g in VESI:
-    q = np.array(g.exterior.coords); w = maa(q[:, 0], q[:, 1]); pinnad.append(float(np.percentile(w, 20)))
+    q = np.array(g.exterior.coords); u, v = (q - (DX, DY)).T / R; q = q[(u >= 0) & (u < DTM.shape[1]) & (v >= 0) & (v < DTM.shape[0])]
+    pinnad.append(float(np.percentile(maa(q[:, 0], q[:, 1]), 20)) if len(q) else 0.)
 hoid = STRtree(MAJAD + [t[4].buffer(t[1] / 20 + .5) for t in TEED if t[0] < 4 and not t[2]])
 kai = MERI.buffer(-.01); 
 for t in VALIK:

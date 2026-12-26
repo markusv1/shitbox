@@ -1,0 +1,1 @@
+Ules({ id: 'rapla_simman', nimi: 'Simman ja Uno käsi', linn: 'Rapla', koht: [3617.4, 0, 47084.5], r: 4, nupp: 'Alusta simmanit', pea: 1, jrk: -2, todo: 'Rapla kultuurimaja ees: 74-aastane Uno surub käsi ja pole veel kaotanud', tasu: 90, korda: true, vaja: ['lovi_mang'] });

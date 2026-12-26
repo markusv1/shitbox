@@ -1,0 +1,2 @@
+// Rapla, Pastoraadi tänav by the church green: Kerb renovates a bus stop with whatever lies around, and the bus driver judges it. The story is l5/lood/rapla_peatus.js.
+Ules({ id: 'rapla_peatus', nimi: 'Kerb renoveerib peatuse', linn: 'Rapla', koht: [3712.5, 0, 46801.2], r: 6, nupp: 'Vaata peatust', todo: 'Rapla kiriku lähedal tee ääres: üks kurb bussipeatus ootab arhitekti', tasu: 70, korda: true, vaja: ['lovi_mang'] });
