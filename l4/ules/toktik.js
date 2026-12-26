@@ -1,0 +1,1 @@
+Ules({ id: 'toktik', nimi: 'Alxi TokTik', koht: [-652.6, 9.7, -1617.3], toas: 'alxkodu:maja', ruumis: [-4.6, -7.9], r: 2.6, nupp: 'Alxi TokTik', todo: 'Alx pikutab diivanil, mobokas näo kohal', tasu: 15, korda: false });
