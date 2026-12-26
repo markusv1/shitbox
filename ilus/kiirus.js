@@ -47,9 +47,9 @@ window.ILUS ||= {};
   let voti0 = ''; function muutus() { const v = voti(); if (v === voti0) return nullist(500); voti0 = v; if (R) algus(); } I.kuula?.(m => { if (m != 'heli') muutus(); }); addEventListener('resize', () => setTimeout(muutus, 300)); for (const e of ['focus', 'pageshow']) addEventListener(e, () => nullist(800)); document.addEventListener('visibilitychange', () => nullist(1200));
 
   // ---------- measuring. A window is 40 good frames or 1.5 s; loading hitches and tab switches are left out
-  const AK = 40, aken = new Float32Array(AK), jrk = new Float32Array(AK); let an = 0, summa = 0, viim = 0, vaikus = 0, lagi = 1, oota = 0; function nullist(ms) { an = 0; summa = 0; vaikus = Math.max(vaikus, performance.now() + ms); }
+  const AK = 40, aken = new Float32Array(AK), jrk = new Float32Array(AK); let aeglasi = 0, an = 0, summa = 0, viim = 0, vaikus = 0, lagi = 1, oota = 0; function nullist(ms) { an = 0; summa = 0; vaikus = Math.max(vaikus, performance.now() + ms); }
   function kaadriaeg(d, n) {
-    if (d > 0 && d < 400) I.fps = I.fps ? I.fps + (1000 / Math.max(d, 4) - I.fps) * .04 : 1000 / d; if (n < vaikus || !(d > 2) || d > 250) return; aken[an++] = d; summa += d; if (an < AK && (summa < 1500 || an < 12)) return;
+    aeglasi = d > 250 ? aeglasi + 1 : 0; const pikk = d > 250 && aeglasi < 5; /* one long picture is a hitch, five in a row is a slow machine */ if (d > 0 && !pikk && d < 3000) I.fps = I.fps ? I.fps + (1000 / Math.max(d, 4) - I.fps) * .04 : 1000 / d; if (n < vaikus || !(d > 2) || pikk || d > 3000) return; aken[an++] = d; summa += d; if (an < AK && (summa < 1500 || an < 12)) return;
     const l = jrk.subarray(0, an); l.set(aken.subarray(0, an)); l.sort(); const med = l[an >> 1]; let s = 0, m = 0; for (const x of l) if (x < med * 2.6) { s += x; m++; } const kesk = s / m, laiali = l[an * .9 | 0] - l[an * .1 | 0]; an = 0; summa = 0; I.fps = 1000 / kesk; if (I.koik?.()) otsusta(kesk, laiali, n);
   }
 
