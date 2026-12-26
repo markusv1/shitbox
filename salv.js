@@ -14,7 +14,7 @@ const Salv = {
   // one part of saving or loading: when it breaks, the rest still works. The tests read the errors from Salv.vead
   vead: [], osa(n, fn) { try { return fn(); } catch (e) { Salv.vead.push(n + ': ' + e.message); console.warn('salvestus', n, e); return null; } },
   // a button that starts over asks once more when there is a saved game to lose
-  guard(b, fn) { let t = 0, old = ''; b.onclick = () => { if (!Salv.get() || t) { if (t) { clearTimeout(t); t = 0; b.textContent = old; } Salv.del(); return fn(); } old = b.textContent; b.textContent = 'Kindel? Vana mäng kustub'; t = setTimeout(() => { t = 0; b.textContent = old; }, 4000); }; },
+  guard(b, fn) { let t = 0, old = ''; b.onclick = () => { if (document.getElementById('load')) return; if (!Salv.get() || t) { if (t) { clearTimeout(t); t = 0; b.textContent = old; } Salv.del(); return fn(); } old = b.textContent; b.textContent = 'Kindel? Vana mäng kustub'; t = setTimeout(() => { t = 0; b.textContent = old; }, 4000); }; },
   // the "Jätka mängu" button of the menu
   menu(txt) { const b = document.getElementById('jatka'), s = Salv.get(); b.hidden = !s; if (!b.mujal) { b.mujal = 1; b.addEventListener('click', e => { if (Salv.mujale(Salv.lvl())) e.stopImmediatePropagation(); }, true); } if (s) b.textContent = `Jätka mängu (level ${s.lvl}${txt && s.lvl == 1 && s.pct >= 0 ? ', ' + s.pct + '%' : ''}${Salv.NIMI[s.who] ? ', ' + Salv.NIMI[s.who] : ''})`; Salv.kes(); Salv.levelid(); },
   // start from any level, with the man picked in the menu
