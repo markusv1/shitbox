@@ -6,7 +6,7 @@ Lugu(G => {
   const OX = 4681, OZ = 40330, UX = .847, UZ = .532, TH = Math.atan2(-UZ, UX), SUUND = Math.atan2(UX, UZ);
   const xz = (a, b = 0) => [OX + a * UX - b * UZ, OZ + a * UZ + b * UX], ab = p => { const x = p.x - OX, z = p.z - OZ; return [x * UX + z * UZ, -x * UZ + z * UX]; };
   const w = (a, b, h = 0) => { const [x, z] = xz(a, b); return [x, G.W.ground(x, z) + h, z]; };
-  const YLE = 58, UKS = 8, LOPUS = -9; // the crossing on the path, the doors of the carriage, the seat of the sleeper
+  const YLE = 30, UKS = 8, LOPUS = -9; // the crossing on the path, the doors of the carriage, the seat of the sleeper
   const SEPAD = ['habe', 'boge', 'vargas', 'euro', 'kerb'];
   const kad = () => { const s = o(); if (!s.kes || s.kes == G.who) s.kes = pick(SEPAD.filter(k => k != G.who)); return s.kes; }, nimi = () => G.ALL[kad()].name, muu = i => SEPAD.filter(k => k != kad() && k != G.who)[i];
   const TEL = { id: 'tel', p: P.p, sy: .35 };
@@ -40,10 +40,12 @@ Lugu(G => {
     kastid(k, kate); g.add(kate);
     const nina = new T.ExtrudeGeometry(new T.Shape([[0, .6], [1.5, .6], [1.65, 1.5], [1.15, 2.25], [.45, 3.1], [0, 3.27]].map(q => new T.Vector2(...q))), { depth: 2.8, bevelEnabled: false }).translate(0, 0, -1.4);
     for (const s of [-1, 1]) { const n = new T.Group(); n.add(new T.Mesh(nina, mat(ORANZ))); const a = new T.Mesh(new T.BoxGeometry(.05, .95, 2.3), mat(KLAAS)); a.position.set(.84, 2.71, 0); a.rotation.z = .69; n.add(a); kastid([[0xfff4c8, 1.62, 1.35, .8, .08, .14, .28], [0xfff4c8, 1.62, 1.35, -.8, .08, .14, .28], [TUME, 1.4, .75, 0, .5, .3, 2.6]], n); n.position.x = s * 11; if (s < 0) n.rotation.y = PI; kate.add(n); }
-    for (const s of [-1, 1]) { const d = new T.Group(); kastid([[ORANZ, 0, 1.95, 0, 1.32, 2.1, .08], [KLAAS, 0, 2.25, s * .05, .9, .8, .02]], d); d.position.set(UKS, 0, s * 1.45); g.add(d); uks.push(d); }
+    for (const s of [-1, 1]) { const d = new T.Group(); kastid(s > 0 ? [[0x1668d8, 0, 1.95, 0, 1.36, 2.1, .1], [KLAAS, 0, 2.35, 0, .8, .7, .13], [0xf4f2e8, 0, 1.5, 0, 1.38, .16, .12], [0xf4f2e8, -.62, 1.95, 0, .1, 2.1, .13]] : [[ORANZ, 0, 1.95, 0, 1.32, 2.1, .08], [KLAAS, 0, 2.25, s * .05, .9, .8, .02]], d); d.position.set(UKS, 0, s * 1.45); g.add(d); uks.push(d); }
     const vih = new T.Mesh(new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute([0, 0, 0, 5.5, 0, 1.3, 5.5, 0, -1.3], 3)), new T.MeshBasicMaterial({ color: 0xffd23f, transparent: true, opacity: .3, side: T.DoubleSide, depthWrite: false }));
+    const sildid = [['KINNI', '#d8261c'], ['LAHTI', '#1fa83a']].map(([t, v]) => { const c = document.createElement('canvas'); c.width = 256; c.height = 96; const x = c.getContext('2d'); x.fillStyle = v; x.fillRect(0, 0, 256, 96); x.fillStyle = '#fff'; x.font = '66px "Lilita One","Arial Black",sans-serif'; x.textAlign = 'center'; x.fillText(t, 128, 72, 240); const tx = new T.CanvasTexture(c); tx.colorSpace = T.SRGBColorSpace; const m = new T.Mesh(new T.PlaneGeometry(1.7, .64), new T.MeshBasicMaterial({ map: tx })); m.position.set(UKS, 3.4, 1.36); m.rotation.y = PI; m.visible = false; g.add(m); return m; });
+    const hele = new T.Mesh(new T.PlaneGeometry(1.36, .12), new T.MeshBasicMaterial({ color: 0x1fa83a })); hele.position.set(UKS, .93, 1.3); hele.rotation.x = -PI / 2; hele.visible = false; g.add(hele);
     vih.visible = false; vih.position.y = .93; g.add(vih); g.rotation.y = TH; G.scene.add(g);
-    return { g, kate, uks, vih, y: 0 };
+    return { g, kate, uks, vih, sildid, hele, y: 0 };
   }
   const liiguv = on => { if (!on) { if (lk) G.W.liikuv.delete(lk); lk = null; return; } if (lk) return; const [x, y, z] = w(0, 0, 0); G.W.liikuv.add(lk = { p: V(x, y, z), face: SUUND, w: 1.6, l: 12.8, pauk() { G.fx('clank'); } }); };
   // the carriage where it waits at the stop, a metres on
@@ -63,9 +65,8 @@ Lugu(G => {
     const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; const m = new T.MeshBasicMaterial({ map: t }); for (const [s, x] of [[-1, -6], [1, 12]]) for (const e of [-1, 1]) { const q = new T.Mesh(new T.PlaneGeometry(2.4, .6), m); q.position.set(x, h(x, s * 3.5) + 2, s * 3.55 + e * .02); q.rotation.y = e > 0 ? 0 : PI; jaamake.add(q); }
     jaamake.position.set(OX, Y, OZ); jaamake.rotation.y = TH; G.scene.add(jaamake);
   };
-  // the train buttons of rong.js would carry him away from the stop: hushed while he is here on foot
-  let vaikus = false;
-  const vaigista = on => { if (on === vaikus) return; vaikus = on; G.varu.vaikus = on; };
+  // the train buttons of rong.js would carry him away: left out for the whole mission, everything else stays
+  const ILMA = q => !/^(rong_|soit_)/.test(q.id);
 
   // ---------- the line from Rapla station to the stop, for the train he chases
   const TEE = [[5888, 48324], [5757, 48128], [5682, 47872], [5681, 47660], [5703, 47475], [5750, 46848], [5789, 46336], [5853, 46080], [5972, 45824], [6144, 45358], [6347, 44800], [6333, 44032], [6261, 43520], [6144, 43079], [6062, 42752], [6068, 42496], [5971, 41728], [5888, 41499], [5691, 41216], [5443, 40960], [5120, 40648], [4864, 40445], [OX, OZ]];
@@ -98,7 +99,7 @@ Lugu(G => {
     M.hold({ x: X, y: Y, z: Z, face: SUUND + (ette > 0 ? 0 : PI), eye: 1.4, pose: (m, t) => { if (peidus) G.sit(m, t); else G.pose(m, t, kiirus); }, vaade: kaamera }, { out: ukseEes(-3.2) });
     return true;
   }
-  const valja = (b = -3.2) => { sees = 0; peidus = 0; rahvasAra(); if (rong) { rong.kate.visible = true; rong.vih.visible = false; } const sc = M.hoiab && P.sc; if (sc) sc.out = ukseEes(b); M.lase(); };
+  const valja = (b = -3.2) => { sees = 0; peidus = 0; rahvasAra(); if (rong) { rong.kate.visible = true; rong.vih.visible = false; rong.uks[0].visible = true; rong.hele.visible = false; for (const q of rong.sildid) q.visible = false; } const sc = M.hoiab && P.sc; if (sc) sc.out = ukseEes(b); M.lase(); };
   let vaadeX = null, arka = 0;
   function kaamera(c, dt) {
     if (!rong) return; const pysti = c.aspect < 1, wake = M.nyyd?.nimi == 'rr' || arka;
@@ -149,8 +150,8 @@ Lugu(G => {
 
   // ---------- every step
   const pohi = (dt, t) => { M.tick(dt, t); if (sees && !M.hoiab && rong && Math.hypot(P.p.x - rong.g.position.x, P.p.z - rong.g.position.z) > 40) valja(); if (cv && M.nyyd?.nimi != 'rr' && !cv.hidden) paneelAra(); };
-  const samm = (id, q) => ({ id, ...q, start() { o().f = ''; o().n = 0; arka = 0; ette = id == 'maha' ? 1 : -1; q.start?.(); }, cont() { M.lopp(); paneelAra(); M.lase(); ette = id == 'maha' ? 1 : -1; sees = 0; peidus = 0; magab = 1; arka = 0; rahvasAra(); rongAra(); for (const g of Object.values(G.ALL)) M.vabaks(g); q.cont?.(); },
-    tick(dt, t) { if (id != 'kes') { G.varu.rahu = true; peatus(); } vaigista(id != 'kes' && id != 'soit' && !P.car && Math.hypot(P.p.x - OX, P.p.z - OZ) < 120); pohi(dt, t); q.tick?.(dt, t); }, mark: () => M.nyyd ? null : q.mark(), opts(l) { if (M.opts(l)) return; const n = l.length; if (!M.raagib) q.opts?.(l); if (M.raagib && l.length == n) l.push(op('edasi', 'Edasi', () => M.kiirusta(), !!P.sc)); }, ok: () => o().f == 'valmis' && !M.raagib && !M.nyyd });
+  const samm = (id, q) => ({ id, ...q, start() { o().f = ''; o().n = 0; arka = 0; G.varu.kellSeis = false; ette = id == 'maha' ? 1 : -1; q.start?.(); }, cont() { M.lopp(); paneelAra(); M.lase(); ette = id == 'maha' ? 1 : -1; sees = 0; peidus = 0; magab = 1; arka = 0; rahvasAra(); rongAra(); for (const g of Object.values(G.ALL)) M.vabaks(g); G.varu.kellSeis = false; q.cont?.(); },
+    tick(dt, t) { if (id != 'kes') { G.varu.rahu = true; peatus(); } G.varu.ainult ||= ILMA; if (id == 'soit') G.varu.kellSeis = true; pohi(dt, t); q.tick?.(dt, t); }, mark: () => M.nyyd ? null : q.mark(), opts(l) { if (M.opts(l)) { if (M.nyyd?.nimi == 'rr') l[l.length - 1].lopp = 1; return; } const n = l.length; if (!M.raagib) q.opts?.(l); if (M.raagib && l.length == n) l.push(op('edasi', 'Edasi', () => M.kiirusta(), !!P.sc)); }, ok: () => o().f == 'valmis' && !M.raagib && !M.nyyd });
 
   // ========== 1: on the platform
   const kes = samm('kes', {
@@ -169,10 +170,10 @@ Lugu(G => {
     magama: false,
     start() { jooks = 190; const c = auto(); if (Math.hypot(c.p.x - P.p.x, c.p.z - P.p.z) > 120) G.kutsu('opel', 5839.8, 48327.9); jutt([[muu(0), 'võti on süütes v'], [muu(1), 'kaks aastat juba']]); },
     cont() { jooks = 190; hyppab = 0; },
-    todo: () => 'aja rongile järele, Hagudisse',
+    todo: () => 'aja rongile järele Hagudisse või keri see 9 km vahele',
     mark: () => !P.car && Math.hypot(auto().p.x - P.p.x, auto().p.z - P.p.z) < 120 ? [auto().p.x, auto().p.y + 2.4, auto().p.z, 'Opel'] : [...w(0, -14, 3), 'Hagudi peatus'],
     tick(dt) { soidab(dt); const [a, b] = ab(P.p); if (Math.hypot(a, b) < 85 && !G.siire && !o().f) { o().f = 'valmis'; G.toast(hyppab ? 'jõudsite. rong seisab punase taga' : 'jõudsid rongile järele', ''); G.add(20, 'ajasid rongi taga'); } },
-    opts(l) { l.push(op('kiir', 'Jäta sõit vahele', () => { hyppab = 1; G.kiirsoit(...xz(30, -45), SUUND + PI); }, 0, { jrk: -1 })); }
+    opts(l) { l.push(op('kiir', 'Keri sõit vahele', () => { hyppab = 1; G.kiirsoit(...xz(30, -45), SUUND + PI); }, 0, PEA)); }
   });
 
   // ========== 3: along the carriage
@@ -221,12 +222,12 @@ Lugu(G => {
     mark: () => o().f == 'valmis' ? null : sees ? px < UKS - 1 ? [...xz(UKS, 1.4).reduce((s, v, i) => i ? [s[0], (rong?.y || 0) + 3.2, v] : [v], 0), 'uks'] : null : [...w(UKS, -2.6, 2.4), 'rongi uks'],
     tick(dt) {
       ukseT += dt; if (!sees) { if (seisma()) { rong.kate.visible = true; liiguv(1); } return; } if (!M.hoiab) { astu(); return; } magab = 0; seltskond(); liigu(dt, 1.7); rong.vih.visible = false;
-      rong.uks[0].position.x = UKS; rong.uks[1].position.x += ((lahti() ? UKS + 1.35 : UKS) - rong.uks[1].position.x) * Math.min(1, dt * 5);
+      const la = lahti(); rong.sildid[0].visible = !la; rong.sildid[1].visible = la; rong.hele.visible = la; rong.uks[0].visible = false; rong.uks[0].position.x = UKS; rong.uks[1].position.x += ((la ? UKS + 1.4 : UKS) - rong.uks[1].position.x) * Math.min(1, dt * 5);
       const g = pea(); if (!g.own?.lm) { const fn = (dt, t) => { if (!rong) return; const x = Math.max(LOPUS - .3, px - 1.2), [X, Y, Z] = sisse(x, 0); g.p.set(X, Y, Z); g.face = SUUND; G.pose(g.m, t, kiirus); g.m.g.visible = true; g.m.head.rotation.z = .35; g.m.g.position.set(X, Y, Z); g.m.g.rotation.set(0, SUUND + Math.sin(t * 2) * .3, 0); }; fn.lm = 1; g.own = fn; }
     },
     opts(l) {
       if (!sees) { const [a, b] = ab(P.p); if (rong && Math.hypot(a - UKS, b + 1.45) < 3.6) l.push(op('sisse', 'Astu rongi', () => astu(o().x), 0, PEA)); return; }
-      if (px > UKS - 1.2) l.push(op('hyppa', 'Hüppa maha', () => { if (lahti()) { o().f = 'valmis'; G.fx('hit'); G.add(25, 'astusid maha õigel ajal'); valja(3.2); jutt([[kad(), 'ai. see oli põlv'], ['P', 'auto on teisel pool rööpaid']]); } else { o().n = (o().n || 0) + 1; G.fx('ow'); G.say(P, o().n >= 3 ? 'ma hoian nüüd ust jalaga' : pick(['uks hammustas', 'vastu nägu', 'kinni. ootan']), 2.2); } }, 1, PEA));
+      if (px > UKS - 1.2) l.push(op('hyppa', 'Hüppa maha', () => { if (lahti()) { o().f = 'valmis'; G.fx('hit'); G.add(25, 'astusid maha õigel ajal'); valja(3.2); jutt([[kad(), 'AI. see põlv oli mu lemmik'], ['P', 'Opel on üle rööbaste. hüppa sinna teisega']]); } else { o().n = (o().n || 0) + 1; G.fx('ow'); G.say(P, o().n >= 3 ? 'ma hoian nüüd ust jalaga' : pick(['uks hammustas', 'vastu nägu', 'kinni. ootan']), 2.2); } }, 1, PEA));
       l.push(op('tagasi', 'Mine maha', () => valja(), 1, { lopp: 1 }));
     }
   });
@@ -243,7 +244,7 @@ Lugu(G => {
 
   // ========== 6: over the rails at the crossing only, then into the Opel
   let lahkub = 0, ohutu = null, vilet = 0;
-  const vaba = () => !rong || lahkub > 14;
+  const vaba = () => !rong || lahkub > 9;
   const koju = samm('koju', {
     start() { toAuto(); lahkub = 0; vilet = 0; ohutu = null; },
     cont() { lahkub = 0; vilet = 0; ohutu = null; toAuto(); },
@@ -265,5 +266,5 @@ Lugu(G => {
   });
 
   G.varu.rr = { saatja: () => mees && { d: (px - mees.x) * mees.s, x: mees.x, s: mees.s, px, paus: mees.paus }, peidus: () => peidus, lahti, vaba, koht: (a, b) => xz(a, b) };
-  return { id: 'rapla_rong', nimi: 'Magaja rongis', auto: 1, sammud: [kes, soit, vagun, arata, maha, koju], lopp() { vaigista(false); jaamake?.removeFromParent(); jaamake = null; paneelAra(); cv?.remove(); cv = null; document.getElementById('rrS')?.remove(); valja(); M.kinni(); rongAra(); ule?.removeFromParent(); ule = null; G.varu.rr = null; } };
+  return { id: 'rapla_rong', nimi: 'Magaja rongis', auto: 1, sammud: [kes, soit, vagun, arata, maha, koju], lopp() { if (G.varu.ainult === ILMA) G.varu.ainult = null; G.varu.kellSeis = false; jaamake?.removeFromParent(); jaamake = null; paneelAra(); cv?.remove(); cv = null; document.getElementById('rrS')?.remove(); valja(); M.kinni(); rongAra(); ule?.removeFromParent(); ule = null; G.varu.rr = null; } };
 });

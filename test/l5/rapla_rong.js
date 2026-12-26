@@ -10,7 +10,7 @@ module.exports = { who: 'kerb', mang: () => ({
     if (s == 'koju') {
       if (o.f) return T.oota(1); if (!R().vaba()) return T.oota(2);
       if (T.vajuta('rr:topi')) return T.oota(1);
-      const [x, z] = R().koht(58, -7), [a, b] = R().koht(58, 4), c = G.autod[0].p;
+      const [x, z] = R().koht(30, -7), [a, b] = R().koht(30, 4), c = G.autod[0].p;
       const ule = (G.P.p.x - 4681) * -.532 + (G.P.p.z - 40330) * .847;
       if (ule > -4) { if (T.kaugus(a, b) > 6 && T.kaugus(x, z) > 9) await T.mine(a, b); if (!await T.kond(x, z, 1.5, 20)) await T.oota(1); return; }
       await T.mine(c.x + 3, c.z); return T.oota(1);

@@ -4,7 +4,7 @@ Lugu(G => {
   const M = Samm.lovi_mang(G), { T, W, P, pick, clamp, wrap } = G, PI = Math.PI, say = M.say, o = () => (G.S.lugu.o ||= {});
   const op = (id, l, fn) => G.op('leh:' + id, l, fn);
   const TEE = [2200, 44487], VARAV = [2204, 44466], TRAKTOR = [2215, 44460], AED = [2229, 44433], ALTAR = [2235, 44437], MAJA = [2243, 44421], JALMAR = [2219, 44464], PIDU = [2237.4, 44435.2], AUTO = [2184, 44490.5];
-  const NIMI = { habe: 'Torja', boge: 'Boge', vargas: 'Alx', euro: 'Kak', kerb: 'Kerb', geg: 'Greg' };
+  const OMA = { habe: 'Torja', kerb: 'Kerbi', euro: 'Kaki', vargas: 'Alxi', boge: 'Boge', geg: 'Gregi' }, NIMI = { habe: 'Torja', boge: 'Boge', vargas: 'Alx', euro: 'Kak', kerb: 'Kerb', geg: 'Greg' };
   const muu = (k, t, t2) => k != G.who ? [k, t] : t2 === 0 ? null : [['habe', 'vargas', 'kerb'].find(q => q != G.who), t2 || t];
   const maa = (x, z) => W.on(x, z) ? W.ground(x, z) : P.p.y, vahe = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), kaug = p => Math.hypot(P.p.x - p[0], P.p.z - p[1]);
   const mk = (p, h, t) => [p[0], maa(...p) + h, p[1], t];
@@ -107,7 +107,7 @@ Lugu(G => {
     opts(l) {
       const x = o(); if (x.aias) return;
       const vaba = sobrad().filter(k => !x.aed.some(a => a[0] == k));
-      if (vaba.length && x.aed.length < 3 && !P.car) l.push(op('aed', `Pane ${NIMI[vaba[0]]} siia aiaks`, () => { const k = vaba[0]; x.aed.push([k, P.p.x, P.p.z]); G.ALL[k].own = null; G.fx('pick'); say(k, uus('aiaks', ['ma olen nüüd aed', 'ma ei ole aia tüüpi inimene', 'kui ta mind lakub, ma lähen', 'kaua ma pean nii seisma']), 2.4); }));
+      if (vaba.length && x.aed.length < 3 && !P.car) l.push(op('aed', `Pane ${OMA[vaba[0]]} siia aiaks`, () => { const k = vaba[0]; x.aed.push([k, P.p.x, P.p.z]); G.ALL[k].own = null; G.fx('pick'); say(k, uus('aiaks', ['ma olen nüüd aed', 'ma ei ole aia tüüpi inimene', 'kui ta mind lakub, ma lähen', 'kaua ma pean nii seisma']), 2.4); }));
       if (x.aed.length) l.push(op('aiad', 'Kutsu aed tagasi', () => { for (const [k] of x.aed) M.vabaks(G.ALL[k]); x.aed = []; G.fx('pick'); }));
       l.push({ ...op('hyya', 'Karju lehma peale', () => { if (poige && !poige.jooks) { poige = null; G.add(15, 'ta häbenes ja jäi'); say('P', uus('stopp', ['EI LÄHE', 'MAASIK. EI', 'ma näen sind']), 2.2); G.cheer(P); return heli(); } say('P', uus('hyya', ['MINE KOJU', 'MUU PÕLLULE', 'mul on load olemas. liigu']), 2.2); G.cheer(P); M.siis(1, () => { heli(); say(kaaslane(), uus('vastus', ['ta vastas. ma ei tõlgi', 'ta ütles sama sulle', 'nüüd ta on solvunud']), 2.4); }); }), pea: poige && !poige.jooks ? 1 : 0 });
     },
