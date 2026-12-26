@@ -118,3 +118,4 @@ From the testers' notes; faults not yet checked a second time by the lead unless
 | dead ends | parnu_kadunud "Helista" after reload; tartu_duo last step without arrow (fixes reported, not replayed) |
 | texts pointing at things that do not exist | none found |
 | coverage | partial: many steps skipped with "Hüppa edasi", mostly 390x664, many buttons read in code only |
+| fixes replayed on l5-rapla b70b2aeb (8 missions) | all work, nothing new broken |
