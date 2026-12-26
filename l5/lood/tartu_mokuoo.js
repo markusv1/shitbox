@@ -100,8 +100,9 @@ Lugu(G => {
         const e = m.samm(Math.min(dt, .05), clamp((G.inp?.x || 0) * 1.3, -1, 1), !!lyok, keeru); joonista(dt);
         if (e == 'lyok') G.fx('hit'); else if (e == 'pauk') M.toon(190, .05, .05, 'square');
         if (e == 'meie' || e == 'nende') { x.seis = [...m.seis]; G.fx(e == 'meie' ? 'big' : 'boing'); mang.ytle = e == 'meie' ? uus('meie', ['VÄRAV. Priit nutab', 'SEES. Ülo lööb lapiga vastu lauda', 'VÄRAV, lauakate kannatas', 'sees. see oli kunst']) : uus('nemad', ['Ülo: klaas vett sulle, ärka', 'Priit: ma läheks, aga ma võidan', 'omavärav. või peaaegu', 'sisse. su partner vaatab seina']); mang.ut = 2.4; G.save();
-          if (Math.max(...m.seis) >= 3) { const voit = m.seis[0] >= 3; return M.siis(.9, () => lopuMang(voit)); } }
-        mang.ut -= dt; kiri(mang.ut > 0 ? mang.ytle : mang.t < 7 ? 'punased on meie. ' + (matchMedia('(pointer: coarse)').matches ? 'pulk nihutab' : 'A ja D nihutavad') + ' su kaht rida, LÖÖ kui pall on jala juures' : m.kaes ? 'NÜÜD' : '');
+          if (Math.max(...m.seis) >= 3) { const q = mang, voit = m.seis[0] >= 3; return M.siis(.9, () => { if (mang === q) lopuMang(voit); }); } }
+        if (mang.t > 75 && !mang.aeg && m.seis[0] != m.seis[1] && Math.max(...m.seis) < 3) { const q = mang, voit = m.seis[0] > m.seis[1]; mang.aeg = 1; mang.ytle = 'Ülo: aeg läbi. kes ees on, see võitis'; mang.ut = 3; M.siis(1.5, () => { if (mang === q) lopuMang(voit); }); }
+        mang.ut -= dt; kiri(mang.ut > 0 ? mang.ytle : mang.t < 7 ? 'punased on meie. ' + (matchMedia('(pointer: coarse)').matches ? 'pulk nihutab' : 'A ja D nihutavad') + ' su kaht rida, LÖÖ kui pall on jala juures' : m.kaes ? 'NÜÜD' : mang.t > 75 && m.seis[0] == m.seis[1] ? 'viik. järgmine värav otsustab' : '');
       },
       nupud: () => [['Löö', () => { if (mang) mang.lyok = 1; }], ['Keeruta', () => { if (!mang || mang.keeru > -1.5) return; mang.keeru = .6; mang.ytle = uus('keer', ['KEERUTAMINE EI LOE', 'Ott tõuseb: see on barbaarne', 'keerutasid. su au jäi lauale']); mang.ut = 2; }], ['Aitab küll', () => lopetaMang()]] });
   };

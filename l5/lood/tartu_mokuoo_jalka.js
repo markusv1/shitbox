@@ -6,7 +6,7 @@ Samm.tartu_mokuoo_jalka = () => {
     const b = { u: 0, v: 0, du: 0, dv: 0 }, mees = (r, j) => r.s + (j - (r.n - 1) / 2) * r.gap;
     const lahim = (r, v) => { let k = 0, d = 9; for (let j = 0; j < r.n; j++) { const q = Math.abs(mees(r, j) - v); if (q < d) { d = q; k = j; } } return k; };
     const ulatab = r => Math.abs(b.u - r.u) < .098 && Math.abs(b.v - mees(r, lahim(r, b.v))) < .068;
-    let surnud = 0, ootab = .8, kylg = 1;
+    let surnud = 0, ootab = .8, kylg = 1, kaua = 0;
     const M = {
       vardad, b, seis: [...seis], mees, lahim, ulatab, get ootab() { return ootab; },
       // the player's rod that has (or is about to have) the ball, and how far off its nearest man is
@@ -22,7 +22,7 @@ Samm.tartu_mokuoo_jalka = () => {
           r.lyok -= dt; r.puhka -= dt; const s0 = r.s;
           if (r.oma) { r.s = clamp(r.s + clamp(x, -1, 1) * .85 * dt, -r.raad, r.raad); if (lyok) M.lyo(r); if (keeruta) r.lyok = .5; }
           else {
-            const vastane = !r.meie, kiirus = vastane ? .46 * (1 - .22 * kergem) : .34, hilja = vastane ? .1 + .07 * kergem : .13;
+            const vas = clamp((kaua - 8) / 20, 0, 1), vastane = !r.meie, kiirus = (vastane ? .46 * (1 - .22 * kergem) : .34) * (1 - .75 * vas), hilja = (vastane ? .1 + .07 * kergem : .13) + .25 * vas;
             if ((r.motle -= dt) <= 0) { r.motle = vastane ? .17 + .08 * kergem : .2; const t = b.du * (r.u - b.u) > 0 ? clamp((r.u - b.u) / b.du, 0, .5) : 0; let v = b.v + b.dv * t * .7; const lim = W / 2 - R; if (v > lim) v = 2 * lim - v; if (v < -lim) v = -2 * lim - v; r.siht = clamp(r.s + v - mees(r, lahim(r, v)) + (rnd() - .5) * .05 * (vastane ? 1 + kergem : 1), -r.raad, r.raad); }
             r.s += clamp(r.siht - r.s, -kiirus * dt, kiirus * dt);
             if (ulatab(r)) { if ((r.sihis += dt) > hilja) { M.lyo(r); r.sihis = 0; } } else r.sihis = 0;
@@ -30,6 +30,7 @@ Samm.tartu_mokuoo_jalka = () => {
           r.vs = (r.s - s0) / Math.max(dt, 1e-4);
         }
         if (ootab > 0) return teade;
+        kaua += dt;
         for (let k = 0; k < 4; k++) {
           const h = dt / 4; b.u += b.du * h; b.v += b.dv * h;
           for (const r of vardad) {
@@ -42,7 +43,7 @@ Samm.tartu_mokuoo_jalka = () => {
           }
           const vl = W / 2 - R, ul = L / 2 - R;
           if (Math.abs(b.v) > vl) { b.v = Math.sign(b.v) * vl; b.dv *= -.8; if (Math.abs(b.dv) > .5) teade ||= 'pauk'; }
-          if (Math.abs(b.u) > ul) { if (Math.abs(b.v) < VV) { const meie = b.u > 0; M.seis[meie ? 0 : 1]++; ootab = 1.3; b.u = meie ? L / 2 + .02 : -L / 2 - .02; b.du = b.dv = 0; return meie ? 'meie' : 'nende'; } b.u = Math.sign(b.u) * ul; b.du *= -.7; teade ||= 'pauk'; }
+          if (Math.abs(b.u) > ul) { if (Math.abs(b.v) < VV) { const meie = b.u > 0; M.seis[meie ? 0 : 1]++; ootab = 1.3; kaua = 0; b.u = meie ? L / 2 + .02 : -L / 2 - .02; b.du = b.dv = 0; return meie ? 'meie' : 'nende'; } b.u = Math.sign(b.u) * ul; b.du *= -.7; teade ||= 'pauk'; }
         }
         const f = Math.exp(-.45 * dt); b.du *= f; b.dv *= f; const v = Math.hypot(b.du, b.dv); if (v > 2.6) { b.du *= 2.6 / v; b.dv *= 2.6 / v; }
         // an old table: a ball that stops rolls on by itself
