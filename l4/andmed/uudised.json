@@ -3,6 +3,34 @@
  "sissejuhatus": "See on testversioon, mitte päris mäng. Kaarte on kaks: 1 km ringis ümber Alxi kodu ja Kerbi kant Mustamäel.",
  "uus": [
   [
+   "Versioon 24: ei jää kinni",
+   "Lehe võib sulgeda ka keset juttu, Jätka läheb edasi: Kolm Lõvi, burksiring, juurutus, Kaki kvartal, üks õlu, esmaspäev. Boge külmkapp ei kuku liftišahti."
+  ],
+  [
+   "Autode nool",
+   "Pane kaardil kauge siht ja sõida noole järgi. Nool ei saada enam ringiratast ega ütle asjata keera ringi."
+  ],
+  [
+   "Laudur teleport",
+   "Võta Laudur kätte, nupp LAUDUR TELEPORT on alati näha."
+  ],
+  [
+   "Piletikontroll",
+   "Trammis ja bussis: F ei maksa trahvi ega vii maha, vastustel on numbrid. Olen kinni jätab sind peale."
+  ],
+  [
+   "Vaade läbi oma silmade autos",
+   "Rool ei kata enam teed, ka levelitel 1 ja 2."
+  ],
+  [
+   "Autopult",
+   "Vajuta pulti: auto vilgub, teisest korrast viib nool autoni."
+  ],
+  [
+   "Level 1",
+   "Anna-nupp ütleb kellele. Nool ja nupud kasutavad samu nimesid."
+  ],
+  [
    "Telefon",
    "Nupp Telefon (arvutis T). Seal on ülesanded, kaart, autod, kontaktid ja see nimekiri."
   ],

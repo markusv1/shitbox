@@ -14,7 +14,7 @@ const Salv = {
   // one part of saving or loading: when it breaks, the rest still works. The tests read the errors from Salv.vead
   vead: [], osa(n, fn) { try { return fn(); } catch (e) { Salv.vead.push(n + ': ' + e.message); console.warn('salvestus', n, e); return null; } },
   // a button that starts over asks once more when there is a saved game to lose
-  guard(b, fn) { let t = 0, old = ''; b.onclick = () => { if (!Salv.get() || t) { if (t) { clearTimeout(t); t = 0; b.textContent = old; } Salv.del(); return fn(); } old = b.textContent; b.textContent = 'Kindel? Vana mäng kustub'; t = setTimeout(() => { t = 0; b.textContent = old; }, 4000); }; },
+  guard(b, fn) { let t = 0, old = ''; b.onclick = () => { if (document.getElementById('load')) return; if (!Salv.get() || t) { if (t) { clearTimeout(t); t = 0; b.textContent = old; } Salv.del(); return fn(); } old = b.textContent; b.textContent = 'Kindel? Vana mäng kustub'; t = setTimeout(() => { t = 0; b.textContent = old; }, 4000); }; },
   // the "Jätka mängu" button of the menu
   menu(txt) { const b = document.getElementById('jatka'), s = Salv.get(); b.hidden = !s; if (!b.mujal) { b.mujal = 1; b.addEventListener('click', e => { if (Salv.mujale(Salv.lvl())) e.stopImmediatePropagation(); }, true); } if (s) b.textContent = `Jätka mängu (level ${s.lvl}${txt && s.lvl == 1 && s.pct >= 0 ? ', ' + s.pct + '%' : ''}${Salv.NIMI[s.who] ? ', ' + Salv.NIMI[s.who] : ''})`; Salv.kes(); Salv.levelid(); },
   // start from any level, with the man picked in the menu
@@ -46,16 +46,16 @@ Ekraan.alga();
 const Vaade = {
   esi: false, m: null, face: null, nupud: [], v: null,
   sea(on, jata) { Vaade.esi = on; Vaade.face = null; if (!jata) try { localStorage.setItem('shitbox.vaade', on ? 1 : 3); } catch { } for (const [b, e] of Vaade.nupud) b.setAttribute('aria-pressed', e === on); },
-  alga() { try { Vaade.esi = localStorage.getItem('shitbox.vaade') == '1'; } catch { } const s = document.createElement('style'); s.textContent = '.vaade button{background:#5b4a3a;color:#fff6df;box-shadow:0 3px 0 #33261b}.vaade button[aria-pressed=true]{background:#ffd23f;color:#33261b;box-shadow:0 3px 0 #a8801a}'; document.head.append(s);
+  alga() { try { Vaade.esi = localStorage.getItem('shitbox.vaade') == '1'; } catch { } const s = document.createElement('style'); s.textContent = '.vaade button{background:#5b4a3a;color:#fff6df;box-shadow:0 3px 0 #33261b}.vaade button[aria-pressed=true]{background:#ffd23f;color:#33261b;box-shadow:0 3px 0 #a8801a}@media(orientation:landscape) and (max-height:420px){#menu .panel{gap:5px;padding-top:6px;padding-bottom:6px}#menu #who img{height:54px}#menu #levelid button{min-height:40px!important}#menu .row.vaade{position:fixed;right:8px;bottom:8px;flex-direction:column;align-items:stretch;z-index:2}#menu .row.vaade button{min-height:40px;font-size:13px;padding-left:10px;padding-right:10px}}'; document.head.append(s);
     for (const q of ['#menu #go,#menu #endless', '#resume']) { const r = document.querySelector(q)?.closest('.row'); if (!r) continue; const d = document.createElement('div'); d.className = 'row vaade'; r.after(d); for (const [t, on] of [['Esimese inimese vaade', true], ['Kolmanda jorri vaade', false]]) { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = () => Vaade.sea(on); d.append(b); Vaade.nupud.push([b, on]); } } Vaade.sea(Vaade.esi, true); },
   lahti() { if (Vaade.m) { Vaade.m.head.scale.setScalar(1); Vaade.m = null; } },
   // m: his model, cv: where he looks, jalgsi: on his own feet, so he turns with the eyes; auto: the car, the eyes turn with it; dr: how drunk he is
   kaamera(cam, m, P, cv, t, { jalgsi, auto, dr = 0 } = {}) {
-    if (!Vaade.esi) return false; const v = Vaade.v ||= new THREE.Vector3(); if (auto) { if (Vaade.face !== null) cv.yaw += Math.atan2(Math.sin(auto.face - Vaade.face), Math.cos(auto.face - Vaade.face)); Vaade.face = auto.face; } else Vaade.face = null;
-    if (jalgsi) { P.face = cv.yaw; m.g.rotation.y = cv.yaw; } m.head.updateWorldMatrix(true, false); m.head.getWorldPosition(v); m.head.scale.setScalar(.001); Vaade.m = m; m.g.visible = true; const cp = Math.cos(cv.pitch), x = Math.sin(cv.yaw), z = Math.cos(cv.yaw); if (jalgsi) { v.x = P.p.x; v.z = P.p.z; }
-    const e = auto ? -.12 : .1; cam.position.set(v.x + x * e, v.y + (auto ? .27 : .15), v.z + z * e); cam.lookAt(cam.position.x + x * cp, cam.position.y - Math.sin(cv.pitch), cam.position.z + z * cp); cam.rotateZ(Math.sin(t * .9) * dr * .2); cam.rotateY(Math.sin(t * .7) * dr * .06); return true;
+    if (!Vaade.esi) return false; const v = Vaade.v ||= new THREE.Vector3(), nina = auto && auto.nina; if (auto) { if (Vaade.face !== null) cv.yaw += Math.atan2(Math.sin(auto.face - Vaade.face), Math.cos(auto.face - Vaade.face)); Vaade.face = auto.face; } else Vaade.face = null;
+    if (jalgsi) { P.face = cv.yaw; m.g.rotation.y = cv.yaw; } m.head.updateWorldMatrix(true, false); m.head.getWorldPosition(v); m.head.scale.setScalar(.001); Vaade.m = m; m.g.visible = true; const cp = Math.cos(cv.pitch), x = Math.sin(cv.yaw), z = Math.cos(cv.yaw); if (jalgsi) { v.x = P.p.x; v.z = P.p.z; } if (nina) v.set(auto.p.x + Math.sin(auto.face) * nina, auto.p.y + (auto.hop || 0) + auto.silmY, auto.p.z + Math.cos(auto.face) * nina); /* a closed car with no inside drawn: from its nose */
+    const e = nina ? 0 : auto ? auto.silm ? .28 : -.12 : .1; /* auto.silm: a car with a dashboard, seen from over it so the road stays free */ cam.position.set(v.x + x * e, v.y + (nina ? 0 : auto ? auto.silm ? .72 : .27 : .15), v.z + z * e); cam.lookAt(cam.position.x + x * cp, cam.position.y - Math.sin(cv.pitch), cam.position.z + z * cp); cam.rotateZ(Math.sin(t * .9) * dr * .2); cam.rotateY(Math.sin(t * .7) * dr * .06); return true;
   }
 };
 Vaade.alga();
 // the version the players see in the menu and on pause: raise it by one with every change to the game
-const VERSIOON = 23; for (const e of document.querySelectorAll('.ver')) e.textContent = VERSIOON;
+const VERSIOON = 24; for (const e of document.querySelectorAll('.ver')) e.textContent = VERSIOON;
