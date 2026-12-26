@@ -25,26 +25,29 @@ const Loo = E => {
     n = 0; for (let i = loigud.length - 1; i >= 0; i--) { const q = loigud[i]; q.t -= dt; q.k = min(1, q.k + dt * 2.5); if (q.t < 0) { loigud.splice(i, 1); continue; } const s = q.r * q.k * min(1, q.t / 15); O.position.set(q.x, q.y, q.z); O.rotation.set(0, q.x * 7, 0); O.scale.set(s, 1, s * .8); O.updateMatrix(); mL.setMatrixAt(n, O.matrix); mL.setColorAt(n++, C.set(q.c)); } mL.count = n; mL.visible = n > 0; mL.instanceMatrix.needsUpdate = true; if (mL.instanceColor) mL.instanceColor.needsUpdate = true;
   }
 
+  const PIIR = 1500, pts = (n, why) => { const s = S(), k = min(n, PIIR - (s.loop || 0)); if (k > 0) { s.loop = (s.loop || 0) + k; add(k, why); } }; // so much all of this can ever bring
+
   // ---------- where the stream goes: somebody, a fire, the ground
   function tabas(q) {
-    const s = E.targets().find(s => hyp(s.o.p.x - q.p.x, s.o.p.z - q.p.z) < .4 && q.p.y > s.o.p.y && q.p.y < s.o.p.y + 1.8); if (!s) return false;
-    if (!(puht.get(s.o) > kell)) { puht.set(s.o, kell + 6); say(s.o, pick(s.soober ? SOBER : PIHTA), 2.6); add(25, s.soober ? 'kusid sõbra peale' : 'kusid võõra peale'); } return true;
+    const s = E.targets().find(s => { const p = kus(s); return hyp(p.x - q.p.x, p.z - q.p.z) < .4 && q.p.y > p.y && q.p.y < p.y + 1.8; }); if (!s) return false;
+    if (!(puht.get(s.o) > kell)) { puht.set(s.o, kell + 6); say(s.o, pick(s.soober ? SOBER : PIHTA), 2.6); pts(25, s.soober ? 'kusid sõbra peale' : 'kusid võõra peale'); } return true;
   }
-  function maandus(q, y) { voolas++; maha = [q.p.x, y, q.p.z]; for (const f of E.fires()) if (hyp(f.p.x - q.p.x, f.p.z - q.p.z) < 1.1) { tuli += 1; if (tuli % 6 == 0) puff(f.p.clone().setY(f.p.y + .5), 2, 0xf2f2f2, { sp: .5, up: 2.4, g: -.4, s: .12, life: 1.6, grow: 2 }); if (tuli > 45) { tuli = 0; fx('sizzle'); f.out(); add(60, 'kusid tule surnuks'); } } if (kell > puhtT) { puhtT = kell + .45; loik(...maha, rnd(.12, .2), 0xe8c520); } }
-  function lopeta() { if (voolas > 12 && maha) { add(15, 'kergem olla'); loik(...maha, .34, 0xe8c520); say(P, 'aaaah', 1.8); } voolas = 0; maha = null; }
+  function maandus(q, y) { voolas++; maha = [q.p.x, y, q.p.z]; for (const f of E.fires()) if (hyp(f.p.x - q.p.x, f.p.z - q.p.z) < 1.1) { tuli += 1; if (tuli % 6 == 0) puff(f.p.clone().setY(f.p.y + .5), 2, 0xf2f2f2, { sp: .5, up: 2.4, g: -.4, s: .12, life: 1.6, grow: 2 }); if (tuli > 45) { tuli = 0; fx('sizzle'); f.out(); pts(60, 'kusid tule surnuks'); } } if (kell > puhtT) { puhtT = kell + .45; loik(...maha, rnd(.12, .2), 0xe8c520); } }
+  function lopeta() { if (voolas > 12 && maha) { pts(15, 'kergem olla'); loik(...maha, .34, 0xe8c520); say(P, 'aaaah', 1.8); } voolas = 0; maha = null; }
 
   // ---------- hitting
+  const kus = s => s.sit ? s.m.g.position : s.o.p; // who sits is where his figure is, not where he stood before sitting down
   function strike() { if (!E.saab() || swing > 0 || ket) return; swing = .38; struck = false; P.face = cv.yaw; fx('swing'); }
   const seis = s => `${s.o.st}|${s.o.job?.by}|${!!s.o.own}|${!!s.o.at && !!s.o.job?.seat}`;
   function lahti(o, a) { all.delete(o); o.maas = 0; if (a.kord !== undefined) { const g = a.s.m.g; g.rotation.x = 0; g.rotation.order = a.kord; } }
   function pihta(s) {
-    let a = all.get(s.o); if (a?.maas > 0) return; a ||= { s, n: 0, t: -99 }; all.set(s.o, a); a.n = kell - a.t < 10 ? a.n + 1 : 1; a.t = kell; a.s = s; a.seis = seis(s); a.p = s.o.p.clone(); a.lai = .5; fx('hit'); puff(V(s.o.p.x, s.o.p.y + 1.2, s.o.p.z), 6, 0xffe9c0, { s: .05, sp: 1.8 }); S().stress !== undefined && (S().stress = max(0, S().stress - 4));
-    if (s.sit || a.n < 2) { say(s.o, pick(OW), 1.8); add(10, ''); return; }
-    a.pikk = a.n >= 3 ? 6 : 1.8; a.maas = a.pikk; s.o.maas = a.pikk; fx('ow'); if (a.n >= 3) { a.n = 0; fx('smash'); say(s.o, 'zzz...', 3); toast(`${s.name}: lambid kinni`, 'huge'); add(200, `lõid nokki: ${s.name}`); } else say(s.o, pick(OW), 1.8);
+    let a = all.get(s.o); if (a?.maas > 0) return; a ||= { s, n: 0, t: -99 }; all.set(s.o, a); a.n = kell - a.t < 10 ? a.n + 1 : 1; a.t = kell; a.s = s; a.seis = seis(s); a.p = s.o.p.clone(); a.lai = .5; fx('hit'); puff(V(kus(s).x, kus(s).y + 1.2, kus(s).z), 6, 0xffe9c0, { s: .05, sp: 1.8 }); S().stress !== undefined && (S().stress = max(0, S().stress - 4));
+    if (s.sit || a.n < 2) { say(s.o, pick(OW), 1.8); return; }
+    a.pikk = a.n >= 3 ? 6 : 1.8; a.maas = a.pikk; s.o.maas = a.pikk; fx('ow'); if (a.n >= 3) { a.n = 0; fx('smash'); say(s.o, 'zzz...', 3); toast(`${s.name}: lambid kinni`, 'huge'); pts(200, `lõid nokki: ${s.name}`); } else say(s.o, pick(OW), 1.8);
   }
   function loo() {
     const f = V(sin(P.face), 0, cos(P.face)), ees = (p, r) => { const dx = p.x - P.p.x, dz = p.z - P.p.z, l = hyp(dx, dz); return l < r && Math.abs(p.y - P.p.y) < 1.6 && (l < .5 || (dx * f.x + dz * f.z) / l > .35); };
-    for (const s of E.targets()) if (ees(s.o.p, 1.7)) pihta(s); for (const t of E.things()) if (ees(t.p, t.r)) { fx('hit'); puff(V(P.p.x + f.x, P.p.y + 1, P.p.z + f.z), 8, 0xffe9c0, { s: .05, sp: 1.8 }); t.hit(); }
+    for (const s of E.targets()) if (ees(kus(s), 1.7)) pihta(s); for (const t of E.things()) if (ees(t.p, t.r)) { fx('hit'); puff(V(P.p.x + f.x, P.p.y + 1, P.p.z + f.z), 8, 0xffe9c0, { s: .05, sp: 1.8 }); t.hit(); }
   }
   function maas(dt) {
     for (const [o, a] of all) {
@@ -62,15 +65,23 @@ const Loo = E => {
     ketT -= dt; const q = ket; if (!q) return; if (!E.saab()) { ket = null; ketT = 6; return; } q.t += dt; const k = max(0, min(1, q.t * 3, (2.4 - q.t) * 2.5)); P.face = q.f;
     m.torso.rotation.x = .95 * k; m.head.rotation.x = .25 * k; for (const a of [m.armL, m.armR]) { a.rotation.x = -.9 * k; a.userData.k.rotation.x = -.35; }
     if (q.t > .55 && q.t < 1.55) { S().drunk = max(0, S().drunk - 25 * dt); for (let i = 0; i < 2 && tilgad.length < NT; i++) tilgad.push({ p: V(P.p.x + sin(q.f) * .55, P.p.y + 1.1, P.p.z + cos(q.f) * .55), v: V(sin(q.f) * 2 + rnd(-.2, .2), .5, cos(q.f) * 2 + rnd(-.2, .2)), s: rnd(.03, .07), c: pick([0x6e6a24, 0x7a5a22, 0x5a6a24, 0xc86a22]), t: 1.5 }); }
-    if (!q.p && q.t > 1.05) { q.p = 1; fx('splash'); const x = P.p.x + sin(q.f) * 1.25, z = P.p.z + cos(q.f) * 1.25; loik(x, E.support(x, z, P.p.y + .3), z, .42, 0x6e6a24); add(40, 'ketisid'); }
+    if (!q.p && q.t > 1.05) { q.p = 1; fx('splash'); const x = P.p.x + sin(q.f) * 1.25, z = P.p.z + cos(q.f) * 1.25; loik(x, E.support(x, z, P.p.y + .3), z, .42, 0x6e6a24); pts(40, 'ketisid'); }
     if (q.t > 2.4) { ket = null; ketT = 9; const l = E.targets().filter(s => s.soober && s.o.p.distanceTo(P.p) < 8); if (l.length) say(pick(l).o, pick(ROOMUS), 2.4); }
+  }
+
+  // ---------- the Keti button lies on nothing: covered in its own place, it goes to the nearest free spot at either side, and hides when there is none
+  let asuT = 0; function asu() {
+    const st = bK.style; st.left = st.right = st.bottom = st.visibility = ''; const w = bK.offsetWidth, h = bK.offsetHeight; if (!w) return; const r = bK.getBoundingClientRect(), tx = r.left - bK.offsetLeft, ty = r.top - bK.offsetTop;
+    const t = [...document.querySelectorAll('button,#joy,#todo.open #todoBox,#gauge,#kylm,#jook')].filter(e => e != bK && e.offsetWidth && getComputedStyle(e).visibility != 'hidden').map(e => e.getBoundingClientRect()), vaba = (x, y) => x >= 4 && y >= 4 && x + w <= innerWidth - 4 && y + h <= innerHeight - 4 && !t.some(q => x < q.right + 4 && x + w > q.left - 4 && y < q.bottom + 4 && y + h > q.top - 4);
+    if (vaba(r.left, r.top)) return; let q = null, d = 1e9; for (let y = innerHeight * .3; y <= innerHeight - h; y += 6) for (let x = 4; x <= innerWidth - w - 4; x += 6) { if (x > 210 && x < innerWidth - 240) continue; const k = hyp(x - r.left, y - r.top); if (k < d && vaba(x, y)) { q = [x, y]; d = k; } }
+    if (!q) { st.visibility = 'hidden'; return; } st.right = 'auto'; st.left = q[0] - tx + 'px'; st.bottom = innerHeight - (q[1] - ty) - h + 'px';
   }
 
   // ---------- Kuse: the fuller the farther, as in level 1
   function kusi(dt, m) {
     aknas -= dt; const palub = !!(hoia || key.KeyP || key.KeyQ) && !ket && E.saab(), autos = aknas > 0 && P.car, tahab = palub || autos, s = S();
-    if (!tahab || s.urine <= 0) { if (kusen) { kusen = false; lopeta(); } if (tahab && !jet) { jet = 1; say(P, 'midagi ei tule, joo enne', 2); } if (!tahab) jet = 0; return; }
-    const u = s.urine / 100, full = u ** 1.7, pw = 1 + full * 13; if (!kusen) { kusen = true; jet = 1; voolas = 0; say(P, u > .72 ? pick(['nahhuj', 'EEST ÄRA', 'tra kusen nagu hobune']) : 'ahh', 2.2); if (u > .72) add(150, 'kusid nagu hobune'); }
+    if (!tahab || s.urine <= 0 || !kusen && (jet || s.urine < .5)) { if (kusen) { kusen = false; lopeta(); } if (tahab && !jet) { jet = 1; say(P, 'midagi ei tule, joo enne', 2); } if (!tahab) jet = 0; return; }
+    const u = s.urine / 100, full = u ** 1.7, pw = 1 + full * 13; if (!kusen) { kusen = true; jet = 1; voolas = 0; say(P, u > .72 ? pick(['nahhuj', 'EEST ÄRA', 'tra kusen nagu hobune']) : 'ahh', 2.2); if (u > .72) pts(150, 'kusid nagu hobune'); }
     s.urine = max(0, s.urine - dt * (3.5 + full * 11)); if (s.stress !== undefined) s.stress = max(0, s.stress - dt * 5);
     const w = autos ? E.aken() : null; if (!w && !P.lend) P.face += Math.atan2(sin(cv.yaw - P.face), cos(cv.yaw - P.face)) * min(1, dt * 12); const a = w ? w.f : P.face, x = sin(a), z = cos(a), q = w ? w.p : P.p;
     pa += dt * (14 + full * 90); while (pa >= 1) { pa--; if (tilgad.length >= NT) continue; const j = .06 + full * .4; tilgad.push({ kusi: 1, p: V(q.x + x * .3, q.y + (w ? 0 : .82), q.z + z * .3), v: V(x * pw + P.v.x + rnd(-j, j), .8 + full * 4.6 + max(-2, min(2.5, -cv.pitch * 3)), z * pw + P.v.z + rnd(-j, j)), s: .022 + full * .045, c: 0xf6d93a, t: 3 }); }
@@ -87,10 +98,10 @@ const Loo = E => {
   return {
     strike, keti, aknast() { aknas = 4; jet = 0; }, get kusen() { return kusen; }, get kinni() { return !!ket; },
     tick(dt, t) {
-      dt = min(dt, .1); kell += dt; const s = S(), m = E.man(); s.urine = min(100, s.urine + dt * .1);
+      dt = min(dt, .1); kell += dt; const s = S(), m = E.man(); if (!kusen) s.urine = min(100, s.urine + dt * .1);
       if (swing > 0) { swing -= dt; if (!struck && swing < .24) { struck = true; loo(); } if (swing > 0) { const k = 1 - swing / .38; m.armR.rotation.x = k < .35 ? -2.8 * k / .35 : -2.8 + (k - .35) * 3.2; m.armR.userData.k.rotation.x = -.2; m.torso.rotation.y = .5 - k; } }
       tickKeti(dt, m); kusi(dt, m); maas(dt); joonista(dt);
-      const k = Math.round(s.urine / 4) * 4; if (k != k0) { k0 = k; bP.style.setProperty('--k', k + '%'); riba.firstChild.style.width = k + '%'; } const on = saabKeti() || !!ket; if (bK.hidden == on) bK.hidden = !on;
+      const k = Math.round(s.urine / 4) * 4; if (k != k0) { k0 = k; bP.style.setProperty('--k', k + '%'); riba.firstChild.style.width = k + '%'; } const on = saabKeti() || !!ket; if (bK.hidden == on) { bK.hidden = !on; asuT = 0; } if (on && (asuT -= dt) <= 0) { asuT = .25; asu(); }
     },
     nulli() { for (const [o, a] of all) lahti(o, a); tilgad.length = loigud.length = 0; puht.clear(); swing = 0; ket = null; ketT = 0; kusen = false; hoia = false; aknas = 0; voolas = 0; maha = null; tuli = 0; if (mT) { mT.visible = mL.visible = false; mT.count = mL.count = 0; } }
   };

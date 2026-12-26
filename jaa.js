@@ -68,7 +68,7 @@ const Jaa = G => {
       id, vaike: 1, nimi: 'jääauk', fresh: () => ({ ok: 0, k: 0, s: 0 }), todo: () => st().k == 3 ? 'saa soojaks, viin või saun või tuli' : ['kasta end jääauku', 'kasta põlved ka jääauku', 'kasta kogu mees jääauku'][st().k], mark: () => st().k == 3 ? [4.7, 2.4, 4.6, 'SOOJA'] : [X, 1.4, 22.4, 'JÄÄAUK'],
       cont() { ara(); varise(0); L = []; soe = ''; kT = 3; abiT = 1; const s = st(); if (s.k == 3) { if (lopp()) s.k = 0; else G.dress(P, true); } },
       opts(o) { const s = st(); if (on(id)) { if (f == 'ootab') o.push(opS('auk', s.k == 1 ? 'Mine põlvini sisse' : 'Karga üleni sisse', edasi)); if (f == 'vees' && c > 1.5) o.push(opS('auk', 'Roni välja', roni)); } else if (s.k == 3) { if (abi && !P.drink && !P.sc && near(abi.p, 2.2)) o.unshift(op('auk', 'Võta soojaks pits viina', () => { const m = Drinks.make('laua', 1.5); m.position.set(0, -.12, .03); G.ALL[G.who].m.hand.add(m); P.drink = { k: 'laua', m, t: 1.6 }; G.fx('gulp'); })); } else if (saab() && near({ x: X, y: .12, z: 22.2 }, 1.3)) o.push(op('auk', s.ok ? 'Kasta end veel jääauku' : ['Pista varvas jääauku', 'Kasta põlved jääauku', 'Kasta end jääauku'][s.k], algus)); },
-      kukub, skip() { G.valmis(id, 300, 'käisid jääaugus'); }, stat: () => st().s ? [['Jääaugus', st().s + ' sekundit']] : [],
+      kukub, skip() { G.valmis(id, 300, 'käisid jääaugus'); }, stat: () => st().s ? [['Jääaugus', st().s + ' sekund' + (st().s == 1 ? '' : 'it')]] : [],
       tick(dt, t) {
         const s = st(); if (G.S.mode != 'play') return; vihje(dt); if ((f || s.k == 3) && lopp() || f && !on(id)) return katke(); u += dt; const at = v => u > v && u - dt <= v;
         if (f) {
