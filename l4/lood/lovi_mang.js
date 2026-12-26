@@ -8,7 +8,7 @@ Samm.lovi_mang = G => G.varu.lovimang ||= (() => {
 #lmM{position:fixed;inset:0;background:#0b0705;opacity:0;pointer-events:none;z-index:3;display:grid;place-items:center;text-align:center;font:400 clamp(24px,6vw,52px)/1.15 ${LO};color:${HELE};padding:0 8vw}
 #lmX{position:fixed;inset:-14%;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 50%,#0000 34%,#2a120877 64%,#120805e8 90%)}
 #lmT{position:fixed;left:50%;top:41%;transform:translate(-50%,-50%) rotate(-2deg);width:min(74vw,300px);background:#17120d;border-radius:20px;padding:12px 12px 14px;box-shadow:0 8px 30px #000a;pointer-events:none;z-index:3;color:${HELE}}#lmT img,#lmT canvas{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:#333}#lmT p{margin:9px 4px 0;font:700 16px/1.25 ${PT};min-height:40px}#lmT small{display:flex;justify-content:space-between;font:700 12px ${PT};opacity:.75;margin:0 4px 7px}
-#lmP[hidden],#lmT[hidden],body:not(.playing) :is(#lmP,#lmM,#lmX,#lmT){display:none}body.lm :is(#todo,#lipud,#kaartB,#tags){display:none!important}body.lm #toasts{top:calc(320px + env(safe-area-inset-top,0px))!important;max-width:52vw!important}body.lm #toasts div:nth-child(n+3){display:none}
+#lmP[hidden],#lmT[hidden],body:not(.playing) :is(#lmP,#lmM,#lmX,#lmT){display:none}body.lm :is(#todo,#lipud,#kaartB,#tags,#suund,#taksoN){display:none!important}body.lm #toasts{top:calc(320px + env(safe-area-inset-top,0px))!important;max-width:52vw!important}body.lm #toasts div:nth-child(n+3){display:none}
 @media(orientation:landscape) and (max-height:500px){#lmP{top:calc(6px + env(safe-area-inset-top,0px));width:min(44vw,318px)}#lmT{top:42%;width:min(34vw,210px);padding:8px 10px}#lmT p{font-size:13px;min-height:32px;margin-top:6px}body.lm #toasts{top:92px!important;max-width:24vw!important}}`;
 
   // ---------- sound: one note at a time, quiet when the game is muted
@@ -21,11 +21,11 @@ Samm.lovi_mang = G => G.varu.lovimang ||= (() => {
   const M = {
     PI, toon, noot, el, get nyyd() { return nyyd; }, get pimedus() { return mustV; }, purju: () => clamp(G.S.drunk / 70, 0, 1),
     // the clock of the story: forgotten when it is closed
-    siis(sec, fn) { aeg.push({ t: sec, fn }); },
+    siis(sec, fn) { aeg.push({ t: sec, fn, a: G.ankur() }); },
     kes: k => k == 'P' ? P : typeof k == 'string' ? k == G.who ? P : G.ALL[k] : k,
     say(k, x, sec) { const o = M.kes(k); if (o && x) G.say(o, x, sec || 2.4); },
     // talk line by line, then fn. A line of nobody is left out, a function is called when its turn comes, a number waits
-    jutt(l, fn) { rida = { l: l.filter(Boolean), t: 0, fn }; }, get raagib() { return !!rida; }, kiirusta() { if (rida) rida.t = 0; },
+    jutt(l, fn) { rida = { l: l.filter(Boolean), t: 0, fn, a: fn || l.some(q => typeof q == 'function') ? G.ankur() : null }; }, get raagib() { return !!rida; }, kiirusta() { if (rida) rida.t = 0; },
     hold(sc, o = {}) { const out = o.out || (P.sc?.out ?? [P.p.x, P.p.y, P.p.z, P.face]); P.sc = { eye: 1.4, pose() { }, ...sc, out }; hoitud = P.sc; return P.sc; },
     lase() { if (P.sc && P.sc === hoitud) G.pysti(); hoitud = null; }, get hoiab() { return !!hoitud && P.sc === hoitud; },
     vaade: (a, b, f = [72, 52], kaua) => { const A = V(...a), B = V(...b), C = kaua && V(...kaua); let n = 0; return (cam, dt) => { n = Math.min(1, n + dt / 6); cam.position.copy(A); if (C) cam.position.lerp(C, n); cam.lookAt(B); if (paneel && !paneel.hidden) cam.rotateX(cam.aspect < 1 ? .17 : .1); const d = M.purju(); cam.rotateZ(Math.sin(T1 * .8) * d * .09); const q = (cam.aspect < 1 ? f[0] : f[1]) + Math.sin(T1 * .7) * d * 4; if (Math.abs(cam.fov - q) > .05) { cam.fov = q; cam.updateProjectionMatrix(); } if (G.cv) G.cv.cur = 3; }; },
@@ -90,8 +90,8 @@ Samm.lovi_mang = G => G.varu.lovimang ||= (() => {
     lamab: (m, t) => { m.body.rotation.x = -PI / 2; m.body.position.set(0, .17, .85); m.torso.rotation.x = Math.sin(t * 1.1) * .02; m.armR.rotation.set(-2.7, 0, -.4); m.armL.rotation.z = .7; m.legL.rotation.x = -.35; m.legL.userData.k.rotation.x = .7; m.head.rotation.z = .25; },
 
     tick(dt, t) {
-      T1 = t; for (let i = aeg.length - 1; i >= 0; i--) if (aeg[i] && (aeg[i].t -= dt) <= 0) { const [q] = aeg.splice(i, 1); q.fn(); }
-      if (rida && (rida.t -= dt) <= 0) { const q = rida.l.shift(); if (!q) { const f = rida.fn; rida = null; f?.(); } else if (typeof q == 'function') q(); else if (typeof q == 'number') rida.t = q; else { const o = M.kes(q[0]); if (o) { const s = q[2] || 1.15 + q[1].length * .047; G.say(o, q[1], s); rida.t = s + .12; } } }
+      T1 = t; for (let i = aeg.length - 1; i >= 0; i--) if (aeg[i] && (aeg[i].t -= dt) <= 0 && !G.kinni(aeg[i].a, 0)) { const [q] = aeg.splice(i, 1); if (!G.proovi(q.a, q.fn)) aeg.push(q); }
+      if (rida && !G.kinni(rida.a) /* he walked out: it goes on when he is back */ && (rida.t -= dt) <= 0) { const r = rida, q = r.l.shift(); if (!q) { rida = null; if (r.fn && !G.proovi(r.a, r.fn)) rida = r; } else if (typeof q == 'function') { if (!G.proovi(r.a, q)) r.l.unshift(q); } else if (typeof q == 'number') rida.t = q; else { const o = M.kes(q[0]); if (o) { const s = q[2] || 1.15 + q[1].length * .047; G.say(o, q[1], s); rida.t = s + .12; } } }
       nyyd?.tick(dt); for (const o of M.rahvas) o.tick(dt, t); if (mustV != mustS) { mustV = clamp(mustV + Math.sign(mustS - mustV) * dt * 1.4, 0, 1); must.style.opacity = mustV; }
       // the picture closes in and the stick pulls to one side, slowly
       const d = clamp((G.S.drunk - 26) / 44, 0, 1); udu ||= el('div', 'lmX'); udu.style.opacity = (d * .85).toFixed(2); if (d) udu.style.transform = `translate(${(Math.sin(t * .41) * 5 * d).toFixed(1)}%,${(Math.cos(t * .53) * 3 * d).toFixed(1)}%) scale(${(1.12 - d * .16 + Math.sin(t * .6) * .05 * d).toFixed(3)})`; if (d > .1 && !P.sc && !P.car && Math.hypot(P.v.x, P.v.z) > 1) G.cv.yaw += Math.sin(t * .47) * d * .3 * dt;

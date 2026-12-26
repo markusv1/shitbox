@@ -1,0 +1,2 @@
+// The mission card of "Koiduvõidujooks": the bet at the kissing students on Raekoja plats, the story is l5/lood/tartu_tiir.js, it ends on the arch of Kaarsild.
+Ules({ id: 'tartu_tiir', nimi: 'Koiduvõidujooks', koht: [117215.7, 0, 113698.4], r: 5, nupp: 'Löö Gregiga kihla', todo: 'Raekoja platsil suudlejate juures: viis tõendit üle Tartu ja üle Kaarsilla enne päikest', tasu: 100, korda: true, vaja: ['lovi_mang'] });
