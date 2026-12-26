@@ -33,7 +33,7 @@
     id: 'tartu_moku', nimi: 'Möku', x: KX, z: KZ, a: KA, r: 12, kaugus: 140, etak: [644940], jata: true, takso: [KX + Math.sin(KA) * 5, KZ + Math.cos(KA) * 5, KA + H2],
     valis(K) {
       const m = pildid(K), P = Pliiats(K), maa = World.ground(...K.linna(0, .8)) - K.g.position.y;
-      P.lapp(0x2a1a10, 0, maa - .1, .1, 0, 1.5, 2.55); P.lapp(0x5a3420, 0, maa, .13, 0, 1.24, 2.36); P.lapp(m, 0, maa + 1.5, .15, 0, .5, .5, C.wc.map(([u, v]) => [u, v]));
+      P.lapp(0x2a1a10, 0, maa - .1, .1, 0, 1.5, 2.55); P.lapp(0x5a3420, 0, maa, .13, 0, 1.24, 2.36); P.lapp(m, 0, maa + 1.35, .15, 0, .5, .6, C.plakat);
       P.lapp(m, 0, maa + 2.55, .2, 0, 2, .6, C.silt); P.lapp(m, 1.45, maa + .25, .14, 0, .7, .82, C.tahvel); P.lopp();
       for (const s of [-1.15, 1.15]) { K.box(s - .02, maa + 2.3, .05, s + .02, maa + 2.36, .35, K.mat(0x2a2a2e), false); K.mesh(new T.BoxGeometry(.18, .26, .18), K.mat(0xffdc90, { emissive: 0xd89840 }), s, maa + 2.14, .34); }
       K.uks(0, .35, 0, { to: 'kelder', label: 'Mine Mökusse', y: maa, w: 1.6 });
@@ -44,8 +44,10 @@
       for (let i = 0; i < 18; i++) { const a = X0 + i * (X1 - X0) / 18, b = X0 + (i + 1) * (X1 - X0) / 18; P.nel(i % 2 ? 0x5a3a24 : 0x4e321e, [a, 0, 0], [b, 0, 0], [b, 0, Z0], [a, 0, Z0]); }
       P.nel(0x3a2a22, [X0, H, Z0], [X1, H, Z0], [X1, H, 0], [X0, H, 0]);
       P.mur(br, 0, 0, Z0, 0, X1 - X0, H); P.mur(br, 0, 0, 0, PI, X1 - X0, H); P.mur(br, X0, 0, Z0 / 2, H2, -Z0, H); P.mur(br, X1, 0, Z0 / 2, -H2, -Z0, H);
-      // the vaults: brick ribs from wall to wall and the springers under them
+      // the vaults: brick ribs from wall to wall and the springers under them; a rib that gets between the eye and the player is put away for the moment
+      P.lopp(); const roided = [];
       for (const z of [-2.6, -6.2]) { const N = 12, kaar = i => { const a = PI * i / N; return [-Math.cos(a) * X1, 2.15 + Math.pow(Math.sin(a), .6) * (H - 2.17)]; }; for (let i = 0; i < N; i++) { const [x, y] = kaar(i), [x2, y2] = kaar(i + 1), u = [[i * .5, 0], [(i + 1) * .5, 0], [(i + 1) * .5, .2], [i * .5, .2]]; P.nel(br, [x, y - .16, z - .18], [x2, y2 - .16, z - .18], [x2, y2 - .16, z + .18], [x, y - .16, z + .18], [[i * .5, 0], [(i + 1) * .5, 0], [(i + 1) * .5, .25], [i * .5, .25]]); P.nel(br, [x, y - .16, z + .18], [x2, y2 - .16, z + .18], [x2, H, z + .18], [x, H, z + .18], u); P.nel(br, [x2, y2 - .16, z - .18], [x, y - .16, z - .18], [x, H, z - .18], [x2, H, z - .18], u); }
+        const roie = new T.Group(); K.g.add(roie); P.lopp(roie); K.lahti(roie); roided.push([z, roie]);
         for (const s of [-1, 1]) K.box(s * X1 - .22, 0, z - .2, s * X1 + .22, 2.05, z + .2, br); }
       for (const [a, b, c, d] of [[X0 - .3, Z0, X0, 0], [X1, Z0, X1 + .3, 0], [X0, Z0 - .3, X1, Z0], [X0, 0, X1, .3]]) K.takista(a, 0, b, c, H, d);
       P.lapp(0x2a1a10, 0, 0, -.02, PI, 1.4, 2.35); P.lapp(0x6a3a20, 0, 0, -.035, PI, 1.16, 2.2); K.uks(0, -.3, PI, { to: null, label: 'Mine välja', w: 1.4 });
@@ -96,6 +98,7 @@
       const vaba = () => !api.jalkas && !G().P.sc;
       K.tick((dt, t) => {
         if (G()?.varu.tartu_moku !== api) return;
+        const c = G().cam?.position; if (c) { const [, cz] = World.kohalik(World.tuba, c.x, c.z), [, mz] = World.kohalik(World.tuba, G().P.p.x, G().P.p.z); for (const [z, q] of roided) q.visible = Math.abs(cz - z) > .5 && (cz - z) * (mz - z) > 0; }
         kyynlad.forEach((f, i) => { f.visible = !!kust; f.scale.set(1 + Math.sin(t * 2.3 + i) * .08, 1.9 + Math.sin(t * 1.7 + i * 2) * .2, 1); });
         const [px, pz] = kohalik();
         if (kus == 'kaelas') { const a = G().P.face - World.tuba.a; magaja.g.position.set(px + Math.cos(a) * .12, 1.38, pz - Math.sin(a) * .12); magaja.y = 1.38; magaja.g.rotation.y = a + H2; const [X, Z] = K.linna(px, pz); magaja.p.set(X, G().P.p.y + .4, Z); }
