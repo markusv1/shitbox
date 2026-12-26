@@ -58,7 +58,7 @@ Osa(G => {
     const nihe = parseFloat(e.style.marginTop) || 0, r = e.getBoundingClientRect(), a = { left: r.left, right: r.right, top: r.top - nihe, bottom: r.bottom - nihe }, b = !e.hidden && all(a), t = document.getElementById('todoB').getBoundingClientRect(), y = b ? Math.min(0, Math.max(-24, b.top - a.bottom - 2, t.left < a.right && t.right > a.left && t.bottom <= a.top ? t.bottom + 3 - a.top : -24)) /* never onto Ülesanded and Kaart */ : 0; if (y != nihe) e.style.marginTop = y ? y + 'px' : '';
   }
   e.onclick = () => {
-    if (G.S.mode != 'play' || !siht) return; const q = siht, d = kmT(maa(algne)), l = []; if (q.liik == 'pakub') { const u = pakub; vali(u); G.fx('pick'); l.push({ label: 'Lähme ise, nool näitab', fn() { } }, ...takso(q)); if (l.length > 1) G.vali(`${u.nimi}, ${d}${u.todo ? ': ' + u.todo : ''}`, l); return; }
+    if (G.S.mode != 'play' || !siht) return; const q = siht, d = noolT(noolM ?? maa(algne)) /* the same metres as under the arrow */, l = []; if (q.liik == 'pakub') { const u = pakub; vali(u); G.fx('pick'); l.push({ label: 'Lähme ise, nool näitab', fn() { } }, ...takso(q)); if (l.length > 1) G.vali(`${u.nimi}, ${d}${u.todo ? ': ' + u.todo : ''}`, l); return; }
     l.push(...takso(q)); if (q.liik == 'siht') l.push({ label: 'Peida juhis, siht jääb kaardile', fn: () => kaart()?.peida() }, { label: 'Võta siht maha', fn: () => kaart()?.siht(null) }); if (!G.lugu1) l.push({ label: 'Vali muu ülesanne', fn: () => G.hiljem(.01, G.ules.leht) }); if (l.length) G.vali(`${q.nimi.replace('★ ', '')}, ${d}`, l);
   };
 
