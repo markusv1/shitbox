@@ -6,6 +6,8 @@ Lugu(G => {
   const VIIS = ['habe', 'kerb', 'euro', 'vargas', 'boge'], NIMI = { habe: 'Torja', boge: 'Boge', vargas: 'Alx', euro: 'Kak', kerb: 'Kerb' }, muud = () => VIIS.filter(q => q != G.who);
   // a line of the friend who is the player goes to somebody else
   const kes = k => k == G.who ? muud()[0] : k;
+  // the talk goes a bit quicker than usual: there is a lot of it
+  const jutt = (l, fn) => M.jutt(l.map(q => Array.isArray(q) ? [q[0], q[1], q[2] || .95 + q[1].length * .033] : q), fn);
   const oeldud = {}, uus = (k, l) => l[(oeldud[k] = (oeldud[k] ?? -1) + 1) % l.length];
   const UKS = [3726.8, 46983.5], sees = () => W.tuba?.r.id == 'rapla_pubi' && W.tuba.r.room == 'baar' ? W.tuba.K : null;
   const R = (x, z, y = 0, a = 0) => G.koht(sees(), x, z, a, y), koh = () => W.kohalik(W.tuba, P.p.x, P.p.z), ligi = (x, z, r) => { if (!sees()) return false; const [a, b] = koh(); return Math.hypot(a - x, b - z) < r; };
@@ -25,7 +27,7 @@ Lugu(G => {
   const TAHT = ['A', 'B', 'C'];
   // the right friend mumbles, the others are sure. Who is right changes with every question
   const KINDEL = [v => `${v}. SAJA PROTSENDIGA`, v => `ma olin ise kohal. ${v}`, v => `${v}, vannun ema peale`, v => `kindel ${v}. kihla v`], EBA = [v => `ee… äkki ${v}`, v => `ma ei tea. ${v} vist`, v => `ära mind kuula. ${v}`];
-  const sosin = (q, n) => { const m = muud(), l = [0, 1, 2].map(i => m[(n + i) % m.length]), valed = [0, 1, 2].filter(i => i != q.r), read = l.map((id, i) => i == n % 3 ? [id, EBA[n % 3](TAHT[q.r])] : [id, KINDEL[(n + i) % 4](TAHT[valed[(i > n % 3 ? i - 1 : i) % 2]])]); M.jutt(read); };
+  const sosin = (q, n) => { const m = muud(), l = [0, 1, 2].map(i => m[(n + i) % m.length]), valed = [0, 1, 2].filter(i => i != q.r), read = l.map((id, i) => i == n % 3 ? [id, EBA[n % 3](TAHT[q.r])] : [id, KINDEL[(n + i) % 4](TAHT[valed[(i > n % 3 ? i - 1 : i) % 2]])]); jutt(read); };
 
   // the lead in the quiz makes the song easier, a lost quiz makes it harder
   const vaja = () => Math.round(clamp(.4 - ((o().mina || 0) - (o().nemad || 0)) * .05, .1, .65) * 100);
@@ -107,7 +109,7 @@ Lugu(G => {
   const vastus = (q, i) => {
     const x = o(), ok = i == q.r; if (ok) { x.mina = (x.mina || 0) + 1; G.add(40, 'arvasid ära'); } else x.nemad = (x.nemad || 0) + 1;
     M.toon(ok ? 660 : 130, .2, .12, ok ? 'triangle' : 'square');
-    M.jutt([[F('helmut'), ok ? uus('oi', ['ÕIGE. kahjuks', 'õige. keegi on teile rääkinud', 'õige, Laine vaata kuidas tehakse']) : `vale. õige oli ${TAHT[q.r]}`], [F('helmut'), q.peale], ok ? [F('laine'), uus('la', ['need on petised', 'see poiss liigutas huuli', 'minu ajal häbeneti oma häbi'])] : [F('heino'), uus('he', ['HAA', 'piim veel huultel', 'meie Vaikega teame kõike. peale oma aadressi'])]]);
+    jutt([[F('helmut'), ok ? uus('oi', ['ÕIGE. kahjuks', 'õige. keegi on teile rääkinud', 'õige, Laine vaata kuidas tehakse']) : `vale. õige oli ${TAHT[q.r]}`], [F('helmut'), q.peale], ok ? [F('laine'), uus('la', ['need on petised', 'see poiss liigutas huuli', 'minu ajal häbeneti oma häbi'])] : [F('heino'), uus('he', ['HAA', 'piim veel huultel', 'meie Vaikega teame kõike. peale oma aadressi'])]]);
     G.save();
   };
 
@@ -130,8 +132,8 @@ Lugu(G => {
   const lauda = lauas({
     id: 'laud', tekst: () => 'istu viktoriinilaua taha ja pane kambale nimi', start() { G.S.kell = 19.3; }, cont() { },
     tick() {
-      const x = o(); if (!x.tere && !M.raagib) { x.tere = 1; M.jutt([[F('helmut'), 'TERE ÕHTUST. auhind on see sink'], [F('helmut'), 'viigi korral laul. kes juhib, laulab vähem'], [F('laine'), 'see sink on juba meie oma'], ['habe', 'koer on mul näljane, võidame ära'], [kes('euro'), 'kui palju see sink rahas on']]); }
-      if (M.hoiab && !M.nyyd && !M.raagib && !x.nimi) mang({ nimi: 'nimi', tick() { naita('<h4><span>LAUA NIMI</span></h4><p>mille alla Helmut teid kirja paneb</p>' + NIMED.map(n => `<div><b>·</b>${n}</div>`).join('')); }, nupud: () => NIMED.map(n => [`Vali ${n}`, () => { x.nimi = n; M.lopp(); G.add(30, `olete nüüd ${n}`); M.jutt([[F('helmut'), `${n}. ma kirjutan väikeselt`], [F('vaike'), 'meie oleme Hallid Pantrid. aastast seitsekümmend'], [kes('kerb'), 'pantrid. rulaatoriga']]); G.save(); }]) });
+      const x = o(); if (!x.tere && !M.raagib) { x.tere = 1; jutt([[F('helmut'), 'TERE ÕHTUST. auhind on see sink'], [F('helmut'), 'majareegel: lõpus otsustab laul. kes juhib, laulab vähem'], [F('laine'), 'see sink on juba meie oma'], ['habe', 'koer on mul näljane, võidame ära'], [kes('euro'), 'kui palju see sink rahas on']]); }
+      if (M.hoiab && !M.nyyd && !M.raagib && !x.nimi) mang({ nimi: 'nimi', tick() { naita('<h4><span>LAUA NIMI</span></h4><p>mille alla Helmut teid kirja paneb</p>' + NIMED.map(n => `<div><b>·</b>${n}</div>`).join('')); }, nupud: () => NIMED.map(n => [`Vali ${n}`, () => { x.nimi = n; M.lopp(); G.add(30, `olete nüüd ${n}`); jutt([[F('helmut'), `${n}. ma kirjutan väikeselt`], [F('vaike'), 'meie oleme Hallid Pantrid. aastast seitsekümmend'], [kes('kerb'), 'pantrid. rulaatoriga']]); G.save(); }]) });
     },
     ok: () => !!o().nimi && !M.raagib && !!sees(), skip() { o().tere = 1; o().nimi = NIMED[0]; M.lopp(); }
   });
@@ -139,7 +141,7 @@ Lugu(G => {
     id, tekst: () => `${mis}: istu laua taha ja vasta, küsimus ${Math.min(list.length, (o()[key] || 0) + 1)}/${list.length}`, start() { }, cont() { },
     tick() {
       const x = o(), n = x[key] || 0; if (!M.hoiab || M.nyyd || M.raagib || n >= list.length || oota > 0) return;
-      if (!x['a' + key]) { x['a' + key] = 1; return M.jutt(avang()); }
+      if (!x['a' + key]) { x['a' + key] = 1; return jutt(avang()); }
       kysi(list[n], n + (key == 'k2' ? 2 : 0), `${mis} ${n + 1}/${list.length}`, extra?.(list[n]), i => { x[key] = n + 1; vastus(list[n], i); oota = .6; });
     },
     ok: () => (o()[key] || 0) >= list.length && !M.raagib && !!sees(), skip() { o()[key] = list.length; M.lopp(); }
@@ -153,13 +155,13 @@ Lugu(G => {
     const lopp = () => { M.lopp(); kaart.hidden = true; M.lase(); };
     mang({ nimi: 'spikker', get olek() { return olek; }, get luk() { return luk; }, get n() { return n; },
       tick(dt) {
-        t += dt; luk -= dt; if (t > kestab) { t = 0; olek = (olek + 1) % 3; const v = o().vahele || 0; kestab = olek == 0 ? 2.2 + Math.random() + v * .7 : olek == 1 ? .9 : Math.max(.8, 1.7 - v * .4); if (olek == 2) M.toon(180, .25, .1, 'sawtooth'); }
+        t += dt; luk -= dt; if (t > kestab) { t = 0; olek = (olek + 1) % 3; const v = o().vahele || 0; kestab = olek == 0 ? 2 + Math.random() * .6 + v * .7 : olek == 1 ? .8 : Math.max(.7, 1.3 - v * .3); if (olek == 2) M.toon(180, .25, .1, 'sawtooth'); }
         naita(`<h4><span>VASTUSTE LEHT ÕLLE ALL</span><span>${n}/5</span></h4><s style="background:${['#3f7a3a', '#a8741e', '#a8332c'][olek]}">${['loeb telefoni', 'krõksutab kaela…', 'VAATAB SIIA'][olek]}</s><u style="--p:${n * 20}%"></u><i>${teade || 'nihuta ainult siis, kui ta ei vaata'}</i>`);
         if (asjad) { const q = R(-.65 + n * .05, -5.95, 1.06); asjad.klaas.position.set(q.x, q.y, q.z); }
       },
       nupud: () => [['Nihuta klaasi', () => {
         if (luk > 0) return; luk = .45; const x = o();
-        if (olek == 2) { x.vahele = (x.vahele || 0) + 1; n = Math.max(0, n - 2); olek = 0; t = 0; kestab = 3; if (x.vahele >= 3) { lopp(); x.leht = 1; G.save(); return M.jutt([[F('helmut'), 'KÄPAD'], [muud()[1], 'Helmut, räägi mulle oma põlvest'], [F('helmut'), 'no kuule, see algas aastal kaheksakümmend']]); } teade = 'vahele jäid. Helmut unustas juba pooled'; M.toon(110, .3, .15, 'square'); say(F('helmut'), uus('kinni', ['KUS SU KÄSI ON', 'see on minu õlu', 'ma näen sind. kahte sind']), 2.2); say(muud()[2], 'ta otsib salvrätti', 1.8); return; }
+        if (olek == 2) { x.vahele = (x.vahele || 0) + 1; n = Math.max(0, n - 2); olek = 0; t = 0; kestab = 3; if (x.vahele >= 3) { lopp(); x.leht = 1; G.save(); return jutt([[F('helmut'), 'KÄPAD'], [muud()[1], 'Helmut, räägi mulle oma põlvest'], [F('helmut'), 'no kuule, see algas aastal kaheksakümmend']]); } teade = 'vahele jäid. Helmut unustas juba pooled'; M.toon(110, .3, .15, 'square'); say(F('helmut'), uus('kinni', ['KUS SU KÄSI ON', 'see on minu õlu', 'ma näen sind. kahte sind']), 2.2); say(muud()[2], 'ta otsib salvrätti', 1.8); return; }
         n++; G.fx('pick'); teade = uus('nih', ['klaas krigiseb', 'paber liigub', 'vaht loksub', 'veel natuke']); if (n >= 5) { lopp(); x.leht = 1; G.add(100, 'sikutasid vastused õlle alt välja'); G.save(); }
       }], ['Lase klaas olla', lopp]]
     });
@@ -167,8 +169,8 @@ Lugu(G => {
   const spikker = samm({
     id: 'spikker', tekst: () => o().leht ? 'loe vastused ära' : 'järgmise vooru vastused on Helmuti õlle all, hiili ligi', start() { M.lase(); }, cont() { }, siht: () => o().leht ? null : mark(-.65, -5.95, 1.9, 'ÕLU JA LEHT'),
     tick() {
-      const x = o(); if (!x.idee && !M.raagib) { x.idee = 1; M.jutt([[muud()[0], 'teine voor on kohalik elu. me ei tea Raplast midagi'], [muud()[1], 'vaata, mis tal klaasi all on'], ['P', 'aus mäng on nõrkadele']]); }
-      if (x.leht && !x.spikker && !M.nyyd && !M.raagib) { M.paber({ nimi: 'VASTUSED, ÄRA VAATA', read: [...V2.map((q, i) => [`${i + 1}. ${q.v[q.r]}`, TAHT[q.r]]), ['sink: Lainele, niikuinii', '']], nupp: 'Kirjuta käe peale', fn: () => { x.spikker = 1; G.save(); M.jutt([['P', 'käe peal. pastakas jooksis natuke'], [muud()[2], 'see sink lõhnab kokkumängu järele']]); } }); }
+      const x = o(); if (!x.idee && !M.raagib) { x.idee = 1; jutt([[muud()[0], 'teine voor on kohalik elu. me ei tea Raplast midagi'], [muud()[1], 'vaata, mis tal klaasi all on'], ['P', 'aus mäng on nõrkadele']]); }
+      if (x.leht && !x.spikker && !M.nyyd && !M.raagib) { M.paber({ nimi: 'VASTUSED, ÄRA VAATA', read: [...V2.map((q, i) => [`${i + 1}. ${q.v[q.r]}`, TAHT[q.r]]), ['sink: Lainele, niikuinii', '']], nupp: 'Kirjuta käe peale', fn: () => { x.spikker = 1; G.save(); jutt([['P', 'käe peal. pastakas jooksis natuke'], [muud()[2], 'see sink lõhnab kokkumängu järele']]); } }); }
     },
     nupud(l) { if (!o().leht && !P.sc && ligi(-.4, -5.4, 1.5)) l.push(op('hiili', 'Hiili õlle kallale', nihuta)); else if (M.hoiab) l.push({ ...M.op('yles', 'Tõuse püsti', M.lase), lopp: 1 }); },
     ok: () => !!o().spikker && !M.raagib && !!sees(), skip() { o().leht = o().spikker = 1; M.lopp(); }
@@ -181,7 +183,7 @@ Lugu(G => {
     M.kandik({ kes: l.map(k => [k, k == G.who ? 'sina' : NIMI[k]]), valik: ['õlu', 'pits'], kysi: n => n == 'sina' ? 'mida sa ise võtad' : `mida saab ${n}`, lopp: s => {
       const x = o(), i = l.indexOf('habe'); if (i >= 0 && s[i] == 0 && (x.tellvead = (x.tellvead || 0) + 1) < 3) { say(G.who == 'habe' ? 'P' : 'habe', uus('olu', ['õlu on supp. teeme parem shotte', 'kas pitsi pole v', 'sellest saab ainult pissihäda']), 2.6); G.toast('telli uuesti', 'bad'); return; }
       const maksis = G.maksa(12); x.ring = 1; G.add(80, maksis ? 'tegid ringi välja' : 'ring läks Virsiku arvele'); G.drink(G.who == 'habe' ? 'laua' : 'beer'); G.S.drunk = Math.min(100, G.S.drunk + 14); G.fx('gulp'); G.save();
-      M.jutt([[muud()[0], 'klõmm'], [muud()[1], 'veel üks ja ma näen vastuseid ette'], [F('helmut'), 'teine voor. loen aeglaselt, teil on näha kuidas te joote'], ['P', 'tähed hakkasid ujuma']]);
+      jutt([[muud()[0], 'klõmm'], [muud()[1], 'veel üks ja ma näen vastuseid ette'], [F('helmut'), 'teine voor. loen aeglaselt, teil on näha kuidas te joote'], ['P', 'tähed hakkasid ujuma']]);
     } });
   };
   const ring = samm({
@@ -203,14 +205,14 @@ Lugu(G => {
         t += dt; luk -= dt; if ((o().koputus || 0) < 3 && t > kuni) { if (koputab) vahel('Helmut kuulis: "TOAS ON TELEFON"'); else { koputab = 1; t = 0; kuni = 2.6; G.fx('hit'); M.toon(90, .12, .2, 'square'); M.toon(90, .12, .2, 'square', .22); say(F('helmut'), uus('kop', ['kas seal räägitakse v', 'kaua sa seal oled', 'mul on ka häda', 'telefonid on keelatud']), 2); } }
         naita(`<h4><span>KÕNE KEMMERGUST</span><span>${n}/4</span></h4><s style="background:${koputab ? '#a8332c' : '#33546a'}">${koputab ? 'KOPP KOPP KOPP' : 'vaikus ukse taga'}</s><div><b>Greg</b>${n ? GREG[n - 1] : '…tuut…'}</div><i>${koputab ? 'tõmba vett, muidu ta kuuleb' : teade}</i>`);
       },
-      nupud: () => [['Küsi Gregilt', () => { if (luk > 0) return; luk = .7; if (koputab) return vahel('rääkisid koputuse peale. Helmut kuulis'); n++; G.fx('pick'); teade = uus('sos', ['sosistasid nagu maksupettur', 'Greg karjub vastu', 'aku on kaks protsenti']); if (n >= 4) { const x = o(); x.greg = 1; valja(); G.add(90, 'helistasid peldikust sõbrale'); G.save(); M.jutt([['P', 'Greg ütles C'], [muud()[0], 'Gregil pole elus kordagi õigus olnud'], ['P', 'siis see on kõike muud kui C']]); } }], ['Tõmba vett', () => { if (!koputab) { teade = 'vesi läks raisku'; return G.fx('splash'); } koputab = 0; t = 0; kuni = 2.4 + Math.random() * 1.5; G.fx('splash'); teade = uus('vesi', ['Helmut: „no tõmba jah“', 'paagis enam vett ei ole. ta usub ikka', 'kohin kattis kõik']); }], ['Tule välja', valja]]
+      nupud: () => [['Küsi Gregilt', () => { if (luk > 0) return; luk = .7; if (koputab) return vahel('rääkisid koputuse peale. Helmut kuulis'); n++; G.fx('pick'); teade = uus('sos', ['sosistasid nagu maksupettur', 'Greg karjub vastu', 'aku on kaks protsenti']); if (n >= 4) { const x = o(); x.greg = 1; valja(); G.add(90, 'helistasid peldikust sõbrale'); G.save(); jutt([['P', 'Greg ütles C'], [muud()[0], 'Gregil pole elus kordagi õigus olnud'], ['P', 'siis see on kõike muud kui C']]); } }], ['Tõmba vett', () => { if (!koputab) { teade = 'vesi läks raisku'; return G.fx('splash'); } koputab = 0; t = 0; kuni = 2.4 + Math.random() * 1.5; G.fx('splash'); teade = uus('vesi', ['Helmut: „no tõmba jah“', 'paagis enam vett ei ole. ta usub ikka', 'kohin kattis kõik']); }], ['Tule välja', valja]]
     });
   };
   const kemps = samm({
     id: 'kemps', tekst: () => o().greg ? 'istu laua taha ja vasta superküsimus' : 'superküsimus: mine kempsu ja helista salaja Gregile', start() { M.lase(); }, cont() { }, siht: () => o().greg ? M.hoiab ? null : mark(MINA[0], MINA[1], 1.7, 'MEIE LAUD') : mark(-4.7, -6.1, 2.4, 'KEMMERG'),
     tick() {
-      const x = o(); if (!x.teatas && !M.raagib) { x.teatas = 1; M.jutt([[F('helmut'), 'seis on kahtlane. tuleb SUPERKÜSIMUS'], [F('helmut'), `${SUPER.q}. mõtlemiseks üks häda`], [muud()[1], 'Greg teab. mine helista peldikust']]); }
-      if (x.greg && !x.super && M.hoiab && !M.nyyd && !M.raagib) kysi(SUPER, 0, 'SUPERKÜSIMUS', 'Greg, täiesti kindlalt: C', i => { x.super = 1; vastus(SUPER, i); }, () => M.jutt([[muud()[0], 'mõtle. Greg ütles C'], [muud()[2], 'jah. ükskõik mis, ainult mitte see']]));
+      const x = o(); if (!x.teatas && !M.raagib) { x.teatas = 1; jutt([[F('helmut'), 'seis on kahtlane. tuleb SUPERKÜSIMUS'], [F('helmut'), `${SUPER.q}. mõtlemiseks üks häda`], [muud()[1], 'Greg teab. mine helista peldikust']]); }
+      if (x.greg && !x.super && M.hoiab && !M.nyyd && !M.raagib) kysi(SUPER, 0, 'SUPERKÜSIMUS', 'Greg, täiesti kindlalt: C', i => { x.super = 1; vastus(SUPER, i); }, () => jutt([[muud()[0], 'mõtle. Greg ütles C'], [muud()[2], 'jah. ükskõik mis, ainult mitte see']]));
     },
     nupud(l) { const x = o(); if (!x.greg) { if (!P.sc && ligi(-4.3, -6.1, 1.3)) l.push(op('kemps', 'Lukusta end kempsu', helista)); } else if (!P.sc && ligi(MINA[0], MINA[1], 1.5)) l.push(op('istu', 'Istu laua taha', istu)); if (M.hoiab) l.push({ ...M.op('yles', 'Tõuse püsti', () => { P.peidus = 0; M.lase(); }), lopp: 1 }); },
     ok: () => !!o().super && !M.raagib && !!sees(), skip() { o().greg = o().super = 1; M.lopp(); }
@@ -223,29 +225,29 @@ Lugu(G => {
     const x = o();
     const piir = vaja(); M.laul({ nimi: `VAJA ${piir}%`, read: LAUL, tempo: .55 + (x.katsed || 0) * .08, votta: () => say(F('laine'), 'see pole ükski päris laul', 2), lopp: osa => {
       M.lase(); x.katsed = (x.katsed || 0) + 1; const hea = osa * 100 >= piir;
-      if (!hea && x.katsed < 3) { G.toast('Helmut ei nutnud, proovi uuesti', 'bad'); M.jutt([[F('helmut'), 'see oli hädakisa. uuesti, aeglasemalt']]); return G.save(); }
+      if (!hea && x.katsed < 3) { G.toast('Helmut ei nutnud, proovi uuesti', 'bad'); jutt([[F('helmut'), 'see oli hädakisa. uuesti, aeglasemalt']]); return G.save(); }
       x.laul = 1; G.add(hea ? 150 : 60, hea ? 'laulsid Pantrid lauast välja' : 'Helmut andis haletsusest võidu'); G.save();
-      M.jutt([[F('vaike'), hea ? 'Heino nutab. reetur' : 'see oli nii halb, et ma ei suuda vastu vaielda'], [F('helmut'), `VÕITJA ON ${(x.nimi || NIMED[0]).toUpperCase()}`], [F('laine'), 'ma kaeban valda'], ['P', 'sink siia']]);
+      jutt([[F('vaike'), hea ? 'Heino nutab. reetur' : 'see oli nii halb, et ma ei suuda vastu vaielda'], [F('helmut'), `VÕITJA ON ${(x.nimi || NIMED[0]).toUpperCase()}`], [F('laine'), 'ma kaeban valda'], ['P', 'sink siia']]);
     } });
   };
   const laul = samm({
     id: 'laul', tekst: () => `otsustab laul, teil on vaja ${vaja()}%: mine mikrofoni juurde`, start() { M.lase(); }, cont() { }, siht: () => mark(-2.9, -7, 1.9, 'MIKROFON'),
-    tick() { const x = o(); if (!x.viik && !M.raagib) { x.viik = 1; const s = (x.mina || 0) - (x.nemad || 0); M.jutt([[F('helmut'), `seis on ${x.mina || 0} : ${x.nemad || 0}. punkte kontrollib mu naine telefoni teel`], [F('helmut'), s > 0 ? 'ta ütleb, et juhite. aga Pantrid nõuavad laulu' : s < 0 ? 'ta ütleb, et olete taga. laul võib veel päästa' : 'ta ütleb VIIK'], [F('heino'), s > 0 ? 'meie ajal juhtimine ei lugenud' : 'viik on meie ajal kaotus'], [F('helmut'), `laulust on teil vaja ${vaja()} protsenti. mikrofon on seal`]]); } },
+    tick() { const x = o(); if (!x.viik && !M.raagib) { x.viik = 1; const s = (x.mina || 0) - (x.nemad || 0); jutt([[F('helmut'), `seis on ${x.mina || 0} : ${x.nemad || 0}. punkte kontrollib mu naine telefoni teel`], [F('helmut'), s > 0 ? 'ta ütleb, et juhite. majareegel: võit kehtib alles siis, kui juht on laulnud' : s < 0 ? 'ta ütleb, et kaotate. majareegel: kaotaja laulab, et võitjal oleks ka lõbus' : 'ta ütleb VIIK. majareegel: viigi korral laul'], [F('heino'), s > 0 ? 'meie ajal juhtimine ei lugenud' : s < 0 ? 'meie ajal sellise seisuga mindi koju. jala' : 'viik on meie ajal kaotus'], [F('helmut'), s < 0 ? `hea laul ja võit on ikka teie. vaja ${vaja()} protsenti, ma ei tee reegleid` : `laulust on teil vaja ${vaja()} protsenti. mikrofon on seal`]]); } },
     nupud(l) { if (!o().laul && !P.sc && ligi(-2.9, -6.6, 1.5)) l.push(op('mik', 'Võta mikrofon', laulma)); },
     ok: () => !!o().laul && !M.raagib && !!sees(), skip() { o().laul = 1; M.lopp(); }
   });
 
   // ---------- the ham
   const koerKoht = () => koer ? [koer.x, koer.z] : [RING[0] + RING[2], RING[1]];
-  const tiri = () => M.vahel({ nimi: 'SINK: SINU v VIRSIKU', nupud: ['Tiri', 'Meelita'], mitu: 12, teeb: k => { if (koer && Math.random() < .35) say({ p: koer.g.position, sy: -1.2, id: 'rvk' }, pick(['urr', 'URRR', 'mmmrh']), 1); }, lopp: () => {
-    const x = o(); x.tiris = 1; G.add(150, 'sul on nüüd singi nöör'); G.fx('nom'); G.save();
-    M.jutt([['P', 'ma sain nööri kätte'], ['habe', 'TUBLI PENI. see on minu koer'], [kes('euro'), 'see sink oli kuus eurot kilo'], [F('laine'), 'koer võitis. seda ma suudan taluda']]);
-  } });
+  const tiri = () => { const [kx, kz] = koerKoht(), c = R(kx + .75, kz + .1, 0, -H2), a = R(kx + .5, kz + 2, 1.9), b = R(kx + .2, kz, .2); M.hold({ x: c.x, y: c.y, z: c.z, face: c.face, pose(m, t) { m.torso.rotation.x = .5 + Math.sin(t * 6) * .1; for (const k of [m.armL, m.armR]) k.rotation.x = -1.2; }, vaade: M.vaade([a.x, a.y, a.z], [b.x, b.y, b.z], [72, 52]) }, { out: [P.p.x, P.p.y, P.p.z, P.face] }); if (koer) koer.g.rotation.y = R(kx, kz, 0, H2).face; M.vahel({ nimi: 'SINK: SINU v VIRSIKU', nupud: ['Tiri', 'Meelita'], mitu: 12, teeb: k => { if (koer && Math.random() < .35) say({ p: koer.g.position, sy: -1.2, id: 'rvk' }, pick(['urr', 'URRR', 'mmmrh']), 1); }, lopp: () => {
+    const x = o(); M.lase(); x.tiris = 1; G.add(150, 'sul on nüüd singi nöör'); G.fx('nom'); G.save();
+    jutt([['P', 'ma sain nööri kätte'], ['habe', 'TUBLI PENI. see on minu koer'], [kes('euro'), 'see sink oli kuus eurot kilo'], [F('laine'), 'koer võitis. seda ma suudan taluda']]);
+  } }); };
   const sink = samm({
     id: 'sink', tekst: () => o().sink ? 'Virsik viis singi ära, püüa kinni' : 'võta Helmuti laualt auhind', start() { }, cont() { },
     siht: () => { if (!o().sink) return mark(-.1, -6, 1.9, 'SINK'); if (o().tiris) return null; const [x, z] = koerKoht(); return mark(x, z, 1.1, 'VIRSIK'); },
     nupud(l) {
-      const x = o(); if (!x.sink) { if (ligi(-.4, -5.4, 1.5)) l.push(op('sink', 'Võta sink', () => { x.sink = 1; G.fx('hit'); say({ p: V(), ...F('helmut') }, 'palju õnne. hoia kõvasti', 2); M.jutt([['P', 'kust see koer tuli'], [kes('habe'), 'ta tunneb singi auhinnatseremooniat'], [kes('kerb'), 'jookseb ringi. klassika']]); G.save(); })); }
+      const x = o(); if (!x.sink) { if (ligi(-.4, -5.4, 1.5)) l.push(op('sink', 'Võta sink', () => { x.sink = 1; G.fx('hit'); say({ p: V(), ...F('helmut') }, 'palju õnne. hoia kõvasti', 2); jutt([['P', 'kust see koer tuli'], [kes('habe'), 'ta tunneb singi auhinnatseremooniat'], [kes('kerb'), 'jookseb ringi. klassika']]); G.save(); })); }
       else if (!x.tiris && koer && ligi(koer.x, koer.z, 1.7)) l.push(op('haara', 'Haara singist', tiri));
     },
     ok: () => !!o().tiris && !M.raagib && !!sees(), skip() { o().sink = o().tiris = 1; M.lopp(); }
