@@ -131,3 +131,12 @@ From the testers' notes; faults not yet checked a second time by the lead unless
 ## versioon-27 Rapla missions (#test)
 
 All ten finished by hand, day and night, no dead end; faults sent to the missions' lead.
+
+## Version 28, Rapla (#test)
+
+| check | version | result |
+| --- | --- | --- |
+| earlier Rapla faults, arrow, friends out of houses, propeller button | fa8998c8, 7f38ee2b | GO, cosmetic faults left |
+| times from the start button: heinarull ~6, kartul ~6.5, simman ~6.4, driven train 8-9 min | fa8998c8, 062109c9 | estimates |
+| driven train whole, shake and wrap buttons, truffles after Jätka | 062109c9 | GO |
+| word for the final candidate (Tallinn-only changes not covered) | 20c177cf | GO |
