@@ -82,3 +82,13 @@ From the testers' notes; faults not yet checked a second time by the lead unless
 | parnu_paadiga | 6f5ba371, f12c04fd | finished 4 times, no trap | arrow covers mini-game panels upright |
 | parnu_hommik | 6f5ba371, f12c04fd | finished with both players, no trap | task card covers the photo card sideways |
 | parnu_kadunud | 6f5ba371, f12c04fd | finished 3 times, no trap | phone mission list text overflows |
+
+## l5-lood, all 16 Pärnu and Tartu missions (by hand, #test)
+
+| mission | version | result | open faults |
+| --- | --- | --- | --- |
+| tartu_mokuoo, parnu_lavale | edf6ca9 | finished twice each, no trap | small |
+| tartu_prisma, tartu_veeriku retests | edf6ca9 | finished, no trap | Boge/Alx can never win in Veeriku |
+| tartu_tiir | 872d14a6 | finished twice, no hard trap | belt step can run backwards; ending lost if closed mid-talk (fixed later, not replayed) |
+| parnu_dresscode, parnu_laudur, parnu_meri, tartu_ruutlioo | a5af552 | all finished, no trap | costume pieces stay on; street song button during bets |
+| verdict on the 16 | a5af552 | may ship | later commits up to 645bc603 not played |
