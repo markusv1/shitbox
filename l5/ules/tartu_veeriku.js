@@ -1,0 +1,1 @@
+Ules({ id: 'tartu_veeriku', nimi: 'Veeriku jõupäev', koht: [115489.3, 0, 114355.5], r: 5, nupp: 'Alusta jõupäeva', todo: 'Veeriku Gymis on jõupäev. kükk, pink, jõutõmme. jalapäevast ei pääse keegi', tasu: 70, korda: true, vaja: ['lovi_mang'] });
