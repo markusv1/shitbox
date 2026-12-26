@@ -1,5 +1,5 @@
 // "Kadunud sõber": useless drunk calls, three seconds of him on the big screen (a real render: find that very spot), hot and cold by phone through a crowd that carries you off, a second picture, a sleeping security guard.
-// S.lugu.o: kes the lost friend, f phase of the step, q asked questions, a spot of the first picture, v wrong spots, h hints asked, b place of the phone, aku battery, k calls, tyhi empty batteries, e seconds searched, r failed shakes. A running game or a picture being watched is never saved.
+// S.lugu.o: kes the lost friend, f phase of the step, a spot of the first picture, v wrong spots, h hints asked, b place of the phone, aku battery, k calls, tyhi empty batteries, e seconds searched, r failed shakes. A running game or a picture being watched is never saved.
 Lugu(G => {
   const M = Samm.lovi_mang(G), { T, P, V, clamp, pick } = G, PI = Math.PI, o = () => (G.S.lugu.o ||= {}), F = () => G.varu.festival;
   const X = -13064, Z = 117479, A = -.405, C = Math.cos(A), Si = Math.sin(A);
@@ -26,10 +26,10 @@ Lugu(G => {
   const PEIT = [[-15, -5], [-13, 6], [-8, -2]], VOODI = [-30.15, -27.15], VOODI_J = [-28.3, -25.9], SAI = [18.2, -25.6], VARAV = [0, -29.6], LAVA = [-17, 0];
 
   // ---------- his security vest and the things left lying
-  let vest = null, asjad = null, mirtel = null;
+  let vest = null, asjad = null, mirtel = null, ohupall = null;
   const vestiga = on => { const m = G.ALL[kad()].m; if (vest && (!on || vest.parent !== m.torso)) { vest.removeFromParent(); vest = null; } if (!on || vest) return; vest = new T.Group(); const k = G.mat(0xe6f22a), h = G.mat(0xc8ced4), t = G.mat(0x1a1a1e), b = (bw, bh, bd, mt, x, y, z) => G.mesh(new T.BoxGeometry(bw, bh, bd), mt, x, y, z, vest); for (const z of [-.19, .2]) { b(.5, .46, .03, k, 0, .28, z); b(.52, .05, .04, h, 0, .17, z); } for (const x of [-.25, .25]) b(.03, .3, .4, k, x, .2, 0); b(.3, .08, .02, t, 0, .37, .22); b(.3, .08, .02, t, 0, .37, -.21); m.torso.add(vest); };
   const jaljed = on => { if (!on) { asjad?.removeFromParent(); asjad = null; return; } if (asjad) return; const q = KOHAD[o().a]; asjad = new T.Group(); G.mesh(new T.TorusGeometry(.07, .022, 6, 14), G.mat(0xd85a8a), 0, .03, 0, asjad).rotation.x = PI / 2; G.mesh(G.cyl(.05, .05, .13, 7), G.mat(0xd8a45a), .25, .06, .1, asjad).rotation.z = PI / 2; asjad.position.set(...w(q.p[0], q.p[1])); G.scene.add(asjad); };
-  const mirtlit = on => { if (!on) { if (mirtel) M.rahvasAra(mirtel); mirtel = null; return; } if (mirtel || !G.W.on(...xz(...PEIT[o().b]))) return; const [x, y, z] = w(...PEIT[o().b]); mirtel = M.inimene({ x, y, z, nimi: 'tantsija Mirtel', pose: 'tantsib', look: { top: 0x2fd0c0, female: 1, age: 29, hair: 0xd8d4cc } }); };
+  const mirtlit = on => { if (!on) { if (mirtel) M.rahvasAra(mirtel); mirtel = null; return; } if (mirtel || !G.W.on(...xz(...PEIT[o().b]))) return; const [x, y, z] = w(...PEIT[o().b]); mirtel = M.inimene({ x, y, z, nimi: 'tantsija Mirtel', pose: 'tantsib', look: { top: 0x2fd0c0, female: 1, age: 29, hair: 0xd8d4cc } }); ohupall = new T.Group(); const g = ohupall; G.mesh(G.sph(.34), new T.MeshBasicMaterial({ color: 0xffe21a }), 0, 2.75, 0, g).scale.y = 1.2; G.mesh(G.cyl(.008, .008, .8, 4), G.mat(0xf2efe6), 0, 2, 0, g); G.mesh(new T.BoxGeometry(.13, .23, .03), new T.MeshBasicMaterial({ color: 0x9ff4ff }), .3, 1.75, .12, g); mirtel.g.add(g); };
 
   // ---------- him, wherever he is now
   const peida = () => { const g = G.ALL[kad()]; if (g.own !== M.peidus) M.peida(g); };
@@ -68,22 +68,25 @@ Lugu(G => {
   const vaatan = l => { if (!vaatab) return false; l.push(op('aitab', 'Lõpeta vaatamine', vaatamaha, 1)); return true; };
   const ekraaninupp = (l, k, sona, nahtud) => { if (kaugus(...LAVA) < 26 && !P.sc && !P.car) l.push(op('ekraan', sona, () => vaata(k, nahtud))); };
 
+  // on a phone the tent hides the sleeper from the camera behind the player: while something happens at the bed he is looked at from inside
+  let voodil = 0;
+  const voodile = () => { const [x, y, z] = w(-31, -25.9), v = [P.p.x, P.p.y, P.p.z, P.face]; M.hold({ x, y, z, face: A + PI, eye: 1.5, vaade: M.vaade(w(-28.7, -23.3, 2.5), w(-30.1, -27.1, .75), [62, 46]) }, { out: v }); voodil = 1; };
+
   // ---------- every step: the kit, the screen, he stays away
   const pohi = (dt, t) => { M.tick(dt, t); vaatamine(dt); };
-  const samm = (id, q) => ({ id, start() { o().f = ''; o().e = 0; q.start?.(); }, cont() { vaatab = null; pildid = {}; F()?.ekraan(null); M.lopp(); M.lase(); q.cont?.(); }, todo: q.todo,
-    mark: () => M.nyyd || vaatab ? null : kaugus(0, 0) > 75 ? mark(...VARAV, 'festival') : q.mark() || (M.raagib && id != 'kone' ? mark(...LAVA, 'lava') : null), tick(dt, t) { pohi(dt, t); q.tick?.(dt, t); }, opts(l) { if (M.opts(l) || vaatan(l) || M.raagib || P.sc) return; q.opts?.(l); }, ok: () => o().f == 'valmis' && !M.raagib && !M.nyyd && !vaatab });
+  const samm = (id, q) => ({ id, start() { o().f = ''; o().e = 0; q.start?.(); }, cont() { voodil = 0; vaatab = null; pildid = {}; F()?.ekraan(null); M.lopp(); M.lase(); q.cont?.(); }, todo: q.todo,
+    mark: () => M.nyyd || vaatab ? null : kaugus(0, 0) > 75 ? mark(...VARAV, 'festival') : q.mark() || (M.raagib && id != 'kone' ? mark(...LAVA, 'lava') : null), tick(dt, t) { pohi(dt, t); q.tick?.(dt, t); if (voodil && !M.nyyd && !M.raagib) { voodil = 0; M.lase(); } }, opts(l) { if (M.opts(l) || vaatan(l) || P.sc && !voodil) return; const n = l.length; if (!P.sc && (!M.raagib || id == 'kone')) q.opts?.(l); if (M.raagib && l.length == n) l.push(op('edasi', 'Edasi', () => M.kiirusta(), voodil)); }, ok: () => o().f == 'valmis' && !M.raagib && !M.nyyd && !vaatab });
 
-  // ========== 1: the call
-  const KUS = [['kus', 'Küsi: kus sa oled', () => [['P', 'kus sa oled'], [TEL, 'siin'], ['P', 'kus siin'], [TEL, 'no mitte seal']]], ['nahe', 'Küsi: mida sa näed', () => [['P', 'mida sa näed'], [TEL, 'siin on suur valge asi'], ['P', 'kui suur'], [TEL, 'suurem kui mu võlg']]], ['kellega', 'Küsi: kellega sa oled', () => [['P', 'kellega sa oled'], [TEL, 'ühe toreda inimesega'], [TEL, 'oota. see on prügikast']]]];
+  // ========== 1: the call, two presses
   const kone = samm('kone', {
-    start() { G.fx('ring'); jutt([[muu(0), 'kus ' + nimi() + ' on'], [muu(1), 'läks kahekümneks minutiks kemmergusse. eile'], () => { G.fx('ring'); G.toast('telefon: ' + nimi() + ' helistab'); }]); },
-    todo: () => !o().f ? 'võta kõne vastu' : 'uuri välja kus ta on. ta ei aita',
+    start() { G.fx('ring'); G.toast('telefon: ' + nimi() + ' helistab'); jutt([[muu(0), 'kus ' + nimi() + ' on'], [muu(1), 'läks kahekümneks minutiks kemmergusse. eile']]); },
+    todo: () => !o().f ? 'võta kõne vastu' : 'küsi kus ta on',
     mark: () => null,
-    tick() { peida(); if (o().f == 'loppu' && !M.raagib) jutt([[TEL, 'oota, mind filmitakse. vaata suurt ekraani'], ['P', 'mis ekraani'], [TEL, 'see mis mind vaatab'], () => { o().f = 'valmis'; }]); },
+    tick() { peida(); },
     opts(l) {
-      const s = o(), q = s.q ||= {};
-      if (!s.f) return l.push(op('vasta', 'Võta kõne vastu', () => jutt([['P', 'halloo'], [TEL, 'ära pane ära. mina olen. vist'], () => { s.f = 'kone'; }])));
-      if (s.f == 'kone') for (const [k, sona, read] of KUS) if (!q[k]) l.push(op('kys_' + k, sona, () => jutt([...read(), () => { q[k] = 1; if (KUS.every(x => q[x[0]])) s.f = 'loppu'; }])));
+      const s = o();
+      if (!s.f) l.push(op('vasta', 'Võta kõne vastu', () => { s.f = 'kone'; jutt([[TEL, 'ära pane ära. mina olen. vist']]); }));
+      else if (s.f == 'kone' && !M.raagib) l.push(op('kys_kus', 'Küsi: kus sa oled', () => jutt([['P', 'kus sa oled'], [TEL, 'siin on suur valge asi'], [TEL, 'oota, mind filmitakse. vaata suurt ekraani'], () => { s.f = 'valmis'; }])));
     }
   });
 
@@ -105,7 +108,7 @@ Lugu(G => {
   // ========== 3: hot and cold through the crowd
   const tase = () => { const d = kaugus(...PEIT[o().b]); return d < 3.5 ? 3 : d < 10 ? 2 : d < 22 ? 1 : 0; };
   const sega = (t, k) => [...t].map(c => c != ' ' && Math.random() < k ? '.' : c).join('');
-  const KOSTAB = [['ainult kohin ja üks trumm', 'kuuled v. mina ka mitte'], ['ma olen siin kus muusika on', 'siin keegi tantsib mu jala peal'], ['MA KUULEN SIND PEAAEGU', 'sa oled soe. või pissisin'], ['MA OLEN SINU KÕRVAL', 'ÄRA KARJU KÕRVA']];
+  const KOSTAB = [['ainult kohin ja üks trumm', 'kuuled v. mina ka mitte'], ['ma olen siin kus muusika on', 'siin keegi tantsib mu jala peal'], ['MA KUULEN SIND PEAAEGU', 'soe. su hingeõhk jõuab juba kohale'], ['MA OLEN SINU KÕRVAL', 'ÄRA KARJU KÕRVA']];
   const helista = () => { const s = o(), t = tase(); s.aku -= 7; s.k++; G.fx('ring'); for (let i = 0; i <= t; i++) M.toon(500 + i * 220, .14, .03 + t * .035, 'triangle', .7 + i * .16); G.say(TEL, 'telefon: ' + sega(pick(KOSTAB[t]), [.65, .35, .08, 0][t]), 2.8); if (s.eel !== undefined && t != s.eel) G.toast(t > s.eel ? 'kostab selgemini' : 'kostab kehvemini', t > s.eel ? undefined : 'bad'); s.eel = t; if (s.aku <= 0) { s.aku = 0; s.tyhi++; G.hiljem(1.2, () => { G.fx('bad'); M.say('P', 'aku suri. muidugi', 2.4); }); } };
   let trygi = 0, vit = 0, vaikus = 0;
   const kuum = samm('kuum', {
@@ -114,7 +117,7 @@ Lugu(G => {
     todo: () => { const s = o(); return s.f ? 'küsi telefon tantsijalt' : s.aku <= 0 ? 'aku tühi. lae saiavankri juures' : `helista ja kõnni hääle poole. kostab ${'▮'.repeat((s.eel ?? -1) + 1)}${'▯'.repeat(3 - (s.eel ?? -1))} aku ${s.aku}%`; },
     mark: () => { const s = o(); return s.aku <= 0 && !s.f ? mark(...SAI, 'pistik') : s.f || s.k >= 9 || s.tyhi ? mark(...PEIT[s.b], 'hääl', 2.6) : null; },
     tick(dt) {
-      const s = o(), f = F(); peida(); mirtlit(1); if (!f) return; const q = PEIT[s.b]; if (mirtel) f.lykka(mirtel.p.x, mirtel.p.z, .9);
+      const s = o(), f = F(); if (M.nyyd?.joon && s.aku <= 0 && kaugus(...SAI) > 5) M.lopp(); peida(); mirtlit(1); if (ohupall) ohupall.visible = kaugus(...PEIT[s.b]) < 10; if (!f) return; const q = PEIT[s.b]; if (mirtel) f.lykka(mirtel.p.x, mirtel.p.z, .9);
       if (trygi > 0) { trygi -= dt; f.lykka(P.p.x, P.p.z, 1.6); }
       const d = f.rahvas(P.p.x, P.p.z); if (d < .12 || trygi > 0 || M.nyyd || P.sc || P.car || kaugus(...q) < 2.5) { vit = 0; return; }
       // the dancers carry him away from the phone and a little sideways, never faster than he walks
@@ -139,7 +142,7 @@ Lugu(G => {
     tick(dt) { lamama(); vestiga(1); if (o().nag2) o().e += dt; },
     opts(l) {
       const s = o(); ekraaninupp(l, 'telk', s.nag2 ? 'Vaata ekraani uuesti' : 'Vaata suurt ekraani', () => { if (!s.nag2) { s.nag2 = 1; G.hiljem(3.4, () => jutt([[muu(0), 'ta magab. TURVA vestiga'], [muu(1), 'ta sai esimese päevaga ametikõrgendust']])); } });
-      if (kaugus(...VOODI_J) < 3.4) l.unshift(op('magaja', 'Vaata kes seal magab', () => jutt([['P', 'no tere'], ['P', 'suur valge asi. see oli telk. sa olid telgis'], () => { s.f = 'valmis'; G.add(50, 'leidsid oma turvamehe'); }])));
+      if (kaugus(...VOODI_J) < 3.4) l.unshift(op('magaja', 'Vaata kes seal magab', () => { voodile(); jutt([['P', 'meie ostsime piletid. tema saab siit palka'], () => { s.f = 'valmis'; G.add(50, 'leidsid oma turvamehe'); }]); }));
       else if (s.nag2 && !vaatab) l.push(op('vihje', 'Küsi poistelt nõu', () => jutt([VIHJE()[Math.min(2, s.h)], () => { s.h++; }])));
     }
   });
@@ -149,8 +152,8 @@ Lugu(G => {
     start() { o().r = 0; jutt([[muu(0), 'ta ei reageeri millelegi'], [muu(1), 'raputa siis kui ta sisse hingab. muidu ta hammustab']]); },
     todo: () => 'raputa ta üles. taba norskamise hetk',
     mark: () => mark(...VOODI_J, 'magaja', 3.4),
-    tick() { if (o().f != 'yles') lamama(); vestiga(1); if (o().f == 'yles' && !M.raagib) { pystiJalule(); jutt([[kad(), 'kas minu vahetus on läbi'], ['P', 'mis vahetus'], [kad(), 'ma viskasin kolm inimest välja. üks olin mina ise'], () => { o().f = 'valmis'; }]); } },
-    opts(l) { const s = o(); if (s.f || kaugus(...VOODI_J) > 3.4) return; l.push(op('raputa', 'Raputa teda', () => M.noel({ nimi: 'RAPUTA KUI TA NORSKAB', nupp: 'Raputa', mitu: 3, laius: .26 + s.r * .14, kiirus: .9 - s.r * .2, valja: 'Jäta magama', teeb: ok => { G.fx(ok ? 'slap' : 'hit'); M.say(kad(), ok ? pick(['mh. pilet', 'kuhu sa lähed', 'käed puhtad v']) : pick(['nnn. emme', 'veel viis aastat', 'ma olen kapp']), 1.6); }, lopp: (h, n, ara) => { if (ara) return; if (h >= 2 || s.r >= 2) { s.f = 'yles'; if (h < 2) G.toast('õde Maris kallas talle vett kaela. töötas'); G.add(40, 'äratasid turva'); } else { s.r++; M.say(muu(0), 'valel hetkel. ta keeras teise külje', 2.4); } } }))); }
+    tick() { if (M.nyyd && kaugus(...VOODI_J) > 5) M.lopp(); if (o().f != 'yles') lamama(); vestiga(1); if (o().f == 'yles' && !M.raagib) { pystiJalule(); jutt([[kad(), 'kas minu vahetus on läbi'], ['P', 'mis vahetus'], [kad(), 'ma viskasin kolm inimest välja. üks olin mina ise'], () => { o().f = 'valmis'; }]); } },
+    opts(l) { const s = o(); if (s.f || kaugus(...VOODI_J) > 3.4) return; l.push(op('raputa', 'Raputa teda', () => { voodile(); M.noel({ nimi: 'RAPUTA KUI TA NORSKAB', nupp: 'Raputa', mitu: 3, laius: .26 + s.r * .14, kiirus: .9 - s.r * .2, valja: 'Jäta magama', teeb: ok => { G.fx(ok ? 'slap' : 'hit'); M.say(kad(), ok ? pick(['mh. pilet', 'kuhu sa lähed', 'käed puhtad v']) : pick(['nnn. emme', 'veel viis aastat', 'ma olen kapp']), 1.6); }, lopp: (h, n, ara) => { if (ara) return; if (h >= 2 || s.r >= 2) { s.f = 'yles'; if (h < 2) G.toast('õde Maris kallas talle vett kaela. töötas'); G.add(40, 'äratasid turva'); } else { s.r++; M.say(muu(0), 'valel hetkel. ta keeras teise külje', 2.4); } } }); })); }
   });
 
   // ========== 6: home, but he has a job now
