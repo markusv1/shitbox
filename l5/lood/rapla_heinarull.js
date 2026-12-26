@@ -144,7 +144,7 @@ Lugu(G => {
     const ots = n == 'saun' || q.sai2; if (n != 'veere') { sea('a', uus(...(ots ? [149, -5] : [1, -4])), 0xc9a648); sea('r', uus(...(ots ? [149, 5] : [1, 4])), 0xd0b860); }
     if (n == 'saun') { if (!q.leil) panAadu(154, -3, null); } else panAadu(...(q.kuiv !== undefined && n != 'loos' ? [-2, -7] : TALU), null);
   };
-  const samm = s => ({ ...s, cont() { G.varu.rahu = true; S = null; oma = null; s.cont?.(); }, start() { G.varu.rahu = true; s.start?.(); }, tick(dt, t) { tikk(dt, t); s.tick?.(dt, t); }, opts(l) { if (S) return soiduNupud(l); if (M.opts(l) || M.raagib && s.id == 'kihl') return; soidaSinna(l); s.opts?.(l); }, ok: () => !S && !M.nyyd && !M.raagib && s.ok() });
+  const samm = s => ({ ...s, cont() { G.varu.rahu = true; S = null; oma = null; s.cont?.(); }, start() { G.varu.rahu = true; s.start?.(); }, tick(dt, t) { tikk(dt, t); s.tick?.(dt, t); }, opts(l) { if (S) return soiduNupud(l); if (M.opts(l)) { if (M.nyyd?.nimi == 'vahel') Object.assign(l[l.length - 1 - M.nyyd.v], { pea: 1, kohe: 1 }); return; } if (M.raagib && s.id == 'kihl') return; soidaSinna(l); s.opts?.(l); }, ok: () => !S && !M.nyyd && !M.raagib && s.ok() });
   const soidaSinna = l => { if (!P.sc && !(P.car && hypot(PU(), PV()) < 40) && hypot(PU() - 70, PV()) > 130) l.push(op('soida', 'Sõida põllule', () => G.kiirsoit(X(-12), Z(18), H2)?.then(() => { if (P.car) G.autost(); }))); };
 
   // ---------- 1. the bet

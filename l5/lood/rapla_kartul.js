@@ -131,7 +131,9 @@ Lugu(G => {
   let tuli = 0;
   const AILI = { woman: true, age: 55, hair: 0x6a2a1a, hairStyle: 'short', top: 0xd8e020, pants: 0x22262c, belly: .6 };
   const PEIDUD = { tynn: ['Uputa trühvlid tünni', TYNN, 'KURGITÜNN'], pink: ['Istu trühvlite peale', PINK, 'PINK'] };
-  function peida(k) { const x = o(); x.peit = k; G.fx(k == 'tynn' ? 'splash' : 'hit'); G.save(); if (k == 'pink') { const [a, y, b] = K(...PINK); M.hold({ x: a, y, z: b + .05, face: 0, pose: G.sit, eye: 1.1 }, { out: [a, maa(a, b + 1.1), b + 1.1, 0] }); say('P', 'soe ja muljutud. nagu peab', 2.4); } else say('P', 'nad ujuvad. trühvel ei tohiks ujuda', 2.6); }
+  let uuesti = 0;
+  const istuPingile = () => { const [a, y, b] = K(...PINK); M.hold({ x: a, y, z: b + .05, face: 0, pose: G.sit, eye: 1.1 }, { out: [a, maa(a, b + 1.1), b + 1.1, 0] }); };
+  function peida(k) { const x = o(); x.peit = k; G.fx(k == 'tynn' ? 'splash' : 'hit'); G.save(); if (k == 'pink') { istuPingile(); say('P', 'soe ja muljutud. nagu peab', 2.4); } else say('P', 'nad ujuvad. trühvel ei tohiks ujuda', 2.6); }
   function vilista() {
     const x = o(); M.noel({ nimi: 'VILISTA SÜÜTULT', nupp: 'VILISTA', mitu: 3, vaja: 2, laius: .26 + Math.min(.2, (x.vilin || 0) * .08), kiirus: .95, valja: 'Aitab küll',
       teeb(ok) { M.toon(ok ? 1400 : 500, .25, .08, 'sine', 0, ok ? 1900 : 300); if (kaija) say(kaija, ok ? uus('vil', ['ilus viis', 'mu kadunud mees vilistas ka. enne kui kadus']) : uus('vil2', ['see oli peer v vile', 'sa puhud õhku ja sülge']), 2); },
@@ -141,8 +143,8 @@ Lugu(G => {
   const korra = samm({
     id: 'korrapidaja', alati: true, todo: () => !o().lainud && Math.hypot(P.p.x - X, P.p.z - Z) > 40 ? 'mine turule tagasi, korrapidaja nuusib su kauba kallal' : o().lainud ? o().peit == 'kaes' ? 'vii trühvlid kasti peale tagasi' : 'korrapidaja läks. võta trühvlid peidust' : !o().peit ? 'KORRAPIDAJA TULEB. korja trühvlid kastilt' : o().peit == 'kaes' ? 'peida trühvlid: kurgitünni või pingi alla istudes' : tuli ? 'vilista, nagu oleks süda puhas' : 'oota, näo pealt ei tohi midagi näha olla',
     mark: () => { const x = o(); if (Math.hypot(P.p.x - X, P.p.z - Z) > 40) return mk(...LETT, 'TURG'); if (x.lainud) return x.peit == 'kaes' ? mk(...LETT, 'KAST') : mk(...PEIDUD[x.peit]?.slice(1, 2)[0] || LETT, 'TRÜHVLID', 1.6); if (x.peit == 'kaes') { const k = Math.hypot(P.p.x - X - TYNN[0], P.p.z - Z - TYNN[1]) < Math.hypot(P.p.x - X - PINK[0], P.p.z - Z - PINK[1]) ? 'tynn' : 'pink'; return mk(...PEIDUD[k][1], PEIDUD[k][2], 1.6); } if (!x.peit) return mk(...LETT, 'TRÜHVLID'); return kaija ? [kaija.p.x, kaija.p.y + 2.1, kaija.p.z, 'AILI'] : mk(...PEIDUD[x.peit][1], 'PEIDUS'); },
-    start() { Object.assign(o(), { peit: 0, lainud: 0, vahel: 0, vilin: 0 }); }, cont() { tuli = 0; },
-    tick(dt) { const x = o(); if (x.lainud) return; if (Math.hypot(P.p.x - X, P.p.z - Z) > 40) { if (kaija) { mine(); tuli = 0; } return; } if (!kaija && !M.raagib) { tuli = 0; tule('Aili, turu korrapidaja', AILI, [-17, 4], [LETT[0] - .3, LETT[1] + 1.5], 2.2 - (x.vahel || 0) * .2); G.fx('ring'); M.jutt([[S0(1), 'KOLLANE VEST. PEIDA ÄRA'], [kaija, 'kellel siin luba on']]); }
+    start() { Object.assign(o(), { peit: 0, lainud: 0, vahel: 0, vilin: 0 }); }, cont() { tuli = 0; uuesti = 1; },
+    tick(dt) { const x = o(); if (uuesti && W.on(X, Z)) { uuesti = 0; if (x.peit == 'pink' && !P.sc && uni(...PINK, 4)) istuPingile(); } if (x.lainud) return; if (Math.hypot(P.p.x - X, P.p.z - Z) > 40) { if (kaija) { mine(); tuli = 0; } return; } if (!kaija && !M.raagib) { tuli = 0; tule('Aili, turu korrapidaja', AILI, [-17, 4], [LETT[0] - .3, LETT[1] + 1.5], 2.2 - (x.vahel || 0) * .2); G.fx('ring'); M.jutt([[S0(1), 'KOLLANE VEST. PEIDA ÄRA'], [kaija, 'kellel siin luba on']]); }
       if (tee && x.peit && x.peit != 'kaes') tee[2] = 3.6;
       if (kohal && kaija && !tuli && !M.raagib) { tuli = 1;
         if (x.peit && x.peit != 'kaes') M.jutt([[kaija, 'mulle öeldi, et siin müüakse seeni'], ['P', 'mis seeni'], [kaija, 'sa näed välja liiga rahulik']]);

@@ -71,9 +71,19 @@ Lugu(G => {
   // ---------- the line from Rapla station to the stop, for the train he chases
   const TEE = [[5888, 48324], [5757, 48128], [5682, 47872], [5681, 47660], [5703, 47475], [5750, 46848], [5789, 46336], [5853, 46080], [5972, 45824], [6144, 45358], [6347, 44800], [6333, 44032], [6261, 43520], [6144, 43079], [6062, 42752], [6068, 42496], [5971, 41728], [5888, 41499], [5691, 41216], [5443, 40960], [5120, 40648], [4864, 40445], [OX, OZ]];
   const PIKK = TEE.slice(1).reduce((s, q, i) => s + Math.hypot(q[0] - TEE[i][0], q[1] - TEE[i][1]), 0);
-  function teel(s) { for (let i = 1; i < TEE.length; i++) { const [ax, az] = TEE[i - 1], [bx, bz] = TEE[i], l = Math.hypot(bx - ax, bz - az); if (s <= l || i == TEE.length - 1) { const k = clamp(s / l, 0, 1); return [ax + (bx - ax) * k, az + (bz - az) * k, Math.atan2(-(bz - az), bx - ax)]; } s -= l; } }
+  function teel(s, t = TEE) { for (let i = 1; i < t.length; i++) { const [ax, az] = t[i - 1], [bx, bz] = t[i], l = Math.hypot(bx - ax, bz - az); if (s <= l || i == t.length - 1) { const k = clamp(s / l, 0, 1); return [ax + (bx - ax) * k, az + (bz - az) * k, Math.atan2(-(bz - az), bx - ax)]; } s -= l; } }
   let jooks = 190, hoo = 0;
   const soidab = dt => { jooks = Math.min(PIKK, jooks + dt * 24); const [x, z, th] = teel(jooks); if (!G.W.on(x, z)) { if (rong) rong.g.visible = false; return; } rong ||= ehita(); rong.g.visible = true; rong.kate.visible = true; rong.g.position.set(x, G.W.ground(x, z), z); rong.g.rotation.y = th; if ((hoo -= dt) < 0) { hoo = 9; if (Math.hypot(P.p.x - x, P.p.z - z) < 250) G.fx('horn'); } };
+
+  // ---------- the road to the stop: well out of Rapla and on it, the empty middle is told away
+  const MNT = [[5837, 48330], [5709, 48423], [5688, 48452], [5990, 48600], [6075, 48702], [6131, 48665], [6140, 48645], [6065, 48558], [6070, 48512], [6213, 48411], [6504, 48144], [6740, 48026], [6475, 47723], [6439, 47664], [6425, 47589], [6420, 47236], [6394, 46831], [6299, 46655], [6171, 46492], [6103, 46295], [6117, 46185], [6090, 45824], [6140, 45568], [6067, 45443], [6104, 45317], [6161, 45184], [6152, 44722], [6116, 44431], [5985, 43999], [5970, 43701], [5980, 43469], [6065, 43206], [6062, 43173], [6023, 43136], [6161, 42953], [6180, 42899], [6184, 42817], [5979, 41666], [5929, 41530], [5754, 41201], [5589, 41000], [5205, 40704], [5064, 40545], [4893, 40276], [4730, 40316]];
+  const MNTP = MNT.slice(1).reduce((s, q, i) => s + Math.hypot(q[0] - MNT[i][0], q[1] - MNT[i][1]), 0);
+  const vahelt = () => {
+    const c = P.car && !G.siire && G.autod.find(c => Math.hypot(c.p.x - P.p.x, c.p.z - P.p.z) < .6); if (!c || c.touks || Math.abs(c.s) < 5) return;
+    let s = 0, teeb = false; for (let i = 1; i < MNT.length && !teeb; i++) { const [ax, az] = MNT[i - 1], [bx, bz] = MNT[i], dx = bx - ax, dz = bz - az, l = Math.hypot(dx, dz), u = clamp(((c.p.x - ax) * dx + (c.p.z - az) * dz) / l / l, 0, 1); teeb = Math.hypot(c.p.x - ax - dx * u, c.p.z - az - dz * u) < 30 && (Math.sin(c.face) * dx + Math.cos(c.face) * dz) / l * Math.sign(c.s) > .8 && s + l * u > 3000 && s + l * u < MNTP - 2000; s += l; }
+    if (!teeb) return; const [x, z, th] = teel(MNTP - 900, MNT), a = Math.atan2(Math.cos(th), -Math.sin(th)); hyppab = 1;
+    G.kiirsoit(x, z, a).then(ok => { if (!ok) return; const q = G.autod.find(q => Math.hypot(q.p.x - P.p.x, q.p.z - P.p.z) < .6); if (q) q.face = G.cv.yaw = a; G.toast('vahepeal olid ainult põllud. keegi ei näinud neid, juht ka mitte', ''); });
+  };
 
   // ---------- the people of the carriage
   let rahvas = null, saatja = null, mees = null;
@@ -117,8 +127,8 @@ Lugu(G => {
 
   // ---------- the shake: left and right in a slow rhythm wakes him, fast wakes the carriage
   let cv = null, raput = 0;
-  const st = () => { if (cv) return cv; const s = document.createElement('style'); s.textContent = '#rrP{position:fixed;left:50%;top:calc(126px + env(safe-area-inset-top,0px));width:min(90vw,360px);transform:translateX(-50%);pointer-events:none;border-radius:8px;box-shadow:0 3px 14px #0008;z-index:2}#rrP[hidden],body:not(.playing) #rrP{display:none}@media(orientation:landscape) and (max-height:500px){#rrP{top:calc(6px + env(safe-area-inset-top,0px));width:min(42vw,300px)}}'; s.id = 'rrS'; document.head.append(s); cv = document.createElement('canvas'); cv.id = 'rrP'; cv.width = 720; cv.height = 300; cv.hidden = true; document.body.append(cv); return cv; };
-  const paneelAra = () => { if (cv) cv.hidden = true; document.body.classList.remove('lm'); };
+  const st = () => { if (cv) return cv; const s = document.createElement('style'); s.textContent = '#rrP{position:fixed;left:50%;top:calc(126px + env(safe-area-inset-top,0px));width:min(90vw,360px);transform:translateX(-50%);pointer-events:none;border-radius:8px;box-shadow:0 3px 14px #0008;z-index:2}#rrP[hidden],body:not(.playing) #rrP,body.rr-rap #use i.tyhi{display:none!important}@media(orientation:landscape) and (max-height:500px){#rrP{top:calc(6px + env(safe-area-inset-top,0px));width:min(42vw,300px)}}'; s.id = 'rrS'; document.head.append(s); cv = document.createElement('canvas'); cv.id = 'rrP'; cv.width = 720; cv.height = 300; cv.hidden = true; document.body.append(cv); return cv; };
+  const paneelAra = () => { if (cv) cv.hidden = true; document.body.classList.remove('lm', 'rr-rap'); };
   function raputa() {
     let uni = 0, mura = 0, kylg = 0, t0 = 9, pulk = 0, sona = 'vasak, parem, rahulikult', hea = 0;
     const lihtne = () => (o().n || 0) >= 3;
@@ -130,10 +140,10 @@ Lugu(G => {
       if (mura >= 1) { mura = 0; uni *= .4; o().n = (o().n || 0) + 1; const q = pick(rahvas || []); if (q) G.say(q, pick(['ÄRA KOLISTA', 'MÕNI MAGAB SIIN', 'kutsun saatja', 'mine raputa oma ema']), 2.4); G.fx('ow'); sona = lihtne() ? 'rahvas andis alla, raputa julgelt' : 'ärkas vale inimene'; }
       if (uni >= 1) { M.lopp(); paneelAra(); arkas(); }
     };
-    M.alusta({ nimi: 'rr', tick(dt) {
+    M.alusta({ nimi: 'rr', get kord() { return kylg < 0 ? 1 : 0; }, tick(dt) {
       t0 += dt; uni = clamp(uni - dt * .025, 0, 1); mura = clamp(mura - dt * .12, 0, 1); raput *= 1 - Math.min(1, dt * 4);
       const x = G.inp.x, p = x > .35 ? 1 : x < -.35 ? -1 : 0; if (p && p != pulk) nygi(p); pulk = p; if (M.nyyd?.nimi != 'rr') return;
-      const c = st(); c.hidden = false; document.body.classList.add('lm'); const g = c.getContext('2d'); g.setTransform(2, 0, 0, 2, 0, 0); g.fillStyle = '#241811'; g.fillRect(0, 0, 360, 150);
+      const c = st(); c.hidden = false; document.body.classList.add('lm', 'rr-rap'); const g = c.getContext('2d'); g.setTransform(2, 0, 0, 2, 0, 0); g.fillStyle = '#241811'; g.fillRect(0, 0, 360, 150);
       const F = (s, x, y, px, c) => { g.font = `${px}px "Lilita One","Arial Black",sans-serif`; g.textAlign = 'center'; g.fillStyle = c; g.fillText(s, x, y, 340); };
       F(sona, 180, 26, 19, '#ffd23f'); [['ärkab', uni, '#5aa84a', 50], ['vagun', mura, '#c2413a', 88]].forEach(([n, v, col, y]) => { g.fillStyle = '#5b4a3a'; g.fillRect(70, y, 272, 24); g.fillStyle = col; g.fillRect(70, y, 272 * clamp(v, 0, 1), 24); F(n, 36, y + 17, 15, '#fff6df'); });
       F(t0 < .55 ? 'oota' : t0 < 1.8 && kylg ? (kylg > 0 ? '← nüüd' : 'nüüd →') : 'nügi', 180, 138, 20, '#fff6df');
@@ -151,7 +161,7 @@ Lugu(G => {
   // ---------- every step
   const pohi = (dt, t) => { M.tick(dt, t); if (sees && !M.hoiab && rong && Math.hypot(P.p.x - rong.g.position.x, P.p.z - rong.g.position.z) > 40) valja(); if (cv && M.nyyd?.nimi != 'rr' && !cv.hidden) paneelAra(); };
   const samm = (id, q) => ({ id, ...q, start() { o().f = ''; o().n = 0; arka = 0; G.varu.kellSeis = false; ette = id == 'maha' ? 1 : -1; q.start?.(); }, cont() { M.lopp(); paneelAra(); M.lase(); ette = id == 'maha' ? 1 : -1; sees = 0; peidus = 0; magab = 1; arka = 0; rahvasAra(); rongAra(); for (const g of Object.values(G.ALL)) M.vabaks(g); G.varu.kellSeis = false; q.cont?.(); },
-    tick(dt, t) { if (id != 'kes') { G.varu.rahu = true; peatus(); } G.varu.ainult ||= ILMA; if (id == 'soit') G.varu.kellSeis = true; pohi(dt, t); q.tick?.(dt, t); }, mark: () => M.nyyd ? null : q.mark(), opts(l) { if (M.opts(l)) { if (M.nyyd?.nimi == 'rr') l[l.length - 1].lopp = 1; return; } const n = l.length; if (!M.raagib) q.opts?.(l); if (M.raagib && l.length == n) l.push(op('edasi', 'Edasi', () => M.kiirusta(), !!P.sc)); }, ok: () => o().f == 'valmis' && !M.raagib && !M.nyyd });
+    tick(dt, t) { if (id != 'kes') { G.varu.rahu = true; peatus(); } G.varu.ainult ||= ILMA; if (id == 'soit') G.varu.kellSeis = true; pohi(dt, t); q.tick?.(dt, t); }, mark: () => M.nyyd ? null : q.mark(), opts(l) { if (M.opts(l)) { if (M.nyyd?.nimi == 'rr') { l[l.length - 1].lopp = 1; Object.assign(l[l.length - 3 + M.nyyd.kord], { pea: 1, kohe: 1 }); } return; } const n = l.length; if (!M.raagib || q.alati) q.opts?.(l); if (M.raagib && l.length == n) l.push(op('edasi', 'Edasi', () => M.kiirusta(), !!P.sc)); }, ok: () => o().f == 'valmis' && !M.raagib && !M.nyyd });
 
   // ========== 1: on the platform
   const kes = samm('kes', {
@@ -167,12 +177,12 @@ Lugu(G => {
   // ========== 2: after the train
   let hyppab = 0;
   const soit = samm('soit', {
-    magama: false,
+    magama: false, alati: 1,
     start() { jooks = 190; const c = auto(); if (Math.hypot(c.p.x - P.p.x, c.p.z - P.p.z) > 120) G.kutsu('opel', 5839.8, 48327.9); jutt([[muu(0), 'võti on süütes v'], [muu(1), 'kaks aastat juba']]); },
     cont() { jooks = 190; hyppab = 0; },
     todo: () => 'aja rongile järele Hagudisse või keri see 9 km vahele',
     mark: () => !P.car && Math.hypot(auto().p.x - P.p.x, auto().p.z - P.p.z) < 120 ? [auto().p.x, auto().p.y + 2.4, auto().p.z, 'Opel'] : [...w(0, -14, 3), 'Hagudi peatus'],
-    tick(dt) { soidab(dt); const [a, b] = ab(P.p); if (Math.hypot(a, b) < 85 && !G.siire && !o().f) { o().f = 'valmis'; G.toast(hyppab ? 'jõudsite. rong seisab punase taga' : 'jõudsid rongile järele', ''); G.add(20, 'ajasid rongi taga'); } },
+    tick(dt) { soidab(dt); if (!o().f) vahelt(); const [a, b] = ab(P.p); if (Math.hypot(a, b) < 85 && !G.siire && !o().f) { o().f = 'valmis'; G.toast(hyppab ? 'jõudsite. rong seisab punase taga' : 'jõudsid rongile järele', ''); G.add(20, 'ajasid rongi taga'); } },
     opts(l) { l.push(op('kiir', 'Keri sõit vahele', () => { hyppab = 1; G.kiirsoit(...xz(30, -45), SUUND + PI); }, 0, PEA)); }
   });
 
