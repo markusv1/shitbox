@@ -113,7 +113,7 @@ Lugu(G => {
   let trygi = 0, vit = 0, vaikus = 0;
   const kuum = samm('kuum', {
     start() { const s = o(); s.b = Math.random() * PEIT.length | 0; s.aku = 45; s.k = s.tyhi = 0; delete s.eel; jutt([[TEL, 'helista mulle. ma ütlen kas sa oled soe'], [muu(0), 'aku on nelikümmend viis. ära lobise'], [muu(1), 'tema lobiseb niikuinii kahe eest']]); },
-    cont() { trygi = vit = 0; if (mirtel) mirtlit(0); },
+    cont() { trygi = vit = 0; delete o().jahe; /* the clock begins anew with the page */ if (mirtel) mirtlit(0); },
     todo: () => { const s = o(); return s.f ? 'küsi telefon tantsijalt' : s.aku <= 0 ? 'aku tühi. lae saiavankri juures' : `helista ja kõnni hääle poole. kostab ${'▮'.repeat((s.eel ?? -1) + 1)}${'▯'.repeat(3 - (s.eel ?? -1))} aku ${s.aku}%`; },
     mark: () => { const s = o(); return s.aku <= 0 && !s.f ? mark(...SAI, 'pistik') : s.f || s.k >= 9 || s.tyhi ? mark(...PEIT[s.b], 'hääl', 2.6) : null; },
     tick(dt) {
