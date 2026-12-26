@@ -147,7 +147,7 @@ Lugu(G => {
   // ---------- 3. the shop, by memory
   const poes = () => G.kus?.sees?.id == 'tartu_prisma' ? G.varu.tprisma : null;
   const spot = (x, z) => poes().tee(x, z), ligi = (x, z, r = 1.5) => { const c = spot(x, z); return hypot(P.p.x - c.x, P.p.z - c.z) < r; };
-  const uks = () => [UKS[0], W.ground(...UKS) + 2.4, UKS[1], 'PRISMA'];
+  const uks = () => [UKS[0], W.ground(...UKS) + 2.4, UKS[1] - 1.4, 'PRISMA'];
   // indoors the arrow goes round the three rows of shelves: the next corner on the way to (x, z) of the room
   const RIIULID = [-6, 0, 6].map(x => [x - .65, -12.3, x + .65, -6.1]), ule = (p, q) => RIIULID.some(r => { let a = 0, b = 1; for (const i of [0, 1]) { const d = q[i] - p[i]; if (abs(d) < 1e-6) { if (p[i] <= r[i] || p[i] >= r[i + 2]) return false; continue; } const u = (r[i] - p[i]) / d, v = (r[i + 2] - p[i]) / d; a = max(a, min(u, v)); b = min(b, max(u, v)); } return a < b; });
   const tee = (x, z) => { const a = spot(0, 0), bx = spot(1, 0), bz = spot(0, 1), dx = P.p.x - a.x, dz = P.p.z - a.z, s = [dx * (bx.x - a.x) + dz * (bx.z - a.z), dx * (bz.x - a.x) + dz * (bz.z - a.z)], N = [s, [x, z]]; for (const r of RIIULID) for (const q of [[r[0] - .45, r[1] - .45], [r[2] + .45, r[1] - .45], [r[0] - .45, r[3] + .45], [r[2] + .45, r[3] + .45]]) if (hypot(q[0] - s[0], q[1] - s[1]) > .7) N.push(q); const d = N.map((_, i) => i ? 1e9 : 0), eel = [], tehtud = []; for (;;) { let i = -1; N.forEach((_, j) => { if (!tehtud[j] && d[j] < 1e9 && (i < 0 || d[j] < d[i])) i = j; }); if (i < 0 || i == 1) break; tehtud[i] = 1; N.forEach((q, j) => { const l = d[i] + hypot(q[0] - N[i][0], q[1] - N[i][1]); if (l < d[j] && !ule(N[i], q)) { d[j] = l; eel[j] = i; } }); } let k = 1; while (eel[k] > 0) k = eel[k]; return eel[1] > 0 ? N[k] : [x, z]; };
