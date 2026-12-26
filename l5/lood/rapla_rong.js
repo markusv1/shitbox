@@ -30,13 +30,16 @@ Lugu(G => {
     for (const s of [-1, 1]) { for (const [a, b] of [[-11, UKS - .7], [UKS + .7, 11]]) sees.push([VALGE, (a + b) / 2, 1.3, s * 1.45, b - a, .8, .1], [ORANZ, (a + b) / 2, 1.73, s * 1.45, b - a, .08, .14]); for (const d of [-.72, .72]) sees.push([ORANZ, UKS + d, 1.95, s * 1.45, .12, 2.1, .14]); }
     for (const x of ROOL) for (const s of [-1, 1]) sees.push([ORANZ, x, 1.3, s * .9, .5, .12, .8], [ORANZ, x - .28, 1.7, s * .9, .12, .8, .8], [TUME, x, 1.07, s * .9, .1, .34, .1]);
     for (const s of [-1, 1]) sees.push([ORANZ, LOPUS - .4, 1.3, s * .9, .5, .12, .8], [ORANZ, LOPUS - .68, 1.7, s * .9, .12, .8, .8]);
-    for (const x of [-11, 11]) sees.push([VALGE, x, 1.6, 0, .14, 1.4, 2.9]);
+    for (const x of [-11, 11]) sees.push([VALGE, x, 1.9, 0, .14, 2, 2.9], [TUME, x * .99, 1.75, 0, .06, 1.7, .9], [KLAAS, x * .985, 2.15, 0, .06, .6, .6]);
+    for (const s of [-1, 1]) { for (let x = -10; x <= 10; x += 2) if (Math.abs(x - UKS) > 1) sees.push([VALGE, x, 2.22, s * 1.4, .16, .92, .08]); for (const [a, b] of [[-11, UKS - .7], [UKS + .7, 11]]) sees.push([VALGE, (a + b) / 2, 2.76, s * 1.4, b - a, .18, .1], [TUME, (a + b) / 2, 1.77, s * 1.39, b - a, .05, .14], [HALL, (a + b) / 2, 2.6, s * 1.24, b - a, .04, .26]); for (const d of [-.78, .78]) sees.push([0xe6c22e, UKS + d, 1.95, s * 1.3, .06, 2.1, .06]); }
     for (const x of [-8, 8]) for (const d of [-.9, .9]) for (const s of [-1, 1]) sees.push([0x3b3d40, x + d, .42, s * .78, .84, .84, .14]);
     kastid(sees, g);
     // what is seen from outside: windows, roof, noses. Off while he is in it
     for (const s of [-1, 1]) { for (const [a, b] of [[-11, UKS - .7], [UKS + .7, 11]]) k.push([KLAAS, (a + b) / 2, 2.22, s * 1.45, b - a, .9, .06], [VALGE, (a + b) / 2, 2.85, s * 1.45, b - a, .4, .1]); for (let x = -10; x < 7; x += 2) k.push([VALGE, x, 2.22, s * 1.49, .22, .9, .04]); }
-    k.push([HALL, 0, 3.15, 0, 22.2, .24, 2.8], [ORANZ, 11.6, 1.6, 0, 1.2, 2, 2.8], [ORANZ, -11.6, 1.6, 0, 1.2, 2, 2.8], [KLAAS, 12.22, 2.1, 0, .06, .7, 2.2], [KLAAS, -12.22, 2.1, 0, .06, .7, 2.2], [ORANZ, 12.5, 1.1, 0, .6, 1, 2.4], [ORANZ, -12.5, 1.1, 0, .6, 1, 2.4]);
+    k.push([HALL, 0, 3.15, 0, 22.2, .24, 2.8]);
     kastid(k, kate); g.add(kate);
+    const nina = new T.ExtrudeGeometry(new T.Shape([[0, .6], [1.5, .6], [1.65, 1.5], [1.15, 2.25], [.45, 3.1], [0, 3.27]].map(q => new T.Vector2(...q))), { depth: 2.8, bevelEnabled: false }).translate(0, 0, -1.4);
+    for (const s of [-1, 1]) { const n = new T.Group(); n.add(new T.Mesh(nina, mat(ORANZ))); const a = new T.Mesh(new T.BoxGeometry(.05, .95, 2.3), mat(KLAAS)); a.position.set(.84, 2.71, 0); a.rotation.z = .69; n.add(a); kastid([[0xfff4c8, 1.62, 1.35, .8, .08, .14, .28], [0xfff4c8, 1.62, 1.35, -.8, .08, .14, .28], [TUME, 1.4, .75, 0, .5, .3, 2.6]], n); n.position.x = s * 11; if (s < 0) n.rotation.y = PI; kate.add(n); }
     for (const s of [-1, 1]) { const d = new T.Group(); kastid([[ORANZ, 0, 1.95, 0, 1.32, 2.1, .08], [KLAAS, 0, 2.25, s * .05, .9, .8, .02]], d); d.position.set(UKS, 0, s * 1.45); g.add(d); uks.push(d); }
     const vih = new T.Mesh(new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute([0, 0, 0, 5.5, 0, 1.3, 5.5, 0, -1.3], 3)), new T.MeshBasicMaterial({ color: 0xffd23f, transparent: true, opacity: .3, side: T.DoubleSide, depthWrite: false }));
     vih.visible = false; vih.position.y = .93; g.add(vih); g.rotation.y = TH; G.scene.add(g);
@@ -48,6 +51,21 @@ Lugu(G => {
   const rongAra = () => { rong?.g.removeFromParent(); rong = null; liiguv(0); };
   // a place in the carriage: metres along it and across, h above its floor
   const sisse = (x, z, h = 0) => { const [u, v] = xz(x, z); return [u, rong.y + .91 + h, v]; };
+
+  // ---------- the stop itself: a low platform on either side of the rail, the name on a board
+  let jaamake = null;
+  const peatus = () => {
+    if (jaamake || Math.hypot(P.p.x - OX, P.p.z - OZ) > 260 || !G.W.on(...xz(-12)) || !G.W.on(...xz(14))) return; jaamake = new T.Group(); const Y = G.W.ground(OX, OZ), h = (a, b) => G.W.ground(...xz(a, b)) - Y, l = [];
+    for (const [a0, a1, s] of [[-13, 14, -1], [3, 14, 1]]) for (let a = a0; a < a1; a += 3) { const u = Math.min(3, a1 - a), y = h(a + u / 2, s * 2.7); l.push([0x8b8d90, a + u / 2, y - .03, s * 2.75, u, .14, 1.9], [0xe6c22e, a + u / 2, y + .045, s * 1.86, u, .02, .14]); }
+    for (const [s, x] of [[-1, -6], [1, 12]]) { const y = h(x, s * 3.5); for (const a of [x - 1, x + 1]) l.push([0x3a3d42, a, y + 1, s * 3.55, .09, 2, .09]); }
+    const y = h(2, -3.3); l.push([0x8a6a42, 2, y + .48, -3.35, 2, .08, .5], [0x8a6a42, 2, y + .82, -3.6, 2, .3, .06], [0x3a3d42, 1.1, y + .24, -3.35, .1, .48, .45], [0x3a3d42, 2.9, y + .24, -3.35, .1, .48, .45]); kastid(l, jaamake);
+    const c = document.createElement('canvas'); c.width = 256; c.height = 64; const g = c.getContext('2d'); g.fillStyle = '#f4f2ea'; g.fillRect(0, 0, 256, 64); g.fillStyle = '#17181a'; g.font = '46px "Lilita One","Arial Black",sans-serif'; g.textAlign = 'center'; g.fillText('HAGUDI', 128, 48, 240);
+    const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; const m = new T.MeshBasicMaterial({ map: t }); for (const [s, x] of [[-1, -6], [1, 12]]) for (const e of [-1, 1]) { const q = new T.Mesh(new T.PlaneGeometry(2.4, .6), m); q.position.set(x, h(x, s * 3.5) + 2, s * 3.55 + e * .02); q.rotation.y = e > 0 ? 0 : PI; jaamake.add(q); }
+    jaamake.position.set(OX, Y, OZ); jaamake.rotation.y = TH; G.scene.add(jaamake);
+  };
+  // the train buttons of rong.js would carry him away from the stop: hushed while he is here on foot
+  let vaikus = false;
+  const vaigista = on => { if (on === vaikus) return; vaikus = on; G.varu.vaikus = on; };
 
   // ---------- the line from Rapla station to the stop, for the train he chases
   const TEE = [[5888, 48324], [5757, 48128], [5682, 47872], [5681, 47660], [5703, 47475], [5750, 46848], [5789, 46336], [5853, 46080], [5972, 45824], [6144, 45358], [6347, 44800], [6333, 44032], [6261, 43520], [6144, 43079], [6062, 42752], [6068, 42496], [5971, 41728], [5888, 41499], [5691, 41216], [5443, 40960], [5120, 40648], [4864, 40445], [OX, OZ]];
@@ -130,13 +148,13 @@ Lugu(G => {
   const toAuto = () => { const c = auto(), [a, b] = ab(c.p); if (Math.hypot(a, b) > 140 || b > -4) G.kutsu('opel', ...xz(30, -45)); };
 
   // ---------- every step
-  const pohi = (dt, t) => { M.tick(dt, t); if (cv && M.nyyd?.nimi != 'rr' && !cv.hidden) paneelAra(); };
+  const pohi = (dt, t) => { M.tick(dt, t); if (sees && !M.hoiab && rong && Math.hypot(P.p.x - rong.g.position.x, P.p.z - rong.g.position.z) > 40) valja(); if (cv && M.nyyd?.nimi != 'rr' && !cv.hidden) paneelAra(); };
   const samm = (id, q) => ({ id, ...q, start() { o().f = ''; o().n = 0; arka = 0; ette = id == 'maha' ? 1 : -1; q.start?.(); }, cont() { M.lopp(); paneelAra(); M.lase(); ette = id == 'maha' ? 1 : -1; sees = 0; peidus = 0; magab = 1; arka = 0; rahvasAra(); rongAra(); for (const g of Object.values(G.ALL)) M.vabaks(g); q.cont?.(); },
-    tick(dt, t) { if (id != 'kes') G.varu.rahu = true; pohi(dt, t); q.tick?.(dt, t); }, mark: () => M.nyyd ? null : q.mark(), opts(l) { if (M.opts(l)) return; const n = l.length; if (!M.raagib) q.opts?.(l); if (M.raagib && l.length == n) l.push(op('edasi', 'Edasi', () => M.kiirusta(), !!P.sc)); }, ok: () => o().f == 'valmis' && !M.raagib && !M.nyyd });
+    tick(dt, t) { if (id != 'kes') { G.varu.rahu = true; peatus(); } vaigista(id != 'kes' && id != 'soit' && !P.car && Math.hypot(P.p.x - OX, P.p.z - OZ) < 120); pohi(dt, t); q.tick?.(dt, t); }, mark: () => M.nyyd ? null : q.mark(), opts(l) { if (M.opts(l)) return; const n = l.length; if (!M.raagib) q.opts?.(l); if (M.raagib && l.length == n) l.push(op('edasi', 'Edasi', () => M.kiirusta(), !!P.sc)); }, ok: () => o().f == 'valmis' && !M.raagib && !M.nyyd });
 
   // ========== 1: on the platform
   const kes = samm('kes', {
-    start() { jutt([['P', `kus ${nimi()} on v`], [muu(0), 'läks rongi peale kusele'], [muu(1), 'tal on kõigi raha ja kodu võtmed'], ['P', 'ja rong v'], [muu(0), 'rong läks']]); },
+    start() { jutt([['P', `kus ${nimi()} on v`], [muu(0), 'läks rongi peale kusele'], [muu(1), 'tal on kõigi raha ja kodu võtmed'], ['P', 'ja tema rong v'], [muu(0), 'läks. see punane siin on teine']]); },
     todo: () => o().f == 'kusitud' ? 'helista magajale' : 'küsi vagunisaatjalt, kuhu rong läks',
     mark: () => o().f == 'kusitud' ? [...jaam(9, 17, 2.4), 'helista'] : [...jaam(6, 18.4, 2.6), 'vagunisaatja'],
     opts(l) {
@@ -178,7 +196,7 @@ Lugu(G => {
     },
     opts(l) {
       if (!sees) { const [a, b] = ab(P.p); if (rong && Math.hypot(a - UKS, b + 1.45) < 3.6) l.push(op('sisse', 'Astu rongi', () => { o().x = UKS; astu(UKS); }, 0, PEA)); return; }
-      if (vahele) return; l.push(op('poe', peidus ? 'Tule vahekäiku' : 'Poe istmele', () => { peidus = !peidus; G.fx('pick'); }, 1, PEA), op('tagasi', 'Mine perroonile', () => valja(), 1, { lopp: 1 }));
+      if (vahele) return; l.push(op('poe', peidus ? 'Tule vahekäiku' : 'Poe istmele', () => { peidus = !peidus; G.fx('pick'); }, 1, PEA), op('tagasi', 'Mine maha', () => valja(), 1, { lopp: 1 }));
     }
   });
 
@@ -190,7 +208,7 @@ Lugu(G => {
     tick(dt) { if (!sees) { if (seisma()) { rong.kate.visible = true; liiguv(1); } return; } if (!M.hoiab) { astu(LOPUS + 1.2); return; } seltskond(); px = o().x = LOPUS + 1.2; peidus = 0; kiirus = 0; const [X, Y, Z] = sisse(LOPUS - .15, -.4), s = P.sc; s.x = X; s.y = Y; s.z = Z; s.face = Math.atan2(-UZ, UX); rong.vih.visible = false; },
     opts(l) {
       if (!sees) { const [a, b] = ab(P.p); if (rong && Math.hypot(a - UKS, b + 1.45) < 3.6) l.push(op('sisse', 'Astu rongi', () => astu(LOPUS + 1.2), 0, PEA)); return; }
-      if (!o().f) l.push(op('raputa', 'Raputa magajat', raputa, 1, PEA), op('tagasi', 'Mine perroonile', () => valja(), 1, { lopp: 1 }));
+      if (!o().f) l.push(op('raputa', 'Raputa magajat', raputa, 1, PEA), op('tagasi', 'Mine maha', () => valja(), 1, { lopp: 1 }));
     }
   });
 
@@ -199,8 +217,8 @@ Lugu(G => {
   const lahti = () => (o().n || 0) >= 3 || ukseT % 4.4 < 2.2;
   const maha = samm('maha', {
     start() { o().x = LOPUS + 1.2; jutt([() => G.say(P, 'saatja: see uks jäi su järel kinni, minge teisest', 2.6), 2.4, () => G.say(P, 'saatja: rong kohe läheb, uks käib ise', 2.6), 2.4]); },
-    todo: () => sees ? 'vii ta ukseni ja hüppa siis kui uks on lahti' : 'astu rongi, magaja on veel seal',
-    mark: () => sees ? px < UKS - 1 ? [...xz(UKS, 1.4).reduce((s, v, i) => i ? [s[0], (rong?.y || 0) + 3.2, v] : [v], 0), 'uks'] : null : [...w(UKS, -2.6, 2.4), 'rongi uks'],
+    todo: () => o().f == 'valmis' ? 'maas. mõlemad terved, peaaegu' : sees ? 'vii ta ukseni ja hüppa siis kui uks on lahti' : 'astu rongi, magaja on veel seal',
+    mark: () => o().f == 'valmis' ? null : sees ? px < UKS - 1 ? [...xz(UKS, 1.4).reduce((s, v, i) => i ? [s[0], (rong?.y || 0) + 3.2, v] : [v], 0), 'uks'] : null : [...w(UKS, -2.6, 2.4), 'rongi uks'],
     tick(dt) {
       ukseT += dt; if (!sees) { if (seisma()) { rong.kate.visible = true; liiguv(1); } return; } if (!M.hoiab) { astu(); return; } magab = 0; seltskond(); liigu(dt, 1.7); rong.vih.visible = false;
       rong.uks[0].position.x = UKS; rong.uks[1].position.x += ((lahti() ? UKS + 1.35 : UKS) - rong.uks[1].position.x) * Math.min(1, dt * 5);
@@ -209,7 +227,7 @@ Lugu(G => {
     opts(l) {
       if (!sees) { const [a, b] = ab(P.p); if (rong && Math.hypot(a - UKS, b + 1.45) < 3.6) l.push(op('sisse', 'Astu rongi', () => astu(o().x), 0, PEA)); return; }
       if (px > UKS - 1.2) l.push(op('hyppa', 'Hüppa maha', () => { if (lahti()) { o().f = 'valmis'; G.fx('hit'); G.add(25, 'astusid maha õigel ajal'); valja(3.2); jutt([[kad(), 'ai. see oli põlv'], ['P', 'auto on teisel pool rööpaid']]); } else { o().n = (o().n || 0) + 1; G.fx('ow'); G.say(P, o().n >= 3 ? 'ma hoian nüüd ust jalaga' : pick(['uks hammustas', 'vastu nägu', 'kinni. ootan']), 2.2); } }, 1, PEA));
-      l.push(op('tagasi', 'Mine perroonile', () => valja(), 1, { lopp: 1 }));
+      l.push(op('tagasi', 'Mine maha', () => valja(), 1, { lopp: 1 }));
     }
   });
 
@@ -219,7 +237,7 @@ Lugu(G => {
     for (let z = -3.6; z <= 3.61; z += .48) l.push([0x8a6a42, 0, .2, z, 2.6, .08, .4]);
     for (const s of [-1, 1]) for (const z of [-3.9, 3.9]) l.push([0xe6c22e, s * 1.45, .65, z, .14, 1.3, .14], [0x26282b, s * 1.45, 1.05, z, .16, .2, .16]);
     kastid(l, ule); const c = document.createElement('canvas'); c.width = 256; c.height = 64; const g = c.getContext('2d'); g.fillStyle = '#e6c22e'; g.fillRect(0, 0, 256, 64); g.fillStyle = '#17181a'; g.font = '40px "Lilita One","Arial Black",sans-serif'; g.textAlign = 'center'; g.fillText('ÜLEKÄIK', 128, 46, 240);
-    const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; for (const z of [-4, 4]) { const m = new T.Mesh(new T.PlaneGeometry(2.4, .6), new T.MeshBasicMaterial({ map: t, side: T.DoubleSide })); m.position.set(0, 1.75, z); ule.add(m); l.length = 0; for (const s of [-1, 1]) l.push([0x3a3d42, s * 1.15, .75, z, .08, 1.5, .08]); kastid(l, ule); }
+    const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; for (const z of [-4, 4]) { const m = new T.Mesh(new T.PlaneGeometry(2.4, .6), new T.MeshBasicMaterial({ map: t, side: T.DoubleSide })); m.position.set(0, 2.7, z); ule.add(m); l.length = 0; for (const s of [-1, 1]) l.push([0x3a3d42, s * 1.15, 1.35, z, .08, 2.7, .08]); kastid(l, ule); }
     const [x, z] = xz(YLE); ule.position.set(x, G.W.ground(x, z), z); ule.rotation.y = TH; G.scene.add(ule);
   };
 
@@ -247,5 +265,5 @@ Lugu(G => {
   });
 
   G.varu.rr = { saatja: () => mees && { d: (px - mees.x) * mees.s, x: mees.x, s: mees.s, px, paus: mees.paus }, peidus: () => peidus, lahti, vaba, koht: (a, b) => xz(a, b) };
-  return { id: 'rapla_rong', nimi: 'Magaja rongis', auto: 1, sammud: [kes, soit, vagun, arata, maha, koju], lopp() { paneelAra(); cv?.remove(); cv = null; document.getElementById('rrS')?.remove(); valja(); M.kinni(); rongAra(); ule?.removeFromParent(); ule = null; G.varu.rr = null; } };
+  return { id: 'rapla_rong', nimi: 'Magaja rongis', auto: 1, sammud: [kes, soit, vagun, arata, maha, koju], lopp() { vaigista(false); jaamake?.removeFromParent(); jaamake = null; paneelAra(); cv?.remove(); cv = null; document.getElementById('rrS')?.remove(); valja(); M.kinni(); rongAra(); ule?.removeFromParent(); ule = null; G.varu.rr = null; } };
 });

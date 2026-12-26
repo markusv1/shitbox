@@ -5,7 +5,7 @@ Lugu(G => {
   const NIMI = { habe: 'Torja', boge: 'Boge', vargas: 'Alx', euro: 'Kak', kerb: 'Kerb' };
   const op = (id, l, fn) => G.op('kel:' + id, l, fn);
   // a friend's line: when that friend is the player, somebody else says it
-  const muu = (k, t, t2) => k != G.who ? [k, t] : t2 === 0 ? null : [['habe', 'vargas', 'kerb', 'boge'].find(q => q != G.who && q != o().kes), t2 || t];
+  const muu = (k, t, t2) => { const ei = q => q == G.who || q == o().kes || !o().arkvel && q == o().mag; return !ei(k) ? [k, t] : t2 === 0 ? null : [['habe', 'vargas', 'kerb', 'boge', 'euro'].find(q => !ei(q)), t2 || t]; };
   // church metres (the frame of the place: +z to the road, +x south) to the world
   const A = -1.549, C = Math.cos(A), S = Math.sin(A), lin = (x, z) => [3655.8 + x * C + z * S, 46751.4 - x * S + z * C], maa = (x, z) => W.ground(...lin(x, z));
   const wp = (x, z, h = 0) => { const [X, Z] = lin(x, z); return V(X, W.ground(X, Z) + h, Z); }, naha = (x, z) => W.on(...lin(x, z));
@@ -27,7 +27,7 @@ Lugu(G => {
   };
   // the three things that hold him
   const SOLM = { kapuuts: [0x2a6ab0, 1.62, 'kapuuts'], pael: [0xf4f2e8, .12, 'kingapael'], rihm: [0x6a3a1c, .98, 'püksirihm'] };
-  const solmed = y => { const x = o(); for (const [k, [c, h]] of Object.entries(SOLM)) { if (!mm.kois || x.k?.[k]) { ara('s_' + k); continue; } const g = asi('s_' + k, ...KOIS, g => { const q = mesh(g, new T.TorusGeometry(.3, .06, 6, 14), c); q.rotation.x = PI / 2; mesh(g, new T.BoxGeometry(.06, .5, .06), c, -.3, .25, 0); }); if (g) g.position.y = maa(...KOIS) + y + h; } };
+  const solmed = y => { const x = o(); for (const [k, [c, h]] of Object.entries(SOLM)) { if (!mm.kois || x.k?.[k]) { ara('s_' + k); continue; } const g = asi('s_' + k, -11.55, KOIS[1], g => { if (k == 'kapuuts') mesh(g, new T.SphereGeometry(.21, 10, 6, 0, 2 * PI, 0, PI * .5), c, 0, .03, 0); else { const q = mesh(g, new T.TorusGeometry(k == 'pael' ? .19 : .25, k == 'pael' ? .03 : .045, 6, 14), c); q.rotation.x = PI / 2; } mesh(g, new T.BoxGeometry(.36, k == 'rihm' ? .07 : .035, .05), c, -.18, k == 'kapuuts' ? .2 : 0, 0); }); if (g) g.position.y = maa(...KOIS) + y + (pilt > 0 ? 1.75 - h : h); } };
 
   // ---------- the friends: the one on the rope, the sleeper
   let korgus = 1.2, pilt = 0, tommatud = 0, loo = 0;
@@ -39,11 +39,14 @@ Lugu(G => {
 
   // ---------- the bell: it strikes until somebody has stopped it
   let lookT = 1, lookN = 13;
-  const bimm = (v = .7) => { const [X, Z] = lin(-7.4, -3); if (G.varu.helid) G.varu.helid.mangi('kell', X, Z, v); else { M.toon(196, 1.6, .09 * v, 'sine'); M.toon(466, 1, .05 * v, 'sine'); } };
+  const bimm = (v = .7) => { const [X, Z] = lin(-7.4, -3); if (G.varu.helid) G.varu.helid.mangi('kell', X, Z, v, { R: 190, dur: 5, f: (t, o, k) => k.kell(233, 4, .3, t, o) }); else { M.toon(196, 1.6, .09 * v, 'sine'); M.toon(466, 1, .05 * v, 'sine'); } };
   const helisema = dt => { if (o().vaikne || M.nyyd || kaugus(0, 0) > 120 || (lookT -= dt) > 0) return; lookT = 3.4; bimm(); lookN++; if (!M.raagib && lookN % 3 == 0) G.toast(`BIMM. see on ${lookN}. löök`); };
 
-  const tikk = (dt, t) => { M.tick(dt, t); if (!G.S.lugu || !o().kes) return; helisema(dt); koisA(); if (!o().maas) { rippuma(); solmed(korgus); } };
-  const samm = q => ({ ...q, tick(dt, t) { tikk(dt, t); q.tick?.(dt, t); }, opts(l) { if (M.opts(l)) return; q.opts?.(l); }, ok: () => !M.nyyd && !M.raagib && q.ok() });
+  // a game one has walked or flown away from closes itself
+  let mangKoht = null;
+  const eemal = () => { if (!M.nyyd) { mangKoht = null; return; } mangKoht ||= [P.p.x, P.p.z]; if (Math.hypot(P.p.x - mangKoht[0], P.p.z - mangKoht[1]) > 5) { M.lopp(); lase(); } };
+  const tikk = (dt, t) => { M.tick(dt, t); if (!G.S.lugu || !o().kes) return; eemal(); helisema(dt); koisA(); if (!o().maas) { rippuma(); solmed(korgus); } };
+  const samm = q => ({ ...q, tick(dt, t) { tikk(dt, t); q.tick?.(dt, t); }, mark: () => M.raagib ? null : q.mark(), opts(l) { if (M.opts(l)) return; const n = l.length; q.opts?.(l); if (M.raagib && l.length == n) l.push(op('edasi', 'Edasi', () => M.kiirusta())); }, ok: () => !M.nyyd && !M.raagib && q.ok() });
 
   // ---------- 1. somebody is missing
   const loe = samm({
@@ -81,10 +84,10 @@ Lugu(G => {
   let tomme = 0;
   const lase = () => { M.lase(); tagasi(); tomme = 0; };
   // a camera on the thing itself; lying phones get it beside the panel, standing ones under it
-  const vaade = (a, b, f) => (c, dt) => { c.position.copy(wp(a[0], a[1], a[2])); c.lookAt(wp(b[0], b[1], b[2])); const p = document.getElementById('lmP'); if (p && !p.hidden) c.aspect < 1 ? c.rotateX(.15) : c.rotateY(.27); const v = c.aspect < 1 ? f[0] : f[1]; if (Math.abs(c.fov - v) > .1) { c.fov = v; c.updateProjectionMatrix(); } if (G.cv) G.cv.cur = 3; };
+  const vaade = (a, b, f, yles = .15, alla) => (c, dt) => { c.position.copy(wp(a[0], a[1], a[2])); c.lookAt(wp(b[0], b[1], b[2])); const p = document.getElementById('lmP'); if (p && !p.hidden) c.aspect < 1 ? c.rotateX(yles) : alla ? c.rotateX(alla) : c.rotateY(innerHeight <= 500 ? .48 : .32); const v = c.aspect < 1 ? f[0] : f[1]; if (Math.abs(c.fov - v) > .1) { c.fov = v; c.updateProjectionMatrix(); } if (G.cv) G.cv.cur = 3; };
   // the others step out of the picture while somebody hangs on a rope or sings with a dog
   const eest = () => { for (const g of G.crew) if (g !== G.ALL[o().kes] && !g.own) { M.peida(g); g.koht_kel = 1; } }, tagasi = () => { for (const g of G.crew) if (g.koht_kel) { g.koht_kel = 0; if (g.own === M.peidus) M.vabaks(g); } };
-  const hoia = () => { const [X, Z] = lin(-13, -3.9), y = maa(-13, -3.9), [ux, uz] = lin(...SEIS); eest(); M.hold({ kel: 1, x: X, y, z: Z, face: A + PI / 2, pose: (m, t) => { const u = 1 - tomme; m.armL.rotation.set(-1.7 - u, 0, .1); m.armR.rotation.set(-1.7 - u, 0, -.1); m.g.position.y = y + Math.sin(Math.min(1, tomme) * PI) * .9; }, vaade: vaade([-18.6, 1.2, 2.4], [-12, -3.9, 3], [74, 52]) }, { out: [ux, y, uz, A + PI / 2] }); };
+  const hoia = () => { const [X, Z] = lin(-13, -3.9), y = maa(-13, -3.9), [ux, uz] = lin(...SEIS); eest(); M.hold({ kel: 1, x: X, y, z: Z, face: A + PI / 2, pose: (m, t) => { const u = 1 - tomme; m.armL.rotation.set(-1.7 - u, 0, .1); m.armR.rotation.set(-1.7 - u, 0, -.1); m.g.position.y = y + Math.sin(Math.min(1, tomme) * PI) * .9; }, vaade: vaade([-18.6, 1.2, 2.4], [-12, -3.9, 3], [74, 52], .26) }, { out: [ux, y, uz, A + PI / 2] }); };
   const kisu = () => {
     let t = 0, n = o().haarded || 0, mooda = 0, luk = 0, h = 1, loi = 0; hoia();
     M.alusta({ nimi: 'noor', joon: 1, get h() { return h; }, get luk() { return luk; }, tick(dt) {
@@ -113,8 +116,8 @@ Lugu(G => {
   const JARG = ['kapuuts', 'pael', 'rihm'];
   const harutad = k => {
     const x = o(), oige = JARG.find(q => !x.k[q]); if (k != oige && x.v < 3) { x.v++; G.fx('hit'); if (k == 'rihm') { pilt = 4; say(x.kes, pick(['rihm ON see mis mind hoiab. nüüd ma olen tagurpidi', 'mu püksid läksid minema mõttes ja ma ka']), 3); M.siis(1.2, () => say('P', 'viimaseks. rihm jääb viimaseks', 2.4)); } else { say(x.kes, 'jalad vabad ja pea kapuutsis. ma ei näe midagi ja ripun', 3); M.siis(1.2, () => say('P', 'pea enne. muidu ta lämbub enda dressi sisse', 2.4)); } return; }
-    x.k[k] = 1; G.fx('pick'); G.save(); say(x.kes, { kapuuts: 'ma näen! ma näen Raplat! paneme kapuutsi tagasi', pael: 'mu teine king nutab', rihm: 'OOT MA KUKUN' }[k], 2.4);
-    if (JARG.every(q => x.k[q])) maha();
+    x.k[k] = 1; G.fx('pick'); say(x.kes, { kapuuts: 'ma näen! ma näen Raplat! paneme kapuutsi tagasi', pael: 'mu teine king nutab', rihm: 'OOT MA KUKUN' }[k], 2.4);
+    if (JARG.every(q => x.k[q])) maha(); G.save();
   };
   const maha = () => { const x = o(); x.maas = 1; pilt = 0; korgus = 0; for (const q of JARG) ara('s_' + q); vabaks(x.kes); G.fx('smash'); G.puff(wp(-11.6, -3.9, .3), 20, 0xb9ab92, { sp: 2, up: 2, s: .1 }); G.add(60, 'kellamees on maa peal'); M.jutt([1, [x.kes, 'ma helistasin Raplale tere öelda'], muu('habe', 'sa helistasid kolmteist korda'), muu('euro', 'kellamehe palk on null. sina oled ülemakstud'), muu('kerb', 'värava juures on rahvas. ja nad on riides nagu kaklus', 'värava juures on rahvas')]); };
   const lahti = samm({
@@ -167,7 +170,7 @@ Lugu(G => {
   const duett = () => {
     let r = o().voor || 0, i = 0, t = 1.4, kord = 0, kuula = 1, c = null, vead = 0;
     const uuesti = (s = 1) => { kuula = 1; i = 0; kord = 0; t = s; };
-    { const [X, Z] = lin(-1.1, 10.4), [ux, uz] = lin(.5, 12); eest(); M.hold({ kel: 2, x: X, y: maa(-1.1, 10.4), z: Z, face: A + PI * .65, vaade: vaade([2.6, 9.6 + 3.4, 1.3], [.3, 9.6, .7], [66, 46]) }, { out: [ux, maa(.5, 12), uz, A + PI] }); }
+    { const [X, Z] = lin(-1.1, 10.4), [ux, uz] = lin(.5, 12); eest(); M.hold({ kel: 2, x: X, y: maa(-1.1, 10.4), z: Z, face: A + PI * .65, vaade: vaade([2.9, 13.5, 1.5], [-.3, 9.9, .7], [68, 50], .07, .17) }, { out: [ux, maa(.5, 12), uz, A + PI] }); }
     M.alusta({ nimi: 'duett', joon: 1, get kuula() { return kuula; }, get jargmine() { return LAUL[r][i]; }, tick(dt) {
       if (kuula && (t -= dt) <= 0) { if (i < LAUL[r].length) { auu(!!LAUL[r][i]); t = LAUL[r][i] ? 1.6 : .9; i++; } else { kuula = 0; i = 0; } }
       c ||= document.getElementById('lmP')?.getContext('2d'); if (!c) return; c.clearRect(0, 0, 360, 170); c.fillStyle = '#241811ee'; c.fillRect(0, 0, 360, 170); c.textAlign = 'center'; c.fillStyle = '#ffd23f'; c.font = '400 20px "Lilita One","Arial Black",sans-serif'; c.fillText(`VOOR ${r + 1}/3: ${kuula ? 'Virsik laulab' : 'sinu kord'}`, 180, 34, 340);
