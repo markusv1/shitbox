@@ -55,9 +55,9 @@ Lugu(G => {
     const kerb = G.who == 'kerb', v = (o().vead ||= {}).puud || 0; hoop = 9; teeKirves(); let halg = 0, n = 0;
     const pane = () => { const q = pt(4, -7); const h = G.mesh(new T.CylinderGeometry(.11, .11, .4, 8), G.mat(0xc79b63), q.x, q.y + .8, q.z, G.scene); tukid.push({ m: h, t: 0, vx: rnd(-1.5, 1.5), vz: rnd(-.3, 1), vy: 2.6, maa: q.y + .12 }); };
     if (kerb) { hoia(4.75, -7, -H / 2, undefined, (m, t) => { G.sit(m, t, 0); m.body.position.y = -.55; const k = hoop < .9 ? 0 : 1; m.armL.rotation.set(-1.45 * k - .2, 0, -.2); m.armR.rotation.set(-1.45 * k - .2, 0, .2); m.head.rotation.x = .2; }, [1.7, 2, -5.3], [4.5, .8, -6.8], [4, -5.6]); sea(lööja(), 4, -6.15, H, null, loob); G.say(G.ALL[lööja()], 'sina hoia. ära liiguta', 2.4); }
-    else hoia(4, -6.15, H, undefined, (m, t) => loob(m, t), [1.9, 1.9, -4.2], [4, .8, -6.8], [4, -5.6]);
+    else { hoia(4, -6.15, H, undefined, (m, t) => loob(m, t), [1.9, 1.9, -4.2], [4, .8, -6.8], [4, -5.6]); sea(lööja(), 5.8, -7.4, -1, null, seisab(1)); } greg(1);
     const lopp = () => { o().puud = 1; lahti(); G.take('parnu_ohtu_puud'); G.add(25, kerb ? 'käed on alles. puud ka' : 'kolm halgu, üks neist peaaegu pooleks'); G.say(P, kerb ? 'ma hoidsin. see on ka raietöö' : pick(['KHÄH. ma olen mets', 'selg ütles aitäh ei', 'isa oleks ühe käega teinud']), 2.6); G.save(); };
-    const q = M.noel({ nimi: kerb ? 'Kerb hoiab halgu' : 'lõhu halg', nupp: kerb ? 'Tõmba käed ära' : 'Löö', mitu: 8, vaja: 3, laius: .24 + v * .09, kiirus: .85, valja: 'Pane kirves ära', teeb(ok) { hoop = 0; G.hiljem(.25, () => { G.fx(ok ? 'hit' : 'ow'); if (ok) { pane(); pane(); G.say(P, kerb ? pick(['näpud loetud. kümme', 'ma nägin oma elu', 'aeglasemalt, arhitekt töötab']) : pick(['pooleks', 'PRAKS', 'veel üks surnud puu']), 1.6); } else G.say(P, kerb ? pick(['AI MU KÜÜS', 'see oli pöial', 'sa sihtisid mind']) : pick(['mööda', 'kirves jäi kinni', 'see oli mu saabas', 'halg naerab']), 1.6); }); }, lopp(h, i, ara) { if (h >= 3) return lopp(); (o().vead ||= {}).puud = v + 1; lahti(); if (!ara && v >= 1) { o().puud = 1; G.take('parnu_ohtu_puud'); G.say(G.ALL[lööja()], 'anna siia. ma lõhun ise, sa vaata', 3); G.save(); } } });
+    const q = M.noel({ nimi: kerb ? 'Kerb hoiab halgu' : 'lõhu halg', nupp: kerb ? 'Tõmba käed ära' : 'Löö', mitu: 8, vaja: 3, laius: .24 + v * .09, kiirus: .85, valja: 'Pane kirves ära', teeb(ok) { hoop = 0; G.hiljem(.25, () => { G.fx(ok ? 'hit' : 'ow'); if (ok) { pane(); pane(); G.say(P, kerb ? pick(['näpud loetud. kümme', 'ma nägin oma elu', 'aeglasemalt, arhitekt töötab']) : pick(['pooleks', 'PRAKS', 'veel üks surnud puu']), 1.6); } else G.say(P, kerb ? pick(['AI MU KÜÜS', 'see oli pöial', 'sa sihtisid mind']) : pick(['mööda', 'kirves jäi kinni', 'see oli mu saabas', 'halg naerab']), 1.6); }); }, lopp(h, i, ara) { if (h >= 3) return lopp(); (o().vead ||= {}).puud = v + 1; lahti(); if (!ara && v >= 1) { o().puud = 1; G.take('parnu_ohtu_puud'); G.say(G.ALL[lööja()], 'anna siia. ma lõhun ise, sa vaata', 3); G.save(); } else if (!ara) G.say(G.ALL[lööja()], 'puu võitis. uuesti', 2.6); } });
     tegu = 'puud'; mang = q; if (kerb) { q.kerb = 1; }
   }
   const tukid = [];
@@ -86,12 +86,12 @@ Lugu(G => {
 
   // ---------- 3. sauna: who stays longest. water on the stones hurts everybody, the others more; head between the knees saves you
   const LAVA = [[-3.6, -8.62, 0], [-4.62, -7.7, H / 2], [-4.62, -6.8, H / 2], [-4.62, -5.9, H / 2]];
-  const istub = i => (m, t) => { G.sit(m, t, i % 2); m.head.rotation.x = .35 + sin(t + i) * .1; };
+  const istub = i => (m, t) => { G.sit(m, t, 0); m.head.rotation.x = .35 + sin(t + i) * .1; };
   function saun() {
     const v = () => (o().vead ||= {}).saun || 0, K = muud().map((id, i) => ({ id, k: 0, r: [.022, .03, .018, .036][i], sees: 1 })); let mina = 0, leil = 0, pea = 0, t = 0, kt = 3;
     const E = { habe: 'ma ei lahku. ma lähen ainult välja', kerb: 'mu kondid keevad. ma lähen', euro: 'see pole eelarves', vargas: 'jorr, mu saia küpseb ära', boge: 'arstina ütlen: pohh, ma lähen' };
-    muud().forEach((id, i) => sea(id, LAVA[i][0], LAVA[i][1], LAVA[i][2], 'saun', istub(i), y0() + F - .02)); greg(1);
-    hoia(-4.55, -8.6, 0, y0() + F - .02, (m, tt) => { G.sit(m, tt, 1); if (pea > 0) { m.torso.rotation.x = .9; m.head.rotation.x = .6; } else m.head.rotation.x = mina > .7 ? sin(tt * 9) * .12 - .3 : 0; }, [-2.3, 2.15, -3.4], [-4.1, .9, -7.6], [-3.6, -6], 'saun');
+    muud().forEach((id, i) => sea(id, LAVA[i][0], LAVA[i][1], LAVA[i][2], 'saun', istub(i), y0() + F + .43)); greg(1);
+    hoia(-4.55, -8.6, 0, y0() + F + .43, (m, tt) => { G.sit(m, tt, 0); if (pea > 0) { m.torso.rotation.x = .9; m.head.rotation.x = .6; } else m.head.rotation.x = mina > .7 ? sin(tt * 9) * .12 - .3 : 0; }, [-2.3, 2.2, -3.4], [-4.1, 1.75, -7.6], [-3.6, -6], 'saun');
     const viska = () => { if (leil > 0) return; leil = 3; G.fx('pour'); const q = pt(-2.55, -8.3, 'saun'); G.puff(V(q.x, q.y + 1, q.z), 26, 0xf2f2ee, { sp: 1, up: 1.3, g: -.3, s: .15, life: 2, grow: 2 }); for (const f of K) if (f.sees) f.k += .14; mina += .07; G.say(P, pick(['HEA LEIL', 'veel', 'mis te virisete', 'see oli õlu. eksisin', 'kõrvad põlema']), 1.4); };
     const kummardu = () => { if (pea > -1.5) return; pea = 1.6; mina = max(0, mina - .2); G.fx('swing'); };
     alusta('saun', { nimi: 'saun', joon: 1, K, get mina() { return mina; }, get leil() { return leil; }, get pea() { return pea; }, tick(dt) {
@@ -138,7 +138,7 @@ Lugu(G => {
     if (n >= 4 || tuba() || P.car) return;
     if (d > 7.5 && !vise) { const k = min(1, dt * (d > 25 ? 7 : 3) / d); valve.p.x += (P.p.x - valve.p.x) * k; valve.p.z += (P.p.z - valve.p.z) * k; valve.p.y = maapind(valve.p.x, valve.p.z, P.p.y + 1); return; }
     if (M.raagib || P.sc) return;
-    if (!jutus) { jutus = 1; if (!n) { M.jutt([() => G.say(valve, 'mida te siin PALJALT karjute', 2.4), 2.5, ['P', pick(['me ujusime', 'see oli teaduslik', 'me ei karju, me külmetame'])], () => G.say(valve, 'ma magasin. esimest korda 2009. aastast', 2.6), 2.7]); return; } }
+    if (!jutus) { jutus = 1; G.cv.yaw = atan2(valve.p.x - P.p.x, valve.p.z - P.p.z); G.cv.free = 1; if (!n) { M.jutt([() => G.say(valve, 'mida te siin PALJALT karjute', 2.4), 2.5, ['P', pick(['me ujusime', 'see oli teaduslik', 'me ei karju, me külmetame'])], () => G.say(valve, 'ma magasin. esimest korda 2009. aastast', 2.6), 2.7]); return; } }
     if (!vise) { vise = { t: 0, f: 0 }; G.say(valve, 'OOTA. ma võtan hoogu', 1.2); G.fx('swing'); return; }
     vise.t += dt;
     if (!vise.f) { valve.g.rotation.z = sin(vise.t * 3) * .25; if (vise.t > 1.3) { const m = sussMesh(); m.scale.setScalar(1.7); G.scene.add(m); if (n < 2) suss[n].visible = false; vise = { t: 0, f: 1, m, a: V(valve.p.x, valve.p.y + 1.5, valve.p.z), b: V(P.p.x + P.v.x * .25, P.p.y + .9, P.p.z + P.v.z * .25) }; G.fx('boing'); } return; }
@@ -200,9 +200,9 @@ Lugu(G => {
   // ---------- 7. one's own bed
   let uinub = 0;
   function magama() {
-    const i = vabavoodi(), [x, z] = VOODID[max(0, i)]; uinub = 1;
+    const i = vabavoodi(), [x, z] = VOODID[max(0, i)]; uinub = 1; greg(1);
     hoia(x, z, 0, y0() + F + .5, (m, t) => M.lamab(m, t), [-5.6, 2.3, -3.6], [x, .7, z], [x, z + 1.6], 'tuba');
-    M.jutt([['P', pick(['kõik magavad. keegi pole surnud. hea õhtu', 'ma ei joo enam kunagi. homseni'])], () => G.say(G.ALL[muud()[0]], 'kas sa vorsti tood v', 2), 2.2, () => { M.pime(1, 'hommik tuleb. kahjuks'); }, 3, () => { G.kell = 9.3; G.varu.magas = 1; o().uni = 1; uinub = 0; M.lase(); M.pime(0); G.save(); }]);
+    M.jutt([['P', pick(['kõik magavad. keegi pole surnud. hea õhtu', 'ma ei joo enam kunagi. homseni'])], () => G.say(G.ALL[muud()[0]], 'kas sa vorsti tood v', 2), 2.2, () => { M.pime(1, 'hommik tuleb. kahjuks'); }, 3, () => { G.kell = 9.3; G.varu.magas = 1; o().uni = 1; uinub = 0; greg(0); M.lase(); M.pime(0); G.save(); }]);
   }
 
   // ---------- the steps
@@ -220,14 +220,14 @@ Lugu(G => {
       { id: 'puud', todo: () => tegu ? (G.who == 'kerb' ? 'tõmba käed ära kui osuti on rohelises' : 'löö kui osuti on rohelises') : !o().puud ? (G.who == 'kerb' ? 'saun tahab puid. mine paku juurde' : 'saun tahab puid. mine lõhu') : 'vii halud sauna ahju',
         mark: () => !o().puud ? mark(4, -6.15, null, 'puupakk') : puudKaes() ? mark(-2.9, -7.3, 'saun', 'ahi') : mark(4, -6.15, null, 'halud'), start() { uus(); kell(16.6); hoov(); }, cont() { uus(); if (!o().puud) hoov(); }, ok: () => !!o().ahi && !M.raagib,
         tick(dt, t) { if (!tegu) { hoov(); if (!o().puud) sea(lööja(), 2.8, -4.6, 2.4, null, seisab(1)); } tiks(dt, t); if (!o().tutvus && !M.raagib && !tegu && W.on(...O)) { o().tutvus = 1; M.jutt([['habe', 'nii. puhkus algab. keegi ei puhka enne sauna'], ['vargas', 'kus saia on'], ['kerb', 'ma ei lõhu. mul on arhitekti käed'], ['boge', 'mul on ka käed. need puhkavad'], ['euro', 'bungalo maksis kuuskümmend eurot ja lõhnab nagu vana sokk'], ['habe', 'Virsik ütleb et puid']]); } },
-        opts(l) { if (mopts(l)) return; soida(l); if (!vaba()) return; if (!o().puud && ligi(4, -6.15)) l.unshift(op('kirves', 'Võta kirves', puud)); if (o().puud && !puudKaes() && ligi(4, -6.15)) l.unshift(op('halud', 'Võta halud sülle', () => G.take('parnu_ohtu_puud'))); if (o().puud && puudKaes() && ligi(-2.9, -7.3, 'saun', 2)) l.unshift(op('ahju', 'Viska halud ahju', () => { G.setHand(null); o().ahi = 1; G.fx('hit'); G.add(10, 'ahi sai süüa, sina selga valu'); G.save(); })); } },
+        opts(l) { if (mopts(l)) return; soida(l); if (!vaba()) return; if (!o().puud && ligi(4, -6.15)) l.unshift(op('kirves', 'Lõhu saunapuid', puud)); if (o().puud && !puudKaes() && ligi(4, -6.15)) l.unshift(op('halud', 'Võta halud sülle', () => G.take('parnu_ohtu_puud'))); if (o().puud && puudKaes() && ligi(-2.9, -7.3, 'saun', 2)) l.unshift(op('ahju', 'Viska halud ahju', () => { G.setHand(null); o().ahi = 1; G.fx('hit'); G.add(10, 'ahi sai süüa, sina selga valu'); G.save(); })); } },
       { id: 'saiad', todo: () => tegu ? 'keera saia kui all on kuldne. löö sääski' : 'saiad grillile, enne kui Alx sureb', mark: () => mark(2, -.3, null, 'grill'), start() { uus(); G.say(G.ALL.vargas, 'JORR. SAIA. nüüd', 2.6); }, cont() { uus(); }, ok: () => (o().saiu || 0) >= 5 && !tegu,
         tick(dt, t) { rivi([[-.2, -1.6, 1.2], [.6, -2.6, .3], [-.8, .4, 2.1], [4.3, -2.8, -.9]]); tiks(dt, t); },
         opts(l) { if (mopts(l)) return; soida(l); if (vaba() && ligi(2, -.3, null, 2.2)) l.unshift(op('grill', 'Hakka saiu grillima', grill)); } },
       { id: 'saun', todo: () => tegu ? 'jää viimaseks. pea alla, kui läheb punaseks' : tuba() == 'saun' ? 'roni lavale' : 'sauna. kes viimasena välja saab, on mees', mark: () => mark(-4, -7.6, 'saun', 'lava'), start() { uus(); G.say(G.ALL.habe, 'sauna. kes enne välja läheb, peseb nõud', 3); }, cont() { uus(); }, ok: () => !!o().saun && !tegu,
-        tick(dt, t) { if (!tegu) { if (tuba() == 'saun') muud().forEach((id, i) => sea(id, LAVA[i][0], LAVA[i][1], LAVA[i][2], 'saun', istub(i), y0() + F - .02)); else rivi([[-4.4, -1.6, 1], [-2.5, -1.4, -.8], [-5.2, -.2, 2], [-1.8, .2, -2]].map(([x, z, a]) => [x, z, a, null, y0() + F])); } tiks(dt, t); },
+        tick(dt, t) { if (!tegu) { if (tuba() == 'saun') muud().forEach((id, i) => sea(id, LAVA[i][0], LAVA[i][1], LAVA[i][2], 'saun', istub(i), y0() + F + .43)); else rivi([[-4.4, -1.6, 1], [-2.5, -1.4, -.8], [-5.2, -.2, 2], [-1.8, .2, -2]].map(([x, z, a]) => [x, z, a, null, y0() + F])); } tiks(dt, t); },
         opts(l) { if (mopts(l)) return; soida(l); if (vaba() && tuba() == 'saun') l.unshift(op('lavale', 'Roni ülemisele lavale', saun)); } },
-      { id: 'hupe', todo: () => tegu ? (lend?.k >= 1 ? 'vaata teisi. siis roni üles' : 'hüppa ja tee õhus midagi') : 'auran nahaga silla otsa', mark: () => mark(0, 48.6, null, 'silla ots', DY), start() { uus(); G.say(G.ALL.euro, 'viimane merre on see kes maksab', 3); }, cont() { jalas(); }, ok: () => !!o().hupe && !tegu,
+      { id: 'hupe', todo: () => tegu ? (lend?.k >= 1 ? 'vaata teisi. siis roni üles' : 'hüppa ja tee õhus midagi') : 'auran nahaga silla otsa', mark: () => { const dx = P.p.x - O[0], dz = P.p.z - O[1], u = dx * cos(A) - dz * sin(A), v = dx * sin(A) + dz * cos(A); return !tuba() && (abs(u) > 1.9 || v < 18.5 || P.p.y < 0) ? mark(0, 20, null, 'sild', DY) : mark(0, 48.6, null, 'silla ots', DY); }, start() { uus(); G.say(G.ALL.euro, 'viimane merre on see kes maksab', 3); }, cont() { jalas(); }, ok: () => !!o().hupe && !tegu,
         tick(dt, t) { if (!tegu) rivi(SILD.map(([x, z, a]) => [x, z, a, null, DY])); tiks(dt, t); },
         opts(l) { if (mopts(l)) return; soida(l); if (vaba() && ligi(0, 48.6, null, 2.6) && P.p.y > 0) l.unshift(op('koori', 'Koori end paljaks', hype)); } },
       { id: 'valve', todo: () => (o().viskeid || 0) < 4 ? `põikle susside eest: ${o().viskeid || 0}/4` : 'lepi proua Valvega ära', mark: () => { if (tuba()) return mark(0, 15, null, 'proua Valve'); return valve ? [valve.p.x, valve.p.y + 2.2, valve.p.z, 'proua Valve', 2] : mark(0, 15, null, 'proua Valve'); }, start() { uus(); jutus = 0; }, cont() { jalas(); jutus = 0; }, ok: () => !!o().valve && !M.raagib,

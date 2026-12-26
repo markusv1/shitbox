@@ -94,7 +94,7 @@ Lugu(G => {
       K(ASJAD[k].n.toUpperCase(), 190, 40, 17); K(y < 0 ? 'ei mahu siit' : 'lükka sisse', 190, 62, 14, y < 0 ? '#ff9a8a' : '#b8ff9a');
       const m = Math.min(...kuju_.map(q => q[0])); for (const [u, w] of kuju_) R(192 + (u - m) * 17, 76 + w * 17, 15, 15, ASJAD[k].v);
       K('katusel: ' + katusel().length, 190, 162, 13, '#cbbfae');
-    }, nupud: () => [['Nihuta vasakule', () => { x = x > 0 ? x - 1 : RW - laius(kuju_); G.fx('pick'); }], ['Nihuta paremale', () => { x = x < RW - laius(kuju_) ? x + 1 : 0; G.fx('pick'); }], ['Keera', () => { kuju_ = keera(kuju_); x = Math.min(x, RW - laius(kuju_)); G.fx('pick'); }],
+    }, nupud: () => [['Nihuta ◀', () => { x = x > 0 ? x - 1 : RW - laius(kuju_); G.fx('pick'); }], ['Nihuta ▶', () => { x = x < RW - laius(kuju_) ? x + 1 : 0; G.fx('pick'); }], ['Keera', () => { kuju_ = keera(kuju_); x = Math.min(x, RW - laius(kuju_)); G.fx('pick'); }],
       ['Lükka sisse', () => { const y = kukub(kuju_, x); if (y < 0) { G.fx('hit'); say(kes(), uus('eimahu', ['ei lähe, jumala eest', 'sa ei lahenda seda jõuga', 'pööra või viska katusele', 'mina pakkisin eelmine kord. läks ukseta', 'nagu kaheksa meest liftis'])); return; } for (const [u, w] of kuju_) ruut()[(y + w) * RW + x + u] = k; pandud(k, 'sees'); G.fx('hit'); G.add(10 + kuju_.length * 3, ASJAD[k].n + ' on sees'); say('P', ASJAD[k].r[2], 2.4); lopp(); }],
       ['Viska katusele', () => { katusele(k); lopp(); }]] });
   };
@@ -188,7 +188,7 @@ Lugu(G => {
     start() { this.cont(); M.jutt([['euro', 'üheksakümmend kilti. bensiin läheb võrdselt'], ['habe', 'mina ei maksa, mina navigeerin'], ['vargas', 'jorr kas saia on veel']]); },
     cont() { G.varu.rahu = true; teel = 0; },
     tick() { rahvas(false); G.asemele('opel'); if (parklas()) o().kohal = 1; },
-    opts(l) { if (teel || o().kohal) return; l.push(op('parnu', 'Pane Pärnu poole ajama', () => { teel = 1; M.pime(1, 'kaheksa laulu, kolm pissipeatust ja üks vaidlus Märjamaa üle'); M.siis(2.2, () => G.kiirsoit(PARKLA[0], PARKLA[1], PARKLA[2]).then(ok => { teel = 0; M.pime(0); if (!ok || !G.S.lugu) return; o().kohal = 1; G.add(60, 'jõudsite Sääsesaarele, keegi ei kettinud. vähe'); })); })); },
+    opts(l) { if (teel || o().kohal) return; l.push(op('parnu', 'Pane Pärnu poole ajama', () => { teel = 1; M.pime(1, 'kaheksa laulu, kolm pissipeatust ja üks vaidlus Märjamaa üle'); M.siis(2.2, () => G.kiirsoit(PARKLA[0], PARKLA[1], PARKLA[2]).then(ok => { teel = 0; M.pime(0); if (!ok || !G.S.lugu) return; o().kohal = 1; G.add(60, 'jõudsite Sääsesaarele, keegi ei kettinud. peaaegu'); })); })); },
     ok: () => !!o().kohal && !M.pimedus, skip() { o().kohal = 1; M.pime(0, '', true); }
   });
 
@@ -208,7 +208,7 @@ Lugu(G => {
     todo: () => { const x = o(); return x.greg ? 'Greg elab. anna talle pits' : x.lahti.some(v => !v) ? `tee rihmad lahti: ${x.lahti.filter(Boolean).length}/3` : `rulli paat lahti: ${x.rull}/4`; },
     mark: () => { const x = o(); if (x.greg) { const [X, Z] = rullKoht(4.4); return mk(X, Z, 1.2, 'GREG'); } const i = x.lahti.findIndex(v => !v); if (i >= 0) { const q = lahtiK(i); return mk(q.x, q.z, 1.8, RIHM[i][0].toUpperCase()); } const [X, Z] = rullKoht(x.rull); return mk(X, Z, 1.3, 'PAAT'); },
     start() { this.cont(); G.toast('SÄÄSESAARE. meri, mänd, miljard sääske', 'huge'); M.jutt([['kerb', 'ilus. ma ei taha kunagi koju'], ['boge', 'paat enne lahti, joome pärast'], ['habe', 'joome enne, paat lahti pärast. olgu, paat']]); },
-    cont() { G.varu.rahu = true; G.asemele('opel'); lend = {}; },
+    cont() { G.varu.rahu = true; G.asemele('opel'); lend = {}; const x = o(); if (x.rull >= 4) x.greg = 1; if (x.lopp) x.valmis = 1; },
     tick(dt) { rahvas(false); hoiaAuto(); paika(...PARKLA); if (P.car && Math.abs(G.car.s) < 1) G.autost(); rullPilt(dt); gregPikali(); },
     opts(l) {
       const x = o(); if (!jalgsi()) return;
