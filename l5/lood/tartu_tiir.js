@@ -176,7 +176,7 @@ Lugu(G => {
   const vaataja = () => muud().filter(k => k != 'kerb' && k != kandja()).concat('geg');
   const valvurid = () => vaataja().forEach((id, i) => { const [x, z] = SILD(i % 2 ? 2.2 - (i > 1) : -3 + (i > 1) * .6, -33 - i * .9); sea(id, x, deki(-33 - i * .9), z, SA, (m, t) => { m.head.rotation.x = -.45; if (i == 0) m.armR.rotation.set(-2.6 + sin(t * 2) * .2, 0, 0); }); });
   // the two on the arch: whoever carries, and Kerb on his back
-  const ratsu = { x: 0, y: 0, z: 0, f: 0, L: 0, kond: 0 };
+  const ratsu = { x: 0, y: 0, z: 0, f: 0, L: 0, kond: 0 }, enneP = V();
   const kahekesi = (x, y, z, f, L = 0, kond = 0) => {
     const k = kandja(), kand = (m, t) => { pose0(m); m.g.rotation.set(0, f, L * .38, 'YXZ'); m.torso.rotation.x = .3; m.armL.rotation.set(.5, 0, .5 - L * .3); m.armR.rotation.set(.5, 0, -.5 - L * .3); if (kond) { m.legL.rotation.x = sin(t * 5) * .4; m.legR.rotation.x = -sin(t * 5) * .4; } }, seljas = (m, t) => { pose0(m); const s = sin(L * .38); m.g.position.set(x - sin(f) * .3 - cos(f) * s * 1.2, y + .48, z - cos(f) * .3 + sin(f) * s * 1.2); m.g.rotation.set(.12, f, L * .45 + sin(t * 1.7) * .04, 'YXZ'); m.armL.rotation.set(-1.35, 0, .2); m.armR.rotation.set(-1.35, 0, -.2); m.legL.rotation.set(-1.25, 0, .3); m.legR.rotation.set(-1.25, 0, -.3); m.legL.userData.k.rotation.x = m.legR.userData.k.rotation.x = 1.3; };
     Object.assign(ratsu, { x, y, z, f });
@@ -227,7 +227,7 @@ Lugu(G => {
       if (kaik && o().vees && W.ground(...SILD(0, 0))) { kaik = 0; ujuma(); }
       if (lend) { lend.t += dt / 1.2; const k = min(1, lend.t), q = lend, x = q.a[0] + (q.b[0] - q.a[0]) * k, z = q.a[2] + (q.b[2] - q.a[2]) * k, y = q.a[1] + (q.b[1] - q.a[1]) * k * k + sin(PI * k) * 2; ratsu.L = 0; kahekesi(x, y, z, SA + k * 7 * q.pool, k * 2.4 * q.pool); if (k >= 1) maandus(); }
       else if (ujub && M.nyyd?.nimi == 'vahel') M.nyyd.paiga?.();
-      else if (!M.hoiab && o().selg && !o().tipp) { const [x, z] = SILD(.2, -30.2), seis = G.who == 'kerb'; if (seis) sea('euro', x, deki(-30.2), z, SA, m => { m.torso.rotation.x = .25; }); else sea('kerb', P.p.x, P.p.y, P.p.z, P.face, m => { pose0(m); m.g.position.set(P.p.x - sin(P.face) * .32, P.p.y + .48, P.p.z - cos(P.face) * .32); m.g.rotation.set(.12, P.face, 0, 'YXZ'); m.armL.rotation.set(-1.35, 0, .2); m.armR.rotation.set(-1.35, 0, -.2); m.legL.rotation.set(-1.25, 0, .3); m.legR.rotation.set(-1.25, 0, -.3); m.legL.userData.k.rotation.x = m.legR.userData.k.rotation.x = 1.3; }); }
+      else if (!M.hoiab && o().selg && !o().tipp) { const [x, z] = SILD(.2, -30.2), seis = G.who == 'kerb'; if (seis) sea('euro', x, deki(-30.2), z, SA, m => { m.torso.rotation.x = .25; }); else sea('kerb', P.p.x, P.p.y, P.p.z, P.face, m => { pose0(m); m.g.position.set(P.p.x - sin(P.face) * .32, P.p.y + .48, P.p.z - cos(P.face) * .32); m.g.rotation.set(.12, P.face, 0, 'YXZ'); m.armL.rotation.set(-1.35, 0, .2); m.armR.rotation.set(-1.35, 0, -.2); m.legL.rotation.set(-1.25, 0, .3); m.legR.rotation.set(-1.25, 0, -.3); m.legL.userData.k.rotation.x = m.legR.userData.k.rotation.x = 1.3; if (P.lend) { const c = G.ALL[G.who].m.g; m.g.quaternion.copy(c.quaternion); m.g.position.set(0, .48, -.32).applyQuaternion(c.quaternion).add(c.position).add(P.p).sub(enneP); } enneP.copy(P.p); }); }
     },
     opts(l) {
       if (mang(l) || lend) return; if (W.tuba || P.sc) return; soida(l, 117376.8, 113641.6, 'Sõida Kaarsilla juurde'); if (!vaba() || !ligi(...ALGUS, 5)) return;
