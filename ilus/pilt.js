@@ -19,13 +19,15 @@ float hele(vec3 c) { return dot(c, vec3(.3, .6, .1)); }
 `;
   const TIPP = 'varying vec2 u; void main() { u = uv; gl_Position = vec4(position.xy, 0., 1.); }';
   // half size: corner darkness (r), short shadow towards the sun (g), distance for the upsampling (ba)
-  const AO = YHINE + `uniform sampler2D tD; uniform vec2 uE; uniform vec3 uPv; uniform float uRaad;
-void main() { float d = textureLod(tD, u, 0.).x; if (d > .999999) { gl_FragColor = vec4(1.); return; } vec3 p = koht(tD, u), N = normaal(tD, u, uE, p); float Z = -p.z; ivec2 g = ivec2(gl_FragCoord.xy) & 3; float m = float((g.x * 4 + g.y * 9 + (g.x ^ g.y) * 2) & 15) / 16.;
+  const AO = YHINE + `uniform sampler2D tD; uniform vec2 uE, uSuurus; uniform vec3 uPv; uniform float uRaad;
+// a half size pixel lies between the full size ones: always read from the middle of one, or the ground gets stripes
+vec3 kohtT(vec2 q) { return koht(tD, (floor(q * uSuurus + .01) + .5) / uSuurus); }
+void main() { float d = textureLod(tD, u, 0.).x; if (d > .999999) { gl_FragColor = vec4(1.); return; } vec2 uu = (floor(u * uSuurus + .01) + .5) / uSuurus; vec3 p = koht(tD, uu), N = normaal(tD, uu, uE, p); float Z = -p.z; ivec2 g = ivec2(gl_FragCoord.xy) & 3; float m = float((g.x * 4 + g.y * 9 + (g.x ^ g.y) * 2) & 15) / 16.;
 float a = 0., w = 0., r = min(uRaad / (Z * uK.y * 2.), .22); vec2 k = vec2(uK.y / uK.x, 1.) * r; p += N * (.006 + Z * .0015);
-for (int i = 0; i < NAO; i++) { float f = (float(i) + m + .3) / float(NAO), t = (float(i) + m) * 2.39996; vec3 v = koht(tD, u + vec2(cos(t), sin(t)) * f * k) - p; float l = dot(v, v), c = dot(v, N) / sqrt(l + 1e-4); a += max(0., c - .1) * (1. - smoothstep(.35, 1.3, sqrt(l) / uRaad)); }
+for (int i = 0; i < NAO; i++) { float f = (float(i) + m + .3) / float(NAO), t = (float(i) + m) * 2.39996; vec3 v = kohtT(uu + vec2(cos(t), sin(t)) * f * k) - p; float l = dot(v, v), c = dot(v, N) / sqrt(l + 1e-4); a += max(0., c - .1) * (1. - smoothstep(.35, 1.3, sqrt(l) / uRaad)); }
 float ao = clamp(1. - a / float(NAO) * 2.3, 0., 1.), ko = 1.;
 #ifdef KONTAKT
-if (dot(N, uPv) > .02 && Z < 40.) { float L = .1 + Z * .02; for (int i = 0; i < 8; i++) { vec3 x = p + uPv * L * (float(i) + .4 + m) / 8.; vec2 q = vec2(x.x / uK.x, x.y / uK.y) / -x.z * .5 + .5; float z = koht(tD, q).z - x.z; if (z > .004 + Z * .001 && z < L * .8) { ko = 0.; break; } } ko = mix(ko, 1., smoothstep(25., 40., Z)); }
+if (dot(N, uPv) > .02 && Z < 40.) { float L = .1 + Z * .02; for (int i = 0; i < 8; i++) { vec3 x = p + uPv * L * (float(i) + .4 + m) / 8.; vec2 q = vec2(x.x / uK.x, x.y / uK.y) / -x.z * .5 + .5; float z = kohtT(q).z - x.z; if (z > .006 + Z * .002 && z < L * .8) { ko = 0.; break; } } ko = mix(ko, 1., smoothstep(25., 40., Z)); }
 #endif
 float s = clamp(sqrt(Z / 400.), 0., 1.) * 255.; gl_FragColor = vec4(ao, ko, floor(s) / 255., fract(s)); }`;
   const AOHAGU = `precision highp float; uniform sampler2D tA; float zz(vec4 c) { float s = (c.b * 255. + c.a) / 255.; return s * s * 400.; }
@@ -50,7 +52,7 @@ void main() {
 #ifdef VALG
     // slow high clouds and the glow around the sun; level 4 has its own clouds (uSees < 0 there)
     float sp = max(dot(I, uSuund), 0.); if (uP.w > .5 && I.y > .015) { vec2 q = I.xz / (I.y + .18); float a = texture2D(tN, q * .045 + uAeg * .0006).r, b = texture2D(tN, q * .19 - uAeg * .0011).r, c = smoothstep(.5, .78, a * .72 + b * .34) * smoothstep(.015, .22, I.y); col = mix(col, mix(uAlla, vec3(1.), .25) * (.75 + .35 * b) + uPvV * .22 * pow(sp, 3.), c * .62 * kV); }
-    col += uPvV * (pow(sp, 700.) * 5. + pow(sp, 60.) * .28 + pow(sp, 8.) * .1) * kV * (1. - uSees);
+    col += uPvV * (pow(sp, 700.) * 5. + pow(sp, 60.) * .28 + pow(sp, 8.) * .1) * kV * (uP.w > .5 ? 1. : .45) * (1. - uSees);
 #endif
     gl_FragColor = vec4(col, 1.); return; }
   float Z = kaugus(d, r2); vec3 p = vr * Z, N = normaal(tD, u, uE, p), wp = uIV * p + uCam, wn = normalize(uIV * N); float kaug = length(p), udu = smoothstep(uUdu.x, uUdu.y, Z), sel = 1. - udu, ndv = clamp(-dot(wn, I), 0., 1.);
@@ -71,13 +73,13 @@ void main() {
   }
 #endif
 #ifdef AOP
-  { vec2 q = u * vec2(textureSize(tA, 0)) - .5; ivec2 i = ivec2(floor(q)), m = textureSize(tA, 0) - 1; vec2 f = fract(q), s = vec2(0.); float w = 0.; for (int k = 0; k < 4; k++) { ivec2 o = ivec2(k & 1, k >> 1); vec4 c = texelFetch(tA, clamp(i + o, ivec2(0), m), 0); float z = (c.b * 255. + c.a) / 255.; z = z * z * 400.; float g = (o.x > 0 ? f.x : 1. - f.x) * (o.y > 0 ? f.y : 1. - f.y) * max(1e-3, 1. - abs(z - Z) / (.05 + Z * .04)) + 1e-5; s += c.rg * g; w += g; } s /= w; ao = mix(1., mix(1., s.x, min(1., kS * 1.05)), sel); ko = mix(1., s.y, min(1., kS * 1.2) * sel); }
+  { vec2 q = u * vec2(textureSize(tA, 0)) - .5; ivec2 i = ivec2(floor(q)), m = textureSize(tA, 0) - 1; vec2 f = fract(q), s = vec2(0.); float w = 0.; for (int k = 0; k < 4; k++) { ivec2 o = ivec2(k & 1, k >> 1); vec4 c = texelFetch(tA, clamp(i + o, ivec2(0), m), 0); float z = (c.b * 255. + c.a) / 255.; z = z * z * 400.; float g = (o.x > 0 ? f.x : 1. - f.x) * (o.y > 0 ? f.y : 1. - f.y) * max(1e-3, 1. - abs(z - Z) / (.05 + Z * .04)) + 1e-5; s += c.rg * g; w += g; } s /= w; ao = mix(1., mix(1., s.x * mix(1., s.x, kS * .6), min(1., kS * 1.2)), sel); ko = mix(1., s.y, min(1., kS * 1.2) * sel); }
 #endif
   // ---- the light the old material was drawn with, taken off to know its own colour
   vec3 amb = mix(uMaa, uTaevas, wn.y * .5 + .5), L0 = amb + uPaike * ndl; vec3 alb = col / max(L0, vec3(.02)); float al = hele(alb), mx = max(alb.r, max(alb.g, alb.b)), mn = min(alb.r, min(alb.g, alb.b)), sat = (mx - mn) / (mx + 1e-3);
-  float roh = smoothstep(1.04, 1.22, alb.g / (max(alb.r, alb.b) + 1e-3)), hall = 1. - smoothstep(.16, .34, sat), lumi = smoothstep(.5, .75, al) * ule * hall * (1. - sees), seinas = 1. - smoothstep(.25, .5, abs(wn.y));
+  float roh = smoothstep(1.04, 1.22, alb.g / (max(alb.r, alb.b) + 1e-3)), hall = 1. - smoothstep(.16, .34, sat), lumi = smoothstep(.4, .58, al) * ule * max(hall, smoothstep(.95, 1.05, alb.b / (alb.r + 1e-3)) * (1. - smoothstep(.55, .7, sat))) * (1. - sees), seinas = 1. - smoothstep(.25, .5, abs(wn.y));
   float vesi = smoothstep(.985, .998, wn.y) * smoothstep(1.35, 1.9, alb.b / (alb.r + 1e-3)) * smoothstep(.85, 1., alb.b / (alb.g + 1e-3)) * seisab * (1. - sees);
-  float klaas = (1. - smoothstep(.02, .075, al)) * seisab * seinas * smoothstep(-.12, .1, alb.b - alb.r + .1) * (1. - roh);
+  float klaas = (1. - smoothstep(.02, .075, al)) * seisab * seinas * smoothstep(.75, 1.1, alb.b / (alb.r + 1e-3)) * (1. - roh) * (1. - sees * .9);
   vec3 n2 = wn; float mull = 1., kare = 1.;
   float jalg = Z * uE.y * uK.y * 2.; // metres in one pixel
 #if defined(TEKS) || defined(MARG)
@@ -86,25 +88,26 @@ void main() {
   // how the texture point moves to the next pixel, from the plane itself, so there are no seams on edges
   vec3 rx = uIV * vec3(uE.x * 2. * uK.x, 0., 0.), ry = uIV * vec3(0., uE.y * 2. * uK.y, 0.); vec3 r0 = uIV * vr; float nr = min(dot(wn, r0), -.04); vec3 px = Z * (rx - r0 * dot(wn, rx) / nr), py = Z * (ry - r0 * dot(wn, ry) / nr); vec2 gx = vec2(dot(px, tT), dot(px, tB)), gy = vec2(dot(py, tT), dot(py, tB));
   #define PROOV(s) textureGrad(tN, st * (s), gx * (s), gy * (s))
-  vec4 suur = PROOV(.021), kesk = PROOV(.137);
+  const mat2 PO = mat2(.8, .6, -.6, .8);
+  vec4 suur = PROOV(.021), kesk = textureGrad(tN, PO * st * .137, PO * gx * .137, PO * gy * .137);
 #endif
 #ifdef TEKS
   float kt = kT * seisab * sel * (1. - vesi) * (1. - klaas * .8); if (kt > .003) {
-    vec4 peen = PROOV(.83); vec2 kal = (peen.gb - .5) * 2.; float tume = 1., samm = max(length(gx), length(gy));
-    float tel = smoothstep(1.55, 2.1, alb.r / (alb.g + 1e-3)) * seinas * (1. - smoothstep(.35, .5, al)), puu = smoothstep(1.12, 1.4, alb.r / (alb.g + 1e-3)) * smoothstep(1.15, 1.5, alb.g / (alb.b + 1e-3)) * (1. - tel) * (1. - smoothstep(.3, .5, al)), asf = hall * ule * (1. - smoothstep(.3, .42, al)), krohv = seinas * (1. - tel) * (1. - puu) * (1. - roh);
+    vec4 peen = PROOV(.47); vec2 kal = (peen.gb - .5) * 2.; float tume = 1., samm = max(length(gx), length(gy));
+    float tel = smoothstep(1.55, 2.1, alb.r / (alb.g + 1e-3)) * (1. - smoothstep(1.7, 2.3, alb.g / (alb.b + 1e-3))) * seinas * (1. - smoothstep(.35, .5, al)), puu = smoothstep(1.12, 1.4, alb.r / (alb.g + 1e-3)) * smoothstep(1.15, 1.5, alb.g / (alb.b + 1e-3)) * (1. - tel) * (1. - smoothstep(.3, .5, al)), asf = hall * ule * (1. - smoothstep(.3, .42, al)), krohv = seinas * (1. - tel) * (1. - puu) * (1. - roh);
     float laik = (suur.r - .5) * 2., laik2 = (kesk.r - .5) * 2., tera = (peen.r - .5) * 2.;
     // everything gets uneven colour and a fine grain
     tume += laik * .16 + laik2 * .12 + tera * .14; float kon = .35;
     // grass: tufts, dry spots
-    vec4 lib = PROOV(2.9); float lk = roh * (1. - krohv); tume += lk * ((lib.r - .5) * 1.5 + laik2 * .3 + tera * .5); vec3 toon = mix(vec3(1.), vec3(1.16, 1.02, .72), lk * smoothstep(.1, .9, laik * .8 + laik2 * .7 + .25)); kal = mix(kal, (lib.gb - .5) * 2.6, lk); kon = mix(kon, .75, lk);
+    vec4 lib = textureGrad(tN, PO * st * .61, PO * gx * .61, PO * gy * .61); float lk = roh * (1. - krohv); tume += lk * ((lib.g - .5) * 1.5 + (peen.b - .5) * .8 + (lib.r - .5) * .35 + .1); vec3 toon = mix(vec3(1.), vec3(1.2, 1.03, .8), lk * smoothstep(-.4, 1., laik + laik2 * .5)); kal = mix(kal, (lib.gb - .5) * 2.6, lk); kon = mix(kon, .6, lk);
     // asphalt: stones, cracks, patches
-    float pragu = (1. - smoothstep(.0, .05 + samm * .3, abs(PROOV(.093).a - .02) )) * smoothstep(.35, .75, suur.r + kesk.r * .3) / (1. + samm * 26.); tume += asf * ((lib.r - .5) * .9 + tera * .15 - pragu * .5 + laik * .12); kon = mix(kon, .5, asf);
+    float pragu = (1. - smoothstep(.0, .05 + samm * .3, abs(PROOV(.093).a - .02) )) * smoothstep(.35, .75, suur.r + kesk.r * .3) / (1. + samm * 26.); tume += asf * ((lib.g - .5) * 1.0 + (peen.g - .5) * .5 - tera * .08 - pragu * .4 - laik * .08 - laik2 * .06); kon = mix(kon, .5, asf);
     // snow: soft dunes and sparkles
     tume = mix(tume, 1. + laik2 * .1 + tera * .06, lumi); kon = mix(kon, .5, lumi);
     // bricks
     if (tel > .01) { vec2 q = st / vec2(.25, .078); float rida = floor(q.y); q.x += mod(rida, 2.) * .5; vec2 f = fract(q), w = vec2(.045, .12), e = max(samm / vec2(.25, .078), .02), a = smoothstep(vec2(0.), w + e, min(f, 1. - f) + e * .35); float vuuk = 1. - a.x * a.y, k = 1. - smoothstep(.12, .7, samm / .078), kivi = fract(sin(dot(floor(q), vec2(12.99, 78.23))) * 437.58); vec3 mort = vec3(1.25, 1.55, 1.75) * .92; toon = mix(toon, mix(mix(vec3(1.), vec3(1.1, .86, .78) * (.72 + .55 * kivi), .8), mort, vuuk), tel * k); kal = mix(kal, kal * .6 + vec2(sign(.5 - f.x) * (1. - a.x), sign(.5 - f.y) * (1. - a.y)) * -1.1, tel * k); kon = mix(kon, .5, tel); }
-    // boards with the grain along them, lying on floors, standing on walls
-    if (puu > .01) { vec2 q = pind ? st.yx : st; float laud = q.x / .14, f = fract(laud), nr1 = fract(sin(floor(laud) * 91.7) * 437.5), e = samm / .14, k = 1. - smoothstep(.25, .9, e); vec2 s = vec2(1.9, .16); vec2 g1 = pind ? gx.yx : gx, g2 = pind ? gy.yx : gy; float syy = textureGrad(tN, q * s + nr1 * 7., g1 * s, g2 * s).r - .5, pr = (1. - smoothstep(0., .035 + e, min(f, 1. - f))) * k; tume += puu * (syy * 1.15 + (nr1 - .5) * .3 * k - pr * .55); }
+    // wood: fibres along the boards (the boards themselves are in the models)
+    if (puu > .01) { vec2 k1 = pind ? vec2(1.7, .13) : vec2(.13, 1.7); float syy = textureGrad(tN, st * k1, gx * k1, gy * k1).r - .5; vec2 k2 = k1 * 3.7; syy += .5 * (textureGrad(tN, st.xy * k2 + .3, gx * k2, gy * k2).r - .5); tume += puu * syy * (pind && sees < .5 ? .7 : 1.15); }
     // plaster: dirt runs down, the foot of the wall is damp
     vec2 sj = vec2(.31, .022); float jooks = textureGrad(tN, st * sj, gx * sj, gy * sj).r; tume += krohv * ((jooks - .5) * .5 + tera * .1) * (1. - sees * .6); tume *= 1. - krohv * (1. - sees) * .3 * (1. - smoothstep(0., 1.1, wp.y - uMaaY + laik2 * .5));
     col *= mix(vec3(1.), max(toon * tume, .12), kt); alb *= mix(1., max(tume, .2), kt); vec3 g3 = tT * kal.x + tB * kal.y; n2 = normalize(wn - g3 * kon * kt * .8); kare = tera; }
@@ -112,22 +115,22 @@ void main() {
   // ---- wet ground and puddles: only where rain falls
   float lomp = 0., marg = 0.;
 #ifdef MARG
-  { float lai = kesk.r * .55 + suur.r * .75, maas = ule * smoothstep(.93, .985, wn.y) * seisab * (1. - sees) * (1. - lumi) * (1. - vesi) * sel, h = 1. - .75 * roh; marg = maas * h * min(1., kM * 1.6); float lavi = mix(.86, .6, kM); lomp = maas * smoothstep(lavi, lavi + .055, lai) * (1. - roh * .85) * smoothstep(0., .12, kM);
-    float pime = mix(1., mix(.62, .5, lomp), marg); col *= mix(1., pime, 1. - .3 * roh); col = mix(col, col * vec3(.86, .93, 1.), marg * .4); n2 = normalize(mix(n2, wn, lomp * .97)); n2 = normalize(n2 + vec3(kesk.g - .5, 0., kesk.b - .5) * .03 * lomp); }
+  { float lai = kesk.r * .55 + suur.r * .75, maas = ule * smoothstep(.93, .985, wn.y) * (1. - smoothstep(1.6, 2.6, abs(wp.y - uMaaY) - Z * .06)) * seisab * (1. - sees) * (1. - lumi) * (1. - vesi) * sel, h = (1. - .45 * roh) * mix(.45, 1., hall) * (1. - .6 * smoothstep(35., 110., Z)); marg = maas * h * min(1., kM * 1.6); float lavi = mix(.92, .67, kM) + .1 * (1. - hall); lomp = maas * smoothstep(lavi, lavi + .07 + min(jalg * .6, .1), lai) * (1. - roh * .5) * mix(1. - smoothstep(25., 70., Z), 1., hall) * smoothstep(0., .12, kM);
+    float pime = mix(1., mix(.7, .5, lomp), marg); col *= mix(1., pime, 1. - .3 * roh); col = mix(col, col * vec3(.86, .93, 1.), marg * .4); n2 = normalize(mix(n2, wn, lomp * .97)); n2 = normalize(n2 + vec3(kesk.g - .5, 0., kesk.b - .5) * .03 * lomp); }
 #endif
   if (vesi > .01) { vec2 q = wp.xz; vec4 a = texture2D(tN, q * .16 + uAeg * vec2(.011, .007)), b = texture2D(tN, q.yx * .43 - uAeg * vec2(.017, .012)); n2 = normalize(n2 + vec3(a.g + b.g - 1., 0., a.b + b.b - 1.) * .3 * vesi * max(kP, max(kL, kV))); }
   // ---- new light over the old one
   float n1 = max(dot(n2, uSuund), 0.); vec3 am2 = mix(uMaa, uTaevas, n2.y * .5 + .5); float ks = 1., ka = 1.; vec3 sv = uPaike, av = am2;
 #ifdef VALG
-  float oma = 1. - .55 * (1. - seisab); sv *= mix(vec3(1.), vec3(1.34, 1.2, 1.0), kV * oma); av *= mix(vec3(1.), vec3(.74, .82, .98), kV * oma * (1. - sees * .8) * (1. - .55 * uOo));
+  float oma = 1. - .55 * (1. - seisab); sv *= mix(vec3(1.), vec3(1.34, 1.2, 1.0), kV * oma * (1. - lumi * .8)); av *= mix(vec3(1.), vec3(.74, .82, .98), kV * oma * (1. - sees * .8) * (1. - .55 * uOo));
 #endif
-  float vk = min(1., kS * 1.25), sv1 = mix(1., min(sh, ko), vk) ; vec3 L1 = av * ao + sv * n1 * sv1 * mix(1., ao, .3); vec3 suhe = L1 / max(L0, vec3(.02)); if (paris > .5) suhe = (amb * ao + uPaike * ndl * sv1) / max(L0, vec3(.02)); float hel = smoothstep(1.1, 2.2, hele(col)); col *= mix(vec3(1.), clamp(suhe, 0., 2.5), sel * (1. - hel * .8));
+  float vk = min(1., kS * 1.25), sv1 = mix(1., min(sh, ko), vk), sr = uPaike.g / (uPaike.g + am2.g + 1e-3); av *= 1. - (1. - min(sh, ko)) * kS * .5 * sr * (1. - sees); amb *= 1. - (1. - min(sh, ko)) * kS * .35 * sr; vec3 L1 = av * ao + sv * n1 * sv1 * mix(1., ao, .3); vec3 suhe = L1 / max(L0, vec3(.02)); if (paris > .5) suhe = (amb * ao + uPaike * ndl * sv1) / max(L0, vec3(.02)); float hel = smoothstep(1.1, 2.2, hele(col)); col *= mix(vec3(1.), clamp(suhe, 0., 2.5), sel * (1. - hel * .8));
   // ---- mirrors
   float fr = pow(1. - clamp(-dot(n2, I), 0., 1.), 5.); vec3 R = reflect(I, n2); R.y = max(R.y, wn.y > .7 ? .02 : -1.); float pm = 0.; vec3 pt = vec3(1.);
 #if defined(PEEG) || defined(MARG) || defined(LAIG)
-  float p1 = kP * .85 + min(kM, .5) * .3 + kL * .15; p1 = min(p1, 1.);
+  float p1 = min(1., max(kP, max(kM * .7 * max(lomp, marg), kL * .8 * max(klaas, max(varv, vesi)))) );
   float liik = 1. - seisab, sile = hall * ule * (1. - lumi) * (1. - smoothstep(.55, .85, al));
-  pm = max(lomp * (.14 + .86 * fr), marg * (.02 + .45 * fr) * (1. - lomp)); pm = max(pm, vesi * (.05 + .95 * fr)); pm = max(pm, klaas * (.16 + .8 * fr) * max(kP, kL)); pm = max(pm, varv * (.07 + .8 * fr) * max(kP, kL)); pm = max(pm, sile * seisab * (.012 + .3 * fr) * kP * mix(1., 1.7, sees)); pm *= p1 * sel * (1. - paris);
+  pm = max(lomp * (.2 + .8 * fr), marg * (.02 + .45 * fr) * (1. - lomp)); pm = max(pm, vesi * (.05 + .95 * fr)); pm = max(pm, klaas * (.16 + .8 * fr) * max(kP, kL)); pm = max(pm, varv * (.09 + .8 * fr) * max(kP, kL)); pm = max(pm, sile * seisab * (.012 + .3 * fr) * kP * mix(1., 1.7, sees)); pm *= p1 * sel * (1. - paris);
   if (pm > .004) { vec3 rc = ymbrus(R, sees);
 #ifdef SSR
     if (kP > 0. && Z < 60.) { vec3 vR = R * uIV, x = p + N * (.01 + Z * .002); float s = .1 + Z * .02, t = 0., leid = 0.; vec2 y = u; float s0 = s; for (int i = 0; i < NSSR; i++) { t += s; vec3 k = x + vR * t; if (k.z > -.05) break; y = vec2(k.x / uK.x, k.y / uK.y) / -k.z * .5 + .5; if (y.x < 0. || y.x > 1. || y.y < 0. || y.y > 1.) break; float z = koht(tD, y).z - k.z; if (z > 0. && z < s * 1.6 + .25) { leid = 1.; break; } s *= KASV; }
@@ -136,14 +139,14 @@ void main() {
     col = mix(col, rc, clamp(pm, 0., .95)); }
 #endif
 #ifdef LAIG
-  { vec3 H = normalize(uSuund - I); float nh = max(dot(n2, H), 0.), va = sv1 * sh * step(0., ndl) * smoothstep(0., .08, ndl + vesi + lomp), e = mix(38., 420., max(max(lomp, klaas), max(varv, vesi))), jou = mix(.05, 1., max(max(lomp, klaas), max(varv * .8, vesi))) + marg * .3 + .1 * (1. - seisab) + .08 * sees * ule; jou *= 1. - lumi * .8; jou *= 1. - roh * .6 * (1. - marg);
-    float sf = .04 + .96 * pow(1. - max(dot(H, -I), 0.), 5.); col += uPvV * pow(nh, e) * (e + 8.) * .0055 * jou * sf * 6. * va * kL * sel * (1. - uSees) * (1. - paris);
+  { vec3 H = normalize(uSuund - I); float nh = max(dot(n2, H), 0.), va = sv1 * sh * step(0., ndl) * smoothstep(0., .08, ndl + vesi + lomp), e = mix(38., 420., max(max(lomp, klaas), max(varv, vesi))), jou = mix(.09, 1., max(max(lomp, klaas), max(varv * .8, vesi))) + marg * .3 + .1 * (1. - seisab) + .08 * sees * ule; jou *= 1. - lumi * .8; jou *= 1. - roh * .6 * (1. - marg);
+    float sf = .04 + .96 * pow(1. - max(dot(H, -I), 0.), 5.); col += uPvV * pow(nh, e) * (e + 8.) * .0055 * jou * sf * 14. * va * kL * sel * (1. - uSees) * (1. - paris);
     // soft sheen of the sky along edges, on everything
-    col += (mix(ymbrus(R, sees), am2 * .5, .5)) * fr * .28 * kL * ao * sel * (1. - paris) * (1. - roh * .7);
+    col += (mix(ymbrus(R, sees), am2 * .5, .5)) * (fr * .5 + .035 * hall + .05 * (1. - seisab) * smoothstep(-.1, .8, n2.y)) * kL * ao * sel * (1. - paris) * (1. - roh * .7);
     float sade = lumi * smoothstep(.985, 1., fract(sin(dot(floor(wp.xz * 24.), vec2(12.99, 78.23))) * 437.58)) * smoothstep(12., 2., Z); col += sade * uPvV * .9 * kL * sh * pow(max(dot(reflect(I, wn), uSuund), 0.) + .25, 2.); }
 #endif
 #ifdef VALG
-  { float s = pow(max(dot(I, uSuund), 0.), 6.), f = (1. - exp(-max(kaug - 6., 0.) * .0042)) * (1. - sees) * .62; vec3 c = mix(mix(uAlla, uYles, .12), uAlla * .7 + uPvV * .5, s * .7); col = mix(col, c, f * kV * (1. - udu * .5)); }
+  { float s = pow(max(dot(I, uSuund), 0.), 6.), f = (1. - exp(-max(kaug - 6., 0.) * .0032)) * (1. - sees) * .5; vec3 c = mix(mix(uAlla, uYles, .12), uAlla * .7 + uPvV * .5, s * (uP.w > .5 ? .7 : .4)); col = mix(col, c, f * kV * (1. - udu * .5)); }
 #endif
   gl_FragColor = vec4(min(col, 24.), 1.);
 }`;
@@ -176,7 +179,8 @@ ivec2 g = ivec2(gl_FragCoord.xy) & 7; float n = fract(52.9829189 * fract(dot(vec
   // ---------- one tileable picture of noise: r height, gb its slope, a distance to the borders of cells (cracks)
   function myra() {
     const N = 512, h = new Float32Array(N * N), o = new Uint8Array(N * N * 4); let sx = 1234567; const rn = () => (sx = Math.imul(sx ^ sx >>> 15, 2246822519) + 1013904223 | 0, (sx >>> 8) / 16777216);
-    let a = .5; for (let c = 4; c <= 256; c *= 2) { const g = new Float32Array(c * c); for (let i = 0; i < g.length; i++) g[i] = rn() - .5; const s = N / c, w = new Float32Array(s); for (let i = 0; i < s; i++) { const f = i / s; w[i] = f * f * (3 - 2 * f); } for (let y = 0; y < N; y++) { const j = y / s | 0, fy = w[y % s], r0 = j * c, r1 = (j + 1) % c * c; for (let x = 0; x < N; x++) { const i = x / s | 0, i1 = (i + 1) % c, fx = w[x % s], p = g[r0 + i] + (g[r0 + i1] - g[r0 + i]) * fx, q = g[r1 + i] + (g[r1 + i1] - g[r1 + i]) * fx; h[y * N + x] += (p + (q - p) * fy) * a; } } a *= c < 16 ? .62 : .72; }
+    let a = .5; for (let c = 4; c <= 256; c *= 2) { const gx = new Float32Array(c * c), gy = new Float32Array(c * c); for (let i = 0; i < c * c; i++) { const q = rn() * 6.2832; gx[i] = Math.cos(q); gy[i] = Math.sin(q); } const s = N / c, w = new Float32Array(s), v = new Float32Array(s); for (let i = 0; i < s; i++) { const f = v[i] = (i + .5) / s; w[i] = f * f * f * (f * (f * 6 - 15) + 10); }
+      for (let y = 0; y < N; y++) { const j = y / s | 0, k = y % s, fy = v[k], wy = w[k], r0 = j * c, r1 = (j + 1) % c * c; for (let x = 0; x < N; x++) { const i = x / s | 0, i1 = (i + 1) % c, l = x % s, fx = v[l], wx = w[l], A = gx[r0 + i] * fx + gy[r0 + i] * fy, B = gx[r0 + i1] * (fx - 1) + gy[r0 + i1] * fy, D = gx[r1 + i] * fx + gy[r1 + i] * (fy - 1), E = gx[r1 + i1] * (fx - 1) + gy[r1 + i1] * (fy - 1), p = A + (B - A) * wx, q = D + (E - D) * wx; h[y * N + x] += (p + (q - p) * wy) * a; } } a *= c < 16 ? .62 : .74; }
     const C = 9, px = [], py = []; for (let i = 0; i < C * C; i++) { px.push(rn()); py.push(rn()); } let s2 = 0; for (const v of h) s2 += v * v; const k = 1 / Math.sqrt(s2 / h.length) * .17;
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const q = y * N + x, X = x / N * C + h[q] * .55, Y = y / N * C + h[(q + 7919) % (N * N)] * .55, i = Math.floor(X), j = Math.floor(Y); let d1 = 9, d2 = 9; for (let b = -1; b < 2; b++) for (let e = -1; e < 2; e++) { const n = (j + b + C) % C * C + (i + e + C) % C, dx = i + e + px[n] - X, dy = j + b + py[n] - Y, d = Math.sqrt(dx * dx + dy * dy); if (d < d1) { d2 = d1; d1 = d; } else if (d < d2) d2 = d; }
       const gx = (h[y * N + (x + 1) % N] - h[y * N + (x + N - 1) % N]) * k * 2.2, gy = (h[(y + 1) % N * N + x] - h[(y + N - 1) % N * N + x]) * k * 2.2, u = v => Math.max(0, Math.min(255, Math.round(v * 255))); o[q * 4] = u(.5 + h[q] * k); o[q * 4 + 1] = u(.5 + gx); o[q * 4 + 2] = u(.5 + gy); o[q * 4 + 3] = u(d2 - d1); }
@@ -203,7 +207,7 @@ ivec2 g = ivec2(gl_FragCoord.xy) & 7; float n = fract(52.9829189 * fract(dot(vec
     const vabasta = o => { if (!o) return; for (const t of Object.values(o)) { const l = Array.isArray(t) ? t : [t]; for (const q of l) { const r = q?.t || q; if (r?.isRenderTarget) { r.depthTexture?.dispose(); r.dispose(); } } } };
 
     function kinni() { // everything back to nothing
-      vabasta(tr); vabasta(tr0); tr = tr0 = null; vars.w = 0; for (const m of mats.values()) m.dispose(); mats.clear(); U.tN.value?.dispose(); for (const n of ['tC', 'tD', 'tA', 'tN', 'tS', 'tF', 'tU', 'tB', 'tK']) U[n].value = null; ruut?.geometry.dispose(); if (ruut) qs.remove(ruut); ruut = null; stseen.traverse(o => { o.layers.disable(SEIS); o.layers.disable(KAUG); o.layers.disable(KATE); delete o.__ilus; }); nimek = []; kaadreid = 0; siht = null;
+      vabasta(tr); vabasta(tr0); tr = tr0 = null; vars.w = 0; for (const m of mats.values()) m.dispose(); mats.clear(); U.tN.value?.dispose(); for (const n of ['tC', 'tD', 'tA', 'tN', 'tS', 'tF', 'tU', 'tB', 'tK']) U[n].value = null; ruut?.geometry.dispose(); if (ruut) qs.remove(ruut); ruut = null; stseen.traverse(o => { o.layers.disable(SEIS); o.layers.disable(KAUG); o.layers.disable(KATE); delete o.__ilus; delete o.__ilusK; }); nimek = []; kaadreid = 0; siht = null;
     }
     function moodud() {
       const t = tase(), s = mastaap(); if (!hdr) { const e = R.extensions; hdr = R.capabilities.isWebGL2 && (e.has('EXT_color_buffer_float') || e.has('EXT_color_buffer_half_float')) ? T.HalfFloatType : T.UnsignedByteType; }
@@ -216,13 +220,17 @@ ivec2 g = ivec2(gl_FragCoord.xy) & 7; float n = fract(52.9829189 * fract(dot(vec
     }
 
     // ---- what is in the scene now: what moves, what throws a shadow
-    const e0 = new Float32Array(16); function vaata() {
+    // one arm that moves means the whole man moves; a door does not make the house move
+    const kogu = o => { let r = o; while (r.parent && r.parent !== stseen) r = r.parent; if (r === o || r.__ilusK !== undefined) return; let suur = false, n = 0; r.traverse(c => { n++; if (c.__ilus && c.__ilus.r > 3.2) suur = true; }); Object.defineProperty(r, '__ilusK', { value: suur || n > 400 ? 0 : 1, configurable: true, writable: true }); };
+    // a small group standing alone in the scene is a thing (man, car, sheep), not the place: it never gets the textures that lie in the world. As big as a car: 2
+    const asi = g => { let R1 = 0, n = 0; const e = g.matrixWorld.elements; g.traverse(c => { if (!c.isMesh || c.isInstancedMesh && !c.count) return; const b = c.geometry; if (!b?.attributes?.position) return; if (!b.boundingSphere) try { b.computeBoundingSphere(); } catch { return; } const q = c.matrixWorld.elements, s = b.boundingSphere, k = Math.hypot(q[0], q[1], q[2]), x = s.center; n++; R1 = Math.max(R1, Math.hypot(q[0] * x.x + q[4] * x.y + q[8] * x.z + q[12] - e[12], q[1] * x.x + q[5] * x.y + q[9] * x.z + q[13] - e[13], q[2] * x.x + q[6] * x.y + q[10] * x.z + q[14] - e[14]) + s.radius * k); }); if (n) Object.defineProperty(g, '__ilusK', { value: R1 < 4.2 && n > 1 ? R1 > 1.75 ? 2 : 1 : 0, configurable: true, writable: true }); };
+    function vaata() {
       nimek.length = 0; const n = kaadreid; const kai = (o, liigub) => {
-        if (!o.visible) return; if (o.isMesh || o.isPoints || o.isLine || o.isSprite) { let q = o.__ilus; const m = o.material, e = o.matrixWorld.elements;
+        if (!o.visible) return; if (o.parent === stseen && o.__ilusK === undefined && o.children.length) asi(o); if (o.__ilusK) liigub = o.__ilusK == 2 ? 2 : true; if (o.isMesh || o.isPoints || o.isLine || o.isSprite) { let q = o.__ilus; const m = o.material, e = o.matrixWorld.elements;
           if (!q || q.m !== m || q.g !== o.geometry) { const m1 = Array.isArray(m) ? m[0] : m; let r = 0; if (o.isMesh && o.geometry) { if (!o.geometry.boundingSphere) try { o.geometry.computeBoundingSphere(); } catch { } r = o.geometry.boundingSphere?.radius; if (!(r >= 0)) r = 5; if (o.isInstancedMesh) r = Math.max(r, .4); } const heidab = o.isMesh && m1 && m1.visible !== false && !m1.transparent && m1.depthWrite && m1.colorWrite && m1.side !== T.BackSide && r < 1e5; q = Object.defineProperty(o, '__ilus', { value: { m, g: o.geometry, r, heidab, liigub: !!(q?.liigub || o.isSkinnedMesh || o.isInstancedMesh && o.instanceMatrix.usage == T.DynamicDrawUsage), x: e[12], y: e[13], z: e[14], a: e[0], b: e[2], c: e[5], varv: !!(m1 && (m1.userData?.varv || /auto$|autovarv/.test(l4 && m1.onBeforeCompile !== algne ? m1.customProgramCacheKey() : ''))), kihid: -1 }, configurable: true, writable: true, enumerable: false }).__ilus; }
-          if (!q.liigub && (Math.abs(q.x - e[12]) + Math.abs(q.y - e[13]) + Math.abs(q.z - e[14]) + Math.abs(q.a - e[0]) + Math.abs(q.b - e[2]) + Math.abs(q.c - e[5]) > 1e-4)) { if (n > 2) q.liigub = true; q.x = e[12]; q.y = e[13]; q.z = e[14]; q.a = e[0]; q.b = e[2]; q.c = e[5]; }
+          if (!q.liigub && (Math.abs(q.x - e[12]) + Math.abs(q.y - e[13]) + Math.abs(q.z - e[14]) + Math.abs(q.a - e[0]) + Math.abs(q.b - e[2]) + Math.abs(q.c - e[5]) > 1e-4)) { if (n > 2) { q.liigub = true; kogu(o); } q.x = e[12]; q.y = e[13]; q.z = e[14]; q.a = e[0]; q.b = e[2]; q.c = e[5]; }
           const li = q.liigub || liigub, sk = Math.hypot(e[0], e[1], e[2]) || 1, r = q.r * sk, k = q.heidab ? (r > .1 ? 1 : 0) + (!li && r > .9 ? 2 : 0) + (!li && r > .7 ? 4 : 0) : 0; if (k != q.kihid) { q.kihid = k; k & 1 ? o.layers.enable(SEIS) : o.layers.disable(SEIS); k & 2 ? o.layers.enable(KAUG) : o.layers.disable(KAUG); k & 4 ? o.layers.enable(KATE) : o.layers.disable(KATE); }
-          q.li = li; nimek.push(o); }
+          q.li = li; q.va = q.varv || liigub == 2 && !o.isSkinnedMesh && r > 1.1; nimek.push(o); }
         const c = o.children; for (let i = 0; i < c.length; i++) kai(c[i], liigub); }; kai(stseen, false);
     }
     const vahetatud = []; function vaheta(f) { for (const o of nimek) { const m = o.material; let k; if (Array.isArray(m)) { k = m.map(q => f(q, o)); if (k.every((q, i) => q === m[i])) k = m; } else k = f(m, o); if (k && k !== m) { vahetatud.push(o, m); o.material = k; } } }
@@ -257,14 +265,14 @@ ivec2 g = ivec2(gl_FragCoord.xy) & 7; float n = fract(52.9829189 * fract(dot(vec
           if (tr0.kaug) { const f = tr0.kaug, R2 = [0, 95, 120, 150][t]; def.KAUGV = 1; v2.set(C.x + ex * R2 * .4, C.y, C.z + ez * R2 * .4); if (now - f.aeg > [0, 6000, 3000, 2000][t] || f.c.distanceTo(v2) > R2 * .18 || f.s.dot(S) < .99997) { f.aeg = now; kaardista(f, v2.clone(), S, R2, KAUG, U.uF.value, 220); } U.uTxF.value = 2 * R2 / f.n; U.uP.value.z = 1 / f.n; U.tF.value = f.t.depthTexture; } }
         if (tr0.kate && !tuba) { const f = tr0.kate; def.KATTE = 1; v2.copy(C); if (now - f.aeg > 5000 || Math.hypot(f.c.x - C.x, f.c.z - C.z) > 9 || Math.abs(f.c.y - C.y) > 30) { f.aeg = now; kaardista(f, v2.clone(), new T.Vector3(0, 1, 0), 45, KATE, U.uU.value, 60); } U.tU.value = f.t.depthTexture; }
         // the scene itself
-        R.autoClear = false; vaheta((m, o) => pohi(m, o.__ilus.li, o.__ilus.varv)); R.setRenderTarget(tr.st); const enne = { c: sisu.calls, t: sisu.triangles }; try { vana.call(R, st, cam); } finally { tagasi(); } PI.stseen = { calls: sisu.calls, tris: sisu.triangles }; if (!R.info.autoReset) { seis.calls += sisu.calls - enne.c; seis.tris += sisu.triangles - enne.t; } else { seis.calls = sisu.calls; seis.tris = sisu.triangles; }
+        R.autoClear = false; vaheta((m, o) => pohi(m, o.__ilus.li, o.__ilus.va)); R.setRenderTarget(tr.st); const enne = { c: sisu.calls, t: sisu.triangles }; try { vana.call(R, st, cam); } finally { tagasi(); } PI.stseen = { calls: sisu.calls, tris: sisu.triangles }; if (!R.info.autoReset) { seis.calls += sisu.calls - enne.c; seis.tris += sisu.triangles - enne.t; } else { seis.calls = sisu.calls; seis.tris = sisu.triangles; }
         // how to get back from depth to place; the third row is taken whole, level 4 tilts its near plane
         const p = cam.projectionMatrix.elements; U.uK.value.set(1 / p[0], 1 / p[5], 0, 0); U.uRida.value.set(p[2], p[6], p[10], p[14]); U.uIV.value.setFromMatrix4(cam.matrixWorld); U.tC.value = tr.st.texture; U.tD.value = tr.st.depthTexture; U.uE.value.set(1 / tr.w, 1 / tr.h); U.uSuurus.value.set(tr.w, tr.h); U.uMaaY.value = maaY(C);
-        if (varjud) { U.uRaad.value = .75; v2.copy(S).transformDirection(cam.matrixWorldInverse); U.uPv.value.copy(v2); const d = { NAO: [6, 8, 12, 16][t] }; if (paikest && t > 0) d.KONTAKT = 1; pane(mat('ao', AO, d), tr.ao); U.tA.value = tr.ao.texture; pane(mat('aoh', AOHAGU), tr.ah); U.tA.value = tr.ah.texture; def.AOP = 1; }
+        if (varjud) { U.uRaad.value = .5 + s.varjud / 200 * .7; v2.copy(S).transformDirection(cam.matrixWorldInverse); U.uPv.value.copy(v2); const d = { NAO: [6, 8, 12, 16][t] }; if (paikest && t > 0) d.KONTAKT = 1; pane(mat('ao', AO, d), tr.ao); U.tA.value = tr.ao.texture; pane(mat('aoh', AOHAGU), tr.ah); U.tA.value = tr.ah.texture; def.AOP = 1; }
         if (s.valgus) def.VALG = 1; if (s.laige) def.LAIG = 1; if (s.margus) def.MARG = 1; if (s.tekstuurid) def.TEKS = 1; if (s.peegeldused) { def.PEEG = 1; def.SSR = 1; def.NSSR = [10, 14, 26, 40][t]; def.KASV = ['1.42', '1.28', '1.14', '1.085'][t]; }
         pane(mat('koond', KOOND, def), tr.ko); const ld = {};
-        if (s.valgus) { ld.VALG = 1; const b = tr.b; U.uLavi.value = .62 - .32 * U.uOo.value; for (let i = 0; i < b.length; i++) { const a = i ? b[i - 1] : tr.ko; U.tC.value = a.texture; U.uE.value.set((i ? .5 : 1) / a.width, (i ? .5 : 1) / a.height); pane(mat('alla', ALLA, i ? {} : { ESIMENE: 1 }), b[i]); } for (let i = b.length - 1; i > 0; i--) { U.tC.value = b[i].texture; U.uE.value.set(1 / b[i].width, 1 / b[i].height); pane(mat('yles', YLES, {}, { blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneFactor, transparent: true }), b[i - 1]); } U.tB.value = b[0].texture;
-          v2.copy(S).transformDirection(cam.matrixWorldInverse); if (tr.ki && paikest && v2.z < -.05 && s.valgus > 60) { const x = v2.x / -v2.z * p[0] * .5 + .5, y = v2.y / -v2.z * p[5] * .5 + .5, aar = Math.max(Math.abs(x - .5), Math.abs(y - .5)), k = Math.max(0, Math.min(1, (1.1 - aar) / .6)) * Math.min(1, -v2.z * 2) * Math.min(1, (s.valgus - 60) / 80); if (k > .001) { U.uPs.value.set(x, y); U.uAs.value = tr.w / tr.h; U.uKiir.value = k * .85; pane(mat('kiired', KIIRED), tr.ki); U.tK.value = tr.ki.texture; ld.KIIR = 1; } } }
+        if (s.valgus) { ld.VALG = 1; const b = tr.b; U.uLavi.value = l4 ? .72 - .38 * U.uOo.value : .78 - .1 * U.uOo.value; for (let i = 0; i < b.length; i++) { const a = i ? b[i - 1] : tr.ko; U.tC.value = a.texture; U.uE.value.set((i ? .5 : 1) / a.width, (i ? .5 : 1) / a.height); pane(mat('alla', ALLA, i ? {} : { ESIMENE: 1 }), b[i]); } for (let i = b.length - 1; i > 0; i--) { U.tC.value = b[i].texture; U.uE.value.set(1 / b[i].width, 1 / b[i].height); pane(mat('yles', YLES, {}, { blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneFactor, transparent: true }), b[i - 1]); } U.tB.value = b[0].texture;
+          v2.copy(S).transformDirection(cam.matrixWorldInverse); if (tr.ki && paikest && v2.z < -.05 && s.valgus > 60) { const x = v2.x / -v2.z * p[0] * .5 + .5, y = v2.y / -v2.z * p[5] * .5 + .5, aar = Math.max(Math.abs(x - .5), Math.abs(y - .5)), k = Math.max(0, Math.min(1, (1.1 - aar) / .6)) * Math.min(1, -v2.z * 2) * Math.min(1, (s.valgus - 60) / 80); if (k > .001) { U.uPs.value.set(x, y); U.uAs.value = tr.w / tr.h; U.uKiir.value = k * .34; pane(mat('kiired', KIIRED), tr.ki); U.tK.value = tr.ki.texture; ld.KIIR = 1; } } }
         U.tC.value = tr.ko.texture; U.uE.value.set(1 / tr.w, 1 / tr.h); const suum = mastaap(); if (t > 0 || suum < 1) { ld.TERAV = 1; U.uTerav.value = .22 + (1 - suum) * .9; } R.autoClear = false; pane(mat('lopp', LOPP, ld), siht);
       } finally { tagasi(); for (const o of sm) o.castShadow = true; st.matrixWorldAutoUpdate = mw; R.autoClear = ac; R.setRenderTarget(siht); sisu.calls = seis.calls; sisu.triangles = seis.tris; sees = algas = false; }
     }
@@ -276,6 +284,6 @@ ivec2 g = ivec2(gl_FragCoord.xy) & 7; float n = fract(52.9829189 * fract(dot(vec
       try { if (st !== stseen) { alusta(cam); return vana.call(R, st, cam); } if (!algas) alusta(cam); lopeta(st, cam); } catch (e) { algas = sees = false; if (!PI.viga) console.error('ilus pilt', e); PI.viga = e; R.setRenderTarget(siht); return vana.call(R, st, cam); }
     };
     R.domElement.addEventListener('webglcontextrestored', () => { for (const q of [tr0?.kaug, tr0?.kate]) if (q) q.aeg = -1e9; });
-    PI.kinni = kinni; PI.R = R; PI.sihid = () => [tr, tr0]; PI.lapsed = () => mats.size;
+    PI.kinni = kinni; PI.vana = vana; PI.R = R; PI.sihid = () => [tr, tr0]; PI.lapsed = () => mats.size;
   }
 }
