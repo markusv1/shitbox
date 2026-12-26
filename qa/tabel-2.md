@@ -12,7 +12,7 @@
 | maketitorn | yes (replayed on 06233e7: yes, F6 gone) | Boge 390x664, Alx computer | taxi, door | yes, tower kept | F6 | 5b62aa8 |
 | leiliproov | yes | Boge 390x664, Torja computer | taxi, door | yes | F7 F8 | uks13 |
 | spaapaev | yes (replayed on 06233e7: yes, Torja computer, closed at all 8 steps, F8 gone) | Boge 390x664, Torja computer | on foot, all 8 steps | yes | F7 F8 F9 | uks13, 6e9fbcb |
-| ylemiste | yes; replayed on version 21: yes, three screens, closed after every step | Kerb 390x664, Boge computer; re-run on version 18, closed after all 7 steps: yes | taxi | yes | F10 (gone) | uks13 |
+| ylemiste | yes; replayed on version 21: yes, three screens, closed after every step; closed mid-talk and mid-game on a0f7276: all went on | Kerb 390x664, Boge computer; re-run on version 18, closed after all 7 steps: yes | taxi | yes | F10 (gone) | uks13 |
 | peidus | yes | Kerb 390x664, Boge computer; re-run on c8bff00: yes | walk to the pier | yes | F10 (gone) | 5b62aa8 |
 | pommihype | yes | Boge 390x664, Torja computer, Kerb 734x343 | on foot | yes, count kept | F8 | uks13 |
 | leiljaja | yes | Boge 390x664, Torja computer | taxi, box paid, Opel drive home | yes | F11 | 5b62aa8, 6e9fbcb |
@@ -25,7 +25,7 @@
 | trenn | yes (replayed on 06233e7, closed after all 6 steps: B1 gone) | Torja 390x664, Kerb computer | taxi, door | yes, except hide and seek (B1) | B1 F18 | 436cd4a |
 | voidusoit | yes (replayed on c8bff00: yes) | Torja 390x664, Kerb computer | taxi, race round 3 km | yes, during the countdown | none | 436cd4a |
 | ivitt | yes | Alx 390x664, Euro computer | taxi, iVitt shop, HC Gym | yes, after every step (390x664) | none | 436cd4a |
-| savisaar | yes; replayed on version 21: yes, both screens, closed after every step | Torja 390x664, Euro computer | bus driven with the Opel, taxi | yes | F20 | 6e9fbcb to 06233e7 |
+| savisaar | yes; replayed on version 21: yes, both screens, closed after every step; closed mid-talk and mid-game on a0f7276: all went on | Torja 390x664, Euro computer | bus driven with the Opel, taxi | yes | F20 | 6e9fbcb to 06233e7 |
 | pyyaalx | yes | Torja 390x664 and 734x343, Alx computer (also drunk) | harku first, drive to Harku | yes | F19 | 6e9fbcb |
 | lovi | yes; replayed on version 21: played to the end on both screens, but closing during three talks left it stuck (F34, F35; third fixed on 2eb7bb1); replayed on a0f7276: yes, both screens, F34 and F35 gone, closed during talks and games | Kerb 390x664, Torja computer (from a new game on 06233e7) | drives to 4 homes and the bar, taxi | yes, after all 9 steps | F22 | 06233e7 |
 
@@ -34,9 +34,9 @@
 | ylevaatus | **yes** (on version 21; sticker, +60 €) | Torja 390x664, Kerb computer, Vargas 734x343 | Volvo drives, 4 parts into the boot, return drive, inspector | yes, at every step and while in the Volvo | F30, F31 | 2e9e4dea |
 | taksojuht | **yes** (on version 21; all 4 customers delivered and paid, 44,70 and 45,90 €) | Boge 390x664, Euro computer | two full taxi shifts | yes, during a ride | F31 F33 | 2e9e4dea |
 
-| uksemees | yes; replayed on version 21: yes, both screens, closed after every step, F36 | Kerb 390x664, Boge computer | taxi, trail on foot, door bought and carried | yes, after every step | F29 | 06233e7 |
+| uksemees | yes; replayed on version 21: yes, both screens, closed after every step, F36; closed mid-talk and mid-game on a0f7276: all went on | Kerb 390x664, Boge computer | taxi, trail on foot, door bought and carried | yes, after every step | F29 | 06233e7 |
 
-Open: mid-talk closes in savisaar, uksemees, ylemiste. Second runs of changed missions: all done. Rides, shops and bars are with another tester (QA 5).
+Open: nothing. Second runs of changed missions: all done. Rides, shops and bars are with another tester (QA 5).
 
 ## Faults (none blocks a mission)
 
@@ -96,3 +96,6 @@ Not covered: scooter and stranger's car were not taken from scratch at 1200x700;
 - F39: lovi, redoing a part after closing pays its points again (arm wrestling, dance, hanging the lion, last-round game).
 - F40 (from code, seen once): lovi "ring", close during the first "Anna" talk: the phone photo "laud" is never taken and the drink step is skipped.
 - F41 (cosmetic): taararetk, close after "Võta kast" or during the chase: the old man does not come back; the mission still goes on.
+- F42: ylemiste shouting, close while a shout line plays: the round is not counted but its points stay, repeatable (au 770, max 560); changes score and verdict money. ylemiste.js:103-104.
+- F43: ylemiste bridge jump, close in the 0.3 s after the splash: jump again, +120 again. ylemiste.js:46,55,57.
+- F36 still on a0f7276.
