@@ -60,7 +60,7 @@
       tick(dt) {
         dt = Math.min(dt, .1); const s = G.S; if (S0 !== s) algab(); const d = s.drunk, vees = !W.ilm && !P.f && !P.car && !P.sc && !!W.vees(P.p.x, P.p.y, P.p.z), taga = !!s.politsei?.taga, kusi = varu.nupud?.kusi ?? 0, r = P.f?.r, saun = !!r && SAUN.test(`${r.id} ${r.room || ''}`);
         // stress: being sober or bored pushes only up to the middle, by itself it sinks back there; above that it is the bladder, the police and blows
-        let st = 0; const piir = d < 3 ? 50 : 30; if (kusi > 90) st += .4; if (taga) st += .8; if (!st) st = s.stress < piir ? d < 3 ? .06 : .02 : s.stress > piir + 1 ? -.06 : 0; if (Sound.playing) st -= .22; if (varu.nupud?.kuseb) st -= 5; if (saun) { st -= 2.5; ravi(dt * .8); } if (P.sc?.iste) st -= .7; if (vees) st -= .5; lisaS(st * dt);
+        let st = 0; const piir = d < 3 ? 50 : 30; if (kusi > 90 && !(window.TASE && P.car)) st += .4; /* level 5: on a long drive a full bladder does not knock him out, at worst the seat gets wet */ if (taga) st += .8; if (!st) st = s.stress < piir ? d < 3 ? .06 : .02 : s.stress > piir + 1 ? -.06 : 0; if (Sound.playing) st -= .22; if (varu.nupud?.kuseb) st -= 5; if (saun) { st -= 2.5; ravi(dt * .8); } if (P.sc?.iste) st -= .7; if (vees) st -= .5; lisaS(st * dt);
         const jn = s.joodud || 0, ln = s.kaklus?.n || 0; if (jn > joodud) lisaS(-14 * (jn - joodud)); if (ln > loodud) lisaS(-6); joodud = jn; loodud = ln; vihjed(kusi, dt);
         if (d < 5) { if ((kaineT -= dt) < 0) { kaineT = rnd(70, 130); if (!lugu() && !P.sc && !varu.seltskond?.vaikne && (varu.jutupaus?.vaba() ?? true)) say(P, uus(s.stress > 45 && Math.random() < .5 ? 'igav' : 'kaine'), 3); } } else kaineT = 45;
         // health: slow healing, falls, blows, crashes, cold water
