@@ -10,7 +10,7 @@
   })();
   const PALJAS = 'linn' + W.sona(''); // the key of a plain material: the core's bridges
   const uMyra = { value: myra }, uMarg = { value: new T.Vector2() }, col = () => ({ value: new T.Color() }), vec = () => ({ value: new T.Vector3(0, 1, 0) });
-  const TV = { ...TAE, uMyra, uKelm: vec(), uKuu: vec(), uKuuV: { value: 0 }, uHelk: col(), uPilvH: col(), uPilvT: col(), uPilv: { value: 0 }, uNihe: { value: new T.Vector2() }, uUduT: { value: 0 }, uPohi: { value: .4 } };
+  const TV = { ...TAE, uKerge: U.uKerge, uMyra, uKelm: vec(), uKuu: vec(), uKuuV: { value: 0 }, uHelk: col(), uPilvH: col(), uPilvT: col(), uPilv: { value: 0 }, uNihe: { value: new T.Vector2() }, uUduT: { value: 0 }, uPohi: { value: .4 } };
 
   // ---------- wet and white: added to the cheap materials of the city. maa: lies on the ground, else a roof, which only gets snow
   const SEES = new WeakSet(), PEAL = 'uniform sampler2D uTvMyra; uniform vec2 uMarg; uniform vec3 uTvAlla, uTvYles;';
@@ -24,8 +24,11 @@
 
   // ---------- the dome: the same single call as before, with clouds, a moon with its phase and the glow on the side of the sun
   const PILV = 'uniform sampler2D uMyra; uniform float uPilv; uniform vec2 uNihe; float pilve(vec2 q) { return texture2D(uMyra, q * .052 + uNihe).r * .72 + texture2D(uMyra, q * .19 + uNihe * 1.7).g * .28; } vec2 pq(vec3 s) { return s.xz / (s.y + .13); } float kate(float n) { return smoothstep(.86 - uPilv * .8, 1.12 - uPilv * .8, n); }';
-  const TAEVAS = PILV + `varying vec3 vS; uniform vec3 uAlla, uYles, uPaike, uKelm, uKuu, uHelk, uPilvH, uPilvT; uniform float uPv, uKuuV, uUduT, uPohi;
-void main() { vec3 s = normalize(vS); float y = max(s.y, 0.); vec3 c = mix(uAlla, uYles, 1. - exp(-y * 3.4)); vec2 h = normalize(s.xz + 1e-5); float d = dot(s, uKelm), az = max(dot(h, normalize(uKelm.xz + 1e-5)), 0.); c += uHelk * (pow(az, 2.5) * exp(-y * 4.5) + pow(max(d, 0.), 24.) * .5);
+  const TAEVAS = PILV + `varying vec3 vS; uniform vec3 uAlla, uYles, uPaike, uKelm, uKuu, uHelk, uPilvH, uPilvT; uniform float uPv, uKuuV, uUduT, uPohi, uKerge;
+void main() { vec3 s = normalize(vS); float y = max(s.y, 0.); vec3 c = mix(uAlla, uYles, 1. - exp(-y * 3.4));
+ if (uKerge > .5 && uKuuV < .004) { if (s.y > .004) { float n = texture2D(uMyra, pq(s) * .052 + uNihe).r * .72 + .14; c = mix(c, mix(uPilvT, uPilvH, .6), kate(n) * smoothstep(.004, .13, s.y) * .92); c += vec3(1., .86, .62) * smoothstep(.9994, .9998, dot(s, uKelm)) * 2. * uPv; } else c = uAlla * (1. - uPohi * smoothstep(0., .22, -s.y)); gl_FragColor = vec4(mix(c, uAlla, uUduT * (1. - y * .35)), 1.);
+#include <colorspace_fragment>
+ return; } vec2 h = normalize(s.xz + 1e-5); float d = dot(s, uKelm), az = max(dot(h, normalize(uKelm.xz + 1e-5)), 0.); c += uHelk * (pow(az, 2.5) * exp(-y * 4.5) + pow(max(d, 0.), 24.) * .5);
  float k = 0.; vec3 pv = vec3(0.); if (s.y > .004) { vec2 q = pq(s); float n = pilve(q); k = kate(n) * smoothstep(.004, .13, s.y); float v = clamp(.5 + (n - texture2D(uMyra, (q + normalize(uKelm.xz + 1e-5) * .7) * .052 + uNihe).r) * 2.2, 0., 1.); pv = mix(uPilvT, uPilvH, v) + uHelk * az * .45 * (1. - y); }
  c += mix(vec3(1., .42, .14), vec3(1., .86, .62), smoothstep(-.01, .16, uKelm.y)) * (smoothstep(.99985, .99992, d) * 2.4 + pow(max(d, 0.), 260.) * .22 + pow(max(d, 0.), 1500.) * .35) * uPv * (1. - k * .93);
  float m = dot(s, uKuu); if (m > .9995 && uKuuV > .004) { vec3 p = (s - uKuu * m) / .0185; float r2 = dot(p, p); if (r2 < 1.) { float hele = smoothstep(-.02, .22, dot(p - uKuu * sqrt(1. - r2), uKelm)), laik = texture2D(uMyra, vec2(dot(p, normalize(cross(uKuu, vec3(0., 1., 0.)))), p.y) * .11 + .37).r; c += vec3(.98, .95, .86) * hele * mix(.95, .42, smoothstep(.42, .66, laik)) * smoothstep(1., .9, r2) * uKuuV * (1. - k * .85); } }
