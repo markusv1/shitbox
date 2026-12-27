@@ -12,9 +12,11 @@
     // ---------- where. In Tallinn only places everybody knows, in the other towns every handmade one that is no church, grave or memorial
     const TUNTUD = new Set('teletorn laululava kadriorg president toompea superministeerium viru kaubamaja stockmann linnahall lennusadam kumu noblessner baltijaam estonia kolmlovi sikupilli ylemiste kristiine rocca maiasmokk hotellviru loomaaed kalevipoeg glehniloss kiek linnamyyr margareeta katariina raekoja telliskivi stroomi pirita_rand hcgym t1 solaris depoo jaamaturg tornimae rotermann arsenal mustamaekeskus magistral'.split(' '));
     const VAIKNE = /kirik|kalmist|mälest|memor|kabel|sammas|haud|surnu|KGB|kong|laagr/i, tuntud = k => k.nimi && (TUNTUD.has(k.id) || window.TASE && !window.TASE.tallinnas(k.x, k.z) && !VAIKNE.test(k.nimi));
+    // no car gets to these
+    const JALGSI = new Set(['narva_linnus', 'narva_pohjaou', 'mannikjarve_raba', 'mohni_tuletorn', 'tolkuse_raba', 'viru_raba_torn']);
     // a known place min to max metres from (x, z); its spot is on the road when it has one
     function koht(min, max, x0 = P.p.x, z0 = P.p.z) {
-      const l = W.meta.kohad.filter(k => tuntud(k) && !W.puudub(k.x, k.z)).map(k => { const [x, z] = k.takso || [k.x, k.z]; return { k, x, z, d: H(x - x0, z - z0) }; }).filter(q => q.d >= min && q.d <= max);
+      const l = W.meta.kohad.filter(k => tuntud(k) && !JALGSI.has(k.id) && !W.puudub(k.x, k.z)).map(k => { const [x, z] = k.takso || [k.x, k.z]; return { k, x, z, d: H(x - x0, z - z0) }; }).filter(q => q.d >= min && q.d <= max);
       return l.length ? pick(l) : null;
     }
     const nimi = k => k.nimi.split(',')[0];
