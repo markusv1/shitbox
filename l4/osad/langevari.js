@@ -32,7 +32,7 @@ Osa(G => {
   }
 
   // ---------- the jump
-  const lubatud = () => { const F = LE()?.F; return !L && F && !F.maas && !F.viga && !F.lahkub && !LE().kasi && !(F.pysti > 0) && !G.varu.kastmine?.kaib && !G.siire && globalThis.Langevarjud && F.h > MIN; };
+  const lubatud = () => { const F = LE()?.F; return !L && F && !F.ball && !F.maas && !F.viga && !F.lahkub && !LE().kasi && !(F.pysti > 0) && !G.varu.kastmine?.kaib && !G.siire && globalThis.Langevarjud && F.h > MIN; };
   function hyppa() {
     if (!lubatud()) return false; const F = LE().F, c = F.c, id = c.id, kodus = !!LE().KODU[id], v = F.V ? F.V.clone() : V(Math.sin(c.face) * c.s, 0, Math.cos(c.face) * c.s), h = H(v.x, v.z), a = h > 3 ? Math.atan2(v.x, v.z) : c.face; F.warp = 1;
     if (koopia) scene.remove(koopia.g); { const g = new T.Group(); c.g.updateMatrixWorld(true); const k = c.g.clone(true); k.position.set(0, 0, 0); k.visible = true; g.add(k); g.position.copy(c.g.position); scene.add(g); if (v.length() > 160) v.setLength(160); koopia = { g, v: v.clone(), t: 0 }; }
