@@ -21,7 +21,7 @@ Osa(G => {
     id: 'pudelisara', start() { k = 0; }, cont() { k = 0; },
     tick(dt) {
       const L = G.varu.lennukid; if (!L) return; const c = L.auto('laudurlennuk'), K = L.KODU.laudurlennuk, x = c ? c.p.x : K[0], z = c ? c.p.z : K[1], C = G.cam.position, d = H(x - C.x, z - C.z);
-      const on = !G.W.ilm && d < KAUGUS && !(c && (c.lend || (P.car && G.car === c))); k = clamp(k + (on ? dt : -dt) * .8, 0, 1); if (k <= 0) { if (g) g.visible = false; return; }
+      const on = !G.W.ilm && d < KAUGUS && !(c && (c.lend || c.tuleb || (P.car && G.car === c))); k = clamp(k + (on ? dt : -dt) * .8, 0, 1); if (k <= 0) { if (g) g.visible = false; return; }
       if (!g) loo(); g.visible = true; g.position.set(x, G.W.puudub(x, z) ? G.varu.ohust?.maa(x, z) || 0 : c ? c.p.y : G.W.ground(x, z), z); uT.value = (uT.value + dt) % 7540; uK.value = k * clamp((KAUGUS - d) / 3000, 0, 1); uL.value = H(d, C.y - g.position.y);
     }
   };
