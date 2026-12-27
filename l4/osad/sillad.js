@@ -140,7 +140,7 @@
     id: 'sillad',
     tile(t) {
       const v = { x: t.x, y: 0, z: t.z, a: 0, c: 1, s: 0, kast: new W.Vork(8), pind: new W.Vork(8), tegud: [], istmed: [], uksed: [], trepid: [], tiksud: [], inimesed: [], valgusd: [], rad: 0, koht: 'sillad' }, k = t.i + '_' + t.j, tab = new Map((SILD[k] || []).map(e => [e[0], e])), z = { t, v, l: [], b: [[], [], [], []] }, p = G.P.p;
-      t.r.forEach((r, i) => { if (r.lvl > 0) { const fn = kuju(t, v, r, tab.get(i)); if (fn) z.l.push(fn); } }); for (const u of TORUD.get(k) || []) z.l.push(() => toru(t, v, u)); if (SYGAV && AUKE.has(k)) z.l.push(() => lammuta(t, AUKE.get(k))); for (const l of KANAL[k] || []) z.l.push(() => kanal(t, v, l)); z.l.push(() => klint(t)); W.lahedal.add(v);
+      t.r.forEach((r, i) => { if (r.lvl > 0 && !(window.TASE && k == '768_-7') /* the bridge of Narva is its own: l5/osad/narva_sild.js */) { const fn = kuju(t, v, r, tab.get(i)); if (fn) z.l.push(fn); } }); for (const u of TORUD.get(k) || []) z.l.push(() => toru(t, v, u)); if (SYGAV && AUKE.has(k)) z.l.push(() => lammuta(t, AUKE.get(k))); for (const l of KANAL[k] || []) z.l.push(() => kanal(t, v, l)); z.l.push(() => klint(t)); W.lahedal.add(v);
       // near the player at once, further away a little in each picture
       if (!teen(z, Math.hypot(t.x + 128 - p.x, t.z + 128 - p.z) < 330 ? 1e9 : 1.5, G)) OOTEL.push(z); return v;
     },

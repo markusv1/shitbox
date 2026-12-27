@@ -151,6 +151,7 @@ window.TABEL_KAVA[4] = [
   ['lada', 'too kerb autole laudurit']
 ];
 window.TABEL_KAVA[5] = [
+  ['narva_sild', 'Peata Putin Narva sillal'],
   ['parnu_dresscode', 'Rüütli dresscode'],
   ['parnu_hommik', 'Kus on auto, paat ja üks king'],
   ['parnu_kadunud', 'Kadunud sõber'],
