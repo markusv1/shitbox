@@ -3,6 +3,10 @@
  "sissejuhatus": "See on testversioon, mitte päris mäng. Sees on kogu mäng, levelid 1 kuni 5. Alguses on kõik nagu päris mängus, uued asjad lülitad pausi alt ise sisse.",
  "uus": [
   [
+   "Versioon 36: kehv läpakas",
+   "Kui pilt jääb aeglaseks, teeb mäng ise pildi lihtsamaks ja läheb palju kiiremaks. Paus, graafika, Kerge pilt: Ise, Sees või Väljas."
+  ],
+  [
    "Versioon 35: auastmed ja hoog",
    "Level 4 ja 5: tee ülesandeid ja tõuse auastmes, uus auaste annab raha ja kõrgematel saad midagi selga. Järgmine ülesanne 8 minuti sees maksab x1,5, x2, x2,5, x3. Auaste on ka Edetabelis."
   ],
