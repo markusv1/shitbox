@@ -1,4 +1,11 @@
 // All sound is synthesised. Three original tracks play from the speakers.
+// one volume for everything that sounds: every AudioContext of the game, wherever it is made, gets the speakers behind this gain
+const Haal = (() => {
+  let v = .5; try { const s = localStorage.getItem('shitbox.haal'); if (s !== null && +s >= 0 && +s <= 1) v = +s; } catch { }
+  const A = window.AudioContext || window.webkitAudioContext, koik = []; let p = A?.prototype, d; while (p && !(d = Object.getOwnPropertyDescriptor(p, 'destination'))) p = Object.getPrototypeOf(p);
+  if (d) Object.defineProperty(A.prototype, 'destination', { configurable: true, get() { if (!this.haal) { this.haal = this.createGain(); this.haal.gain.value = v; this.haal.connect(d.get.call(this)); koik.push(this.haal); } return this.haal; } });
+  return { get v() { return v; }, set(x) { v = Math.max(0, Math.min(1, x)); for (const g of koik) g.gain.value = v; try { localStorage.setItem('shitbox.haal', v); } catch { } } };
+})();
 const Sound = (() => {
   // everything the game plays is a fifth quieter (the owner's wish), whichever file makes the sound: the way out of every AudioContext goes through one gain. Only the shot of the rifle takes the real way out (ac.otse).
   for (const A of new Set([globalThis.AudioContext, globalThis.webkitAudioContext])) { if (!A?.prototype) continue; let p = A.prototype, d; while (p && !(d = Object.getOwnPropertyDescriptor(p, 'destination'))) p = Object.getPrototypeOf(p); if (!d?.get || d.get.vaigi) continue; const get = function () { let g = this.valjund; if (!g) { const o = d.get.call(this); Object.defineProperty(this, 'otse', { value: o }); Object.defineProperty(this, 'valjund', { value: g = this.createGain() }); g.gain.value = .8; g.connect(o); } return g; }; get.vaigi = 1; Object.defineProperty(A.prototype, 'destination', { get, configurable: true }); }

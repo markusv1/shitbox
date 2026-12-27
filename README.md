@@ -68,6 +68,5 @@ Oma arvutis proovimiseks: `python3 -m http.server 8000` ja ava http://localhost:
 
 - Kaardiandmed © OpenStreetMap contributors (ODbL, https://www.openstreetmap.org/copyright), detsember 2026
 - Maa- ja Ruumiamet, Eesti topograafia andmekogu ja kõrgusmudel, detsember 2026 (avaandmete litsents); ehitisregister, detsember 2026
-- Taevaskoja kant (`l5/lisa`): Overture Maps Foundation (ODbL, sees OpenStreetMapi andmed), kõrgused Terrain Tiles (AWS Open Data, Mapzen)
 
 Failid kaustades `l4/andmed` ja `l5/andmed` ning repos `retardi-o/shitbox-2` on osaliselt tehtud OpenStreetMapi andmetest ja neid jagame samuti ODbL litsentsi all. Kaarti ei muudeta käsitsi: skriptid on kaustas `tools/l4/andmed`, uuesti tegemise juhend on seal failis `LOEMIND.md`.

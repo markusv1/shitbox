@@ -208,7 +208,7 @@ Lugu(G => {
       if (k.s == 2) { P.kiirus = .85; if (liigub && !P.car) { G.cv.yaw += dt * .11 * (1 + sin(t * .7)); if ((viltuT += dt) > 9) { viltuT = 0; hyyd(['käru tahab vasakule, nagu Kerbi joonlaud', 'ära võitle temaga, räägi temaga', 'ratas karjub terve Ropka peale']); } } }
     },
     opts(l) {
-      if (M.opts(l)) return; const k = o().karu; if (!k || P.car || W.tuba) return; if (!k.s) return tagasipaati(l);
+      if (M.opts(l)) return; const k = o().karu; if (!k || P.car || W.tuba) return; if (!k.s) return tagasipaati(l); if (k.s > 2) return;
       if (k.s == 1) { const [x, z] = teel(k.d); if (hypot(P.p.x - x, P.p.z - z) < 2.6) l.unshift(op('tp_haara', 'Haara käru', () => { if (!k.n) { k.n = 1; k.d = min(TL[TEE.length - 1], k.d + 9); G.fx('slap'); toast('libises käest, ratas keeras', 'bad'); hyyd(['sa lasid käru minema', 'käru 1, sina 0']); } else { k.s = 2; G.fx('hit'); add(20, 'püüdsid käru kinni'); } G.save(); })); else if (hypot(P.p.x - x, P.p.z - z) > 90) l.unshift(op('tp_jarele', 'Jookse käru juurde', () => G.kiirsoit(x - 4, z)?.then(() => { if (P.car) G.autost(); }))); }
       else if (hypot(P.p.x - 118780, P.p.z - 115360) < 8) l.unshift(op('tp_tyhjaks', 'Tõsta käru tühjaks', () => { k.s = 3; karuM = ara(karuM); P.kiirus = 1; G.fx('hit'); M.jutt([['habe', 'käru jäi ellu. kahjuks'], ['P', 'nüüd see kõik paati. kuus kotti']]); G.save(); }));
       else if (hypot(P.p.x - KAI[0], P.p.z - KAI[1]) > 90) l.push(op('tp_lykka', 'Lükka käru kohe kaile', () => G.kiirsoit(118772, 115357)?.then(() => { if (P.car) G.autost(); })));
