@@ -1,4 +1,11 @@
 // All sound is synthesised. Three original tracks play from the speakers.
+// one volume for everything that sounds: every AudioContext of the game, wherever it is made, gets the speakers behind this gain
+const Haal = (() => {
+  let v = .5; try { const s = localStorage.getItem('shitbox.haal'); if (s !== null && +s >= 0 && +s <= 1) v = +s; } catch { }
+  const A = window.AudioContext || window.webkitAudioContext, koik = []; let p = A?.prototype, d; while (p && !(d = Object.getOwnPropertyDescriptor(p, 'destination'))) p = Object.getPrototypeOf(p);
+  if (d) Object.defineProperty(A.prototype, 'destination', { configurable: true, get() { if (!this.haal) { this.haal = this.createGain(); this.haal.gain.value = v; this.haal.connect(d.get.call(this)); koik.push(this.haal); } return this.haal; } });
+  return { get v() { return v; }, set(x) { v = Math.max(0, Math.min(1, x)); for (const g of koik) g.gain.value = v; try { localStorage.setItem('shitbox.haal', v); } catch { } } };
+})();
 const Sound = (() => {
   let ac, master, music, lp, noiseBuf, track = -1, step = 0, next = 0, muted = false, piss, engine, rotor, ufo = null;
   const mtof = m => 440 * 2 ** ((m - 69) / 12);
