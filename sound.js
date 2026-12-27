@@ -31,7 +31,9 @@ const Sound = (() => {
     nextTrack() { init(); track = track + 1 >= T.length ? -1 : track + 1; step = 0; next = ac ? ac.currentTime + .05 : 0; }, stop() { track = -1; },
     toggleMute() { muted = !muted; if (ac) master.gain.value = muted ? 0 : .7; return muted; }, suspend() { ac?.suspend(); }, resume() { ac?.resume(); },
     update(vol, open) { if (!ac) return; set(music.gain, track < 0 ? 0 : vol); set(lp.frequency, open ? 16000 : 650); if (track >= 0) { if (next < ac.currentTime - .5) next = ac.currentTime; while (next < ac.currentTime + .15) { T[track].play(step++, next); next += 15 / T[track].bpm; } } },
-    loops(p, e, h) { if (!ac) return; set(piss.g.gain, p ? .13 : 0); set(engine.g.gain, e === null ? 0 : .07); if (e !== null) set(engine.o.frequency, 34 + Math.abs(e) * 9); set(rotor.g.gain, h ? .9 : 0); if (h) set(rotor.l.frequency, 9 + h * 9); },
+    // a squeeze box: pulled open (1) up the chord, pushed together (0) down
+    lootspill(ava) { if (!ac || ac.state !== 'running') return; const t = ac.currentTime, l = ava ? [57, 61, 64, 69] : [64, 61, 57, 52]; l.forEach((n, i) => { for (const k of [1, 1.007]) tone('sawtooth', mtof(n) * k, mtof(n) * k * (ava ? 1.02 : .97), .3, .07, t + i * .13, master, .04); }); },
+    loops(p, e, h) { if (!ac) return; set(piss.g.gain, p ? .13 : 0); set(engine.g.gain, e === null ? 0 : .07); if (e !== null) set(engine.o.frequency, 34 + Math.min(90, Math.abs(e)) * 9); set(rotor.g.gain, h ? .9 : 0); if (h) set(rotor.l.frequency, 9 + h * 9); },
     snore(v) { if (!ac || ac.state !== 'running') return; const t = ac.currentTime, g = ac.createGain(); g.gain.value = v; g.connect(master); for (let i = 0; i < 26; i++) tone('sawtooth', 62 + i * 1.6 + (i % 2) * 14, 55, .07, .85, t + i * .046, g); noise(350, 1.2, 1, t, g, 'lowpass'); tone('sine', 900, 380, .9, .22, t + 1.5, g, .2); noise(2200, .8, .3, t + 1.5, g, 'bandpass'); },
     // a flying saucer: k 0 silence .. 1, v how fast it goes 0..1
     // jet engines: a wide rumble and a thin whistle above it; liik 0 a plane, 1 a car with wings (a rattling propeller), 2 a rocket

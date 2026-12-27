@@ -1,7 +1,19 @@
 {
- "nimi": "lennukid ja Boge Siga",
+ "nimi": "langevarjud, uus lendamine ja Boge Siga",
  "sissejuhatus": "See on testversioon, mitte päris mäng. Sees on kogu mäng, levelid 1 kuni 5, ja kõik uus, mida päris mängus veel ei ole.",
  "uus": [
+  [
+   "Langevarjuhüpe",
+   "Lenda üle 150 meetri ja vajuta „Hüppa langevarjuga“. Igal poisil on oma vari: Torjal trussikud, Kerbil kaabu, Kakil 69 eurot, Alxil ema rinnahoidja, Bogel tekk ja padi, Gregil kilekott."
+  ],
+  [
+   "Uus lendamine",
+   "Lennukid, Opel ja pudel lendavad nagu päriselt: aeglaselt pööravad järsult, kiirelt laialt. Saab keerata surmasõlme ja tünni, nupp „Tee trikk“ või T. Klapid hoiavad aeglaselt õhus."
+  ],
+  [
+   "Osta lisakootor",
+   "Samas töökojas, kui tiivad on küljes. Opelile kaks suurt Longero purki tiibade alla või üks katusele, Kerbi Ladale ja Sivikule lisasigaretid. Gaasi andes suurem leek ja rohkem suitsu."
+  ],
   [
    "Auto kutsumine missiooni ajal",
    "Opeli ja teised autod saab nüüd telefonist kutsuda ka siis, kui ülesanne on pooleli. Toas olles mine enne õue."
@@ -16,11 +28,11 @@
   ],
   [
    "Kerbi Sivik",
-   "Lendab ka üle terve Eesti ja valab laudurit nagu lennukid."
+   "Lendab ka üle terve Eesti ja valab laudurit nagu lennukid. Suitseb nüüd ka õhus."
   ],
   [
    "Hiigellaudur",
-   "Lennujaamas, Laudur Airwaysi angaari taga, seisab tohutu Lauduri pudel. Suur kuldne sära näitab, kus see on. Roni sisse, lendab 5000 km/h."
+   "Lennujaamas, Laudur Airwaysi angaari taga, seisab tohutu Lauduri pudel. Suur kuldne sära näitab, kus see on. Roni sisse, lendab 25 000 km/h."
   ],
   [
    "Vala linnale laudurit",
@@ -36,7 +48,7 @@
   ],
   [
    "Lendav Opel",
-   "Kutsu Opel lennujaama töökotta ja keevita tiivad külge. Ühel tiival Longero, teisel Laudur."
+   "Kutsu Opel lennujaama töökotta ja keevita katusele tiivad. Maa peal on need lõõtsana kokku volditud. Võta hoog 100 km/h, vajuta LENDA ja tiivad tulevad lahti. Kuni 5000 km/h."
   ],
   [
    "Kerbi raamatulennuk",

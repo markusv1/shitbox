@@ -60,7 +60,7 @@ Osa(G => {
   return {
     id: 'ohust', seesKa: 1, fresh: () => ({}), start() { margid.length = 0; valja(); }, cont() { valja(); },
     tick() {
-      const c = P.car && G.car.lend && !W.ilm ? G.car : null; if (!c) { shit?.forEach(o => { o.visible = false; }); return valja(); } kaart(); if (!Kd || !D) return; const g = maa(c.p.x, c.p.z), h = c.p.y - (W.on(c.p.x, c.p.z) ? Math.min(g, W.ground(c.p.x, c.p.z)) : g); k = clamp((h - 40) / 260, 0, 1); if (h < 36) return valja();
+      const c = W.ilm ? null : P.lend?.vari || (P.car && G.car.lend ? G.car : null); /* the plane, or the man under a parachute */ if (!c) { shit?.forEach(o => { o.visible = false; }); return valja(); } kaart(); if (!Kd || !D) return; const g = maa(c.p.x, c.p.z), h = c.p.y - (W.on(c.p.x, c.p.z) ? Math.min(g, W.ground(c.p.x, c.p.z)) : g); k = clamp((h - 40) / 260, 0, 1); if (h < 36) return valja();
       if (!suur) alus(); if (!sees1) { sees1 = true; vana.lahi = W.NAGU.lahi; vana.kaugus = W.NAGU.kaugus > 700 ? 640 : W.NAGU.kaugus; }
       const v = Math.abs(c.s), R = v > 420 ? 16000 : 8000; if (H(c.p.x - lahiX, c.p.z - lahiZ) > lahiR * .35 || lahiR < R || lahiR > R * 1.5 && v < 330) { const e = v > 60 ? lahiR ? .3 : .15 : 0; lahiks(c.p.x + Math.sin(c.face) * R * e, c.p.z + Math.cos(c.face) * R * e, R); }
       W.NAGU.lahi = lerp(vana.lahi, 700, k); W.NAGU.kaugus = lerp(vana.kaugus, 5200, k); W.NAGU.taust = lerp(9500, 19000, clamp((h - 100) / 1500, 0, 1)); G.cam.far = lerp(1400, 3200, k); W.peatu = v > 330 || h > 2600; for (const m of [suur.m, suur.vesi, lahi.m]) m.visible = true; majad.visible = majad.count > 0; shitbox(c);
