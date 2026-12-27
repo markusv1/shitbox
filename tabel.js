@@ -90,6 +90,7 @@ window.Tabel = (() => {
   const senine = () => !D.esimene && LEVELID.some(l => D.tehtud[l]?.length || D.punktid[l]);
   function vali(n) {
     document.activeElement?.blur?.(); const k = voti(n); D.kes = n; D.nimed[k] ||= tyhi(n);
+    const e = D.nimed[D.esimene]; if (e && D.esimene != k && !D.laud[D.esimene] && !LEVELID.some(l => e.tehtud[l]?.length || e.punktid[l])) D.esimene = null; // a wrong first tap: nothing done, nothing sent
     if (!D.esimene) { D.esimene = k; D.nimed[k] = { nimi: n, ...liida(D.nimed[k], D) }; }
     ootel = Date.now() + 5000; kordi = 0; salvesta(); vaade = [['tabel']]; joonista(true); hiljem(5000);
   }
