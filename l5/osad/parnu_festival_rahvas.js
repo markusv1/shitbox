@@ -23,7 +23,7 @@
       dj: true, djKuju(on) { api.dj = on !== false; }
     };
     // viin ja saia: oma asjad kätte
-    G.item.festival_pits ||= { n: 'pits viina', joob: 10, make: () => { const g = new T.Group(); G.mesh(G.cyl(.035, .025, .09, 8), G.mat(0xdfeef4), 0, .02, 0, g); return g; } };
+    G.item.festival_pits ||= { n: 'pits viina', yks: 1, joob: 10, make: () => { const g = new T.Group(); G.mesh(G.cyl(.035, .025, .09, 8), G.mat(0xdfeef4), 0, .02, 0, g); return g; } };
     G.item.festival_saia ||= { n: 'saia', sook: 1, make: () => { const g = new T.Group(); G.mesh(G.cyl(.05, .05, .2, 7), G.mat(0xd8a45a), 0, .02, 0, g).rotation.z = PI / 2; G.mesh(G.cyl(.028, .028, .25, 6), G.mat(0x8a3a2a), 0, .06, 0, g).rotation.z = PI / 2; return g; } };
 
     // ---------- rahvas
