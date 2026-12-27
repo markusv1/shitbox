@@ -43,7 +43,7 @@
   }, more = {}; // more: what the tests may use from the sections below
   const PITSID = ['Pitsid', [['prapla', 'pitsid ununesid, sõida Rapla poodi'], ['pkoju', 'too pitsid koju lauale']], 1], OWN1 = { boge: PITSID, habe: PITSID }; // the two who drove to Rapla
   let MAIN, SIDE, TODO, juht; function setTodo() { const f = c => c.filter(q => q[2] != who).map(([n, t]) => [n, t.filter(q => q[2] != who)]); MAIN = f(MAIN0); MAIN.splice(2, 0, ...[OWN0[who], OWN1[who]].filter(Boolean)); SIDE = f(SIDE0); TODO = [...MAIN, ...SIDE].flatMap(c => c[1]).concat([['opel', 'sõida Opel järve']]); } setTodo();
-  const kirja = k => typeof Tabel != 'undefined' && Tabel.tehtud(1, k.toLowerCase()), punktid = () => typeof Tabel != 'undefined' && Tabel.punktid(1, S.score);
+  const kirja = (k, vana) => typeof Tabel != 'undefined' && Tabel.tehtud(1, k.toLowerCase(), vana), punktid = vana => typeof Tabel != 'undefined' && Tabel.punktid(1, S.score, S, vana); // vana: out of a continued save
   const doneN = () => TODO.filter(([k]) => S.done[k]).length, pct = () => Math.round(doneN() / TODO.length * 100), mainDone = () => MAIN.every(c => c[1].every(([k]) => S.done[k]));
   const LIVE = { lihaj: () => ` (${S.li?.eat.length || 0}/4)`, sein: () => ` (${thief.ld || 0}/3)`, euro: () => ` (${euro.n || 0}/5)`, habe: () => habe.want.length < 3 ? ` (veel ${wants()})` : '' }, opelTxt = () => S.opel < 2 ? 'oota, keegi tuleb' : crew.some(g => g.pt != 'sees') ? `kutsu kõik autosse (${crew.filter(g => g.pt == 'sees').length}/${crew.length})` : P.car ? 'sõida auto järve' : 'istu rooli';
   function drawTodo() {
@@ -1097,7 +1097,7 @@
   }
   function cont() {
     const d = Salv.get(); if (!d) return; if (Salv.mujale(1)) return;
-    setWho(d.who); start(!!d.S.endless); $('toasts').replaceChildren(); Object.assign(S, Salv.mix(fresh(), d.S), { mode: 'play' }); for (const k of ['li', 'ars', 'pits']) if (!Salv.obj(S[k])) S[k] = null; if (S.li) S.li = Salv.mix({ n: 0, ok: 0, eat: [] }, S.li); if (!ITEM[S.hand]) S.hand = null; for (const i in S.bag) if (!ITEM[i] || !(S.bag[i] > 0)) delete S.bag[i]; if (S.quest && !(S.quest.k in S.stats)) S.quest = null; P.limp = d.lk || 0;
+    setWho(d.who); start(!!d.S.endless); $('toasts').replaceChildren(); Object.assign(S, Salv.mix(fresh(), d.S), { mode: 'play' }); S.tk = d.S.tk; punktid(true); for (const k of ['li', 'ars', 'pits']) if (!Salv.obj(S[k])) S[k] = null; if (S.li) S.li = Salv.mix({ n: 0, ok: 0, eat: [] }, S.li); if (!ITEM[S.hand]) S.hand = null; for (const i in S.bag) if (!ITEM[i] || !(S.bag[i] > 0)) delete S.bag[i]; if (S.quest && !(S.quest.k in S.stats)) S.quest = null; P.limp = d.lk || 0;
     const at = () => { if (!Salv.nums(d.p, 4)) return; const [x, y, z, a] = d.p, porand = Math.max(support(x, z, y)[0], ...boxes.filter(b => x + P.r > b.x0 && x - P.r < b.x1 && z + P.r > b.z0 && z - P.r < b.z1 && b.y1 <= y + .3).map(b => b.y1)); P.p.set(x, Math.min(y, porand + .05), z); if (lakeD(x, z) > 0 && y < .05) { P.p.y = Math.max(y, WY - 1); const kate = hits(x, P.p.y, z, P.r, P.h); if (kate && kate.y1 < 1.5) P.p.y = kate.y1 + .005; } P.face = cv.yaw = a; }; osa('koht', at);
     osa('poisid', () => { const n = Salv.mix({ want: habe.want, hits: 0, n: 0, free: true, ld: 0, soft: 0, hard: 0 }, d.npc); Object.assign(habe, { want: n.want.length ? n.want : habe.want, hits: n.hits }); Object.assign(euro, { n: n.n >= 5 ? 0 : n.n, free: n.free }); Object.assign(thief, { ld: n.ld >= 3 ? 0 : n.ld, soft: n.soft, hard: n.hard }); if (S.kast && !S.opel && !thief.off) { box.owner = thief; thief.st = 'calm'; thief.wt = 0; } });
     osa('asjad', () => { HIDE.forEach((h, i) => { if (Array.isArray(d.hide?.[i])) [h.done, h.loot] = d.hide[i]; }); list(d.found).forEach(i => found.add(i)); items.filter(e => list(d.wear).includes(e.id)).forEach(e => wear(e, true)); if (S.prop) S.big = 1e9; blurV(); gear.visible = gear.userData.strap.visible = !!S.kott; setHand(S.hand); vihtW.visible = S.hand != 'viht'; Object.assign(stock, Salv.mix(stock, d.stock)); F2(); znE.o.visible = !!d.zn; jar.visible = d.jar !== false; jarT = d.jarT || 0; for (const [k, ...q] of list(d.loose)) if (ITEM[k] && Salv.nums(q, 3)) addLoose(k, ...kaldale(k, ...q)); });
@@ -1111,7 +1111,7 @@
       if (P.p.distanceTo(car.p) < 2.6) P.p.set(car.p.x, .05, car.p.z - 2.6); });
     else if (!S.opelT && mainDone()) S.opelT = 5;
     osa('olek', () => Salv.obj(d.olek) && olekCont(d.olek, d, at)); savT = 5; savN = S.score;
-    says.forEach(q => q.el.remove()); says.length = 0; $('toasts').replaceChildren(); drawTodo(); toast('Jätkad sealt kus pooleli jäi', 'huge'); for (const k in S.done) if (S.done[k]) kirja(k); punktid(); // also what was done before the board was there
+    says.forEach(q => q.el.remove()); says.length = 0; $('toasts').replaceChildren(); drawTodo(); toast('Jätkad sealt kus pooleli jäi', 'huge'); for (const k in S.done) if (S.done[k]) kirja(k, true); // also what was done before the board was there
   }
   // what the player and the others were in the middle of: the thing in the arms, the tub, the car, who follows, Boge asleep, Poinss on his way to the roof, a blackout
   const carOk = () => !car.npc && !(car.gone > 0) && !(car.sink > 0) && (S.opel ? S.opel == 2 && (!rp.k || rp.k >= 8) : true), mallTxt = { blackout: () => S.asleep ? 'jäid magama<p>3,1 promilli</p>' : 'mällis' };

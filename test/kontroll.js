@@ -454,7 +454,7 @@ const WHO = ['habe', 'kerb', 'euro', 'vargas', 'boge'], bad = [];
   // the board: every mission a level can report is on the list of tabel-kava.js under the name the game shows, and a finished one reaches the storage
   { const tabelis = async p => { if (!await p.evaluate(() => !!window.TABEL_KAVA)) await p.addScriptTag({ url: U + 'tabel-kava.js' });
       await p.evaluate(() => { if (typeof Tabel == 'undefined') window.Tabel = { tehtud(l, id) { const t = JSON.parse(localStorage.getItem('shitbox.tabel') || '{}'); (t[l] ||= {})[id] = 1; localStorage.setItem('shitbox.tabel', JSON.stringify(t)); }, punktid() { } };
-        const f = Tabel.tehtud; window.__t = []; Tabel.tehtud = (l, id) => { __t.push(l + ':' + id); f.call(Tabel, l, id); };
+        const f = Tabel.tehtud; window.__t = []; Tabel.tehtud = (l, id, vana) => { __t.push(l + ':' + id); f.call(Tabel, l, id, vana); };
         window.puudu = (l, list) => list.filter(([id, nimi]) => !TABEL_KAVA[l].some(q => q[0] == id && (!nimi || q[1] == nimi))).map(q => q.join(' '));
         window.kirjas = (l, ...ids) => ids.filter(id => !__t.includes(l + ':' + id) || !String(localStorage.getItem('shitbox.tabel')).includes(`"${id}"`)); }); };
     await run('tabel: level 1', '#test', async p => { await tabelis(p); const r = await p.evaluate(w => { const G = game; for (const id of w) { G.S.mode = 'menu'; G.setWho(id); const x = puudu(1, G.TODO.map(([k, n]) => [k.toLowerCase(), n])); if (x.length) return id + ', nimekirjast puudu: ' + x; }

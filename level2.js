@@ -39,7 +39,7 @@
 
   // ---------- messages
   function toast(txt, cls = '') { const d = document.createElement('div'); d.className = cls; d.textContent = txt; $('toasts').prepend(d); while ($('toasts').children.length > 4) $('toasts').lastChild.remove(); setTimeout(() => d.remove(), 3200); }
-  const tm = id => !S.hop[id] && typeof Tabel != 'undefined' && Tabel.tehtud(2, id), punktid = () => typeof Tabel != 'undefined' && Tabel.punktid(2, S.score); // what the test button did does not count
+  const tm = (id, vana) => !S.hop[id] && typeof Tabel != 'undefined' && Tabel.tehtud(2, id, vana), punktid = vana => typeof Tabel != 'undefined' && Tabel.punktid(2, S.score, S, vana); // what the test button did does not count; vana: out of a continued save
   function add(n, why) { S.score = Math.max(0, S.score + n); punktid(); if (why) toast(`${n > 0 ? '+' : ''}${n}  ${why}`, n < 0 ? 'bad' : ''); }
   const says = []; function say(o, txt, t = 2.2, cls = '', y = 2.05) { if (S.mode == 'menu') return; txt = ema.said(o, txt); t = Math.max(t, 1.2 + txt.length * .05); const i = says.findIndex(s => s.o === o); if (i >= 0) { says[i].el.remove(); says.splice(i, 1); } const el = document.createElement('div'); el.className = cls; el.textContent = txt; el.style.display = 'none'; $('says').append(el); says.push({ o, el, t, y, cls }); }
   const TASK = {
@@ -403,11 +403,11 @@
   }
   function cont() {
     const d = Salv.get(); if (!d || Salv.mujale(2)) return; setWho(d.who); window.EDASI?.set('eur', d.eur ?? START_EUR); start(); $('toasts').replaceChildren(); if (!Salv.obj(d.S)) { S.euro = startEuro(); return drawTodo(); }
-    Object.assign(S, Salv.mix(fresh(), d.S), { mode: 'play', w: ALL[d.S.w] || null }); if (!INFO[S.hand]) S.hand = null; for (const i in S.bag) if (!INFO[i] || !(S.bag[i] > 0)) delete S.bag[i]; if (!TASK[S.k]) S.k = 0; const nums = (l, n) => Array.isArray(l) && l.length >= n && l.every(Number.isFinite);
+    Object.assign(S, Salv.mix(fresh(), d.S), { mode: 'play', w: ALL[d.S.w] || null }); S.tk = d.S.tk; punktid(true); if (!INFO[S.hand]) S.hand = null; for (const i in S.bag) if (!INFO[i] || !(S.bag[i] > 0)) delete S.bag[i]; if (!TASK[S.k]) S.k = 0; const nums = (l, n) => Array.isArray(l) && l.length >= n && l.every(Number.isFinite);
     osa('auto', () => { if (nums(d.car, 3)) { car.p.set(d.car[0], 0, d.car[1]); car.face = d.car[2]; } else onRoad(S.k < 4 ? 0 : S.k < 7 ? STATION - 40 : Math.max(STATION + 240, S.az || 0)); if (S.k >= 12) { if (!S.az) { S.az = car.p.z; S.k = 13; } farther(); } if (S.k == 8) onRoad(car.p.z); });
     car.s = 0; P.car = d.inCar !== false || !nums(d.p, 4) || S.k == 7 || S.k == 8 || S.k > 11; if (P.car) P.p.copy(car.p); else P.p.set(d.p[0], d.p[1] + .02, d.p[2]); P.face = cv.yaw = P.car ? car.face : d.p[3]; osa('asjad', () => { coins.forEach((c, i) => c.o.visible = d.coins?.[i] !== false); card.visible = !!d.kaart; W.update(car.p.z, true); setHand(S.hand); for (const [k, x, y, z] of list(d.loose)) if (INFO[k] && nums([x, y, z], 3)) addLoose(k, x, y, z); drawB(); });
-    osa('stseen', () => sceneCont(Salv.obj(d.kal) ? d.kal : {}, list(d.jarel))); drawTodo(); savT = 4; savN = S.score; toast('Jätkad sealt kus pooleli jäi', 'huge'); punktid();
-    if (!d.S.tabel) for (const [id, on] of [['jook', S.k >= 5], ['monsu', S.k >= 6], ['ment', S.k >= 11], ['auto', S.k >= 12], ['geg', S.k >= 16], ['voru', S.k >= 19], ['viiekad', S.coins >= coins.length]]) if (on) tm(id); // a save from before the board
+    osa('stseen', () => sceneCont(Salv.obj(d.kal) ? d.kal : {}, list(d.jarel))); drawTodo(); savT = 4; savN = S.score; toast('Jätkad sealt kus pooleli jäi', 'huge');
+    if (!d.S.tabel) for (const [id, on] of [['jook', S.k >= 5], ['monsu', S.k >= 6], ['ment', S.k >= 11], ['auto', S.k >= 12], ['geg', S.k >= 16], ['voru', S.k >= 19], ['viiekad', S.coins >= coins.length]]) if (on) tm(id, true); // a save from before the board
   }
   function sceneCont(q, jarel) {
     if (S.k < 7 && !P.car) for (const g of crew) if (jarel.includes(g.id)) { g.st = 'jarel'; const [x, z] = korval(g); g.p.set(x, support(x, z), z); g.face = P.face; }
