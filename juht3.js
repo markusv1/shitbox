@@ -52,7 +52,7 @@ const Juht3 = G => {
   }
   function votta(id) { const q = osa(id); if (!q || lopp().on() || s(id).ok) return; if (!koht(q)) return G.toast(q.todo()); G.S.siht = id; G.S.kasi = 1; oota = G.S.t; G.fx('pick'); nimekiri(); }
   function jargmine() { if (nupp.hidden || lopp().on()) return; const l = [...main().filter(teha), ...lopp().koju() ? [lopp()] : [], ...lahim(vaikesed().filter(teha)).slice(0, 3)], i = l.findIndex(q => q.id == G.S.siht); if (l.length > 1) votta(l[(i + 1) % l.length].id); }
-  nupp.addEventListener('click', () => { nupp.blur(); jargmine(); }); addEventListener('keydown', e => { if (e.code == 'KeyG' && !e.repeat && G.S.mode == 'play') jargmine(); }); $('todoMain').addEventListener('click', e => { const li = e.target.closest('[data-q]'); if (li) votta(li.dataset.q); });
+  nupp.addEventListener('click', () => { nupp.blur(); jargmine(); }); addEventListener('keydown', e => { if (e.code == 'KeyJ' && !e.repeat && G.S.mode == 'play') jargmine(); }); $('todoMain').addEventListener('click', e => { const li = e.target.closest('[data-q]'); if (li) votta(li.dataset.q); });
 
   // ---------- the list. When it does not fit, the finished ones go on one line, then away, then fewer of the others
   let votiV = '', lahedal = [], lahT = 0; const puhas = t => String(t || '').replace(/[&<]/g, c => c == '&' ? '&amp;' : '&lt;'), oli = q => { const t = TEHTUD[q.id]; return typeof t == 'function' ? t() : t || q.nimi || q.todo(); };

@@ -120,8 +120,8 @@
       start() { for (const id of ['joud', 'prisma', 'side', 'mets']) B.taida(id); const q = o(); for (const k in q) delete q[k]; Object.assign(q, { k: 0, r: 0 }); B.s.paljas = 1; seatud = null; ilma(); }, cont() { seatud = null; o().laheb = 0; ilma(o().p); },
       ok: () => !!o().ok,
       skip() { const q = o(), w = W(); B.vait(); if (!w) return; const k = q.k || 0; if (k == 6) return this.koju(); q.k = k + 1; if (q.k == 4) q.liha ||= 'hea'; if (q.k == 5) q.istub = 1; if (q.k == 6) this.labi(); tousta(); saa(); if (q.k == 1) P.p.set(-1.5, .05, 13); },
-      labi() { o().k = 6; o().istub = 0; G.S.pidu = 1; G.add(5000, 'jäid oma poissmeesteõhtul ellu'); },
-      koju() { const q = o(); if (q.laheb) return; q.laheb = 1; B.labi = 1; B.vait(); if (P.sc) tousta(); B.alasti(false); G.S.pidu = 1; Promise.resolve(G.maailm(null)).catch(e => console.error(e)).then(() => { q.ok = 1; }); },
+      labi() { o().k = 6; o().istub = 0; G.S.pidu = 1; G.tabelisse?.('poissmees'); G.add(5000, 'jäid oma poissmeesteõhtul ellu'); },
+      koju() { const q = o(); if (q.laheb) return; q.laheb = 1; B.labi = 1; B.vait(); if (P.sc) tousta(); B.alasti(false); G.S.pidu = 1; G.tabelisse?.('poissmees'); Promise.resolve(G.maailm(null)).catch(e => console.error(e)).then(() => { q.ok = 1; }); },
       opts(q) {
         const w = W(), k = o().k || 0; if (!w || seatud !== w) return;
         if (k == 1) q.unshift({ ...op('riided', 'Küsi riided tagasi', () => { o().k = 2; B.jutt([['P', 'kus mu riided on'], [1, 'vaata üles'], ['P', 'miks mu püksid LIPUMASTIS on'], [2, 'lipp käib õhtul maha, mast jäi vabaks'], [0, 'me laulsime isegi hümni']]); }), jrk: -1 });
