@@ -22,6 +22,6 @@ globalThis.Siga = () => {
   const tiivad = [-1, 1].map(q => { const k = new T.Group(), l = [[kera(q * .3, .1, .02, .34, .07, .08, 1), 0xffffff, .03]], sulg = (x, y, z, a, p, w, c) => { const f = kera(0, -p / 2, 0, w, p / 2, .018, 1); f.rotateZ(q * a); return [f.translate(q * x, y, z), c, .05]; }; for (let i = 0; i < 8; i++) l.push(sulg(.16 + i * .068, .12 + i * .008, -.02, .12 + i * .17, .42 + i * .055, .06, 0xf6f4ee)); for (let i = 0; i < 7; i++) l.push(sulg(.1 + i * .07, .12, .025, .1 + i * .15, .26 + i * .025, .055, 0xffffff)); k.add(liida(l)); k.position.set(q * .28, 1.27, .12); k.visible = false; keha.add(k); return k; });
   const pilgud = [-1, 1].map(q => { const k = new T.Group(), p = new T.Group(); k.add(liida([[kera(0, 0, 0, .085, .085, .085), 0xffffff, .02]])); p.add(liida([[kera(0, .032, .068, .036, .036, .026, 1), MUST, 0]])); k.add(p); k.userData.p = p; k.position.set(q * .15, .13, .335); k.rotation.y = q * .45; k.visible = false; pea.add(k); return k; });
   g.scale.setScalar(1.22);
-  return { g, keha, pea, loug, korvad, saba, jalad, tiivad, pilgud };
+  const M9 = { g, keha, pea, loug, korvad, saba, jalad, tiivad, pilgud }; try { window.ILUS?.siga?.(M9); } catch (e) { console.warn('siga', e); } /* the realistic one: ilus/loom.js */ return M9;
 };
 if (typeof Auto == 'function') Auto('bogesiga', () => globalThis.Siga());
