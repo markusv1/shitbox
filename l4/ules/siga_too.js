@@ -1,0 +1,1 @@
+Ules({ id: 'siga_too', nimi: 'Too ära Boge Siga', koht: [137850, 0, 143090], r: 6, todo: 'Taevaskojas kepsleb metssiga: korja metsa alt marju ja taltsuta ära', tasu: 400, autos: true, tehtud: G => !!G.S.siga?.oma, kui: () => !!window.TASE });

@@ -1,0 +1,6 @@
+// "Too mulle käbi": a cone lies in the nearest wood; the boar crunches it (l4/osad/siga.js).
+Lugu(G => { const Z = () => G.varu.siga, s = () => G.S.siga, siin = () => { if (!s().kaasas && !Z().miks()) Z().kutsu(); };
+  return { id: 'siga_kabi', nimi: 'Too mulle käbi', sammud: [
+    { id: 'otsi', todo: () => 'Otsi metsa alt üks korralik käbi', mark: () => { const q = s().k?.[0]; return q ? [q[0], (G.W.on(...q) ? G.W.ground(...q) : G.varu.ohust?.maa(...q) || 40) + 1.4, q[1], 'KÄBI'] : null; }, start() { const o = G.S.lugu.o; o.n = s().kabid; siin(); const q = Z().metsa(); if (q) s().k = [q]; else s().kabi = 1; G.varu.ohust?.kaart?.(); G.say(Z().e.p.y ? 'boge' : G.P, 'siga tahab käbi', 2.4); }, ok: () => !!s().kabi },
+    { id: 'anna', todo: () => s().kaasas ? 'Anna seale käbi' : 'Kutsu siga telefoniga ja anna talle käbi', mark: () => s().kaasas && !G.P.f ? [Z().e.p.x, Z().e.p.y + 1.9, Z().e.p.z, 'SIGA'] : null, ok: () => s().kabid > G.S.lugu.o.n },
+    { id: 'lopp', todo: () => 'krõmps krõmps', start() { G.S.lugu.o.t = 4; }, cont() { G.S.lugu.o.t = 1; }, tick(dt) { G.S.lugu.o.t -= dt; }, ok: () => !(G.S.lugu.o.t > 0) }], lopp() { if (G.S.lugu && !G.S.tehtud.siga_kabi) s().k = null; } }; });
