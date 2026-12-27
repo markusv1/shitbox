@@ -57,7 +57,7 @@ Osa(G => {
     if (c.s > vr && (n.u > .2 || c.s > vr * 1.3)) { F.maas = false; F.vy = 3; F.nina = Math.max(F.nina, .14); F.ohku = F.t; G.fx('swing'); G.toast('ÕHUS', 'huge'); G.say(P, pick(['ema, ma lendan', 'turvavööd kinni, õlled lahti', 'daamid ja debiilikud, siin kapten', 'mis see nupp teeb']), 2.6); if (!S().vihje) { S().vihje = 1; G.hiljem(5, () => G.toast(touch ? 'Nupp Rattad sisse, siis lendab kiiremini' : 'J rattad sisse, K klapid', '')); } }
   }
   const LF = () => G.varu.lennufyysika, YX = V();
-  function lendab(dt, t, n, g, h) { const c = F.c; F.siht = siht; if (siht && F.warp > 1) { const q = siht(); if (q && H(q[0] - c.p.x, q[1] - c.p.z) < 7000) { F.warp = 1; G.toast('Kohal, vaata alla', 'huge'); } } if (F.warp > 1 && h < 700) F.warp = 1; LF().samm(F, dt, t, n, g, h); c.vaade ||= F.kaamera ||= LF().kaamera(F); return edasi(dt, H(F.V.x, F.V.z) * dt * F.warp, Math.atan2(F.V.x, F.V.z)); }
+  function lendab(dt, t, n, g, h) { const c = F.c; F.siht = siht; if (siht && F.warp > 1) { const q = siht(); if (q && H(q[0] - c.p.x, q[1] - c.p.z) < 7000) { F.warp = 1; G.toast('Kohal, vaata alla', 'huge'); } } if (F.warp > 1 && h < 700) F.warp = 1; LF().samm(F, dt, t, n, g, h); c.vaade ||= F.kaamera ||= Object.assign(LF().kaamera(F), { lend: 1 }); return edasi(dt, H(F.V.x, F.V.z) * dt * F.warp, Math.atan2(F.V.x, F.V.z)); }
   function ohus(dt, t, n, g, h) { // lift, weight, push and drag: l4/osad/lennufyysika.js
     const c = F.c, k = F.k, vs = k.vs; if (!lendab(dt, t, n, g, h)) return katki('sein'); c.p.y = Math.min(11600, c.p.y + F.vy * dt);
     const m = maa(c.p.x, c.p.z, c.p.y); if (F.warp > 1) c.p.y = Math.max(c.p.y, m.y + 700); if (c.p.y > m.y + .05) { return; }
