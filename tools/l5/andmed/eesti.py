@@ -103,6 +103,9 @@ for j, i in zip(*np.nonzero(TLN & lahi)): vana_h(int(i) + X0, int(j) + Z0, np.ar
 y = float(np.median(vahe[kaal > 0])); H += y; vahe[kaal > 0] -= y; logi('the terrain tiles lie', round(-y, 1), 'm too high'); fix = np.zeros_like(H); tehtud = kaal > 0; fix[tehtud] = vahe[tehtud]
 for r in (1, 3, 8): a, b = sile(vahe * kaal, r), sile(kaal, r); m = ~tehtud & (b > .02); fix[m] = a[m] / b[m] * np.minimum(1, b[m] * 3); tehtud |= m
 logi('fit', round(float(vahe[kaal > 0].mean()), 2), '+-', round(float(vahe[kaal > 0].std()), 2)); H = np.maximum(H + np.where(kaal > 0, vahe, sile(fix, .7)), .5)
+q = np.pad(np.asarray(im), ((0, 1), (0, 1)), 'edge'); mere = np.zeros_like(H)  # the terrain tiles know nothing of a low coast: from the sea on the land rises at least 35 cm a cell to 3.2 m, so that the coast roads stay dry
+for n in range(8): mere[q] += .35; o = np.pad(q, 1, 'edge'); q = o[1:-1, 1:-1] & o[:-2, 1:-1] & o[2:, 1:-1] & o[1:-1, :-2] & o[1:-1, 2:]
+H = np.where(kaal > 0, H, np.maximum(H, .5 + mere))
 def maa(x, z):
     u, v = np.clip((np.asarray(x, float) - X0 * S) / 64, 0, MX - 1.001), np.clip((np.asarray(z, float) - Z0 * S) / 64, 0, MZ - 1.001); i, j = u.astype(int), v.astype(int); fu, fv = u - i, v - j
     return (H[j, i] * (1 - fu) + H[j, i + 1] * fu) * (1 - fv) + (H[j + 1, i] * (1 - fu) + H[j + 1, i + 1] * fu) * fv
