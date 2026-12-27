@@ -78,7 +78,7 @@ window.Tabel = (() => {
       const m = mangija(k), t = new Set(m.tehtud[l]); return [el('p', { textContent: `Tehtud ${arv(m, l)}/${kava(l).length}` }), el('ul', {}, ...kava(l).map(([id, n]) => { const on = t.has(id), i = el('i', { textContent: on ? '✓' : '○' }); i.setAttribute('aria-label', on ? 'tehtud' : 'tegemata'); return el('li', { className: on ? 'on' : '' }, i, el('span', { textContent: n })); }))];
     }
   };
-  const PEA = { kes: () => 'Kes sa oled?', onsina: () => 'Kas see oled sina?', tabel: () => 'Edetabel', mangija: k => mangija(k).nimi, level: (k, l) => `${mangija(k).nimi}, level ${l}` };
+  const PEA = { kes: () => 'Kes sa tabelis oled?', onsina: () => 'Kas see oled sina?', tabel: () => 'Edetabel', mangija: k => mangija(k).nimi, level: (k, l) => `${mangija(k).nimi}, level ${l}` };
   const SEIS = { '': '', ootab: 'küsin teistelt…', pole: 'ühendust pole, näed seda, mida see seade teab', tais: 'tabel on täis, uusi nimesid sinna ei mahu' };
 
   // uus: another page of the board. Otherwise only new numbers: the place in the list stays, and a name being typed is left alone

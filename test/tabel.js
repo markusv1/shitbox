@@ -46,7 +46,7 @@ module.exports = (run, U, must) => {
       const ava = async q => { await p.evaluate(u => { Tabel.aadress = u; }, V.url); await p.tap(q); }, pea = () => p.textContent('#tabel h2'), tekst = () => p.textContent('#tabel');
       // a mission done before there is a name, from the pause menu: no key reaches the game while the board is up
       await p.evaluate(id => { localStorage.clear(); Tabel.tehtud(1, id); Tabel.tehtud(1, id); Tabel.tehtud(9, id); Tabel.tehtud(1, '<x>'); Tabel.punktid(1, 120); }, M[0][0]);
-      await p.evaluate(() => { game.start(); game.step(1); }); await p.tap('#pauseB'); await ava('#paused .edetabel'); must(await pea() == 'Kes sa oled?', 'nime ei küsita: ' + await pea());
+      await p.evaluate(() => { game.start(); game.step(1); }); await p.tap('#pauseB'); await ava('#paused .edetabel'); must(await pea() == 'Kes sa tabelis oled?', 'nime ei küsita: ' + await pea());
       await p.tap('#tabel input'); await p.keyboard.type('alx'); await p.keyboard.press('Escape'); must(!await p.$('#tabel') && await p.evaluate(() => game.S.mode == 'pause'), 'Esc ei pane kinni või mäng läks käima');
       await ava('#paused .edetabel'); await p.tap('#tabel input'); await p.keyboard.type('nm te'); must(await p.inputValue('#tabel input') == 'nm te' && await p.evaluate(() => game.S.mode == 'pause' && !Sound.muted), 'trükkimine läheb mängu');
       await p.fill('#tabel input', 'x'); await p.keyboard.press('Enter'); must(/2 kuni 12/.test(await tekst()), 'liiga lühike nimi läks läbi');
