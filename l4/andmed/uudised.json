@@ -3,6 +3,10 @@
  "sissejuhatus": "See on testversioon, mitte päris mäng. Sees on kogu mäng, levelid 1 kuni 5. Alguses on kõik nagu päris mängus, uued asjad lülitad pausi alt ise sisse.",
  "uus": [
   [
+   "Versioon 34: kogu Eesti",
+   "Level 5 on nüüd terve Eesti: Saaremaa, Hiiumaa, Valga, Võru, Narva ja kõik vahepealne. Kaart, Linnad, teleport ja nool töötavad igal pool, saartele läheb praamiga."
+  ],
+  [
    "Versioon 33: linnad kaardil",
    "Level 5 kaardil on linnade nimed ja nupp Linnad: vajuta linnale, siis Laudur teleport või Märgi sihiks. Autos on Välju autost nupp ka sõites: auto pidurdab ja lased välja."
   ],
