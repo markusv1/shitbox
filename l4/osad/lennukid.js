@@ -5,7 +5,7 @@
 // G.varu.lennukid = { ID, auto(id), F the flight or null, KODU, PUDEL, lenda() start the car he sits in, maha() put it down, kasi(b) the driver has no say, siht: () => [x, z] for the autopilot }
 Osa(G => {
   const { T, W, P, V, clamp, rnd, pick, wrap, scene, touch, key, inp } = G, PI = Math.PI, H = Math.hypot, S = () => G.S.lennukid, TEST = location.hash.startsWith('#test'), lerp = (a, b, k) => a + (b - a) * k, OH = () => G.varu.ohust;
-  const KODU = { a220: [3934, 1216, 0], b737: [3985, 1190, 0], crj900: [4032, 1216, 0], laudurlennuk: [5610, 1965, -1.2] }, OUT = [3985, 42, 1240, PI], ID = ['a220', 'b737', 'crj900'], NIMI = { a220: 'airBaltic A220', b737: 'Estonian Air 737', crj900: 'Nordica CRJ900', laudurlennuk: 'hiigellaudur', opel: 'Ooopel', lada: 'Kerbi raamatulennuk' };
+  const KODU = { a220: [3934, 1216, 0], b737: [3985, 1190, 0], crj900: [4032, 1216, 0], laudurlennuk: [3985, 1146, 0] }, OUT = [3985, 42, 1240, PI], ID = ['a220', 'b737', 'crj900'], NIMI = { a220: 'airBaltic A220', b737: 'Estonian Air 737', crj900: 'Nordica CRJ900', laudurlennuk: 'hiigellaudur', opel: 'Ooopel', lada: 'Kerbi raamatulennuk' };
   // vr: lifts off at, vs: falls under (m/s), tipp: top speed, gaas: push, kere: how it rolls and turns, silm / kaugus: the camera
   const LEND = {
     a220: { vr: 62, vs: 52, tipp: 242, gaas: 9.5, rull: 1, h: 38.7, pood: 1 }, b737: { vr: 64, vs: 54, tipp: 236, gaas: 9, rull: .95, h: 31, pood: 1 }, crj900: { vr: 60, vs: 50, tipp: 245, gaas: 10, rull: 1.3, h: 36, pood: 1 },

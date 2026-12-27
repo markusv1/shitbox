@@ -25,12 +25,13 @@
       for (const s of [1, -1]) { const b = P.length / 3; for (const [f, r, u] of RG) for (let k = 0; k <= n; k++) { const a = k / n * PI; P.push(s * Math.sin(a) * r * R, Y + (u - Math.cos(a) * r) * R, Z(f)); U.push(s > 0 ? 1 - f : f, (s > 0 ? .5 : 0) + .5 * k / n); } for (let i = 0; i + 1 < RG.length; i++) for (let k = 0; k < n; k++) { const q = b + i * (n + 1) + k, w = q + n + 1; s < 0 ? I.push(q, w + 1, w, q, q + 1, w + 1) : I.push(q, w, w + 1, q, w + 1, q + 1); } }
       const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); g.setIndex(I); g.computeVertexNormals(); const m = new T.Mesh(g, keha); o.add(m); W.keep(m);
     }
+    const kaksM = new Map(), kaks = m => { if (!kaksM.has(m)) { const M = m.clone(); M.side = T.DoubleSide; kaksM.set(m, M); } return kaksM.get(m); }; // one material, so that the plates melt into one mesh
     // a thing with four corners and some thickness: [x, y, z] from the root front, tip front, tip back, root back
-    const plaat = (l, t, m, p = o) => { const [a, b, c, d] = l, P = [], q = (...v) => { const [p, r, s, u] = v; P.push(...p, ...r, ...s, ...p, ...s, ...u); }, yl = k => (v, i) => [v[0], v[1] + (i == 0 || i == 3 ? t : t * .35) / 2 * k, v[2]], y1 = [a, b, c, d].map(yl(1)), y0 = [a, b, c, d].map(yl(-1)); q(...y1); q(y0[3], y0[2], y0[1], y0[0]); for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; q(y0[i], y0[j], y1[j], y1[i]); } const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.computeVertexNormals(); const M = m.clone(); M.side = T.DoubleSide; return mesh(g, M, 0, 0, 0, p); };
+    const plaat = (l, t, m, p = o) => { const [a, b, c, d] = l, P = [], q = (...v) => { const [p, r, s, u] = v; P.push(...p, ...r, ...s, ...p, ...s, ...u); }, yl = k => (v, i) => [v[0], v[1] + (i == 0 || i == 3 ? t : t * .35) / 2 * k, v[2]], y1 = [a, b, c, d].map(yl(1)), y0 = [a, b, c, d].map(yl(-1)); q(...y1); q(y0[3], y0[2], y0[1], y0[0]); for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; q(y0[i], y0[j], y1[j], y1[i]); } const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.computeVertexNormals(); return mesh(g, kaks(m), 0, 0, 0, p); };
     const tm = hele, saba = new T.MeshLambertMaterial({ color: 0xffffff }), saba2 = new T.MeshLambertMaterial({ color: 0xffffff }), mootor = new T.MeshLambertMaterial({ color: 0xffffff }), klapid = [], fann = [], jalad = [], tuled = []; const hoia = m => W.keep(m);
     const wy = Y - R * .62, w0 = Z(.62), w1 = Z(.43), pk = D.tagasi || 6.6, tz = w0 - pk, ty = wy + S * .085;
     for (const s of [-1, 1]) {
-      const r = s * R * .7; plaat([[r, wy, w0], [s * S, ty, tz], [s * S, ty, tz - 1.35], [r, wy, w1]], .62, tm); plaat([[s * S, ty, tz], [s * (S + .5), ty + 1.9, tz - 1.5], [s * (S + .5), ty + 1.9, tz - 2.2], [s * S, ty, tz - 1.35]], .16, mootor); { const m = o.children.at(-1); m.material = mootor; hoia(m); }
+      const r = s * R * .7; plaat([[r, wy, w0], [s * S, ty, tz], [s * S, ty, tz - 1.35], [r, wy, w1]], .62, tm); plaat([[s * S, ty, tz], [s * (S + .5), ty + 1.9, tz - 1.5], [s * (S + .5), ty + 1.9, tz - 2.2], [s * S, ty, tz - 1.35]], .16, mootor); { const m = o.children.at(-1); m.material = mootor; }
       { const k = new T.Group(), a = .16, b = .62, at = f => [s * (R * .7 + (S - R * .7) * f), wy + (ty - wy) * f, w1 + (tz - 1.35 - w1) * f]; const p0 = at(a), p1 = at(b); k.position.set(0, 0, 0); plaat([[p0[0], p0[1], p0[2] + .1], [p1[0], p1[1], p1[2] + .1], [p1[0], p1[1] - .02, p1[2] - .8], [p0[0], p0[1] - .02, p0[2] - 1.15]], .13, hall, k); k.userData.t = [p0, p1]; o.add(k); hoia(k); klapid.push(k); }
       const th = D.tT ? [Y + R + L * .125, Z(.045), Z(-.012)] : [Y + R * .55, Z(.13), Z(.03)], hs = S * .37; plaat([[s * .15, th[0], th[1]], [s * hs, th[0] + (D.tT ? -.1 : .5), th[1] - hs * .55], [s * hs, th[0] + (D.tT ? -.1 : .5), th[1] - hs * .55 - 1], [s * .15, th[0], th[2]]], .26, tm);
       // engines
@@ -63,6 +64,7 @@
         lopp(cg, ct, maalK);
       }
     };
+    for (const g of [...fann, ...fann.map(f => f.parent), ...jalad]) W.sulata(g); // few pieces: three planes stand side by side
     r1.maali(D.varv); r1.ratas(1); return r1;
   }
   const ANDMED = {
