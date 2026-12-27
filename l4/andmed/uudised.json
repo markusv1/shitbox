@@ -3,6 +3,10 @@
  "sissejuhatus": "See on testversioon, mitte päris mäng. Sees on kogu mäng, levelid 1 kuni 5. Alguses on kõik nagu päris mängus, uued asjad lülitad pausi alt ise sisse.",
  "uus": [
   [
+   "Versioon 32: Edetabel",
+   "Menüüs ja pausil nupp Edetabel (level 4 ja 5 ka telefonis). Vajuta oma nime või kirjuta hüüdnimi. Näed, kes on mitu ülesannet teinud, vajuta nimele ja levelile, siis on näha, mis sul veel tegemata."
+  ],
+  [
    "Graafika",
    "Paus, graafika. 0 on nagu praegu, +200 on kõige päris moodi. Vali +50, +100, +150 või +200."
   ],

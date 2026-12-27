@@ -31,7 +31,7 @@ Osa(G => {
 
   const kellK = () => { const m = Math.floor(G.kell * 60 + .01); return `${m / 60 | 0}:${String(m % 60).padStart(2, '0')}`; };
   function kodu() {
-    const l = [el('p', 'kell', kellK()), el('p', 'pv', G.lugu1 ? 'pooleli: ' + G.lugu1.nimi : 'kolm vastamata kõnet emalt'), nupp('vali ülesanne', ulesanded, { c: 'tahtis' }), nupp(kaardiN, () => { kinni(); G.varu.kaart?.ava(); }), nupp('kutsu auto', autod), nupp('kontaktid', kontaktid)]; if (TEST() && uudised) l.push(nupp('mis siin uut on', uued, { s: 'testversioon: ' + uudised.nimi })); leht(1, ...l); alla(sulge());
+    const l = [el('p', 'kell', kellK()), el('p', 'pv', G.lugu1 ? 'pooleli: ' + G.lugu1.nimi : 'kolm vastamata kõnet emalt'), nupp('vali ülesanne', ulesanded, { c: 'tahtis' }), nupp(kaardiN, () => { kinni(); G.varu.kaart?.ava(); }), nupp('kutsu auto', autod), nupp('kontaktid', kontaktid), nupp('edetabel', () => { kinni(); $('pauseB').click(); Tabel.ava(); })]; if (TEST() && uudised) l.push(nupp('mis siin uut on', uued, { s: 'testversioon: ' + uudised.nimi })); leht(1, ...l); alla(sulge());
   }
   function uued() { const u = el('ul'); for (const [n, t] of uudised?.uus || []) { const li = el('li'); li.append(el('b', '', n + '. '), t); u.append(li); } leht(0, el('h3', '', 'Mis siin uut on'), el('p', '', uudised?.sissejuhatus || ''), G.varu.ala?.vaba && !G.varu.autokutse?.miks() ? nupp('vii mind Kerbi juurde', () => { kinni(); G.hamar(() => { G.teeValja(); const k = G.varu.lada.kodu; G.tele(k[0] + 4, k[1] + 3.4, Math.atan2(-4, -3.4)); G.cv.yaw = P.face; }); }, { s: 'ainult testis, läbi pimeduse' }) : null, u, el('p', '', uudised?.tagasiside || '')); alla(tagasi(), sulge()); }
 
