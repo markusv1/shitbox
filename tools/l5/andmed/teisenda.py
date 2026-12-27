@@ -245,6 +245,8 @@ def alusta():
     G.update(vallad=vallad, asumid=asumid, linn=linn, taisnimed=taisnimed, asumg=g, asumt=STRtree(g), osm=osmid(), dtm=d, varvid=yle('varvid'), tuul=yle('tuul'), mets=np.load(T + '/mets.npy', mmap_mode='r'), materjal=materjalid(), db=sqlite3.connect(f'file:{T}/ehr.sqlite?mode=ro', uri=True),
              tallinn={(i, j) for i, j, n in json.load(open(JUUR + '/l4/andmed/linn.json'))['tiles']})
     G['sild'], G['ramp'] = sillad()
+    G['joed'], x, z, y = {}, 0, 0, 0
+    for dx, dz, dy in zip(*[iter(json.load(open(JUUR + '/l5/vesi.json'))['joed'])] * 3): x, z, y = x + dx, z + dz, y + dy; G['joed'].setdefault((x // S, z // S), []).append((x, z, y / 10))
 
 def maapind(x0, z0, x1, z1):                                           # the terrain model around a box -> a function of x, z
     d = G['dtm']; w = from_bounds(x0 + X0 - 60, Y0 - z1 - 60, x1 + X0 + 60, Y0 - z0 + 60, d.transform).round_offsets().round_lengths()
@@ -519,12 +521,26 @@ def plokk(arg):
                 h = np.where(shapely.contains_xy(jarvu, xs, zs), h - 1.5, h); h = np.where(sea, -2, h)
             VORK[t] = n, np.round(h * 10) / 10
         return VORK[t]
+    PIND, OMA = {}, {}
+    def oma_(t):
+        if t not in OMA:
+            n, h = vork(t); u = np.arange(17) * (n - 1) / 16; i = np.minimum(u.astype(int), n - 2); f = u - i; A = h[i] * (1 - f)[:, None] + h[i + 1] * f[:, None]
+            OMA[t] = n, np.floor((A[:, i] * (1 - f) + A[:, i + 1] * f) * 10 + .5) / 10
+        return OMA[t]
+    def omble(t):                                                       # edges as l5/allikas.js stitches them: the finest neighbour's height, of equals the highest
+        o = oma_(t)[1].copy(); l = {(a, b): oma_((t[0] + a, t[1] + b)) for a in (-1, 0, 1) for b in (-1, 0, 1)}; kuljed = lambda v: (0, -1) if v == 0 else (0, 1) if v == 16 else (0,)
+        for z in range(17):
+            for x in range(17) if z % 16 == 0 else (0, 16): o[z, x] = max((l[a, b][0], l[a, b][1][z - b * 16, x - a * 16]) for a in kuljed(x) for b in kuljed(z))[1]
+        return o
     def pind(x, z):
         out = np.empty(len(x)); ti, tj = np.floor(x / S).astype(int), np.floor(z / S).astype(int)
         for t in set(zip(ti.tolist(), tj.tolist())):
-            q = (ti == t[0]) & (tj == t[1]); n, h = vork(t); u, v = (x[q] - t[0] * S) * (n - 1) / S, (z[q] - t[1] * S) * (n - 1) / S; i, j = np.minimum(n - 2, u.astype(int)), np.minimum(n - 2, v.astype(int)); u, v = u - i, v - j
-            out[q] = (h[j, i] * (1 - u) + h[j, i + 1] * u) * (1 - v) + (h[j + 1, i] * (1 - u) + h[j + 1, i + 1] * u) * v
+            if t not in PIND: PIND[t] = omble(t)
+            q = (ti == t[0]) & (tj == t[1]); out[q] = kolm(PIND[t], x[q] - t[0] * S, z[q] - t[1] * S)
         return out
+    def kolm(H, x, z):
+        u, v = np.clip(x, 0, 255.99) / 16, np.clip(z, 0, 255.99) / 16; i, j = u.astype(int), v.astype(int); u, v = u - i, v - j
+        return np.where(u + v < 1, H[j, i] + u * (H[j, i + 1] - H[j, i]) + v * (H[j + 1, i] - H[j, i]), H[j + 1, i + 1] + (1 - u) * (H[j + 1, i] - H[j + 1, i + 1]) + (1 - v) * (H[j, i + 1] - H[j + 1, i + 1]))
     TASE = {}
     def veepind(t, k):
         if (t, k) not in TASE:
@@ -532,15 +548,22 @@ def plokk(arg):
             TASE[t, k] = C.Counter(np.round(pind(X.ravel()[m], Z.ravel()[m]) * 10).tolist()).most_common(1)[0][0] / 10 + 1.5 if m.any() else -1e9
         return TASE[t, k]
     JARV = unary_union(VESI) if VESI else Polygon(); prepare(JARV)
+    def soolas(x, z, h):
+        return (h < -.7) | (h < -.35) & (shapely.dwithin(shapely.points(x, z), MERI, 1.5) if not MERI.is_empty else False)
     def kuivale(g):
-        if vesit is None or not len(vesit.query(g, predicate='intersects')): return [(g, None)]
+        if vesit is None or not len(vesit.query(g, predicate='dwithin', distance=23)): return [(g, None)]
         L = g.length; at = np.linspace(0, L, max(2, int(L / 2) + 1)); x, z = shapely.get_coordinates(shapely.line_interpolate_point(g, at)).T
         meres = shapely.contains_xy(MERI, x, z) if not MERI.is_empty else np.zeros(len(at), bool); vees = meres | shapely.contains_xy(JARV, x, z)
-        tase = np.where(meres, 0, np.nan_to_num(maa(x, z))); maapinnal = pind(x, z); uppus = vees & (maapinnal < tase - np.where(meres, .25, .5))
+        tase = np.where(meres, 0, np.nan_to_num(maa(x, z))); maapinnal = pind(x, z); uppus = vees & (maapinnal < tase - np.where(meres, .25, .5)) | soolas(x, z, maapinnal)
         for a, k in zip(*vesit.query(shapely.points(x, z), predicate='intersects')):
             if k < len(VESI) and not meres[a] and maapinnal[a] < veepind((math.floor(x[a] / S), math.floor(z[a] / S)), k) - .3: uppus[a] = True
         if not uppus.any(): return [(g, None)]
-        madal = vees | (maapinnal < tase - .2); osad = []
+        def pealis(qx, qz, h):
+            m = shapely.contains_xy(MERI, qx, qz) if not MERI.is_empty else np.zeros(len(qx), bool); v = m | shapely.contains_xy(JARV, qx, qz) | (h < -.1); t = np.where(m, 0, np.maximum(np.nan_to_num(maa(qx, qz)), 0))
+            return v, t[v].max() + .6 if v.any() else 0
+        return jaga(g, at, uppus, uppus | vees | (maapinnal < tase - .2), pind, pealis)
+    def jaga(g, at, uppus, madal, korgus, pealis):
+        L = g.length; osad = []
         for k in np.flatnonzero(uppus):
             a = b = k
             while a > 0 and madal[a - 1] and at[k] - at[a - 1] < 60: a -= 1
@@ -553,8 +576,7 @@ def plokk(arg):
             if a - kus > .6: out.append((substring(g, kus, a), None))
             else: a = kus
             q = shapely.segmentize(substring(g, a, b), 8); pik = pikkus(q); qx, qz = np.array(q.coords).T
-            m = shapely.contains_xy(MERI, qx, qz) if not MERI.is_empty else np.zeros(len(qx), bool); v = m | shapely.contains_xy(JARV, qx, qz); t = np.where(m, 0, np.nan_to_num(maa(qx, qz))); h = pind(qx, qz)
-            tekk = t[v].max() + .6 if v.any() else 0; ots = [tekk if v[k] else h[k] for k in (0, -1)]
+            h = korgus(qx, qz); v, tekk = pealis(qx, qz, h); ots = [tekk if v[k] else h[k] for k in (0, -1)]
             y = np.interp(pik, [0, pik[-1]], ots); y = np.where(v, np.maximum(y, tekk), y)
             out.append((q, (q, pik, y))); kus = b
         if L - kus > .6: out.append((substring(g, kus, L), None))
@@ -615,19 +637,45 @@ def plokk(arg):
             t = kt[k]
             for q in polyd(shapely.clip_by_rect(g, t[0] * S, t[1] * S, t[0] * S + S, t[1] * S + S)):
                 if q.area > 6: W[t]['a'].append((t_, q))
+    def mang(t, vee):                                                   # ground and water levels of a tile as the game makes them (l5/allikas.js kaldad, l5/osad/vesi.js)
+        pind(np.array([t[0] * S + 1.]), np.array([t[1] * S + 1.])); H = PIND[t].copy(); tx, tz = t[0] * S, t[1] * S; kv = lambda l, f: sorted(l)[int(f * (len(l) - 1))]
+        a17 = np.clip(np.arange(17) * 16., .05, 255.9); X, Z = np.meshgrid(tx + a17, tz + a17); sees = [shapely.contains_xy(q, X, Z) for _, q in vee]
+        marg = np.any([m for m, (t_, _) in zip(sees, vee) if t_ == 1] + [np.zeros(X.shape, bool)], axis=0)
+        for y, m in [(C.Counter(H[m].tolist()).most_common(1)[0][0] + 1.5, m) for m, (t_, _) in zip(sees, vee) if t_ == 1 and m.any()]:
+            if y > .5: H[~marg & np.lib.stride_tricks.sliding_window_view(np.pad(m, 4), (9, 9)).any(axis=(2, 3)) & (H > y - 1.75) & (H < y + .35)] = np.round((y + .4) * 10) / 10
+        pts = [p for u in (-1, 0, 1) for v in (-1, 0, 1) for p in G['joed'].get((t[0] + u, t[1] + v), ())]
+        all_ = [[y for x, z, y in pts if t_ == 1 and shapely.contains_xy(q, x, z)] for t_, q in vee]
+        for m, ys in zip(sees, all_):
+            if ys: H[m] = np.minimum(H[m], round((sorted(ys)[len(ys) // 2] - 1.5) * 10) / 10)
+        tasemed = []
+        for (t_, q), m, ys in zip(vee, sees, all_):
+            if t_ == 0: tasemed.append((q.buffer(.2), 0)); continue
+            if ys: tasemed.append((q.buffer(.2), kv(ys, .5))); continue
+            K = np.concatenate([shapely.get_coordinates(shapely.segmentize(r, 8))[:-1] for r in [q.exterior, *q.interiors]]) - (tx, tz); K = K[((K > .2) & (K < 255.8)).all(axis=1)]
+            kallas = kolm(H, K[:, 0], K[:, 1]).tolist(); lahedal = [y for x, z, y in pts if (np.abs(shapely.get_coordinates(q) - (x, z)) < 70).all(axis=1).any()]
+            if m.any():
+                y = kv(H[m].tolist(), .1) + 1.5
+                if kallas: y = min(y, kv(kallas, .25) + .8)
+                if lahedal and abs(kv(lahedal, .5) - y) < 2.5: y = kv(lahedal, .5)
+            elif kallas: y = kv(kallas, .25) + .06
+            else: continue
+            tasemed.append((q.buffer(.2), y))
+        return H, tasemed
     for t, w in W.items():
         vee = [(t_, q) for t_, q in w['a'] if t_ < 2]
-        if not vee: continue
-        a17 = np.clip(np.arange(17) * 16., .05, 255.9); X, Z = (v.ravel() for v in np.meshgrid(t[0] * S + a17, t[1] * S + a17)); H17 = np.round(pind(X, Z) * 10)
-        tasemed = [(q, 0 if t_ == 0 else C.Counter(H17[shapely.contains_xy(q, X, Z)].tolist()).most_common(1)[0][0] / 10 + 1.5) for t_, q in vee if t_ == 0 or shapely.contains_xy(q, X, Z).any()]
-        for k, (c, wd, lvl, name, p, kate, nr, kaar) in enumerate(w['r']):
-            if lvl or c > 3: continue
-            g = LineString(p); x, z = shapely.get_coordinates(shapely.line_interpolate_point(g, np.linspace(0, g.length, max(2, int(g.length / 2) + 1)))).T; h = pind(x, z)
-            y = max([y for q, y in tasemed if (shapely.contains_xy(q, x, z) & (h < y - .5)).any()], default=None)
-            if y is None: continue
-            g = shapely.segmentize(g, 8); pik = pikkus(g); qx, qz = np.array(g.coords).T; v = np.any([shapely.contains_xy(q, qx, qz) for q, _ in tasemed], axis=0); h = pind(qx, qz)
-            ots = [y + .6 if v[e] else h[e] for e in (0, -1)]; ys = np.interp(pik, [0, pik[-1]], ots)
-            w['r'][k] = (c, wd, 1, name, list(g.coords), kate, nr, (g, pik, np.where(v, np.maximum(ys, y + .6), ys)))
+        if not vee and vork(t)[1].min() > -.7: continue
+        H, tasemed = mang(t, vee); korgus = lambda x, z: kolm(H, x - t[0] * S, z - t[1] * S); r = []
+        for tee in w['r']:
+            c, wd, lvl, name, p, kate, nr, kaar = tee
+            if lvl or c > 3: r.append(tee); continue
+            g = LineString(p); at = np.linspace(0, g.length, max(2, int(g.length / 2) + 1)); x, z = shapely.get_coordinates(shapely.line_interpolate_point(g, at)).T; h = korgus(x, z); uppus = soolas(x, z, h); tase = 0
+            for q, y in tasemed:
+                v = shapely.contains_xy(q, x, z) & (h < y - .35)
+                if v.any(): uppus |= v; tase = max(tase, y)
+            if not uppus.any(): r.append(tee); continue
+            def pealis(qx, qz, h): return np.any([shapely.contains_xy(q, qx, qz) for q, _ in tasemed] + [h < -.1], axis=0), tase + .6
+            r += [(c, wd, int(bool(kaar)), name, list(q.coords), kate, nr, kaar) for q, kaar in jaga(g, at, uppus, uppus | (h < -.1), korgus, pealis)]
+        w['r'] = r
     PUUD = []
     for g, ty in loe('E_305_puittaimestik_p', kast, 'tyyp_t'):
         for k in range({'Salu': 4, 'Harvik': 1}.get(ty, 1)): PUUD.append((g.x + (k % 2 * 4 - 2 if ty == 'Salu' else 0), g.y + (k // 2 * 4 - 2 if ty == 'Salu' else 0)))
