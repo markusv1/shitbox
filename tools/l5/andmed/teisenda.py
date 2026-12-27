@@ -507,21 +507,78 @@ def plokk(arg):
     W = {t: dict(b=[], r=[], a=[], t=[], o=[], l=[]) for t in tiles}; kt = list(W); kp = STRtree([box(i * S, j * S, i * S + S, j * S + S) for i, j in kt])
     for b in B:
         if b['t'] in W: W[b['t']]['b'].append(b)
+    maa = maapind(*lai); jarvu = unary_union(VESI + oja) if VESI or oja else Polygon(); prepare(jarvu); prepare(MERI)
+    VORK = {}
+    def vork(t):
+        if t not in VORK:
+            tx, tz = t[0] * S, t[1] * S; vett = vesit is not None and len(vesit.query(box(tx, tz, tx + S, tz + S), predicate='intersects')) > 0; b = len(W[t]['b']) if t in W else 0
+            n = max(17 if vett and b > 2 else 9 if b > 2 or vett else 5, peenus(maa, tx, tz))
+            xs, zs = np.meshgrid(tx + np.arange(n) * S / (n - 1), tz + np.arange(n) * S / (n - 1)); h = maa(xs, zs)
+            if vett:
+                sea = shapely.contains_xy(MERI, xs, zs) if not MERI.is_empty else np.zeros(xs.shape, bool)
+                h = np.where(shapely.contains_xy(jarvu, xs, zs), h - 1.5, h); h = np.where(sea, -2, h)
+            VORK[t] = n, np.round(h * 10) / 10
+        return VORK[t]
+    def pind(x, z):
+        out = np.empty(len(x)); ti, tj = np.floor(x / S).astype(int), np.floor(z / S).astype(int)
+        for t in set(zip(ti.tolist(), tj.tolist())):
+            q = (ti == t[0]) & (tj == t[1]); n, h = vork(t); u, v = (x[q] - t[0] * S) * (n - 1) / S, (z[q] - t[1] * S) * (n - 1) / S; i, j = np.minimum(n - 2, u.astype(int)), np.minimum(n - 2, v.astype(int)); u, v = u - i, v - j
+            out[q] = (h[j, i] * (1 - u) + h[j, i + 1] * u) * (1 - v) + (h[j + 1, i] * (1 - u) + h[j + 1, i + 1] * u) * v
+        return out
+    TASE = {}
+    def veepind(t, k):
+        if (t, k) not in TASE:
+            a = np.clip(np.arange(17) * 16., .05, 255.9); X, Z = np.meshgrid(t[0] * S + a, t[1] * S + a); m = shapely.contains_xy(vesi[k], X.ravel(), Z.ravel())
+            TASE[t, k] = C.Counter(np.round(pind(X.ravel()[m], Z.ravel()[m]) * 10).tolist()).most_common(1)[0][0] / 10 + 1.5 if m.any() else -1e9
+        return TASE[t, k]
+    JARV = unary_union(VESI) if VESI else Polygon(); prepare(JARV)
+    def kuivale(g):
+        if vesit is None or not len(vesit.query(g, predicate='intersects')): return [(g, None)]
+        L = g.length; at = np.linspace(0, L, max(2, int(L / 2) + 1)); x, z = shapely.get_coordinates(shapely.line_interpolate_point(g, at)).T
+        meres = shapely.contains_xy(MERI, x, z) if not MERI.is_empty else np.zeros(len(at), bool); vees = meres | shapely.contains_xy(JARV, x, z)
+        tase = np.where(meres, 0, np.nan_to_num(maa(x, z))); maapinnal = pind(x, z); uppus = vees & (maapinnal < tase - np.where(meres, .25, .5))
+        for a, k in zip(*vesit.query(shapely.points(x, z), predicate='intersects')):
+            if k < len(VESI) and not meres[a] and maapinnal[a] < veepind((math.floor(x[a] / S), math.floor(z[a] / S)), k) - .3: uppus[a] = True
+        if not uppus.any(): return [(g, None)]
+        madal = vees | (maapinnal < tase - .2); osad = []
+        for k in np.flatnonzero(uppus):
+            a = b = k
+            while a > 0 and madal[a - 1] and at[k] - at[a - 1] < 60: a -= 1
+            while b < len(at) - 1 and madal[b + 1] and at[b + 1] - at[k] < 60: b += 1
+            a, b = max(0, at[a] - 4), min(L, at[b] + 4)
+            if osad and a <= osad[-1][1] + 6: osad[-1][1] = max(osad[-1][1], b)
+            else: osad.append([a, b])
+        out, kus = [], 0
+        for a, b in osad:
+            if a - kus > .6: out.append((substring(g, kus, a), None))
+            else: a = kus
+            q = shapely.segmentize(substring(g, a, b), 8); pik = pikkus(q); qx, qz = np.array(q.coords).T
+            m = shapely.contains_xy(MERI, qx, qz) if not MERI.is_empty else np.zeros(len(qx), bool); v = m | shapely.contains_xy(JARV, qx, qz); t = np.where(m, 0, np.nan_to_num(maa(qx, qz))); h = pind(qx, qz)
+            tekk = t[v].max() + .6 if v.any() else 0; ots = [tekk if v[k] else h[k] for k in (0, -1)]
+            y = np.interp(pik, [0, pik[-1]], ots); y = np.where(v, np.maximum(y, tekk), y)
+            out.append((q, (q, pik, y))); kus = b
+        if L - kus > .6: out.append((substring(g, kus, L), None))
+        return out
+    uued = []
     for c, w, lvl, name, g, kate, nr, sid in TEED:
         g = g.simplify(1.3 if c < 3 else 1)
+        if lvl or c > 3 or sid in G['ramp'] or g.length < .6: uued.append((c, w, lvl, name, g, kate, nr, sid, None))
+        else: uued += [(c, w, int(bool(kaar)), name, q, kate, nr, sid, kaar) for q, kaar in kuivale(g)]
+    for c, w, lvl, name, g, kate, nr, sid, sild in uued:
         if g.length < .6: continue
         if lvl >= 0 and sid in G['ramp']:                                 # on the ground in places, a deck or a ramp up to one in others
             _, at, y, osad = G['ramp'][sid]; L = g.length; cuts = sorted({0, L, *[v for a, b in osad for v in (a, b)]})
             for a, b in zip(cuts, cuts[1:]):
                 if b - a < .6: continue
                 q = substring(g, a, b); up = any(x - .1 <= (a + b) / 2 <= y_ + .1 for x, y_ in osad)
-                for k in kp.query(q, predicate='intersects'):
-                    t = kt[k]
-                    for q_ in jooned(q.intersection(box(t[0] * S, t[1] * S, t[0] * S + S, t[1] * S + S))):
-                        if q_.length > .6: W[t]['r'].append((c, w, int(up), name, list(shapely.segmentize(q_, 10).coords), kate, nr, (G['ramp'][sid][0], at, y) if up else None))
+                for q, kaar in [(q, (G['ramp'][sid][0], at, y))] if up else kuivale(q) if c <= 3 else [(q, None)]:
+                    for k in kp.query(q, predicate='intersects'):
+                        t = kt[k]
+                        for q_ in jooned(q.intersection(box(t[0] * S, t[1] * S, t[0] * S + S, t[1] * S + S))):
+                            if q_.length > .6: W[t]['r'].append((c, w, int(bool(kaar)), name, list(shapely.segmentize(q_, 10).coords), kate, nr, kaar))
             continue
         if lvl:
-            kaar = G['sild'].get(sid) if lvl > 0 else None
+            kaar = sild or (G['sild'].get(sid) if lvl > 0 else None)
             if g.length <= 200:
                 m = g.interpolate(.5, normalized=True); t = (math.floor(m.x / S), math.floor(m.y / S))
                 if t in W: W[t]['r'].append((c, w, lvl, name, list(g.coords), kate, nr, kaar))
@@ -558,6 +615,19 @@ def plokk(arg):
             t = kt[k]
             for q in polyd(shapely.clip_by_rect(g, t[0] * S, t[1] * S, t[0] * S + S, t[1] * S + S)):
                 if q.area > 6: W[t]['a'].append((t_, q))
+    for t, w in W.items():
+        vee = [(t_, q) for t_, q in w['a'] if t_ < 2]
+        if not vee: continue
+        a17 = np.clip(np.arange(17) * 16., .05, 255.9); X, Z = (v.ravel() for v in np.meshgrid(t[0] * S + a17, t[1] * S + a17)); H17 = np.round(pind(X, Z) * 10)
+        tasemed = [(q, 0 if t_ == 0 else C.Counter(H17[shapely.contains_xy(q, X, Z)].tolist()).most_common(1)[0][0] / 10 + 1.5) for t_, q in vee if t_ == 0 or shapely.contains_xy(q, X, Z).any()]
+        for k, (c, wd, lvl, name, p, kate, nr, kaar) in enumerate(w['r']):
+            if lvl or c > 3: continue
+            g = LineString(p); x, z = shapely.get_coordinates(shapely.line_interpolate_point(g, np.linspace(0, g.length, max(2, int(g.length / 2) + 1)))).T; h = pind(x, z)
+            y = max([y for q, y in tasemed if (shapely.contains_xy(q, x, z) & (h < y - .5)).any()], default=None)
+            if y is None: continue
+            g = shapely.segmentize(g, 8); pik = pikkus(g); qx, qz = np.array(g.coords).T; v = np.any([shapely.contains_xy(q, qx, qz) for q, _ in tasemed], axis=0); h = pind(qx, qz)
+            ots = [y + .6 if v[e] else h[e] for e in (0, -1)]; ys = np.interp(pik, [0, pik[-1]], ots)
+            w['r'][k] = (c, wd, 1, name, list(g.coords), kate, nr, (g, pik, np.where(v, np.maximum(ys, y + .6), ys)))
     PUUD = []
     for g, ty in loe('E_305_puittaimestik_p', kast, 'tyyp_t'):
         for k in range({'Salu': 4, 'Harvik': 1}.get(ty, 1)): PUUD.append((g.x + (k % 2 * 4 - 2 if ty == 'Salu' else 0), g.y + (k // 2 * 4 - 2 if ty == 'Salu' else 0)))
@@ -633,16 +703,9 @@ def plokk(arg):
                     run = [t, [c[k], c[k + 1]], (kv >= 110) + (kv >= 330), False]
                     if t in W: W[t]['l'].append(run)
                 if k == len(c) - 2: run[3] = True
-    maa = maapind(*lai); meri_p = prepare; jarvu = unary_union(VESI + oja) if VESI or oja else Polygon(); prepare(jarvu); prepare(MERI)
     plokk_o = bytearray(); n_t = 0; bitid = 0; kauge = []
     for t in tiles:
-        i, j = t; w = W[t]; tx, tz = i * S, j * S; ruut = box(tx, tz, tx + S, tz + S)
-        vett = vesit is not None and len(vesit.query(ruut, predicate='intersects')) > 0
-        n = max(17 if vett and len(w['b']) > 2 else 9 if len(w['b']) > 2 or vett else 5, peenus(maa, tx, tz))
-        xs, zs = np.meshgrid(tx + np.arange(n) * S / (n - 1), tz + np.arange(n) * S / (n - 1)); h = maa(xs, zs)
-        if vett:
-            sea = shapely.contains_xy(MERI, xs, zs) if not MERI.is_empty else np.zeros(xs.shape, bool)
-            h = np.where(shapely.contains_xy(jarvu, xs, zs), h - 1.5, h); h = np.where(sea, -2, h)
+        i, j = t; w = W[t]; tx, tz = i * S, j * S; n, h = vork(t)
         o = bytearray([n]); last = 0
         for v in np.round(h * 10).astype(int).ravel(): zz(o, int(v) - last); last = int(v)
         BB = sorted(w['b'], key=lambda b: b['id']); uv(o, len(BB)); last = 0
