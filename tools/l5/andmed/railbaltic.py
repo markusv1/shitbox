@@ -26,7 +26,7 @@ while Q:
         if c + d < K.get(q, 1e18): K[q] = c + d; E[q] = p; heapq.heappush(Q, (c + d, q))
 r = [lopp]
 while r[-1] in E: r.append(E[r[-1]])
-r = [[3380, 447.5], [3560, 447.5], [3720, 447.5], [3900, 449], [4150, 457], [4400, 482]] + P[r[::-1]].tolist(); l = shapely.LineString(r); n = int(l.length // D); q = shapely.get_coordinates(shapely.line_interpolate_point(l, np.arange(n + 1) * D))
+r = [[3380, 458], [3560, 458], [3710, 457.5], [3850, 457.5], [4025, 462], [4212, 472], [4400, 495], [4587, 520]] + P[r[::-1]].tolist(); l = shapely.LineString(r); n = int(l.length // D); q = shapely.get_coordinates(shapely.line_interpolate_point(l, np.arange(n + 1) * D))
 def sile(a, r): k = np.exp(-np.arange(-3 * r, 3 * r + 1) ** 2 / (2 * r * r)); k /= k.sum(); return np.convolve(np.pad(a, 3 * r, 'reflect', reflect_type='odd'), k, 'valid')
 q = np.column_stack([sile(q[:, 0], 3), sile(q[:, 1], 3)]); l = shapely.LineString(q); n = int(l.length // D); q = shapely.get_coordinates(shapely.line_interpolate_point(l, np.arange(n + 1) * D)); h = np.unwrap(np.arctan2(np.diff(q[:, 0]), np.diff(q[:, 1]))); print('km', n * D / 1000, 'tightest curve m', round(D / np.abs(np.diff(h)).max()))
 # ---------- the ground and the roads of the tiles it goes through
@@ -93,10 +93,10 @@ for i, j in {(math.floor(x / 256), math.floor(z / 256)) for x, z in q}:
         if t.intersects(l):
             for g in shapely.get_coordinates(t.intersection(l)): R[round(l.project(shapely.Point(g)))] = min(R.get(round(l.project(shapely.Point(g))), (9, 0)), (c, lvl))
 U = lambda lon, lat: mu(np.array([[lon, lat]]))[0]
-JAAMAD = [('ylemiste', 'Ülemiste', None), ('assaku', 'Assaku', (24.838, 59.369)), ('luige', 'Luige', (24.745, 59.318)), ('saku', 'Saku', (24.693, 59.290)), ('kurtna', 'Kurtna', (24.725, 59.231)), ('kohila', 'Kohila', (24.772, 59.172)), ('rapla', 'Rapla', (24.750, 59.005)), ('jarvakandi', 'Järvakandi', (24.795, 58.779)), ('kaisma', 'Kaisma', (24.795, 58.69)), ('tootsi', 'Tootsi', (24.80, 58.575)), ('urge', 'Urge', (24.70, 58.47)), ('parnu', 'Pärnu', (-9450, 117560)), ('surju', 'Surju', (24.70, 58.24)), ('haademeeste', 'Häädemeeste', (24.55, 58.09))]
+JAAMAD = [('ylemiste', 'Ülemiste', None), ('assaku', 'Assaku', (24.838, 59.369)), ('luige', 'Luige', (24.745, 59.318)), ('saku', 'Saku', (24.693, 59.290)), ('kurtna', 'Kurtna', (24.725, 59.231)), ('kohila', 'Kohila', (24.772, 59.172)), ('rapla', 'Rapla', (24.750, 59.005)), ('jarvakandi', 'Järvakandi', (24.795, 58.779)), ('kaisma', 'Kaisma', (24.795, 58.69)), ('tootsi', 'Tootsi', (24.80, 58.575)), ('urge', 'Urge', (24.70, 58.47)), ('parnu', 'Pärnu', (-9450, 117700)), ('surju', 'Surju', (24.70, 58.24)), ('haademeeste', 'Häädemeeste', (24.55, 58.09))]
 J = []
 for id, nimi, p in JAAMAD:
-    if p is None: J.append([id, nimi, 260]); continue
+    if p is None: J.append([id, nimi, 336]); continue
     s0 = l.project(shapely.Point(p if abs(p[0]) > 100 else U(*p))); k = [(abs(s - s0) + c * 500, s) for s, (c, lvl) in R.items() if c <= 1 and lvl == 0 and 400 < s < l.length - 400]; d, s1 = min(k); e = [s1 + 95, s1 - 95]; e.sort(key=lambda s: abs(G[int(s / D)] - G[int(s1 / D)])); J.append([id, nimi, round(e[0])]); print(nimi, 'km', round(s1 / 1000, 1), 'moved', round(s1 - s0), 'to a road of class', R[s1][0])
 Y = G + .7; n_ = 0
 for s, (c, lvl) in R.items():
@@ -109,3 +109,4 @@ for j in J: a, b = int((j[2] - 90) / D), int((j[2] + 90) / D) + 2; a = max(a, 0)
 o = []; u = v = w = 0
 for (x, z), y in zip(q, Y): x, z, y = round(x * 10), round(z * 10), round(y * 10); o += [x - u, z - v, y - w]; u, v, w = x, z, y
 json.dump(dict(rada=o, jaamad=J), open(JUUR + '/l5/andmed/railbaltic.json', 'w'), ensure_ascii=False, separators=(',', ':')); print('crossings', len(R), 'gone over', n_, 'bytes', os.path.getsize(JUUR + '/l5/andmed/railbaltic.json'), 'height over ground', np.percentile(Y - G, [50, 75, 90, 99]).round(1))
+for id, nimi, s in J: k = int(s / D); u = s / D - k; p = q[k] * (1 - u) + q[k + 1] * u; t = q[k + 1] - q[k]; print(f'{id}|{nimi}|{s} {p[0]:.1f} {p[1]:.1f} {math.atan2(-t[1], t[0]):.4f}')
