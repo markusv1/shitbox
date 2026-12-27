@@ -2,7 +2,7 @@
 // 16 x 16 tiles, one gzipped file each (tools/l5/andmed/VORMING.md). Loaded before linn.js, which reads window.TASE. The country's data lives in a repo of its
 // own (retardi-o/shitbox-2, a folder per format); l5/andmed holds the pilot area, used on this computer and when that server does not answer.
 window.TASE = (() => {
-  const KAUGEL = 'https://retardi-o.github.io/shitbox-2/v3/', SIIN = 'l5/andmed/', LISA = 'l5/lisa/' /* tiles the big set lacks: the way to Taevaskoja (tools/l5/andmed/lisa.py) */, TLN = 'l4/andmed/', R = 16, PLOKKE = matchMedia('(pointer:coarse)').matches ? 6 : 16;
+  const KAUGEL = 'https://retardi-o.github.io/shitbox-2/v3/', SIIN = 'l5/andmed/', LISA = 'l5/lisa/' /* the rest of the country, plainer: main roads, towns, woods and fields (tools/l5/andmed/eesti.py) */, TLN = 'l4/andmed/', R = 16, PLOKKE = matchMedia('(pointer:coarse)').matches ? 6 : 16;
   const varvid = 'e8e4da c4c4c0 808080 4a4a4c 2a2a2c a8392c 6e2a22 a65a44 cf7f6d d98a4e eecfaf dccfae e6d36a 6e4a30 8a6a4a 5c7a55 a9c49a 5a6e90 a9bfd0 d8b0b0 b9b6ae 8d959c 5f6468 9a9a94 3a3a3c a9503a cfc6a8 6c7c48 8fa9b8 b09a68'.split(' ').map(c => parseInt(c, 16)); // as VARVID of the converter
   let AND = new URLSearchParams(location.search).get('andmed') || (['', 'localhost', '127.0.0.1'].includes(location.hostname) ? SIIN : KAUGEL), katki = false;
   const tln = new Set(), plokid = new Map(), laetud = new Map(), nimed = new Map(), tk = (i, j) => i * 4096 + j;
@@ -18,7 +18,7 @@ window.TASE = (() => {
     for (const [i, j] of a.tiles) tln.add(tk(i, j));
     for (const [bi, bj, m] of b.plokid) plokid.set(bi + '_' + bj, Uint8Array.from(atob(m), c => c.charCodeAt(0)));
     if (c) { for (const [bi, bj, m] of c.plokid) lisad.set(bi + '_' + bj, Uint8Array.from(atob(m), q => q.charCodeAt(0))); lisaA = a.asumid.length + b.asumid.length; }
-    linn = { v: a.v, tanavad: a.tanavad.slice(), linnaosad: [...a.linnaosad, ...b.linnaosad, ...c ? c.linnaosad : []], asumid: a.asumid.concat(b.asumid.map(([n, v]) => [n, v + a.linnaosad.length]), c ? c.asumid.map(n => [n, a.linnaosad.length + b.linnaosad.length]) : []), tiles: [], kokku: a.kokku };
+    linn = { v: a.v, tanavad: a.tanavad.slice(), linnaosad: [...a.linnaosad, ...b.linnaosad, ...c ? c.linnaosad : []], asumid: a.asumid.concat(b.asumid.map(([n, v]) => [n, v + a.linnaosad.length]), c ? c.asumid.map(([n, v]) => [n, v + a.linnaosad.length + b.linnaosad.length]) : []), tiles: [], kokku: a.kokku };
     a.tanavad.forEach((n, i) => nimed.set(n, i)); return linn;
   }
   const tanav = n => { let i = nimed.get(n); if (i === undefined) { i = linn.tanavad.push(n) - 1; nimed.set(n, i); } return i; };
@@ -110,10 +110,10 @@ window.TASE = (() => {
   // the streets the arrow measures along, Tallinn's and the country's in one file; Tallinn's alone when the folder has none
   const tanavad = async () => {
     const [d, l] = await Promise.all([json(AND + 'tanavad.json', 0).catch(e => { if (!e.message.startsWith('404')) throw e; return json(TLN + 'tanavad.json'); }), json(LISA + 'tanavad.json', 1).catch(() => null)]); if (!l) return d;
-    // the added streets go on where the country's end: each joint is tied to the nearest corner within 120 m
-    const n0 = d.n.length / 2, J = l.yhendus.map(i => [i, ...l.n[i], 1200, -1]); let x = 0, z = 0; for (let i = 0; i < n0; i++) { x += d.n[i * 2]; z += d.n[i * 2 + 1]; for (const j of J) { const m = Math.hypot(x - j[1], z - j[2]); if (m < j[3]) { j[3] = m; j[4] = i; } } }
-    let a = 0; for (let i = 0; i < d.e.length; i += 4) a += d.e[i]; for (const [u, v] of l.n) { d.n.push(u - x, v - z); x = u; z = v; } const lisa = (p, q, m) => { d.e.push(p - a, q - p, m, 0); a = p; };
-    for (const [p, q, m] of l.e) lisa(n0 + p, n0 + q, m); for (const j of J) if (j[4] >= 0) lisa(n0 + j[0], j[4], Math.max(1, Math.round(j[3] / 10))); return d;
+    // the added streets go on where the country's end: each joint names its corner there. When the big set has changed since, the nearest one within 120 m is looked for
+    const n0 = d.n.length / 2; let x = 0, z = 0, J = l.yhendus; if (n0 != l.suur) { const N = []; for (let i = 0; i < l.n.length; i += 2) { x += l.n[i]; z += l.n[i + 1]; N.push([x, z]); } const R = new Map(), k = (x, z) => Math.floor(x / 1200) * 1e5 + Math.floor(z / 1200); J = J.map(([p]) => { const q = [p, -1, 1200]; for (let u = -1; u < 2; u++) for (let v = -1; v < 2; v++) { const t = k(N[p][0] + u * 1200, N[p][1] + v * 1200); (R.get(t) || R.set(t, []).get(t)).push(q); } return q; }); x = z = 0; for (let i = 0; i < n0; i++) { x += d.n[i * 2]; z += d.n[i * 2 + 1]; for (const q of R.get(k(x, z)) || []) { const m = Math.hypot(x - N[q[0]][0], z - N[q[0]][1]); if (m < q[2]) { q[2] = m; q[1] = i; } } } J = J.filter(q => q[1] >= 0).map(q => [q[0], q[1], Math.max(1, Math.round(q[2] / 10))]); } else for (let i = 0; i < n0; i++) { x += d.n[i * 2]; z += d.n[i * 2 + 1]; }
+    let a = 0, u = 0, v = 0; for (let i = 0; i < d.e.length; i += 4) a += d.e[i]; for (let i = 0; i < l.n.length; i += 2) { u += l.n[i]; v += l.n[i + 1]; d.n.push(u - x, v - z); x = u; z = v; } const lisa = (p, q, m) => { d.e.push(p - a, q - p, m, 0); a = p; };
+    for (let i = 0; i < l.e.length; i += 3) lisa(n0 + l.e[i], n0 + l.e[i + 1], l.e[i + 2]); for (const [p, q, m] of J) lisa(n0 + p, q, m); return d;
   };
   // the map screen and the arrow: Tallinn's picture and the country's in one
   async function kaart() {
