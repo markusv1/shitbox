@@ -86,6 +86,8 @@ window.Tabel = (() => {
   const arv = (m, l) => { const t = new Set(m.tehtud[l]); return kava(l).filter(q => t.has(q[0])).length; }, koik = m => LEVELID.reduce((s, l) => s + arv(m, l), 0), pkt = m => LEVELID.reduce((s, l) => s + (m.punktid[l] || 0), 0), mitu = n => n + (n == 1 ? ' punkt' : ' punkti');
   const riba = (a, b) => el('i', {}, el('u', { style: `width:${b ? a / b * 100 : 0}%` }));
   const mine = (...v) => () => { vaade.at(-1).kerit = keha.scrollTop; vaade.push(v); joonista(true); };
+  // ticks from before there was any name: they go to the first one chosen, for good
+  const senine = () => !D.esimene && LEVELID.some(l => D.tehtud[l]?.length || D.punktid[l]);
   function vali(n) {
     document.activeElement?.blur?.(); const k = voti(n); D.kes = n; D.nimed[k] ||= tyhi(n);
     if (!D.esimene) { D.esimene = k; D.nimed[k] = { nimi: n, ...liida(D.nimed[k], D) }; }
@@ -94,7 +96,8 @@ window.Tabel = (() => {
   // a name that is on the board and new to this device: what is done here would join it for good, so he is asked
   async function proovi(n) {
     if (lend) await lend; if (!nimeleht()) return; const k = voti(n);
-    if (D.laud[k] && !D.nimed[k]) { document.activeElement?.blur?.(); mine('onsina', k)(); } else vali(D.laud[k]?.nimi || D.nimed[k]?.nimi || n);
+    const nimeks = D.laud[k]?.nimi || D.nimed[k]?.nimi || n;
+    if (D.laud[k] && !D.nimed[k] || senine()) { document.activeElement?.blur?.(); mine('onsina', k, nimeks)(); } else vali(nimeks);
   }
 
   const LEHED = {
@@ -107,8 +110,8 @@ window.Tabel = (() => {
       };
       return [el('p', { textContent: 'Vajuta oma nime või kirjuta hüüdnimi' }), el('div', { className: 'nimed' }, ...SOBRAD.map(n => nupp('nimi:' + n, () => proovi(n), { className: voti(n) == mina() ? 'mina' : '' }, n))), f, el('p', { className: 'vihje', textContent: 'Hüüdnimi, mitte päris nimi' })];
     },
-    onsina(k) {
-      const m = D.laud[k]; return [el('p', { textContent: `„${m.nimi}“ on juba tabelis` }), nupp('jah', () => vali(m.nimi), {}, 'Jah, see olen mina'), nupp('ei', () => { teade = 'Vali siis teine nimi'; vaade.pop(); joonista(true); }, {}, 'Ei, panen teise')];
+    onsina(k, n) {
+      const on = D.laud[k] && !D.nimed[k], t = [on ? `„${n}“ on juba tabelis` : '', senine() ? `senised linnukesed lähevad nimele „${n}“ ja seda tagasi võtta ei saa` : ''].filter(Boolean).join(', '); return [el('p', { textContent: t }), nupp('jah', () => vali(n), {}, 'Jah, see olen mina'), nupp('ei', () => { teade = 'Vali siis teine nimi'; vaade.pop(); joonista(true); }, {}, 'Ei, panen teise')];
     },
     tabel() {
       const n = LEVELID.reduce((s, l) => s + kava(l).length, 0), l = [...new Set([...Object.keys(D.laud), ...Object.keys(D.nimed)])].map(k => { const m = mangija(k); return { k, m, a: koik(m), p: pkt(m) }; }).filter(q => q.a || q.p || q.k == mina() || D.laud[q.k]).sort((a, b) => b.a - a.a || b.p - a.p || a.m.nimi.localeCompare(b.m.nimi, 'et'));

@@ -68,7 +68,7 @@ module.exports = (run, U, must) => {
       // a name that is on the board and new here is asked about, also from a button
       await p.tap('#tabel [data-k="nimi:Alx"]'); await p.waitForFunction(() => document.querySelector('#tabel h2').textContent == 'Kas see oled sina?'); await p.tap('#tabel [data-k=ei]');
       await p.fill('#tabel input', ' aLX '); await p.keyboard.press('Enter'); await p.waitForFunction(() => document.querySelector('#tabel h2').textContent == 'Kas see oled sina?'); must(/„Alx“ on juba tabelis/.test(await tekst()), 'ei küsi, kas see oled sina');
-      await p.tap('#tabel [data-k=ei]'); await p.fill('#tabel input', 'Mari'); await p.tap('#tabel [type=submit]'); await p.waitForFunction(() => document.querySelector('#tabel h2').textContent == 'Edetabel'); must(!V.h.has('mari'), 'saadeti kohe');
+      await p.tap('#tabel [data-k=ei]'); await p.fill('#tabel input', 'Mari'); await p.tap('#tabel [type=submit]'); await p.waitForFunction(() => document.querySelector('#tabel h2').textContent == 'Kas see oled sina?'); must(/senised linnukesed lähevad nimele „Mari“/.test(await tekst()), 'senise tehtu kohta ei küsita'); await p.tap('#tabel [data-k=jah]'); await p.waitForFunction(() => document.querySelector('#tabel h2').textContent == 'Edetabel'); must(!V.h.has('mari'), 'saadeti kohe');
       // nothing goes up while the name is being chosen, nor the moment it is shut
       await p.tap('#tabel [data-k=vaheta]'); await p.waitForTimeout(6000); must(!posti.length && !V.h.has('mari'), 'saadeti nimelehel: ' + posti); await p.tap('#tabel [data-k=kinni]'); await p.waitForTimeout(1000); must(!posti.length, 'saadeti Kinni peale: ' + posti); await ava('#paused .edetabel');
       await oota(() => V.h.has('mari')); const m = JSON.parse(V.h.get('mari')); must(m.tehtud[1].join() == M[0][0] && m.punktid[1] == 120 && !m.tehtud[9], 'saadetud: ' + V.h.get('mari'));
@@ -88,10 +88,12 @@ module.exports = (run, U, must) => {
 
   // every name keeps what it has done: a changed name and a continued save carry nothing over
   run('edetabel nimed', '#test', async p => {
-    const nimeks = async n => { await p.evaluate(() => Tabel.ava()); if (await p.$('#tabel [data-k=vaheta]')) await p.tap('#tabel [data-k=vaheta]'); await p.tap(`#tabel [data-k="nimi:${n}"]`); await p.waitForFunction(() => document.querySelector('#tabel h2').textContent == 'Edetabel'); await p.tap('#tabel [data-k=kinni]'); };
+    const nimeks = async n => { await p.evaluate(() => Tabel.ava()); if (await p.$('#tabel [data-k=vaheta]')) await p.tap('#tabel [data-k=vaheta]'); await p.tap(`#tabel [data-k="nimi:${n}"]`); await p.waitForFunction(() => document.querySelector('#tabel h2').textContent != 'Kes sa tabelis oled?'); if (await p.$('#tabel [data-k=jah]')) await p.tap('#tabel [data-k=jah]'); await p.waitForFunction(() => document.querySelector('#tabel h2').textContent == 'Edetabel'); await p.tap('#tabel [data-k=kinni]'); };
     const kirjas = async () => { await p.waitForTimeout(1200); return p.evaluate(() => { const d = JSON.parse(localStorage.getItem('shitbox.tabel')), o = {}; for (const [k, v] of Object.entries(d.nimed)) o[k] = `${(v.tehtud[1] || []).slice().sort().join()} ${v.punktid[1] || 0}`; return o; }); };
     const on = async (mis, ootus) => { const k = await kirjas(); must(JSON.stringify(k) == JSON.stringify(ootus), mis + ': ' + JSON.stringify(k)); };
     await p.evaluate(() => { localStorage.clear(); game.setWho('boge'); game.start(true); game.step(.3); game.did('leia'); game.did('ohver'); });
+    // a wrong first tap is put right: nothing has moved yet
+    await p.evaluate(() => Tabel.ava()); await p.tap('#tabel [data-k="nimi:Alx"]'); await p.tap('#tabel [data-k=ei]'); await p.tap('#tabel [data-k=kinni]');
     await nimeks('Torja'); await on('enne nime tehtu', { torja: 'leia,ohver 500' });
     await nimeks('Alx'); await on('nime vahetus', { torja: 'leia,ohver 500', alx: ' 0' });
     // the same running game under the new name: only what is done from now on
