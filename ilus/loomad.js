@@ -66,7 +66,7 @@ float ln(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); r
         if (vK > .001) { if (vL.x < .0025 || n < .26 + vK * ${kihar ? '.42' : '.46'}) discard; }
         float suur = ln(vB * 9.) - .5, tuun = ${kihar ? 'ln(vB * 34. + 3.)' : 'ln((vB - k * dot(vB, k) * .8) * 60.)'}; float pikk = smoothstep(.002, .02, vL.x);
         diffuseColor.rgb *= mix(1., mix(${kihar ? '.62, 1.22' : '.5, 1.32'}, vK + .25 * (n - .5)) * (.84 + .32 * tuun) * (1. + .22 * suur), pikk * uTek); }`)
-      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = vL.y;').replace('#include <opaque_fragment>', `${kihar ? '' : ''}float serv = pow(1. - max(dot(normal, normalize(vViewPosition)), 0.), 3.); outgoingLight += diffuseColor.rgb * serv * .35 * smoothstep(.002, .02, vL.x) * dot(outgoingLight, vec3(.5));\n#include <opaque_fragment>\nif (uIlus > .5) gl_FragColor.a = .25;`); };
+      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = vL.y;').replace('#include <opaque_fragment>', `${kihar ? '' : ''}float serv = pow(1. - max(dot(normal, normalize(vViewPosition)), 0.), 3.); outgoingLight += diffuseColor.rgb * serv * .35 * smoothstep(.002, .02, vL.x) * dot(outgoingLight, vec3(.5));\n#include <opaque_fragment>\nif (uIlus > .5) gl_FragColor.a = ${ILUS.NVALGUS};`); };
     m.customProgramCacheKey = () => 'ilusloom' + kihar; return m; };
 
   // ---------- one animal: the skin over the game's own groups

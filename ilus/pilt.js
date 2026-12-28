@@ -4,6 +4,8 @@
 // Nothing may crawl: shadow maps move in whole texels, the AO pattern is a 4x4 tile that the blur cancels exactly, the textures lie in the world and have mips, grain stands still and is as fine as one step of the screen.
 // Alpha of the scene target tells what a pixel is: 1 stands still (gets textures), .625 moving car paint, .5 anything else that moves (textures would swim on it), .25 realistic models (own textures), .92 to .99 stands still and has its own texture and gloss (pinnad.js), .1 leaves and grass (mets.js).
 window.ILUS ||= {};
+// what a realistic model writes as its class: .262 to .298, how much the sun meets its smooth skin (the picture alone knows only the flat triangles)
+window.ILUS.NVALGUS = '\n#if NUM_DIR_LIGHTS > 0\n.262 + .036 * clamp(dot(normal, directionalLights[0].direction), 0., 1.)\n#else\n.25\n#endif\n';
 {
   const I = window.ILUS, T = THREE, SEIS = 30, KAUG = 31, KATE = 29, V3 = () => new T.Vector3(), NIMED = ['valgus', 'varjud', 'laige', 'margus', 'peegeldused', 'tekstuurid'];
   const PI = I.pilt = { on: false, haara, seis: () => '', samme: 0 };
@@ -66,14 +68,16 @@ void main() {
     float s = pow(max(dot(I, uSuund), 0.), 6.), f = (1. - exp(-max(length(vr) * Z - 6., 0.) * .0032)) * (1. - uSees) * .5; vec3 c = mix(mix(uAlla, uYles, .12), uAlla * .7 + uPvV * .5, s * (uP.w > .5 ? .7 : .4)); col = mix(col, c, f * kV * .5);
 #endif
     gl_FragColor = vec4(min(col, 24.), 1.); return; }
-  vec3 p = vr * Z, N = teravN(u, uE, d, p), wp = uIV * p + uCam, wn = normalize(uIV * N); float kaug = length(p), udu = smoothstep(uUdu.x, uUdu.y, Z), sel = 1. - udu, ndv = clamp(-dot(wn, I), 0., 1.);
+  vec3 p = vr * Z, N = teravN(u, uE, d, p);
+  if (src.a > .2 && src.a < .3) { /* melted models are smooth in the light but made of flat triangles: over two centimetres these do not show in the shadows */ vec2 e = uE * clamp(.017 / (Z * uE.y * uK.y * 2.), 1.5, 22.); vec3 a = koht(tD, u - vec2(e.x, 0.)), b = koht(tD, u + vec2(e.x, 0.)), c = koht(tD, u - vec2(0., e.y)), f = koht(tD, u + vec2(0., e.y)); vec4 v = step(abs(vec4(a.z, b.z, c.z, f.z) - p.z), vec4(.045 + Z * .002)); vec3 M = cross(mix(p, b, v.y) - mix(p, a, v.x), mix(p, f, v.w) - mix(p, c, v.z)); if (max(v.x, v.y) * max(v.z, v.w) > .5 && dot(M, M) > 1e-14) N = normalize(M); }
+  vec3 wp = uIV * p + uCam, wn = normalize(uIV * N); float kaug = length(p), udu = smoothstep(uUdu.x, uUdu.y, Z), sel = 1. - udu, ndv = clamp(-dot(wn, I), 0., 1.);
   float cl = src.a, seisab = smoothstep(.76, .92, cl), paris = 1. - smoothstep(.3, .45, cl), varv = smoothstep(.56, .6, cl) * (1. - smoothstep(.66, .74, cl)), ule = smoothstep(.72, .92, wn.y), omap = step(.915, cl) * step(cl, .994) /* has its own texture (pinnad.js) */, sile1 = omap * clamp((cl - .92) / .07, 0., 1.) /* and this gloss */, leht = 1. - smoothstep(.12, .2, cl) /* leaves and grass (mets.js) */, helen = 1. - smoothstep(.02, .06, cl) /* shines by itself (eri.js) */, vesi1 = step(abs(cl - .845), .008) * smoothstep(.9, .98, wn.y) /* the lake (eri.js) */; seisab = max(seisab, vesi1);
   // ---- shadows
   float sh = 1., ao = 1., ko = 1., sees = uSees;
 #ifdef KATTE
   if (uSees < .5) { vec4 g = uU * vec4(wp + wn * .2, 1.); vec3 q = g.xyz * .5 + .5; float e = max(abs(g.x), abs(g.y)); if (e < 1.) { q.z -= .0012; const vec2 t = vec2(3.2, 1.4) / 512.; /* kiirus: 4 reads, it is blurred anyway */ sees = max(sees, (1. - (textureLod(tU, q + vec3(t, 0.), 0.) + textureLod(tU, q - vec3(t, 0.), 0.) + textureLod(tU, q + vec3(-t.y, t.x, 0.), 0.) + textureLod(tU, q + vec3(t.y, -t.x, 0.), 0.)) * .25) * (1. - smoothstep(.85, 1., e))); } }
 #endif
-  float ndl = mix(max(dot(wn, uSuund), 0.), .55, leht);
+  float ndl = mix(cl > .256 && cl < .304 ? clamp((cl - .262) / .036, 0., 1.) /* the model said it itself (I.NVALGUS) */ : max(dot(wn, uSuund), 0.), .55, leht);
 #ifdef VARI
   if (uP.y > .5) { vec3 o = wp + mix(wn, uSuund * 8., leht) * (.02 + Z * .001); vec4 g = uS * vec4(o + mix(wn, uSuund, leht) * uTx * 1.6, 1.); vec3 q = g.xyz * .5 + .5; float e = max(abs(g.x), abs(g.y)), k = smoothstep(.8, .98, e); if (k < 1.) sh = vari(tS, q - vec3(0., 0., .00012), uP.x);
 #ifdef KAUGV
@@ -86,6 +90,7 @@ void main() {
 #ifdef AOP
   { vec2 q = u * vec2(textureSize(tA, 0)) - .5; ivec2 i = ivec2(floor(q)), m = textureSize(tA, 0) - 1; vec2 f = fract(q), s = vec2(0.); float w = 0.; for (int k = 0; k < 4; k++) { ivec2 o = ivec2(k & 1, k >> 1); vec4 c = texelFetch(tA, clamp(i + o, ivec2(0), m), 0); float z = (c.b * 255. + c.a) / 255.; z = z * z * 400.; float g = (o.x > 0 ? f.x : 1. - f.x) * (o.y > 0 ? f.y : 1. - f.y) * max(1e-3, 1. - abs(z - Z) / (.05 + Z * .04)) + 1e-5; s += c.rg * g; w += g; } s /= w; ao = mix(1., mix(1., s.x * mix(1., s.x, kS * .6), min(1., kS * 1.2)), sel); ao = mix(ao, 1., leht * .5); ko = mix(1., s.y, min(1., kS * 1.2) * sel * (1. - leht)); }
 #endif
+  if (cl > .256 && cl < .304) sh = min(sh, smoothstep(.0, .2, ndl)); /* the far side of a smooth body is in shadow all over, whatever its triangles say */
   // ---- the light the old material was drawn with, taken off to know its own colour
   vec3 amb = mix(uMaa, uTaevas, wn.y * .5 + .5), L0 = amb + uPaike * ndl; vec3 alb = col / max(L0, vec3(.02)); float al = hele(alb), mx = max(alb.r, max(alb.g, alb.b)), mn = min(alb.r, min(alb.g, alb.b)), sat = (mx - mn) / (mx + 1e-3);
   float roh = smoothstep(1.04, 1.22, alb.g / (max(alb.r, alb.b) + 1e-3)), hall = 1. - smoothstep(.16, .34, sat), lumi = smoothstep(.4, .58, al) * ule * max(hall, smoothstep(.95, 1.05, alb.b / (alb.r + 1e-3)) * (1. - smoothstep(.55, .7, sat))) * (1. - sees), seinas = 1. - smoothstep(.25, .5, abs(wn.y));
