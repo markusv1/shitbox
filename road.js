@@ -55,7 +55,7 @@ const World = (() => {
   const inSt = (x, z, m = 0) => S.zs !== null && Math.abs(z - S.zs) < 44 + m && x < S.x - 3 && x > S.x - 62 - m;
   function ground(x, z) { const d = Math.abs(x - cx(z)); if (d < 48) return 0; const k = smooth(48, 130, d) * (S.tz != null && x < cx(z) ? smooth(150, 260, Math.abs(z - S.tz)) : 1); return k * (6 + 5 * Math.sin(z * .013 + (x > cx(z) ? 0 : 2)) + 3 * Math.sin(x * .05)); }
   // several coloured geometries glued into one, for instancing
-  function glue(list) { const P = [], N = [], C = [], c = new T.Color(); for (const [g, col] of list) { const q = g.index ? g.toNonIndexed() : g; q.computeVertexNormals(); c.set(col); P.push(...q.attributes.position.array); N.push(...q.attributes.normal.array); for (let i = 0; i < q.attributes.position.count; i++) C.push(c.r, c.g, c.b); } const o = new T.BufferGeometry(); o.setAttribute('position', new T.Float32BufferAttribute(P, 3)); o.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); o.setAttribute('color', new T.Float32BufferAttribute(C, 3)); return o; }
+  function glue(list) { const P = [], N = [], C = [], c = new T.Color(); for (const [g, col] of list) { const q = g.index ? g.toNonIndexed() : g; q.computeVertexNormals(); c.set(col); P.push(...q.attributes.position.array); N.push(...q.attributes.normal.array); for (let i = 0; i < q.attributes.position.count; i++) C.push(c.r, c.g, c.b); } const o = new T.BufferGeometry(); o.setAttribute('position', new T.Float32BufferAttribute(P, 3)); o.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); o.setAttribute('color', new T.Float32BufferAttribute(C, 3)); o.varvid = list; /* for ilus/asjad.js */ return o; }
   const vm = new T.MeshLambertMaterial({ vertexColors: true }), vf = new T.MeshLambertMaterial({ vertexColors: true, flatShading: true });
   const bark = []; for (let i = 0; i < 7; i++) bark.push([new T.BoxGeometry(.13, .07, .335).rotateY(i * 1.9).translate(Math.cos(i * 1.9) * .03, .5 + i * .72, 0), 0x2b2a28]);
   const cone = (R, h, y, c) => [[new T.ConeGeometry(R, h, 7).translate(0, y, 0), c], [new T.ConeGeometry(R * .74, h * .74, 7).translate(0, y + h * .13 + .13, 0), 0xf4f8fb]];
@@ -81,6 +81,7 @@ const World = (() => {
   const asph = new T.MeshLambertMaterial({ color: 0x54565b }), grav = new T.MeshLambertMaterial({ color: 0xa3937a }), line = new T.MeshLambertMaterial({ color: 0xf2f2ea, emissive: 0x333330 }), snow = new T.MeshLambertMaterial({ color: 0xe6edf3 }), ice = new T.MeshLambertMaterial({ color: 0x7d868f }), rut = new T.MeshLambertMaterial({ color: 0xb3aa9c });
 
   const C2 = new T.Color(), kind = (t, x, z) => { const q = fr(x, z), a = aut(z), w = win(z); return q < w ? t + 'W' : t == 'birch' && q < a ? (q * 37 % 1 < .55 ? 'birchA' : 'birchO') : t; };
+  G.bale.asi = G.post.asi = G.pole.asi = 1; // things, not plants: ilus/asjad.js makes them anew
   function makeChunk(i) {
     const g = new T.Group(), z0 = i * CH, z1 = z0 + CH, r = hash(i), cs = [], c = new T.Color(); scene.add(g);
     // land: flat by the road, rolling further out
