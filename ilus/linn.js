@@ -5,9 +5,16 @@ ILUS.pinnad.osad.linn = (() => {
   const UL = { ...P.U, uAlla: W.TAE.uAlla, uYles: W.TAE.uYles }; // what every changed material may use
 
   // ---------- a second program for an old material: fn(shader) changes the finished text of the first one. Made ready in advance on a copy (soe), so nothing stands still when it is taken into use
-  let sees = false; const vahetatud = new Map();
-  function vaheta(m, voti, fn) { if (!m || vahetatud.has(m)) return; const tee = m.onBeforeCompile, k = m.customProgramCacheKey, q = { m, voti, tee, k, fn }; const f = m.onBeforeCompile = function (s, R) { tee.call(this, s, R); if (sees || this.userData.soe) { Object.assign(s.uniforms, UL); fn(s); } }; f.oma = tee.oma; m.customProgramCacheKey = function () { return k.call(this) + (sees || this.userData.soe ? '|ilus' + voti : ''); }; vahetatud.set(m, q); m.needsUpdate = true; }
-  const lyliti = v => { if (sees === v) return; sees = v; for (const m of vahetatud.keys()) m.needsUpdate = true; };
+  // Each part of the realistic city has a set of its own (linnapuud.js too), so one can be ready while another still waits
+  const kolm = new T.BufferGeometry(); kolm.setAttribute('position', new T.Float32BufferAttribute(9, 3)); let soeT = null;
+  function Vahetus() {
+    let sees = false; const kogu = new Map(), soeG = new T.Group();
+    return { kogu, get sees() { return sees; },
+      vaheta(m, voti, fn) { if (!m || kogu.has(m)) return; const tee = m.onBeforeCompile, k = m.customProgramCacheKey; const f = m.onBeforeCompile = function (s, R) { tee.call(this, s, R); if (sees || this.userData.soe) { Object.assign(s.uniforms, UL); fn(s); } }; f.oma = tee.oma; m.customProgramCacheKey = function () { return k.call(this) + (sees || this.userData.soe ? '|ilus' + voti : ''); }; kogu.set(m, voti); m.needsUpdate = true; },
+      lyliti(v) { if (sees === v) return; sees = v; for (const m of kogu.keys()) m.needsUpdate = true; },
+      soenda(R, cam) { soeG.clear(); for (const m of kogu.keys()) { const c = m.clone(); c.onBeforeCompile = m.onBeforeCompile; c.customProgramCacheKey = m.customProgramCacheKey; c.userData = { ...m.userData, soe: 1 }; const o = new T.Mesh(kolm, c); o.frustumCulled = false; soeG.add(o); } const g = R.getRenderTarget(); R.setRenderTarget(soeT ||= new T.WebGLRenderTarget(4, 4)); /* a target, so the colours stay linear as in the picture of pilt.js */ const l = R.compile(soeG, cam, W.scene); R.setRenderTarget(g); return l; } };
+  }
+  const VS = Vahetus(), { vaheta, lyliti, soenda, kogu: vahetatud } = VS;
   const frag = (s, a, b) => { if (!s.fragmentShader.includes(a)) throw Error('ilus linn: ei leia ' + a.slice(0, 60)); s.fragmentShader = s.fragmentShader.replace(a, () => b); }, algusF = (s, t) => frag(s, '#include <common>', '#include <common>\n' + t), algusV = (s, t, v = '') => { s.vertexShader = s.vertexShader.replace('#include <common>', () => '#include <common>\n' + t).replace('#include <project_vertex>', () => v + '#include <project_vertex>'); };
   const LOPP = '\n#ifdef OPAQUE\nif (uIlus > .5) gl_FragColor.a = .92 + .07 * clamp(lage, 0., 1.);\n#endif\n'; // lage: 0 dull .. 1 mirror
 
@@ -139,14 +146,12 @@ vec3 maapind(vec3 pv, vec3 valgus) {
   function teeFF(s) { algusV(s, ...vLpV); frag(s, 'void main() {', YLDP + VALGUS + TEEF + 'void main() {'); frag(s, 'bool varv = vPilt > 7.5;', 'vec2 tgx = dFdx(vTee.xy), tgy = dFdy(vTee.xy); bool varv = vPilt > 7.5;'); frag(s, 'valgus * tx.rgb * 1.95 * laik', 'teepind(tx, laik, valgus, tgx, tgy)'); }
 
   // ---------- setting up: first the pictures, then the shaders on copies, then everything at once
-  let samm = 0, soed = null, soeA = 0, majaM = null, soeT = null; const leia = voti => { let m = null; W.scene.traverse(o => { if (!m && o.material) for (const q of [].concat(o.material)) { const k = q.customProgramCacheKey?.(); if (k === voti || k?.startsWith(voti + '_')) m = q; /* the weather (l4/osad/taevas.js) adds its own ending */ } }); return m; };
-  const soeG = new T.Group(), kolm = new T.BufferGeometry(); kolm.setAttribute('position', new T.Float32BufferAttribute(9, 3));
-  function soenda(R, cam) { soeG.clear(); for (const { m } of vahetatud.values()) { const c = m.clone(); c.onBeforeCompile = m.onBeforeCompile; c.customProgramCacheKey = m.customProgramCacheKey; c.userData = { ...m.userData, soe: 1 }; const o = new T.Mesh(kolm, c); o.frustumCulled = false; soeG.add(o); } const g = R.getRenderTarget(); R.setRenderTarget(soeT ||= new T.WebGLRenderTarget(4, 4)); /* a target, so the colours stay linear as in the picture of pilt.js */ const l = R.compile(soeG, cam, W.scene); R.setRenderTarget(g); return l; }
+  let samm = 0, soed = null, soeA = 0, majaM = null; const leia = voti => { let m = null; W.scene.traverse(o => { if (!m && o.material) for (const q of [].concat(o.material)) { const k = q.customProgramCacheKey?.(); if (k === voti || k?.startsWith(voti + '_')) m = q; /* the weather (l4/osad/taevas.js) adds its own ending */ } }); return m; };
   // every tile has a ground of its own, the streets one for all. The weather part must have been at them first, it takes their names for good
   const kaes = m => !W.OSAD.taevas || /_(marg|lumi)$/.test(m.customProgramCacheKey()) || m.userData.kuiv, maad = new Map(); let teeM = null, kell = 0;
   function maa(t) { if (maad.has(t) || !kaes(t.maaM)) return; const p = new T.DataTexture(t.mask.slice(0, 65536), 256, 256, T.RedIntegerFormat, T.UnsignedByteType); p.internalFormat = 'R8UI'; p.minFilter = p.magFilter = T.NearestFilter; p.unpackAlignment = 1; p.needsUpdate = true; maad.set(t, p); const u = { value: p }; vaheta(t.maaM, 'maa', s => maaFF(s, u)); }
   function tee() { if (teeM) return; const m = leia('linnosateed'); if (m && kaes(m)) vaheta(teeM = m, 'tee', teeFF); }
-  const O = { ootel: 1, vahetatud, get sees() { return sees; }, UM,
+  const O = { ootel: 1, vahetatud, get sees() { return VS.sees; }, UM, Vahetus, frag, algusV,
     kaader(dt, cam, mina, auto, R) {
       if (samm == 0) { majaM = leia('linnmaja'); if (!majaM) return; samm = 1; const s = { uniforms: {}, vertexShader: '', fragmentShader: '' }; majaM.onBeforeCompile(s, R); teeKihid(s.uniforms.uKihid, R).then(() => { samm = 2; }, e => { console.error('ilus linn', e); O.viga = String(e?.stack || e); O.ootel = 0; }); }
       if (samm == 2) { vaheta(majaM, 'maja' + tase(), majaF); const t = [...W.tiles.values()].find(t => t.st == 2 && t.maaM && kaes(t.maaM)); if (!t) return; maa(t); tee(); soed = soenda(R, cam); soeA = performance.now(); samm = 3; }

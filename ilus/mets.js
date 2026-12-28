@@ -103,7 +103,8 @@ transformed += iA.xyz; vPuv = uv; vPk = aPind.xyz; vL = vec4(aPind.w, aVarv.a, i
     for (const [k, [a, b]] of nr) { valmis(lood[k].lahi, a); valmis(lood[k].kesk, b); } O.arv = [...nr].map(q => q.join(':')).join(' ') + ' kokku ' + kokku; viimati.copy(C0); }
   const mahutaS = (o, n) => { const [a, b] = o.v; mahuta(o, n + 64); o.v[0].set(a.subarray(0, n * 4)); o.v[1].set(b.subarray(0, n * 4)); };
 
-  let algus = null; const O = { ootel: 1, juur, U, arv: '', C, oks, toru, mat, kaader(dt, cam, mina, auto, R) {
+  let algus = null; const O = { ootel: 1, juur, U, arv: '', C, oks, toru, mat, LIIGID, kaader(dt, cam, mina, auto, R) {
+    if (W.TAE) { O.ootel = 0; return; } /* levels 4 and 5 only borrow the shapes (linnapuud.js) */
     if (!U.uLehed.value) { algus ||= P.pilt(tase() < 2 ? 'puud1k' : 'puud').then(b => { const t = new T.Texture(b); t.flipY = false; t.colorSpace = T.SRGBColorSpace; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; t.anisotropy = [1, 2, 4, 4][tase()]; t.needsUpdate = true; R?.initTexture(t); U.uLehed.value = t; }).catch(e => { console.warn('ilus mets', e); O.ootel = 0; O.viga = e; }); return; }
     if (juur.parent !== W.scene) W.scene.add(juur); juur.visible = true; U.uAeg.value = (U.uAeg.value + (dt || 0)) % 6283; cam.getWorldPosition(C0); U.uKaam.value.copy(C0); if ((otsiT -= dt || .02) < 0) { otsiT = .25; otsi(); if (!ehitus && Object.keys(NIMED).some(n => !lood[NIMED[n][0] + (NIMED[n][1] ? 'W' : '')] && [...allikad.values()].some(a => a.liik == n))) ehitus = ehita(R); } if (ehitus) { if (ehitus.next().done) ehitus = null; muutunud = true; } O.ootel = ehitus ? 1 : 0;
     if (muutunud || hypot(C0.x - viimati.x, C0.z - viimati.z) > 1.5) jaota(); for (const f of O.lisad) f(dt, cam, mina, auto, R); },
