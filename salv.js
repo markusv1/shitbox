@@ -63,4 +63,6 @@ const Vaade = {
 };
 Vaade.alga();
 // the version the players see in the menu and on pause: raise it by one with every change to the game
-const VERSIOON = 34; for (const e of document.querySelectorAll('.ver')) e.textContent = VERSIOON;
+// the keys (or the touch controls) also under the pause: the list of the menu once more
+{ const p = document.querySelector('#paused .panel'); if (p) for (const q of document.querySelectorAll('#menu dl')) { const d = q.cloneNode(true), h = document.createElement('b'); h.textContent = q.className == 'kk' ? 'Klaviatuur' : 'Juhtimine'; h.className = q.className; h.style.cssText = 'font-size:16px;margin-top:4px'; d.style.fontSize = '14px'; p.append(h, d); } }
+const VERSIOON = 36; for (const e of document.querySelectorAll('.ver')) e.textContent = VERSIOON;

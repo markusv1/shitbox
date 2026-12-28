@@ -1,0 +1,1 @@
+Ules({ id: 'siga_kabi', nimi: 'Too mulle käbi', koht: [137910, 0, 143060], r: 6, todo: 'Boge Siga tahab metsa alt käbi, ta krõmpsutab selle ära', tasu: 80, korda: true, autos: true, kui: G => !!G.S.siga?.oma });

@@ -8,8 +8,9 @@ Osa(G => {
   return {
     id: 'piir', start: algus, cont: algus,
     tick(dt) {
-      if (!window.TASE?.koridor || (t -= dt) > 0 || G.W.tuba || G.W.ilm || G.P.f || G.P.sc) return; t = .2;
+      if (!window.TASE?.koridor || (t -= dt) > 0 || G.P.car && G.car.lend || G.W.tuba || G.W.ilm || G.P.f || G.P.sc) return; t = .2;
       const c = G.P.car ? G.car : G.P;
+      if (hea && Math.hypot(c.p.x - hea.x, c.p.z - hea.z) > 2000 && on(c.p.x, c.p.z)) hea = null; // a train or a teleport brought him here: not back over half the country, and left alone until he is inside the line again
       if (G.P.lend) { if (sees(c.p, R + 40)) hea = c.p.clone(); else if (hea && !sees(c.p, R)) { G.cv.yaw = Math.atan2(hea.x - c.p.x, hea.z - c.p.z); utle(); } return; } // in the air he turns round in an arc, no jump
       if (G.W.mask(c.p.x, c.p.z) >= 20) teel = c.p.clone();
       if (teel && Math.hypot(c.p.x - teel.x, c.p.z - teel.z) < 60) { // on a road or by it he is never turned round far from the end: the arrow leads along roads, some of them right by the end

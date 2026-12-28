@@ -1,0 +1,1 @@
+Ules({ id: 'lend_mets', nimi: 'Kasta metsa lauduriga', koht: [4008, 0, 1240], r: 7, nupp: 'Alusta: kasta metsa lauduriga', todo: 'Tallinna lennujaama angaari ees: lenda metsa kohale ja kasta, puud kasvavad 500 m', tasu: 300, korda: true });
