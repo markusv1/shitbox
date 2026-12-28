@@ -75,7 +75,7 @@ const Models = (() => {
     mesh(new T.IcosahedronGeometry(.34, 1), w, 0, .62, 0, b).scale.set(.86, .85, 1.25); for (let i = 0; i < 9; i++) { const a = i * 2.4; mesh(new T.IcosahedronGeometry(.15, 0), w, Math.cos(a) * .22, .66 + Math.sin(i * 1.7) * .16, -.32 + i * .08, b); }
     const h = new T.Group(); h.position.set(0, .82, .44); b.add(h); mesh(new T.IcosahedronGeometry(.15, 0), w, 0, 0, -.05, h); const f = mesh(new T.BoxGeometry(.15, .17, .3), d, 0, -.03, .13, h); f.rotation.x = .35; for (const s of [-1, 1]) { const e = mesh(new T.BoxGeometry(.17, .03, .08), d, s * .14, .06, .02, h); e.rotation.z = s * .35; mesh(sph(.02, 5, 4), M.white, s * .08, .03, .14, h); }
     const legs = [[-.14, .27], [.14, .27], [-.14, -.27], [.14, -.27]].map(([x, z]) => { const p = new T.Group(); p.position.set(x, .45, z); b.add(p); mesh(cyl(.045, .035, .45, 6), d, 0, -.22, 0, p); return p; });
-    World.bake(o); return { g: o, b, h, legs };
+    World.bake(o); o.userData.loom = { liik: 'lammas', b, h, jalad: legs, hex: c.getHex() }; return { g: o, b, h, legs };
   }
   function car() { // plastic kiddie car on the front of a supermarket trolley
     const o = new T.Group(), R = M.red, Y = M.yellow; const bx = (w, h, d, m, x, y, z) => mesh(new T.BoxGeometry(w, h, d), m, x, y, z, o);
