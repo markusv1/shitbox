@@ -2,7 +2,7 @@
 // ILUS.pilt.haara(R, level) goes right after each `new WebGLRenderer`. While all six sliders are 0 the old R.render runs and nothing here is allocated.
 // One frame: near sun shadow (moving things too), now and then the far shadow and the rain cover (only what stands still), scene into a half-float target with depth, half size AO, composite, bloom chain, light shafts, final.
 // Nothing may crawl: shadow maps move in whole texels, the AO pattern is a 4x4 tile that the blur cancels exactly, the textures lie in the world and have mips, grain stands still and is as fine as one step of the screen.
-// Alpha of the scene target tells what a pixel is: 1 stands still (gets textures), .625 moving car paint, .5 anything else that moves (textures would swim on it), .25 realistic models (own textures).
+// Alpha of the scene target tells what a pixel is: 1 stands still (gets textures), .625 moving car paint, .5 anything else that moves (textures would swim on it), .25 realistic models (own textures), .92 to .99 stands still and has its own texture and gloss (pinnad.js), .1 leaves and grass (mets.js).
 window.ILUS ||= {};
 {
   const I = window.ILUS, T = THREE, SEIS = 30, KAUG = 31, KATE = 29, V3 = () => new T.Vector3(), NIMED = ['valgus', 'varjud', 'laige', 'margus', 'peegeldused', 'tekstuurid'];
@@ -67,30 +67,30 @@ void main() {
 #endif
     gl_FragColor = vec4(min(col, 24.), 1.); return; }
   vec3 p = vr * Z, N = teravN(u, uE, d, p), wp = uIV * p + uCam, wn = normalize(uIV * N); float kaug = length(p), udu = smoothstep(uUdu.x, uUdu.y, Z), sel = 1. - udu, ndv = clamp(-dot(wn, I), 0., 1.);
-  float cl = src.a, seisab = smoothstep(.76, .92, cl), paris = 1. - smoothstep(.3, .45, cl), varv = smoothstep(.56, .6, cl) * (1. - smoothstep(.66, .74, cl)), ule = smoothstep(.72, .92, wn.y);
+  float cl = src.a, seisab = smoothstep(.76, .92, cl), paris = 1. - smoothstep(.3, .45, cl), varv = smoothstep(.56, .6, cl) * (1. - smoothstep(.66, .74, cl)), ule = smoothstep(.72, .92, wn.y), omap = step(.915, cl) * step(cl, .994) /* has its own texture (pinnad.js) */, sile1 = omap * clamp((cl - .92) / .07, 0., 1.) /* and this gloss */, leht = 1. - smoothstep(.12, .2, cl) /* leaves and grass (mets.js) */;
   // ---- shadows
   float sh = 1., ao = 1., ko = 1., sees = uSees;
 #ifdef KATTE
   if (uSees < .5) { vec4 g = uU * vec4(wp + wn * .2, 1.); vec3 q = g.xyz * .5 + .5; float e = max(abs(g.x), abs(g.y)); if (e < 1.) { q.z -= .0012; const vec2 t = vec2(3.2, 1.4) / 512.; /* kiirus: 4 reads, it is blurred anyway */ sees = max(sees, (1. - (textureLod(tU, q + vec3(t, 0.), 0.) + textureLod(tU, q - vec3(t, 0.), 0.) + textureLod(tU, q + vec3(-t.y, t.x, 0.), 0.) + textureLod(tU, q + vec3(t.y, -t.x, 0.), 0.)) * .25) * (1. - smoothstep(.85, 1., e))); } }
 #endif
-  float ndl = max(dot(wn, uSuund), 0.);
+  float ndl = mix(max(dot(wn, uSuund), 0.), .55, leht);
 #ifdef VARI
-  if (uP.y > .5) { vec3 o = wp + wn * (.02 + Z * .001) ; vec4 g = uS * vec4(o + wn * uTx * 1.6, 1.); vec3 q = g.xyz * .5 + .5; float e = max(abs(g.x), abs(g.y)), k = smoothstep(.8, .98, e); if (k < 1.) sh = vari(tS, q - vec3(0., 0., .00012), uP.x);
+  if (uP.y > .5) { vec3 o = wp + mix(wn, uSuund * 8., leht) * (.02 + Z * .001); vec4 g = uS * vec4(o + mix(wn, uSuund, leht) * uTx * 1.6, 1.); vec3 q = g.xyz * .5 + .5; float e = max(abs(g.x), abs(g.y)), k = smoothstep(.8, .98, e); if (k < 1.) sh = vari(tS, q - vec3(0., 0., .00012), uP.x);
 #ifdef KAUGV
-    if (k > 0.) { g = uF * vec4(o + wn * uTxF * 1.6, 1.); q = g.xyz * .5 + .5; e = max(abs(g.x), abs(g.y)); sh = mix(sh, e < 1. ? mix(vari4(tF, q - vec3(0., 0., .0004), uP.z), 1., smoothstep(.85, 1., e)) : 1., k); }
+    if (k > 0.) { g = uF * vec4(o + mix(wn, uSuund, leht) * uTxF * 1.6, 1.); q = g.xyz * .5 + .5; e = max(abs(g.x), abs(g.y)); sh = mix(sh, e < 1. ? mix(vari4(tF, q - vec3(0., 0., .0004), uP.z), 1., smoothstep(.85, 1., e)) : 1., k); }
 #else
     sh = mix(sh, 1., k);
 #endif
   }
 #endif
 #ifdef AOP
-  { vec2 q = u * vec2(textureSize(tA, 0)) - .5; ivec2 i = ivec2(floor(q)), m = textureSize(tA, 0) - 1; vec2 f = fract(q), s = vec2(0.); float w = 0.; for (int k = 0; k < 4; k++) { ivec2 o = ivec2(k & 1, k >> 1); vec4 c = texelFetch(tA, clamp(i + o, ivec2(0), m), 0); float z = (c.b * 255. + c.a) / 255.; z = z * z * 400.; float g = (o.x > 0 ? f.x : 1. - f.x) * (o.y > 0 ? f.y : 1. - f.y) * max(1e-3, 1. - abs(z - Z) / (.05 + Z * .04)) + 1e-5; s += c.rg * g; w += g; } s /= w; ao = mix(1., mix(1., s.x * mix(1., s.x, kS * .6), min(1., kS * 1.2)), sel); ko = mix(1., s.y, min(1., kS * 1.2) * sel); }
+  { vec2 q = u * vec2(textureSize(tA, 0)) - .5; ivec2 i = ivec2(floor(q)), m = textureSize(tA, 0) - 1; vec2 f = fract(q), s = vec2(0.); float w = 0.; for (int k = 0; k < 4; k++) { ivec2 o = ivec2(k & 1, k >> 1); vec4 c = texelFetch(tA, clamp(i + o, ivec2(0), m), 0); float z = (c.b * 255. + c.a) / 255.; z = z * z * 400.; float g = (o.x > 0 ? f.x : 1. - f.x) * (o.y > 0 ? f.y : 1. - f.y) * max(1e-3, 1. - abs(z - Z) / (.05 + Z * .04)) + 1e-5; s += c.rg * g; w += g; } s /= w; ao = mix(1., mix(1., s.x * mix(1., s.x, kS * .6), min(1., kS * 1.2)), sel); ao = mix(ao, 1., leht * .5); ko = mix(1., s.y, min(1., kS * 1.2) * sel * (1. - leht)); }
 #endif
   // ---- the light the old material was drawn with, taken off to know its own colour
   vec3 amb = mix(uMaa, uTaevas, wn.y * .5 + .5), L0 = amb + uPaike * ndl; vec3 alb = col / max(L0, vec3(.02)); float al = hele(alb), mx = max(alb.r, max(alb.g, alb.b)), mn = min(alb.r, min(alb.g, alb.b)), sat = (mx - mn) / (mx + 1e-3);
   float roh = smoothstep(1.04, 1.22, alb.g / (max(alb.r, alb.b) + 1e-3)), hall = 1. - smoothstep(.16, .34, sat), lumi = smoothstep(.4, .58, al) * ule * max(hall, smoothstep(.95, 1.05, alb.b / (alb.r + 1e-3)) * (1. - smoothstep(.55, .7, sat))) * (1. - sees), seinas = 1. - smoothstep(.25, .5, abs(wn.y));
-  float vesi = smoothstep(.985, .998, wn.y) * smoothstep(1.35, 1.9, alb.b / (alb.r + 1e-3)) * smoothstep(.85, 1., alb.b / (alb.g + 1e-3)) * seisab * (1. - sees);
-  float klaas = (1. - smoothstep(.02, .075, al)) * seisab * seinas * smoothstep(.75, 1.1, alb.b / (alb.r + 1e-3)) * (1. - roh) * (1. - sees * .9);
+  float vesi = smoothstep(.985, .998, wn.y) * smoothstep(1.35, 1.9, alb.b / (alb.r + 1e-3)) * smoothstep(.85, 1., alb.b / (alb.g + 1e-3)) * seisab * (1. - sees) * (1. - omap);
+  float klaas = (1. - smoothstep(.02, .075, al)) * seisab * seinas * smoothstep(.75, 1.1, alb.b / (alb.r + 1e-3)) * (1. - roh) * (1. - sees * .9) * (1. - omap);
   vec3 n2 = wn; float mull = 1., kare = 1.;
   float jalg = Z * uE.y * uK.y * 2.; // metres in one pixel
 #if defined(TEKS) || defined(MARG)
@@ -103,7 +103,7 @@ void main() {
   vec4 suur = PROOV(.021), kesk = textureGrad(tN, PO * st * .137, PO * gx * .137, PO * gy * .137);
 #endif
 #ifdef TEKS
-  float kt = kT * seisab * sel * (1. - vesi) * (1. - klaas * .8); if (kt > .003) {
+  float kt = kT * seisab * sel * (1. - vesi) * (1. - klaas * .8) * (1. - omap); if (kt > .003) {
     vec4 peen = PROOV(.47); vec2 kal = (peen.gb - .5) * 2.; float tume = 1., samm = max(length(gx), length(gy));
     float tel = smoothstep(1.55, 2.1, alb.r / (alb.g + 1e-3)) * (1. - smoothstep(1.7, 2.3, alb.g / (alb.b + 1e-3))) * seinas * (1. - smoothstep(.35, .5, al)), puu = smoothstep(1.12, 1.4, alb.r / (alb.g + 1e-3)) * smoothstep(1.15, 1.5, alb.g / (alb.b + 1e-3)) * (1. - tel) * (1. - smoothstep(.3, .5, al)) * (1. - uOo * ule * (1. - sees)), asf = hall * ule * (1. - smoothstep(.3, .42, al)), krohv = seinas * (1. - tel) * (1. - puu) * (1. - roh);
     float laik = (suur.r - .5) * 2., laik2 = (kesk.r - .5) * 2., tera = (peen.r - .5) * 2.;
@@ -135,13 +135,13 @@ void main() {
 #ifdef VALG
   float oma = 1. - .55 * (1. - seisab); sv *= mix(vec3(1.), vec3(1.34, 1.2, 1.0), kV * oma * (1. - lumi * .8)); av *= mix(vec3(1.), vec3(.82, .88, .99), kV * oma * (1. - sees * .8) * (1. - .55 * uOo));
 #endif
-  float vk = min(1., kS * 1.25), sv1 = mix(1., min(sh, ko), vk), sr = uPaike.g / (uPaike.g + am2.g + 1e-3); av *= 1. - (1. - min(sh, ko)) * kS * .5 * sr * (1. - sees); amb *= 1. - (1. - min(sh, ko)) * kS * .35 * sr; vec3 L1 = av * ao + sv * n1 * sv1 * mix(1., ao, .3); vec3 suhe = L1 / max(L0, vec3(.02)); if (paris > .5) suhe = (amb * ao + uPaike * ndl * sv1) / max(L0, vec3(.02)); float hel = smoothstep(1.1, 2.2, hele(col)); col *= mix(vec3(1.), clamp(suhe, 0., 2.5), sel * (1. - hel * .8));
+  float vk = min(1., kS * 1.25), sv1 = mix(1., min(sh, ko), vk), sr = uPaike.g / (uPaike.g + am2.g + 1e-3); av *= 1. - (1. - min(sh, ko)) * kS * .5 * sr * (1. - sees); amb *= 1. - (1. - min(sh, ko)) * kS * .35 * sr; vec3 L1 = av * ao + sv * n1 * sv1 * mix(1., ao, .3); vec3 suhe = L1 / max(L0, vec3(.02)); if (paris > .5) suhe = (leht > .5 ? av * ao + sv * ndl * sv1 : amb * ao + uPaike * ndl * sv1) / max(L0, vec3(.02)); float hel = smoothstep(1.1, 2.2, hele(col)); col *= mix(vec3(1.), clamp(suhe, 0., 2.5), sel * (1. - hel * .8));
   // ---- mirrors
   float fr = pow(1. - clamp(-dot(n2, I), 0., 1.), 5.); fr = min(fr, mix(.3, 1., max(seisab, varv))); vec3 R = reflect(I, normalize(mix(n2, wn, ule * .85 * (1. - vesi)))); R.y = max(R.y, wn.y > .7 ? .02 : -1.); float pm = 0.; vec3 pt = vec3(1.);
 #if defined(PEEG) || defined(MARG) || defined(LAIG)
-  float p1 = min(1., max(kP, max(kM * .7 * max(lomp, marg), kL * .8 * max(klaas, max(varv, vesi)))) );
+  float p1 = min(1., max(kP, max(kM * .7 * max(lomp, marg), kL * .8 * max(max(klaas, sile1), max(varv, vesi)))) );
   float liik = 1. - seisab, sile = hall * ule * (1. - lumi) * (1. - smoothstep(.55, .85, al));
-  pm = max(lomp * (.2 + .8 * fr), marg * (.02 + .45 * fr) * (1. - lomp)); pm = max(pm, vesi * (.05 + .95 * fr)); pm = max(pm, klaas * (.16 + .8 * fr) * max(kP, kL)); pm = max(pm, varv * (.09 + .8 * fr) * max(kP, kL)); pm = max(pm, sile * seisab * (.012 + .3 * fr) * kP * mix(1., 1.7, sees)); pm *= p1 * sel * (1. - paris);
+  pm = max(lomp * (.2 + .8 * fr), marg * (.02 + .45 * fr) * (1. - lomp)); pm = max(pm, vesi * (.05 + .95 * fr)); pm = max(pm, klaas * (.16 + .8 * fr) * max(kP, kL)); pm = max(pm, varv * (.09 + .8 * fr) * max(kP, kL)); pm = max(pm, sile * seisab * (1. - omap) * (.012 + .3 * fr) * kP * mix(1., 1.7, sees)); pm = max(pm, sile1 * sile1 * (.03 + .6 * fr) * kP); pm *= p1 * sel * (1. - paris);
   if (pm > .004) { vec3 rc = ymbrus(R, sees);
 #ifdef SSR
     if (kP > 0. && Z < 60.) { vec3 vR = R * uIV, x = p + N * (.01 + Z * .002); float s = .1 + Z * .02, t = 0., leid = 0.; vec2 y = u; float s0 = s; for (int i = 0; i < NSSR; i++) { t += s; vec3 k = x + vR * t; if (k.z > -.05) break; y = vec2(k.x / uK.x, k.y / uK.y) / -k.z * .5 + .5; if (y.x < 0. || y.x > 1. || y.y < 0. || y.y > 1.) break; float z = koht(tD, y).z - k.z; if (z > 0. && z < s * 1.6 + .7) { leid = 1.; break; } s *= KASV; }
@@ -150,10 +150,10 @@ void main() {
     col = mix(col, rc, clamp(pm, 0., .95)); }
 #endif
 #ifdef LAIG
-  { vec3 H = normalize(uSuund - I); float nh = max(dot(n2, H), 0.), va = sv1 * sh * step(0., ndl) * smoothstep(0., .08, ndl + vesi + lomp), e = mix(38., 420., max(max(lomp, klaas), max(varv, vesi))), jou = mix(.09, 1., max(max(lomp, klaas), max(varv * .8, vesi))) + marg * .3 + .1 * (1. - seisab) + .08 * sees * ule; jou *= 1. - lumi * .8; jou *= 1. - roh * .6 * (1. - marg);
+  { vec3 H = normalize(uSuund - I); float nh = max(dot(n2, H), 0.), va = sv1 * sh * step(0., ndl) * smoothstep(0., .08, ndl + vesi + lomp), e = mix(38., 420., max(max(lomp, klaas), max(varv, vesi))), jou = mix(.09, 1., max(max(lomp, klaas), max(varv * .8, vesi))) + marg * .3 + .1 * (1. - seisab) + .08 * sees * ule; jou *= 1. - lumi * .8; jou *= 1. - roh * .6 * (1. - marg); if (omap > .5 && lomp < .1) { e = max(mix(6., 260., sile1 * sile1), e * marg); jou = max(mix(.12, .8, sile1), jou * marg); }
     float sf = .04 + .96 * pow(1. - max(dot(H, -I), 0.), 5.); col += uPvV * pow(nh, e) * (e + 8.) * .0055 * jou * sf * 14. * va * kL * sel * (1. - uSees) * (1. - paris);
     // soft sheen of the sky along edges, on everything
-    col += (mix(ymbrus(R, sees), am2 * .5, .5)) * (fr * .5 + .035 * hall + .05 * (1. - seisab) * smoothstep(-.1, .8, n2.y)) * kL * ao * sel * (1. - paris) * (1. - roh * .7);
+    col += (mix(ymbrus(R, sees), am2 * .5, .5)) * (fr * .5 + .035 * hall + .05 * (1. - seisab) * smoothstep(-.1, .8, n2.y)) * kL * ao * sel * (1. - paris) * (1. - roh * .7) * mix(1., .15 + sile1, omap);
     float sade = lumi * smoothstep(.985, 1., fract(sin(dot(floor(wp.xz * 24.), vec2(12.99, 78.23))) * 437.58)) * smoothstep(12., 2., Z); col += sade * uPvV * .9 * kL * sh * pow(max(dot(reflect(I, wn), uSuund), 0.) + .25, 2.); }
 #endif
 #ifdef VALG
@@ -206,7 +206,7 @@ ivec2 g = ivec2(gl_FragCoord.xy) & 7; float n = fract(52.9829189 * fract(dot(vec
   // for the main pass: a moving thing marks itself in alpha; a see-through one leaves the alpha under it alone
   function pohi(m, liigub, varv) { let q = lapsed.get(m); if (!q) lapsed.set(m, q = {}); if (m.transparent) return m.blending > 2 && m.blending != T.CustomBlending || m.blendSrcAlpha !== null ? m : q.t ||= laps(m, null, { forceSinglePass: true, /* kiirus: glass with two sides is one draw */ blending: T.CustomBlending, blendEquation: T.AddEquation, blendSrc: m.blending == T.CustomBlending ? m.blendSrc : m.premultipliedAlpha ? T.OneFactor : T.SrcAlphaFactor, blendDst: m.blending == T.CustomBlending ? m.blendDst : m.blending == T.AdditiveBlending ? T.OneFactor : T.OneMinusSrcAlphaFactor, blendSrcAlpha: T.ZeroFactor, blendDstAlpha: T.OneFactor }); if (!liigub || m.userData?.ilus) return m; return varv ? q.v ||= laps(m, VARV) : q.l ||= laps(m, LIIGUB); }
   // for the shadow maps: only the shape
-  const lihtsad = {}; function varjuM(m, o) { if (m.isShaderMaterial || m.alphaTest > 0) return m; if (m.onBeforeCompile === algne) { const k = (o.isSkinnedMesh ? 1 : 0) + (o.isInstancedMesh ? 2 : 0) + (o.instanceColor ? 4 : 0) + (o.morphTargetInfluences ? 8 : 0); return lihtsad[k] ||= new T.MeshBasicMaterial({ side: T.DoubleSide, fog: false, colorWrite: false }); } let c = vlapsed.get(m); if (!c) vlapsed.set(m, c = laps(m, tyhi, { side: T.DoubleSide, colorWrite: false, polygonOffset: false })); return c; }
+  const lihtsad = {}; function varjuM(m, o) { if (m.userData?.vari) return m.userData.vari; if (m.isShaderMaterial || m.alphaTest > 0) return m; if (m.onBeforeCompile === algne) { const k = (o.isSkinnedMesh ? 1 : 0) + (o.isInstancedMesh ? 2 : 0) + (o.instanceColor ? 4 : 0) + (o.morphTargetInfluences ? 8 : 0); return lihtsad[k] ||= new T.MeshBasicMaterial({ side: T.DoubleSide, fog: false, colorWrite: false }); } let c = vlapsed.get(m); if (!c) vlapsed.set(m, c = laps(m, tyhi, { side: T.DoubleSide, colorWrite: false, polygonOffset: false })); return c; }
 
   function haara(R, tasand) {
     const W = World, vana = R.render, stseen = W.scene, l4 = tasand == 4, U = {}, mats = new Map(), vars = { w: 0, h: 0 }, qk = new T.Camera(), qs = new T.Scene(), tmp = new T.Vector2(), v1 = V3(), v2 = V3(), v3 = V3(), v4 = V3(), nullis = new T.Color(0); let kaadreid = 0, tr = null, sees = false, algas = false, siht = null, ruut = null, hemi = null, paike = null, kuppel = null, info0 = null, hdr = null, nimek = [], tr0 = null, tase0 = -1;
