@@ -42,7 +42,7 @@
 
   // ---------- messages
   function toast(txt, cls = '') { const d = document.createElement('div'); d.className = cls; d.textContent = txt; $('toasts').prepend(d); while ($('toasts').children.length > 4) $('toasts').lastChild.remove(); setTimeout(() => d.remove(), 3200); }
-  const tabelisse = (id, vana) => typeof Tabel != 'undefined' && Tabel.tehtud(/^(parnu|tartu|rapla)_/.test(id) ? 5 : 4, id, vana), punktid = vana => typeof Tabel != 'undefined' && Tabel.punktid(window.TASE?.lvl || 4, S.score, S, vana); // level 5 has the missions of Tallinn too, they stay on level 4; vana: out of a continued save
+  const tabelisse = (id, vana) => typeof Tabel != 'undefined' && Tabel.tehtud(/^(parnu|tartu|rapla|narva)_/.test(id) ? 5 : 4, id, vana), punktid = vana => typeof Tabel != 'undefined' && Tabel.punktid(window.TASE?.lvl || 4, S.score, S, vana); // level 5 has the missions of Tallinn too, they stay on level 4; vana: out of a continued save
   function add(n, why) { S.score = Math.max(0, S.score + n); punktid(); if (why) toast(`${n > 0 ? '+' : ''}${n}  ${why}`, n < 0 ? 'bad' : ''); }
   // a thing one can bring about again and again in a mission scores the first time; after that only its line is said
   function korra(liik, n, why) { const l = S.lugu; if (l && (l.antud ||= {})[liik]) return why && toast(why); if (l) l.antud[liik] = 1; add(n, why); }
