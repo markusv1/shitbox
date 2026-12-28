@@ -562,5 +562,7 @@
 {"f":"ules/ylevaatus.js","id":"ylevaatus"}
 ],
 "uudised":[
-{"f":"uudised/v35-lennukid.json"}
+{"f":"uudised/markusv1.json"},
+{"f":"uudised/retardi-o.json"},
+{"f":"uudised/rupert0409-lang.json"}
 ]}
