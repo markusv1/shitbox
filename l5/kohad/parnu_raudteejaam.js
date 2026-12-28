@@ -16,9 +16,9 @@
       for (const x of [-5, -1]) K.box(x - .07, H, -1.85, x + .07, H + 2.5, -1.71, SIN); K.box(-5.4, H + 2.5, -2.1, -.6, H + 2.62, -.4, SIN, false); K.box(-5, H + .3, -1.9, -1, H + 2, -1.84, K.mat(0xa8c8d8, { transparent: true, opacity: .4 }), false);
       const silt = (q, x, yy, z, w, h) => { const m = K.silt(q, w, h, { bg: '#1f3f6a' }); m.position.set(x, yy, z); K.g.add(m); const n = K.silt(q, w, h, { bg: '#1f3f6a' }); n.position.set(x, yy, z - .02); n.rotation.y = PI; K.g.add(n); };
       for (const x of [2.2, 5.8]) K.box(x - .06, H, -.96, x + .06, H + 2.6, -.84, SIN); silt('PÄRNU\nPAPINIIDU', 4, H + 2.3, -.82, 3.4, 1);
-      silt('uus raudtee: varsti', -3, H + 2.2, -.38, 3.6, .45);
+      silt('uus raudtee: kõnni 900 m', -3, H + 2.2, -.38, 3.6, .45);
       K.asi('pink', -3, -1.2, 0, { y: H }); K.iste(-3, -1.2, 0, { h: .45, y: H });
-      const oot = K.inimene({ x: 1, z: -.6, y: H, a: .2, nimi: 'ootaja Elmar', pose: 'seisab', jutt: ['rong tuleb. kohe', 'ootan 2018. aastast', 'kohver on juba pakitud', 'Riiga saab ühe tunniga. kunagi', 'buss ütles, et ta on rong'], look: { top: 0x5a5048, hair: 0xd0d0d0, age: 72 } });
+      const oot = K.inimene({ x: 1, z: -.6, y: H, a: .2, nimi: 'ootaja Elmar', pose: 'seisab', jutt: ['rong tuleb. kohe', 'ootan 2018. aastast', 'rahvas räägib, et uus jaam on seal eemal. valetavad', 'Riiga saab ühe tunniga. kunagi', 'vend läks uude jaama. mina olen truu'], look: { top: 0x5a5048, hair: 0xd0d0d0, age: 72 } });
       K.asi('kohver', 1.7, -.5, .3, { y: H });
       K.tegu({ id: 'rong', x: 7, z: .6, y: H, r: 1.8, label: 'Vaata, kas rong tuleb', fn: () => { const g = G(), n = o.n = (o.n || 0) + 1; g.say(g.P, ['ei tule', 'ikka ei tule', 'seal on... ei, vares'][(n - 1) % 3], 2.2); if (n == 3) { g.say(oot, 'tere tulemast klubisse', 2.6); g.add(60, 'ootasid rongi'); } } });
       K.tegu({ id: 'tuut', x: -8, z: .4, y: H, r: 1.6, label: 'Tee rongi häält', fn: () => { const g = G(); g.say(g.P, 'TUUT TUUT', 1.8); g.hiljem?.(1.8, () => g.say(oot, 'KUS?! kus ta on?!', 2.4)); } });

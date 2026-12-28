@@ -1059,7 +1059,7 @@
     const w = s.el.offsetWidth / 2 + 5, h = s.el.offsetHeight + 2, tall = innerWidth < innerHeight; x = clamp(x, w + Salv.serv.v, innerWidth - w - Salv.serv.p); const top = (tall ? 214 : x + w > innerWidth - 196 - Salv.serv.p ? 140 : $('suund').hidden ? 84 : 118) + h; y = Math.max(top, Math.min(y, innerHeight - (tall ? 240 : 62) - Salv.serv.a));
     const hit = () => kast.find(k => Math.abs(k.x - x) < k.w + w && y > k.y - k.h && y - h < k.y); let k = hit(); if (k && k.y - k.h >= top) y = k.y - k.h; for (let n = 0; n < 4 && (k = hit()); n++) y = k.y + h; kast.push({ x, y, w, h }); return [x, y];
   }
-  function hud(dt) {
+  function hud(dt) { Drinks.kyllus(S.drunk);
     tickTags(); juht.tick(dt);
     const kast = says.length ? [...$('toasts').children, $('jook'), $('kainus')].map(e => e.getBoundingClientRect()).filter(r => r.width).map(r => ({ x: (r.left + r.right) / 2, w: r.width / 2, y: r.bottom, h: r.height })) : []; for (let i = says.length - 1; i >= 0; i--) { const s = says[i]; s.t -= dt; tgt.copy(s.o.p); tgt.y += s.y; tgt.project(cam); const vis = tgt.z < 1 && s.t > 0; s.el.style.display = vis ? '' : 'none'; if (vis) { const [x, y] = sayAt(s, kast); s.el.style.transform = `translate(-50%,-100%) translate(${x}px,${y}px)`; } if (s.t <= 0) { s.el.remove(); says.splice(i, 1); } }
     if ((hudT -= dt) > 0) return; hudT = .1; $('score').textContent = S.score.toLocaleString('en').replace(/,/g, ' '); const mins = 22 * 60 + (S.endless ? S.t % NIGHT : S.t) / NIGHT * 365, hh = Math.floor(mins / 60) % 24; $('clock').textContent = String(hh).padStart(2, '0') + ':' + String(Math.floor(mins % 60)).padStart(2, '0');

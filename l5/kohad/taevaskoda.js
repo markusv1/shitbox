@@ -1,98 +1,75 @@
-// Suur ja Väike Taevaskoda: punased liivakivimüürid Ahja jõe käänakutel, laudtee, allikas ja koobas. Frame: the meadow inside the bend below the big wall, +z south.
+// Suur ja Väike Taevaskoda: punased, kreemid ja valged liivakivimüürid Ahja jõe käänakutel, laudtee, purre, allikas, koobas. The valley, the river, the wood and the summer: l5/osad/taevaskoja_loodus.js (window.SUVI). Places are given along the river: at(K, s, off), s counts 10 m down the stream, off metres from its middle, + is the right bank with the walls.
 {
-  const T = THREE, PI = Math.PI, X = 137750, Z = 143155;
-  const PUU = 0x8a6a42, TUME = 0x4a3420, VESI = 0x42545a, ROH = 0x4f6a34, KUUSK = 0x2f4a2c, LIIV = [0xb0643c, 0xc07848, 0x9c5232, 0xc88a58, 0xd8b080, 0xa85a36];
-  const lim = (v, a, b) => Math.max(a, Math.min(b, v)), mira = (i, j) => { const s = Math.sin(i * 12.9898 + j * 78.233) * 43758.5453; return s - Math.floor(s) - .5; };
+  const T = THREE, W = World, PI = Math.PI, X = 137812, Z = 143082, S = () => window.SUVI;
+  const PUU = 0xa07c4e, PUU2 = 0x8d6a40, TUME = 0x5a4028, LIIV = [0xc4683a, 0xe0ac78, 0xb5532e, 0xd98a50, 0xf2dcb4, 0xcf7440, 0xe8b86c, 0xb8583a, 0xeac79a, 0xd4804c, 0xa9502e, 0xe39a62];
+  const lim = (v, a, b) => Math.max(a, Math.min(b, v)), sile = (a, b, v) => { v = lim((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); };
+  const at = (s, off) => { const [x, z, nx, nz] = S().at(s, off); return [x - X, z - Z, Math.atan2(nx, nz)]; }, maaF = K => (x, z) => W.ground(X + x, Z + z) - K.g.position.y, vesi = K => S().VESI - K.g.position.y;
+  // rock is lit by the sky and by the warm light that the meadow throws back: the big wall looks to the north
+  let kiviM = null; const kivi = () => kiviM ||= W.vmat({ vertexColors: true, side: T.DoubleSide }, { fp: 'uniform vec3 uTaevas, uPaike;', f: 'diffuseColor.rgb *= max(valgus, valgus * .55 + uTaevas * .42 + uPaike * vec3(.5, .4, .3));' });
 
-  function tous(maa, L, taha, suur) {
-    const n = L.length - 1;
-    return L.map((p, i) => { const ots = lim(Math.min(i, n - i) / 7, 0, 1), y0 = maa(p.x, p.z), y = maa(p.x + p.dx * taha, p.z + p.dz * taha); return { ...p, y0, y1: y0 + .4 + Math.max(2.1, y - y0 + 1, suur) * ots }; });
-  }
-  function joon(maa, cx, cz, t0, t1, n, tase, kaug) {
-    const L = [];
-    for (let i = 0; i <= n; i++) { const t = t0 + (t1 - t0) * i / n, dx = Math.sin(t), dz = Math.cos(t); let d = 6; while (d < kaug && maa(cx + dx * d, cz + dz * d) < tase) d += 1; L.push({ t, dx, dz, d }); }
-    return L.map((p, i) => { let s = 0, k = 0; for (let j = -3; j <= 3; j++) if (L[i + j]) { s += L[i + j].d; k++; } return { ...p, x: cx + p.dx * s / k, z: cz + p.dz * s / k }; });
-  }
-  const KALLAS = [[-214, -262], [-213, -240], [-211, -225], [-210, -210], [-212, -195], [-218, -180]];
-  const rida = n => [...Array(n + 1)].map((_, i) => { const f = i / n * (KALLAS.length - 1), k = Math.min(KALLAS.length - 2, f | 0), u = f - k, a = KALLAS[k], b = KALLAS[k + 1]; return { x: a[0] + (b[0] - a[0]) * u, z: a[1] + (b[1] - a[1]) * u, dx: -1, dz: 0 }; });
-  function muur(K, maa, L, ava) {
-    const P = [], C = [], col = new T.Color(), M = 12;
-    const v = (i, j) => { const p = L[i], f = j / M, b = (mira(i, j) * 1.5 + mira(i >> 2, j >> 1) * 2.2) * (j ? 1 : .3) + f * f * 2.5; return [p.x + p.dx * b, p.y0 - (j ? 0 : 2.5) + (p.y1 - p.y0) * f + (j && j < M ? mira(j, i) * .5 : 0), p.z + p.dz * b]; };
-    const nel = (a, b, c, d, v0) => { col.setHex(v0); for (const q of [a, b, c, a, c, d]) { P.push(...q); C.push(col.r, col.g, col.b); } };
-    for (let i = 0; i + 1 < L.length; i++) {
-      for (let j = 0; j < M; j++) { const c = new T.Color(LIIV[(j * 5 + (mira(i >> 1, j) > .2 ? 1 : 0) + 6) % 6]).multiplyScalar(1 + mira(i, j + 40) * .22); nel(v(i, j), v(i + 1, j), v(i + 1, j + 1), v(i, j + 1), c.getHex()); }
-      const ule = i => { const p = L[i], x = p.x + p.dx * 17, z = p.z + p.dz * 17; return [x, Math.min(maa(x, z) - .8, p.y1 + 3), z]; };
-      nel(v(i, M), v(i + 1, M), ule(i + 1), ule(i), mira(i, 7) > 0 ? ROH : 0x5a7038);
+  // a wall between two places on the river. Layers of sand run level through all of it, pillars and hollows, a lip of turf on top with a way back to the edge of the wood
+  function muur(K, [s0, s1], off, samm, M) {
+    const P = [], C = [], col = new T.Color(), c2 = new T.Color(), { juh, myra, kork } = S(), y0 = K.g.position.y, n = Math.round((s1 - s0) / samm), m = [];
+    for (let i = 0; i <= n; i++) {
+      const s = s0 + (s1 - s0) * i / n, ots = sile(0, 1.6, Math.min(s - s0, s1 - s)), [ax, az] = S().at(s, 0), [, , nx, nz] = S().at(s, off), b0 = S().VESI - 1.6, taga = kork(ax + nx * (off + 13), az + nz * (off + 13)), top = b0 + 1 + (taga - b0 - .2) * (.12 + .88 * ots) + (myra(s * 10, 3, 13) - .5) * 1.2, V = []; const sammas = (myra(s * 10, 0, 17, 31) - .5) * 5 + (myra(s * 10, 0, 6, 32) - .5) * 2.2;
+      for (let j = 0; j <= M; j++) { const f = j / M, y = b0 + (top - b0) * f, k = (y + myra(s * 10, 9, 22) * 1.6) / 1.55, riiul = (juh(Math.floor(k), 0, 33) - .5) * 1.1, o = off + sammas * sile(0, .25, f) * .75 + riiul + (juh(i, j, 34) - .5) * .5 + f * 2.6 - sile(.86, 1, f) * .9; V.push([ax + nx * o - X, y - y0, az + nz * o - Z, k, y]); }
+      const L1 = V[M]; m.push({ V, s, nx, nz, x: V[0][0], z: V[0][2], top: L1[1], mu: [L1[0] - nx * .55, L1[1] + .35, L1[2] - nz * .55], ta: [ax + nx * (off + 13.5) - X, taga - y0 + .02, az + nz * (off + 13.5) - Z] });
     }
-    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('color', new T.Float32BufferAttribute(C, 3)); g.computeVertexNormals();
-    K.mesh(g, new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide, flatShading: true }));
-    for (let i = 0; i + 1 < L.length; i++) { const a = L[i], b = L[i + 1], dx = b.x - a.x, dz = b.z - a.z; K.kastR((a.x + b.x) / 2 + (a.dx + b.dx) * .3, (a.z + b.z) / 2 + (a.dz + b.dz) * .3, Math.atan2(-dz, dx), Math.hypot(dx, dz) / 2 + .2, .9, Math.min(a.y0, b.y0) - 3, Math.max(a.y1, b.y1), null); }
+    const kolm = (a, b, c, k) => { P.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]); for (let i = 0; i < 3; i++) C.push(k.r, k.g, k.b); }, nel = (a, b, c, d, k, k2) => { kolm(a, b, c, k); kolm(a, c, d, k2 || k); };
+    for (let i = 0; i < n; i++) { const A = m[i], B = m[i + 1]; for (let j = 0; j < M; j++) { const q = A.V[j], f = j / M, v = LIIV[((Math.floor(q[3]) * 5) % 12 + 12) % 12]; const toon = t => { col.set(v).multiplyScalar(.9 + juh(i, j, 35 + t) * .2); if (juh(Math.floor(i / 2), 0, 37) > .72 && f > juh(Math.floor(i / 2), 1, 37)) col.lerp(c2.set(0x6e4a34), .4); if (j < 3) col.lerp(c2.set(0x6d7a40), .55 - j * .15); if (f > .7 && juh(i, j * 2 + t, 38) > 1.5 - f * .75) col.lerp(c2.set(0x86a04a), .5); return col.clone(); }; nel(A.V[j], B.V[j], B.V[j + 1], A.V[j + 1], toon(0), toon(1)); }
+      col.set(juh(i, 1, 39) > .5 ? 0x7fae3c : 0x6f9c36); nel(A.V[M], B.V[M], B.mu, A.mu, c2.set(0x5a4a2a).clone()); nel(A.mu, B.mu, B.ta, A.ta, col.clone()); }
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('color', new T.Float32BufferAttribute(C, 3)); g.computeVertexNormals(); K.mesh(g, kivi()); return m;
   }
-  function jogi(K, maa, L, lai) {
-    const P = [], nv = (p, o) => { const x = p.x - p.dx * o, z = p.z - p.dz * o; return [x, maa(x, z) + .16, z]; };
-    for (let i = 0; i + 1 < L.length; i++) for (let k = 0; k < 3; k++) { const a = -.6 + k * lai / 3, b = -.6 + (k + 1) * lai / 3, q = [nv(L[i], a), nv(L[i], b), nv(L[i + 1], b), nv(L[i + 1], a)]; for (const j of [0, 2, 1, 0, 3, 2]) P.push(...q[j]); }
-    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.computeVertexNormals();
-    const m = new T.MeshLambertMaterial({ color: VESI, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -8 }); K.mesh(g, m);
-    for (let i = 1; i < L.length; i += 2) for (let k = 0; k < 2; k++) {
-      const p = L[i], o = 2 + k * 6 + mira(i, k) * 3, x = p.x + p.dx * o, z = p.z + p.dz * o, y = k ? Math.min(p.y1 + 1, maa(x, z)) : p.y1 - .4, h = 4 + mira(k, i) * 3;
-      K.mesh(new T.CylinderGeometry(.14, .2, 1.2, 5), K.mat(TUME), x, y + .5, z); K.mesh(new T.ConeGeometry(1.3, h, 7), K.mat(KUUSK), x, y + 1 + h / 2, z); K.mesh(new T.ConeGeometry(.9, h * .6, 7), K.mat(0x3a5a32), x, y + 1 + h * .85, z);
-    }
+  const VO = 14.2, SO = 9.6, suur = (K, k, M) => muur(K, S().SUUR, SO, k, M), vaike = (K, k, M) => muur(K, S().VAIKE, VO, k, M);
+  function kinni(K, m, off) { // nobody walks into the rock, and nobody falls off it: a rail at the top
+    for (let i = 0; i + 4 < m.length + 3; i += 4) { const a = m[i], b = m[Math.min(m.length - 1, i + 4)]; if (a === b) break; const l = Math.hypot(b.x - a.x, b.z - a.z), q = Math.atan2(-(b.z - a.z), b.x - a.x), mx = (a.x + b.x) / 2, mz = (a.z + b.z) / 2, nx = (a.nx + b.nx) / 2, nz = (a.nz + b.nz) / 2; K.kastR(mx + nx * 3, mz + nz * 3, q, l / 2 + .3, 2.4, -6, Math.max(a.top, b.top) + .4, null); K.kastR(mx + nx * 13, mz + nz * 13, q, l / 2 + .3, .1, Math.min(a.ta[1], b.ta[1]) - 1, Math.max(a.ta[1], b.ta[1]) + 1.1, null);
+      const y = (a.ta[1] + b.ta[1]) / 2, tl = Math.hypot(b.ta[0] - a.ta[0], b.ta[2] - a.ta[2]); for (const h of [.5, .95]) { const r = K.mesh(new T.BoxGeometry(tl, .07, .07), K.mat(PUU), (a.ta[0] + b.ta[0]) / 2, y + h, (a.ta[2] + b.ta[2]) / 2); r.rotation.set(0, Math.atan2(-(b.ta[2] - a.ta[2]), b.ta[0] - a.ta[0]), Math.atan2(b.ta[1] - a.ta[1], tl), 'YXZ'); } K.mesh(new T.BoxGeometry(.12, 1.2, .12), K.mat(PUU2), a.ta[0], a.ta[1] + .45, a.ta[2]); }
   }
-  function laudtee(K, maa, L, o, i0, i1) {
-    for (let i = i0; i < i1; i++) {
-      const a = L[i], b = L[i + 1], ax = a.x - a.dx * o, az = a.z - a.dz * o, bx = b.x - b.dx * o, bz = b.z - b.dz * o, l = Math.hypot(bx - ax, bz - az), y = maa((ax + bx) / 2, (az + bz) / 2), q = Math.atan2(-(bz - az), bx - ax);
-      K.kastR((ax + bx) / 2, (az + bz) / 2, q, l / 2 + .25, .7, y + .1, y + .24, K.mat(i % 2 ? PUU : 0x7a5c38), false);
-      K.mesh(new T.BoxGeometry(.14, 1.1, .14), K.mat(TUME), ax - a.dx * .65, maa(ax, az) + .55, az - a.dz * .65);
-    }
+  // planks along a line of points [x, z]; h metres over the ground
+  function laudtee(K, l, lai, h) { const maa = maaF(K); for (let i = 1; i < l.length; i++) { const [ax, az] = l[i - 1], [bx, bz] = l[i], d = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.round(d / 1.7)), q = Math.atan2(-(bz - az), bx - ax); for (let k = 0; k < n; k++) { const u = (k + .5) / n, x = ax + (bx - ax) * u, z = az + (bz - az) * u; K.kastR(x, z, q, d / n / 2 - .03, lai / 2, maa(x, z) + h - .1, maa(x, z) + h, K.mat((i + k) % 2 ? PUU : PUU2), false); } } }
+  function purre(K, s) { // over the river
+    const [x0, z0] = at(s, -13.5), [x1, z1] = at(s, 14.5), maa = maaF(K), l = Math.hypot(x1 - x0, z1 - z0), ux = (x1 - x0) / l, uz = (z1 - z0) / l, q = Math.atan2(-uz, ux), ya = maa(x0, z0) + .05, yb = maa(x1, z1) + .05, D = vesi(K) + 1.75, h = u => Math.min(ya + (D - ya) * sile(0, 5, u), yb + (D - yb) * sile(0, 5, l - u)) + Math.sin(u / l * PI) * .35, p = (u, o = 0) => [x0 + ux * u - uz * o, z0 + uz * u + ux * o];
+    for (let i = 0; i < 2 * l; i++) { const u = i / 2 + .25; K.kastR(...p(u), q, .23, 1, h(u) - .1, h(u), K.mat(i % 2 ? PUU : PUU2), false); } K.pind(Math.min(x0, x1) - 2, Math.min(z0, z1) - 2, Math.max(x0, x1) + 2, Math.max(z0, z1) + 2, (x, z) => { const u = (x - x0) * ux + (z - z0) * uz, o = (z - z0) * ux - (x - x0) * uz; return u < 0 || u > l || Math.abs(o) > 1.05 ? -1e9 : h(u); });
+    for (const o of [-1, 1]) for (let u = 0; u < l - 1; u += 1.5) { const v = u + .75; K.kastR(...p(v, o), q, .77, .05, h(v) + .85, h(v) + .95, K.mat(TUME), false); K.kastR(...p(v, o), q, .8, .05, h(v) - .3, h(v) + .95, null); const [px, pz] = p(u, o), g = Math.min(maa(px, pz), h(u)) - .5; K.mesh(new T.BoxGeometry(.13, h(u) + .95 - g, .13), K.mat(TUME), px, (h(u) + .95 + g) / 2, pz); }
   }
-  function purre(K, maa) {
-    const x0 = -187.4, z0 = -289.9, x1 = -160.4, z1 = -275.5, l = Math.hypot(x1 - x0, z1 - z0), ux = (x1 - x0) / l, uz = (z1 - z0) / l, q = Math.atan2(-uz, ux), R = 7, at = (s, o = 0) => [x0 + ux * s - uz * o, z0 + uz * s + ux * o];
-    let D = 0; for (let s = R; s <= l - R; s += 1) D = Math.max(D, maa(...at(s)) + 1.65);
-    const ya = maa(x0, z0) + .06, yb = maa(x1, z1) + .06, h = s => s < R ? ya + (D - ya) * Math.max(0, s) / R : s > l - R ? yb + (D - yb) * Math.max(0, l - s) / R : D;
-    for (let i = 0; i < 2 * l; i++) { const s = i / 2 + .25, m = K.kastR(...at(s), q, .24, .9, h(s) - .1, h(s), K.mat(i % 2 ? PUU : 0x7a5c38), false); void m; }
-    K.pind(x0 - 1, z0 - 2, x1 + 1, z1 + 2, (x, z) => { const s = (x - x0) * ux + (z - z0) * uz, o = (z - z0) * ux - (x - x0) * uz; return s < 0 || s > l || Math.abs(o) > .9 ? -1e9 : h(s); });
-    for (const o of [-.95, .95]) for (let s = 0; s < l - 1; s += 1.5) { const m = s + .75, y = h(m); K.kastR(...at(m, o), q, .75, .05, y + .85, y + .95, K.mat(TUME), false); K.kastR(...at(m, o), q, .8, .05, y - .4, y + .95, null); const [px, pz] = at(s, o), g = maa(px, pz) - .5; K.mesh(new T.BoxGeometry(.14, h(s) + .95 - g, .14), K.mat(TUME), px, (h(s) + .95 + g) / 2, pz); }
-  }
-  const pink = (K, maa, x, z, a) => { const y = maa(x, z), s = Math.sin(a), c = Math.cos(a), at = (u, v) => [x + u * c + v * s, z - u * s + v * c]; K.kastR(x, z, a, .9, .25, y + .4, y + .5, K.mat(PUU)); K.kastR(...at(0, -.3), a, .9, .05, y + .6, y + 1, K.mat(PUU), false); for (const u of [-.75, .75]) K.kastR(...at(u, 0), a, .06, .2, y - .3, y + .4, K.mat(TUME), false); K.iste(x, z, a, { h: .48, y }); };
-  const MAA = K => (x, z) => World.ground(X + x, Z + z) - K.g.position.y;
-
-  const suurJoon = maa => tous(maa, joon(maa, 0, -3, -1.75, .7, 40, maa(0, 0) + 1.2, 34), 12, 14);
-  const vaikeJoon = maa => tous(maa, rida(24), 22, 9);
-  const koobas = L => { const p = L[L.length >> 1], o = 1.9; return { x: p.x - p.dx * o, z: p.z - p.dz * o, y: p.y0, a: Math.atan2(-p.dx, -p.dz), p }; };
+  const pink = (K, x, z, a) => { const y = maaF(K)(x, z), s = Math.sin(a), c = Math.cos(a), p = (u, v) => [x + u * c + v * s, z - u * s + v * c]; K.kastR(x, z, a, .9, .25, y + .4, y + .5, K.mat(PUU)); K.kastR(...p(0, -.3), a, .9, .05, y + .6, y + 1, K.mat(PUU), false); for (const u of [-.75, .75]) K.kastR(...p(u, 0), a, .06, .2, y - .3, y + .4, K.mat(TUME), false); K.iste(x, z, a, { h: .48, y }); };
+  const koobas = K => { const [x, z, a] = at(64, VO - .4), y = maaF(K)(x, z); return { x, z, y, a: a + PI, nx: Math.sin(a), nz: Math.cos(a) }; };
+  function rahn(l, x, y, z, s, i) { const { juh } = S(), g = new T.IcosahedronGeometry(1, 1), p = g.attributes.position, C = [], c = new T.Color(), v = new T.Vector3(); for (let k = 0; k < p.count; k++) { v.fromBufferAttribute(p, k); const r = .78 + juh(Math.round(v.x * 9), Math.round(v.y * 9), Math.round(v.z * 9) + i) * .4; p.setXYZ(k, v.x * r * s * 1.2, v.y * r * s * .72, v.z * r * s); } g.computeVertexNormals(); for (let k = 0; k < p.count; k += 3) { const up = g.attributes.normal.getY(k); c.set(up > .72 ? 0x86a544 : [0x9a958c, 0xb0a494, 0x8a8580, 0xb89a86][i & 3]).multiplyScalar(.88 + juh(i, k, 51) * .24); for (let q = 0; q < 3; q++) C.push(c.r, c.g, c.b); } g.setAttribute('color', new T.Float32BufferAttribute(C, 3)); g.rotateY(i * 1.7).translate(x, y, z); l.push(g); }
+  const uheks = l => { const o = new T.BufferGeometry(); for (const [k, n] of [['position', 3], ['normal', 3], ['color', 3]]) { const a = new Float32Array(l.reduce((s, g) => s + g.attributes[k].array.length, 0)); let i = 0; for (const g of l) { a.set(g.attributes[k].array, i); i += g.attributes[k].array.length; } o.setAttribute(k, new T.BufferAttribute(a, n)); } return o; };
 
   Koht({
-    id: 'taevaskoda', nimi: 'Taevaskoda', x: X, z: Z, a: 0, r: 260, kaugus: 420, takso: [137380, 142980, 1.57],
+    id: 'taevaskoda', nimi: 'Taevaskoda', x: X, z: Z, a: 0, r: 330, kaugus: 560, takso: [137975, 143078, -1.4],
     valis(K) {
-      const maa = MAA(K), o = K.o, G = () => K.G, M = c => K.mat(c);
-      const S = suurJoon(maa), V = vaikeJoon(maa);
-      muur(K, maa, S); jogi(K, maa, S, 7); laudtee(K, maa, S, 8, 6, 34);
-      muur(K, maa, V); jogi(K, maa, V, 4); laudtee(K, maa, V, 4.6, 2, 22); purre(K, maa);
-      for (const i of [9, 15, 16, 24, 29]) { const p = S[i], h = p.y0 + (p.y1 - p.y0) * (.45 + mira(i, 3) * .4), m = K.mesh(new T.SphereGeometry(.45, 7, 5).scale(1, .7, .5), M(0x3a2418), p.x - p.dx * .5, h, p.z - p.dz * .5); m.rotation.y = Math.atan2(p.dx, p.dz); }
-      const vaade = (L, i, v) => { const p = L[i]; return [p.x - p.dx * v, p.z - p.dz * v]; };
-      const [ex, ez] = vaade(S, 20, 11), [px, pz] = vaade(S, 14, 12), [sx, sz] = vaade(S, 27, 11.5), ya = maa(sx, sz);
-      pink(K, maa, px, pz, Math.atan2(S[14].dx, S[14].dz));
-      for (const u of [-.55, .55]) K.box(sx + u - .05, ya - .3, sz - .05, sx + u + .05, ya + 1.6, sz + .05, M(TUME), false); K.box(sx - .75, ya + .9, sz - .04, sx + .75, ya + 1.7, sz + .04, M(PUU), false);
-      { const s = K.silt('SUUR TAEVASKODA', 1.4, .5, { bg: '#e8dcc0', fg: '#3a2414' }); s.position.set(sx, ya + 1.3, sz - .06); s.rotation.y = PI; K.g.add(s); }
-      const matkaja = K.inimene({ x: ex + 2.6, z: ez - 1, y: maa(ex + 2.6, ez - 1), a: -.6, nimi: 'matkaja Triin', pose: 'seisab', jutt: ['see sein on vanem kui dinosaurused', 'liivakivi, ära nimesid kraabi', 'pildil tuleb ta alati väiksem', 'mul on võileib, ära küsi', 'väike koda on allavoolu, seal on koobas'], look: { top: 0xc8502a, hair: 0x5a3a1a, age: 29, female: 1 } });
+      const maa = maaF(K), o = K.o, G = () => K.G, M = c => K.mat(c), { juh } = S(), yv = vesi(K); const vaba = S().vaba = [];
+      const A = suur(K, .24, 17), B = vaike(K, .24, 14); kinni(K, A); kinni(K, B); purre(K, 58);
+      // holes of the sand martins in the light layers, a hollow at the foot of the wall
+      for (let i = 0; i < 46; i++) { const p = A[6 + Math.floor(juh(i, 1, 41) * (A.length - 12))], v = p.V[9 + Math.floor(juh(i, 2, 41) * 5)], m = K.mesh(new T.CircleGeometry(.2 + juh(i, 3, 41) * .16, 7), M(0x3a2015), v[0] - p.nx * .34, v[1] + juh(i, 4, 41), v[2] - p.nz * .34); m.rotation.y = Math.atan2(-p.nx, -p.nz); }
+      // boardwalks: along the river opposite the big wall, and under the small one
+      { const l = []; for (let s = 98; s <= 119; s++) l.push(at(s, -13)); laudtee(K, l, 1.5, .22); const q = []; for (let s = 57.6; s <= 70; s += .8) q.push(at(s, 11.6)); laudtee(K, q, 1.3, .2); for (const [x, z] of [...l, ...q]) vaba.push([x + X, z + Z, 1.6]); }
+      // stones in the stream with white water round them, boulders on the meadow, trees that fell into the river
+      const kivid = [], vaht = M(0xf4f6f0); for (let i = 0; i < 30; i++) { const s = 56 + juh(i, 1, 42) * 78, [x, z] = at(s, (juh(i, 2, 42) - .5) * 13), r = .35 + juh(i, 3, 42) ** 2 * 1.1; if (Math.abs(s - 58) < 1.4) continue; rahn(kivid, x, yv - .1, z, r, i); K.ring(x, z, r, yv - 2, yv + r * .6); const m = K.mesh(new T.TorusGeometry(r * 1.12, .05, 3, 9).rotateX(-PI / 2), vaht, x, yv + .1, z); m.rotation.y = i; }
+      for (let i = 0; i < 22; i++) { const s = 94 + juh(i, 4, 42) * 40, [x, z] = at(s, -(10.4 + juh(i, 5, 42) ** 2 * 26)), r = .4 + juh(i, 6, 42) ** 2 * 1.3; if (S().rajal(x + X, z + Z) < r + 1.4 || vaba.some(q => Math.hypot(q[0] - x - X, q[1] - z - Z) < r + 1)) continue; rahn(kivid, x, maa(x, z) + r * .22, z, r, i + 50); K.ring(x, z, r * 1.05, maa(x, z) - 1, maa(x, z) + r * .8); vaba.push([x + X, z + Z, r]); } K.mesh(uheks(kivid), kivi());
+      for (const [s, a0, a1, r] of [[89, 11, -5, .32], [103, 9, -3, .27], [126, 8.5, -4, .3], [66, 9, -7, .28]]) { const [x0, z0] = at(s, a0), [x1, z1] = at(s + .5, a1), y0 = maa(x0, z0) + .7, y1 = yv - .15, l = Math.hypot(x1 - x0, y1 - y0, z1 - z0), m = K.mesh(new T.CylinderGeometry(r * .5, r, l, 7), M(0x7a5c44), (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), new T.Vector3(x1 - x0, y1 - y0, z1 - z0).normalize()); for (let i = 2; i < 6; i++) { const u = i / 7, b = K.mesh(new T.CylinderGeometry(.03, .07, 1.3, 4), M(0x8a6c50), x0 + (x1 - x0) * u, y0 + (y1 - y0) * u + .55, z0 + (z1 - z0) * u); b.rotation.set(Math.sin(i * 2) * .7, 0, Math.cos(i * 3) * .7); } }
+      // what to do by the big wall
+      const [ex, ez] = at(109, -15.5), [px, pz, pa] = at(105, -15.6), [sx, sz, sa] = at(112, -15.8), ya = maa(sx, sz); pink(K, px, pz, pa); { const [x, z, a] = at(116, -15.8); pink(K, x, z, a); vaba.push([x + X, z + Z, 1.4]); } for (const [x, z] of [[ex, ez], [px, pz], [sx, sz]]) vaba.push([x + X, z + Z, 1.6]);
+      { const c = Math.cos(sa), s = Math.sin(sa), f = PI + sa; for (const u of [-.6, .6]) K.kastR(sx + u * c, sz - u * s, sa, .05, .05, ya - .3, ya + 1.7, M(TUME), false); K.kastR(sx, sz, sa, .8, .04, ya + .95, ya + 1.75, M(PUU), false); const t = K.silt('SUUR TAEVASKODA', 1.4, .5, { bg: '#efe3c4', fg: '#3a2414' }); t.position.set(sx - s * .06, ya + 1.35, sz - c * .06); t.rotation.y = f; K.g.add(t); }
+      const mx = ex + 1.6, mz = ez - 2.2, matkaja = K.inimene({ x: mx, z: mz, y: maa(mx, mz), a: pa, nimi: 'matkaja Triin', pose: 'seisab', jutt: ['see sein on vanem kui dinosaurused', 'liivakivi, ära nimesid kraabi', 'pildil tuleb ta alati väiksem', 'mul on võileib, ära küsi', 'väike koda on ülesvoolu, seal on koobas'], look: { top: 0xc8502a, hair: 0x5a3a1a, age: 29, female: 1 } });
       K.tegu({ id: 'kaja', x: ex, z: ez, y: maa(ex, ez), r: 2.4, label: 'Hüüa kaja', fn: () => { const g = G(), n = o.kaja = (o.kaja || 0) + 1, s = ['KUS ÕLLE ON', 'KAAAK', 'OPEL EI KÄIVITU', 'TEREEE'][(n - 1) % 4]; g.say(g.P, s, 1.8); g.hiljem?.(1.8, () => g.toast(s.toLowerCase() + '... ' + s.toLowerCase().slice(-6) + '...')); if (n == 1) g.add(80, 'ajasid Taevaskoja kajama'); if (n == 4) g.hiljem?.(3.6, () => g.say(matkaja, 'linnud läksid ära', 2.2)); } });
-      K.tegu({ id: 'sein', x: sx - 2.4, z: sz, y: maa(sx - 2.4, sz), r: 1.6, label: 'Vaata seina üles', fn: () => { const g = G(); g.say(g.P, 'üle kahekümne meetri punast liiva', 2.8); if (!o.sein) { o.sein = 1; g.add(60, 'vaatasid Suurt Taevaskoda'); } } });
-      const [kx, kz] = vaade(S, 32, 9.5);
-      K.tegu({ id: 'kivi', x: kx, z: kz, y: maa(kx, kz), r: 2, label: 'Viska lutsu', fn: () => { const g = G(), n = o.luts = (o.luts || 0) + 1, h = (n * 7) % 6; g.say(g.P, h ? h + ' hüpet' : 'plumps', 2); if (h == 5 && !o.viis) { o.viis = 1; g.add(90, 'viskasid viiese lutsu'); } } });
-      const C = koobas(V), [ax, az] = vaade(V, 6, 2.6), yb = maa(ax, az), pime = M(0x140c08);
-      { const p = C.p, m = K.mesh(new T.CircleGeometry(1.5, 12, 0, PI), pime, p.x - p.dx * 1.55, C.y + .6, p.z - p.dz * 1.55); m.rotation.y = C.a; K.kastR(p.x - p.dx * 1.5, p.z - p.dz * 1.5, C.a, 1.5, .06, C.y - .5, C.y + .62, pime, false);
-        for (const s of [-1, 1]) K.mesh(new T.DodecahedronGeometry(.8), M(0xa85a36), p.x - p.dx * 1.4 + Math.cos(C.a) * s * 1.9, C.y + .5, p.z - p.dz * 1.4 - Math.sin(C.a) * s * 1.9); }
-      K.pind(C.x - 1.4, C.z - 1.4, C.x + 1.4, C.z + 1.4, C.y + .1);
-      K.uks(C.x, C.z, C.a, { to: 'koobas', label: 'Poe koopasse', w: 1.6, y: C.y + .1 });
-      K.mesh(new T.CylinderGeometry(.9, 1, .3, 14), M(0x8d877c), ax, yb + .1, az); K.mesh(new T.CylinderGeometry(.7, .7, .04, 14), M(0x7ab0c0), ax, yb + .27, az); K.ring(ax, az, .95, yb - 1, yb + .5);
+      { const [x, z] = at(113.4, -15.2); K.tegu({ id: 'sein', x, z, y: maa(x, z), r: 1.6, label: 'Vaata seina üles', fn: () => { const g = G(); g.say(g.P, 'üle kahekümne meetri punast liiva', 2.8); if (!o.sein) { o.sein = 1; g.add(60, 'vaatasid Suurt Taevaskoda'); } } }); }
+      const [kx, kz] = at(119.5, -11.4); K.tegu({ id: 'kivi', x: kx, z: kz, y: maa(kx, kz), r: 2, label: 'Viska lutsu', fn: () => { const g = G(), n = o.luts = (o.luts || 0) + 1, h = (n * 7) % 6; g.say(g.P, h ? h + ' hüpet' : 'plumps', 2); if (h == 5 && !o.viis) { o.viis = 1; g.add(90, 'viskasid viiese lutsu'); } } });
+      // the small one: the cave of the maiden, the spring
+      const C = koobas(K), pime = M(0x140c08), c = Math.cos(C.a), s = Math.sin(C.a);
+      { const m = K.mesh(new T.CircleGeometry(1.45, 14, 0, PI).scale(1, 1.25, 1), pime, C.x - C.nx * .92, C.y + .3, C.z - C.nz * .92); m.rotation.y = C.a; K.kastR(C.x - C.nx * .8, C.z - C.nz * .8, C.a, 1.45, .06, C.y - .5, C.y + .32, pime, false); const l = []; for (let i = 0; i < 9; i++) { const u = i / 8 * PI, q = Math.cos(u) * 1.75; rahn(l, C.x - C.nx * .9 + q * c, C.y + .3 + Math.sin(u) * 2.05, C.z - C.nz * .9 - q * s, .5, i * 4 + 3); } for (const g of l) { const k = g.attributes.color, d = new T.Color(); for (let i = 0; i < k.count; i++) { d.set(LIIV[(i / 3 | 0) % 4]).multiplyScalar(.95); k.setXYZ(i, d.r, d.g, d.b); } } K.mesh(uheks(l), kivi()); }
+      K.uks(C.x - C.nx * 1.5, C.z - C.nz * 1.5, C.a, { to: 'koobas', label: 'Poe koopasse', w: 1.6, y: C.y });
+      const [ax, az] = at(60.6, 12.4), yb = maa(ax, az); K.mesh(new T.CylinderGeometry(.9, 1, .4, 14), M(0x9d968a), ax, yb + .1, az); K.mesh(new T.CylinderGeometry(.72, .72, .04, 14), M(0x8fd0e0), ax, yb + .31, az); K.ring(ax, az, .95, yb - 1, yb + .5);
       K.tegu({ id: 'allikas', x: ax, z: az, y: yb, r: 2, label: 'Joo Emalättest', fn: () => { const g = G(); g.fx?.('gulp'); if (g.S) g.S.drunk = Math.max(0, (g.S.drunk || 0) - 20); g.say(g.P, K.pick(['jääkülm', 'pea läks selgeks', 'parem kui poe vesi']), 2.4); if (!o.allikas) { o.allikas = 1; g.add(80, 'jõid Emalättest'); } } });
-      const [bx, bz] = vaade(V, 17, 7); pink(K, maa, bx, bz, Math.atan2(V[17].dx, V[17].dz));
-      const [hx, hz] = vaade(V, 9, 7);
-      K.inimene({ x: hx, z: hz, y: maa(hx, hz), a: 1, nimi: 'vana matkaja Heino', pose: 'seisab', jutt: ['koobas on madal, pea alla', 'allikas ei külmu talvel ka', 'käisin siin ekskursioonil aastal üks', 'neitsi koopas pole neitsit, kontrollisin', 'laudtee on libe'], look: { top: 0x3a5a3a, hair: 0xd8d8d8, age: 74 } });
+      const [bx, bz, ba] = at(62.5, -14.5); pink(K, bx, bz, ba); vaba.push([bx + X, bz + Z, 1.5]); const [hx, hz] = at(60.2, -15); vaba.push([hx + X, hz + Z, 1]);
+      K.inimene({ x: hx, z: hz, y: maa(hx, hz), a: ba, nimi: 'vana matkaja Heino', pose: 'seisab', jutt: ['koobas on madal, pea alla', 'allikas ei külmu talvel ka', 'käisin siin ekskursioonil aastal üks', 'neitsi koopas pole neitsit, kontrollisin', 'laudtee on libe'], look: { top: 0x3a5a3a, hair: 0xd8d8d8, age: 74 } });
     },
-    kauge(K) { World.ground(X, Z); const maa = MAA(K); for (const L of [suurJoon(maa), vaikeJoon(maa)]) { const P = []; for (let i = 0; i + 4 < L.length; i += 4) { const a = L[i], b = L[i + 4]; P.push(a.x, a.y0, a.z, b.x, b.y0, b.z, b.x, b.y1, b.z, a.x, a.y0, a.z, b.x, b.y1, b.z, a.x, a.y1, a.z); } const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(new Float32Array(P.length / 3 * 2), 2)); g.computeVertexNormals(); K.mesh(g, new T.MeshLambertMaterial({ color: 0xb0643c, side: T.DoubleSide })); } },
+    kauge(K) { W.ground(X, Z); if (!S()?.n) return; suur(K, 1, 5); vaike(K, 1, 4); },
     sees: {
       koobas: { valgus: { taevas: 0x806050, maa: 0x40241a, jou: .7 }, tee(K) {
-        const maa = MAA(K), o = K.o, G = () => K.G, M = c => K.mat(c), C = koobas(vaikeJoon(maa)), y = C.y + .1;
+        const maa = MAA(K), o = K.o, G = () => K.G, M = c => K.mat(c), C = koobas(K), y = C.y + .1;
         const s = Math.sin(C.a), c = Math.cos(C.a), at = (u, v) => [C.x + u * c - v * s, C.z - u * s - v * c], kast = (u, v, w, d, y0, y1, col, solid = true) => K.kastR(...at(u, v), C.a, w / 2, d / 2, y + y0, y + y1, M(col), solid);
         const asi = (geo, col, u, v, h) => { const [x, z] = at(u, v); return K.mesh(geo, typeof col == 'number' ? M(col) : col, x, y + h, z); };
         { const q = [at(-3, -1), at(3, -1), at(3, 10), at(-3, 10)], xs = q.map(p => p[0]), zs = q.map(p => p[1]); K.pind(Math.min(...xs) - 1, Math.min(...zs) - 1, Math.max(...xs) + 1, Math.max(...zs) + 1, y); }

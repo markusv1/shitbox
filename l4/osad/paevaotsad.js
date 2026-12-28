@@ -32,7 +32,7 @@
     const LIIK = {
       kihuta: {
         teeb() { const q = koht(350, 1500); return q && { x: q.x, z: q.z, n: nimi(q.k), T: 100 + maa(q.x, q.z) / 7, r: clamp(Math.round(3 + q.d / 200), 4, 10) }; },
-        kas: j => P.car && H(P.p.x - j.x, P.p.z - j.z) < 25, nimi: j => `Kihuta: ${j.n}`, seletus: () => 'autoga või tõuksiga kohale', luhi: j => `Kihuta: ${j.n}`, siht: SIHT,
+        kas: j => P.car && !G.car.lend /* flying over it does not count */ && H(P.p.x - j.x, P.p.z - j.z) < 25, nimi: j => `Kihuta: ${j.n}`, seletus: () => 'autoga või tõuksiga mööda maad kohale', luhi: j => `Kihuta: ${j.n}`, siht: SIHT,
         jutt: ['kohal. kummid suitsevad', 'Opel suudab veel', 'õigel ajal, esimest korda elus']
       },
       pitsa: {

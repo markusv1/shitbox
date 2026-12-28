@@ -1,0 +1,1 @@
+Ules({ id: 'lend_abi', nimi: 'Lauduri humanitaarabi', koht: [3962, 0, 1240], r: 7, nupp: 'Alusta: Lauduri humanitaarabi', todo: 'Tallinna lennujaama angaari ees: üks linn on kuiv, lenda kohale ja kasta lauduriga', tasu: 300, korda: true });
