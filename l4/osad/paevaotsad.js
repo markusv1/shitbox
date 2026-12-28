@@ -50,7 +50,7 @@
           } return null;
         },
         kas(j) {
-          if (!P.car) return false; if (j.f) return H(P.p.x - j.x, P.p.z - j.z) < 25;
+          if (!P.car || G.car.lend) return false; if (j.f) return H(P.p.x - j.x, P.p.z - j.z) < 25;
           if (H(P.p.x - j.x, P.p.z - j.z) < 9 && Math.abs(G.car.s) < 3) { j.f = 1; j.x = j.X; j.z = j.Z; G.fx('hit'); G.toast(`${j.kes} ronis pagasnikusse`, 'huge'); G.toast(`vii: ${j.n}`); klient = klient?.ara() || null; uusSiht(j); } return false;
         },
         nimi: j => `Takso: ${j.kes}, ${j.n}`, seletus: j => j.f ? `vii ${j.kes} kohale` : `${j.kes} seisab tee ääres, võta autoga peale`, luhi: j => j.f ? `Vii ${j.kes}: ${j.n}` : `Korja ${j.kes} peale`, siht: SIHT,
