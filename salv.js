@@ -47,6 +47,8 @@ const Ekraan = {
   alga() { if (Ekraan.app || !Ekraan.oskab() && !Ekraan.touch) return; for (const q of ['#go,#endless', '#resume']) { const r = document.querySelector(q)?.parentNode; if (r) Ekraan.nupp(r); } Ekraan.mangus(); Ekraan.silt(); for (const n of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(n, Ekraan.silt); if (!Ekraan.touch) return; let kord = 1; addEventListener('click', e => { if (e.isTrusted && !e.target.closest?.('.ekraan') && (kord || e.target.closest?.('#resume')) && Ekraan.tahab()) { kord = 0; Ekraan.suureks(); } }, true); addEventListener('pointerup', e => { if (kord && e.isTrusted && document.body.classList.contains('playing') && Ekraan.tahab()) { kord = 0; Ekraan.suureks(); } }, true); }
 };
 Ekraan.alga();
+// the news: l4/andmed/uudised.json and every file of l4/andmed/uudised/ (one for each builder, so two never write into the same one)
+Salv.uudised = async () => { const j = f => fetch(f).then(r => r.json()), [U, N] = await Promise.all([j('l4/andmed/uudised.json'), j('l4/nimekiri.json')]), L = (await Promise.all((N.uudised || []).map(q => j('l4/andmed/' + q.f).catch(() => null)))).filter(Boolean); return { ...U, uus: [...L.flatMap(q => q.uus || []), ...U.uus], kohad: [...L.flatMap(q => q.kohad || []), ...(U.kohad || [])] }; };
 // through his own eyes or from behind him: two buttons in the menu and on pause, remembered in this browser. Every level calls lahti() when its camera starts and kaamera() when it is done
 const Vaade = {
   esi: false, m: null, face: null, nupud: [], v: null,
@@ -69,7 +71,7 @@ const Vaade = {
   }
 };
 Vaade.alga();
-// the version the players see in the menu and on pause: raise it by one with every change to the game
 // the keys (or the touch controls) also under the pause: the list of the menu once more
 { const p = document.querySelector('#paused .panel'); if (p) for (const q of document.querySelectorAll('#menu dl')) { const d = q.cloneNode(true), h = document.createElement('b'); h.textContent = q.className == 'kk' ? 'Klaviatuur' : 'Juhtimine'; h.className = q.className; h.style.cssText = 'font-size:16px;margin-top:4px'; d.style.fontSize = '14px'; p.append(h, d); } }
-const VERSIOON = 38; for (const e of document.querySelectorAll('.ver')) e.textContent = VERSIOON;
+// the version the players see in the menu and on pause: nobody writes a number here, .github/avalda.sh puts it in when main goes into the real game. Everywhere else it is 'test'
+const VERSIOON = 'test'; for (const e of document.querySelectorAll('.ver')) e.textContent = VERSIOON;
