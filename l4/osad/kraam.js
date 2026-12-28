@@ -123,7 +123,7 @@
       let tehti = 0;
       for (const [, i, j] of jrk.sort((a, b) => a[0] - b[0])) {
         const k = i + ',' + j; if (lahtrid.has(k) || tehti > (esimene ? 30 : 1) || l.length > 62) continue; const h = ((i * 73856093) ^ (j * 19349663)) >>> 0; if (h % 100 >= 62) continue;
-        let q = null, m = 0; for (let n = 0; n < 4 && !q; n++) { const x = (i + .2 + ((h >> (n * 3)) % 7) / 11) * RU, z = (j + .2 + ((h >> (n * 3 + 5)) % 7) / 11) * RU; if (!esimene && hyp(x - px, z - pz) < 9) continue; q = koht(x, z, .5); if (q) m = W.mask(x, z); }
+        let q = null, m = 0; for (let n = 0; n < 4 && !q; n++) { const x = (i + .2 + ((h >> (n * 3)) % 7) / 11) * RU, z = (j + .2 + ((h >> (n * 3 + 5)) % 7) / 11) * RU; if (!esimene && hyp(x - px, z - pz) < 9) continue; q = window.SUVI?.on(x, z) > .3 ? null : koht(x, z, .5); if (q) m = W.mask(x, z); }
         if (!q) continue; lahtrid.set(k, [q[0], q[2]]); if (m == 0) m = 1; else if (m >= 20) m = m == 23 ? 23 : 20; const v = VALIK[m]; if (!v) continue; let nimi = v[(h >>> 7) % v.length];
         if (m == 20) { if (nimi != 'kaev') { const r = G.teeAar(q[0], q[2], 1); q = r && koht(r.x, r.z, .3); if (!q) continue; } }
         if (l.some(a => a.d.fix && hyp(a.p.x - q[0], a.p.z - q[2]) < 3)) continue; KOGU[nimi](q, ((h >>> 11) % 628) / 100); tehti++;

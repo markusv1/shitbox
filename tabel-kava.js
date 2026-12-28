@@ -116,6 +116,10 @@ window.TABEL_KAVA[4] = [
   ['lauatennis', 'Lauatennis'],
   ['leiliproov', 'Leiliproov'],
   ['leiljaja', 'Leil ja jää'],
+  ['lend_abi', 'Lauduri humanitaarabi'],
+  ['lend_lada', 'Kerbi raamatulennuk'],
+  ['lend_mets', 'Kasta metsa lauduriga'],
+  ['lend_opel', 'Ooopel'],
   ['lovi', 'Kolme Lõvi õhtu'],
   ['maketitorn', 'Maketitorn'],
   ['maksuamet', 'Maksuamet'],
@@ -129,6 +133,8 @@ window.TABEL_KAVA[4] = [
   ['rapiir', 'Rapiir'],
   ['robotid', 'Alx ja robotid'],
   ['savisaar', 'Savisaare kabinet'],
+  ['siga_kabi', 'Too mulle käbi'],
+  ['siga_too', 'Too ära Boge Siga'],
   ['spaapaev', 'Spaapäev'],
   ['taararetk', 'Taararetk'],
   ['taksojuht', 'Taksojuht'],
@@ -145,6 +151,7 @@ window.TABEL_KAVA[4] = [
   ['lada', 'too kerb autole laudurit']
 ];
 window.TABEL_KAVA[5] = [
+  ['narva_sild', 'Peata Putin Narva sillal'],
   ['parnu_dresscode', 'Rüütli dresscode'],
   ['parnu_hommik', 'Kus on auto, paat ja üks king'],
   ['parnu_kadunud', 'Kadunud sõber'],

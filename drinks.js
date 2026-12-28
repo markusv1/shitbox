@@ -44,5 +44,8 @@ const Drinks = (() => {
     longero: canProto(photo('longero'), .115, .38), beer: canProto(photo('beer'), .115, .4, gold), monster: canProto(photo('monster'), .168, .42),
     laua: lauaProto()
   };
-  return { make(k, scale = 1) { const o = P[k].clone(); o.scale.setScalar(scale); return o; }, P };
+  // drunk the colours grow stronger: on the picture itself, laid on by the browser, in small steps so that it costs nothing while it stays the same. A teleport's blur (style.filter) goes over it. turn: degrees round the colour wheel
+  const st = document.createElement('style'); document.head.append(st); let vana = '';
+  const kyllus = (drunk, turn = 0, more = 0) => { const s = Math.round((1 + 1.15 * Math.pow(Math.min(1, Math.max(0, drunk) / 100), .8) + more) * 20) / 20, h = Math.round(turn), f = s < 1.06 && !h ? '' : `#c{filter:saturate(${s})${h ? ` hue-rotate(${h}deg)` : ''}}`; if (f != vana) st.textContent = vana = f; };
+  return { kyllus, make(k, scale = 1) { const o = P[k].clone(); o.scale.setScalar(scale); return o; }, P };
 })();

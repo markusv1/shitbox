@@ -89,6 +89,6 @@ Osa(G => {
     tick(dt) {
       if (s) return samm(dt); if (!soov) return; if (soov.S !== G.S || !sobib(1e9)) return void (soov = null); const j = juht(), q = j?.siht, m = j?.autoga || soov.t > 3 && { m: j.maa(soov) }, tn = q && j.tanavani(soov); soov.t += dt; if (q && H(q.x - soov.x, q.z - soov.z) < 90 && m && tn !== undefined) { const v = soov; soov = null; if (!tn) return G.toast(uus(KEELAB.teed), 'bad'); if (m.m < KAUGE) return G.toast(uus(KEELAB.ligi), 'bad'); alusta({ ...v, tn }, m.m); } else if (soov.t > 12) { soov = null; G.toast(uus(KEELAB.ootab), 'bad'); } /* the map of the streets has not come yet */
     },
-    opts(o) { const j = P.car && juht(), q = j && j.siht; if (!q || q.liik == 'pakub' || !sobib(j.maa(q)) || !j.tanavani(q) /* no street near it: not offered at all */ || o.some(n => /^(Sõida |Pane Pärnu|Keri linnast)/.test(n.label))) return; /* a story's own way of leaving the drive out goes before this */ o.push({ ...G.op('magama', 'Maga sihtkohani', () => mine({ x: q.x, z: q.z })), jrk: 1.9, lopp: 1 }); }
+    opts(o) { const j = P.car && !G.car.lend && juht(), q = j && j.siht; if (!q || q.liik == 'pakub' || !sobib(j.maa(q)) || !j.tanavani(q) /* no street near it: not offered at all */ || o.some(n => /^(Sõida |Pane Pärnu|Keri linnast)/.test(n.label))) return; /* a story's own way of leaving the drive out goes before this */ o.push({ ...G.op('magama', 'Maga sihtkohani', () => mine({ x: q.x, z: q.z })), jrk: 1.9, lopp: 1 }); }
   };
 });

@@ -1,0 +1,1 @@
+Ules({ id: 'lend_lada', nimi: 'Kerbi raamatulennuk', koht: [4074, 0, 1206], r: 7, nupp: 'Alusta: Kerbi raamatulennuk', todo: 'Tallinna lennujaama töökojas: sigaret, kaamelipakk ja raamatud Kerbi Lada külge', tasu: 400, korda: true, kui: G => G.varu.lada?.olek == 2 });

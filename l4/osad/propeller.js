@@ -25,7 +25,7 @@
     const jarg = Propeller.jarg();
     let L = null, kaim = [], kohtub = null, tilk = null, hoiaAlla = false, joodi = {}, vJook = null, lubaT = 0, luba = false, naitaT = 0, tyhjaT = 0, alT = 0, nupuT = 0, leiuT = 3;
     const vaikus = () => !!G.varu.seltskond?.vaikne || VAGA.some(q => hyp(q[0] - P.p.x, q[1] - P.p.z) < q[2]), raagib = () => !G.says.length && !vaikus() && !G.cine;
-    const keelatud = () => !!(P.sc || P.f || W.tuba || W.ilm || P.car || P.peidus || G.siire || G.varu.eiLenda || G.varu.vaikus || G.varu.kaart?.soit);
+    const keelatud = () => !!(P.sc || P.f || W.tuba || W.ilm || P.car || P.lend?.vari || P.peidus || G.siire || G.varu.eiLenda || G.varu.vaikus || G.varu.kaart?.soit);
 
     // ---------- the ground, the roofs and the walls for somebody who flies
     const majaTipp = (x, z) => { const b = W.hoone(x, z); if (!b) return null; const y = W.roni ? W.support(x, z, 899) : 0; /* climbing knows the real roof */ return { b, y: y > b.y + 1.5 ? y : b.y + b.h }; };
