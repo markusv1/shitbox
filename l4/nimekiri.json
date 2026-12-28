@@ -332,6 +332,7 @@
 "osad":[
 {"f":"osad/ala.js"},
 {"f":"osad/alko.js"},
+{"f":"osad/auaste.js"},
 {"f":"osad/autokutse.js"},
 {"f":"osad/ballistika.js"},
 {"f":"osad/burks.js"},
@@ -372,6 +373,7 @@
 {"f":"osad/lovi.js"},
 {"f":"osad/m3.js"},
 {"f":"osad/magama.js"},
+{"f":"osad/maks.js"},
 {"f":"osad/maumau.js"},
 {"f":"osad/mendikaklus.js"},
 {"f":"osad/meri.js"},
@@ -380,6 +382,7 @@
 {"f":"osad/nupud.js"},
 {"f":"osad/ohust.js"},
 {"f":"osad/otsad.js"},
+{"f":"osad/paevaotsad.js"},
 {"f":"osad/pihku.js"},
 {"f":"osad/politsei.js"},
 {"f":"osad/propeller.js"},
