@@ -24,7 +24,7 @@ window.ILUS ||= {};
     R = r; gl = r.getContext(); try { const e = gl.getExtension('WEBGL_debug_renderer_info'); nimi = String(e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)); } catch { } if (!TEST) try { ajaja = gl.getExtension('EXT_disjoint_timer_query_webgl2'); } catch { }
     const n = nimi, tark = /swiftshader|llvmpipe|software|basic render/i.test(n);
     if (touch) { const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || /Mac/.test(navigator.platform); /* an iPhone tells neither its chip nor its cores: all are taken for A13, the measuring finds the older ones */ const vana = ios ? Math.max(screen.width, screen.height) < 600 : malu && malu <= 3 || tuumi <= 4 || /Adreno \(TM\) [3-5]\d\d|Mali-(T|G5[0-7]|G31)|PowerVR|Apple A(8|9|10|11|12)\b/i.test(n); K.tase = vana ? 0 : /Adreno \(TM\) (7[3-9]|8)\d|Apple M\d/i.test(n) ? 2 : 1; }
-    else K.tase = tark ? 0 : /RTX|GTX 1[06]|Radeon (RX|Pro)|Apple M\d|Arc/i.test(n) ? 3 : /GeForce|Apple/i.test(n) || tuumi >= 12 ? 3 : tuumi <= 2 || /HD Graphics ([2-5]\d{2,3})?\b(?!.*(Iris|UHD))/i.test(n) && tuumi <= 4 ? 1 : 2;
+    else K.tark = tark; K.tase = tark ? 0 : /RTX|GTX 1[06]|Radeon (RX|Pro)|Apple M\d|Arc/i.test(n) ? 3 : /GeForce|Apple/i.test(n) || tuumi >= 12 ? 3 : tuumi <= 2 || /HD Graphics ([2-5]\d{2,3})?\b(?!.*(Iris|UHD))/i.test(n) && tuumi <= 4 ? 1 : 2;
     eelarve(); algus();
   }
 
@@ -50,7 +50,7 @@ window.ILUS ||= {};
   const AK = 40, aken = new Float32Array(AK), jrk = new Float32Array(AK); let aeglasi = 0, an = 0, summa = 0, viim = 0, vaikus = 0, lagi = 1, oota = 0; function nullist(ms) { an = 0; summa = 0; vaikus = Math.max(vaikus, performance.now() + ms); }
   function kaadriaeg(d, n) {
     aeglasi = d > 250 ? aeglasi + 1 : 0; const pikk = d > 250 && aeglasi < 5; /* one long picture is a hitch, five in a row is a slow machine */ if (d > 0 && !pikk && d < 3000) I.fps = I.fps ? I.fps + (1000 / Math.max(d, 4) - I.fps) * .04 : 1000 / d; if (n < vaikus || !(d > 2) || pikk || d > 3000) return; aken[an++] = d; summa += d; if (an < AK && (summa < 1500 || an < 12)) return;
-    const l = jrk.subarray(0, an); l.set(aken.subarray(0, an)); l.sort(); const med = l[an >> 1]; let s = 0, m = 0; for (const x of l) if (x < med * 2.6) { s += x; m++; } const kesk = s / m, laiali = l[an * .9 | 0] - l[an * .1 | 0]; an = 0; summa = 0; I.fps = 1000 / kesk; if (I.koik?.()) otsusta(kesk, laiali, n);
+    const l = jrk.subarray(0, an); l.set(aken.subarray(0, an)); l.sort(); const med = l[an >> 1]; let s = 0, m = 0; for (const x of l) if (x < med * 2.6) { s += x; m++; } const kesk = s / m, laiali = l[an * .9 | 0] - l[an * .1 | 0]; an = 0; summa = 0; I.fps = 1000 / kesk; I.koik?.() ? otsusta(kesk, laiali, n) : I.kerge?.otsusta(kesk, kapp(kesk, laiali), n);
   }
 
   // ---------- deciding. katse: a change on trial, its worth is judged by the next window
@@ -80,7 +80,7 @@ window.ILUS ||= {};
   let paring = null, lugeja = 0; function mooda() { if (!ajaja) return; try { if (paring) { if (!gl.getQueryParameter(paring, gl.QUERY_RESULT_AVAILABLE)) return; const v = gl.getQueryParameter(paring, gl.QUERY_RESULT) / 1e6; if (!gl.getParameter(ajaja.GPU_DISJOINT_EXT) && v > 0 && v < 200) K.gpu = K.gpu ? K.gpu * .7 + v * .3 : v; gl.deleteQuery(paring); paring = null; }
     if (++lugeja % 10 || gl.isContextLost()) return; const q = gl.createQuery(); gl.beginQuery(ajaja.TIME_ELAPSED_EXT, q); queueMicrotask(() => { try { gl.endQuery(ajaja.TIME_ELAPSED_EXT); paring = q; } catch { ajaja = null; } }); } catch { ajaja = null; } }
 
-  let aeg0 = -1; K.kaader = r => { if (r && r !== R) tutvu(r); if (TEST) return; const n = document.timeline?.currentTime ?? performance.now(); if (n === aeg0) return; aeg0 = n; const p = performance.now(), d = viim ? p - viim : 0; viim = p; if (document.hidden) return; kaadriaeg(d, p); mooda(); };
+  let aeg0 = -1; K.kaader = r => { if (r && r !== R) tutvu(r); if (TEST) return; const n = document.timeline?.currentTime ?? performance.now(); if (n === aeg0) return; aeg0 = n; const p = performance.now(), d = viim ? p - viim : 0; viim = p; if (document.hidden) return; I.kerge?.kaader(r); kaadriaeg(d, p); mooda(); };
   // an even step for the game: the times of requestAnimationFrame jump by a millisecond or two (Safari rounds them), which shows as trembling. The step is a whole number of screen refreshes when it is near one, what is left over is given back little by little, so the clock stays right
   let samm0 = 0, vark = 1000 / 60, vaar = 0, lyh = 0; K.samm = n => { const d = n - samm0; samm0 = n; if (!(d > 0)) return 0; if (d > 50) { vaar = 0; return .05; } const k = Math.max(1, Math.round(d / vark)), t = k * vark, vahe = d - t; if (Math.abs(vahe) > Math.min(2.6, vark * .3)) { if (d > 4 && d < 21 && ++lyh > 12) { vark = d; lyh = 0; } const s = d + vaar; vaar = 0; if (s < 0) { vaar = s; return 0; } return Math.min(.05, s / 1000); } lyh = 0; vark += (d / k - vark) * .04; vaar += vahe; const a = clamp(vaar * .15, -.5, .5); vaar -= a; return Math.min(.05, (t + a) / 1000); };
 
@@ -110,6 +110,6 @@ window.ILUS ||= {};
       kinni() { for (const c of ruudud.values()) c.g?.dispose(); ruudud.clear(); juur.removeFromParent(); }, get arv() { let n = 0, m = 0; for (const c of ruudud.values()) if (c.valmis) { n++; m += c.arv; } return [n, m]; } };
   };
 
-  let kell2 = 0; K.proovi = (ms, k = 1) => { for (let i = 0; i < k; i++) { const d = typeof ms == 'function' ? ms(K) : ms; kell2 = Math.max(kell2, performance.now()) + d; vaikus = 0; kaadriaeg(d, kell2); } return [K.mastaap, K.koorem, K.piir30]; };
+  K.vaikne = nullist; let kell2 = 0; K.proovi = (ms, k = 1) => { for (let i = 0; i < k; i++) { const d = typeof ms == 'function' ? ms(K) : ms; kell2 = Math.max(kell2, performance.now()) + d; vaikus = 0; kaadriaeg(d, kell2); } return [K.mastaap, K.koorem, K.piir30]; };
   I.seis = () => I.koik?.() ? `teravus ${Math.round(K.mastaap * 100)}%${K.piir30 ? ', telefon ise hoiab 30 kaadrit (akusääst)' : ''}` : ''; voti0 = voti(); eelarve();
 }

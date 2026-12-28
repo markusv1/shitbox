@@ -181,7 +181,7 @@
       const t = T2[f.koht]; if (!t) return; const id = q.id.slice(f.koht.length + 1), l = typeof q.label == 'function' ? String(q.label()) : String(q.label);
       const spec = t[id] || t[l] || t[id.replace(/^[a-z0-9]+_/, '')] || Object.entries(t).find(([k]) => k.length > 5 && l.startsWith(k))?.[1]; if (!spec) return;
       q.t2 = spec; const fn = q.fn;
-      q.fn = function (a) { const m = G.maksa, sc0 = P.sc, joi = P.drink, kaes = G.S.hand; let ei = false; G.maksa = function (n) { const r = m.call(this, n); if (!r) ei = true; return r; }; let r; try { r = fn.call(this, a); } finally { G.maksa = m; } const juba = P.drink !== joi || G.S.hand !== kaes || (P.sc !== sc0 && !(poos && P.sc === poos.sc)); q.t2juba = juba; if (!ei && !juba) tee(f, q, spec); return r; };
+      q.fn = function (a) { const m = G.maksa, sc0 = P.sc, joi = P.drink, kaes = G.S.hand; let ei = false; G.maksa = function (...n) { const r = m.apply(this, n); if (!r) ei = true; return r; }; let r; try { r = fn.call(this, a); } finally { G.maksa = m; } const juba = P.drink !== joi || G.S.hand !== kaes || (P.sc !== sc0 && !(poos && P.sc === poos.sc)); q.t2juba = juba; if (!ei && !juba) tee(f, q, spec); return r; };
     };
     return {
       id: 'liigub2', seesKa: 1, fresh: () => ({}), spec: T2,

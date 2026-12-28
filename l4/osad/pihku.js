@@ -89,7 +89,7 @@
       }
     };
     G.varu.pihku = api;
-    if (G.maksa && !G.maksa.pihku) { const m = G.maksa, uus = n => { const ok = m(n); if (!ok) hiljem('hind', 2.4, .7, 10); return ok; }; uus.pihku = 1; try { G.maksa = uus; } catch { } }
+    if (G.maksa && !G.maksa.pihku) { const m = G.maksa, uus = (...n) => { const ok = m(...n); if (!ok) hiljem('hind', 2.4, .7, 10); return ok; }; uus.pihku = 1; try { G.maksa = uus; } catch { } }
     return api;
   });
 }
