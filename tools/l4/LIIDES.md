@@ -206,6 +206,7 @@ What the core really does where the text above leaves room. Nothing above is tak
 - Geometry in `t.g` is disposed with the tile. A geometry used many times: `geometry.userData.yhine = 1`. Materials of your own: `material.userData.oma = 1` when they should go too.
 - `W.saast` 0..4: the load governor. When a picture goes over 150 calls or 300 000 triangles the core hides what the parts put into far tiles (from 260 m, 150, 60, then all but the tile you are in), then shortens sight and the circle of full houses. Parts with things of their own in the scene (crowd, traffic) should draw about a quarter less per step. `mesh.userData.kaugelt = 1`: never hidden this way (towers, bridges).
 - `tick` sleeps inside houses unless the part has `seesKa: 1`. More hooks: `sisse(where)`, `valja()`, `tuut()` (horn), `karje()` (swearing), `klahv(code)`.
+- An option `op(...)` with `klahv: 'E'` is pressed with E (LENDA, Maandu) and shows E on its button. In a car F only gets out; every other button there has a number or its `klahv`, so F never does two things.
 - `G.teeAar(x, z, 1)`: nearest road, `{ x, z, a, d, w, street }`, by the kerb.
 
 ## K
