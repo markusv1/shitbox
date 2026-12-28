@@ -101,9 +101,12 @@ vec3 puuvarv(vec3 tx, vec3 valgus, float lm) {
     const f = LN.frag; if (lipp == 'PEHME') { Object.assign(s.uniforms, { uLSygav: UP.tD, uPvV: UP.uPvV, kV: UP.kV, uHAlla: UP.uAlla, uHYles: UP.uYles }); f(s, 'vec2 gx = dFdx(vLU)', 'if (gl_FragCoord.z > texelFetch(uLSygav, ivec2(gl_FragCoord.xy), 0).x + fwidth(gl_FragCoord.z) + 1e-6) discard; vec2 gx = dFdx(vLU)'); f(s, '#include <fog_fragment>', `#include <fog_fragment>
 { vec3 I = vWp - cameraPosition; float l = length(I), q = pow(max(dot(I / l, uSuund), 0.), 6.); gl_FragColor.rgb = mix(gl_FragColor.rgb, mix(mix(uHAlla, uHYles, .12), uHAlla * .7 + uPvV * .5, q * .4), (1. - exp(-max(l - 6., 0.) * .0032)) * .5 * kV); }`); f(s, 'void main() {', 'uniform highp sampler2D uLSygav; uniform vec3 uPvV, uHAlla, uHYles; uniform float kV; void main() {'); }
     s.fragmentShader = s.fragmentShader.replace('uniform sampler2D uLAt;', 'uniform sampler2D uLAu;'); f(s, 'void main() {', F0 + 'void main() {'); f(s, 'vec4 tx = textureGrad(uLAt,', 'vec4 tx = vLK.x > -.5 ? vec4(1.) : textureGrad(uLAu,'); f(s, 'float ld = .5 * log2(max(dot(gx, gx), dot(gy, gy)) * 1048576. + 1e-6);', 'tx.rgb *= tx.rgb; gx *= uLSu; gy *= uLSu; float ld = .5 * log2(max(dot(gx, gx), dot(gy, gy)) + 1e-6);'); f(s, 'if (tx.a * (1. + max(ld, 0.) * .32) < .4) discard;', `float la = vLK.z > .5 ? tx.a : tx.a * (1. + max(ld, 0.) * .2), lt = vLK.z > 1.5 ? .94 : vLK.z > .5 ? mix(.6, 1.2, smoothstep(-.7, .3, ld)) : .4;
-#if defined(ILUSVARI) || defined(LOOS)
-if (vLK.z > .5) lt = mix(.42, .02 + .96 * lLoos((vLC.xy + vLU * vLC.zw) * uLSu, ld), smoothstep(0., 1.1, ld));
+#ifdef ILUSVARI
+bool loos = true;
+#else
+bool loos = uIlus < .5; /* nobody paints the see-through rest then */
 #endif
+if (loos && vLK.z > .5) lt = mix(.42, .02 + .96 * lLoos((vLC.xy + vLU * vLC.zw) * uLSu, ld), smoothstep(0., 1.1, ld));
 #ifdef PEHME
 if (la >= lt || la < .02) discard; diffuseColor.a = vLK.z > .5 ? la : clamp(la / lt * 1.5 - .5, 0., 1.);
 #ifdef USE_FOG
@@ -122,13 +125,13 @@ if (la < lt) discard;
   function geomeetriad(vana) {
     const lahimad = [120, 8, 14, 26][tase()], puhver = vana.attributes.iLA.data, tee = (aste, algus, n) => { const g = new T.InstancedBufferGeometry(), m = nr.n[aste], p = new Float32Array(m * 3); for (let i = 0; i < m; i++) p[i * 3] = i + aste * 65536; g.setAttribute('position', new T.BufferAttribute(p, 3)); ['iLA', 'iLB'].forEach((k, i) => g.setAttribute(k, new T.InterleavedBufferAttribute(puhver, 4, algus * 8 + i * 4))); Object.defineProperty(g, 'instanceCount', { get: n, set() { } }); g.boundingSphere = new T.Sphere(new T.Vector3(), 180); return g; }, viimane = astmed.length - 1;
     return [tee(0, 0, () => min(vana.instanceCount, viimane ? lahimad : 1e9)), viimane ? tee(1, lahimad, () => max(0, vana.instanceCount - lahimad)) : null, tee(viimane, 0, () => vana.instanceCount)]; }
-  // the same place on the card, another text: lipp LOOS draws lots (weak machines), PEHME is the see-through rest
+  // the same place on the card, another text: lipp PEHME is the see-through rest
   function uusM(m, i, lipp) { const c = m.clone(), k = m.customProgramCacheKey() + '|ilus' + lipp + tase(); c.onBeforeCompile = function (s, R) { m.onBeforeCompile.call(this, s, R); muuda(s, !i, lipp); }; c.onBeforeCompile.oma = m.onBeforeCompile.oma; c.customProgramCacheKey = () => k; if (lipp == 'PEHME') { c.transparent = true; c.depthTest = c.depthWrite = false; c.forceSinglePass = true; } return c; }
   function valmista(R, cam) {
     UP = I.pilt.U;    nr = numbriteks(astmed); U.uLMu.value = nr.t; U.uLRidu.value = nr.ridu; siht = maali(R, joonis, piltP); U.uLAu.value = siht.texture; U.uLSu.value.set(siht.width, siht.height); joonis.width = 1; joonis = piltP = null;
-    const pehme = tase() > 0, [l, r, k] = vanad.map(q => q.m), M = [uusM(l, 0, pehme ? '' : 'LOOS'), uusM(r, 1, pehme ? '' : 'LOOS'), uusM(k, 2, '')], [a, b, v] = geomeetriad(vanad[0].g), lapsed = [], laps = (g, nimi, vari) => { const o = new T.Mesh(g, M[0]); o.name = 'loodus ' + nimi; o.frustumCulled = false; if (vari) o.layers.set(28); else o.userData.varjuta = 1; lapsed.push(o); };
-    laps(v, 'vari', 1); if (b) laps(b, 'lahi 2'); uued = { M, a, lapsed }; if (pehme) teePehme([uusM(l, 0, 'PEHME'), uusM(r, 1, 'PEHME')], a, b);
-    const soe = new T.Group(); for (const m of [...M, ...pehmed ? pehmed.M : []]) { const o = new T.Mesh(vanad[1].g, m); o.frustumCulled = false; soe.add(o); } const g = R.getRenderTarget(); R.setRenderTarget(siht); soed = R.compile(soe, cam, W.scene); R.setRenderTarget(g); soeA = performance.now(); }
+    const [l, r, k] = vanad.map(q => q.m), M = [uusM(l, 0, ''), uusM(r, 1, ''), uusM(k, 2, '')], [a, b, v] = geomeetriad(vanad[0].g), lapsed = [], laps = (g, nimi, vari) => { const o = new T.Mesh(g, M[0]); o.name = 'loodus ' + nimi; o.frustumCulled = false; if (vari) o.layers.set(28); else o.userData.varjuta = 1; lapsed.push(o); };
+    laps(v, 'vari', 1); if (b) laps(b, 'lahi 2'); uued = { M, a, lapsed }; teePehme([uusM(l, 0, 'PEHME'), uusM(r, 1, 'PEHME')], a, b);
+    const soe = new T.Group(); for (const m of [...M, ...pehmed.M]) { const o = new T.Mesh(vanad[1].g, m); o.frustumCulled = false; soe.add(o); } const g = R.getRenderTarget(); R.setRenderTarget(siht); soed = R.compile(soe, cam, W.scene); R.setRenderTarget(g); soeA = performance.now(); }
 
   // ---------- the part of a thin twig that does not fill a pixel: painted over the finished picture, from the far ones to the near ones
   let pehmed = null, UP = null; const PST = new T.Scene(), PG = new T.Group(); PST.matrixWorldAutoUpdate = false; PG.matrixAutoUpdate = false; PST.add(PG);
@@ -144,7 +147,7 @@ if (la < lt) discard;
   const O = { ootel: 1, get arv() { return nr && nr.n.map(n => n / 3).join('+') + ' kolmnurka puus'; }, PUUD, U, get siht() { return siht; }, vanad: () => vanad,
     kaader(dt, cam, mina, auto, R) {
       if (samm == 0) { const g = W.scene.getObjectByName('loodus'); if (!g || g.children.length < 3) { if (!W.OSAD.loodus) O.ootel = 0; return; } vanad = ['lahi', 'ruut', 'kast'].map(n => { const o = g.children.find(o => o.name == 'loodus ' + n); return { o, m: o.material, g: o.geometry }; }); samm = 1; ehita().then(() => { samm = 2; }, e => { console.error('ilus linnapuud', e); O.viga = String(e?.stack || e); O.ootel = 0; }); }
-      if (samm == 2) { valmista(R, cam); samm = 3; return; } if (samm == 3 && (I.kiirus.valmis(soed, R) || performance.now() - soeA > 6000)) { samm = 4; O.ootel = 0; } if (samm == 4) lyliti(true);
+      if (samm == 2) { samm = 5; /* stays there if the text of loodus.js has changed: the old trees */ O.ootel = 0; valmista(R, cam); O.ootel = 1; samm = 3; return; } if (samm == 3 && (I.kiirus.valmis(soed, R) || performance.now() - soeA > 6000)) { samm = 4; O.ootel = 0; } if (samm == 4) lyliti(true);
     },
     kinni() { if (samm == 4) lyliti(false); } };
   return O;

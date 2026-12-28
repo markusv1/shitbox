@@ -7,15 +7,15 @@ ILUS.pinnad.osad.linn = (() => {
   // ---------- a second program for an old material: fn(shader) changes the finished text of the first one. Made ready in advance on a copy (soe), so nothing stands still when it is taken into use
   // Each part of the realistic city has a set of its own (linnapuud.js too), so one can be ready while another still waits
   const kolm = new T.BufferGeometry(); kolm.setAttribute('position', new T.Float32BufferAttribute(9, 3)); let soeT = null;
-  function Vahetus() {
+  const vigu = new Set(); function Vahetus() {
     let sees = false; const kogu = new Map(), soeG = new T.Group();
     return { kogu, get sees() { return sees; },
-      vaheta(m, voti, fn) { if (!m || kogu.has(m)) return; const tee = m.onBeforeCompile, k = m.customProgramCacheKey; const f = m.onBeforeCompile = function (s, R) { tee.call(this, s, R); if (sees || this.userData.soe) { Object.assign(s.uniforms, UL); fn(s); } }; f.oma = tee.oma; m.customProgramCacheKey = function () { return k.call(this) + (sees || this.userData.soe ? '|ilus' + voti : ''); }; kogu.set(m, voti); m.needsUpdate = true; },
+      vaheta(m, voti, fn) { if (!m || kogu.has(m)) return; const tee = m.onBeforeCompile, k = m.customProgramCacheKey; const f = m.onBeforeCompile = function (s, R) { tee.call(this, s, R); if (sees || this.userData.soe) { const v = s.vertexShader, q = s.fragmentShader; try { Object.assign(s.uniforms, UL); fn(s); } catch (e) { /* the text of linn.js has changed: better the old look than none */ s.vertexShader = v; s.fragmentShader = q; if (!vigu.has(voti)) { vigu.add(voti); console.error('ilus linn ' + voti, e); } } } }; f.oma = tee.oma; m.customProgramCacheKey = function () { return k.call(this) + (sees || this.userData.soe ? '|ilus' + voti : ''); }; kogu.set(m, voti); m.needsUpdate = true; },
       lyliti(v) { if (sees === v) return; sees = v; for (const m of kogu.keys()) m.needsUpdate = true; },
       soenda(R, cam) { soeG.clear(); for (const m of kogu.keys()) { const c = m.clone(); c.onBeforeCompile = m.onBeforeCompile; c.customProgramCacheKey = m.customProgramCacheKey; c.userData = { ...m.userData, soe: 1 }; const o = new T.Mesh(kolm, c); o.frustumCulled = false; soeG.add(o); } const g = R.getRenderTarget(); R.setRenderTarget(soeT ||= new T.WebGLRenderTarget(4, 4)); /* a target, so the colours stay linear as in the picture of pilt.js */ const l = R.compile(soeG, cam, W.scene); R.setRenderTarget(g); return l; } };
   }
   const VS = Vahetus(), { vaheta, lyliti, soenda, kogu: vahetatud } = VS;
-  const frag = (s, a, b) => { if (!s.fragmentShader.includes(a)) throw Error('ilus linn: ei leia ' + a.slice(0, 60)); s.fragmentShader = s.fragmentShader.replace(a, () => b); }, algusF = (s, t) => frag(s, '#include <common>', '#include <common>\n' + t), algusV = (s, t, v = '') => { s.vertexShader = s.vertexShader.replace('#include <common>', () => '#include <common>\n' + t).replace('#include <project_vertex>', () => v + '#include <project_vertex>'); };
+  const frag = (s, a, b) => { if (a.test ? !a.test(s.fragmentShader) : !s.fragmentShader.includes(a)) throw Error('ilus linn: ei leia ' + String(a).slice(0, 60)); s.fragmentShader = s.fragmentShader.replace(a, () => b); }, algusF = (s, t) => frag(s, '#include <common>', '#include <common>\n' + t), algusV = (s, t, v = '') => { s.vertexShader = s.vertexShader.replace('#include <common>', () => '#include <common>\n' + t).replace('#include <project_vertex>', () => v + '#include <project_vertex>'); };
   const LOPP = '\n#ifdef OPAQUE\nif (uIlus > .5) gl_FragColor.a = .92 + .07 * clamp(lage, 0., 1.);\n#endif\n'; // lage: 0 dull .. 1 mirror
 
   // ---------- facades. What each picture is made of: [photo, metres of one repeat of it, colour %, bumps %, how deep the windows lie in cm, rooms across and up in one picture, extra: 1 the night mask tells nothing about the glass, 2 it is glass all over, 4 dull whatever it is]
@@ -102,7 +102,7 @@ vec3 sein(vec2 gx, vec2 gy, vec3 valgus) {
     s.uniforms.uKihidS = UM.uKihidS; s.uniforms.uKuju = UM.uKuju; s.uniforms.uKihiT = UM.uKihiT;
     algusV(s, 'uniform highp sampler2D uKihiT; varying vec3 vLp; flat varying vec4 vS1, vS2; flat varying vec2 vS3;', 'vLp = position; { int kn = min(int(vK), textureSize(uKihiT, 0).y - 1); vS1 = texelFetch(uKihiT, ivec2(0, kn), 0); vS2 = texelFetch(uKihiT, ivec2(1, kn), 0); vS3 = texelFetch(uKihiT, ivec2(2, kn), 0).xy; }\n');
     frag(s, 'void main() {', 'uniform sampler2DArray uKihidS, uKuju, uPind, uKalle; uniform float uPTekst, uIlus; uniform vec3 uAlla, uYles, uSuund, uPaike, uTaevas, uMaa; uniform mat4 modelMatrix; varying vec3 vLp; flat varying vec4 vS1, vS2; flat varying vec2 vS3; float lage = 0.;\n' + YHINE + SEINF(SAMME()) + 'void main() {');
-    frag(s, 'else { tx = textureGrad(uKihid,', 'else if (false) { tx = textureGrad(uKihid,'); frag(s, 'diffuseColor.rgb = tx.rgb * vC * valgus + em;', 'if (vK > 254.5) { diffuseColor.rgb = tx.rgb * vC * valgus + em; lage = .35; } else diffuseColor.rgb = sein(gx, gy, valgus);'); frag(s, '#include <opaque_fragment>', '#include <opaque_fragment>' + LOPP);
+    frag(s, /else \{ tx = (?=[^;]*textureGrad\(uKihid,)/, 'else if (false) { tx = '); frag(s, 'diffuseColor.rgb = tx.rgb * vC * valgus + em;', 'if (vK > 254.5) { diffuseColor.rgb = tx.rgb * vC * valgus + em; lage = .35; } else diffuseColor.rgb = sein(gx, gy, valgus);'); frag(s, '#include <opaque_fragment>', '#include <opaque_fragment>' + LOPP);
   }
 
   // ---------- the ground. t.mask says what lies on every square metre: [photo, metres of a repeat, colour %, bumps %, own colour, how much of it over the painted one]
@@ -129,7 +129,7 @@ vec3 maapind(vec3 pv, vec3 valgus) {
   float lumi = smoothstep(.27, .5, min(pv.r, min(pv.g, pv.b)) * 1.35 + (n3 * .05 + n1 * .05)) * (1. - smoothstep(.1, .22, max(pv.r, max(pv.g, pv.b)) - min(pv.r, min(pv.g, pv.b)))) * float(roheline || A > 11.5 && A < 13.5); if (lumi > .01) { vec3 q = textureGrad(uPind, vec3(p / 2.4, ${K.lumi[0]}.), gx / 2.4, gy / 2.4).rgb * 2.; vec2 k = textureGrad(uKalle, vec3(p / 2.4, ${K.lumi[0]}.), gx / 2.4, gy / 2.4).xy * 2. - 1.; float t = smoothstep(.35, .62, lumi + (1. - h) * .12); c = mix(c, vec3(.72, .77, .82) * mix(vec3(1.), q * q, .7) * (.92 + .1 * n1), t); nk = mix(nk, k, t); kare = mix(kare, .75, t); }
   vec3 n = normalize(NL + vec3(nk.x, 0., nk.y) * .9); lage = .3 * (1. - kare); return c * valgusN(n, NL, valgus - vL); }\n`;
   const vLpV = ['varying vec3 vLp;', 'vLp = position;\n'];
-  function maaFF(s, u) { s.uniforms.uMask = u; s.uniforms.uMaaT = { value: maaT }; algusV(s, ...vLpV); frag(s, 'void main() {', YLDP + VALGUS + MAAF + 'void main() {'); frag(s, 'float te = texture2D(uTera, vWp.xz * .22).r * .6 + texture2D(uTera, vWp.zx * .031).r * .7; diffuseColor.rgb *= valgus * (te + .1);', 'diffuseColor.rgb = maapind(diffuseColor.rgb, valgus);'); frag(s, '#include <opaque_fragment>', '#include <opaque_fragment>' + LOPP); }
+  function maaFF(s, u) { s.uniforms.uMask = u; s.uniforms.uMaaT = { value: maaT }; algusV(s, ...vLpV); frag(s, 'void main() {', YLDP + VALGUS + MAAF + 'void main() {'); frag(s, /float te = texture2D\(uTera[^;]*; diffuseColor\.rgb \*= valgus \* \(te \+ \.1\);/, 'diffuseColor.rgb = maapind(diffuseColor.rgb, valgus);'); frag(s, '#include <opaque_fragment>', '#include <opaque_fragment>' + LOPP); }
 
   // ---------- streets near the player (l4/osad/teed.js): the drawn stones and slabs keep their places, asphalt, gravel and field stones become photos; everything gets bumps, wear and dirt along the kerb
   const TEEF = `vec3 teepind(vec4 tx, float laik, vec3 valgus, vec2 gx, vec2 gy) {
@@ -158,6 +158,6 @@ vec3 maapind(vec3 pv, vec3 valgus) {
       if (samm == 3 && (I.kiirus.valmis(soed, R) || performance.now() - soeA > 6000)) { samm = 4; O.ootel = 0; }
       if (samm == 4) lyliti(true); if (samm > 2 && (kell -= dt || .02) < 0) { kell = .25; for (const t of W.tiles.values()) if (t.st == 2 && t.maaM) maa(t); tee(); for (const [t, p] of maad) if (W.tiles.get(t.i * 4096 + t.j) !== t) { p.dispose(); vahetatud.delete(t.maaM); maad.delete(t); } }
     },
-    kinni() { lyliti(false); O.ootel = 1; if (samm == 4) O.ootel = 0; } };
+    get vigu() { return [...vigu]; }, kinni() { lyliti(false); O.ootel = 1; if (samm == 4) O.ootel = 0; } };
   return O;
 })();
