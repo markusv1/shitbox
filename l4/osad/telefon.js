@@ -23,8 +23,8 @@ Osa(G => {
   const el = (n, c, t) => { const e = document.createElement(n); if (c) e.className = c; if (t !== undefined) e.textContent = t; return e; }, T0 = el('div'), kast = el('div', 'k'), ekr = el('div', 'e'), riba = el('div', 'riba'), vork = el('span'), aku = el('span'), sisu = el('div', 'sisu'), all = el('div', 'all'); T0.id = 'tel'; T0.hidden = true; riba.append(vork, aku); ekr.append(riba, sisu, all); kast.append(ekr); T0.append(kast); document.body.append(T0); T0.addEventListener('pointerdown', e => e.stopPropagation());
   const nupp = (t, fn, o = {}) => { const b = el('button', o.c || ''); b.append(t); if (o.s) b.append(el('small', '', o.s)); if (o.kinni) b.disabled = true; b.onclick = () => { G.fx('pick'); fn(); }; return b; }, alla = (...l) => all.replaceChildren(...l), leht = (kaks, ...l) => { sisu.className = 'sisu' + (kaks ? ' kaks' : ''); sisu.replaceChildren(...l.filter(Boolean)); sisu.scrollTop = 0; sisu.dataset.l = ''; };
   let lahti = false, kaardiN = KAART[0], uudised = null, kone = null, idle = 0, viimP = V(), laheb = 0, viimT = 0, loolugu = '', kastT = 0, peitis = false, sees0 = null; const tagasi = () => nupp('‹ Tagasi', kodu), sulge = () => nupp('Pane tasku', kinni);
-  const UI = { el, nupp, leht, alla, tagasi, sulge, kinni: () => kinni() }; // for pages of other parts: G.varu.telefonNupud (buttons of the first page), G.varu.telefonLehed[name](UI)
-  const TEST = () => !!G.varu.ala || !/^shitbox-eta\.vercel\.app$/.test(location.hostname); /* a trial shows its whole list and the trips, the real game only the news of seven days */ fetch('l4/andmed/uudised.json').then(r => r.json()).then(d => uudised = d).catch(() => { });
+  const UI = { el, nupp, leht, alla, tagasi, sulge, kinni: () => kinni() }; // for the pages of other parts, so nobody has to change this file: G.varu.telefonNupud (list of UI => button, for the first page) and G.varu.telefonLehed[name](UI)
+  const TEST = () => !!G.varu.ala || !/^shitbox-eta\.vercel\.app$/.test(location.hostname); /* a trial shows its whole list and the trips, the real game only the news of seven days */ Salv.uudised().then(d => uudised = d).catch(() => { });
   const voib = () => G.S.mode == 'play' && !G.cine && !G.siire && !G.jatkub && !(P.car && G.car.vaade) && !(P.sc && (P.sc.kk || P.sc.vaade || P.sc.kinni));
   function ava(l) { if (lahti) { if (!l) return kinni(); } else { if (!voib()) { if (G.S.mode == 'play') G.toast('Praegu on käed kinni', 'bad'); return false; } lahti = true; vork.textContent = pick(VORK); kaardiN = pick(KAART); T0.hidden = false; document.body.classList.add('telefonis'); document.exitPointerLock?.(); G.varu.telefonLahti = true; G.fx('pick'); } G.varu.kaart?.eesti?.(); if (kone) return naitaKone(); const oma = G.varu.telefonLehed?.[l]; oma ? oma(UI) : ({ ulesanded, autod, kontaktid, uued, varsked, uuedKohad, midaTeha }[l] || kodu)(); return true; }
   function kinni() { if (!lahti) return; lahti = false; T0.hidden = true; document.body.classList.remove('telefonis'); G.varu.telefonLahti = false; }
@@ -32,7 +32,21 @@ Osa(G => {
 
   const kellK = () => { const m = Math.floor(G.kell * 60 + .01); return `${m / 60 | 0}:${String(m % 60).padStart(2, '0')}`; };
   function kodu() {
-    const l = [el('p', 'kell', kellK()), el('p', 'pv', G.lugu1 ? 'pooleli: ' + G.lugu1.nimi : 'kolm vastamata kõnet emalt'), nupp('vali ülesanne', ulesanded, { c: 'tahtis' }), nupp('mida saab teha', midaTeha), ...(G.varu.telefonNupud || []).map(f => f(UI)), nupp(kaardiN, () => { kinni(); G.varu.kaart?.ava(true); }), nupp('kutsu auto', autod), nupp('kontaktid', kontaktid), nupp('edetabel', () => { kinni(); $('pauseB').click(); Tabel.ava(); })]; if (TEST() && uudised) l.push(nupp('mis siin uut on', uued, { s: 'testversioon: ' + uudised.nimi }), nupp('vii mind uute asjade juurde', uuedKohad, { s: 'ainult testis, läbi pimeduse' })); else if (uudised) l.push(nupp('uudised', varsked, { s: 'mis nädalaga juurde tuli' })); leht(1, ...l); alla(sulge());
+    // one button a line
+    const l = [
+      el('p', 'kell', kellK()),
+      el('p', 'pv', G.lugu1 ? 'pooleli: ' + G.lugu1.nimi : 'kolm vastamata kõnet emalt'),
+      nupp('vali ülesanne', ulesanded, { c: 'tahtis' }),
+      ...(G.varu.telefonNupud || []).map(f => f(UI)),
+      nupp('mida saab teha', midaTeha),
+      nupp(kaardiN, () => { kinni(); G.varu.kaart?.ava(true); }),
+      nupp('kutsu auto', autod),
+      nupp('kontaktid', kontaktid),
+      nupp('edetabel', () => { kinni(); $('pauseB').click(); Tabel.ava(); })
+    ];
+    if (TEST() && uudised) l.push(nupp('mis siin uut on', uued, { s: 'testversioon: ' + uudised.nimi }), nupp('vii mind uute asjade juurde', uuedKohad, { s: 'ainult testis, läbi pimeduse' }));
+    else if (uudised) l.push(nupp('uudised', varsked, { s: 'mis nädalaga juurde tuli' }));
+    leht(1, ...l); alla(sulge());
   }
   // the real game: what was added in the last seven days, newest first, one folder a day with the newest open. uus: [name, text, when it came into the real game]; one without a time is for trials only
   const KUUD = ['jaanuar', 'veebruar', 'märts', 'aprill', 'mai', 'juuni', 'juuli', 'august', 'september', 'oktoober', 'november', 'detsember'];

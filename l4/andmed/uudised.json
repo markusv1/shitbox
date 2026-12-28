@@ -1,1 +1,222 @@
-{"nimi": "Narva sild, Vibu, Taevaskoja suvi ja Laudur-Rakett", "sissejuhatus": "See on testversioon, mitte päris mäng. Sees on kogu mäng, levelid 1 kuni 5, ja kõik uus, mida päris mängus veel ei ole.", "uus": [["Kerge pilt kehvale läpakale", "Kui pilt jääb aeglaseks, teeb mäng ise pildi lihtsamaks ja läheb palju kiiremaks. Paus, graafika, Kerge pilt: Ise, Sees või Väljas.", "2026-12-28T06:00+02:00"], ["Auastmed ja hoog", "Level 4 ja 5: tee ülesandeid ja tõuse auastmes, uus auaste annab raha ja kõrgematel saad midagi selga. Järgmine ülesanne 8 minuti sees maksab x1,5, x2, x2,5, x3. Auaste on ka Edetabelis.", "2026-12-28T06:00+02:00"], ["Päeva otsad", "Level 4 ja 5: natukese aja pärast tulevad telefoni kolm väikest otsa, igaühel raha ja kell. Kõik kolm õigel ajal annab boonuse. Rida vasakul üleval näitab kõige pakilisemat, vajuta sellele ja nool juhatab.", "2026-12-28T06:00+02:00"], ["Kaja maks", "Iga veerand tunni tagant tuleb arve ja iga kord suurem. Maksa telefonist või võetakse ise. Kui raha ei ole, jääd võlgu: teenitud raha läheb enne võlga, poed ja takso on kallimad ja inkasso tuleb järele.", "2026-12-28T06:00+02:00"], ["Raketi start", "START viib raketi nüüd ise otse üles, aina kiiremini. Purgid kukuvad teel alt ära, siis keerab pudel pikali ja juhtimine tuleb sulle. Maandumiseks hoia Ctrl või Z, telefonis kangi all: ta tõuseb ise püsti ja tuleb alla.", "2026-12-28T06:00+02:00"], ["Lada ja Opel maanduvad", "Hoia W või võta gaas maha ja auto tuleb kohe alla. Õhus on nupp Maandu, siis teeb ta seda ise.", "2026-12-28T06:00+02:00"], ["Vii mind uute asjade juurde", "Telefonis on uus menüü, mis viib otse sinna, kus midagi muutus: lennujaam, Ülemiste, viinapood, Kerb, Rail Baltic, Taevaskoja."], ["Lennuliiklus", "Tallinna lennujaamas maanduvad, ruleerivad ja tõusevad lennukid. Üle Eesti lendab veel teisi, mõnel valge jutt taga. Tartus, Pärnus, Kuressaares ja Kärdlas maandutakse ka.", "2026-12-28T06:00+02:00"], ["Restokupee ja rongivets", "Rail Balticus saab istet vahetada: restokupees on Laudur, longero ja õlu, rongivetsus on tüüp roosa kotiga. Siga tuleb rongile kaasa.", "2026-12-28T06:00+02:00"], ["Lauduri lett", "Igas viinapoes on eraldi lett, kus on ainult laua viin.", "2026-12-28T06:00+02:00"], ["Purgid raketi alla", "Laudur-Raketi alla saab osta A. Le Coqi purgi ja Longero purgi. Kumbki kukub alt ära, kui hoog ja kõrgus käes: õlu 15 000 km/h ja 7777 m, longero 20 000 km/h ja 10 km. Külgedele käib kaks 100 ml või 200 ml laudurit. Tipp vastavalt 25 000, 32 000 ja 40 000 km/h, lagi 50 km.", "2026-12-28T06:00+02:00"], ["Ballistiline teekond", "Istu raketti, vajuta nuppu, märgi kaardil sihtpunkt ja ütle, et oled kindel. Pudel lendab ise ja maandub kael ees maa sisse.", "2026-12-28T06:00+02:00"], ["Päris lennukid kukuvad ka", "CRJ900, 737 ja A220: liiga aeglaselt enam õhus ei püsi, enne tuleb hoiatus. W ja S on ainult nina. Maa peal Shift annab gaasi ja Ctrl pidurdab. Klapid, rattad ja õhupidur on nuppudena ja töötavad iga kiirusega.", "2026-12-28T06:00+02:00"], ["Õhkutõus W-ga", "W all hoides ei kuku enam kohe pärast tõusu alla. Nina läheb alla alles siis, kui W lahti lased ja uuesti vajutad.", "2026-12-28T06:00+02:00"], ["Tuunitud auto jääb tuunituks", "Tiivad, raamatud ja lisakootorid on küljes ka siis, kui auto uuesti kohale kutsud.", "2026-12-28T06:00+02:00"], ["Räägi seaga", "Siga tahab käbi, marju, kärbseseent, õlut ja kartulit. Õllest jääb purju. Lumememmed peksab sodiks. Ta jõuab nüüd igale autole ja raketile järele.", "2026-12-28T06:00+02:00"], ["Päris siga ja päris relv", "Realistliku graafikaga on seal päris karv ja Vibul päris metall. Punane täpp on väiksem.", "2026-12-28T06:00+02:00"], ["Vibu teeb haiget", "Lasta saab ka inimesi, nad lähevad pikali. Loomi ära lase, nad tulevad tagasi ja mitte üksi.", "2026-12-28T06:00+02:00"], ["Aiast läbi", "Üle 30 km/h sõidab auto traataiast läbi.", "2026-12-28T06:00+02:00"], ["Tartu maantee Ülemistel", "Raudteesilla all oli tee mulla all. Enam ei ole.", "2026-12-28T06:00+02:00"], ["Lauduri sära", "Kuldne sära paistab ainult kilomeetri pealt ja kaob, kui oled korra raketiga lennanud. Edasi kutsud ta telefoniga.", "2026-12-28T06:00+02:00"], ["Purjus värvid", "Mida rohkem promille, seda kirevam maailm.", "2026-12-28T06:00+02:00"], ["Kogu Eesti kaart telefonis", "Tallinnas avaneb telefoni kaart nüüd kogu Eesti peale. Vali linn, koht või ülesanne ja mine noole järgi või võta takso.", "2026-12-28T06:00+02:00"], ["Vibu paugub päriselt", "Lahingrelva pauk: raksatus, tümps rinda ja kõma majade vahelt. Kõik muud mänguhelid on viiendiku võrra vaiksemad.", "2026-12-28T06:00+02:00"], ["Sihtides saab lasta", "Parem hiirenupp all, vasak laseb. Valang töötab ka.", "2026-12-28T06:00+02:00"], ["Eesti minikaart lennates", "Arvutis: üle 1000 km/h tuleb paremale väike Eesti kaart, nool näitab kus sa oled ja kuhu lendad.", "2026-12-28T06:00+02:00"], ["Sea silmad", "Pärast kärbseseent pööritab ta silmi viis minutit, siis on jälle siga. Ja ta ei vingu enam.", "2026-12-28T06:00+02:00"], ["Sea saba", "Pikem, otsas tihe must tutt, vehib rohkem ja käib vahel nagu propeller.", "2026-12-28T06:00+02:00"], ["Taevaskoja männimets", "Päris männid, noored männid, kadakad, mustikapuhmad, kanarbik, sõnajalad, kännud ja käbid.", "2026-12-28T06:00+02:00"], ["Siga lendab raketiga kaasa", "Võta siga kaasa ja stardi Lauduriga: ta lendab su kõrval, ka ilma seeneta.", "2026-12-28T06:00+02:00"], ["Eesti on ülevalt näha", "Raketiga ja kõrgelt lennates ei ole maa enam hall ega udus. Kaart laetakse varem ära ja tippkiirusel on terve riik kogu aeg all.", "2026-12-28T06:00+02:00"], ["Laudur-Raketil on päris hääl", "Mootorit enam ei ole. Ta huugab nagu pudel, mille suule puhutakse, mida kiiremini, seda kõrgemalt. Gaasi andes teeb glogg-glogg ja helibarjääri juures lendab kork.", "2026-12-28T06:00+02:00"], ["Kerbi Lada tõuseb kindlalt", "Vajuta LENDA ja masin tõuseb alati õhku, kui hoog on olemas. W ei suru teda pärast tõusu kohe maha tagasi. Sama kehtib Opelile.", "2026-12-28T06:00+02:00"], ["Kerbi Sivik teeb ZOIIIII", "Lendab kuni 4000 km/h, lisasigarettidega 5000. Kiirendades teeb ZOIIIII. Maa peal sõidab nina ees, keerab paremini ja pidurdab tugevamalt.", "2026-12-28T06:00+02:00"], ["Boge Siga liigub igat moodi", "Autoga sõites hüppab ta katusele. Kui on käbi söönud, hüppab vahel üle 50 km/h maha ja jookseb autoga võidu. Kui on kärbseseene söönud, jäävad tiivad igaveseks: pikal sirgel üle 100 km/h lendab ta auto kõrval ja kohal, ja lendab järele ka siis, kui poisid lendavad. Kui poisid seisavad, uitab, kalpsab, tuhnib ja sügab ta end inimeste vastu. Läti piiri lähedal räägib ta läti keelt.", "2026-12-28T06:00+02:00"], ["Sääsed on vait", "Metsas ei vingu enam sääsed ega muud putukad, ringi lendavad ikka.", "2026-12-28T06:00+02:00"], ["Kerbi Lada tiivad kokku", "Nupp „Paki tiivad kokku“: raamatud kaovad suitsupilve ja tulevad pilvest tagasi. Kaamelipakk on väiksem ja pagasniku paremal serval. Lada tõuseb õhku nagu Opel, hoogu on vaja 75 km/h, ja on igal pool Opelist 25% aeglasem.", "2026-12-28T06:00+02:00"], ["Peata Putin Narva sillal", "Uus missioon: hiiglaslik Putin tuleb üle Narva silla ja jookseb sibulatega. Telefonis „Mida teha“ või Narva silla peal nupp. Sillal on samad betoonpüramiidid, okastraat ja väravad mis uudistes. Appi saab kutsuda Kalevipoja ja Vanemuise, kes ütleb LAULUAEG ja mängib päris kannelt.", "2026-12-28T06:00+02:00"], ["Vibu ja Nooled", "R-20 Rahe punatäppsihikuga. Võta kastist Narva sillalt, pärast jääb sulle: Y võtab kätte või paneb rihmaga selga, kottidest (I) ka. Nurgas on tuleümberseadur: üksiklasud/valang.", "2026-12-28T06:00+02:00"], ["Klahvid pausimenüüs", "Paus näitab all kõiki klahve, telefonis puutenuppe.", "2026-12-28T06:00+02:00"], ["Lendamine käib uutmoodi", "W nina alla, S nina üles, A ja D kallutavad kuni üle külje ringi, Shift annab gaasi, Ctrl või Z aeglustab. Kehtib kõigele peale Siviku. Telefonis on pulk nina jaoks ja kang paremal gaasi jaoks.", "2026-12-28T06:00+02:00"], ["Laudur-Rakett hõljub", "Alla 200 km/h läheb pudel ise püsti ja lendab nagu helikopter: Shift üles, Ctrl või Z alla, WASD kallutab. Maa ligidal lööb tolmu ja prahti üles. Lennates on silt nüüd üleval.", "2026-12-28T06:00+02:00"], ["Lisakootor loeb rohkem", "Opel lendab ilma lisakootorita kuni 420 km/h, ühega 690, kahega 1234 ja kolmega 2345. Katusel olevad mootorid lükkavad ka maa peal, Sivikul samuti.", "2026-12-28T06:00+02:00"], ["Taevaskoja on suvi", "Kogu muu Eesti on talvine, aga Taevaskojas on päike, roheline lagendik, lilled, mustikad ja hõre männimets. Ahja jõgi voolab läbi päris oru, ääres on Suur ja Väike Taevaskoda triibulisest liivakivist, laudtee, sild ja koobas.", "2026-12-28T06:00+02:00"], ["Boge Siga on turskem", "Sama siga, aga tünni mõõtu kere, suurem pea ja vägevamad kintsud. Ta kalpsab lagendikul ringi ja teeb vahel õhus piruette. Nupp on nüüd „Süga siga“.", "2026-12-28T06:00+02:00"], ["Kärbseseened metsas ja linnas", "Kärbseseeni kasvab Taevaskojas, parkides ja hoovides. Söö ise ja pilt hakkab ujuma nagu levelis 1. Anna seale ja talle kasvavad inglitiivad: minut aega lendab ta 1–2 meetri kõrgusel, sädeleb ja ajab šamaanijuttu. Bogena saab lendava sea selga ka ronida.", "2026-12-28T06:00+02:00"], ["Laudur-Rakett telefonist", "Kui oled korra lauduri raketis istunud, saad ta kutsuda nagu auto. Ta tuleb kosmosest nagu meteoriit, tuli kustub, ta keerutab spiraalis alla ja maandub mootoritega sinu ette.", "2026-12-28T06:00+02:00"], ["Rail Baltic", "Rong sõidab päris trassil Ülemistelt Häädemeesteni, 14 peatust. Ülemistel on uus terminal, mille katusele saab ronida. Osta perroonil pilet, vaata väljast, aknast või juhi juurest. „Kiiresti kohale“ viib kohe peatusse. Pileti Riiga saab ka osta, Lätit veel pole.", "2026-12-28T06:00+02:00"], ["Terve Eesti", "Kaardil on nüüd kogu Eesti koos saartega. Autoga saab Narva, Iklasse, Võrru, Valka, Haapsallu ja mööda Piibe maanteed. Linnades on päris tänavad ja majad, maanteest kaugemal lihtsalt mets, põld ja järved. Boge Siga juurde Taevaskotta saab nüüd kohale sõita.", "2026-12-28T06:00+02:00"], ["Langevari on kiirem", "Vaba langemine on kaks korda kiirem. Hoia ette ja lähed pea ees. Vari pöörab ja sõidab ka palju järsemalt.", "2026-12-28T06:00+02:00"], ["Langevarjuhüpe", "Lenda üle 150 meetri ja vajuta „Hüppa langevarjuga“. Igal poisil on oma vari: Torjal trussikud, Kerbil kaabu, Kakil 69 eurot, Alxil ema rinnahoidja, Bogel tekk ja padi, Gregil kilekott.", "2026-12-28T06:00+02:00"], ["Uus lendamine", "Lennukid, Opel ja pudel lendavad nagu päriselt: aeglaselt pööravad järsult, kiirelt laialt. Surmasõlme teed ise: hoia S või W, kuni ring on täis. Tünn: hoia A või D. Klapid hoiavad aeglaselt õhus.", "2026-12-28T06:00+02:00"], ["Osta lisakootor", "Samas töökojas, kui tiivad on küljes. Opelile kaks suurt Longero purki tiibade alla või üks katusele, Kerbi Ladale ja Sivikule lisasigaretid. Purgid ajavad leeki, sigaretid hõõguvad ja suitsevad gaasi andes rohkem.", "2026-12-28T06:00+02:00"], ["Kompass lennates", "Üleval ribal on soome, läti, sibulamaa ja rootsi. Kollane märk näitab, kus sihtkoht on. Kui see on selja taga, näitab nool, kummalt poolt pöörata.", "2026-12-28T06:00+02:00"], ["Auto kutsumine missiooni ajal", "Opeli ja teised autod saab nüüd telefonist kutsuda ka siis, kui ülesanne on pooleli. Toas olles mine enne õue.", "2026-12-28T06:00+02:00"], ["Mida saab teha", "Telefonis uus nupp. Seal on kõik uued asjad ükshaaval kirjas, vajuta peale ja näed, kus ja kuidas.", "2026-12-28T06:00+02:00"], ["Lennukid", "Tallinna lennujaamas, angaari ees: airBaltic A220, Estonian Air 737 ja Nordica CRJ900. Istu sisse, gaas põhja ja üles. Lendad üle terve Eesti.", "2026-12-28T06:00+02:00"], ["Kerbi Sivik", "Lendab ka üle terve Eesti ja valab laudurit nagu lennukid. Suitseb nüüd ka õhus.", "2026-12-28T06:00+02:00"], ["Hiigellaudur", "Lennujaamas, Laudur Airwaysi angaari taga, seisab tohutu Lauduri pudel. Suur kuldne sära näitab, kus see on. Roni sisse, lendab 25 000 km/h.", "2026-12-28T06:00+02:00"], ["Vala linnale laudurit", "Lenda linna kohale ja vajuta nuppu. Poisid ripuvad uksest välja ja valavad. Pudel ise teeb linnale tiiru, põhi üleval.", "2026-12-28T06:00+02:00"], ["Kasta metsa", "Sama nupp metsa kohal: kuused ja männid kasvavad 500 meetri kõrguseks, vahele hiigelseened.", "2026-12-28T06:00+02:00"], ["Lauduri humanitaarabi ja metsa kastmine", "Kaks missiooni angaari ees. Kollane kast taevas näitab, kus nuppu vajutada.", "2026-12-28T06:00+02:00"], ["Lendav Opel", "Kutsu Opel lennujaama töökotta ja keevita katusele tiivad. Maa peal on need lõõtsana kokku volditud. Võta hoog 100 km/h, vajuta LENDA ja tiivad tulevad lahti.", "2026-12-28T06:00+02:00"], ["Kerbi raamatulennuk", "Kerbi Ladale samas sigaret kapoti ette, kaamelipakk kütusepaagiks ja raamatud tiibadeks. Liim on töökoja nurgas.", "2026-12-28T06:00+02:00"], ["Värvi lennuk üle", "Estonian Airi lennuk angaaris: Laudur, Longero või A. Le Coq Airways.", "2026-12-28T06:00+02:00"], ["Too ära Boge Siga", "Telefon, vali ülesanne. Taevaskojas kepsleb hallikärsaline metssiga, korja marju ja anna talle kolm korda. Pika tee saad autos maha magada.", "2026-12-28T06:00+02:00"], ["Siga kambas", "Telefon, kutsu auto, Kutsu Siga. Ta tuhnib, hõõrub end vastu, liputab saba ja viskab iga kümnenda möödakäija õhku. Kui teda lüüa, lendad ise.", "2026-12-28T06:00+02:00"], ["Ratsuta seaga", "Mängi Bogena ja roni sea selga. Kui sa pole Boge, ronib Boge vahel ise.", "2026-12-28T06:00+02:00"], ["Too mulle käbi", "Lisamissioon: vii seale metsa alt käbi, ta krõmpsutab selle ära.", "2026-12-28T06:00+02:00"], ["Eesti lennuki aknast", "Linnad on täpsemad, vahepealne maa lihtsam. Shitboxid on Purilas ja Võrust 2 km edelas.", "2026-12-28T06:00+02:00"], ["Versioon 34: kogu Eesti", "Level 5 on nüüd terve Eesti: Saaremaa, Hiiumaa, Valga, Võru, Narva ja kõik vahepealne. Kaart, Linnad, teleport ja nool töötavad igal pool, saartele läheb praamiga. Kui liiga vali on: paus, helitugevus.", "2026-12-27T20:01+02:00"], ["Versioon 33: linnad kaardil", "Level 5 kaardil on linnade nimed ja nupp Linnad: vajuta linnale, siis Laudur teleport või Märgi sihiks. Autos on Välju autost nupp ka sõites: auto pidurdab ja lased välja.", "2026-12-27T14:39+02:00"], ["Versioon 32: Edetabel", "Menüüs ja pausil nupp Edetabel (level 4 ja 5 ka telefonis). Vajuta oma nime või kirjuta hüüdnimi. Näed, kes on mitu ülesannet teinud, vajuta nimele ja levelile, siis on näha, mis sul veel tegemata.", "2026-12-27T09:18+02:00"], ["Versioon 28: Rapla, kümme uut ülesannet", "Level 5 algab Raplas ja nüüd on seal teha. Kohe alguse juures: Opel ei lähe käima (mine noole järgi), Kerb renoveerib peatuse ja Kell lööb valel ajal. Edasi: Itaalia trühvlid turul, Külaviktoriin Pubi Kaamlis, Simman ja Uno käsi kultuurimaja ees, Öine ujumine Vesiroosi juures, Magaja rongis jaamas, Alx ja lehm Alu taga, Heinapalli ralli põllul. Telefonis on need Rapla all.", "2026-12-26T20:02+02:00"], ["Versioon 27: propeller igal pool", "Propeller on nüüd igas levelis kohe algusest käes, õli otsima ei pea. Vajuta Propeller (arvutis B), poisid lendavad kaasa. Level 2 maanteel, Võrus, Tallinnas ja üle Eesti.", "2026-12-26T16:00+02:00"], ["Versioon 27: Pärnu ja Tartu", "Level 5 on nüüd lahti Pärnuni ja Tartuni, 16 uut ülesannet: festival rannas, bangalo, kummipaat, Rüütli tänav, Möku, paadiga Prismasse, Veeriku jõusaal. Kohale saab bussi, rongi, takso või Lauduriga.", "2026-12-26T16:00+02:00"], ["Versioon 27: maga sihtkohani", "Pikka sõitu ei pea enam ise sõitma. Vali siht, istu autosse ja vajuta Maga sihtkohani: keegi teine võtab rooli ja sa ärkad kohal.", "2026-12-26T16:00+02:00"], ["Versioon 25: Eesti", "Menüüs alusta levelist 5. Oled Raplas, auto on ukse ees. Tallinna saad noole järgi sõites või rongiga.", "2026-12-26T08:51+02:00"], ["Versioon 24: ei jää kinni", "Lehe võib sulgeda ka keset juttu, Jätka läheb edasi: Kolm Lõvi, burksiring, juurutus, Kaki kvartal, üks õlu, esmaspäev. Boge külmkapp ei kuku liftišahti.", "2026-12-26T08:26+02:00"], ["Graafika", "Paus, graafika. 0 on nagu praegu, +200 on kõige päris moodi. Vali +50, +100, +150 või +200.", "2026-12-26T13:39+02:00"], ["Heli", "Paus, heli. Neli astet: Vana, Parem, Päris, Kino. Astet valides kuuled kohe näidist.", "2026-12-26T13:39+02:00"], ["Hüppa levelisse", "Pausis on nupud 1 kuni 5. Mängitud koht läheb hüppega kaotsi.", "2026-12-26T13:39+02:00"], ["Alxi TokTik", "Uus ülesanne Alxi juures diivanil: öökroonika, ebareaalne arv reklaame ja BMW võtmed. Pärast saab seal niisama libistada.", "2026-12-26T16:00+02:00"], ["Alx ja robotid", "Ülesanne Alxi juures: telefon, foolium, labidas REHA 3000 vastu, Tallinn aastal 2035 ja KÄSI 3000. Pärast jääb KÄSI Alxi juurde ja kannus on Alxi piim.", "2026-12-26T16:00+02:00"], ["Telefon", "Nupp Telefon (arvutis T). Seal on ülesanded, kaart, autod, kontaktid ja uudised.", "2026-12-26T04:53+02:00"], ["Mine poinssile külla", "Telefon, vali ülesanne, Mine poinssile külla. Vali ise, kas nool juhatab või leiad ise üles.", "2026-12-26T04:53+02:00"], ["Elukaaslane ja kassid", "Alxi korteris: Elukaaslane, Kapten Moki, kast õlut, paks Kanss 1 ja väike Kanss 2. Räägi, istu diivanile, joo, silita.", "2026-12-26T04:53+02:00"], ["Kerbi Lada", "Seisab Kerbi ukse ees Mustamäel. Istu sisse ja ära puuduta midagi. Kui ta katki läheb, tekib telefoni ülesanne: vala bensiiniauku 5 Laudurit.", "2026-12-26T04:53+02:00"], ["Kerbi õu", "Parkla, liivakast, hekid, puud ja autod on nüüd õhupildi järgi. Lada ja Sivik seisavad oma kohtadel.", "2026-12-26T04:53+02:00"], ["Sivik lendab", "Autos nupp LENDA. Arvutis Shift üles, Ctrl või Z alla, W gaas. Telefonis kang paremal. Kiirus kuni 2500 km/h.", "2026-12-26T04:53+02:00"], ["Hiigelkäsi", "Lenda Sivikuga üle 500 meetri ja oota. Siis vii Laudur 15 km põhja Soome ja vaata, mis katusele jääb.", "2026-12-26T04:53+02:00"], ["Kutsu Opel", "Telefon, kutsu auto, Opel. Hüppab ise kohale, batuute enam pole.", "2026-12-26T04:53+02:00"], ["Kutsu Volvo", "Telefon, kutsu auto, Volvo. Käis Bogega Soomes joomas.", "2026-12-26T04:53+02:00"], ["Kontaktid", "Kui seisad tänaval niisama, haihtuvad poisid ükshaaval: esimene 10 sekundi pärast, ülejäänud üha kiiremini. Tagasi saad ainult helistades. Majas küsitakse, kuhu täpselt tulla, ja siis heliseb uksekell.", "2026-12-26T04:53+02:00"], ["Poisid tubades", "Seisavad nüüd rahulikult eemal, jalutavad vahel ringi ja käivad vetsus, vannis, kraanikausis või aknast välja kusel.", "2026-12-26T04:53+02:00"], ["Nupud autos", "Välju autost ja raadio on nüüd üleval Telefoni kõrval, mitte pöidla all.", "2026-12-26T04:53+02:00"], ["Kerb mängijana", "Kerbil tõusevad kusi ja stress 3 korda aeglasemalt. Ropendamise asemel on nupp „tee suizo“ (arvutis N), see võtab stressi maha. Vali alguses Kerb.", "2026-12-26T04:53+02:00"], ["Ülemine serv", "Punktid, kell, raha ja nupud on väiksed ja poolläbipaistvad. „Välju autost“ on rohelise äärega.", "2026-12-26T04:53+02:00"], ["Kotid", "Kui sul on midagi kotis, on üleval Telefoni kõrval väike nupp Kotid (arvutis I).", "2026-12-26T04:53+02:00"], ["Oma punkt kaardile", "Kaardil all nupp „pane punkt kus sa võid putsi käia“, siis vajuta kaardile. Nool juhatab kohale.", "2026-12-26T04:53+02:00"], ["Valged nupud", "Valge on ainult kõige tähtsam nupp. Räägi poistega ja muud on väiksed ja tumedad.", "2026-12-26T04:53+02:00"], ["Tao pihku", "Kui ütled sõbrale kolmandat korda „Tao pihku“, on uus surm. Alx räägib nüüd sinnist konktailist.", "2026-12-26T04:53+02:00"], ["Autode nool", "Pane kaardil kauge siht ja sõida noole järgi. Nool ei saada enam ringiratast ega ütle asjata keera ringi.", "2026-12-26T08:26+02:00"], ["Laudur teleport", "Võta Laudur kätte, nupp LAUDUR TELEPORT on alati näha.", "2026-12-26T08:26+02:00"], ["Piletikontroll", "Trammis ja bussis: F ei maksa trahvi ega vii maha, vastustel on numbrid. Olen kinni jätab sind peale.", "2026-12-26T08:26+02:00"], ["Vaade läbi oma silmade autos", "Rool ei kata enam teed, ka levelitel 1 ja 2.", "2026-12-26T08:26+02:00"], ["Autopult", "Vajuta pulti: auto vilgub, teisest korrast viib nool autoni.", "2026-12-26T08:26+02:00"], ["Level 1", "Anna-nupp ütleb kellele. Nool ja nupud kasutavad samu nimesid.", "2026-12-26T08:26+02:00"], ["Liugurid", "Samas saab eraldi keerata: mudelid, valgus, varjud, läige, märgus, peegeldused, tekstuurid.", "2026-12-26T13:39+02:00"], ["Mudelid", "Siledamad inimesed ja autod. Opel, Sivik, Lada ja Volvo on tehtud sinu piltide järgi.", "2026-12-26T13:39+02:00"], ["Liikumine", "Koos mudelite liuguriga muutub ka liikumine sujuvamaks: sammud, puusad, hingamine, pilk, auto vedrustus ja keeravad rattad.", "2026-12-26T13:39+02:00"], ["Kiirus", "Kui pilt hakkab hakkima, teeb mäng ise pildi natuke pehmemaks. Liuguri keeramisel võib korraks jõnksatada.", "2026-12-26T13:39+02:00"], ["Kutsu Sivik", "Telefon, kutsu auto, Sivik. Lendav taldrik toob ta kohale ja ta jätab neoonraja.", "2026-12-26T04:53+02:00"], ["Versioon 30: Prisma ja menüü", "Prisma reis kestab umbes kaks minutit ja selle saab vahele jätta. Telefonis on ülesanded linnade kaupa.", "2026-12-26T22:50+02:00"], ["Versioon 22: nupud, tramm ja buss", "Nupud püsivad paigal, kui sa ise seisad, ja neid on korraga kuni viis. Tramm ja buss ütlevad ise, mis teha ja kus maha minna.", "2026-12-26T00:18+02:00"]], "tagasiside": "Kirjuta, kas lennata on lihtne, kas kuskil hakib ja mis näeb imelik välja.", "kohad": [["Lennujaam", "maanduvad, ruleerivad ja tõusvad lennukid", 3805, 1330, 3.1], ["Lennukiangaar", "Laudur-Raketi purgid, Sivik, Lada, päris lennukid", 4030, 1236, 3.14], ["Tartu maantee Ülemistel", "tee raudteesilla all on terve", 2655, 425, 0.5], ["Lauduri lett", "eraldi lett Sikupilli viinapoes", 2433, -38, 0], ["Kerb ja tema Lada", "tuunitud autod jäävad tuunituks", -3074, 1963, 4], ["Rail Baltic Ülemiste", "restokupee, rongivets, siga tuleb kaasa", 3711, 458, 0, 5], ["Taevaskoja", "Boge Siga: räägi seaga, päris karv", 137872, 143060, 2.4, 5], ["Tartu lennuväli", "lennukid maanduvad ja tõusevad", 115675, 121760, 0, 5]]}
+{
+ "nimi": "Narva sild, Vibu, Taevaskoja suvi ja Laudur-Rakett",
+ "sissejuhatus": "See on testversioon, mitte päris mäng. Sees on kogu mäng, levelid 1 kuni 5, ja kõik uus, mida päris mängus veel ei ole.",
+ "uus": [
+  [
+   "Versioon 34: kogu Eesti",
+   "Level 5 on nüüd terve Eesti: Saaremaa, Hiiumaa, Valga, Võru, Narva ja kõik vahepealne. Kaart, Linnad, teleport ja nool töötavad igal pool, saartele läheb praamiga. Kui liiga vali on: paus, helitugevus.",
+   "2026-12-27T20:01+02:00"
+  ],
+  [
+   "Versioon 33: linnad kaardil",
+   "Level 5 kaardil on linnade nimed ja nupp Linnad: vajuta linnale, siis Laudur teleport või Märgi sihiks. Autos on Välju autost nupp ka sõites: auto pidurdab ja lased välja.",
+   "2026-12-27T14:39+02:00"
+  ],
+  [
+   "Versioon 32: Edetabel",
+   "Menüüs ja pausil nupp Edetabel (level 4 ja 5 ka telefonis). Vajuta oma nime või kirjuta hüüdnimi. Näed, kes on mitu ülesannet teinud, vajuta nimele ja levelile, siis on näha, mis sul veel tegemata.",
+   "2026-12-27T09:18+02:00"
+  ],
+  [
+   "Graafika",
+   "Paus, graafika. 0 on nagu praegu, +200 on kõige päris moodi. Vali +50, +100, +150 või +200.",
+   "2026-12-26T13:39+02:00"
+  ],
+  [
+   "Liugurid",
+   "Samas saab eraldi keerata: mudelid, valgus, varjud, läige, märgus, peegeldused, tekstuurid.",
+   "2026-12-26T13:39+02:00"
+  ],
+  [
+   "Mudelid",
+   "Siledamad inimesed ja autod. Opel, Sivik, Lada ja Volvo on tehtud sinu piltide järgi.",
+   "2026-12-26T13:39+02:00"
+  ],
+  [
+   "Liikumine",
+   "Koos mudelite liuguriga muutub ka liikumine sujuvamaks: sammud, puusad, hingamine, pilk, auto vedrustus ja keeravad rattad.",
+   "2026-12-26T13:39+02:00"
+  ],
+  [
+   "Heli",
+   "Paus, heli. Neli astet: Vana, Parem, Päris, Kino. Astet valides kuuled kohe näidist.",
+   "2026-12-26T13:39+02:00"
+  ],
+  [
+   "Hüppa levelisse",
+   "Pausis on nupud 1 kuni 5. Mängitud koht läheb hüppega kaotsi.",
+   "2026-12-26T13:39+02:00"
+  ],
+  [
+   "Kiirus",
+   "Kui pilt hakkab hakkima, teeb mäng ise pildi natuke pehmemaks. Liuguri keeramisel võib korraks jõnksatada.",
+   "2026-12-26T13:39+02:00"
+  ],
+  [
+   "Versioon 28: Rapla, kümme uut ülesannet",
+   "Level 5 algab Raplas ja nüüd on seal teha. Kohe alguse juures: Opel ei lähe käima (mine noole järgi), Kerb renoveerib peatuse ja Kell lööb valel ajal. Edasi: Itaalia trühvlid turul, Külaviktoriin Pubi Kaamlis, Simman ja Uno käsi kultuurimaja ees, Öine ujumine Vesiroosi juures, Magaja rongis jaamas, Alx ja lehm Alu taga, Heinapalli ralli põllul. Telefonis on need Rapla all.",
+   "2026-12-26T20:02+02:00"
+  ],
+  [
+   "Versioon 27: propeller igal pool",
+   "Propeller on nüüd igas levelis kohe algusest käes, õli otsima ei pea. Vajuta Propeller (arvutis B), poisid lendavad kaasa. Level 2 maanteel, Võrus, Tallinnas ja üle Eesti.",
+   "2026-12-26T16:00+02:00"
+  ],
+  [
+   "Versioon 27: Pärnu ja Tartu",
+   "Level 5 on nüüd lahti Pärnuni ja Tartuni, 16 uut ülesannet: festival rannas, bangalo, kummipaat, Rüütli tänav, Möku, paadiga Prismasse, Veeriku jõusaal. Kohale saab bussi, rongi, takso või Lauduriga.",
+   "2026-12-26T16:00+02:00"
+  ],
+  [
+   "Versioon 27: maga sihtkohani",
+   "Pikka sõitu ei pea enam ise sõitma. Vali siht, istu autosse ja vajuta Maga sihtkohani: keegi teine võtab rooli ja sa ärkad kohal.",
+   "2026-12-26T16:00+02:00"
+  ],
+  [
+   "Versioon 25: Eesti",
+   "Menüüs alusta levelist 5. Oled Raplas, auto on ukse ees. Tallinna saad noole järgi sõites või rongiga.",
+   "2026-12-26T08:51+02:00"
+  ],
+  [
+   "Versioon 24: ei jää kinni",
+   "Lehe võib sulgeda ka keset juttu, Jätka läheb edasi: Kolm Lõvi, burksiring, juurutus, Kaki kvartal, üks õlu, esmaspäev. Boge külmkapp ei kuku liftišahti.",
+   "2026-12-26T08:26+02:00"
+  ],
+  [
+   "Alxi TokTik",
+   "Uus ülesanne Alxi juures diivanil: öökroonika, ebareaalne arv reklaame ja BMW võtmed. Pärast saab seal niisama libistada.",
+   "2026-12-26T16:00+02:00"
+  ],
+  [
+   "Alx ja robotid",
+   "Ülesanne Alxi juures: telefon, foolium, labidas REHA 3000 vastu, Tallinn aastal 2035 ja KÄSI 3000. Pärast jääb KÄSI Alxi juurde ja kannus on Alxi piim.",
+   "2026-12-26T16:00+02:00"
+  ],
+  [
+   "Autode nool",
+   "Pane kaardil kauge siht ja sõida noole järgi. Nool ei saada enam ringiratast ega ütle asjata keera ringi.",
+   "2026-12-26T08:26+02:00"
+  ],
+  [
+   "Laudur teleport",
+   "Võta Laudur kätte, nupp LAUDUR TELEPORT on alati näha.",
+   "2026-12-26T08:26+02:00"
+  ],
+  [
+   "Piletikontroll",
+   "Trammis ja bussis: F ei maksa trahvi ega vii maha, vastustel on numbrid. Olen kinni jätab sind peale.",
+   "2026-12-26T08:26+02:00"
+  ],
+  [
+   "Vaade läbi oma silmade autos",
+   "Rool ei kata enam teed, ka levelitel 1 ja 2.",
+   "2026-12-26T08:26+02:00"
+  ],
+  [
+   "Autopult",
+   "Vajuta pulti: auto vilgub, teisest korrast viib nool autoni.",
+   "2026-12-26T08:26+02:00"
+  ],
+  [
+   "Level 1",
+   "Anna-nupp ütleb kellele. Nool ja nupud kasutavad samu nimesid.",
+   "2026-12-26T08:26+02:00"
+  ],
+  [
+   "Telefon",
+   "Nupp Telefon (arvutis T). Seal on ülesanded, kaart, autod, kontaktid ja uudised.",
+   "2026-12-26T04:53+02:00"
+  ],
+  [
+   "Mine poinssile külla",
+   "Telefon, vali ülesanne, Mine poinssile külla. Vali ise, kas nool juhatab või leiad ise üles.",
+   "2026-12-26T04:53+02:00"
+  ],
+  [
+   "Elukaaslane ja kassid",
+   "Alxi korteris: Elukaaslane, Kapten Moki, kast õlut, paks Kanss 1 ja väike Kanss 2. Räägi, istu diivanile, joo, silita.",
+   "2026-12-26T04:53+02:00"
+  ],
+  [
+   "Kerbi Lada",
+   "Seisab Kerbi ukse ees Mustamäel. Istu sisse ja ära puuduta midagi. Kui ta katki läheb, tekib telefoni ülesanne: vala bensiiniauku 5 Laudurit.",
+   "2026-12-26T04:53+02:00"
+  ],
+  [
+   "Kerbi õu",
+   "Parkla, liivakast, hekid, puud ja autod on nüüd õhupildi järgi. Lada ja Sivik seisavad oma kohtadel.",
+   "2026-12-26T04:53+02:00"
+  ],
+  [
+   "Kerbi Sivik",
+   "Lendab ka üle terve Eesti ja valab laudurit nagu lennukid. Suitseb nüüd ka õhus.",
+   "2026-12-28T06:00+02:00"
+  ],
+  [
+   "Sivik lendab",
+   "Autos nupp LENDA. Arvutis Shift üles, Ctrl või Z alla, W gaas. Telefonis kang paremal. Kiirus kuni 2500 km/h.",
+   "2026-12-26T04:53+02:00"
+  ],
+  [
+   "Hiigelkäsi",
+   "Lenda Sivikuga üle 500 meetri ja oota. Siis vii Laudur 15 km põhja Soome ja vaata, mis katusele jääb.",
+   "2026-12-26T04:53+02:00"
+  ],
+  [
+   "Kutsu Opel",
+   "Telefon, kutsu auto, Opel. Hüppab ise kohale, batuute enam pole.",
+   "2026-12-26T04:53+02:00"
+  ],
+  [
+   "Kutsu Volvo",
+   "Telefon, kutsu auto, Volvo. Käis Bogega Soomes joomas.",
+   "2026-12-26T04:53+02:00"
+  ],
+  [
+   "Kontaktid",
+   "Kui seisad tänaval niisama, haihtuvad poisid ükshaaval: esimene 10 sekundi pärast, ülejäänud üha kiiremini. Tagasi saad ainult helistades. Majas küsitakse, kuhu täpselt tulla, ja siis heliseb uksekell.",
+   "2026-12-26T04:53+02:00"
+  ],
+  [
+   "Poisid tubades",
+   "Seisavad nüüd rahulikult eemal, jalutavad vahel ringi ja käivad vetsus, vannis, kraanikausis või aknast välja kusel.",
+   "2026-12-26T04:53+02:00"
+  ],
+  [
+   "Nupud autos",
+   "Välju autost ja raadio on nüüd üleval Telefoni kõrval, mitte pöidla all.",
+   "2026-12-26T04:53+02:00"
+  ],
+  [
+   "Kerb mängijana",
+   "Kerbil tõusevad kusi ja stress 3 korda aeglasemalt. Ropendamise asemel on nupp „tee suizo“ (arvutis N), see võtab stressi maha. Vali alguses Kerb.",
+   "2026-12-26T04:53+02:00"
+  ],
+  [
+   "Ülemine serv",
+   "Punktid, kell, raha ja nupud on väiksed ja poolläbipaistvad. „Välju autost“ on rohelise äärega.",
+   "2026-12-26T04:53+02:00"
+  ],
+  [
+   "Kotid",
+   "Kui sul on midagi kotis, on üleval Telefoni kõrval väike nupp Kotid (arvutis I).",
+   "2026-12-26T04:53+02:00"
+  ],
+  [
+   "Oma punkt kaardile",
+   "Kaardil all nupp „pane punkt kus sa võid putsi käia“, siis vajuta kaardile. Nool juhatab kohale.",
+   "2026-12-26T04:53+02:00"
+  ],
+  [
+   "Valged nupud",
+   "Valge on ainult kõige tähtsam nupp. Räägi poistega ja muud on väiksed ja tumedad.",
+   "2026-12-26T04:53+02:00"
+  ],
+  [
+   "Tao pihku",
+   "Kui ütled sõbrale kolmandat korda „Tao pihku“, on uus surm. Alx räägib nüüd sinnist konktailist.",
+   "2026-12-26T04:53+02:00"
+  ]
+ ],
+ "tagasiside": "Kirjuta, kas lennata on lihtne, kas kuskil hakib ja mis näeb imelik välja."
+}
