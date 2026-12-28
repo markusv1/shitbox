@@ -82,7 +82,7 @@ module.exports = (run, U, must) => {
       // back on the net: another friend's news arrive, and the same name from a second device only adds
       V.env(); V.h.set('mari', JSON.stringify({ nimi: 'Mari', tehtud: { 2: ['kaugelt'] } })); await p.tap('#tabel [data-k=kinni]'); await ava('#menu .edetabel'); await oota(() => JSON.parse(V.h.get('mari')).tehtud[1]); must(JSON.parse(V.h.get('mari')).tehtud[2][0] == 'kaugelt', 'teise seadme ülesanne kadus');
       must(vorku.length && vorku.every(u => u.startsWith(V.url)), 'testis käidi päris serveris: ' + vorku);
-      for (const f of ['index.html', 'level3.html', 'level4.html', 'eesti.html']) must(/tabel-kava\.js"><\/script><script src="tabel\.js"/.test(await p.evaluate(f => fetch(f).then(r => r.text()), f)), f + ': edetabel puudub');
+      for (const f of ['index.html', 'level3.html', 'level4.html', 'eesti.html']) must(/tabel-kava\.js"><\/script>\s*<script src="tabel\.js"/.test(await p.evaluate(f => fetch(f).then(r => r.text()), f)), f + ': edetabel puudub');
     } finally { V.kinni(); }
   });
 
