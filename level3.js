@@ -5,7 +5,7 @@
 {
   const T = THREE, W = World, { scene, boxes, circles, surfaces, ground, mat, M, mesh, cyl } = W, $ = i => document.getElementById(i), V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.random() * a.length | 0], wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), ease = q => { q = clamp(q, 0, 1); return q * q * (3 - 2 * q); }, touch = matchMedia('(pointer:coarse)').matches, sph = (r, a = 9, b = 7) => new T.SphereGeometry(r, a, b);
-  const R = new T.WebGLRenderer({ canvas: $('c'), antialias: !touch, powerPreference: 'high-performance' }); window.ILUS?.pilt?.haara(R, 3); R.setPixelRatio(Math.min(devicePixelRatio, touch ? 1.3 : 1.6)); R.shadowMap.enabled = !touch;
+  const R = new T.WebGLRenderer({ canvas: $('c'), antialias: !touch && !window.ILUS?.kerge?.aa0, powerPreference: 'high-performance' }); window.ILUS?.pilt?.haara(R, 3); R.setPixelRatio(Math.min(devicePixelRatio, touch ? 1.3 : 1.6)); R.shadowMap.enabled = !touch;
   const cam = new T.PerspectiveCamera(66, 1, .08, 600), size = () => { R.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); }; addEventListener('resize', size); size();
   let S, OSAD = []; const P = { p: V(), v: V(), r: .3, h: 1.72, face: 0, ground: true, drink: null, sc: null }, cv = { yaw: 0, pitch: .2, dist: 4.6, cur: 4 }; // P.sc: a part holds the player still, { x, y, z, face, pose(m, t), cam: [yaw, pitch, dist] }
 
@@ -235,7 +235,7 @@
       T0 += dt; const t = T0, play = S.mode == 'play'; gegName(dt); if (play) { S.t += dt; S.drunk = Math.max(0, S.drunk - dt * .12); tickPlayer(dt, t); for (let i = later.length - 1; i >= 0; i--) if ((later[i].t -= dt) <= 0) later.splice(i, 1)[0].fn(); if (S.mode == 'play' && (savT -= dt) < 0) { savT = 4; save(); } ema.tick(dt); }
       tele.tick(dt); for (const q of OSAD) q.tick?.(dt, t); prop.tick(dt); Sound.loops(play && loo.kusen, null, play && P.lend?.mootor || 0); if (S.mode != 'end') tickCrew(dt, t); if (S.mode != 'end') animPlayer(dt, t); if (play) loo.tick(dt, t); if (S.mode == 'menu') ALL[who].m.g.visible = true;
       if ((smT -= dt) < 0) { smT = .17; for (const c of CH) puff(c, 1, 0xb9c3d6, { sp: .14, up: 1, g: -.25, s: .13, life: 3, grow: 3 }); for (const g of [ALL.kerb]) if (g.m.g.visible && g.m.g.scale.x > .9) puff(g.m.head.localToWorld(V(.12, .16, .56)), 1, 0xe4e4e4, { sp: .05, up: .45, g: -.15, s: .03, life: 1.4, grow: 3 }); if (S.mode == 'play' && W.room(P.p.x, P.p.z) == 'out') { const g = Math.random() < .5 ? P : pick(crew); if (g === P || !g.own) puff((g === P ? ALL[who] : g).m.head.localToWorld(V(0, .13, .22)), 1, 0xdfe8f4, { sp: .06, up: .25, g: -.1, s: .035, life: .9, grow: 2.5 }); } }
-      tickParts(dt); camera(dt, t); W.tick(P.p, cam.position, dt, t); const rd = P.p.distanceTo(raadio); Sound.update(clamp(.75 - rd / 34, 0, .7), W.room(P.p.x, P.p.z) == 'tuba'); hud(dt);
+      tickParts(dt); camera(dt, t); Vaade.sobrad(cam, tgt, S.mode == 'play' && !cine && !P.sc ? crew : [], g => says.some(s => s.o === g)); W.tick(P.p, cam.position, dt, t); const rd = P.p.distanceTo(raadio); Sound.update(clamp(.75 - rd / 34, 0, .7), W.room(P.p.x, P.p.z) == 'tuba'); hud(dt);
     } window.ILUS?.asenda?.kaader(S.mode == 'pause' ? 0 : dt, cam, ALL[who].m, null, R); R.render(scene, cam);
   }
   let gone = false; function loop(n) { if (gone) return; const dt = ILUS.kiirus.samm(n); ILUS.kiirus.kaader(R); requestAnimationFrame(loop); frame(dt); }

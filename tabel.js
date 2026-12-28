@@ -2,6 +2,7 @@
 // On this device it is localStorage shitbox.tabel { kes: the name now, esimene: the first name chosen, nimed: { name: { nimi, tehtud: { level: [ids] }, punktid: { level: best } } }, tehtud and punktid: done before there was a name, laud: the last board from the server }.
 // Every name keeps its own: what one has done never goes to another. Not a part of the saved game: a new game keeps it.
 // The others come from api/tabel.js: the own entry goes up, the whole board comes back. Without it the board shows what this device knows. No passwords: the same name (capitals do not matter) is the same player.
+// The rank of a player is how many missions he has done on all levels. Levels 4 and 5 (l4/osad/auaste.js) show it in the game: Tabel.arv(), Tabel.auaste(n), Tabel.teised() and Tabel.kuula(fn(before, after)) when a mission done now raises the count.
 window.Tabel = (() => {
   const KV = 'shitbox.tabel', AADRESS = 'https://shitbox-eta.vercel.app/api/tabel', SOBRAD = ['Torja', 'Alx', 'Boge', 'Kak', 'Kerb'], LEVELID = [1, 2, 3, 4, 5], ID = /^[a-z0-9_-]{1,40}$/, PUNKTE = 100000; // PUNKTE: more than a game gives, the same in api/tabel.js
   // tests and a server on this machine stay off the net, unless a test sets Tabel.aadress
@@ -30,12 +31,17 @@ window.Tabel = (() => {
   // whose an old thing is, when nobody here is known to have done it
   const vanale = () => D.esimene ? D.nimed[D.esimene] : D;
 
+  // the name of the rank and how many missions it takes
+  const AUASTMED = [['Karsklane', 0], ['Õllepoiss', 3], ['Pidulane', 8], ['Laudurimeister', 15], ['Saunakapten', 25], ['Linnalegend', 40], ['Eesti pihujumal', 60]], auaste = n => AUASTMED.filter(q => n >= q[1]).length - 1;
+  let kuulaja = null;
+
   // vana: not done now, it stands in a saved game that is being continued, maybe somebody else's. It never goes to another name
   function tehtud(level, id, vana) {
     level = +level; if (!LEVELID.includes(level) || typeof id != 'string' || !ID.test(id)) return;
     if (vana && [D, ...Object.values(D.nimed)].some(r => r.tehtud[level]?.includes(id))) return;
     const r = vana ? vanale() : oma(), l = r.tehtud[level] ||= []; if (l.includes(id) || l.length >= 1000) return;
-    l.push(id); kordi = 0; salvesta(); hiljem(4000); joonista();
+    const enne = !vana && kuulaja ? minuArv() : 0; l.push(id); kordi = 0; salvesta(); hiljem(4000); joonista();
+    if (!vana && kuulaja) { const n = minuArv(); if (n > enne) kuulaja(enne, n); }
   }
   function parim(r, level, n) { n = Math.min(n, PUNKTE); if (!(n > (r.punktid[level] || 0))) return; r.punktid[level] = n; sT ||= setTimeout(salvesta, 1000); }
   // run: the state of the game that is played, saved with it. In run.tk it keeps whose the score is: who takes over gets only what he scores himself
@@ -85,6 +91,9 @@ window.Tabel = (() => {
   const mangija = k => ({ nimi: D.laud[k]?.nimi || D.nimed[k]?.nimi || k, ...liida(D.laud[k], D.nimed[k]) });
   const arv = (m, l) => { const t = new Set(m.tehtud[l]); return kava(l).filter(q => t.has(q[0])).length; }, koik = m => LEVELID.reduce((s, l) => s + arv(m, l), 0), pkt = m => LEVELID.reduce((s, l) => s + (m.punktid[l] || 0), 0), mitu = n => n + (n == 1 ? ' punkt' : ' punkti');
   const riba = (a, b) => el('i', {}, el('u', { style: `width:${b ? a / b * 100 : 0}%` }));
+  const minuArv = () => koik(mina() ? mangija(mina()) : D);
+  // the others on the board, for who has a name: without one nobody knows which of them is him
+  const teised = () => !D.kes ? [] : [...new Set([...Object.keys(D.laud), ...Object.keys(D.nimed)])].filter(k => k != mina()).map(k => { const m = mangija(k); return { nimi: m.nimi, arv: koik(m) }; });
   const mine = (...v) => () => { vaade.at(-1).kerit = keha.scrollTop; vaade.push(v); joonista(true); };
   // ticks from before there was any name: they go to the first one chosen, for good
   const senine = () => !D.esimene && LEVELID.some(l => D.tehtud[l]?.length || D.punktid[l]);
@@ -116,10 +125,11 @@ window.Tabel = (() => {
     },
     tabel() {
       const n = LEVELID.reduce((s, l) => s + kava(l).length, 0), l = [...new Set([...Object.keys(D.laud), ...Object.keys(D.nimed)])].map(k => { const m = mangija(k); return { k, m, a: koik(m), p: pkt(m) }; }).filter(q => q.a || q.p || q.k == mina() || D.laud[q.k]).sort((a, b) => b.a - a.a || b.p - a.p || a.m.nimi.localeCompare(b.m.nimi, 'et'));
-      return [el('p', { className: 'vihje', textContent: 'tehtud ülesanded ja punktid' }), ...l.map((q, i) => nupp('m:' + q.k, mine('mangija', q.k), { className: q.k == mina() ? 'rida mina' : 'rida' }, el('b', { textContent: i + 1 + '.' }), el('span', { textContent: q.m.nimi + (q.k == mina() ? ' (sina)' : '') }), el('b', { textContent: `${q.a}/${n}` }), el('small', { textContent: mitu(q.p) }))), nupp('vaheta', mine('kes'), { className: 'vaiksem' }, 'Vaheta nime')];
+      return [el('p', { className: 'vihje', textContent: 'tehtud ülesanded ja punktid' }), ...l.map((q, i) => nupp('m:' + q.k, mine('mangija', q.k), { className: q.k == mina() ? 'rida mina' : 'rida' }, el('b', { textContent: i + 1 + '.' }), el('span', { textContent: q.m.nimi + (q.k == mina() ? ' (sina)' : '') }), el('b', { textContent: `${q.a}/${n}` }), el('small', { textContent: `${AUASTMED[auaste(q.a)][0]}, ${mitu(q.p)}` }))), nupp('vaheta', mine('kes'), { className: 'vaiksem' }, 'Vaheta nime')];
     },
     mangija(k) {
-      const m = mangija(k); return LEVELID.map(l => nupp('l:' + l, mine('level', k, l), { className: 'rida tase' }, el('span', { textContent: 'Level ' + l }), el('b', { textContent: `${arv(m, l)}/${kava(l).length}` }), riba(arv(m, l), kava(l).length), el('small', { textContent: m.punktid[l] ? mitu(m.punktid[l]) : '' })));
+      const m = mangija(k), a = koik(m), r = auaste(a), [nimi, alt] = AUASTMED[r], j = AUASTMED[r + 1];
+      return [el('div', { className: 'auaste' }, el('b', { textContent: nimi }), riba(j ? a - alt : 1, j ? j[1] - alt : 1), el('small', { textContent: j ? `${j[0]}: ${a}/${j[1]} ülesannet` : `${a} ülesannet, kõrgemale ei saa` })), ...LEVELID.map(l => nupp('l:' + l, mine('level', k, l), { className: 'rida tase' }, el('span', { textContent: 'Level ' + l }), el('b', { textContent: `${arv(m, l)}/${kava(l).length}` }), riba(arv(m, l), kava(l).length), el('small', { textContent: m.punktid[l] ? mitu(m.punktid[l]) : '' })))];
     },
     level(k, l) {
       const m = mangija(k), t = new Set(m.tehtud[l]); return [el('p', { textContent: `Tehtud ${arv(m, l)}/${kava(l).length}` }), el('ul', {}, ...kava(l).map(([id, n]) => { const on = t.has(id), i = el('i', { textContent: on ? '✓' : '○' }); i.setAttribute('aria-label', on ? 'tehtud' : 'tegemata'); return el('li', { className: on ? 'on' : '' }, i, el('span', { textContent: n })); }))];
@@ -163,7 +173,7 @@ window.Tabel = (() => {
 #tabel p{margin:0;max-width:none}#tabel .seis{flex:none;font-size:14px;color:#ffe39a;text-align:center}#tabel .seis:empty{display:none}
 #tabel .keha{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;display:grid;grid-auto-rows:max-content;align-content:start;gap:8px;padding:4px;outline:0}
 #tabel .rida{display:grid;grid-template-columns:28px 1fr auto;align-items:center;column-gap:8px;text-align:left}#tabel .rida>span{overflow-wrap:anywhere;font-size:19px}#tabel .rida small,#tabel .rida>i{grid-column:2/4}#tabel .rida small{font-weight:400;font-size:14px;color:#e9d9a4}#tabel .rida small:empty{display:none}
-#tabel .tase{grid-template-columns:1fr auto}#tabel .tase small,#tabel .tase>i{grid-column:1/-1}#tabel .rida>i{display:block;height:7px;margin:3px 0;background:#0006}#tabel .rida u{display:block;height:100%;background:#7ccf6a}#tabel .mina{box-shadow:inset 0 0 0 2px #ffd23f}#tabel .vaiksem{justify-self:center;background:#3d2f23}
+#tabel .auaste{display:grid;justify-items:center;gap:4px;padding:6px 10px;border-radius:8px;background:#3d2f23}#tabel .auaste b{font:400 24px/1.1 "Lilita One","Arial Black",sans-serif;color:#ffd23f}#tabel .auaste i{display:block;width:100%;height:9px;background:#0006}#tabel .auaste u{display:block;height:100%;background:#ffd23f}#tabel .auaste small{font-size:14px;color:#e9d9a4}#tabel .tase{grid-template-columns:1fr auto}#tabel .tase small,#tabel .tase>i{grid-column:1/-1}#tabel .rida>i{display:block;height:7px;margin:3px 0;background:#0006}#tabel .rida u{display:block;height:100%;background:#7ccf6a}#tabel .mina{box-shadow:inset 0 0 0 2px #ffd23f}#tabel .vaiksem{justify-self:center;background:#3d2f23}
 #tabel .nimed{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}#tabel form{display:flex;flex-wrap:wrap;gap:6px 8px}#tabel form .viga{flex-basis:100%}#tabel input{flex:1;min-width:0;min-height:48px;border:2px solid #fff6df88;border-radius:8px;padding:6px 10px;background:#fff6df;color:#241a12;font:700 18px "PT Sans",Arial,sans-serif;-webkit-user-select:text;user-select:text;touch-action:manipulation}
 #tabel .vihje{font-size:14px;color:#d8c9ad}#tabel .viga{color:#ffb1a0;font-weight:700}#tabel .viga:empty{display:none}
 #tabel ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:5px}#tabel li{display:flex;gap:8px;padding:7px 10px;border-radius:6px;background:#3d2f23;color:#d8c9ad}#tabel li.on{background:#2f5a35;color:#fff6df}#tabel li i{font-style:normal;font-weight:700;flex:none;width:16px}#tabel li span{overflow-wrap:anywhere}
@@ -171,5 +181,5 @@ window.Tabel = (() => {
   // the button on the start screen and on pause
   for (const q of ['#menu #go, #menu #endless', '#resume']) { const r = document.querySelector(q)?.closest('.row'); if (r) r.append(nupp('edetabel', ava, { className: 'edetabel' }, 'Edetabel')); }
   if (puudu()) hiljem(4000);
-  return { tehtud, punktid, ava, sulge, aadress: null, get kes() { return D.kes; } };
+  return { tehtud, punktid, ava, sulge, aadress: null, get kes() { return D.kes; }, AUASTMED, auaste, arv: minuArv, teised, vaata: suhtle, kuula: f => { kuulaja = f; } };
 })();

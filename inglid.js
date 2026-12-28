@@ -26,7 +26,7 @@ const Inglid = G => {
   }
   const home = () => { for (const g of Object.values(G.ALL)) if (g !== G.ALL[G.who]) G.dress(g, false); };
   return {
-    id: 'inglid', fresh: () => ({ ok: 0, k: 0, l: 0, koht: '' }), todo() { const s = st(); return s.k == 0 ? 'kutsu kõik sauna' : s.k == 1 ? ready() ? `viska leili, veel ${3 - s.l}` : 'oota kuni kõik on laval' : s.k == 2 ? 'jookse otse lumme' : 'ära esimesena tõuse'; },
+    id: 'inglid', fresh: () => ({ ok: 0, k: 0, l: 0, koht: '' }), todo() { const s = st(); return s.k == 0 ? 'kutsu kõik sauna' : s.k == 1 ? ready() ? `viska leili, veel ${3 - s.l}` : 'oota kuni kõik on laval' : s.k == 2 ? 'jookse otse lumme' : L.length && !L.some(g => g.own) ? 'kõik teised andsid alla, võid nüüd tõusta' : 'ära esimesena tõuse'; },
     mark() { const s = st(); return s.k < 2 ? [4.6, 2.4, W.room(P.p.x, P.p.z) == 'out' ? 4.6 : -1, 'SAUN'] : [SLOT[ME][0], 1.6, SLOT[ME][1], 'LUMI']; },
     cont() { const s = st(); cool = u = 0; order = []; G.S.kylm = 0; G.kylm.hidden = true; prints.forEach(o => o.visible = s.k == 4); W.stove.fire.visible = true; L = []; if (s.k == 1) { s.k = s.l = 0; } if (s.k == 2 || s.k == 3) { s.k = 2; G.dress(P, true); L = free(); L.forEach((g, i) => { g.koht = i < ME ? i : i + 1; g.uus = 0; G.dress(g, true); lie(g, g.koht); }); } },
     opts(o) {
@@ -39,7 +39,7 @@ const Inglid = G => {
       const s = st(); document.body.classList.toggle('lumes', s.k == 3 && !!P.sc); W.lamps.saun.intensity = 6 + Math.sin(t * 7) * .5; if (G.S.mode != 'play') return; cool -= dt; if ((steamT -= dt) < 0) { steamT = .3; G.puff(W.stove.p, 1, 0xffffff, { sp: .2, up: .7, g: -.2, s: .06, life: 1.6, grow: 2 }); if (s.k == 2 || s.k == 3) for (const g of [P, ...L]) if (g === P || g.own) G.puff(V(g.p.x + rnd(-.3, .3), g.p.y + .3, g.p.z - 1), 1, 0xe6eef6, { sp: .1, up: .9, g: -.3, s: .07, life: 1.6, grow: 2.4 }); }
       if (s.k == 1) L.forEach((g, i) => { if (!g.own && g.job?.by != 'inglid') { G.dress(g, true); bench(g, i); } }); if (s.k == 2) { u += dt; if (u > 7) { u = -6; const g = L.find(g => g.own); say(g || P, 'KUS SA OLED, TULE LUMME', 2.6, .9); } }
       if (s.k == 3 && P.sc) {
-        u += dt; if (P.fl > 0) { P.fl -= dt; flap += dt * 6; } G.S.kylm = Math.min(14, u * .34); G.S.mincold = Math.min(G.S.mincold || 0, G.temp()); const left = L.filter(g => g.own).length; G.kylm.hidden = false; const h = `${G.temp()} °C<span>${left ? `sinuga lumes veel ${left}` : 'kõik teised andsid alla'}</span>`; if (G.kylm.dataset.h != h) G.kylm.innerHTML = G.kylm.dataset.h = h;
+        u += dt; if (P.fl > 0) { P.fl -= dt; flap += dt * 6; } G.S.kylm = Math.min(14, u * .34); G.S.mincold = Math.min(G.S.mincold || 0, G.temp()); const left = L.filter(g => g.own).length; G.kylm.hidden = false; const h = `${G.temp()} °C<span>${left ? `sinuga lumes veel ${left}` : 'kõik teised andsid alla, võid tõusta'}</span>`; if (G.kylm.dataset.h != h) G.kylm.innerHTML = G.kylm.dataset.h = h;
         while (order.length && u > order[0][0]) { const g = order.shift()[1]; if (g.own) rise(g, left == L.length); } if (u > 6 && (juttT -= dt) < 0) { juttT = rnd(3, 4.5); const l = L.filter(g => g.own && !G.says.some(q => q.o === g)); if (l.length) say(pick(l), pick(['mul on täitsa soe', 'kus mu varbad on', 'ma ei tunne tagumikku', 'mai tõuse', 'see on nagu spa', 'krt kui palju tähti', 'lumi läks püksi', 'keegi tõuseb kohe']), 2.4, .9); }
         if (!left && !s.lopp) { s.lopp = 1; G.hiljem(2, () => { if (st().k == 3) G.toast('VÕID NÜÜD TÕUSTA', 'huge'); }); }
       }
