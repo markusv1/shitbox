@@ -151,7 +151,7 @@ vec3 maapind(vec3 pv, vec3 valgus) {
   const kaes = m => !W.OSAD.taevas || /_(marg|lumi)$/.test(m.customProgramCacheKey()) || m.userData.kuiv, maad = new Map(); let teeM = null, kell = 0;
   function maa(t) { if (maad.has(t) || !kaes(t.maaM)) return; const p = new T.DataTexture(t.mask.slice(0, 65536), 256, 256, T.RedIntegerFormat, T.UnsignedByteType); p.internalFormat = 'R8UI'; p.minFilter = p.magFilter = T.NearestFilter; p.unpackAlignment = 1; p.needsUpdate = true; maad.set(t, p); const u = { value: p }; vaheta(t.maaM, 'maa', s => maaFF(s, u)); }
   function tee() { if (teeM) return; const m = leia('linnosateed'); if (m && kaes(m)) vaheta(teeM = m, 'tee', teeFF); }
-  const O = { ootel: 1, vahetatud, get sees() { return VS.sees; }, UM, Vahetus, frag, algusV,
+  const O = { ootel: 1, maaT, vahetatud, get sees() { return VS.sees; }, UM, Vahetus, frag, algusV,
     kaader(dt, cam, mina, auto, R) {
       if (samm == 0) { majaM = leia('linnmaja'); if (!majaM) return; samm = 1; const s = { uniforms: {}, vertexShader: '', fragmentShader: '' }; majaM.onBeforeCompile(s, R); teeKihid(s.uniforms.uKihid, R).then(() => { samm = 2; }, e => { console.error('ilus linn', e); O.viga = String(e?.stack || e); O.ootel = 0; }); }
       if (samm == 2) { vaheta(majaM, 'maja' + tase(), majaF); const t = [...W.tiles.values()].find(t => t.st == 2 && t.maaM && kaes(t.maaM)); if (!t) return; maa(t); tee(); soed = soenda(R, cam); soeA = performance.now(); samm = 3; }

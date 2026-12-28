@@ -53,6 +53,7 @@ float a = 0.; for (int y = -1; y < 2; y++) for (int x = -1; x < 2; x++) a += tex
 float sein(vec2 t) { return textureLod(tN, t, 0.).r; }
 // what lies around a mirrored ray: sky, and under the skyline dark houses or trees
 vec3 ymbrus(vec3 r, float sees) { vec3 c = taevas(r); float s = .05 + .16 * texture2D(tN, vec2(atan(r.x, r.z) * .32, .37)).r; c = mix(c, mix(uMaa, uAlla, .35) * .42, 1. - smoothstep(s - .03, s + .03, r.y)); return mix(c, (uTaevas + uMaa) * .22, sees); }
+bool puhas(float a) { return a > .914 || a < .115 || abs(a - .5) < .005 || abs(a - .625) < .005 || abs(a - .845) < .005 || a > .245 && a < .303; }
 void main() {
   vec4 src = texture2D(tC, u); vec3 col = max(src.rgb, 0.); float d = textureLod(tD, u, 0.).x; vec2 r2 = kiir(u); vec3 vr = vec3(r2, -1.), I = normalize(uIV * vr);
   if (d > .999999) {
@@ -71,7 +72,8 @@ void main() {
   vec3 p = vr * Z, N = teravN(u, uE, d, p);
   if (src.a > .2 && src.a < .3) { /* melted models are smooth in the light but made of flat triangles: over two centimetres these do not show in the shadows */ vec2 e = uE * clamp(.017 / (Z * uE.y * uK.y * 2.), 1.5, 22.); vec3 a = koht(tD, u - vec2(e.x, 0.)), b = koht(tD, u + vec2(e.x, 0.)), c = koht(tD, u - vec2(0., e.y)), f = koht(tD, u + vec2(0., e.y)); vec4 v = step(abs(vec4(a.z, b.z, c.z, f.z) - p.z), vec4(.045 + Z * .002)); vec3 M = cross(mix(p, b, v.y) - mix(p, a, v.x), mix(p, f, v.w) - mix(p, c, v.z)); if (max(v.x, v.y) * max(v.z, v.w) > .5 && dot(M, M) > 1e-14) N = normalize(M); }
   vec3 wp = uIV * p + uCam, wn = normalize(uIV * N); float kaug = length(p), udu = smoothstep(uUdu.x, uUdu.y, Z), sel = 1. - udu, ndv = clamp(-dot(wn, I), 0., 1.);
-  float cl = src.a, seisab = smoothstep(.76, .92, cl), paris = 1. - smoothstep(.3, .45, cl), varv = smoothstep(.56, .6, cl) * (1. - smoothstep(.66, .74, cl)), ule = smoothstep(.72, .92, wn.y), omap = step(.915, cl) * step(cl, .994) /* has its own texture (pinnad.js) */, sile1 = omap * clamp((cl - .92) / .07, 0., 1.) /* and this gloss */, leht = 1. - smoothstep(.12, .2, cl) /* leaves and grass (mets.js) */, helen = 1. - smoothstep(.02, .06, cl) /* shines by itself (eri.js) */, vesi1 = step(abs(cl - .845), .008) * smoothstep(.9, .98, wn.y) /* the lake (eri.js) */; seisab = max(seisab, vesi1);
+  float cl = src.a; if (!puhas(cl)) { /* several samples in a pixel: the edge of two kinds would look like a third one (blades of grass like car paint), so it goes with a neighbour */ ivec2 m = ivec2(gl_FragCoord.xy); float c = cl > .3 ? .92 : .1; for (int i = 0; i < 4; i++) { float a = texelFetch(tC, m + ivec2(i < 2 ? i * 2 - 1 : 0, i > 1 ? i * 2 - 5 : 0), 0).a; if (puhas(a)) { c = a; break; } } cl = c; }
+  float seisab = smoothstep(.76, .92, cl), paris = 1. - smoothstep(.3, .45, cl), varv = smoothstep(.56, .6, cl) * (1. - smoothstep(.66, .74, cl)), ule = smoothstep(.72, .92, wn.y), omap = step(.915, cl) * step(cl, .994) /* has its own texture (pinnad.js) */, sile1 = omap * clamp((cl - .92) / .07, 0., 1.) /* and this gloss */, leht = 1. - smoothstep(.12, .2, cl) /* leaves and grass (mets.js) */, helen = 1. - smoothstep(.02, .06, cl) /* shines by itself (eri.js) */, vesi1 = step(abs(cl - .845), .008) * smoothstep(.9, .98, wn.y) /* the lake (eri.js) */; seisab = max(seisab, vesi1);
   // ---- shadows
   float sh = 1., ao = 1., ko = 1., sees = uSees;
 #ifdef KATTE
