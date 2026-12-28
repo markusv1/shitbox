@@ -108,6 +108,8 @@ Maailm({
     if (typeof Sound != 'undefined' && Sound.nextTrack) act('muss', 4.7, 3.7, () => Sound.playing ? 'Pane järgmine lugu' : 'Pane muss käima', () => { Sound.nextTrack(); G.toast(Sound.track ? 'Kõlarites: ' + Sound.track : 'Muss kinni'); }, 1.4, .2);
     act('noor', -8.6, -6.2, 'Uuri pesunööri', () => say(P, pick(['üks rätik ja see on ka kellegi teise', 'see rätik on siin 2019 saati', 'rätik on märg, ilm on kuiv. ma ei küsi']), 2.8));
 
+    K.tegu({ id: 'ara', x: 11, z: 23, r: 4, on: () => !G.S.lugu, label: 'Sõida Shitboxist ära', fn: () => G.maailm(null) });
+
     let sm = 0, rk = 0; const RC = [0xffd23f, 0xff7a5a, 0x7fd0ff, 0x9be86a, 0xffffff], rak = [];
     K.tick((dt, t) => {
       const p = vesi.geometry.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, Math.sin(t * 1.3 + p.getX(i) * .9) * .03 + Math.cos(t * 1.1 + p.getZ(i) * .7) * .03); p.needsUpdate = true;
