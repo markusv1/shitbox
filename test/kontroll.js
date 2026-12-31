@@ -69,6 +69,50 @@ const WHO = ['habe', 'kerb', 'euro', 'vargas', 'boge'], bad = [];
     G.leaveTub(); P.p.set(-7.6, .05, 0); G.cv.yaw = Math.PI / 2; K.KeyW = K.ShiftLeft = true; if (!until(() => P.ground && P.p.y > 6, 60)) return false; const ok = until(() => { G.cv.yaw = Math.PI / 2; K.Space = P.p.x > 5.8; return G.S.done.akatus; }, 90); K.KeyW = K.ShiftLeft = K.Space = false; G.step(6); return ok && G.S.hype > 0; }), 'Alxi ülesanded ei saa tehtud'); }, false);
   await run('level 2 tegelased', 'level2.html#test', async p => { for (const w of WHO) must(await p.evaluate(w => { game.setWho(w); game.start(); game.step(2); game.skip(); game.step(1); game.skip(); game.step(1); game.save(); game.cont(); game.step(1); return game.S.mode == 'play' && game.S.k == 6; }, w), 'tegelane ' + w); }, false);
   // Boge the doctor
+  await run('level 1 Broko saunas', '#test', async p => {
+    const result = await p.evaluate(() => {
+      const G = game, b = G.broko, btn = id => document.getElementById('broko' + id);
+      for (const w of ['boge', 'euro', 'vargas', 'kerb', 'habe']) {
+        G.S.mode = 'menu'; G.setWho(w); G.start(w !== 'euro'); G.step(.2);
+        if (b.done() || b.active() || G.opts().some(o => o.id === 'broko')) return 'vale algus ' + w;
+        G.P.p.set(w === 'boge' ? 1.4 : 3.8, .25, -1.15); G.step(.2);
+        const before = G.S.t, hp = G.S.health;
+        G.op('broko'); G.step(7.8);
+        if (!b.cast.piece.visible || b.wrap.visible || G.me.g.visible) return 'keris';
+        G.step(5);
+        if (!b.wrap.visible || !b.cast.mari.g.visible || btn('Call').hidden) return 'side';
+        if (w === 'boge') {
+          btn('Pause').click(); const stop = G.S.broko; G.step(1);
+          if (stop !== G.S.broko || G.S.mode !== 'pause') return 'paus';
+          document.getElementById('resume').click(); btn('Call').click(); G.step(.2);
+        } else G.step(3);
+        if (!b.cast.phone.visible) return '112';
+        G.step(10);
+        if (!b.cast.van.g.visible || b.cast.boge.g.position.distanceTo(G.TUB) > 1.6 || !b.cast.medics.every(a => a.g.visible)) return 'tünn';
+        if (G.S.t !== before || G.S.health !== hp || G.S.ars || G.AMB.k || G.S.done.b112) return 'teine arstilugu muutus';
+        G.step(11);
+        if (!b.cast.bed.visible || !b.m.g.visible || b.m.g.position.distanceTo(b.cast.bed.position) > 1.3) return 'kanderaam';
+        G.step(5);
+        if (b.m.g.visible || !b.cast.van.g.visible) return 'haigla';
+        G.step(9);
+        if (!b.m.g.visible || !b.wrap.visible || !/Mitte midagi|soki/.test(btn('Line').textContent)) return 'hommik';
+        G.step(3);
+        if (!b.done() || !b.wrap.visible || document.body.classList.contains('broko')) return 'lõpp ' + w;
+        G.op('broko');
+        if (b.active() || !G.says.some(s => s.el.textContent.includes('ei mäleta'))) return 'mälu';
+      }
+      G.S.drunk = 12; // keep the random sober complaints from speaking over Kak
+      G.P.p.copy(G.euro.p);
+      for (let i = 0; i < 80 && !G.S.brokoJutt?.euro; i++) G.step(.2);
+      if (!G.S.brokoJutt?.euro || !G.says.some(s => s.o === G.euro && s.el.textContent.includes('Broko liha'))) return 'Kak ei räägi Broko lihast';
+      G.save(); G.S.mode = 'menu'; G.cont(); G.step(.2);
+      if (!G.S.brokoJutt?.euro || !b.done()) return 'jutt ununes';
+      G.start(true); G.P.p.set(3.2, .25, -1.3); G.step(.3); G.op('broko'); G.step(24);
+      btn('Leave').click(); G.step(.2);
+      return !b.active() && !b.done() && !b.wrap.visible && !document.body.classList.contains('broko') || 'katkestamine';
+    });
+    must(result === true, result);
+  });
   await run('level 1 doktor Boge', '#test', async p => { const r0 = await p.evaluate(() => {
     const G = game, P = G.P, D = () => G.S.done, until = (f, n) => { while (!f() && n-- > 0) G.step(.1); return f(); }, again = () => { G.save(); G.S.mode = 'menu'; G.cont(); G.step(.3); }, he = () => G.guests[G.S.ars.g]; G.setWho('boge'); G.start(true); G.step(.3);
     P.p.set(3, .25, -2.6); if (!until(() => D().bkeris, 200) || !until(() => he().burn?.k == 'lebab', 50)) return 'keegi ei kuku kerisele'; again(); if (he().burn?.k != 'lebab') return 'haige kadus salvestamisega';
