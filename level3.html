@@ -1,7 +1,11 @@
 <!DOCTYPE html>
 <html lang="et"><head><meta charset="utf-8"><title>Shitbox level 3</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#14213f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Shitbox">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=PT+Sans:wght@400;700&display=swap">
 <style>
 *{box-sizing:border-box;min-width:0}html,body{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;height:100%;margin:0;overflow:hidden;background:#14213f;color:#fff6df;font:16px/1.4 "PT Sans",Arial,sans-serif;color-scheme:dark;-webkit-user-select:none;user-select:none;touch-action:none;overscroll-behavior:none}
@@ -51,6 +55,20 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:1
 @media(orientation:landscape) and (max-height:500px){#end .panel{gap:8px;padding:12px 22px;justify-content:start}#endH{font-size:34px}#endScore{font-size:40px}#endStats{columns:2;column-gap:28px}#endStats li{padding:2px 0;font-size:14px;break-inside:avoid}#lipud span{font-size:14px}.touch #kylm{left:150px;top:60px;font-size:34px}.touch #todoBox{max-height:calc(100dvh - 206px)}.touch #todoBox ul{padding:4px 9px;line-height:1.12}.touch #todoBox .hd{font-size:16px}}
 @media(orientation:landscape) and (max-height:500px){body.touch.playing #propG.on{left:auto;right:176px;bottom:142px}body.touch.playing #bKeti{left:auto;right:230px;bottom:142px}}#says{z-index:4}body:not(.playing) #says{display:none}.touch.lumes #todo{display:none!important}@media(orientation:portrait){.touch #kylm{top:210px;font-size:36px;width:max-content}.touch #todoBox ul{font-size:13px;line-height:1.12;padding:4px 10px}}
 #suund kbd{flex:none;background:#fff6df;color:#2b2018;border-radius:3px;padding:2px 7px;font:700 13px "PT Sans",Arial,sans-serif}.touch #suund kbd{display:none}
+/* Let the scene reach the edges, keeping the controls and speech clear of the notch. */
+:root{--nv:max(0px,calc(env(safe-area-inset-left,0px) - 10px));--np:max(0px,calc(env(safe-area-inset-right,0px) - 10px));--ny:max(0px,calc(env(safe-area-inset-top,0px) - 6px));--na:max(0px,calc(env(safe-area-inset-bottom,0px) - 8px))}#says{padding:var(--ny) var(--np) var(--na) var(--nv)}.panel{border:0 solid #0000;border-width:var(--ny) var(--np) var(--na) var(--nv)}#top{right:calc(16px + var(--np));top:calc(10px + var(--ny))}#todo{translate:0 var(--ny)}#inv{max-height:calc(100dvh - 24px - 2*max(var(--ny),var(--na)))}
+#use{translate:0 calc(-1*var(--na))}#joy{translate:var(--nv) calc(-1*var(--na))}#pad{translate:calc(-1*var(--np)) calc(-1*var(--na))}@media(max-width:1000px){.touch #todo{left:calc(12px + var(--nv));right:calc(12px + var(--np))}}@media(orientation:landscape) and (max-height:500px){.touch #use{width:calc(100vw - 350px - var(--nv) - var(--np))}}
+#suund,#fx,#toasts{translate:var(--nv) var(--ny)}
+#jook{translate:var(--nv) calc(-1*var(--na))}
+@media(orientation:landscape) and (max-height:500px){
+  body.touch.playing #bKeti,body.touch.playing #propG.on{translate:calc(-1*var(--np)) calc(-1*var(--na))}
+  body.touch #suund{max-width:min(292px,calc(50vw - 88px - var(--nv)))}
+  .touch #todoBox{max-height:calc(100dvh - 212px - var(--na))}
+  .touch #toasts{max-width:min(330px,calc(100vw - 460px - var(--nv) - var(--np)))}
+}
+@media(orientation:portrait){
+  .touch #todoBox{max-height:max(100px,calc(100dvh - 420px - var(--ny) - var(--na)))}
+}
 </style></head>
 <body>
 <script src="lae.js"></script><script>window.EDASI=new URLSearchParams(location.search);if(EDASI.has("edasi")){let t=+EDASI.get("edasi")||0;const n=Date.now();if(n-t>60000||t>n)t=n-3000;Lae(t,()=>{window.LAETUD?LAETUD():window.LAETUD=1},8000,3)}</script>

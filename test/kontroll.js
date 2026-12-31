@@ -244,7 +244,22 @@ const WHO = ['habe', 'kerb', 'euro', 'vargas', 'boge'], bad = [];
       const vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width && s.display != 'none' && s.visibility != 'hidden' ? r : null; }, katab = () => { const b = vis($('bRool')); if (!b) return 'Löö nuppu pole'; return [...document.querySelectorAll('button'), $('joy'), $('gauge')].filter(e => { const c = e.id != 'bRool' && vis(e); return c && c.left < b.right - 1 && c.right > b.left + 1 && c.top < b.bottom - 1 && c.bottom > b.top + 1; }).map(e => e.id || e.textContent).join(); };
       G.setWho('habe'); await G.start(); await oota(5); await G.autosse(); await oota(20); let k = katab(); if (k) return 'autos: ' + k; G.G.S.drunk = 80; await oota(8); if (!vis($('bKeti'))) return 'purjus roolis pole Keti nuppu'; k = katab(); G.G.S.drunk = 0; if (k) return 'purjus autos: ' + k; await oota(5); window.__log = []; if (!V.kaklus.lyyk()) return 'roolis ei saa lüüa'; await oota(15); if (!window.__log.length) return 'roolis ei vasta keegi';
       V.telefon.ava(); await oota(2); window.__log = []; V.kaklus.lyyk(); await oota(10); const enne = window.__log.length; V.telefon.kinni(); await oota(15); if (window.__log.length <= enne) return 'telefoni ajal vajutus läks kaotsi';
-      G.G.autost(); await oota(10); const c = G.G.laena({ liik: 'touks', touks: 1, nimi: 'Jolt', istu: 'Astu tõuksile tagasi', w: .3, l: .62, kiirus: 9.4, kiirendus: 5, rool: 1.45, kaugus: 5.2, ringid: [.4, -.4], rr: .34, wbh: .5, wr: .16, kald: .03, naidik: .64 }); c.p.set(P.p.x + 1, P.p.y, P.p.z); await oota(2); await G.G.autosse(true, c); await oota(15); k = katab(); if (k) return 'tõuksil: ' + k; const q = V.rahvas.inimesed.find(i => V.kaklus.saab(i)); if (!q) return 'mööduja puudub'; q.p.set(c.p.x + 1.2, c.p.y, c.p.z); if (!V.kaklus.lyyk() || !V.kaklus.kaib(q)) return 'tõuksilt ei saa möödujale'; V.kaklus.lopp(); G.G.autost(); await oota(10);
+      G.G.autost(); await oota(10); const c = G.G.laena({ liik: 'touks', touks: 1, nimi: 'Jolt', istu: 'Astu tõuksile tagasi', w: .3, l: .62, kiirus: 9.4, kiirendus: 5, rool: 1.45, kaugus: 5.2, ringid: [.4, -.4], rr: .34, wbh: .5, wr: .16, kald: .03, naidik: .64 }); c.p.set(P.p.x + 1, P.p.y, P.p.z); await oota(2); await G.G.autosse(true, c); await oota(15); k = katab(); if (k) return 'tõuksil: ' + k;
+      // Place the closer pedestrian second to check that distance decides the target.
+      // Keep random pedestrians and officers out of range for this single action.
+      const [far, near] = V.rahvas.inimesed.filter(i => i.st != 'maas' && i.st != 'lend' && V.kaklus.saab(i));
+      if (!near) return 'kaht möödujat ei leitud';
+      const moved = [];
+      for (const i of [...V.rahvas.inimesed, ...(V.politsei?.mehed || [])]) {
+        if (i !== far && i !== near && Math.hypot(i.p.x - c.p.x, i.p.z - c.p.z) >= 2.6) continue;
+        moved.push([i, i.p.clone()]);
+        i.p.set(c.p.x + (i === near ? 1.2 : i === far ? 2 : 4), c.p.y, c.p.z);
+      }
+      try {
+        if (!V.kaklus.lyyk() || !V.kaklus.kaib(near)) return 'tõuksilt ei saa möödujale';
+        if (V.kaklus.kaib(far)) return 'tõuksilt sai ka kaugem mööduja';
+      } finally { for (const [i, pos] of moved) i.p.copy(pos); }
+      V.kaklus.lopp(); G.G.autost(); await oota(10);
       const u = G.G.ules.koik().find(u => u.saab && Math.hypot(u.x - P.p.x, u.z - P.p.z) > 900); V.kaart.telli('ules:' + u.id); await oota(3); if (!vis($('bRool'))) return 'taksos pole nuppu'; V.kaklus.lyyk(); if (!/taksojuht/.test($('roolRida').textContent)) return 'taksos ei vasta keegi'; return true; }); must(r === true, `${w}x${h}: ${r}`); await p.reload(); await p.waitForSelector('#load', { state: 'detached', timeout: 60000 }); } });
   
   // the round Propeller button lies on no story button, open task card or control, whatever the row holds
