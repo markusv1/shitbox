@@ -63,8 +63,11 @@ const Juht3 = G => {
     return `<li class="hd">${koju ? 'Koju või jätkame' : 'Võru saun'}<span>tehtud ${a.length - all.length}/${a.length}</span></li>` + (koju ? rida(f) : '') + teht(a.filter(q => s(q.id).ok)) + (nyyd ? rida(nyyd) : '') + muud.slice(0, n).map(q => rida(q, ootab(q) ? 'oota' : '')).join('') + veel(muud.length - n) + (v.length ? `<li class="hd niisama">niisama ${vt.length}/${v.length}</li>` + (minu ? rida(minu) : '') + vl.map(q => rida(q)).join('') + (!tase && vt.length ? `<li class="teht"><p>${vt.map(q => puhas(q.nimi)).join(', ')}</p></li>` : '') : '');
   }
   let ruumH = ''; const ruum = () => { const u = $('use').firstElementChild, a = $('todoB').getBoundingClientRect().bottom + 6; return ruumH = G.touch && innerWidth < innerHeight && u && a > 20 ? Math.max(120, Math.round(u.getBoundingClientRect().top - a - 5)) + 'px' : ''; }; // on an upright phone it ends above the buttons
+  // The safe area can change after rotation even when the viewport dimensions stay the same.
+  const layoutKey = () => [Salv.serv.v, Salv.serv.p, Salv.serv.y, Salv.serv.a].join(',');
+  document.fonts?.addEventListener('loadingdone', () => { votiV = ''; });
   function nimekiri() {
-    const box = $('todoBox'), h0 = read(0), v = h0 + innerWidth + 'x' + innerHeight + $('todo').className + document.body.className + ruum(); if (v === votiV) return; votiV = v; box.style.maxHeight = ruumH; const nr = `Ülesanded ${main().filter(q => s(q.id).ok).length}/${main().length}`; if ($('todoB').textContent != nr) $('todoB').textContent = nr; for (let i = 0; i < ASTE.length; i++) { const h = i ? read(i) : h0; $('todoMain').innerHTML = h; if (!box.clientHeight || box.scrollHeight <= box.clientHeight + 1) break; }
+    const box = $('todoBox'), h0 = read(0), v = h0 + innerWidth + 'x' + innerHeight + $('todo').className + document.body.className + ruum() + layoutKey(); if (v === votiV) return; votiV = v; box.style.maxHeight = ruumH; const nr = `Ülesanded ${main().filter(q => s(q.id).ok).length}/${main().length}`; if ($('todoB').textContent != nr) $('todoB').textContent = nr; for (let i = 0; i < ASTE.length; i++) { const h = i ? read(i) : h0; $('todoMain').innerHTML = h; if (!box.clientHeight || box.scrollHeight <= box.clientHeight + 1) break; }
   }
 
   // ---------- done: a big message, then somebody says what is next. Nothing useful for 40 seconds: he nags
