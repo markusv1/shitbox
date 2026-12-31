@@ -598,6 +598,7 @@
 {"f":"l5/kohad/saue_mois.js","id":"saue_mois","nimi":"Saue mõis","x":-9767.8,"z":11554.2,"a":5.393,"r":50,"kaugus":350,"etak":[610013],"jata":true,"sees":1,"kauge":0,"takso":[-9840,11595,3.29]},
 {"f":"l5/kohad/saula_siniallikad.js","id":"saula_siniallikad","nimi":"Saula Siniallikad","x":17556,"z":23477,"a":0,"r":60,"kaugus":350,"etak":[],"jata":false,"sees":0,"kauge":0,"takso":[17243,23552,2.1]},
 {"f":"l5/kohad/seidla_tuulik.js","id":"seidla_tuulik","nimi":"Seidla tuuleveski","x":54878.5,"z":35972.2,"a":2.27,"r":24,"kaugus":450,"etak":[5744974],"jata":false,"sees":1,"kauge":1,"takso":[54891,35969.6,-1.37]},
+{"f":"l5/kohad/shitbox_purila.js","id":"shitbox_purila","nimi":"Shitbox, hunting box","x":7342,"z":39229,"a":-0.927,"r":14,"kaugus":420,"etak":[],"jata":false,"sees":0,"kauge":0,"takso":[7324,39242,0.65]},
 {"f":"l5/kohad/siimusti_keraamika.js","id":"siimusti_keraamika","nimi":"Siimusti savikoda","x":94163.4,"z":76133.8,"a":1.85,"r":24,"kaugus":350,"etak":[396969],"jata":false,"sees":1,"kauge":0,"takso":[94219.8,76113.7,0.32]},
 {"f":"l5/kohad/sillamae_kultuurikeskus.js","id":"sillamae_kultuurikeskus","nimi":"Sillamäe kultuurikeskus","x":171703,"z":-2216.45,"a":-0.437,"r":34,"kaugus":600,"etak":[474152],"jata":false,"sees":1,"kauge":1,"takso":[171690,-2205,-0.437]},
 {"f":"l5/kohad/sillamae_muuseum.js","id":"sillamae_muuseum","nimi":"Sillamäe muuseum","x":171531.75,"z":-2555,"a":4.328,"r":30,"kaugus":450,"etak":[427350],"jata":false,"sees":1,"kauge":0,"takso":[171512,-2546,4.3]},
