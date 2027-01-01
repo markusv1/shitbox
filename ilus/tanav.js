@@ -89,7 +89,7 @@ vec3 tanavapind(vec3 c, vec3 valgus) {
   // ---------- on and off. A new template goes into the mesh when the street part writes it anew: every 15 metres, or at once when it thinks we have come from afar (kes)
   const VX = LN.Vahetus(), peened = {}, ALA = () => [[0, 0], [20, 5200], [31, 12500], [38, 15000]][tase()]; let samm = 0, soed = null, soeA = 0, kell = 0, L = null; const uuesti = () => { const k = L?.kes; if (k) k[0] += 1e4; };
   function jaga(p, on) { const l = []; for (const t of L.plaadid.values()) for (const q of t.tanav?.l || []) { const d = on && KUJUD[q.k.nimi] && !q.katki ? hypot(q.x - p.x, q.z - p.z) : 1e9; if (d < ALA()[0]) l.push([d, q]); else if (q.k.vana) q.k = q.k.vana; } l.sort((a, b) => a[0] - b[0]); let n = 0, uus = 0; for (const [, q] of l) { const v = q.k.vana || q.k, u = peened[v.nimi]; if (!u) { if (uus++ < 1) peened[v.nimi] = peen(v); kell = 0; q.k = v; continue; } if ((n += u.n) > ALA()[1]) q.k = v; else q.k = u; } }
-  const o = { ootel: 1, peened, KUJUD, peen,
+  const o = { ootel: 1, peened, KUJUD, peen, Ehitus, T1,
     kaader(dt, cam, mina, auto, R) {
       if (samm == 0) { L = W.OSAD.tanav?.loend?.(); if (!L) { o.ootel = 0; return; } if (LN.ootel) { if (LN.viga) o.ootel = 0; return; } if (!tase()) { o.ootel = 0; return; } VX.vaheta(L.PU[0].k.material, 'tanav', muuda); soed = VX.soenda(R, cam); soeA = performance.now(); samm = 1; }
       if (samm == 1) { if (!(I.kiirus.valmis(soed, R) || performance.now() - soeA > 6000)) return; samm = 2; o.ootel = 0; VX.lyliti(true); kell = -1; const p = window.game?.P?.p; if (p) for (let i = 0; i < 24; i++) jaga(p, true); uuesti(); return; } if (samm == 3) { samm = 2; VX.lyliti(true); jaga(window.game.P.p, true); uuesti(); }
