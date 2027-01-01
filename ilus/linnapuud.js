@@ -84,8 +84,8 @@ ILUS.pinnad.osad.linnapuud = (() => {
     siht.scissorTest = false; siht.viewport.set(0, 0, c.width, c.height); R.setRenderTarget(vana); R.setClearColor(cc, ca); R.autoClear = ac; m.dispose(); koopia.material.dispose(); koopia.geometry.dispose(); pilt.dispose(); suur.dispose(); return siht; }
 
   // ---------- the second program of the three materials of loodus.js: the same places, new shapes, bark with bumps
-  const U = { uLCu: UUS.uLC, uLAu: { value: null }, uLMu: { value: null }, uLHWu: { value: HWU }, uLSu: { value: new T.Vector2(LAIUS, KORGUS) }, uLRidu: { value: 1 }, uPind: P.U.uPind, uKalle: P.U.uKalle, uPTekst: P.U.uPTekst, uIlus: P.U.uIlus };
-  const F0 = `uniform highp sampler2DArray uPind, uKalle; uniform float uPTekst, uIlus; uniform vec2 uLSu; uniform vec3 uSuund, uPaike, uTaevas, uMaa; flat varying vec3 vLK; varying vec3 vLN;
+  const U = { uLCu: UUS.uLC, uLAu: { value: null }, uLMu: { value: null }, uLHWu: { value: HWU }, uLSu: { value: new T.Vector2(LAIUS, KORGUS) }, uLRidu: { value: 1 }, uPind: P.U.uPind, uKalle: P.U.uKalle, uPTekst: P.U.uPTekst, uIlus: P.U.uIlus, uLumine: { value: 0 } }; let marg = null; // the wet and snow of taevas.js
+  const F0 = `uniform highp sampler2DArray uPind, uKalle; uniform float uPTekst, uIlus, uLumine; uniform vec2 uLSu; uniform vec3 uSuund, uPaike, uTaevas, uMaa; flat varying vec3 vLK; varying vec3 vLN;
 float lJuhu(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 float lLoos(vec2 q, float l) { l = max(l, 0.); float e = floor(l), t = l - e, x = mix(lJuhu(floor(q / exp2(e))), lJuhu(floor(q / exp2(e + 1.)) + 7.), t), a = max(min(t, 1. - t), 1e-3), b = 1. - a; return x < a ? x * x / (2. * a * b) : x < b ? (x - .5 * a) / b : 1. - (1. - x) * (1. - x) / (2. * a * b); }
 vec3 puuvarv(vec3 tx, vec3 valgus, float lm) {
@@ -106,6 +106,7 @@ bool loos = true;
 #else
 bool loos = uIlus < .5; /* nobody paints the see-through rest then */
 #endif
+if (vLV.a < -.5) la *= 1. - smoothstep(.15, .6, uLumine); // snow covers the fallen leaves
 if (loos && vLK.z > .5) lt = mix(.42, .02 + .96 * lLoos((vLC.xy + vLU * vLC.zw) * uLSu, ld), smoothstep(0., 1.1, ld));
 #ifdef PEHME
 if (la >= lt || la < .02) discard; diffuseColor.a = vLK.z > .5 ? la : clamp(la / lt * 1.5 - .5, 0., 1.);
@@ -159,7 +160,7 @@ if (la < lt) discard;
   const O = { ootel: 1, get arv() { return nr && nr.n.map(n => n / 3).join('+') + ' kolmnurka puus'; }, PUUD, U, get siht() { return siht; }, vanad: () => vanad,
     kaader(dt, cam, mina, auto, R) {
       if (samm == 0) { const g = W.scene.getObjectByName('loodus'); if (!g || g.children.length < 3) { if (!W.OSAD.loodus) O.ootel = 0; return; } vanad = ['lahi', 'ruut', 'kast'].map(n => { const o = g.children.find(o => o.name == 'loodus ' + n); return { o, m: o.material, g: o.geometry }; }); samm = 1; ehita().then(() => { samm = 2; }, e => { console.error('ilus linnapuud', e); O.viga = String(e?.stack || e); O.ootel = 0; }); }
-      if (samm == 2) { samm = 5; /* stays there if the text of loodus.js has changed: the old trees */ O.ootel = 0; valmista(R, cam); O.ootel = 1; samm = 3; return; } if (samm == 3 && (I.kiirus.valmis(soed, R) || performance.now() - soeA > 6000)) { samm = 4; O.ootel = 0; } if (samm == 4) { lyliti(true); if ((jkell -= dt || .02) < 0) { jkell = 1; try { joulukuusk(true); } catch (e) { console.error('ilus joulukuusk', e); jkell = 1e9; } } }
+      if (samm == 2) { samm = 5; /* stays there if the text of loodus.js has changed: the old trees */ O.ootel = 0; valmista(R, cam); O.ootel = 1; samm = 3; return; } if (samm == 3 && (I.kiirus.valmis(soed, R) || performance.now() - soeA > 6000)) { samm = 4; O.ootel = 0; } if (samm == 4) { lyliti(true); if (!marg) for (const t of W.tiles.values()) if (t.maaM && (marg = R.properties.get(t.maaM).uniforms?.uMarg)) break; U.uLumine.value = marg ? marg.value.y : 0; if ((jkell -= dt || .02) < 0) { jkell = 1; try { joulukuusk(true); } catch (e) { console.error('ilus joulukuusk', e); jkell = 1e9; } } }
     },
     kinni() { if (samm == 4) { joulukuusk(false); jkell = 0; lyliti(false); } } };
   return O;
