@@ -111,6 +111,7 @@ const koik = 'lopp', A6 = l => H(arst, l.map(([n, f]) => [n, f, koik]));
 OSAD['1 Broko'] = { url: '#test', who: 'euro', sammud: [
   ['side', () => { at(3.7, -1.4, .25); G.op('broko'); G.step(10); }, () => G.broko.wrap.visible && til(() => G.broko.cast.phone.visible, 6)],
   ['teel haiglasse', () => { at(3.7, -1.4, .25); G.op('broko'); G.step(37); }, () => G.broko.cast.bed.visible && til(G.broko.done, 17)],
+  ['tervitus', () => { at(3.7, -1.4, .25); G.op('broko'); G.step(46.6); }, () => G.broko.cast.mari.g.visible && G.broko.m.g.visible && til(G.broko.done, 7)],
   ['hommik', () => { at(3.7, -1.4, .25); G.op('broko'); G.step(54); }, () => G.broko.done() && G.broko.wrap.visible && !G.broko.active()]
 ] };
 OSAD['1 arst'] = { url: '#test', who: 'boge', sammud: A6([

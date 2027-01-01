@@ -1,14 +1,14 @@
 // A side story at the original Shitbox. The night clock and the other guests wait.
 // Only elapsed seconds go in the save. Replaying a frame needs no timeouts or random choices.
 const Broko = {
-  make({ W, V, pose, cam, WHO, TUB, OWAY, EAR, say, save, pause, touch, state, hide }) {
+  make({ broko, W, V, pose, cam, WHO, TUB, OWAY, EAR, say, save, pause, touch, state, hide }) {
     const T = THREE, PI = Math.PI, $ = id => document.getElementById(id);
     const END = 53, CALL = 15, DAWN = 44, active = () => Number.isFinite(state().broko) && state().broko >= 0 && !done(), done = () => state().broko === END;
     const clamp = x => Math.max(0, Math.min(1, x)), mix = (a, b, k) => a + (b - a) * k;
     const u = (t, a, b) => clamp((t - a) / (b - a)), ease = k => k * k * (3 - 2 * k);
-    const p = V(4.86, 1.15, -3.76), m = Models.man({ hair: 0xad4f20, hairStyle: 'short', stache: true, belly: .25 });
-    const broko = { m, p, alias: 'Broko' }, leg = m.legL.userData.k, wrap = new T.Group();
-    W.scene.add(m.g);
+    // Borrow the sauna guest's model, leaving his game position and interactions intact.
+    const { m, p } = broko, leg = m.legL.userData.k, wrap = new T.Group();
+    wrap.visible = false;
     leg.add(wrap);
     for (let i = 0; i < 5; i++) {
       const strip = W.mesh(W.cyl(.093, .096, .058, 10), i % 2 ? W.M.white : W.mat(0xffebcc), 0, -.09 - i * .043, 0, wrap);
@@ -56,7 +56,8 @@ const Broko = {
       [39, 'Broko', 'Homme.'],
       [41, 'Kiirabi', 'Sõidame haiglasse.'],
       [44, '', 'Järgmisel hommikul  ·  08.12'],
-      [46.5, 'Kak', 'Noh, said haiglast tulema! Mäletad, mis eile juhtus?'],
+      [46.5, 'Kõik', 'Tere hommikust, Broko!'],
+      [48.25, 'Kak', 'Eilset mäletad?'],
       [49.6, 'Broko', 'Mitte midagi.'],
       [51, 'Broko', 'Kes mul ühe soki jalga pani?']
     ];
@@ -78,11 +79,10 @@ const Broko = {
       a.g.rotation.set(0, yaw, 0, 'YXZ');
       a.head.rotation.y = Math.sin(t * 1.8) * .09;
     }
-    function sit(t) { place(m, t, p.x, p.y, p.z, -.25, 0, true); }
-    function idle(t) {
+    function sit(t) { place(m, t, p.x, p.y, p.z, broko.f, 0, true); }
+    function idle() {
       if (group.visible) reset();
       wrap.visible = done();
-      sit(t);
     }
     function view(x, y, z, a, b, c) {
       cam.position.set(x, y, z);
@@ -107,12 +107,13 @@ const Broko = {
       const { euro, mari, piece, phone } = cast;
       const nod = ease(u(t, 3.2, 5)), slip = u(t, 5.7, 6.6), down = ease(u(t, 6.6, 7.6));
       sit(t);
+      m.body.rotation.z = 0;
       m.head.rotation.x = nod * .72 * (1 - slip);
       m.torso.rotation.x += nod * (.32 + .04 * Math.sin(t * 5)) * (1 - slip);
       if (slip) {
         const k = ease(slip);
         m.g.position.lerp(V(5.15, 1.24, -1.75), k).lerp(V(4.8, .39, -1.65), down);
-        m.g.rotation.set(-PI / 2 * down, mix(-.25, 0, k) + PI / 2 * down, -.42 * Math.sin(PI * slip), 'YXZ');
+        m.g.rotation.set(-PI / 2 * down, mix(broko.f, 0, k) + PI / 2 * down, -.42 * Math.sin(PI * slip), 'YXZ');
         m.body.position.y *= 1 - down;
         m.torso.rotation.x += .64 * Math.sin(PI * slip);
         m.armL.rotation.x -= 1.4 * Math.sin(PI * slip);
@@ -137,8 +138,8 @@ const Broko = {
         euro.g.rotation.y = -1.7;
       }
       wrap.scale.y = .1 + .9 * u(t, 9.5, 11.6);
-      if (t < 5.7) view(3.95 + .36 * u(t, 0, 5.7), 2, -1.55 - .5 * u(t, 0, 5.7), 4.86, 1.87, -3.76);
-      else if (t < 8.2) view(2.12, 2.15, -2.2, 4.65, 1.59 - .87 * down, -2.54 + .87 * slip);
+      if (t < 5.7) view(p.x + .7, 2, -1.55 - .5 * u(t, 0, 5.7), p.x, 1.87, p.z);
+      else if (t < 8.2) view(2.12, 2.15, -.55 - 1.65 * slip, mix(p.x, 4.85, ease(slip)), 1.59 - .87 * down, mix(p.z, -1.67, ease(slip)));
       else if (t >= CALL) view(2.24, 1.94, -1.2, 4.27, 1.28, -1.57);
       else view(2.12, 2.72, -1.65, 4.04, .71, -1.65);
     }
@@ -203,16 +204,27 @@ const Broko = {
       else if (t < 38.7) view(x + (tall ? 4.53 : 3.3), 2.45, z + 1.45, x, .95, z);
       else view(tall ? -2.7 : -2.35, 2.54, 14.35, -1, 1.16, 18.43);
     }
+    // Keep the aisle and both ambulance doors clear as the friends turn to follow Broko.
+    const welcome = ['euro', 'mari', 'habe', 'kerb', 'vargas', 'boge'];
     function morning(t, tall) {
-      const { euro } = cast, pos = ambulance(t, true);
+      const pos = ambulance(t, true);
       if (t < 46.5) return view(pos.x + 5.5, 3.2, pos.z - 5, pos.x, 1.15, pos.z);
       const k = ease(u(t, 46.5, 49.4));
-      place(m, t, -.64, .62 * (1 - u(t, 46.5, 47.15)), mix(19.03, 15.58, k), PI + .85 * k, k < 1 ? 1.5 : 0);
+      place(m, t, stop.x, .62 * (1 - u(t, 46.5, 47.15)), mix(19.03, 16.3, k), PI + .85 * k, k < 1 ? 1.5 : 0);
       m.torso.rotation.z = .08 * Math.sin(t * 6) * (1 - k);
-      place(euro, t, -1.9, 0, 15.55, 1.48);
       m.head.rotation.x = .48 * ease(u(t, 50.2, 51));
-      if (t < 49.6) view(-1.3, 1.66, tall ? 12 : 13.16, -1.22, 1, 15.93);
-      else view(-1.61, 1.52, 14.5, -.64, 1.37, 15.58);
+      welcome.forEach((id, i) => {
+        const a = cast[id], side = i % 2 ? 1 : -1, row = Math.floor(i / 2);
+        const x = stop.x + side * (2.6 - .8 * row), z = 16.45 + .55 * row;
+        place(a, t, x, 0, z, Math.atan2(m.g.position.x - x, m.g.position.z - z));
+        const wave = ease(u(t, 46.5, 46.9)) * (1 - ease(u(t, 48.3, 49.2)));
+        const arm = side > 0 ? a.armL : a.armR;
+        arm.rotation.x = -2.6 * wave;
+        arm.rotation.z = side * wave * (.4 + .32 * Math.sin(t * 8 + i));
+        arm.userData.k.rotation.x = -.35 * wave;
+      });
+      if (t < 49.6) view(stop.x, tall ? 4.5 : 3.05, tall ? 9.75 : 13.65, stop.x, 1.14, 17.25);
+      else view(stop.x - 1, 1.52, 15.2, stop.x, 1.37, 16.3);
     }
     const sounds = [[6.55, 'sizzle'], [7.4, 'hit'], [10.8, 'pick'], [15, 'ring'], [18, 'kiirabi'], [20.1, 'kiirabi'], [21.4, 'horn'], [40.9, 'clank'], [41.3, 'kiirabi'], [46.3, 'horn']];
     function tick(dt) {
@@ -268,8 +280,7 @@ const Broko = {
       kerb: 'Ma küsisin, kelle liha. Kak röökis üle õue, et BROKO LIHA!',
       boge: 'Broko liha oleks ma ise ka kinni õmmelnud. Nad ei jätnud ju nõela.',
       habe: 'Kui ma ütlesin, et mul on valku vaja, siis Broko liha ma küll ei mõelnud.',
-      vargas: 'Kes mu autost Broko liha leidis? Ma otsin seda karpi hommikust saadik.',
-      saun: 'Broko liha viis kiirabi ära. Kauss on ikka siin.'
+      vargas: 'Kes mu autost Broko liha leidis? Ma otsin seda karpi hommikust saadik.'
     };
     // One remark per friend, only when there is room for idle conversation.
     function chat(g, amb) {
