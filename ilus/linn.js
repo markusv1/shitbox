@@ -151,13 +151,20 @@ vec3 maapind(vec3 pv, vec3 valgus) {
   const kaes = m => !W.OSAD.taevas || /_(marg|lumi)$/.test(m.customProgramCacheKey()) || m.userData.kuiv, maad = new Map(); let teeM = null, kell = 0;
   function maa(t) { if (maad.has(t) || !kaes(t.maaM)) return; const p = new T.DataTexture(t.mask.slice(0, 65536), 256, 256, T.RedIntegerFormat, T.UnsignedByteType); p.internalFormat = 'R8UI'; p.minFilter = p.magFilter = T.NearestFilter; p.unpackAlignment = 1; p.needsUpdate = true; maad.set(t, p); const u = { value: p }; vaheta(t.maaM, 'maa', s => maaFF(s, u)); }
   function tee() { if (teeM) return; const m = leia('linnosateed'); if (m && kaes(m)) vaheta(teeM = m, 'tee', teeFF); }
+  // ---------- night in the handmade places. For the night the light of the sky is made almost four times stronger there (l4/osad/taevas.js) and some places make their own stones up to eight times brighter on top of it (the town hall square), together that burned them white. Here the night sky is calmer and a place lit by its own lamps is warm but not white. What a place sets itself is kept and comes back when this goes off
+  const OINE = (() => {
+    const helge = new Map(); let sees = false, haak = false, alg = 0, meie = -1, kell = 0; const suurim = c => max(c.r, c.g, c.b), sama = (c, e) => c.r === e.b.r && c.g === e.b.g && c.b === e.b.b;
+    function otsi() { for (const s of W.kohtS?.values() || []) if (s.st == 2) s.K?.g?.traverse(o => { if (o.isMesh) for (const m of [].concat(o.material)) if (m.isMeshLambertMaterial && !helge.has(m) && suurim(m.color) > 1.5) helge.set(m, { a: m.color.clone(), b: new T.Color(-1, -1, -1) }); }); }
+    function enne() { const H = W.hemi; if (H && !W.tuba && !W.ilm) { if (H.intensity !== meie) alg = H.intensity; H.intensity = meie = alg * (1 - .5 * W.U.uOo.value); } for (const [m, e] of helge) { const c = m.color; if (!sama(c, e)) e.a.copy(c); const x = suurim(e.a); c.copy(e.a); if (x > 1.5) c.multiplyScalar((1.5 + (x - 1.5) * .05) / x); e.b.copy(c); } }
+    return { helge, lyliti(v) { if (v && !haak) { haak = true; const f = W.scene.onBeforeRender; W.scene.onBeforeRender = function (...q) { f.apply(this, q); if (sees) enne(); }; } if (!v && sees) { for (const [m, e] of helge) if (sama(m.color, e)) m.color.copy(e.a); helge.clear(); if (W.hemi?.intensity === meie) W.hemi.intensity = alg; meie = -1; } sees = v; }, kaader(dt) { if ((kell -= dt || .02) < 0) { kell = .7; otsi(); } } };
+  })();
   const O = { ootel: 1, maaT, vahetatud, get sees() { return VS.sees; }, UM, Vahetus, frag, algusV,
     kaader(dt, cam, mina, auto, R) {
       if (samm == 0) { majaM = leia('linnmaja'); if (!majaM) return; samm = 1; const s = { uniforms: {}, vertexShader: '', fragmentShader: '' }; majaM.onBeforeCompile(s, R); teeKihid(s.uniforms.uKihid, R).then(() => { samm = 2; }, e => { console.error('ilus linn', e); O.viga = String(e?.stack || e); O.ootel = 0; }); }
       if (samm == 2) { vaheta(majaM, 'maja' + tase(), majaF); const t = [...W.tiles.values()].find(t => t.st == 2 && t.maaM && kaes(t.maaM)); if (!t) return; maa(t); tee(); soed = soenda(R, cam); soeA = performance.now(); samm = 3; }
       if (samm == 3 && (I.kiirus.valmis(soed, R) || performance.now() - soeA > 6000)) { samm = 4; O.ootel = 0; }
-      if (samm == 4) lyliti(true); if (samm > 2 && (kell -= dt || .02) < 0) { kell = .25; for (const t of W.tiles.values()) if (t.st == 2 && t.maaM) maa(t); tee(); for (const [t, p] of maad) if (W.tiles.get(t.i * 4096 + t.j) !== t) { p.dispose(); vahetatud.delete(t.maaM); maad.delete(t); } }
+      if (samm == 4) { lyliti(true); OINE.lyliti(true); OINE.kaader(dt); } if (samm > 2 && (kell -= dt || .02) < 0) { kell = .25; for (const t of W.tiles.values()) if (t.st == 2 && t.maaM) maa(t); tee(); for (const [t, p] of maad) if (W.tiles.get(t.i * 4096 + t.j) !== t) { p.dispose(); vahetatud.delete(t.maaM); maad.delete(t); } }
     },
-    get vigu() { return [...vigu]; }, kinni() { lyliti(false); O.ootel = 1; if (samm == 4) O.ootel = 0; } };
+    get vigu() { return [...vigu]; }, kinni() { lyliti(false); OINE.lyliti(false); O.ootel = 1; if (samm == 4) O.ootel = 0; } };
   return O;
 })();
