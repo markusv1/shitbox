@@ -1,8 +1,33 @@
 <!DOCTYPE html>
 <html lang="et"><head><meta charset="utf-8"><title>Shitbox</title>
+<!-- jagamine -->
+<link rel="canonical" href="https://shitbox-eta.vercel.app/">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<meta name="description" content="Küta saun kuumaks, aja sõbrad Opelisse ja proovi jõuda Võrru enne, kui auto järve satub. Mängi otse brauseris.">
+<meta property="og:site_name" content="Shitbox">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="et_EE">
+<meta property="og:url" content="https://shitbox-eta.vercel.app/">
+<meta property="og:title" content="Shitbox – saunast suurele teele">
+<meta property="og:description" content="Küta saun kuumaks, aja sõbrad Opelisse ja proovi jõuda Võrru enne, kui auto järve satub. Mängi otse brauseris.">
+<meta property="og:image" content="https://shitbox-eta.vercel.app/shitbox-opel.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shitbox – sõbrad kihutavad halli Opeliga päikeseloojangus järveäärsest saunast mööda.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shitbox – saunast suurele teele">
+<meta name="twitter:description" content="Küta saun kuumaks, aja sõbrad Opelisse ja proovi jõuda Võrru enne, kui auto järve satub. Mängi otse brauseris.">
+<meta name="twitter:image" content="https://shitbox-eta.vercel.app/shitbox-opel.jpg">
+<meta name="twitter:image:alt" content="Shitbox – sõbrad kihutavad halli Opeliga päikeseloojangus järveäärsest saunast mööda.">
+<!-- jagamine lõpp -->
 <meta name="claude:search" content="Shitbox on totter 3D brauserimäng Eesti saunapeost. Mängija jookseb ümber palksauna ja järve, otsib metsast Viru Vägevat, kogub sõbrad Poinssi, Farja, Kaki ja Kerbi laua taha, grillib, lüpsab lammast, sõidab autoga järve ja kogub hommikuni punkte. Silly low-poly Estonian sauna party game, in Estonian, for keyboard and mouse.">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#33261b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Shitbox">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=PT+Sans:wght@400;700&display=swap">
 <style>
 *{box-sizing:border-box;min-width:0}html,body{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;height:100%;margin:0;overflow:hidden;background:#33261b;color:#fff6df;font:16px/1.4 "PT Sans",Arial,sans-serif;color-scheme:dark;-webkit-user-select:none;user-select:none;touch-action:none;overscroll-behavior:none}
@@ -54,6 +79,18 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:1
 #use{translate:0 calc(-1*var(--na))}#joy{translate:var(--nv) calc(-1*var(--na))}#pad{translate:calc(-1*var(--np)) calc(-1*var(--na))}@media(max-width:1000px){.touch #todo{left:calc(12px + var(--nv));right:calc(12px + var(--np))}}@media(orientation:landscape) and (max-height:500px){.touch #use{width:calc(100vw - 350px - var(--nv) - var(--np))}}
 #bars,#fx,#toasts,#jook{translate:var(--nv) var(--ny)}#party,#kainus{translate:0 var(--ny)}#lend{translate:calc(-1*var(--np)) var(--ny)}@media(orientation:landscape) and (max-height:500px){.touch #party{left:calc(50vw + 61px)}}@media(max-width:700px) and (orientation:portrait){.touch #bAsc{top:calc(300px + var(--ny))}#jook{translate:var(--nv) calc(var(--ny) - var(--na))}}
 @media(orientation:landscape) and (max-height:500px){.touch:has(#propG.on) #toasts{left:62px;max-width:230px}}
+/* Broko's scene uses the whole canvas. Leave the normal pause menu accessible. */
+body.broko>:is(.hud,.pad,#tags,#says,#hiisM,#hurt,#suund,#fade,#propV,#propG){display:none!important}
+body.broko #c{filter:none;transition:none}
+#broko{display:none;position:fixed;inset:0;z-index:8;padding:calc(10px + var(--ny)) calc(14px + var(--np)) calc(14px + var(--na)) calc(14px + var(--nv));background:linear-gradient(#130e0855,transparent 21%,transparent 71%,#130e0899)}
+.playing.broko #broko{display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+#broko header{display:flex;align-items:center;gap:8px;width:100%}
+#broko header b{margin-right:auto;font-size:clamp(14px,2.4vw,18px);color:#ffe49e;text-shadow:0 1px 4px #130e08}
+#broko button{min-height:44px;background:#281a12da;border:1px solid #fff6df77;border-radius:8px;padding:0 14px}
+#broko footer{text-align:center;max-width:38em}
+#brokoCall{background:#ffdf80!important;color:#281a12;margin-bottom:8px}
+#brokoLine{background:#251910ef;border-radius:10px;padding:8px 16px;font-weight:bold;font-size:clamp(17px,2.7vw,23px);line-height:1.2}
+#brokoLine strong{color:#ffd36b;margin-right:.55em}
 </style></head>
 <body>
 <div id="load">Kütan sauna...</div>
@@ -70,6 +107,10 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:1
 <div id="use" class="hud"></div>
 <div id="joy" class="pad"><i></i></div>
 <div id="pad" class="pad"><button id="bSwear">Kurat!</button><button id="bHit">Löö</button><button id="bPiss">Kuse</button><button id="bJump">Hüppa</button></div>
+<section id="broko" data-ees aria-label="Broko liha">
+<header><b id="brokoTime"></b><button id="brokoPause">Paus</button><button id="brokoLeave">Tagasi</button></header>
+<footer><button id="brokoCall" hidden>Helista 112</button><div id="brokoLine" aria-live="polite"><strong></strong><span></span></div></footer>
+</section>
 <section id="menu" class="screen"><div class="panel"><h1>Shitbox</h1><p>Tõmba pihku ja kogu punkte lits</p>
 <p class="wl">Kes sa oled?</p><div id="who"></div>
 <div class="row"><button id="jatka" hidden></button></div><div class="row"><button id="endless">Terve pidu lõpuni välja</button><button id="night">Kiire öö, 10 minutit</button></div><p id="best"></p><p style="opacity:.7;font-size:14px">Shitbox versioon <span class="ver"></span></p>
@@ -77,5 +118,6 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:1
 <dl class="kt"><dt>Vasak pulk</dt><dd>Kõnni, lõpuni lükates jooksed</dd><dt>Libista ekraani</dt><dd>Vaata ringi</dd><dt>Nool üleval</dt><dd>Näitab teed. Vajuta seda või ülesannet nimekirjas</dd><dt>Nupud</dt><dd>Hüppa, löö, kuse, ropenda</dd><dt>Kastid all ääres</dt><dd>Tulevad ise kui midagi on lähedal: võta, joo, anna, räägi</dd></dl></div></section>
 <section id="paused" class="screen" hidden><div class="panel"><h2 id="pausH">paus</h2><p style="opacity:.7;font-size:14px">Shitbox versioon <span class="ver"></span></p><div class="row"><button id="resume">Tagasi peole</button><button id="quit">Aitab tänaseks</button></div><p id="salvP" hidden>Mäng on salvestatud. Võid lehe kinni panna ja hiljem menüüst jätkata.</p></div></section>
 <section id="end" class="screen" hidden><div class="panel"><h2 id="endH">Päike on üleval</h2><div id="endScore">0</div><p id="endMsg"></p><ul id="endStats"></ul><div class="row"><button id="again">Veel üks öö</button><button id="toMenu">Menüü</button></div></div></section>
-<script src="three.min.js"></script><script src="drinks.js"></script><script src="world.js"></script><script src="people.js"></script><script src="sound.js"></script><script src="lae.js"></script><script src="salv.js"></script><script src="ilus/seaded.js"></script><script src="ilus/kiirus.js"></script><script src="ilus/kerge.js"></script><script src="ilus/mudel.js"></script><script src="ilus/auto.js"></script><script src="ilus/asenda.js"></script><script src="ilus/pinnad.js"></script><script src="ilus/liikumine.js"></script><script src="ilus/pilt.js"></script><script src="ilus/heli.js"></script><script src="tabel-kava.js"></script><script src="tabel.js"></script><script src="propeller.js"></script><script src="tele.js"></script><script src="rapla.js"></script><script src="pits.js"></script><script src="ema.js"></script><script src="juht1.js"></script><script src="game.js"></script>
+<script src="three.min.js"></script><script src="drinks.js"></script><script src="world.js"></script><script src="people.js"></script><script src="sound.js"></script><script src="lae.js"></script><script src="salv.js"></script><script src="ilus/seaded.js"></script><script src="ilus/kiirus.js"></script><script src="ilus/kerge.js"></script><script src="ilus/mudel.js"></script><script src="ilus/auto.js"></script><script src="ilus/asenda.js"></script><script src="ilus/pinnad.js"></script><script src="ilus/liikumine.js"></script><script src="ilus/pilt.js"></script><script src="ilus/heli.js"></script><script src="tabel-kava.js"></script><script src="tabel.js"></script><script src="propeller.js"></script><script src="tele.js"></script><script src="rapla.js"></script><script src="pits.js"></script><script src="ema.js"></script><script src="juht1.js"></script>
+<script src="broko.js"></script><script src="game.js"></script>
 </body></html>

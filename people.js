@@ -15,7 +15,9 @@ const Models = (() => {
     const chest = mesh(woman ? cyl(.2, .145, .5, 10) : cyl(.235, .19, .52, 10), S, 0, .28, 0, torso); chest.scale.z = .72; mesh(sph(woman ? .2 : .235), S, 0, .5, 0, torso).scale.set(1, .5, .72); mesh(sph(.21), S, 0, .11, belly > 0 ? .05 : .005, torso).scale.set(woman ? .8 : .95, .9, .72 + belly * (belly > 0 ? .4 : .15));
     mesh(sph(.2), S, 0, -.02, 0, torso).scale.set(woman ? 1.12 : 1.02, .72, .8); for (const s of [-1, 1]) { mesh(sph(.125), S, s * .085, -.05, -.09, torso); if (!woman) mesh(sph(.017, 5, 4), mat(0xb5705a), s * .1, .4, .163, torso); }
     mesh(sph(.012, 5, 4), mat(0x9c6048), 0, .11, belly > 0 ? .22 + belly * .06 : .15, torso);
-    if (woman) womanBody(torso, S, mat(suit), towel);
+    if (woman && suit === null) { // sauna: the same pixel cover as at the hips, no swimsuit geometry
+      const cover = new T.Sprite(blurS); cover.position.set(0, .38, .2); cover.scale.set(.49, .34, 1); cover.onBeforeRender = katab; torso.add(cover);
+    } else if (woman) womanBody(torso, S, mat(suit), towel);
     const head = new T.Group(); head.position.y = .62; torso.add(head); mesh(cyl(.07, .08, .12), S, 0, .02, 0, head); mesh(sph(.155, 10, 8), S, 0, .2, 0, head).scale.set(.92, 1.12, .98); mesh(sph(.035, 6, 5), mat(new T.Color(skin).offsetHSL(-.01, .1, -.06)), 0, .185, .155, head);
     for (const s of [-1, 1]) { mesh(sph(.028, 7, 5), M.white, s * .055, .235, .13, head); mesh(sph(.014, 5, 4), M.black, s * .055, .235, .153, head); mesh(new T.BoxGeometry(.06, .013, .02), Hm, s * .056, .278, .142, head).rotation.z = s * -.15; mesh(sph(.035, 6, 5), S, s * .145, .2, 0, head); }
     if (stache) mesh(new T.BoxGeometry(.12, .03, .03), Hm, 0, .148, .15, head); mesh(new T.BoxGeometry(.06, .012, .02), mat(woman ? 0xb8323c : 0x9c4a40), 0, .118, .145, head); if (beard) mesh(sph(.115), Hm, 0, .1, .055, head).scale.set(1, .85, .9);

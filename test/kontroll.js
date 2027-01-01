@@ -68,10 +68,64 @@ const WHO = ['habe', 'kerb', 'euro', 'vargas', 'boge'], bad = [];
     P.p.set(w.p.x + 1, .05, w.p.z); G.step(.3); G.op('lift'); K.KeyW = true; until(() => { aim(G.TUB.x, G.TUB.z); return Math.hypot(P.p.x - G.TUB.x, P.p.z - G.TUB.z) < 3; }, 80); K.KeyW = false; G.strike(); if (!until(() => w.tub, 20)) return false; G.step(1); G.op('tub'); G.step(3); G.leaveTub(); G.step(2); if (G.S.done.anaine || G.A.sc) return false; G.op('tub'); if (!until(() => G.S.done.anaine, 120)) return false;
     G.leaveTub(); P.p.set(-7.6, .05, 0); G.cv.yaw = Math.PI / 2; K.KeyW = K.ShiftLeft = true; if (!until(() => P.ground && P.p.y > 6, 60)) return false; const ok = until(() => { G.cv.yaw = Math.PI / 2; K.Space = P.p.x > 5.8; return G.S.done.akatus; }, 90); K.KeyW = K.ShiftLeft = K.Space = false; G.step(6); return ok && G.S.hype > 0; }), 'Alxi ülesanded ei saa tehtud'); }, false);
   await run('level 2 tegelased', 'level2.html#test', async p => { for (const w of WHO) must(await p.evaluate(w => { game.setWho(w); game.start(); game.step(2); game.skip(); game.step(1); game.skip(); game.step(1); game.save(); game.cont(); game.step(1); return game.S.mode == 'play' && game.S.k == 6; }, w), 'tegelane ' + w); }, false);
+  await run('level 1 Broko saunas', '#test', async p => {
+    const result = await p.evaluate(() => {
+      const G = game, b = G.broko, btn = id => document.getElementById('broko' + id);
+      const guest = G.EXTRA.find(g => g.id === 'saun');
+      if (guest.m !== b.m || guest.p !== b.p || guest.tag.textContent !== 'Broko') return 'kaks Brokot';
+      for (const w of ['boge', 'euro', 'vargas', 'kerb', 'habe']) {
+        G.S.mode = 'menu'; G.setWho(w); G.start(w !== 'euro'); G.step(.2);
+        if (b.done() || b.active() || G.opts().some(o => o.id === 'broko')) return 'vale algus ' + w;
+        G.P.p.set(w === 'boge' ? 1.4 : 3.8, .25, -1.15); G.step(.2);
+        const before = G.S.t, hp = G.S.health;
+        G.op('broko'); G.step(7.8);
+        if (!b.cast.piece.visible || b.wrap.visible || G.me.g.visible) return 'keris';
+        G.step(5);
+        if (!b.wrap.visible || !b.cast.mari.g.visible || btn('Call').hidden) return 'side';
+        if (w === 'boge') {
+          btn('Pause').click(); const stop = G.S.broko; G.step(1);
+          if (stop !== G.S.broko || G.S.mode !== 'pause') return 'paus';
+          document.getElementById('resume').click(); btn('Call').click(); G.step(.2);
+        } else G.step(3);
+        if (!b.cast.phone.visible) return '112';
+        G.step(10);
+        if (!b.cast.van.g.visible || b.cast.boge.g.position.distanceTo(G.TUB) > 1.6 || !b.cast.medics.every(a => a.g.visible)) return 'tünn';
+        if (G.S.t !== before || G.S.health !== hp || G.S.ars || G.AMB.k || G.S.done.b112) return 'teine arstilugu muutus';
+        G.step(11);
+        if (!b.cast.bed.visible || !b.m.g.visible || b.m.g.position.distanceTo(b.cast.bed.position) > 1.3) return 'kanderaam';
+        G.step(5);
+        if (b.m.g.visible || !b.cast.van.g.visible) return 'haigla';
+        G.step(6);
+        const friends = ['boge', 'euro', 'vargas', 'kerb', 'habe', 'mari'].map(id => b.cast[id]);
+        if (!friends.every(a => a.g.visible && a.g.position.distanceTo(b.m.g.position) < 4) ||
+            !/Kõik.*Tere hommikust, Broko/.test(btn('Line').textContent) || G.me.g.visible) return 'tervitus ' + w;
+        G.step(3);
+        if (!b.m.g.visible || !b.wrap.visible || !/Mitte midagi|soki/.test(btn('Line').textContent)) return 'hommik';
+        G.step(3);
+        if (!b.done() || !b.wrap.visible || document.body.classList.contains('broko')) return 'lõpp ' + w;
+        if (!guest.m.g.visible || guest.m.g.position.distanceTo(guest.home) > .01) return 'Broko ei ole laval';
+        G.op('broko');
+        if (b.active() || !G.says.some(s => s.el.textContent.includes('ei mäleta'))) return 'mälu';
+      }
+      G.S.drunk = 12; // keep the random sober complaints from speaking over Kak
+      G.P.p.copy(G.euro.p);
+      for (let i = 0; i < 80 && !G.S.brokoJutt?.euro; i++) G.step(.2);
+      if (!G.S.brokoJutt?.euro || !G.says.some(s => s.o === G.euro && s.el.textContent.includes('Broko liha'))) return 'Kak ei räägi Broko lihast';
+      G.save(); G.S.mode = 'menu'; G.cont(); G.step(.2);
+      if (!G.S.brokoJutt?.euro || !b.done()) return 'jutt ununes';
+      G.start(true); G.P.p.set(3.2, .25, -1.3); G.step(.3); G.op('broko'); G.step(24);
+      btn('Leave').click(); G.step(.2);
+      if (!guest.m.g.visible || guest.m.g.position.distanceTo(guest.home) > .01) return 'Broko kadus';
+      G.lift(guest); G.step(.2);
+      if (G.opts().some(o => o.id === 'broko')) return 'tühi lava';
+      return !b.active() && !b.done() && !b.wrap.visible && !document.body.classList.contains('broko') || 'katkestamine';
+    });
+    must(result === true, result);
+  });
   // Boge the doctor
   await run('level 1 doktor Boge', '#test', async p => { const r0 = await p.evaluate(() => {
     const G = game, P = G.P, D = () => G.S.done, until = (f, n) => { while (!f() && n-- > 0) G.step(.1); return f(); }, again = () => { G.save(); G.S.mode = 'menu'; G.cont(); G.step(.3); }, he = () => G.guests[G.S.ars.g]; G.setWho('boge'); G.start(true); G.step(.3);
-    P.p.set(3, .25, -2.6); if (!until(() => D().bkeris, 200) || !until(() => he().burn?.k == 'lebab', 50)) return 'keegi ei kuku kerisele'; again(); if (he().burn?.k != 'lebab') return 'haige kadus salvestamisega';
+    P.p.set(3, .25, -2.6); if (!until(() => D().bkeris, 200) || !until(() => he().burn?.k == 'lebab', 50)) return 'keegi ei kuku kerisele'; if (he().m === G.broko.m) return 'Broko kukub teist korda'; again(); if (he().burn?.k != 'lebab') return 'haige kadus salvestamisega';
     P.p.set(G.HOOK.x - .8, .25, G.HOOK.z + .8); G.step(.2); G.op('bpyks'); G.step(.2); again(); G.op('bhelista'); G.step(3); G.toMall(); G.step(9); if (D().b112) return 'kõne jäi unes kestma'; P.p.set(0, .1, 11); G.step(.2); if (G.opts().some(o => o.id == 'bpyks')) { G.op('bpyks'); G.step(.2); } G.op('bhelista'); if (!until(() => D().b112, 130)) return 'kiirabi ei saa kutsuda';
     again(); G.op('bmaha'); G.step(.2); if (!D().bpalja || !G.me.blur.visible && !(G.S.big > 0)) return 'püksid ei tule jalast'; again(); return true; }); must(r0 === true, r0);
     const r = await p.evaluate(() => { const G = game, P = G.P, until = (f, n) => { while (!f() && n-- > 0) G.step(.1); return f(); }, again = () => { G.save(); G.S.mode = 'menu'; G.cont(); G.step(.3); }; if (!until(() => G.AMB.k == 'ootab', 500)) return 'kiirabi ei tule'; again(); G.step(2); if (G.AMB.k != 'ootab') return 'kiirabi kadus'; if (G.opts().some(o => o.id == 'barst')) return 'paljas arst'; P.p.set(G.meds[0].p.x + 1.5, .1, G.meds[0].p.z); G.step(.3); G.op('bpyks'); G.step(.3); G.op('barst'); G.step(1); again();
@@ -244,7 +298,22 @@ const WHO = ['habe', 'kerb', 'euro', 'vargas', 'boge'], bad = [];
       const vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width && s.display != 'none' && s.visibility != 'hidden' ? r : null; }, katab = () => { const b = vis($('bRool')); if (!b) return 'Löö nuppu pole'; return [...document.querySelectorAll('button'), $('joy'), $('gauge')].filter(e => { const c = e.id != 'bRool' && vis(e); return c && c.left < b.right - 1 && c.right > b.left + 1 && c.top < b.bottom - 1 && c.bottom > b.top + 1; }).map(e => e.id || e.textContent).join(); };
       G.setWho('habe'); await G.start(); await oota(5); await G.autosse(); await oota(20); let k = katab(); if (k) return 'autos: ' + k; G.G.S.drunk = 80; await oota(8); if (!vis($('bKeti'))) return 'purjus roolis pole Keti nuppu'; k = katab(); G.G.S.drunk = 0; if (k) return 'purjus autos: ' + k; await oota(5); window.__log = []; if (!V.kaklus.lyyk()) return 'roolis ei saa lüüa'; await oota(15); if (!window.__log.length) return 'roolis ei vasta keegi';
       V.telefon.ava(); await oota(2); window.__log = []; V.kaklus.lyyk(); await oota(10); const enne = window.__log.length; V.telefon.kinni(); await oota(15); if (window.__log.length <= enne) return 'telefoni ajal vajutus läks kaotsi';
-      G.G.autost(); await oota(10); const c = G.G.laena({ liik: 'touks', touks: 1, nimi: 'Jolt', istu: 'Astu tõuksile tagasi', w: .3, l: .62, kiirus: 9.4, kiirendus: 5, rool: 1.45, kaugus: 5.2, ringid: [.4, -.4], rr: .34, wbh: .5, wr: .16, kald: .03, naidik: .64 }); c.p.set(P.p.x + 1, P.p.y, P.p.z); await oota(2); await G.G.autosse(true, c); await oota(15); k = katab(); if (k) return 'tõuksil: ' + k; const q = V.rahvas.inimesed.find(i => V.kaklus.saab(i)); if (!q) return 'mööduja puudub'; q.p.set(c.p.x + 1.2, c.p.y, c.p.z); if (!V.kaklus.lyyk() || !V.kaklus.kaib(q)) return 'tõuksilt ei saa möödujale'; V.kaklus.lopp(); G.G.autost(); await oota(10);
+      G.G.autost(); await oota(10); const c = G.G.laena({ liik: 'touks', touks: 1, nimi: 'Jolt', istu: 'Astu tõuksile tagasi', w: .3, l: .62, kiirus: 9.4, kiirendus: 5, rool: 1.45, kaugus: 5.2, ringid: [.4, -.4], rr: .34, wbh: .5, wr: .16, kald: .03, naidik: .64 }); c.p.set(P.p.x + 1, P.p.y, P.p.z); await oota(2); await G.G.autosse(true, c); await oota(15); k = katab(); if (k) return 'tõuksil: ' + k;
+      // Place the closer pedestrian second to check that distance decides the target.
+      // Keep random pedestrians and officers out of range for this single action.
+      const [far, near] = V.rahvas.inimesed.filter(i => i.st != 'maas' && i.st != 'lend' && V.kaklus.saab(i));
+      if (!near) return 'kaht möödujat ei leitud';
+      const moved = [];
+      for (const i of [...V.rahvas.inimesed, ...(V.politsei?.mehed || [])]) {
+        if (i !== far && i !== near && Math.hypot(i.p.x - c.p.x, i.p.z - c.p.z) >= 2.6) continue;
+        moved.push([i, i.p.clone()]);
+        i.p.set(c.p.x + (i === near ? 1.2 : i === far ? 2 : 4), c.p.y, c.p.z);
+      }
+      try {
+        if (!V.kaklus.lyyk() || !V.kaklus.kaib(near)) return 'tõuksilt ei saa möödujale';
+        if (V.kaklus.kaib(far)) return 'tõuksilt sai ka kaugem mööduja';
+      } finally { for (const [i, pos] of moved) i.p.copy(pos); }
+      V.kaklus.lopp(); G.G.autost(); await oota(10);
       const u = G.G.ules.koik().find(u => u.saab && Math.hypot(u.x - P.p.x, u.z - P.p.z) > 900); V.kaart.telli('ules:' + u.id); await oota(3); if (!vis($('bRool'))) return 'taksos pole nuppu'; V.kaklus.lyyk(); if (!/taksojuht/.test($('roolRida').textContent)) return 'taksos ei vasta keegi'; return true; }); must(r === true, `${w}x${h}: ${r}`); await p.reload(); await p.waitForSelector('#load', { state: 'detached', timeout: 60000 }); } });
   
   // the round Propeller button lies on no story button, open task card or control, whatever the row holds

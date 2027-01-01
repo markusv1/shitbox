@@ -138,7 +138,7 @@
   const OW = ['AI!', 'KURAT!', 'Mis sa lööd mind?!', 'Persse!', 'Oota raisk'], TX = ['oi kui hea', 'veel, veel', 'Löö kõvemini, mis sa paitad', 'Selja pealt ka palun'], CHAT = {
     saun: ['Pane uks kinni', 'Viska leili kle', 'Ma olen siin eilsest saati istunud', 'Laudur ja saun, rohkem polegi vaja'], rodu: ['Kes kurat seal järve kuseb?', 'Kle too mulle ka juua', 'Ma tulin siia puhkama eksole', 'Ära alla kuku'], sild: ['Vesi on mega soe', 'Eile üks sõitis autoga siia järve', 'Kus su riided on?', 'Kerb haiseb siiamaani suitsu järgi'], roam: ['jorrr', 'kus vets on', 'see on hea lugu', 'kelle pidu see üldse on', 'ma tantsin ainult täna'] };
   const guests = [
-    { id: 'saun', x: 3.1, y: 1.15, z: -3.85, f: 0, sit: 1, o: { skin: 0xf0a088, hairStyle: 'bald', beard: true, belly: -.2 } }, { id: 'rodu', x: 7.1, y: 3.2, z: -.9, f: 1.4, dance: 1, o: { woman: true, hair: 0x6b3a1e, hairStyle: 'bun', towel: true, suit: 0x9fc0c9, height: .95 } }, { id: 'sild', x: 15.2, y: .1, z: 7.4, f: -1.2, dance: 1, o: { woman: true, hair: 0xe0bb62, hairStyle: 'pony', suit: 0xc2413a, height: .96 } }
+    { id: 'saun', x: 3.1, y: 1.15, z: -3.85, f: .25, sit: 1, o: { hair: 0xad4f20, hairStyle: 'short', stache: true, belly: .25 } }, { id: 'rodu', x: 7.1, y: 3.2, z: -.9, f: 1.4, dance: 1, o: { woman: true, hair: 0x6b3a1e, hairStyle: 'bun', towel: true, suit: 0x9fc0c9, height: .95 } }, { id: 'sild', x: 15.2, y: .1, z: 7.4, f: -1.2, dance: 1, o: { woman: true, hair: 0xe0bb62, hairStyle: 'pony', suit: 0xc2413a, height: .96 } }
     , { id: 'tuli', chat: 'rodu', x: 3.9, y: 0, z: 16.4, f: -2.2, dance: 1, o: { woman: true, hair: 0x9c3b1c, hairStyle: 'mane', suit: 0x1d1d22, height: 1 } }
     , { npc: 'habe', x: -6.6, y: 0, z: 10.4, f: .8, o: { muscle: true, longBeard: true, hair: 0xe8c55a, hairStyle: 'short', belly: -.6, height: 1.12, stache: true }, wear: ['shorts'] }
     , { npc: 'boge', x: 5.5, y: 0, z: 12, f: -2, o: WHO.boge[1], wear: ['shirt', 'shorts'] }
@@ -211,6 +211,8 @@
   const lots = Models.accordion(); lots.g.position.set(0, .3, .32); lots.g.visible = false; kerb.m.torso.add(lots.g);
   // names over the head: every time one leaves the screen he comes back with another
   const ALIAS = new Map([[boge, ['boge', 'bog', 'noge', 'noggeet', 'knoge', 'knogeet']], [habe, ['farja', 'torja', 'tarja', 'arja', "d'orja", "f'arja", 'ariariariari']], [euro, ['kak', 'kaktard', 'rip', 'rup']], [thief, ['poinss', 'ax', 'alx', 'ak']], [kerb, ['kerb', 'lerb', 'lerbe', 'kerbe', 'karb', 'larb']]]), tagV = V();
+  const saunaGuest = guests.find(g => g.id === 'saun');
+  ALIAS.set(saunaGuest, ['Broko']);
   let nN = 0, nT = 0; for (const g of guests) { g.tag = document.createElement('span'); g.alias = g.tag.textContent = ALIAS.get(g)?.[0] || (g.o.woman ? 'naine ' + ++nN : 'tyyp ' + ++nT); g.seen = false; $('tags').append(g.tag); }
   function tickTags() {
     for (const g of guests) {
@@ -865,8 +867,11 @@
   function tickArst(dt, t) {
     N1.copy(P.p).setY(P.p.y + .7); N2.set(P.p.x + 2.3, P.p.y + .7, P.p.z); const play = S.mode == 'play', st = boSt(), D = S.done; for (let i = jarg.length - 1; i >= 0; i--) if ((jarg[i][0] -= dt) < 0) { const f = jarg.splice(i, 1)[0][1]; if (play) f(); } BP.holder.visible = st && wearing.legs?.e !== BP && (!S.bp || !!bEnd()); if (!play) kone = null; tickKone(dt, t); tickRav(dt, t); tickAmb(dt, t); if (!st) return;
     if (play && !D.bkeris && inSauna(P.p) && !P.carry && !P.sheep && !guests.some(g => g.burn || g.fly?.keris)) { // the first visit: somebody wants to throw water on the stones and slips
-      saT += dt; const free = g => !g.npc && !g.held && !g.fly && !g.tub && !g.sh && !(g.mad > 0) && !(g.ko > 0) && !(g.back > 0), s = guests[0]; let g = null; if (saT > 1.2 && free(s) && s.p.distanceTo(s.home) < 1) g = s; else if (saT > 5) { g = guests.find(g => g !== s && free(g) && !g.o.woman) || guests.find(g => g !== s && free(g)); g?.p.set(1.2, .25, -1.1); }
-      if (g) { saT = 0; g.v.set(0, 0, 0); g.ground = g.wasG = false; g.side = 0; g.burn = { k: 'leil', t: 0 }; say(g, 'oot, ma viskan leili', 2.4); }
+      // Broko stays on the bench for his own story. A visitor comes in for Boge's doctor mission.
+      saT += dt;
+      const free = g => g !== saunaGuest && !g.npc && fine(g);
+      const g = saT > 5 && (guests.find(q => free(q) && !q.o.woman) || guests.find(free));
+      if (g) { g.p.set(1.2, .25, -1.1); saT = 0; g.v.set(0, 0, 0); g.ground = g.wasG = false; g.side = 0; g.burn = { k: 'leil', t: 0 }; say(g, 'oot, ma viskan leili', 2.4); }
     }
     if (!D.bkeris || D.barst && S.ars?.ok && !AMB.k) return; const p = pat(); if (S.opelT > 0 && (AMB.k || p)) S.opelT = Math.max(S.opelT, 4); // the Opel waits until the patient is on his feet
     if (p && !S.ars.ok && !p.burn && !p.held && !p.fly && !p.off) { p.tub = 0; p.burn = layDown(p); soot(p, 1); } // whatever happened to him, the patient is still ill
@@ -1086,12 +1091,14 @@
   }
   $('who').innerHTML = ['habe', 'kerb', 'euro', 'vargas', 'boge'].map(id => `<button data-w="${id}"><img alt="">${WHO[id][0]}</button>`).join(''); $('who').onclick = e => { const b = e.target.closest('button'); if (b) setWho(b.dataset.w); };
   function start(endless) {
+    broko.reset();
     tele.nulli(); setTimeout(() => S.mode == 'play' && !S.done.leia && !S.opel && toast('Mine hiiele, rada algab maja tagant', 'huge'), 3500); Sound.init(); Sound.resume(); Sound.stop(); pits.off(); drop(); for (const k in wearing) unwear(k); found.clear(); opelOff(); resOff(); S = fresh(); S.endless = endless; S.mode = 'play'; savT = 0; car.aar = 0; P.p.set(-1, .05, 13.5); P.v.set(0, 0, 0); P.face = cv.yaw = Math.PI; cv.pitch = .16; P.fallT = P.flat = P.limp = P.cheer = heatT = shotT = pissT = pissAcc = 0; carCan.visible = true; while (loose.length) rmLoose(loose[0]); setHand(null); gear.visible = gear.userData.strap.visible = false; hideLoot(); S.laud = { viru: 0, znero: 0 }; znE.o.visible = false; says.forEach(q => q.el.remove()); says.length = 0; $('mall').hidden = true; vihtW.visible = true; if (!$('i_beer').src) { icons(); setTimeout(icons, 4000); } blurV(); car.gone = .01; car.vait = 1; /* a new game puts it there without a word */ Object.assign(stock, cap); F2(); F.open = false; G.slots.forEach((s, i) => { if (s) G.o.remove(s.g); G.slots[i] = null; }); guests.forEach(g => { g.ko = g.mad = g.back = 0; g.hp = 5; g.w.visible = false; g.p.copy(g.home); g.v.set(0, 0, 0); g.face = g.f; }); flock.forEach(s => { s.saved = false; s.milk = 0; }); npcReset(); shotReset(); alxReset(); arstReset(); lihaReset(); pitsReset(); kalReset(); taT = Math.min(taT, .01); props.forEach(q => { q.p.copy(q.home); q.o.rotation.set(0, 0, 0); q.rest = true; }); spin.forEach(e => { e.t = 0; e.o.visible = true; }); jarT = 0; placeJar(); parts.length = 0; drawTodo(); $('fade').style.opacity = 0; show(''); lock(); toast('Õlu on külmikus, külmik on toas');
   }
   // ---------- saving. Tasks, things and people's wishes are kept; whatever somebody was in the middle of starts again from his own place.
   // It is written every 5 s, right after a finished task or new points, and when the page is hidden or closed.
   let savT = 5, savN = 0; const { osa, list } = Salv; function save() {
     if (!['play', 'pause', 'blackout', 'faint'].includes(S.mode) || rp.k == 9 || tele.kaib) return; const { mode, ...q } = S, k = rp.k; savT = 5; savN = S.score;
+    // S.broko is the scene clock. All poses and props are rebuilt from it on continue.
     Salv.set({ lvl: 1, who, pct: pct(), S: { ...q, inv: false, hand: S.hand || P.drink?.k || null, euro: S.euro + coins.length * 5 + (euro.pk > .7 ? 5 : 0) }, p: [P.p.x, P.p.y, P.p.z, P.face], lk: P.limp || 0, npc: { want: habe.want, hits: habe.hits, n: euro.n, free: euro.free, ld: thief.ld, soft: thief.soft, hard: thief.hard }, seat: crew.filter(g => g.pt == 'seat').map(g => g.npc), sees: crew.filter(g => g.pt == 'sees').map(g => g.npc), koos: crew.filter(g => g.rs == 'kohal' || g.rs == 'appi').map(g => g.npc),
       hide: HIDE.map(h => [h.done, h.loot]), found: [...found], wear: Object.values(wearing).map(w => w.e.id), stock: { ...stock }, zn: znE.o.visible, jar: jar.visible, jarT, loose: loose.filter(e => e.k != 'noor').map(e => [e.k, e.p.x, e.p.y, e.p.z]), kal: { on: kal.on && kal.st != 'walk', epic: kal.epic, got: kal.got, took: relics.filter(r => r.took).map(r => r.k) }, rp: k, car: [car.p.x, car.p.y, car.p.z, car.face], rope: ropeO.position.toArray(), kyla: osa('kyla', shotSave), arst: osa('arst', arstSave), liha: osa('liha', lihaSave), pits: osa('pits', pitsSave), olek: osa('olek', olekSave) });
   }
@@ -1110,6 +1117,7 @@
       else { const k = d.rp < 3 ? d.rp : d.rp < 5 ? 3 : 5; was(); car.sink = 1; shore(); crew.forEach((g, i) => { const on = k > 2 || k == 2 && list(d.koos).includes(g.npc), [gx, gz] = on ? RING[i] : KALDA[i]; Object.assign(g, { pt: 'res', rs: on ? k == 2 ? 'appi' : 'kohal' : 'ootel', rt: 0, side: 0 }); g.p.set(gx, .01, gz); g.v.set(0, 0, 0); }); if (k == 1) { ropeO.position.fromArray(Salv.nums(d.rope, 3) ? d.rope : [-34, ground(-34, 36) + .25, 36]); ropeO.visible = !wasRope; } else coilO.visible = true; resStep(k); }
       if (P.p.distanceTo(car.p) < 2.6) P.p.set(car.p.x, .05, car.p.z - 2.6); });
     else if (!S.opelT && mainDone()) S.opelT = 5;
+    broko.cont();
     osa('olek', () => Salv.obj(d.olek) && olekCont(d.olek, d, at)); savT = 5; savN = S.score;
     says.forEach(q => q.el.remove()); says.length = 0; $('toasts').replaceChildren(); drawTodo(); toast('Jätkad sealt kus pooleli jäi', 'huge'); for (const k in S.done) if (S.done[k]) kirja(k, true); // also what was done before the board was there
   }
@@ -1241,7 +1249,33 @@ vec3 old=texture2D(b,(u-.5)*(1.-.012*k)+.5).rgb;gl_FragColor=vec4(mix(c,old,.72*
 
   // ---------- main loop
   let last = performance.now(), T0 = 0, shimT = 0, steamT = 0, heatT = 0, hb = 0, glT = 0;
+  // The scene borrows the location, never the active doctor's patient, clothes or vehicle.
+  const broko = Broko.make({ broko: saunaGuest, W, V, pose, cam, WHO, TUB, OWAY, EAR, say, save, pause, touch, state: () => S,
+    hide: () => [me.g, ...guests.map(g => g.m.g), AMB.g, kra, ...meds.map(q => q.m.g), car.g, OP.g, BP.holder] });
+  thing(broko.p, 4.7, () => {
+    const door = P.p.x > .5 && P.p.x <= 2 && Math.abs(P.p.z + 1.1) < .75 && P.p.y < 1;
+    if (!fine(saunaGuest) || !inSauna(saunaGuest.p)) return [];
+    if (!(door || inSauna(P.p)) || tele.kaib || P.box || S.inv || P.drink || kone || rav || A.sc || P.fallT > 0) return [];
+    return [op('broko', broko.done() ? 'Küsi Brokolt eilse kohta' : 'Räägi Brokoga', broko.talk)];
+  });
+  more.broko = broko;
   function frame(dt) {
+    if (S.mode == 'pause' && broko.active()) return R.render(scene, cam);
+    if (S.mode == 'play' && broko.active()) {
+      Vaade.lahti();
+      if (broko.tick(dt)) {
+        if ((savT -= dt) <= 0) save();
+        R.render(scene, cam);
+        return;
+      }
+    }
+    broko.idle();
+    if (broko.done() && S.mode === 'play' && !says.length && ambT <= 0 && !P.car && !kone && !rav && !pits.on) {
+      for (const g of MEN) {
+        if (g.off || g.pt || g.held || g.fly || g.burn || g.ko > 0 || g.sh || g.st && g.st !== 'calm' || !g.m.g.visible) continue;
+        if (P.p.distanceTo(g.p) < 3.4 && inSauna(P.p) === inSauna(g.p) && broko.chat(g, amb)) break;
+      }
+    }
     dt *= alxSlow(); T0 += dt; const t = T0, run = S.mode != 'pause'; if (!run) { window.ILUS?.asenda?.kaader(0, cam, me, null, R); draw(T0); return; }
     if ((shimT -= dt) < 0) { shimT = .14; Models.shimmer(); }
     if (pits.on) { if (S.mode != 'menu') return pitsFrame(dt, t); pits.off(); }
