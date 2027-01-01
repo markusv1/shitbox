@@ -4,6 +4,8 @@ ILUS.pinnad.osad.rohi = (() => {
   const T = THREE, I = window.ILUS, P = I.pinnad, K = P.K, W = World, tase = P.tase, LN = P.osad.linn, { sin, cos, PI, min, max, abs, floor, ceil, hypot, sqrt } = Math, clamp = (v, a, b) => min(b, max(a, v));
   // code of the ground: [share of the places where something grows, height of the blades from .. to in metres, of 100 places so many have a tall tuft, how tall]
   const LIIK = { 0: [.94, .055, .12, 4, .3], 3: [.5, .06, .15, 12, .36], 4: [1, .05, .095, 2.5, .26], 9: [.97, .05, .1, 4, .28], 10: [.32, .045, .1, 6, .3], 11: [.95, .055, .12, 5, .3], 12: [1, .1, .2, 26, .4], 13: [.7, .11, .26, 30, .55] };
+  // the summer valley of Taevaskoja (window.SUVI): a high meadow, a thin green under the trees, nothing on the paths and in the river
+  const SUVEL = [null, [.6, .07, .17, 16, .36], [1, .13, .26, 30, .42]], suvi = (x, z) => { const S = window.SUVI; if (!S?.k || !S.NIIT || S.on(x, z) < .5) return 0; if (S.rajal?.(x, z) < 1 || S.jogi?.(x, z).d < 9.8) return -1; return hypot((x - S.NIIT[0]) / S.NIIT[2], (z - S.NIIT[1]) / S.NIIT[3]) < 1.05 ? 2 : 1; };
   const juhu = (i, j, k) => { let h = Math.imul(i, 374761393) + Math.imul(j, 668265263) + Math.imul(k, 1274126177) | 0; h = Math.imul(h ^ h >>> 13, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967296; };
 
   // ---------- where nothing may grow: a picture of every tile near by, four squares to a metre, made a little in every frame
@@ -63,7 +65,7 @@ ${kaart ? ` float yl = position.y, suur = step(.19, iB.x); vec3 q = vec3((positi
       if (b >= 0) for (const t of this.A) { t.clearUpdateRanges(); t.addUpdateRange(a * 4, (b - a + 1) * 4); t.needsUpdate = true; } }
     // one place; false: the ground there is not ready yet
     taida(i, j, k) {
-      const e = this.jrk, A = this.A[0].array, B = this.A[1].array, q = k * 4, x = (i + .1 + juhu(i, j, e) * .8) * this.s, z = (j + .1 + juhu(i, j, e + 1) * .8) * this.s, ti = floor(x / 256), tj = floor(z / 256), t = W.tiles.get(ti * 4096 + tj); B[q] = 0; if (!t || t.st != 2) return false; const lx = x - t.x, lz = z - t.z, l = LIIK[t.mask[floor(lz) * 256 + floor(lx)]]; if (!l) return true; const p = pilt(t); if (!p?.valmis) return false;
+      const e = this.jrk, A = this.A[0].array, B = this.A[1].array, q = k * 4, x = (i + .1 + juhu(i, j, e) * .8) * this.s, z = (j + .1 + juhu(i, j, e + 1) * .8) * this.s, ti = floor(x / 256), tj = floor(z / 256), t = W.tiles.get(ti * 4096 + tj); B[q] = 0; if (!t || t.st != 2) return false; const lx = x - t.x, lz = z - t.z, su = suvi(x, z), l = su > 0 ? SUVEL[su] : LIIK[t.mask[floor(lz) * 256 + floor(lx)]]; if (!l || su < 0) return true; const p = pilt(t); if (!p?.valmis) return false;
       const r = juhu(i, j, e + 2), v = juhu(i, j, e + 3); if (v > l[0] || p.M[floor(lz * KM) * NM + floor(lx * KM)] || window.RB?.ligi?.(x, z)) return true;
       const suur = juhu(i, j, e + 4) * 100 < l[3]; A[q] = x - O.x; A[q + 1] = W.kork(t, lx, lz) - .004; A[q + 2] = z - O.z; A[q + 3] = r * 6.283; B[q] = e ? suur ? max(.2, l[4] * (.7 + r * .6)) : min(.18, l[1] * 1.3 + (l[2] * 1.45 - l[1] * 1.3) * r) : (l[1] + (l[2] - l[1]) * r) * (suur ? 1.9 : 1); B[q + 1] = suur ? .28 + r * .22 : .42 + r * .4; B[q + 2] = t.mask[floor(lz) * 256 + floor(lx)]; B[q + 3] = juhu(i, j, e + 5); return true; }
     kinni() { this.o.geometry.dispose(); this.o.removeFromParent(); }
