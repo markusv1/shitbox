@@ -18,7 +18,11 @@
         { vec2 q = vKu; q.x += .35 * sin(q.y * .9 + floor(q.x) * 2.1) * vK; vec2 c = floor(q), f = fract(q) - .5; float h = hs(c), k = vK; f += (vec2(hs(c + 7.3), hs(c + 3.1)) - .5) * .5; float d = length(f * vec2(1., .55)); if (k > .001 && (vLk < .004 || h * .75 + .25 < k || d > .46 * (1. - k * .82))) discard;
           float toon = hs(c + 19.7); diffuseColor.rgb *= vLk < .004 ? 1. : mix(.6, 1.7, smoothstep(0., .8, k)) * (.78 + .44 * toon); if (vLk > .004) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.55, .4, .25), step(.72, toon) * smoothstep(.45, 1., k) * .4 * step(vLk * -1. + .05, 0.)); }`).replace('#include <opaque_fragment>', '#include <opaque_fragment>\nif (uIlus > .5) gl_FragColor.a = ' + ILUS.NVALGUS + ';'); }; mat.customProgramCacheKey = () => 'sigakarv'; return mat;
   }
-  function kihid(g, mat, sile) { const n = sile ? 1 : KIHTE(); g.setAttribute('aK', new T.InstancedBufferAttribute(Float32Array.from({ length: n }, (_, i) => n > 1 ? i / (n - 1) : 0), 1)); g.instanceCount = n; const m = new T.Mesh(g, mat); m.frustumCulled = false; m.castShadow = true; return m; }
+  function kihid(g, mat, sile) { const n = sile ? 1 : KIHTE(); const jrk = Array.from({ length: n }, (_, i) => i).sort((a, b) => ree(a, n) - ree(b, n)); g.setAttribute('aK', new T.InstancedBufferAttribute(Float32Array.from(jrk, i => n > 1 ? i / (n - 1) : 0), 1)); g.instanceCount = n; const m = new T.Mesh(g, mat); g.computeBoundingSphere(); g.boundingSphere.radius += .3; m.castShadow = true;
+    // further off fewer layers are enough (only on the realistic side); out of sight none is drawn
+    m.onBeforeRender = (R, s, cam) => { const e = m.matrixWorld.elements, c = cam.matrixWorld.elements, d = Math.hypot(e[12] - c[12], e[13] - c[13], e[14] - c[14]) / Math.max(.2, cam.projectionMatrix.elements[5] / 1.7); g.instanceCount = !(ILUS.s?.mudelid > 0) || d < 9 ? n : Math.max(1, Math.round(n * (d < 18 ? .6 : d < 40 ? .3 : .14))); }; return m; }
+  // the order of the layers: root and tip first, then always the middle of the widest gap, so any number from the start covers the whole length
+  const ree = (i, n) => { if (i == 0) return 0; if (i == n - 1) return 1; let k = 2; for (let a = 0, b = n - 1; ; k++) { const m = Math.round((a + b) / 2); if (m == i || b - a < 2) return k + i * 1e-3; i < m ? b = m : a = m; } };
   const lihtne = (c, ro = .6, o = {}) => { const m = new T.MeshStandardMaterial({ color: c, roughness: ro, metalness: 0, ...o }); m.userData.ilus = 1; return m; };
 
   I.siga = M => kordamine(() => {
